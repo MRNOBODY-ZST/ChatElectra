@@ -12,7 +12,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
    npm --prefix extension run build
    ```
 
-3. 在桌面客户端的**扩展管理器**里选择**导入**，打开 `extension/build/chatelectra-bridge-0.1.0.eext` 并启用。不同编辑器版本的管理器入口有差别，官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后可用菜单 **ChatElectra → 桥接状态** 激活并检查接口。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
+3. 在桌面客户端的**扩展管理器**里选择**导入**，打开 `extension/build/chatelectra-bridge-0.2.0.eext` 并启用。不同编辑器版本的管理器入口有差别，官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后可用菜单 **ChatElectra → 桥接状态** 激活并检查接口。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
 4. 在本仓库启动 Harness。**Codex** 对可信项目加载 `.codex/config.toml`，可用 `codex mcp get lceda --json` 核对。**Claude Code** 加载 `.mcp.json`，按客户端提示允许项目 MCP 后，用 `claude mcp get lceda` 核对连接。两个配置都启动 `lceda-pro --mcp stdio`。在已有会话里新增配置时，重新打开项目会话以加载。[Codex MCP](https://developers.openai.com/codex/mcp) · [Claude Code MCP](https://code.claude.com/docs/en/mcp)
 5. 在 EDA 打开要操作的 PCB 标签页。用 `lceda-pro session list | Out-String` 找到**与该工程匹配**的 session。多个编辑器间的 session 和 PCB UUID 各自独立。
 
@@ -25,6 +25,12 @@ node extension/scripts/smoke-mcp.mjs --session <session-id> --board <pcb-uuid>
 ```
 
 第一条只验证官方 MCP 握手及工具发现。第二条通过插件读取版本，可用于还没打开板的会话。第一次读板还不知道 PCB UUID 时，使用 `--session <session-id>` 单独运行，检查返回的 `boardId`。
+
+若当前 Codex CLI 报 `No MCP server named 'lceda' found`，可从仓库根目录用下面的 PowerShell 命令为本次会话显式加载同一配置。本机 Codex CLI 0.175.0 已用相同参数加 `mcp get lceda --json` 核对到启用的 stdio 配置；Claude Code 的项目配置已返回 `Connected`。[Codex 项目配置与信任](https://developers.openai.com/codex/config-basic/)
+
+```powershell
+codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--mcp","stdio"]' -c 'mcp_servers.lceda.tool_timeout_sec=120'
+```
 
 ## 在 Harness 里操作
 
@@ -54,13 +60,35 @@ node extension/scripts/smoke-mcp.mjs --session <session-id> --board <pcb-uuid>
 | `inspectBoard` | 首次请求可传 `{limit:20}`，返回 `boardId`、铜层、器件/网/线段/过孔统计和一页对象。续页带 `boardId, offset, limit`。坐标单位 mil。 |
 | `inspectSelection` | `boardId, offset?, limit?`。批量读取工程师在目标 PCB 选中的对象，包括网络和锁定属性。 |
 | `inspectNet` | `boardId, net, limit?, cursor?, ratlineCursor?`。返回指定网络的几何、锁定状态、直线/弧线/折线/过孔统计、飞线和计算状态。两个分页游标分别来自 geometry 和 ratlines。 |
+| `inspectRegion` | `boardId, bbox, layers?, limit?, cursor?`。按区域分页，返回图元 ID、网络、层、锁定状态、包围盒和支持类型的原生几何。坐标均用 mil，`bbox` 格式为 `{left,bottom,right,top}`。 |
+| `inspectNetRules` | `boardId, net`。按命名或默认规则查询网络/网络类、各表项的线宽、过孔外径和孔径、Track 与铜线/焊盘/过孔/板框的标称间距、所属差分对。保留配置来源与原始单位，返回尺寸统一为 mil。规则缺失时查看 `state` 和 `reason`。 |
+| `diagnoseConnection` | `boardId, net, layer?, widthMil?, clearanceMil?, marginMil?, limit?, cursor?, ratlineCursor?`。每次分析一根飞线两端的单层直线候选，给出当前页的相交或间距不足对象、实际边间距和差额。结果附未建模对象、几何与飞线的独立游标。 |
+| `captureBoard` | `boardId, region?`。抓取当前真实渲染视口，指定与 bbox 同格式的 region 会改变编辑器视口。返回 PNG/JPEG 的 MIME、字节数与 Base64。 |
+| `previewPlacement` | `boardId, moves:[{id,x,y,rotation?}]`。按图元 ID 预览未锁定器件的新位姿。坐标为绝对 mil，角度为度，省略旋转则保留原角度。返回变化和本会话的 `previewId`。 |
+| `applyPlacementCopy` | `boardId, previewId, requestId`。核验预览后在副本上移动/旋转，回读、保存并返回 `copyBoardId`、状态和已确认器件 ID。 |
 | `locateObject` | `boardId, id`。将目标标签页的视口缩放到图元，保留已有选区。 |
 | `runDrc` | `boardId, limit?`。运行完整详细检查，返回 `state, failedItems, totalCount, checkedAt` 和明细。续页传 `boardId, expectedCheckedAt, offset, limit` 读取同一次报告。 |
-| `routeCopy` | `boardId, nets, requestId`。会在当前工程树**新增独立 PCB 副本**，将其设为活动页，在副本上向常规原生路由器提交明确指定的网络。要求网络清单非空且无重复。 |
+| `routeCopy` | `boardId, nets, requestId`。会在当前工程树**新增独立 PCB 副本**，将其设为活动页，在副本上向常规原生路由器提交明确指定的网络。要求网络清单非空且无重复。可选 `layers` 限定未锁定的信号层，`cornerDegrees` 为 45 或 90，`priority` 为 `completion` 或 `speed`。 |
+| `routePathCopy` | `boardId, requestId, net, layer, widthMil, points:[{x,y},…]`。在新副本对指定网按顺序写 1 至 128 段同层铜线。重新读取网络、层、线宽、实际线段覆盖，允许宿主拆分或合并共线铜。成功后保存副本。 |
 | `routeStatus` | `jobId`。读取本会话创建的作业进度、错误与副本 ID。 |
+| `saveRouteCopy` | `jobId`。在原生路由作业完成后，保存仍处于活动状态的该作业副本，核对 `saved:true`。 |
 | `cancelRoute` | `jobId`。在目标副本上请求取消作业，返回宿主确认状态，保留副本供检查。 |
 
-**一次副本布线。** 先检查源板并保存所需改动。用源板 UUID、真实网名和唯一 `requestId` 调用 `routeCopy`。宿主从已保存版本复制 PCB，插件在启动路由前还会比较源画布和副本的原生记录。若看到 `COPY_DIFFERS`，先核对源板是否有未保存改动，再核对返回的副本。结果为 `failed` 或 `unknown` 时检查 `error` 及已知 `copyId`，避免重复创建。收到作业号后用 `routeStatus` 查询。调用超时时，在**同一会话、同一扩展实例**内复用原 requestId。重启编辑器或重新加载插件会清空内存记录，此时应人工核对已有副本。作业结束后，在返回的副本上重新读取目标网、保护铜和 DRC。`verified:false` 表示工程品质尚需验证。副本是同一工程内的另一个 PCB 文档。
+**一次副本布线。** 先检查源板并保存所需改动。用源板 UUID、真实网名和唯一 `requestId` 调用 `routeCopy`。宿主从已保存版本复制 PCB，插件在启动路由前还会比较源画布和副本的原生记录。若看到 `COPY_DIFFERS`，先核对源板是否有未保存改动，再核对返回的副本。结果为 `failed` 或 `unknown` 时检查 `error` 及已知 `copyId`，避免重复创建。收到作业号后用 `routeStatus` 查询。调用超时时，在**同一会话、同一扩展实例**内复用原 requestId。重启编辑器或重新加载插件会清空内存记录，此时应人工核对已有副本。作业结束后，在返回的副本上重新读取目标网、保护铜和 DRC。认可结果后，在该副本仍为活动页时调用 `saveRouteCopy({jobId})` 并核对 `saved:true`。`verified:false` 表示工程品质尚需验证。副本是同一工程内的另一个 PCB 文档。
+
+### 从一根飞线到可检查的改动
+
+1. 取得 `inspectBoard` 的板 ID 和信号层 ID，选定一个真实网名，用 `inspectNet` 读取焊盘、已有铜与飞线。对该网调用 `inspectNetRules`。例如测试板的配置以 mm 保存默认线宽 `0.254`，换算后是 `10 mil`；其他板取各自的配置值。规则表中的指定层、例外规则和实际对象对需要逐项核对。
+2. 将选定的层、线宽和适用间距传给 `diagnoseConnection`，沿 `probe.nextCursor` 读取同一根飞线的剩余几何，沿 `nextRatlineCursor` 切换飞线时清空几何游标。当前计算覆盖异网直线、普通通孔过孔。焊盘边界、弧线、铺铜、板框及禁布区等未建模对象见 `probe.unmodeled`，可通过 `inspectRegion` 或截图继续检查。`no-conflict-in-checked-primitives` 仅描述本页已测对象。
+3. 已选择具体路径时调用 `routePathCopy`，模型只传网、层、线宽和转折点。也可调用 `routeCopy` 让原生引擎求解。两种操作分别创建独立副本，适合比较两种方案。继续基于上一版工作时先保存该版，并将该副本的 UUID 作为新源板。
+4. 在结果返回的副本上运行 `inspectNet` 和 `runDrc`，与源板的飞线、已有违规、非目标铜及锁定对象比较。`geometryVerified` 表示指定几何已在画布回读，`saved` 表示宿主确认保存。`partial` 会保留副本和已获得确认的写入；同一请求重试会返回已有结果。
+5. 调布局时，先用 `inspectBoard` 获取器件 ID，将目标绝对位置交给 `previewPlacement`；核对预览的器件和绝对位姿后把返回的 `previewId` 传给 `applyPlacementCopy`。在 `copyBoardId` 上重新检查焊盘、飞线、DRC 和视图。各写操作共用一个会话锁，原生路由作业用 `routeStatus` 读到终态后释放。
+
+**给 Harness 看图。** 官方 MCP 的 `invoke` 返回 JSON 文本。下面的脚本通过官方 MCP 将图像直接写成本地文件；终端只打印路径和元数据。让 Harness 打开输出文件即可。输出路径须为新文件，省略 `--region` 会抓取现有视口。
+
+```powershell
+node extension/scripts/capture-board.mjs --session <session-id> --board <pcb-uuid> --region "50,50,350,250" --out ./pcb-review.png
+```
 
 ## 架构、性能与开发
 
@@ -72,16 +100,28 @@ Codex / Claude Code
            -> LCEDA 原生 PCB API（板数据、视口、DRC、路由器）
 ```
 
+沿用原插件中按宿主图元查询 PCB、按任务配置原生路由、捕获渲染画布的做法，改成同一编辑器会话内的命名工程动作。ChatElectra 的调用全部经官方 `invoke`，端上负责过滤、分页和转换图像。旧版 Python MCP Server、WebSocket Broker 和 HTTP 图片中转均无需启动。实现对照以两个固定 Git 版本为准。[原插件 PCB 实现](https://github.com/jiangyiqi99/lceda_mcp_extension/blob/e64a247505f91fbb1a69a8ca0fdf5005110b787f/src/commands/pcb.ts) · [原插件截图实现](https://github.com/jiangyiqi99/lceda_mcp_extension/blob/e64a247505f91fbb1a69a8ca0fdf5005110b787f/src/commands/capture.ts) · [原 MCP Server](https://github.com/jiangyiqi99/lceda_mcp_server/tree/3564340aef414ae5b85fd7e3246b281b4fcd2dd6)
+
 扩展本身无需 API Key、Python 后端、监听端口或模型依赖。按需获取的数据会经 MCP 进入 Harness 上下文；Harness 所选模型及其数据设置决定后续处理。stdio 把命令启动成本摊到会话内。读板聚合独立宿主查询，只向模型传摘要与限量明细。按网检查在编辑器内过滤，DRC 翻页复用宿主已计算结果。在真实板上，路由器和 DRC 的算法耗时与传输耗时应分别统计。
 
 在本机 **JLCEDA Pro 4.1.128.eafc08c8** 的独立空编辑器中，读取同一轻量命名接口，预热后交替各测 12 次。每次新启 CLI 的中位数 **595.2 ms**，常驻官方 MCP 的中位数 **53.1 ms**。这个测试衡量调用开销。实际板规模、DRC 和布线质量需要板级测量。
 
-**本机工程验收。** 从最终格式的归档中读取编译入口，在独立的隐藏编辑器会话中激活，然后从另一个客户端通过官方 MCP 调用。两层交叉线测试板返回 2 个网络、2 根铜线和 3 项 DRC 违规。另一块测试板的目标网络有 2 个焊盘，初始有 1 根约 700 mil 的飞线。副本作业结束后，目标飞线数为 0，新增一根铜线。回源检查时原飞线仍在，非目标铜和锁线的 ID、端点及锁定状态均与原值一致。重复提交同一个 requestId 返回同一副本、同一个作业。这个案例只覆盖所述条件。上述验收中的归档入口通过 CLI 在隔离会话加载，桌面扩展管理器的导入与菜单启动需在安装时核对。
+**本机工程验收。** 在独立隐藏编辑器中，从最终格式的归档加载编译入口。公共工程动作走常驻官方 MCP，另用 CLI 直接读宿主对象作交叉核验。干净检验用的临时工程与板均有独立身份，布局用例额外访问宿主系统器件库。桌面扩展管理器导入及启动菜单留作安装时核对。
+
+| 实机用例 | 观察到的结果 |
+|---|---|
+| 两层 PCB、两根刻意相交的异网铜线 | 区域查询分两页返回两个网；宿主 DRC 返回 3 项违规。读取标称线宽 10 mil、线对线间距 6 mil。区域截图经官方 MCP 写出 737 × 608 的 PNG。 |
+| 两个同网焊盘相距 700 mil，中间有异网障碍 | 直连诊断定位到异网铜。原生路由限制在顶层运行，在新副本将目标飞线从 1 降到 0；回读保留两根非目标铜线及其中一根锁线。 |
+| 向另一副本下发绕开障碍的有序路径 | `routePathCopy` 写入 3 段 10 mil 顶层铜线，逐段回读端点与线宽。保存并重新打开后目标飞线为 0，完整 DRC 从源板的 5 项降至副本的 3 项。4.1.128 的已打开标签页有时暂留旧飞线，核对铜与飞线出现差异时可在保存后重新打开副本再检查。 |
+| 移动与旋转一个两脚 C1523 器件 | 从 `(650,700,0°)` 移至 `(670,750,90°)`，回读两个焊盘、锁定邻件和源板，重试没有额外副本。 |
+| 源画布未保存、相同请求重试 | 源板未保存的同网几何变化触发 `COPY_DIFFERS`。重试返回已有的作业或副本收据。 |
 
 | 源文件 | 开发职责 |
 |---|---|
 | `extension/src/index.ts` | 注册外部接口、声明帮助、输入校验和菜单状态。 |
 | `board-context.ts`、`host.ts`、`net.ts` | 检查活动板身份，适配宿主读板、选区、视口、网络和 DRC。 |
+| `region.ts`、`net-rules.ts`、`capture.ts` | 区域几何、飞线诊断、规则解析和真实画布。 |
+| `board-copy.ts`、`placement.ts`、`route-path.ts` | 副本保真检查和写操作互斥、布局预览与应用、按明确路径写铜。 |
 | `routing.ts` | 复制 PCB、核对源与副本、限定网络、管理作业和幂等请求。 |
 | `extension/scripts/` | 从白名单文件打包、标准 MCP 握手测试、真实宿主集成验收。 |
 
@@ -89,7 +129,7 @@ Codex / Claude Code
 npm --prefix extension test
 npm --prefix extension run build
 npm --prefix extension run test:live
-npm --prefix extension run test:live -- --routing
+npm --prefix extension run test:live -- --routing --placement
 ```
 
-开发新能力时，先冻结输入、目标板和成功断言，再实现一个可独立验证的工程动作，最后用自建板通过外部接口回读。下一步优先在有焊盘和板框的回归板上核验布线前后铜几何，再扩展局部布局和保护区差异。长期产品范围与赛程见[项目计划书](docs/ChatElectra_Project_Plan.md)。该计划书中的内置 AI 面板方案已在本实现中调整为外部 Harness。
+开发新能力时，先冻结输入、目标板和成功断言，再实现一个可独立验证的工程动作，最后用自建板通过外部接口回读。长期产品范围与赛程见[项目计划书](docs/ChatElectra_Project_Plan.md)。该计划书中的内置 AI 面板方案已在本实现中调整为外部 Harness。

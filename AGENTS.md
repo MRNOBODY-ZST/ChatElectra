@@ -8,4 +8,8 @@
 
 Codex 和 Claude Code 是 AI 入口。在可信工程内使用项目的官方 LCEDA stdio MCP 配置。工具发现、调用示例和参数见 [工程桥接使用说明](README.md)。
 
-先确认目标 session，调用 `external.chatElectra.bridgeInfo()` 和 `inspectBoard`。后续调用传回读到的 PCB UUID，按需取页。在当前工程内新增布线副本属于工程修改，执行前明确目标网与用户意图。产生一个 requestId 并在重试时复用。路由作业的 completed 只表示求解已结束，另查副本状态、连通性、DRC 和保护对象。
+先确认目标 session，调用 `external.chatElectra.bridgeInfo()` 和 `inspectBoard`。后续调用传回读到的 PCB UUID，按需取页。在当前工程内新增布线副本属于工程修改，执行前明确目标网与用户意图。产生一个 requestId 并在重试时复用。路由作业的 completed 只表示求解已结束，另查副本状态、连通性、DRC 和保护对象。要保留结果，在该副本仍活动时调用 `saveRouteCopy({jobId})` 并核对 saved。
+
+选线宽或诊断飞线前，用 `inspectNetRules` 查目标网和网络类的标称规则，核对层、单位与局部例外。用 `inspectRegion` 获取障碍物和焊盘，再用 `diagnoseConnection` 检查给定层上一根飞线的直连候选。查看 `hasMore`、`unmodeled` 和规则来源。要看画布，运行 README 中的 `capture-board.mjs` 并打开输出图片。
+
+已有明确拐点时使用 `routePathCopy`；交给宿主求解时使用 `routeCopy`。器件位置使用 `previewPlacement` 预览、`applyPlacementCopy` 应用。将返回的副本 UUID 绑定到后续检查，回报比较的源板和副本、目标网络或器件、实际回读、DRC 结果和仍待验证的工程约束。
