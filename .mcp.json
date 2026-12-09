@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lceda": {
+      "type": "stdio",
+      "command": "lceda-pro",
+      "args": ["--mcp", "stdio"]
+    }
+  }
+}

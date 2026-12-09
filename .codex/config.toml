@@ -1,0 +1,4 @@
+[mcp_servers.lceda]
+command = "lceda-pro"
+args = ["--mcp", "stdio"]
+tool_timeout_sec = 120
