@@ -7,17 +7,20 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import JSZip from 'jszip';
+import { connect, initialize, invokeExternal } from './official-mcp.mjs';
+import { verifyPlacement } from './live-placement.mjs';
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { values } = parseArgs({ options: {
   cli: { type: 'string', default: 'lceda-pro' },
   routing: { type: 'boolean', default: false },
+  placement: { type: 'boolean', default: false },
   help: { type: 'boolean', short: 'h' },
 } });
 
 if (values.help) {
-  console.log('node scripts/test-live.mjs [--cli <lceda-pro>] [--routing]\n新建临时 PCB 和独立隐藏会话，从 .eext 加载编译入口，检查官方 MCP、工程接口和 DRC。\n--routing 追加一次实际副本布线，核实飞线、铜线、锁定对象和源板。');
+  console.log('node scripts/test-live.mjs [--cli <lceda-pro>] [--routing] [--placement]\n新建临时 PCB 和独立隐藏会话，从 .eext 加载编译入口，检查官方 MCP、几何、截图和 DRC。\n--routing 在副本上实际布线并核实飞线、铜线、锁定对象及源板。\n--placement 从系统库取 C1523，在副本上验证器件布局。');
   process.exit(0);
 }
 
@@ -40,9 +43,9 @@ async function cli(...args) {
 async function fixture(dir) {
   const id = () => randomBytes(8).toString('hex');
   const boardId = id(), pcbId = id(), owner = randomBytes(16).toString('hex');
-  const title = 'ChatElectraLive', pcbName = 'Probe', version = Date.now();
+  const title = 'ChatElectraLive-' + boardId, pcbName = 'Probe-' + pcbId, version = Date.now();
   const pcb = { uuid: pcbId, title: pcbName, board: boardId, parent_uuid: '', source: '', version: String(version), updateTime: version };
-  const schId = id(), sheetId = id(), schName = 'Schematic1';
+  const schId = id(), sheetId = id(), schName = 'Schematic-' + schId;
   const timestamp = new Date(version).toISOString().slice(0, 19).replace('T', ' ');
   const project = {
     name: title, owner_uuid: owner, creator_uuid: owner, modifier_uuid: owner,
@@ -83,11 +86,16 @@ async function verifyCopyRouting(invoke, bridge, sourceId) {
   const netName = 'CE_ROUTE';
   await invoke(`
     const { boardId, netName } = __CLI__.args;
-    if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('wrong setup board');
+    const doc = await eda.dmt_SelectControl.getCurrentDocumentInfo();
+    if (doc?.uuid !== boardId) throw Error('wrong setup board');
     for (const [number, x] of [['P1', 100], ['P2', 800]]) {
-      await eda.pcb_PrimitivePad.create(1, number, x, 500, 0, ['ELLIPSE', 70, 70], netName, null, 0, 0, 0, false, 0);
+      await eda.pcb_PrimitivePad.create(1, number, x, 150, 0, ['ELLIPSE', 70, 70], netName, null, 0, 0, 0, false, 0);
     }
     if (!await eda.pcb_Document.save()) throw Error('fixture save failed');
+    if (!await eda.dmt_EditorControl.closeDocument(doc.tabId)) throw Error('cannot close saved routing fixture');
+    const tab = await eda.dmt_EditorControl.openDocument(boardId);
+    if (!tab || !await eda.dmt_EditorControl.waitForDocumentReady(tab, 15000)) throw Error('saved routing fixture not ready');
+    if (!(await eda.pcb_Net.getAllNetsName()).includes(netName)) throw Error('routing fixture net missing after reload');
     return true;
   `, { boardId: sourceId, netName });
   const boardIds = () => invoke("return (await eda.dmt_Pcb.getAllPcbsInfo()).map(p => p.uuid).sort();");
@@ -110,6 +118,16 @@ async function verifyCopyRouting(invoke, bridge, sourceId) {
       if (rats.hasMore) throw Error('unexpected excess ratlines');
       return {lines, pads, ratlines: rats.items.length};
     `, { boardId, netName });
+  }
+  async function readRoutedFixture(boardId) {
+    // Ratline recalculation can finish just after the routing job reports completion.
+    const until = Date.now() + 6000;
+    let result = await readFixture(boardId);
+    while (result.ratlines && Date.now() < until) {
+      await new Promise(resolve => setTimeout(resolve, 250));
+      result = await readFixture(boardId);
+    }
+    return result;
   }
   async function focusSource() {
     await invoke(`
@@ -138,13 +156,22 @@ async function verifyCopyRouting(invoke, bridge, sourceId) {
   assert.deepEqual(await readFixture(sourceId), pending, 'failed request lost the source edit');
   assert.equal(await invoke('return await eda.pcb_Document.save();'), true);
   const original = await readFixture(sourceId);
+  const sourceDrc = await bridge('runDrc', { boardId: sourceId });
+  assert.equal(sourceDrc.failedItems, 0);
   assert.equal(original.ratlines, 1);
+  const diagnosis = await bridge('diagnoseConnection', { boardId: sourceId, net: netName, layer: 1, widthMil: 8, clearanceMil: 6 });
+  assert.equal(diagnosis.status, 'analyzed', JSON.stringify(diagnosis));
+  assert.ok(diagnosis.ratline);
+  assert.equal(diagnosis.probe.verdict, 'clearance-conflict', JSON.stringify(diagnosis.probe));
+  assert.ok(diagnosis.probe.conflicts.some(hit => hit.net === 'PROBE_B' && hit.shortfallMil > 0));
+  assert.equal(diagnosis.probe.verified, false);
   assert.equal(original.pads.length, 2);
   assert.ok(original.pads.every(p => p.net === netName));
   assert.equal(original.lines.length, 2);
   assert.ok(original.lines.every(l => l.net !== netName));
   assert.ok(original.lines.some(l => l.locked));
-  const request = { boardId: sourceId, requestId: 'live-' + sourceId, nets: [netName] };
+  const request = { boardId: sourceId, requestId: 'live-' + sourceId, nets: [netName],
+    layers: [1], cornerDegrees: 45, priority: 'completion' };
   let job = await bridge('routeCopy', request);
   assert.ok(job.copyId && job.copyId !== sourceId && job.jobId, JSON.stringify(job));
   const deadline = Date.now() + 45000;
@@ -154,39 +181,76 @@ async function verifyCopyRouting(invoke, bridge, sourceId) {
   }
   assert.equal(job.state, 'completed', JSON.stringify(job));
   assert.equal(job.verified, false);
-  const copy = await readFixture(job.copyId);
-  assert.equal(copy.ratlines, 0);
+  const copy = await readRoutedFixture(job.copyId);
+  assert.equal(copy.ratlines, 0, 'native job result ' + JSON.stringify({ job, copy }));
+  const afterRouting = await bridge('diagnoseConnection', { boardId: job.copyId, net: netName });
+  assert.equal(afterRouting.status, 'no-ratline', JSON.stringify(afterRouting));
   const targetLines = copy.lines.filter(l => l.net === netName);
   assert.ok(targetLines.length >= 1, 'router did not create target copper');
+  assert.ok(targetLines.every(l => l.layer === 1), 'router exceeded selected copper layers');
   assert.deepEqual(copy.lines.filter(l => l.net !== netName), original.lines, 'protected geometry changed');
   assert.deepEqual(copy.pads, original.pads, 'fixture endpoints changed on the copy');
   const again = await bridge('routeCopy', request);
   assert.equal(again.jobId, job.jobId);
   assert.equal(again.copyId, job.copyId);
   assert.deepEqual(await boardIds(), [...originalBoards, refused.copyId, job.copyId].sort(), 'duplicate copy');
-  await invoke(`
-    if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.copyId) throw Error('wrong copy before save');
-    if (!await eda.pcb_Document.save()) throw Error('copy save failed');
-    return true;
-  `, { copyId: job.copyId });
+  const saved = await bridge('saveRouteCopy', { jobId: job.jobId });
+  assert.equal(saved.saved, true);
+  assert.deepEqual(await bridge('saveRouteCopy', { jobId: job.jobId }), saved);
   await focusSource();
   assert.deepEqual(await readFixture(sourceId), original, 'source PCB changed');
+  const pathRequest = { boardId: sourceId, requestId: 'path-' + sourceId, net: netName, layer: 1, widthMil: 10,
+    points: [{ x: 100, y: 150 }, { x: 200, y: 250 }, { x: 700, y: 250 }, { x: 800, y: 150 }] };
+  const drawn = await bridge('routePathCopy', pathRequest);
+  assert.equal(drawn.state, 'completed', JSON.stringify(drawn));
+  assert.ok(drawn.geometryVerified && drawn.protectedRecordsVerified && drawn.saved);
+  // Reopen the saved copy for independent persistence and connectivity checks.
+  // The 4.1.128 editor can retain a pre-write ratline in the live tab even
+  // after all three native line records exist on the correct pad endpoints.
+  await invoke(`
+    const id = __CLI__.args.boardId, doc = await eda.dmt_SelectControl.getCurrentDocumentInfo();
+    if (doc?.uuid !== id || !await eda.dmt_EditorControl.closeDocument(doc.tabId)) throw Error('cannot close saved route copy');
+    const tab = await eda.dmt_EditorControl.openDocument(id);
+    if (!tab || !await eda.dmt_EditorControl.waitForDocumentReady(tab, 15000)) throw Error('cannot reopen saved route copy');
+    return true;
+  `, { boardId: drawn.copyId });
+  const manual = await readRoutedFixture(drawn.copyId);
+  assert.deepEqual(manual.pads, original.pads);
+  assert.deepEqual(manual.lines.filter(line => line.net !== netName), original.lines);
+  assert.equal(manual.ratlines, 0, 'path readback ' + JSON.stringify(manual));
+  const segments = manual.lines.filter(line => line.net === netName);
+  assert.equal(segments.length, 3);
+  for (let i = 1; i < pathRequest.points.length; i++) {
+    const coords = point => [point.x, point.y];
+    const pair = [coords(pathRequest.points[i - 1]), coords(pathRequest.points[i])].sort();
+    assert.ok(segments.some(s => s.width === 10 && s.layer === 1 &&
+      JSON.stringify([s.start, s.end].sort()) === JSON.stringify(pair)));
+  }
+  assert.deepEqual(await bridge('routePathCopy', pathRequest), drawn);
+  assert.deepEqual(await boardIds(), [...originalBoards, refused.copyId, job.copyId, drawn.copyId].sort());
+  const pathDrc = await bridge('runDrc', { boardId: drawn.copyId });
+  assert.equal(pathDrc.failedItems, 0);
+  await focusSource();
+  assert.deepEqual(await readFixture(sourceId), original);
   return {
     state: job.state, sourceRatlines: original.ratlines, copyRatlines: copy.ratlines,
-    newTargetLines: targetLines.length, protectedLines: original.lines.length,
+    newTargetLines: targetLines.length, nativeSaved: saved.saved, protectedLines: original.lines.length, sourceDrcViolations: sourceDrc.totalCount,
+    sourceDiagnosis: diagnosis.status, copyDiagnosis: afterRouting.status,
     lockedLines: original.lines.filter(l => l.locked).length, sourceGeometryUnchanged: true,
     unsavedEdit: 'COPY_DIFFERS', refusedCopyRetained: true, additionalCopiesOnRetry: 0,
+    explicitPath: { segments: segments.length, widthMil: 10, layer: 1, remainingRatlines: manual.ratlines,
+      protectedRecordsVerified: drawn.protectedRecordsVerified, saved: drawn.saved, drcViolations: pathDrc.totalCount },
   };
 }
 
-async function exercise(dir, session, pcbId, bundle, version, report) {
+async function exercise(client, dir, session, pcbId, bundle, version, report) {
   const script = path.join(dir, 'invoke.js');
   async function invoke(code, args = {}) {
     await writeFile(script, code);
     return cli('invoke', '--session', session, '--code-file', script, '--args', JSON.stringify(args), '--timeout', '45000');
   }
   async function bridge(name, args = {}) {
-    return invoke(`return await external.chatElectra.${name}(__CLI__.args);`, args);
+    return invokeExternal(client, session, 45000, `return await external.chatElectra.${name}(__CLI__.args);`, args);
   }
   // openDocument can return no tab while the folder project imports.
   const setup = await invoke(`
@@ -213,7 +277,9 @@ async function exercise(dir, session, pcbId, bundle, version, report) {
   const info = await bridge('bridgeInfo');
   assert.equal(info.version, version);
   assert.equal(info.protocolVersion, 1);
-  for (const name of ['inspectBoard', 'inspectSelection', 'inspectNet', 'locateObject', 'runDrc', 'routeCopy']) {
+  for (const name of ['bridgeInfo', 'inspectBoard', 'inspectSelection', 'inspectNet', 'inspectNetRules', 'inspectRegion',
+    'diagnoseConnection', 'captureBoard', 'locateObject', 'runDrc', 'previewPlacement', 'applyPlacementCopy',
+    'routePathCopy', 'routeCopy', 'routeStatus', 'cancelRoute', 'saveRouteCopy']) {
     assert.ok(info.tools.includes(name), 'bridge did not register ' + name);
   }
   const help = await invoke("return await eda.sys_Help.help('external', 'chatElectra', 'inspectNet');");
@@ -231,10 +297,30 @@ async function exercise(dir, session, pcbId, bundle, version, report) {
   assert.equal(net.traces.lines, 1);
   assert.equal(net.net, 'PROBE_A');
   assert.ok(net.geometry.items.some(item => item.primitiveId === setup.selected));
+  const rules = await bridge('inspectNetRules', { boardId: pcbId, net: 'PROBE_A' });
+  assert.equal(rules.net, 'PROBE_A');
+  assert.equal(rules.boardId, pcbId);
+  assert.equal(rules.track.state, 'resolved');
+  const width = rules.track.rows.find(row => row.layerId === 1)?.defaultMil;
+  assert.equal(width, 10);
+  const trackSpace = rules.spacing.tables[0].trackClearances.find(r => r.other === 'Track').clearanceMil;
+  assert.ok(Math.abs(trackSpace - 6) < 0.001);
+  report.rules = { defaultWidthMil: width, trackSpacingMil: trackSpace };
   const located = await bridge('locateObject', { boardId: pcbId, id: setup.selected });
   assert.equal(located.located, true);
   const selection = await bridge('inspectSelection', { boardId: pcbId });
   assert.ok(selection.items.some(item => item.id === setup.selected && item.locked));
+  const regionRequest = { boardId: pcbId, bbox: { left: 80, right: 320, bottom: 65, top: 220 }, layers: [1], limit: 1 };
+  const region = await bridge('inspectRegion', regionRequest);
+  assert.equal(region.boardId, pcbId);
+  assert.equal(region.unit, 'mil');
+  assert.equal(region.items.length, 1);
+  assert.ok(region.nextCursor, JSON.stringify(region));
+  const second = await bridge('inspectRegion', { ...regionRequest, cursor: region.nextCursor });
+  const hits = [...region.items, ...second.items];
+  assert.ok(hits.some(item => item.id === setup.selected), JSON.stringify(hits));
+  assert.deepEqual(hits.map(item => item.net).sort(), ['PROBE_A', 'PROBE_B']);
+  report.region = { pages: 2, matchedNets: hits.map(item => item.net).sort() };
   const drc = await bridge('runDrc', { boardId: pcbId });
   assert.equal(drc.state, 'failed', 'crossed unlike nets must fail DRC');
   assert.equal(drc.failedItems, 0, 'host did not complete all checks');
@@ -251,7 +337,22 @@ async function exercise(dir, session, pcbId, bundle, version, report) {
   assert.equal(mcp.ok, true, mcp.error);
   assert.equal(mcp.board.boardId, pcbId);
   report.mcp = mcp.milliseconds;
+  const output = path.join(dir, 'fixture.png');
+  const capture = await exec(process.execPath, [path.join(root, 'scripts/capture-board.mjs'),
+    '--cli', values.cli, '--session', session, '--board', pcbId, '--region', '50,50,350,250', '--out', output],
+    { windowsHide: true, timeout: 65000 });
+  const captured = JSON.parse(capture.stdout);
+  const png = await readFile(output);
+  assert.equal(captured.boardId, pcbId);
+  assert.equal(captured.byteLength, png.length);
+  assert.equal(captured.mimeType, 'image/png');
+  assert.deepEqual(captured.region, { left: 50, bottom: 50, right: 350, top: 250 });
+  assert.equal(png.subarray(12, 16).toString(), 'IHDR');
+  const pixelsWide = png.readUInt32BE(16), height = png.readUInt32BE(20);
+  assert.ok(pixelsWide > 0 && height > 0);
+  report.mcpCapture = { mimeType: captured.mimeType, byteLength: png.length, width: pixelsWide, height };
   if (values.routing) report.routing = await verifyCopyRouting(invoke, bridge, pcbId);
+  if (values.placement) report.placement = await verifyPlacement(invoke, bridge, pcbId);
 }
 
 async function main(report) {
@@ -271,7 +372,11 @@ async function main(report) {
     assert.equal(typeof opened.sessionId, 'string');
     assert.ok(opened.sessionId);
     session = opened.sessionId;
-    await exercise(dir, session, pcbId, bundle, manifest.version, report);
+    const client = connect(values.cli, 45000);
+    try {
+      await initialize(client, 'chatelectra-acceptance');
+      await exercise(client, dir, session, pcbId, bundle, manifest.version, report);
+    } finally { await client.close(); }
   } finally {
     // Destroy only the hidden session returned from opening our own temp file.
     if (session) {
@@ -289,6 +394,7 @@ try {
   report.ok = true;
 } catch (error) {
   report.error = error.message;
+  report.where = error.stack?.split('\n').filter(line => line.includes(' at ')).slice(0, 3).map(line => line.trim());
   process.exitCode = 1;
 }
 console.log(JSON.stringify(report, null, 2));
