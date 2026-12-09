@@ -1,0 +1,120 @@
+import manifest from '../extension.json';
+import { BoardAccessError } from './board-context';
+import { createHost } from './host';
+import { inspectNet } from './net';
+import { createRouting } from './routing';
+
+type Fields = Record<string, unknown>;
+type Parameter = [name: string, type: string, description: string, required?: boolean];
+
+function readFields(input: unknown, keys: string[]): Fields {
+  if (input === undefined) return {};
+  if (input === null || typeof input !== 'object' || Array.isArray(input) ||
+      Object.keys(input).some(key => !keys.includes(key))) {
+    throw new BoardAccessError('INVALID_INPUT', '请按该接口的帮助传入一个对象，检查字段名称。');
+  }
+  return input as Fields;
+}
+
+function requiredText(fields: Fields, key: string): string {
+  const value = fields[key];
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new BoardAccessError('INVALID_INPUT', `${key} 须为非空字符串。`);
+  }
+  return value;
+}
+
+function optionalText(fields: Fields, key: string) {
+  return fields[key] === undefined ? undefined : requiredText(fields, key);
+}
+
+function numberField(fields: Fields, key: string): number | undefined {
+  const n = fields[key];
+  if (n === undefined) return undefined;
+  if (typeof n !== 'number' || !Number.isSafeInteger(n)) {
+    throw new BoardAccessError('INVALID_INPUT', `${key} 须为整数。`);
+  }
+  return n;
+}
+
+const board: Parameter = ['boardId', 'string', 'inspectBoard 返回的当前 PCB UUID', true];
+const paging: Parameter[] = [
+  ['offset', 'number', '从 0 开始的偏移'], ['limit', 'number', '每页 1 至 100 条']
+];
+const job: Parameter[] = [['jobId', 'string', '本次扩展激活期间创建的作业 ID', true]];
+
+export function registerBridge(api: EDA) {
+  const host = createHost(api);
+  const routing = createRouting(api);
+  const names: string[] = [];
+  function register(name: string, description: string, params: Parameter[], exampleArgs: string,
+                    call: (fields: Fields) => unknown) {
+    const keys = params.map(([key]) => key);
+    const example = `return await external.chatElectra.${name}(${exampleArgs});`;
+    api.sys_ExternalApi.register('chatElectra', name, async (input?: unknown) => {
+      try {
+        const fields = readFields(input, keys);
+        for (const [key, type, , required] of params) {
+          if (type === 'string' && (required || fields[key] !== undefined)) requiredText(fields, key);
+        }
+        return await call(fields);
+      } catch (error) {
+        // Some CLI/MCP versions serialize only Error.message across sandbox boundaries.
+        if (error instanceof BoardAccessError) throw new Error(`[${error.code}] ${error.message}`);
+        throw error;
+      }
+    }, {
+      title: name, description,
+      params: params.map(([key, type, desc, required = false]) => ({ name: key, type, description: desc, required })),
+      returns: { type: 'object', description: 'JSON 结果。布线结果核对 state、copyId 和 verified。' },
+      example
+    });
+    names.push(name);
+  }
+  try {
+    register('bridgeInfo', '查询版本、坐标单位与可用工具；无需打开工程。', [], '', () => ({
+      name: 'ChatElectra', version: manifest.version, protocolVersion: 1, namespace: 'chatElectra',
+      hostVersion: api.sys_Environment.getEditorCurrentVersion(), unit: 'mil', tools: [...names]
+    }));
+    register('inspectBoard', '读取当前活动 PCB 概况、铜层、一页器件与网络。后续分页传 boardId。',
+      [['boardId', 'string', '续页时绑定先前读取的 PCB UUID'], ...paging], '{limit: 20}', fields =>
+        host.inspectBoard({ expectedBoardId: optionalText(fields, 'boardId'), offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit') }));
+    register('inspectSelection', '读取目标板上人工选中的图元。', [board, ...paging], '__CLI__.args', fields =>
+      host.inspectSelection(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit') }));
+    register('inspectNet', '按网络读取图元和飞线，两种游标独立。飞线数不能证明连通或 DRC 通过。',
+      [board, ['net', 'string', '宿主的精确网络名', true], paging[1],
+        ['cursor', 'string', 'geometry.nextCursor'], ['ratlineCursor', 'string', 'ratlines.nextCursor']],
+      '__CLI__.args', fields => inspectNet(api, {
+        boardId: requiredText(fields, 'boardId'), net: requiredText(fields, 'net'),
+        limit: numberField(fields, 'limit'), cursor: optionalText(fields, 'cursor'), ratlineCursor: optionalText(fields, 'ratlineCursor')
+      }));
+    register('locateObject', '将目标 PCB 视口定位到图元，保留现有选区。',
+      [board, ['id', 'string', '图元 ID', true]], '__CLI__.args', fields =>
+        host.locateObject(requiredText(fields, 'id'), requiredText(fields, 'boardId')));
+    register('runDrc', '运行宿主完整 DRC。续页传上次 checkedAt 到 expectedCheckedAt，读取同一份报告。',
+      [board, ...paging, ['expectedCheckedAt', 'number', '上次报告时间戳，翻页时必填']], '__CLI__.args', fields =>
+        host.runDrc(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit'), expectedCheckedAt: numberField(fields, 'expectedCheckedAt') }));
+    register('routeCopy', '在工程内新增 PCB 副本，并在副本路由指定网络。相同 requestId 可查询或重取结果。',
+      [board, ['nets', 'string[]', '非空、无重复的目标网络', true], ['requestId', 'string', '由调用者生成并保留的幂等键', true]],
+      '__CLI__.args', routing.routeCopy);
+    register('routeStatus', '读取本会话已知作业状态，completed 后仍需独立回验。', job, '__CLI__.args', routing.routeStatus);
+    register('cancelRoute', '请求取消本会话已知作业，保留 PCB 副本。', job, '__CLI__.args', routing.cancelRoute);
+  } catch (error) {
+    for (const name of names) api.sys_ExternalApi.unregister('chatElectra', name);
+    throw error;
+  }
+  return names;
+}
+
+let installed: string[] | undefined;
+export function activate() {
+  installed ??= registerBridge(eda);
+}
+
+export function showStatus() {
+  activate();
+  eda.sys_Dialog.showInformationMessage(
+    `ChatElectra ${manifest.version} · ${installed!.length} 个工程接口\n\n从 Codex 或 Claude Code 使用嘉立创官方 MCP 连接本编辑器。\n命名空间：external.chatElectra`,
+    'ChatElectra 桥接状态'
+  );
+}
