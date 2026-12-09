@@ -3,6 +3,7 @@ import { BoardAccessError } from './board-context';
 import { captureBoard } from './capture';
 import { createHost } from './host';
 import { inspectNet } from './net';
+import { diagnoseConnection, inspectRegion } from './region';
 import { createRouting } from './routing';
 
 type Fields = Record<string, unknown>;
@@ -36,6 +37,15 @@ function numberField(fields: Fields, key: string): number | undefined {
     throw new BoardAccessError('INVALID_INPUT', `${key} 须为整数。`);
   }
   return n;
+}
+
+function milField(fields: Fields, key: string): number | undefined {
+  const value = fields[key];
+  if (value === undefined) return undefined;
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    throw new BoardAccessError('INVALID_INPUT', key + ' 须为有限 mil 数值。');
+  }
+  return value;
 }
 
 const board: Parameter = ['boardId', 'string', 'inspectBoard 返回的当前 PCB UUID', true];
@@ -87,6 +97,22 @@ export function registerBridge(api: EDA) {
         ['cursor', 'string', 'geometry.nextCursor'], ['ratlineCursor', 'string', 'ratlines.nextCursor']],
       '__CLI__.args', fields => inspectNet(api, {
         boardId: requiredText(fields, 'boardId'), net: requiredText(fields, 'net'),
+        limit: numberField(fields, 'limit'), cursor: optionalText(fields, 'cursor'), ratlineCursor: optionalText(fields, 'ratlineCursor')
+      }));
+    register('inspectRegion', '读取区域内一页原生图元与几何。用返回的游标和相同查询翻页。',
+      [board, ['bbox', 'object', 'mil 坐标 {left,bottom,right,top}', true], ['layers', 'number[]', '图层 ID'],
+        paging[1], ['cursor', 'string', '上一页的 nextCursor']], '__CLI__.args', fields => inspectRegion(api, {
+        boardId: requiredText(fields, 'boardId'), bbox: fields.bbox, layers: fields.layers,
+        limit: numberField(fields, 'limit'), cursor: optionalText(fields, 'cursor')
+      }));
+    register('diagnoseConnection', '检查一根飞线的直连候选及当前页可测异网铜的间距；返回证据、未建模对象与游标。',
+      [board, ['net', 'string', '精确网络名', true], ['layer', 'number', '待检查的铜层 ID'],
+        ['widthMil', 'number', '候选线宽'], ['clearanceMil', 'number', '待检间距'],
+        ['marginMil', 'number', '额外检查范围'], paging[1], ['cursor', 'string', '同一根飞线的 probe.nextCursor'],
+        ['ratlineCursor', 'string', '换下一根飞线时使用 nextRatlineCursor，并清空 cursor']],
+      '__CLI__.args', fields => diagnoseConnection(api, {
+        boardId: requiredText(fields, 'boardId'), net: requiredText(fields, 'net'), layer: numberField(fields, 'layer'),
+        widthMil: milField(fields, 'widthMil'), clearanceMil: milField(fields, 'clearanceMil'), marginMil: milField(fields, 'marginMil'),
         limit: numberField(fields, 'limit'), cursor: optionalText(fields, 'cursor'), ratlineCursor: optionalText(fields, 'ratlineCursor')
       }));
     register('locateObject', '将目标 PCB 视口定位到图元，保留现有选区。',
