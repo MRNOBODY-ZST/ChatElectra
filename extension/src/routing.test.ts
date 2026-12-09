@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createRouting } from './routing';
+import { createBoardWriteGate } from './board-copy';
 
 function fixture() {
   let current = 'source';
@@ -27,14 +28,16 @@ function fixture() {
       waitForDocumentReady: vi.fn(async () => true),
     },
     pcb_Document: {
+      save: vi.fn(async () => true),
       startAutoRouting: vi.fn(async () => ({ jobId: 'job-' + sequence })),
       getAutoJobStatus: vi.fn(async (jobId: string) => ({ jobId, state: nativeState, progress: 20 })),
       cancelAutoJob: vi.fn(async () => { nativeState = 'canceled'; return true; }),
     },
   };
   const input = { boardId: 'source', nets: ['UART', 'GPIO'], requestId: 'r1' };
+  const gate = createBoardWriteGate();
   return {
-    api, input, routing: createRouting(api as unknown as EDA),
+    api, input, gate, routing: createRouting(api as unknown as EDA, gate),
     focus: (uuid: string) => { current = uuid; },
     changeState: (state: string) => { nativeState = state; },
   };
@@ -128,6 +131,73 @@ describe('copy-scoped routing', () => {
     expect(result).toMatchObject({ state: 'unknown', copyId: 'copy-1', error: { message: 'response lost' } });
     expect(await routing.routeCopy(input)).toEqual(result);
     await expect(routing.routeCopy({ ...input, requestId: 'r2' })).rejects.toMatchObject({ code: 'ROUTER_BUSY' });
+    expect(api.pcb_Document.startAutoRouting).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['DOCUMENT_NOT_ACTIVE', 'INVALID_PARAM'])('releases the write lease for typed preflight rejection %s', async code => {
+    const { api, input, routing, focus, gate } = fixture();
+    api.pcb_Document.startAutoRouting.mockRejectedValueOnce({ code, message: 'validation stopped startup' });
+    const result = await routing.routeCopy(input);
+    expect(result).toMatchObject({ state: 'failed', copyId: 'copy-1', error: { code } });
+    expect(await routing.routeCopy(input)).toEqual(result);
+    const release = gate.acquire('placement');
+    release();
+    focus('source');
+    await expect(routing.routeCopy({ ...input, requestId: 'r2' })).resolves.toMatchObject({ state: 'submitted' });
+    expect(api.pcb_Document.startAutoRouting).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not infer preflight rejection from a transport error message', async () => {
+    const { api, input, routing, gate } = fixture();
+    api.pcb_Document.startAutoRouting.mockRejectedValueOnce(new Error('DOCUMENT_NOT_ACTIVE?'));
+    await expect(routing.routeCopy(input)).resolves.toMatchObject({ state: 'unknown' });
+    expect(() => gate.acquire('placement')).toThrow();
+  });
+
+  it('saves a completed job on its verified copy once, returns its receipt after switching tabs', async () => {
+    const { api, input, routing, changeState, focus, gate } = fixture();
+    const job = { jobId: 'job-1' };
+    await expect(routing.saveRouteCopy(job)).rejects.toMatchObject({ code: 'UNKNOWN_JOB' });
+    await routing.routeCopy(input);
+    await expect(routing.saveRouteCopy(job)).rejects.toMatchObject({ code: 'ROUTE_NOT_COMPLETED' });
+    changeState('completed');
+    focus('source');
+    await expect(routing.saveRouteCopy(job)).rejects.toMatchObject({ code: 'BOARD_CHANGED' });
+    expect(api.pcb_Document.save).not.toHaveBeenCalled();
+    focus('copy-1');
+    const release = gate.acquire('other write');
+    await expect(routing.saveRouteCopy(job)).rejects.toMatchObject({ code: 'BOARD_WRITE_BUSY' });
+    release();
+    const [first, retry] = await Promise.all([routing.saveRouteCopy(job), routing.saveRouteCopy(job)]);
+    expect(first).toMatchObject({ state: 'completed', copyId: 'copy-1', saved: true, verified: false });
+    expect(retry).toEqual(first);
+    focus('source');
+    expect(await routing.saveRouteCopy(job)).toEqual(first);
+    expect(await routing.routeCopy(input)).toEqual(first);
+    expect(api.pcb_Document.save).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['canceled','failed','unknown'])('refuses to save a %s route', async state => {
+    const { api, input, routing, changeState } = fixture();
+    await routing.routeCopy(input);
+    changeState(state);
+    await expect(routing.saveRouteCopy({ jobId: 'job-1' })).rejects.toMatchObject({ code: 'ROUTE_NOT_COMPLETED' });
+    expect(api.pcb_Document.save).not.toHaveBeenCalled();
+  });
+
+  it('can retry saving a completed job after the host refuses or focus switches during save', async () => {
+    const { api, input, routing, changeState, focus } = fixture();
+    const job = { jobId: 'job-1' };
+    await routing.routeCopy(input);
+    changeState('completed');
+    api.pcb_Document.save.mockResolvedValueOnce(false);
+    await expect(routing.saveRouteCopy(job)).rejects.toMatchObject({ code: 'COPY_SAVE_FAILED' });
+    api.pcb_Document.save.mockImplementationOnce(async () => { focus('source'); return true; });
+    await expect(routing.saveRouteCopy(job)).rejects.toMatchObject({ code: 'BOARD_CHANGED' });
+    expect(await routing.routeStatus(job)).toMatchObject({ saved: false, state: 'completed' });
+    focus('copy-1');
+    await expect(routing.saveRouteCopy(job)).resolves.toMatchObject({ saved: true, state: 'completed' });
+    expect(api.pcb_Document.save).toHaveBeenCalledTimes(3);
     expect(api.pcb_Document.startAutoRouting).toHaveBeenCalledTimes(1);
   });
 

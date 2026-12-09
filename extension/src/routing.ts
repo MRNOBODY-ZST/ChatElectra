@@ -15,6 +15,7 @@ interface RouteResult {
   partial?: boolean;
   error?: { code: string; message: string };
   cancellation?: 'requested' | 'unconfirmed' | 'declined';
+  saved: boolean;
   verified: false;
 }
 
@@ -25,6 +26,7 @@ interface Entry {
   copy?: IDMT_EditorDocumentItem;
   // Prevent two callers from canceling the same job, even while the first awaits the host.
   cancel?: Promise<void>;
+  save?: Promise<void>;
 }
 
 function inputFields(input: unknown, keys: string[]): Record<string, unknown> {
@@ -97,14 +99,16 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
       jobs.set(job.jobId, entry);
       result.state = 'submitted';
     } catch (error) {
-      // An exception AFTER dispatch leaves the outcome unknown. Keep the copy and block
-      // another submission. There is no reliable way to cancel an unacknowledged job.
-      result.state = submitting ? 'unknown' : 'failed';
+      // The SDK explicitly throws these typed validation errors before a job
+      // starts. A missing handle or a transport failure may hide a running job.
+      const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
+      const rejected = submitting && (code === 'DOCUMENT_NOT_ACTIVE' || code === 'INVALID_PARAM');
+      result.state = submitting && !rejected ? 'unknown' : 'failed';
       result.error = {
-        code: error instanceof BoardAccessError ? error.code : 'ROUTE_HOST_ERROR',
-        message: error instanceof Error ? error.message : String(error),
+        code: rejected ? code : error instanceof BoardAccessError ? error.code : 'ROUTE_HOST_ERROR',
+        message: error && typeof error === 'object' && 'message' in error ? String(error.message) : String(error),
       };
-      if (!submitting) { active = undefined; entry.release(); }
+      if (result.state === 'failed') { active = undefined; entry.release(); }
     }
   }
 
@@ -151,7 +155,7 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
     }
     const entry: Entry = {
       release: gate.acquire('routeCopy ' + input.requestId),
-      result: { requestId: input.requestId, sourceBoardId: input.boardId, nets: input.nets, options: input.options, state: 'preparing', verified: false },
+      result: { requestId: input.requestId, sourceBoardId: input.boardId, nets: input.nets, options: input.options, state: 'preparing', saved: false, verified: false },
     };
     requests.set(input.requestId, entry);
     active = entry;
@@ -163,6 +167,31 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
   async function routeStatus(params: unknown) {
     const entry = knownJob(params);
     await refresh(entry);
+    return snapshot(entry);
+  }
+
+  async function save(entry: Entry) {
+    await refresh(entry);
+    if (entry.result.state !== 'completed' || !entry.copy) {
+      throw new BoardAccessError('ROUTE_NOT_COMPLETED', '只有已完成的布线作业可以保存副本。');
+    }
+    const release = gate.acquire('saveRouteCopy ' + entry.result.jobId);
+    try {
+      await verifyFocus(api, entry.copy);
+      if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '宿主未确认保存布线副本。');
+      await verifyFocus(api, entry.copy);
+      entry.result.saved = true;
+    } finally {
+      release();
+    }
+  }
+
+  async function saveRouteCopy(params: unknown) {
+    const entry = knownJob(params);
+    if (!entry.result.saved) {
+      entry.save ??= save(entry).finally(() => { entry.save = undefined; });
+      await entry.save;
+    }
     return snapshot(entry);
   }
 
@@ -183,5 +212,5 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
     return snapshot(entry);
   }
 
-  return { routeCopy, routeStatus, cancelRoute };
+  return { routeCopy, routeStatus, saveRouteCopy, cancelRoute };
 }
