@@ -6,6 +6,9 @@ function fixture() {
   let sequence = 0;
   let nativeState = 'running';
   const api = {
+    sys_FileManager: { getDocumentSource: vi.fn(async () =>
+      '{"type":"DOCHEAD"}||{"docType":"PCB","uuid":"' + current + '"}|\n' +
+      '{"type":"LINE","id":"locked","ticket":' + (current === 'source' ? 1 : 2) + '}||{"x":10,"locked":true}') },
     dmt_SelectControl: { getCurrentDocumentInfo: vi.fn(async () => ({
       uuid: current, tabId: 'tab-' + current, documentType: 3, parentProjectUuid: 'project',
     })) },
@@ -101,6 +104,29 @@ describe('copy-scoped routing', () => {
     expect(await routing.routeCopy(input)).toEqual(result);
     await expect(routing.routeCopy({ ...input, requestId: 'r2' })).rejects.toMatchObject({ code: 'ROUTER_BUSY' });
     expect(api.pcb_Document.startAutoRouting).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses a saved copy that lost a same-ID unsaved edit, despite matching nets and record counts', async () => {
+    const { api, input, routing } = fixture();
+    api.sys_FileManager.getDocumentSource.mockResolvedValueOnce(
+      '{"type":"DOCHEAD"}||{"docType":"PCB"}|\n{"type":"LINE","id":"locked","ticket":3}||{"x":20,"locked":true}|\n'
+    );
+    await expect(routing.routeCopy(input)).resolves.toMatchObject({
+      state: 'failed', copyId: 'copy-1', error: { code: 'COPY_DIFFERS' },
+    });
+    expect(api.pcb_Document.startAutoRouting).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['0-DRC', true, 'submitted'], ['0-BOARDSHAPE', false, 'failed'], ['other', true, 'failed'],
+  ] as const)('compares display defaults narrowly (%s, %s)', async (name, display, state) => {
+    const { api, input, routing } = fixture();
+    const head = JSON.stringify({ type: 'PRIMITIVE', id: JSON.stringify(['PRIMITIVE', name, 0]) });
+    const base = '{"type":"DOCHEAD"}||{"docType":"PCB"}|\n' + head + '||';
+    api.sys_FileManager.getDocumentSource
+      .mockResolvedValueOnce(base + JSON.stringify({ display, color: '#123456' }))
+      .mockResolvedValueOnce(base + JSON.stringify({ color: '#123456' }));
+    expect((await routing.routeCopy(input)).state).toBe(state);
   });
 
   it('only cancels owned jobs when the copy is active and returns the actual native state', async () => {

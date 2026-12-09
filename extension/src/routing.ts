@@ -58,11 +58,58 @@ function isTerminal(state: RouteResult['state']) {
   return state === 'completed' || state === 'failed' || state === 'canceled';
 }
 
+// 4.1.128 serializes the default overlay visibility explicitly on the source
+// canvas and implicitly on some copies. Only these editor display records use
+// that equivalence. A disabled overlay or a change to any copper still differs.
+const overlayIds = new Set(['0-DRC', '0-PROHIBITEDREGION', '0-BOARDSHAPE', '0-PARTITION']
+  .map(name => JSON.stringify(['PRIMITIVE', name, 0])));
+
+function comparablePayload(type: string, id: unknown, payload: string) {
+  if (type !== 'PRIMITIVE' || !overlayIds.has(typeof id === 'string' ? id : JSON.stringify(id))) return payload;
+  const overlay = JSON.parse(payload);
+  if (overlay.display === true) delete overlay.display;
+  return JSON.stringify(overlay);
+}
+
 export function createRouting(api: EDA) {
   // Request and job IDs belong to this extension activation in this editor session.
   const requests = new Map<string, Entry>();
   const jobs = new Map<string, Entry>();
   let active: Entry | undefined;
+
+  // The host exports the current canvas here, but copyPcb uses the *saved*
+  // document. Compare native records locally before any routing job, including
+  // unrecognized record types. Ignore only the per-export DOCHEAD and tickets.
+  async function canvasRecords(): Promise<Map<string, string>> {
+    const text = await api.sys_FileManager.getDocumentSource();
+    if (!text) throw new BoardAccessError('COPY_UNVERIFIABLE', '无法读取当前 PCB 的原生内容。');
+    const records = new Map<string, string>();
+    let pcbHeader = false;
+    for (const line of text.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      const split = line.indexOf('||');
+      if (split < 0) throw new BoardAccessError('COPY_UNVERIFIABLE', '当前 PCB 的记录格式不受支持。');
+      const header = JSON.parse(line.slice(0, split));
+      // The final record in a 4.1.128 canvas export omits the trailing delimiter.
+      const payload = line.slice(split + 2, line.endsWith('|') ? -1 : undefined);
+      if (header.type === 'DOCHEAD') {
+        if (pcbHeader || JSON.parse(payload).docType !== 'PCB') {
+          throw new BoardAccessError('COPY_UNVERIFIABLE', 'PCB 文档头无效。');
+        }
+        pcbHeader = true;
+        continue;
+      }
+      if (typeof header.type !== 'string' || header.id === undefined) {
+        throw new BoardAccessError('COPY_UNVERIFIABLE', 'PCB 记录缺少可匹配的身份。');
+      }
+      const { ticket: _ticket, ...identity } = header;
+      const key = JSON.stringify(identity, Object.keys(identity).sort());
+      if (records.has(key)) throw new BoardAccessError('COPY_UNVERIFIABLE', 'PCB 记录标识重复。');
+      records.set(key, comparablePayload(header.type, header.id, payload));
+    }
+    if (!pcbHeader || !records.size) throw new BoardAccessError('COPY_UNVERIFIABLE', 'PCB 快照不完整。');
+    return records;
+  }
 
   async function checkNets(names: string[]) {
     const present = new Set(await api.pcb_Net.getAllNetsName());
@@ -77,6 +124,7 @@ export function createRouting(api: EDA) {
       const source = await activeBoard(api, input.boardId);
       if (!source.parentProjectUuid) throw new BoardAccessError('NO_PROJECT', '源 PCB 缺少工程标识。');
       await checkNets(input.nets);
+      const sourceRecords = await canvasRecords();
       await verifyFocus(api, source);
       const copyId = await api.dmt_Pcb.copyPcb(source.uuid);
       if (!copyId || copyId === source.uuid) throw new BoardAccessError('COPY_FAILED', '未获得独立的 PCB 副本标识。');
@@ -104,6 +152,14 @@ export function createRouting(api: EDA) {
       }
       entry.copy = copy;
       await checkNets(input.nets);
+      const copyRecords = await canvasRecords();
+      let matches = sourceRecords.size === copyRecords.size;
+      for (const [id, value] of sourceRecords) {
+        if (copyRecords.get(id) !== value) { matches = false; break; }
+      }
+      if (!matches) {
+        throw new BoardAccessError('COPY_DIFFERS', '副本内容与源画布不一致。请核对并保存源 PCB，再以新 requestId 尝试。');
+      }
       await verifyFocus(api, copy);
       submitting = true;
       const job = await api.pcb_Document.startAutoRouting({
