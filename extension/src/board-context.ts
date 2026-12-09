@@ -1,0 +1,26 @@
+export class BoardAccessError extends Error {
+  constructor(public readonly code: string, message: string) {
+    super(message);
+    this.name = 'BoardAccessError';
+  }
+}
+
+export async function activeBoard(api: EDA, expectedBoardId?: string) {
+  const doc = await api.dmt_SelectControl.getCurrentDocumentInfo();
+  // EDMT_EditorDocumentType.PCB is wire value 3. The editor SDK declares
+  // ambient enums, but a CLI or iframe need not have a runtime enum binding.
+  if (!doc?.uuid || !doc.tabId || doc.documentType !== 3) {
+    throw new BoardAccessError('NO_ACTIVE_PCB', '请打开 PCB 编辑页并将焦点切到目标 PCB。');
+  }
+  if (expectedBoardId !== undefined && doc.uuid !== expectedBoardId) {
+    throw new BoardAccessError('BOARD_CHANGED', '当前 PCB 与请求的工程不一致，请重新读取目标板。');
+  }
+  return doc;
+}
+
+export async function verifyFocus(api: EDA, original: IDMT_EditorDocumentItem) {
+  const current = await activeBoard(api, original.uuid);
+  if (current.parentProjectUuid !== original.parentProjectUuid || current.tabId !== original.tabId) {
+    throw new BoardAccessError('BOARD_CHANGED', 'PCB 标签页或所属工程已变更，请重试。');
+  }
+}
