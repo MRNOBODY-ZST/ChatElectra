@@ -28,7 +28,8 @@ describe('external.chatElectra contract', () => {
     registerBridge(api);
     await expect(functions.get('inspectBoard')!({ expectedBoardId: 'x' })).rejects.toThrow('INVALID_INPUT');
     await expect(functions.get('inspectBoard')!({ limit: '2' })).rejects.toThrow('INVALID_INPUT');
-    for (const name of ['inspectSelection', 'inspectNet', 'runDrc', 'locateObject', 'routeCopy']) {
+    for (const name of ['inspectSelection', 'inspectNet', 'inspectRegion', 'inspectNetRules', 'diagnoseConnection',
+      'captureBoard', 'runDrc', 'locateObject', 'routeCopy', 'routePathCopy', 'previewPlacement', 'applyPlacementCopy']) {
       await expect(functions.get(name)!({})).rejects.toThrow('boardId');
     }
   });

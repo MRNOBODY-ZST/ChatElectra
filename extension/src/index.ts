@@ -5,6 +5,7 @@ import { captureBoard } from './capture';
 import { createHost } from './host';
 import { inspectNet } from './net';
 import { inspectNetRules } from './net-rules';
+import { createPlacement } from './placement';
 import { diagnoseConnection, inspectRegion } from './region';
 import { createRoutePath } from './route-path';
 import { createRouting } from './routing';
@@ -61,6 +62,7 @@ export function registerBridge(api: EDA) {
   const host = createHost(api);
   const gate = createBoardWriteGate();
   const routePathCopy = createRoutePath(api, gate);
+  const placement = createPlacement(api, gate);
   const routing = createRouting(api, gate);
   const names: string[] = [];
   function register(name: string, description: string, params: Parameter[], exampleArgs: string,
@@ -82,7 +84,7 @@ export function registerBridge(api: EDA) {
     }, {
       title: name, description,
       params: params.map(([key, type, desc, required = false]) => ({ name: key, type, description: desc, required })),
-      returns: { type: 'object', description: 'JSON 结果。布线结果核对 state、copyId 和 verified。' },
+      returns: { type: 'object', description: 'JSON 工程结果。写操作检查 state、返回的副本标识和回读字段。' },
       example
     });
     names.push(name);
@@ -132,6 +134,12 @@ export function registerBridge(api: EDA) {
     register('runDrc', '运行宿主完整 DRC。续页传上次 checkedAt 到 expectedCheckedAt，读取同一份报告。',
       [board, ...paging, ['expectedCheckedAt', 'number', '上次报告时间戳，翻页时必填']], '__CLI__.args', fields =>
         host.runDrc(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit'), expectedCheckedAt: numberField(fields, 'expectedCheckedAt') }));
+    register('previewPlacement', '按未锁定器件 ID 预览位移和旋转，记录源板快照。返回 previewId 和原/目标姿态。',
+      [board, ['moves', 'object[]', '1 至 100 个 {id,x,y,rotation?}，绝对 mil 坐标与角度', true]],
+      '__CLI__.args', placement.previewPlacement);
+    register('applyPlacementCopy', '将仍匹配源板的布局预览应用到独立 PCB 副本，核验位姿与保护记录并保存副本。',
+      [board, ['previewId', 'string', 'previewPlacement 返回的预览 ID', true], ['requestId', 'string', '重试时复用的幂等键', true]],
+      '__CLI__.args', placement.applyPlacementCopy);
     register('routeCopy', '在工程内新增 PCB 副本，并在副本路由指定网络。相同 requestId 可查询或重取结果。',
       [board, ['nets', 'string[]', '非空、无重复的目标网络', true], ['requestId', 'string', '由调用者生成并保留的幂等键', true],
         ['layers', 'number[]', '可用且未锁定的信号层 ID'], ['cornerDegrees', 'number', '45 或 90'],
