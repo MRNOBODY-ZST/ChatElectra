@@ -1,5 +1,6 @@
 import manifest from '../extension.json';
 import { BoardAccessError } from './board-context';
+import { captureBoard } from './capture';
 import { createHost } from './host';
 import { inspectNet } from './net';
 import { createRouting } from './routing';
@@ -91,6 +92,9 @@ export function registerBridge(api: EDA) {
     register('locateObject', '将目标 PCB 视口定位到图元，保留现有选区。',
       [board, ['id', 'string', '图元 ID', true]], '__CLI__.args', fields =>
         host.locateObject(requiredText(fields, 'id'), requiredText(fields, 'boardId')));
+    register('captureBoard', '截取指定 PCB 的当前渲染视口。传 region 会缩放视口，返回原始图像的 MIME、字节数与 Base64。',
+      [board, ['region', 'object', '可选 mil 范围 {left,bottom,right,top}，坐标按 PCB 工程坐标系']],
+      '__CLI__.args', fields => captureBoard(api, requiredText(fields, 'boardId'), fields.region));
     register('runDrc', '运行宿主完整 DRC。续页传上次 checkedAt 到 expectedCheckedAt，读取同一份报告。',
       [board, ...paging, ['expectedCheckedAt', 'number', '上次报告时间戳，翻页时必填']], '__CLI__.args', fields =>
         host.runDrc(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit'), expectedCheckedAt: numberField(fields, 'expectedCheckedAt') }));
