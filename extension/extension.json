@@ -1,0 +1,18 @@
+{
+  "name": "chatelectra-bridge",
+  "uuid": "fa11063fef3a46ff9bd994b4f716c57d",
+  "displayName": "ChatElectra 工程桥接",
+  "description": "为外部 AI 工具提供板级查询、定位、DRC 与副本布线接口。",
+  "version": "0.1.0",
+  "publisher": "ChatElectra",
+  "engines": { "eda": ">=4.1.128 <5" },
+  "repository": { "type": "github", "url": "https://github.com/MRNOBODY-ZST/ChatElectra" },
+  "categories": "Other",
+  "keywords": ["PCB", "MCP"],
+  "activationEvents": { "onStartupFinished": true },
+  "entry": "./dist/index",
+  "headerMenus": {
+    "home": [{ "id": "ceHome", "title": "ChatElectra", "menuItems": [{ "id": "ceHomeStatus", "title": "桥接状态", "registerFn": "showStatus" }] }],
+    "pcb": [{ "id": "cePcb", "title": "ChatElectra", "menuItems": [{ "id": "cePcbStatus", "title": "桥接状态", "registerFn": "showStatus" }] }]
+  }
+}
