@@ -35,19 +35,21 @@ function pathArgs(fields: Record<string, unknown>): PathArgs {
   return { boardId, requestId, net, layer, widthMil, points: path };
 }
 
-type Copper = { start: Point; end: Point };
+type Copper = { start: Point; end: Point; widthMil: number };
 // The editor can split or merge collinear copper at intersections. Project real
 // matching copper onto the requested segment and check coverage including gaps.
-function covered(start: Point, end: Point, copper: Copper[]): boolean {
+function covered({ start, end, widthMil }: Copper, copper: Copper[]): boolean {
   const length = Math.hypot(end.x - start.x, end.y - start.y);
   const dx = (end.x - start.x) / length, dy = (end.y - start.y) / length;
   const distance = (p: Point) => (p.x - start.x) * dy - (p.y - start.y) * dx;
   const offset = (p: Point) => (p.x - start.x) * dx + (p.y - start.y) * dy;
   const intervals: { first: number; last: number }[] = [];
   for (const line of copper) {
+    if (Math.abs(line.widthMil - widthMil) > toleranceMil) continue;
     if (!(Math.abs(distance(line.start)) <= toleranceMil && Math.abs(distance(line.end)) <= toleranceMil)) continue;
     const a = offset(line.start), b = offset(line.end);
-    intervals.push({ first: Math.min(a, b), last: Math.max(a, b) });
+    const first = Math.min(a, b), last = Math.max(a, b);
+    if (last >= -toleranceMil && first <= length + toleranceMil) intervals.push({ first, last });
   }
   intervals.sort((a, b) => a.first - b.first);
   let endpoint = 0;
@@ -61,21 +63,46 @@ function covered(start: Point, end: Point, copper: Copper[]): boolean {
 
 // Adding copper can split or merge unlocked LINE records on the target net.
 // Every other native record, including locked target copper, stays protected.
+function targetLine(key: string, value: string, args: PathArgs): Copper | undefined {
+  if (JSON.parse(key).type !== 'LINE') return;
+  const line = JSON.parse(value);
+  if (!line || line.netName !== args.net || line.layerId !== args.layer || line.locked !== false ||
+      ![line.startX, line.startY, line.endX, line.endY, line.width].every(Number.isFinite) ||
+      line.width <= 0 || (line.startX === line.endX && line.startY === line.endY)) return;
+  return { start: { x: line.startX, y: line.startY }, end: { x: line.endX, y: line.endY }, widthMil: line.width };
+}
+
 function onlyTargetLinesDiffer(before: CanvasRecords, after: CanvasRecords, args: PathArgs) {
-  function permitted(key: string, value: string | undefined) {
-    if (value === undefined) return true;
-    if (JSON.parse(key).type !== 'LINE') return false;
-    const line = JSON.parse(value);
-    return line.netName === args.net && line.layerId === args.layer && line.locked === false;
-  }
+  const removed: Copper[] = [], added: Copper[] = [];
   for (const [key, value] of before) {
-    const next = after.get(key);
-    if (next !== value && !(permitted(key, value) && permitted(key, next))) return false;
+    if (after.get(key) === value) continue;
+    const line = targetLine(key, value, args);
+    if (!line) return false;
+    removed.push(line);
   }
   for (const [key, value] of after) {
-    if (!before.has(key) && !permitted(key, value)) return false;
+    if (before.get(key) === value) continue;
+    const line = targetLine(key, value, args);
+    if (!line) return false;
+    added.push(line);
   }
-  return true;
+  // Equal copper sets may have different IDs, segmentation and orientation.
+  // Check both inclusions. Usually the small changed set is sufficient. An
+  // unchanged overlapping trace can also supply coverage (e.g. deduplication);
+  // parse shared target geometry only when one of the inclusions needs it.
+  const requested = args.points.slice(1).map((end, i) => ({ start: args.points[i], end, widthMil: args.widthMil }));
+  const allowed = [...removed, ...requested];
+  const missingBefore = removed.filter(line => !covered(line, added));
+  const extraAfter = added.filter(line => !covered(line, allowed));
+  if (!missingBefore.length && !extraAfter.length) return true;
+  const shared: Copper[] = [];
+  for (const [key, value] of before) {
+    if (after.get(key) !== value) continue;
+    const line = targetLine(key, value, args);
+    if (line) shared.push(line);
+  }
+  const finalCopper = [...added, ...shared], expectedCopper = [...allowed, ...shared];
+  return missingBefore.every(line => covered(line, finalCopper)) && extraAfter.every(line => covered(line, expectedCopper));
 }
 
 export function createRoutePath(api: EDA, gate: BoardWriteGate) {
@@ -107,16 +134,16 @@ export function createRoutePath(api: EDA, gate: BoardWriteGate) {
         .filter(line => line.getState_Net() === net && line.getState_Layer() === layer &&
           Math.abs(line.getState_LineWidth() - widthMil) <= toleranceMil)
         .map(line => ({ start: { x: line.getState_StartX(), y: line.getState_StartY() },
-          end: { x: line.getState_EndX(), y: line.getState_EndY() } }));
+          end: { x: line.getState_EndX(), y: line.getState_EndY() }, widthMil: line.getState_LineWidth() }));
       await verifyFocus(api, copy);
-      if (!result.segments.every(s => covered(s.start, s.end, copper))) {
+      if (!result.segments.every(s => covered({ ...s, widthMil }, copper))) {
         throw new BoardAccessError('PATH_READBACK_MISMATCH', '回读铜线未覆盖全部指定路径、图层和线宽。');
       }
       result.geometryVerified = true;
       const after = await canvasRecords(api);
       await verifyFocus(api, copy);
       if (!onlyTargetLinesDiffer(original, after, args)) {
-        throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '回读发现锁定铜、非目标图元或其他工程记录变化。副本保留供核查。');
+        throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '回读发现受保护记录变化、原有铜线缺失或出现指定路径以外的铜线。副本保留供核查。');
       }
       result.protectedRecordsVerified = true;
       if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '铜线回读已通过，但副本保存未获确认。');

@@ -7,6 +7,14 @@ function line(a: number, b: number, width = 8, net = 'SIG', layer = 1) {
     getState_EndX: () => b, getState_EndY: () => 0, getState_LineWidth: () => width,
     getState_Net: () => net, getState_Layer: () => layer };
 }
+const baseCanvas = '{"type":"DOCHEAD"}||{"docType":"PCB"}|\n{"type":"META","id":"a"}||{}|';
+function trace(id: string, a: number, b: number, y = 0, width = 8) {
+  return JSON.stringify({ type: 'LINE', id }) + '||' + JSON.stringify({
+    partitionId: '', groupId: 0, netName: 'SIG', layerId: 1, startX: a, startY: y,
+    endX: b, endY: y, width, locked: false, zIndex: -1
+  }) + '|';
+}
+
 function fixture() {
   let focused = 'board';
   const doc = () => ({ uuid: focused, documentType: 3, tabId: focused + '-tab', parentProjectUuid: 'project' });
@@ -83,5 +91,39 @@ describe('routePathCopy', () => {
     expect(await route(args)).toMatchObject({ state: 'partial', saved: false, geometryVerified: true,
       protectedRecordsVerified: false, error: { code: 'PROTECTED_RECORD_CHANGED' } });
     expect(save).not.toHaveBeenCalled();
+  });
+  it.each([
+    { label: 'deleted remote branch', before: [trace('remote', 200, 300, 150)], after: [trace('path', 0, 100)] },
+    { label: 'extended beyond endpoint', before: [], after: [trace('path', 0, 120)] },
+    { label: 'changed remote width', before: [trace('remote', 200, 300, 150, 6)],
+      after: [trace('path', 0, 100), trace('remote', 200, 300, 150, 8)] },
+    { label: 'one mirrored branch moved to another Y', before: [trace('remote', 200, 300, -150)],
+      after: [trace('path', 0, 100), trace('remote', 200, 300, 150)] },
+    { label: 'gap in an old branch', before: [trace('remote', 200, 300, 150)], after: [
+      trace('path', 0, 100), trace('part1', 200, 249, 150), trace('part2', 250, 300, 150)] },
+  ])('rejects an out-of-scope same-net edit: $label', async ({ before, after }) => {
+    const { route, args, save, getDocumentSource } = fixture();
+    const original = [baseCanvas, ...before].join('\n');
+    getDocumentSource.mockResolvedValueOnce(original).mockResolvedValueOnce(original)
+      .mockResolvedValueOnce([baseCanvas, ...after].join('\n'));
+    expect(await route(args)).toMatchObject({ state: 'partial', saved: false, geometryVerified: true,
+      protectedRecordsVerified: false, error: { code: 'PROTECTED_RECORD_CHANGED' } });
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { label: 'merge and reverse', before: [trace('prior', -40, 0)], after: [trace('merge', 100, -40)] },
+    { label: 'split and renumber', before: [trace('old', 200, 300, 150)], after: [
+      trace('part1', 250, 200, 150), trace('part2', 300, 250, 150), trace('path', 100, 0)] },
+    { label: 'partially overlapping shared geometry', before: [trace('shared', 100, 150), trace('removed', 145, 200)],
+      after: [trace('shared', 100, 150), trace('path', 0, 110), trace('rest', 150, 200)] }
+  ])('preserves the union across native $label', async ({ before, after }) => {
+    const { route, args, save, getDocumentSource } = fixture();
+    const original = [baseCanvas, ...before].join('\n');
+    getDocumentSource.mockResolvedValueOnce(original).mockResolvedValueOnce(original)
+      .mockResolvedValueOnce([baseCanvas, ...after].join('\n'));
+    expect(await route(args)).toMatchObject({ state: 'completed', saved: true, geometryVerified: true,
+      protectedRecordsVerified: true });
+    expect(save).toHaveBeenCalledOnce();
   });
 });
