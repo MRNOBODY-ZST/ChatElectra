@@ -146,6 +146,8 @@ export function registerBridge(api: EDA) {
         ['priority', 'string', 'completion（默认）或 speed，均使用常规引擎']],
       '__CLI__.args', routing.routeCopy);
     register('routeStatus', '读取本会话已知作业状态，completed 后仍需独立回验。', job, '__CLI__.args', routing.routeStatus);
+    register('saveRouteCopy', '保存本会话已完成的原生路由副本。要求该副本仍为活动页，成功返回 saved:true。',
+      job, '__CLI__.args', routing.saveRouteCopy);
     register('routePathCopy', '在保真 PCB 副本上按有序坐标写单网单层折线，回读实际铜线覆盖。完成后可在副本另查飞线和 DRC。',
       [board, ['requestId', 'string', '重试时复用的请求 ID', true], ['net', 'string', '目标网络', true],
         ['layer', 'number', '已启用且未锁定的信号层 ID', true], ['widthMil', 'number', '线宽（mil）', true],
