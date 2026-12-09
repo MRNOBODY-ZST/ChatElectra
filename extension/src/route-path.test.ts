@@ -13,16 +13,17 @@ function fixture() {
   const create = vi.fn().mockResolvedValue(line(0, 100));
   const getAll = vi.fn().mockResolvedValue([line(50, 0), line(50, 100)]);
   const copyPcb = vi.fn().mockResolvedValue('copy');
+  const save = vi.fn().mockResolvedValue(true);
   const api = { dmt_SelectControl: { getCurrentDocumentInfo: async () => doc() },
     dmt_Project: { waitForReady: async () => true },
     dmt_Pcb: { copyPcb, getPcbInfo: async () => ({ uuid: 'copy', parentProjectUuid: 'project' }) },
     dmt_EditorControl: { openDocument: async () => { focused = 'copy'; return 'copy-tab'; }, waitForDocumentReady: async () => true },
     sys_FileManager: { getDocumentSource: async () => '{"type":"DOCHEAD"}||{"docType":"PCB"}|\n{"type":"META","id":"a"}||{}|' },
     pcb_Layer: { getAllLayers: async () => [{ type: 'SIGNAL', id: 1, layerStatus: 1, locked: false }] },
-    pcb_Net: { getNet: async () => ({ net: 'SIG' }) }, pcb_PrimitiveLine: { create, getAll } };
+    pcb_Net: { getNet: async () => ({ net: 'SIG' }) }, pcb_PrimitiveLine: { create, getAll }, pcb_Document: { save } };
   const args = { boardId: 'board', requestId: 'r', net: 'SIG', layer: 1, widthMil: 8, points: [{ x: 0, y: 0 }, { x: 100, y: 0 }] };
   const gate = createBoardWriteGate();
-  return { route: createRoutePath(api as unknown as EDA, gate), args, create, getAll, copyPcb, gate,
+  return { route: createRoutePath(api as unknown as EDA, gate), args, create, getAll, copyPcb, gate, save,
     switchTab: () => { focused = 'board'; } };
 }
 
@@ -30,7 +31,7 @@ describe('routePathCopy', () => {
   it('accepts reversed and natively split geometry and deduplicates in flight', async () => {
     const { route, args, create, copyPcb } = fixture();
     const results = await Promise.all([route(args), route(args)]);
-    expect(results[1]).toMatchObject({ copyId: 'copy', state: 'completed', geometryVerified: true, verified: false });
+    expect(results[1]).toMatchObject({ copyId: 'copy', state: 'completed', geometryVerified: true, saved: true, verified: false });
     expect(copyPcb).toHaveBeenCalledTimes(1);
     expect(create).toHaveBeenCalledExactlyOnceWith('SIG', 1, 0, 0, 100, 0, 8, false);
     expect(() => route({ ...args, widthMil: 12 })).toThrow('requestId');
@@ -64,5 +65,10 @@ describe('routePathCopy', () => {
     expect(await route({ ...args, net: 'unknown' })).toMatchObject({ state: 'failed', error: { code: 'UNKNOWN_NET' } });
     expect(await route({ ...args, layer: 3, requestId: 'r2' })).toMatchObject({ state: 'failed', error: { code: 'INVALID_ROUTE_LAYER' } });
     expect(copyPcb).not.toHaveBeenCalled();
+  });
+  it('distinguishes verified canvas geometry from a failed save', async () => {
+    const { route, args, save } = fixture();
+    save.mockResolvedValue(false);
+    expect(await route(args)).toMatchObject({ state: 'partial', saved: false, geometryVerified: true, error: { code: 'COPY_SAVE_FAILED' } });
   });
 });

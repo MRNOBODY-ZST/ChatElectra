@@ -6,7 +6,7 @@ type Point = { x: number; y: number };
 type PathArgs = { boardId: string; requestId: string; net: string; layer: TPCB_LayersOfCopper; widthMil: number; points: Point[] };
 type PathResult = {
   sourceBoardId: string; copyId?: string; requestId: string; net: string; layer: number; widthMil: number;
-  state: 'failed' | 'partial' | 'completed'; geometryVerified: boolean; verified: false;
+  state: 'failed' | 'partial' | 'completed'; geometryVerified: boolean; saved: boolean; verified: false;
   segments: { id: string; start: Point; end: Point }[];
   error?: { code: string; message: string };
 };
@@ -64,7 +64,7 @@ export function createRoutePath(api: EDA, gate: BoardWriteGate) {
   async function write(args: PathArgs): Promise<PathResult> {
     const { boardId, requestId, net, layer, widthMil, points } = args;
     const result: PathResult = { sourceBoardId: boardId, requestId, net, layer, widthMil,
-      state: 'failed', geometryVerified: false, verified: false, segments: [] };
+      state: 'failed', geometryVerified: false, saved: false, verified: false, segments: [] };
     let dispatched = false;
     try {
       const source = await activeBoard(api, boardId);
@@ -94,6 +94,9 @@ export function createRoutePath(api: EDA, gate: BoardWriteGate) {
         throw new BoardAccessError('PATH_READBACK_MISMATCH', '回读铜线未覆盖全部指定路径、图层和线宽。');
       }
       result.geometryVerified = true;
+      if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '铜线回读已通过，但副本保存未获确认。');
+      result.saved = true;
+      await verifyFocus(api, copy);
       result.state = 'completed';
     } catch (error) {
       result.state = dispatched ? 'partial' : 'failed';
