@@ -1,4 +1,4 @@
-import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
+import { activeBoard, BoardAccessError, boardBounds, verifyFocus } from './board-context';
 
 type Point = { x: number; y: number };
 type Segment = { start: Point; end: Point };
@@ -40,15 +40,6 @@ function pageLimit(value: number | undefined) {
 
 function requireText(value: unknown, name: string) {
   if (typeof value !== 'string' || !value.trim()) invalid(name + ' 须为非空字符串。');
-}
-
-function validateBounds(value: unknown): IPCB_BBox {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) invalid('bbox 需要四个有限 mil 坐标。');
-  const keys = ['left', 'right', 'bottom', 'top'] as const;
-  const box = value as IPCB_BBox;
-  if (Object.keys(value).length !== 4 || !keys.every(k => Object.hasOwn(box, k) && Number.isFinite(box[k])) ||
-      box.left >= box.right || box.bottom >= box.top) invalid('bbox 需要 left < right、bottom < top 的有限 mil 坐标。');
-  return box;
 }
 
 function validateLayers(value: unknown): number[] | undefined {
@@ -130,7 +121,7 @@ async function regionPage(api: EDA, bbox: IPCB_BBox, limit: number, cursor?: str
 export async function inspectRegion(api: EDA, query: RegionQuery) {
   requireText(query.boardId, 'boardId');
   if (query.cursor !== undefined) requireText(query.cursor, 'cursor');
-  const bbox = validateBounds(query.bbox);
+  const bbox = boardBounds(query.bbox, 'bbox');
   const layers = validateLayers(query.layers);
   const limit = pageLimit(query.limit);
   const doc = await activeBoard(api, query.boardId);
@@ -237,9 +228,9 @@ export async function diagnoseConnection(api: EDA, query: ConnectionQuery) {
     throw new BoardAccessError('INVALID_RATLINE', '宿主飞线的网络或端点坐标无效。');
   }
   const margin = Math.max(marginMil ?? 25, (widthMil ?? 0) / 2 + (clearanceMil ?? 0));
-  const bbox = validateBounds({ left: Math.min(ratline.start.x, ratline.end.x) - margin,
+  const bbox = boardBounds({ left: Math.min(ratline.start.x, ratline.end.x) - margin,
     right: Math.max(ratline.start.x, ratline.end.x) + margin,
-    bottom: Math.min(ratline.start.y, ratline.end.y) - margin, top: Math.max(ratline.start.y, ratline.end.y) + margin });
+    bottom: Math.min(ratline.start.y, ratline.end.y) - margin, top: Math.max(ratline.start.y, ratline.end.y) + margin }, 'bbox');
   const probe = { kind: 'single-layer-straight-segment', bbox, marginMil: margin, verified: false };
   if (layer === undefined || widthMil === undefined || clearanceMil === undefined) {
     const missing = (['layer', 'widthMil', 'clearanceMil'] as const).filter(key => query[key] === undefined);

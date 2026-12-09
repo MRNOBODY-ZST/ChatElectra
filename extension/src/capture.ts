@@ -1,21 +1,4 @@
-import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
-
-interface Bounds { left: number; right: number; bottom: number; top: number }
-
-function captureBounds(value: unknown): Bounds | undefined {
-  if (value === undefined) return undefined;
-  const keys = ['left', 'right', 'bottom', 'top'] as const;
-  if (!value || typeof value !== 'object' || Array.isArray(value) ||
-      Object.keys(value).length !== keys.length ||
-      !keys.every(key => Object.hasOwn(value, key) && Number.isFinite((value as Bounds)[key]))) {
-    throw new BoardAccessError('INVALID_INPUT', 'region 需要四个有限 mil 坐标 left、right、bottom、top。');
-  }
-  const bounds = value as Bounds;
-  if (bounds.left >= bounds.right || bounds.bottom >= bounds.top) {
-    throw new BoardAccessError('INVALID_INPUT', 'region 需要 left < right、bottom < top（PCB 工程坐标）。');
-  }
-  return bounds;
-}
+import { activeBoard, BoardAccessError, boardBounds, verifyFocus } from './board-context';
 
 // An external API function returns JSON through official invoke. FileReader also
 // runs inside the editor sandbox and converts the native Blob without a byte loop.
@@ -37,7 +20,7 @@ function encodeImage(blob: Blob): Promise<string> {
 }
 
 export async function captureBoard(api: EDA, boardId: string, region?: unknown) {
-  const bounds = captureBounds(region);
+  const bounds = region === undefined ? undefined : boardBounds(region, 'region');
   const doc = await activeBoard(api, boardId);
   if (bounds) {
     const zoomed = await api.dmt_EditorControl.zoomToRegion(bounds.left, bounds.right, bounds.top, bounds.bottom, doc.tabId);

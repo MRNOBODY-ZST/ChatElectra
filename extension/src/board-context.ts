@@ -5,6 +5,17 @@ export class BoardAccessError extends Error {
   }
 }
 
+export function boardBounds(value: unknown, field: string): IPCB_BBox {
+  const keys = ['left', 'right', 'bottom', 'top'] as const;
+  const bounds = value as IPCB_BBox;
+  if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).length !== 4 ||
+      !keys.every(key => Object.hasOwn(value, key) && Number.isFinite(bounds[key])) ||
+      bounds.left >= bounds.right || bounds.bottom >= bounds.top) {
+    throw new BoardAccessError('INVALID_INPUT', field + ' 需要四个有限 mil 坐标，且 left < right、bottom < top。');
+  }
+  return bounds;
+}
+
 export async function activeBoard(api: EDA, expectedBoardId?: string) {
   const doc = await api.dmt_SelectControl.getCurrentDocumentInfo();
   // EDMT_EditorDocumentType.PCB is wire value 3. The editor SDK declares
