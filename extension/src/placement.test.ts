@@ -13,7 +13,7 @@ function fixture() {
     b: { x: 20, y: 30, angle: 90, locked: false, attrs: {} },
     c: { x: 50, y: 80, angle: 0, locked: true, attrs: {} },
   };
-  const boards = new Map([['source', { parts: source, line: { thickness: 6 } }]]);
+  const boards = new Map([['source', { parts: source, line: { thickness: 6 }, label: { parentId: 'a', x: 2, y: 2, angle: 0, value: 'U1' } }]]);
   const board = () => boards.get(active)!;
   const component = (id: string) => {
     const c = board().parts[id];
@@ -22,13 +22,18 @@ function fixture() {
       getState_X: () => c.x, getState_Y: () => c.y, getState_Rotation: () => c.angle,
     };
   };
-  const modify = (id: string, pose: { x: number; y: number; rotation: number }) =>
+  const modify = (id: string, pose: { x: number; y: number; rotation: number }) => {
+    if (id === 'a') Object.assign(board().label, {
+      x: pose.x + Math.cos(pose.rotation * Math.PI / 180), y: pose.y + Math.sin(pose.rotation * Math.PI / 180), angle: pose.rotation,
+    });
     Object.assign(board().parts[id], { x: pose.x, y: pose.y, angle: pose.rotation });
+  };
   const api = {
     sys_FileManager: { getDocumentSource: vi.fn(async () => [
       '{"type":"DOCHEAD"}||{"docType":"PCB"}',
       ...Object.entries(board().parts).map(([id, part]) => JSON.stringify({ type: 'COMPONENT', id }) + '||' + JSON.stringify(part)),
       '{"type":"LINE","id":"track"}||' + JSON.stringify(board().line),
+      '{"type":"ATTR","id":"designator"}||' + JSON.stringify(board().label),
     ].join('|\n')) },
     dmt_SelectControl: { getCurrentDocumentInfo: vi.fn(async () => ({
       uuid: active, tabId: tabPrefix + active, parentProjectUuid: 'project', documentType: 3,
@@ -132,13 +137,15 @@ describe('local placement on a PCB copy', () => {
     expect(f.api.pcb_Document.save).not.toHaveBeenCalled();
   });
 
-  it.each(['copper','attribute','earlier move'] as const)('detects unexpected %s changes before saving', async change => {
+  it.each(['copper','attribute','label-text','label-position','earlier move'] as const)('detects unexpected %s changes before saving', async change => {
     const f = fixture(), cmd = await f.prepare();
     f.api.pcb_PrimitiveComponent.modify.mockImplementation(async (id, pose) => {
       f.modify(id, pose);
       if (id !== 'b') return;
       if (change === 'copper') f.board().line.thickness++;
       if (change === 'attribute') f.board().parts.a.attrs.b = 'bottom';
+      if (change === 'label-text') f.board().label.value = 'U2';
+      if (change === 'label-position') f.board().label.x++;
       if (change === 'earlier move') f.board().parts.a.y++;
     });
     const result = await f.applyPlacementCopy(cmd);

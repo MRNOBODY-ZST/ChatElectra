@@ -45,18 +45,37 @@ function cloneMoves(moves: Move[]) {
   return moves.map(move => ({ id: move.id, from: { ...move.from }, to: { ...move.to } }));
 }
 
-// A moved component may change pose only. Unrecognized records and all
+// Native ATTR positions in 4.1 are rounded to 0.001 mil. A hidden label
+// can have null coordinates and still rotate with its parent component.
+function followsComponent(before: Record<string, unknown>, after: Record<string, unknown>, move: Move) {
+  const delta = move.to.rotation - move.from.rotation;
+  const degrees = Number(before.angle) + delta;
+  if (typeof before.angle !== 'number' || typeof after.angle !== 'number' ||
+      Math.abs(after.angle - degrees - 360 * Math.round((after.angle - degrees) / 360)) > 0.001) return false;
+  if (before.x === null && before.y === null) return after.x === null && after.y === null;
+  if (typeof before.x !== 'number' || typeof before.y !== 'number' || typeof after.x !== 'number' || typeof after.y !== 'number') return false;
+  const radians = delta * Math.PI / 180;
+  const dx = before.x - move.from.x, dy = before.y - move.from.y;
+  const x = move.to.x + dx * Math.cos(radians) - dy * Math.sin(radians);
+  const y = move.to.y + dx * Math.sin(radians) + dy * Math.cos(radians);
+  return Math.abs(after.x - x) <= 0.002 && Math.abs(after.y - y) <= 0.002;
+}
+
+// A moved component and its attached labels may change pose. Unrecognized records and all
 // connectivity, rule, footprint, copper and protected geometry must match.
 function placementOnly(original: CanvasRecords, modified: CanvasRecords, moves: Move[]): boolean {
   if (original.size !== modified.size) return false;
-  const moved = new Set(moves.map(move => move.id));
+  const moved = new Map(moves.map(move => [move.id, move]));
   for (const [key, expected] of original) {
     const after = modified.get(key);
     if (expected === after) continue;
     if (after === undefined) return false;
     const header = JSON.parse(key);
-    if (header.type !== 'COMPONENT' || !moved.has(header.id)) return false;
     const beforePayload = JSON.parse(expected), afterPayload = JSON.parse(after);
+    if (header.type === 'ATTR') {
+      const move = moved.get(beforePayload.parentId);
+      if (!move || !followsComponent(beforePayload, afterPayload, move)) return false;
+    } else if (header.type !== 'COMPONENT' || !moved.has(header.id)) return false;
     for (const field of ['x', 'y', 'angle']) { delete beforePayload[field]; delete afterPayload[field]; }
     if (canonicalJson(beforePayload) !== canonicalJson(afterPayload)) return false;
   }
