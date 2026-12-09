@@ -12,11 +12,12 @@ const exec = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { values } = parseArgs({ options: {
   cli: { type: 'string', default: 'lceda-pro' },
+  routing: { type: 'boolean', default: false },
   help: { type: 'boolean', short: 'h' },
 } });
 
 if (values.help) {
-  console.log('node scripts/test-live.mjs [--cli <lceda-pro>]\n新建临时 PCB 和独立隐藏会话，从 .eext 加载编译入口，检查官方 MCP、工程接口和 DRC。');
+  console.log('node scripts/test-live.mjs [--cli <lceda-pro>] [--routing]\n新建临时 PCB 和独立隐藏会话，从 .eext 加载编译入口，检查官方 MCP、工程接口和 DRC。\n--routing 追加一次实际副本布线，核实飞线、铜线、锁定对象和源板。');
   process.exit(0);
 }
 
@@ -41,27 +42,141 @@ async function fixture(dir) {
   const boardId = id(), pcbId = id(), owner = randomBytes(16).toString('hex');
   const title = 'ChatElectraLive', pcbName = 'Probe', version = Date.now();
   const pcb = { uuid: pcbId, title: pcbName, board: boardId, parent_uuid: '', source: '', version: String(version), updateTime: version };
+  const schId = id(), sheetId = id(), schName = 'Schematic1';
+  const timestamp = new Date(version).toISOString().slice(0, 19).replace('T', ' ');
   const project = {
     name: title, owner_uuid: owner, creator_uuid: owner, modifier_uuid: owner,
+    created_at: timestamp, updated_at: timestamp, content: '', archive: false, cbb_project: 0, thumb: '', block_symbol_attrs_groups: {},
     format: 'folder', pcb_count: 1, ticket: 1, g_ticket: 1, boards: [], branch_uuid: '', default_sheet: '',
     profile: { boards: { [boardId]: { uuid: boardId, title: 'Board1', zIndex: 1 } },
-      schematics: {}, sheets: {}, pcbs: { [pcbId]: pcb }, panels: {}, blockSymbols: {},
+      schematics: { [schId]: { uuid: schId, name: schName, board: boardId, source: '', version: String(version), updateTime: version } },
+      sheets: { [sheetId]: { uuid: sheetId, title: 'P1', schematic_uuid: schId, zIndex: 1, source: '', version: String(version), updateTime: version } },
+      pcbs: { [pcbId]: pcb }, panels: {}, blockSymbols: {},
       owner: { uuid: owner }, simSchematics: {}, simulations: {} },
     config: { defaultSheet: '', settings: {} },
   };
   const atom = (head, data) => JSON.stringify(head) + '||' + JSON.stringify(data) + '|';
+  const docHead = (docType, uuid) => atom({ type: 'DOCHEAD', ticket: 1 },
+    { docType, client: id(), uuid, updateTime: version, version: String(version), editVersion: '2.3.0', user: {} });
   const lines = [
-    atom({ type: 'DOCHEAD', ticket: 1 }, { docType: 'PCB', client: id(), uuid: pcbId,
-      updateTime: version, version: String(version), editVersion: '2.3.0', user: {} }),
+    docHead('PCB', pcbId),
     atom({ type: 'META', ticket: 2, id: 'META' }, { title: pcbName, board: boardId, parent: '', source: '', zIndex: null }),
     atom({ type: 'POLY', ticket: 3, id: id() }, { partitionId: '', groupId: 0, netName: '', layerId: 11, width: 10,
       path: ['R', 0, 1000, 1000, 1000, 0, 0], locked: false, zIndex: -1, polyType: 'BOARD_OUTLINE' }),
   ];
   const projectPath = path.join(dir, title + '.eprj3');
   await mkdir(path.join(dir, 'pcb'));
+  // The native folder-project copy path needs a board with its schematic hierarchy.
+  const sch = path.join(dir, 'sch', schName);
+  await mkdir(sch, { recursive: true });
+  await writeFile(path.join(sch, schName + '.ecfg'), docHead('SCH', schId) + '\n' +
+    atom({ type: 'META', ticket: 2, id: 'META' }, { title: schName, source: '', board: boardId, zIndex: null }) + '\n');
+  await writeFile(path.join(sch, schName + '.evar'), '');
+  await writeFile(path.join(sch, 'P1.esch2'), docHead('SCH_PAGE', sheetId) + '\n' +
+    atom({ type: 'META', ticket: 2, id: 'META' }, { title: 'P1', schematic: schId, source: '', zIndex: 1 }) + '\n');
   await writeFile(projectPath, JSON.stringify(project));
   await writeFile(path.join(dir, 'pcb', pcbName + '.epcb2'), lines.join('\n') + '\n');
   return { projectPath, pcbId };
+}
+
+async function verifyCopyRouting(invoke, bridge, sourceId) {
+  const netName = 'CE_ROUTE';
+  await invoke(`
+    const { boardId, netName } = __CLI__.args;
+    if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('wrong setup board');
+    for (const [number, x] of [['P1', 100], ['P2', 800]]) {
+      await eda.pcb_PrimitivePad.create(1, number, x, 500, 0, ['ELLIPSE', 70, 70], netName, null, 0, 0, 0, false, 0);
+    }
+    if (!await eda.pcb_Document.save()) throw Error('fixture save failed');
+    return true;
+  `, { boardId: sourceId, netName });
+  const boardIds = () => invoke("return (await eda.dmt_Pcb.getAllPcbsInfo()).map(p => p.uuid).sort();");
+  const originalBoards = await boardIds();
+  assert.deepEqual(originalBoards, [sourceId]);
+  async function readFixture(boardId) {
+    return invoke(`
+      const { boardId, netName } = __CLI__.args;
+      if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('wrong readback board');
+      const lines = (await eda.pcb_PrimitiveLine.getAll()).map(l => ({
+        id: l.getState_PrimitiveId(), net: l.getState_Net(), layer: l.getState_Layer(),
+        start: [l.getState_StartX(), l.getState_StartY()], end: [l.getState_EndX(), l.getState_EndY()],
+        width: l.getState_LineWidth(), locked: l.getState_PrimitiveLock(),
+      })).sort((a, b) => a.id.localeCompare(b.id));
+      const pads = (await eda.pcb_PrimitivePad.getAll()).map(p => ({
+        id: p.getState_PrimitiveId(), number: p.getState_PadNumber(), net: p.getState_Net(),
+        position: [p.getState_X(), p.getState_Y()], layer: p.getState_Layer(), shape: p.getState_Pad(),
+      })).sort((a,b) => a.number.localeCompare(b.number));
+      const rats = await eda.pcb_Document.getRatlines({net: netName, limit: 10});
+      if (rats.hasMore) throw Error('unexpected excess ratlines');
+      return {lines, pads, ratlines: rats.items.length};
+    `, { boardId, netName });
+  }
+  async function focusSource() {
+    await invoke(`
+      const tab = await eda.dmt_EditorControl.openDocument(__CLI__.args.sourceId);
+      if (!tab || !await eda.dmt_EditorControl.waitForDocumentReady(tab, 15000)) throw Error('source failed to reopen');
+      return true;
+    `, { sourceId });
+  }
+  // copyPcb duplicates the saved PCB. A new edit on an existing net must
+  // stop the job before the router runs, even though both net names still match.
+  await invoke(`
+    const current = await eda.dmt_SelectControl.getCurrentDocumentInfo();
+    if (current?.uuid !== __CLI__.args.sourceId) throw Error('wrong edit board');
+    const [line] = await eda.pcb_PrimitiveLine.getAll('PROBE_B');
+    const changed = await eda.pcb_PrimitiveLine.modify(line.getState_PrimitiveId(), { endY: 215 });
+    if (changed?.getState_EndY() !== 215) throw Error('unsaved edit was not applied');
+    return true;
+  `, { sourceId });
+  const pending = await readFixture(sourceId);
+  const refused = await bridge('routeCopy', { boardId: sourceId, nets: [netName], requestId: 'unsaved-' + sourceId });
+  assert.equal(refused.error?.code, 'COPY_DIFFERS', JSON.stringify(refused));
+  assert.equal(refused.state, 'failed');
+  assert.equal(refused.jobId, undefined);
+  assert.ok(refused.copyId && refused.copyId !== sourceId);
+  await focusSource();
+  assert.deepEqual(await readFixture(sourceId), pending, 'failed request lost the source edit');
+  assert.equal(await invoke('return await eda.pcb_Document.save();'), true);
+  const original = await readFixture(sourceId);
+  assert.equal(original.ratlines, 1);
+  assert.equal(original.pads.length, 2);
+  assert.ok(original.pads.every(p => p.net === netName));
+  assert.equal(original.lines.length, 2);
+  assert.ok(original.lines.every(l => l.net !== netName));
+  assert.ok(original.lines.some(l => l.locked));
+  const request = { boardId: sourceId, requestId: 'live-' + sourceId, nets: [netName] };
+  let job = await bridge('routeCopy', request);
+  assert.ok(job.copyId && job.copyId !== sourceId && job.jobId, JSON.stringify(job));
+  const deadline = Date.now() + 45000;
+  while (['submitted', 'queued', 'running'].includes(job.state) && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 200));
+    job = await bridge('routeStatus', { jobId: job.jobId });
+  }
+  assert.equal(job.state, 'completed', JSON.stringify(job));
+  assert.equal(job.verified, false);
+  const copy = await readFixture(job.copyId);
+  assert.equal(copy.ratlines, 0);
+  const targetLines = copy.lines.filter(l => l.net === netName);
+  assert.ok(targetLines.length >= 1, 'router did not create target copper');
+  assert.deepEqual(copy.lines.filter(l => l.net !== netName), original.lines, 'protected geometry changed');
+  assert.deepEqual(copy.pads, original.pads, 'fixture endpoints changed on the copy');
+  const again = await bridge('routeCopy', request);
+  assert.equal(again.jobId, job.jobId);
+  assert.equal(again.copyId, job.copyId);
+  assert.deepEqual(await boardIds(), [...originalBoards, refused.copyId, job.copyId].sort(), 'duplicate copy');
+  await invoke(`
+    if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.copyId) throw Error('wrong copy before save');
+    if (!await eda.pcb_Document.save()) throw Error('copy save failed');
+    return true;
+  `, { copyId: job.copyId });
+  await focusSource();
+  assert.deepEqual(await readFixture(sourceId), original, 'source PCB changed');
+  return {
+    state: job.state, sourceRatlines: original.ratlines, copyRatlines: copy.ratlines,
+    newTargetLines: targetLines.length, protectedLines: original.lines.length,
+    lockedLines: original.lines.filter(l => l.locked).length, sourceGeometryUnchanged: true,
+    unsavedEdit: 'COPY_DIFFERS', refusedCopyRetained: true, additionalCopiesOnRetry: 0,
+  };
 }
 
 async function exercise(dir, session, pcbId, bundle, version, report) {
@@ -136,6 +251,7 @@ async function exercise(dir, session, pcbId, bundle, version, report) {
   assert.equal(mcp.ok, true, mcp.error);
   assert.equal(mcp.board.boardId, pcbId);
   report.mcp = mcp.milliseconds;
+  if (values.routing) report.routing = await verifyCopyRouting(invoke, bridge, pcbId);
 }
 
 async function main(report) {
