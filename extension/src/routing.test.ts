@@ -13,6 +13,10 @@ function fixture() {
       uuid: current, tabId: 'tab-' + current, documentType: 3, parentProjectUuid: 'project',
     })) },
     pcb_Net: { getAllNetsName: vi.fn(async () => ['GPIO', 'UART']) },
+    pcb_Layer: { getAllLayers: vi.fn(async () => [
+      { id: 1, type: 'SIGNAL', layerStatus: 1 }, { id: 2, type: 'SIGNAL', layerStatus: 2 },
+      { id: 15, type: 'PLANE', layerStatus: 1 }, { id: 16, type: 'SIGNAL', layerStatus: 0 },
+      { id: 17, type: 'SIGNAL', layerStatus: 1, locked: true }]) },
     dmt_Project: { waitForReady: vi.fn(async () => true) },
     dmt_Pcb: {
       copyPcb: vi.fn(async () => 'copy-' + ++sequence),
@@ -37,6 +41,27 @@ function fixture() {
 }
 
 describe('copy-scoped routing', () => {
+  it('passes normalized conventional options to the router and compares them on retries', async () => {
+    const { api, input, routing } = fixture();
+    const request = { ...input, layers: [2, 1], cornerDegrees: 90, priority: 'speed' };
+    expect(await routing.routeCopy(request)).toMatchObject({ state: 'submitted', options: { layers: [1, 2] } });
+    expect(api.pcb_Document.startAutoRouting).toHaveBeenCalledExactlyOnceWith({ RoutingNets: ['GPIO', 'UART'],
+      layers: [1, 2], cornerStyle: 1, optimization: 0, existingPrimitiveMode: 'keep' });
+    expect((await routing.routeCopy({ ...request, layers: [1, 2] })).jobId).toBe('job-1');
+    await expect(routing.routeCopy({ ...request, cornerDegrees: 45 })).rejects.toMatchObject({ code: 'REQUEST_CONFLICT' });
+  });
+
+  it('checks requested layers and rejects unsupported options before making any copy', async () => {
+    const { api, input, routing } = fixture();
+    for (const settings of [{ layers: [] }, { layers: [1, 1] }, { cornerDegrees: 36 }, { priority: 'ultra' }]) {
+      await expect(routing.routeCopy({ ...input, ...settings })).rejects.toMatchObject({ code: 'INVALID_ROUTE_INPUT' });
+    }
+    for (const layer of [15, 16, 17, 101]) {
+      expect(await routing.routeCopy({ ...input, layers: [layer], requestId: String(layer) }))
+        .toMatchObject({ state: 'failed', error: { code: 'INVALID_ROUTE_LAYER' } });
+    }
+    expect(api.dmt_Pcb.copyPcb).not.toHaveBeenCalled();
+  });
   it('checks the allowed nets on source and copy and enables the scoped conventional engine', async () => {
     const { api, input, routing } = fixture();
     expect(await routing.routeCopy(input)).toMatchObject({

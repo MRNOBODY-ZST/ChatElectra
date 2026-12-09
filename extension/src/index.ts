@@ -1,9 +1,12 @@
 import manifest from '../extension.json';
 import { BoardAccessError } from './board-context';
+import { createBoardWriteGate } from './board-copy';
 import { captureBoard } from './capture';
 import { createHost } from './host';
 import { inspectNet } from './net';
+import { inspectNetRules } from './net-rules';
 import { diagnoseConnection, inspectRegion } from './region';
+import { createRoutePath } from './route-path';
 import { createRouting } from './routing';
 
 type Fields = Record<string, unknown>;
@@ -56,7 +59,9 @@ const job: Parameter[] = [['jobId', 'string', '本次扩展激活期间创建的
 
 export function registerBridge(api: EDA) {
   const host = createHost(api);
-  const routing = createRouting(api);
+  const gate = createBoardWriteGate();
+  const routePathCopy = createRoutePath(api, gate);
+  const routing = createRouting(api, gate);
   const names: string[] = [];
   function register(name: string, description: string, params: Parameter[], exampleArgs: string,
                     call: (fields: Fields) => unknown) {
@@ -105,6 +110,9 @@ export function registerBridge(api: EDA) {
         boardId: requiredText(fields, 'boardId'), bbox: fields.bbox, layers: fields.layers,
         limit: numberField(fields, 'limit'), cursor: optionalText(fields, 'cursor')
       }));
+    register('inspectNetRules', '读取目标网络及网络类的规则引用、布线宽度、过孔尺寸、标称间距表及差分对。',
+      [board, ['net', 'string', '精确网络名', true]], '__CLI__.args', fields =>
+        inspectNetRules(api, requiredText(fields, 'boardId'), requiredText(fields, 'net')));
     register('diagnoseConnection', '检查一根飞线的直连候选及当前页可测异网铜的间距；返回证据、未建模对象与游标。',
       [board, ['net', 'string', '精确网络名', true], ['layer', 'number', '待检查的铜层 ID'],
         ['widthMil', 'number', '候选线宽'], ['clearanceMil', 'number', '待检间距'],
@@ -125,9 +133,15 @@ export function registerBridge(api: EDA) {
       [board, ...paging, ['expectedCheckedAt', 'number', '上次报告时间戳，翻页时必填']], '__CLI__.args', fields =>
         host.runDrc(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit'), expectedCheckedAt: numberField(fields, 'expectedCheckedAt') }));
     register('routeCopy', '在工程内新增 PCB 副本，并在副本路由指定网络。相同 requestId 可查询或重取结果。',
-      [board, ['nets', 'string[]', '非空、无重复的目标网络', true], ['requestId', 'string', '由调用者生成并保留的幂等键', true]],
+      [board, ['nets', 'string[]', '非空、无重复的目标网络', true], ['requestId', 'string', '由调用者生成并保留的幂等键', true],
+        ['layers', 'number[]', '可用且未锁定的信号层 ID'], ['cornerDegrees', 'number', '45 或 90'],
+        ['priority', 'string', 'completion（默认）或 speed，均使用常规引擎']],
       '__CLI__.args', routing.routeCopy);
     register('routeStatus', '读取本会话已知作业状态，completed 后仍需独立回验。', job, '__CLI__.args', routing.routeStatus);
+    register('routePathCopy', '在保真 PCB 副本上按有序坐标写单网单层折线，回读实际铜线覆盖。完成后可在副本另查飞线和 DRC。',
+      [board, ['requestId', 'string', '重试时复用的请求 ID', true], ['net', 'string', '目标网络', true],
+        ['layer', 'number', '已启用且未锁定的信号层 ID', true], ['widthMil', 'number', '线宽（mil）', true],
+        ['points', 'object[]', '2 至 129 个有序 mil 坐标 {x,y}', true]], '__CLI__.args', routePathCopy);
     register('cancelRoute', '请求取消本会话已知作业，保留 PCB 副本。', job, '__CLI__.args', routing.cancelRoute);
   } catch (error) {
     for (const name of names) api.sys_ExternalApi.unregister('chatElectra', name);

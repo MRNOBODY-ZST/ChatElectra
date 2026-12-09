@@ -1,11 +1,13 @@
 import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
 import { canvasRecords, createBoardWriteGate, openVerifiedCopy } from './board-copy';
+import { parseRouteOptions, checkRouteLayers, conventionalRouteSettings, type RouteOptions } from './route-options';
 
-interface RouteInput { boardId: string; nets: string[]; requestId: string }
+interface RouteInput { boardId: string; nets: string[]; requestId: string; options: RouteOptions }
 interface RouteResult {
   requestId: string;
   sourceBoardId: string;
   nets: string[];
+  options: RouteOptions;
   copyId?: string;
   jobId?: string;
   state: 'preparing' | 'submitted' | 'queued' | 'running' | 'completed' | 'canceled' | 'failed' | 'unknown';
@@ -41,7 +43,7 @@ function requiredString(value: unknown, field: string): string {
 }
 
 function routeInput(input: unknown): RouteInput {
-  const fields = inputFields(input, ['boardId', 'requestId', 'nets']);
+  const fields = inputFields(input, ['boardId', 'requestId', 'nets', 'layers', 'cornerDegrees', 'priority']);
   const boardId = requiredString(fields.boardId, 'boardId');
   const requestId = requiredString(fields.requestId, 'requestId');
   if (!Array.isArray(fields.nets) || !fields.nets.length) {
@@ -49,11 +51,12 @@ function routeInput(input: unknown): RouteInput {
   }
   const nets = fields.nets.map(value => requiredString(value, 'nets[]')).sort();
   if (new Set(nets).size !== nets.length) throw new BoardAccessError('INVALID_ROUTE_INPUT', '网络列表有重复项。');
-  return { boardId, nets, requestId };
+  return { boardId, nets, requestId, options: parseRouteOptions(fields) };
 }
 
 function snapshot(entry: Entry) {
-  return { ...entry.result, nets: [...entry.result.nets] };
+  const options = entry.result.options;
+  return { ...entry.result, nets: [...entry.result.nets], options: { ...options, layers: options.layers?.slice() } };
 }
 
 function isTerminal(state: RouteResult['state']) {
@@ -78,17 +81,16 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
     try {
       const source = await activeBoard(api, input.boardId);
       if (!source.parentProjectUuid) throw new BoardAccessError('NO_PROJECT', '源 PCB 缺少工程标识。');
-      await checkNets(input.nets);
+      await Promise.all([checkNets(input.nets), checkRouteLayers(api, input.options.layers)]);
       const sourceRecords = await canvasRecords(api);
       const copy = await openVerifiedCopy(api, source, sourceRecords, id => { result.copyId = id; });
       entry.copy = copy;
-      await checkNets(input.nets);
+      await Promise.all([checkNets(input.nets), checkRouteLayers(api, input.options.layers)]);
       await verifyFocus(api, copy);
       submitting = true;
       const job = await api.pcb_Document.startAutoRouting({
         RoutingNets: [...input.nets],
-        existingPrimitiveMode: 'keep' as EPCB_AutoRoutingExistingPrimitiveMode,
-        optimization: 1, // EPCB_AutoRoutingOptimization.COMPLETION, the conventional engine
+        ...conventionalRouteSettings(input.options),
       });
       if (!job?.jobId || jobs.has(job.jobId)) throw new BoardAccessError('INVALID_JOB', '宿主未返回独立作业标识。');
       result.jobId = job.jobId;
@@ -135,9 +137,10 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
     const input = routeInput(params);
     const previous = requests.get(input.requestId);
     if (previous) {
-      const { sourceBoardId, nets } = previous.result;
-      if (sourceBoardId !== input.boardId || nets.length !== input.nets.length || nets.some((n, i) => n !== input.nets[i])) {
-        throw new BoardAccessError('REQUEST_CONFLICT', '相同 requestId 已用于其他网络或源板。');
+      const { sourceBoardId, nets, options } = previous.result;
+      if (sourceBoardId !== input.boardId || JSON.stringify(nets) !== JSON.stringify(input.nets) ||
+          JSON.stringify(options) !== JSON.stringify(input.options)) {
+        throw new BoardAccessError('REQUEST_CONFLICT', '相同 requestId 已用于其他网络、源板或布线设置。');
       }
       await previous.start;
       await refresh(previous);
@@ -148,7 +151,7 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
     }
     const entry: Entry = {
       release: gate.acquire('routeCopy ' + input.requestId),
-      result: { requestId: input.requestId, sourceBoardId: input.boardId, nets: input.nets, state: 'preparing', verified: false },
+      result: { requestId: input.requestId, sourceBoardId: input.boardId, nets: input.nets, options: input.options, state: 'preparing', verified: false },
     };
     requests.set(input.requestId, entry);
     active = entry;

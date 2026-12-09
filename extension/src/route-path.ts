@@ -1,0 +1,119 @@
+import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
+import { canvasRecords, openVerifiedCopy, type BoardWriteGate } from './board-copy';
+import { checkRouteLayers } from './route-options';
+
+type Point = { x: number; y: number };
+type PathArgs = { boardId: string; requestId: string; net: string; layer: TPCB_LayersOfCopper; widthMil: number; points: Point[] };
+type PathResult = {
+  sourceBoardId: string; copyId?: string; requestId: string; net: string; layer: number; widthMil: number;
+  state: 'failed' | 'partial' | 'completed'; geometryVerified: boolean; verified: false;
+  segments: { id: string; start: Point; end: Point }[];
+  error?: { code: string; message: string };
+};
+const toleranceMil = 0.0001;
+
+function pathArgs(fields: Record<string, unknown>): PathArgs {
+  const { boardId, requestId, net, layer, widthMil, points } = fields;
+  const invalid = (msg: string): never => { throw new BoardAccessError('INVALID_PATH', msg); };
+  if (typeof boardId !== 'string' || !boardId.trim() || typeof requestId !== 'string' ||
+      !requestId.trim() || typeof net !== 'string' || !net.trim()) return invalid('需要 boardId、requestId 和精确网络名。');
+  if (typeof layer !== 'number' || !Number.isSafeInteger(layer) || layer < 1 ||
+      typeof widthMil !== 'number' || !Number.isFinite(widthMil) || widthMil <= 0) return invalid('需要有效图层和有限的正线宽。');
+  if (!Array.isArray(points) || points.length < 2 || points.length > 129) return invalid('points 须为 2 至 129 个连续 mil 坐标。');
+  const path: Point[] = [];
+  for (const point of points) {
+    if (!point || typeof point !== 'object' || Object.keys(point).length !== 2 ||
+        !Object.hasOwn(point, 'x') || !Object.hasOwn(point, 'y') ||
+        !Number.isFinite(point.x) || !Number.isFinite(point.y)) return invalid('每个路径点只含有限数值 x、y。');
+    const last = path.at(-1);
+    if (last) {
+      const distance = Math.hypot(point.x - last.x, point.y - last.y);
+      if (!Number.isFinite(distance) || distance <= toleranceMil) return invalid('相邻路径点超出坐标范围或距离小于等于 0.0001 mil。');
+    }
+    path.push({ x: point.x, y: point.y });
+  }
+  return { boardId, requestId, net, layer, widthMil, points: path };
+}
+
+type Copper = { start: Point; end: Point };
+// The editor can split or merge collinear copper at intersections. Project real
+// matching copper onto the requested segment and check coverage including gaps.
+function covered(start: Point, end: Point, copper: Copper[]): boolean {
+  const length = Math.hypot(end.x - start.x, end.y - start.y);
+  const dx = (end.x - start.x) / length, dy = (end.y - start.y) / length;
+  const distance = (p: Point) => (p.x - start.x) * dy - (p.y - start.y) * dx;
+  const offset = (p: Point) => (p.x - start.x) * dx + (p.y - start.y) * dy;
+  const intervals: { first: number; last: number }[] = [];
+  for (const line of copper) {
+    if (!(Math.abs(distance(line.start)) <= toleranceMil && Math.abs(distance(line.end)) <= toleranceMil)) continue;
+    const a = offset(line.start), b = offset(line.end);
+    intervals.push({ first: Math.min(a, b), last: Math.max(a, b) });
+  }
+  intervals.sort((a, b) => a.first - b.first);
+  let endpoint = 0;
+  for (const interval of intervals) {
+    if (interval.first > endpoint + toleranceMil) break;
+    endpoint = Math.max(endpoint, interval.last);
+    if (endpoint >= length - toleranceMil) return true;
+  }
+  return false;
+}
+
+export function createRoutePath(api: EDA, gate: BoardWriteGate) {
+  const requests = new Map<string, { signature: string; result: Promise<PathResult> }>();
+  async function write(args: PathArgs): Promise<PathResult> {
+    const { boardId, requestId, net, layer, widthMil, points } = args;
+    const result: PathResult = { sourceBoardId: boardId, requestId, net, layer, widthMil,
+      state: 'failed', geometryVerified: false, verified: false, segments: [] };
+    let dispatched = false;
+    try {
+      const source = await activeBoard(api, boardId);
+      const named = await api.pcb_Net.getNet(net);
+      if (named?.net !== net) throw new BoardAccessError('UNKNOWN_NET', '当前板上没有该网络。');
+      await checkRouteLayers(api, [layer]);
+      const original = await canvasRecords(api);
+      const copy = await openVerifiedCopy(api, source, original, id => { result.copyId = id; });
+      await checkRouteLayers(api, [layer]);
+      for (let i = 1; i < points.length; i++) {
+        const start = points[i - 1], end = points[i];
+        await verifyFocus(api, copy);
+        dispatched = true;
+        const line = await api.pcb_PrimitiveLine.create(net, layer, start.x, start.y, end.x, end.y, widthMil, false);
+        const id = line?.getState_PrimitiveId();
+        if (!id) throw new BoardAccessError('SEGMENT_UNCONFIRMED', '宿主未确认该线段，检查副本后再处理。');
+        result.segments.push({ id, start, end });
+      }
+      await verifyFocus(api, copy);
+      const copper = (await api.pcb_PrimitiveLine.getAll(net, layer))
+        .filter(line => line.getState_Net() === net && line.getState_Layer() === layer &&
+          Math.abs(line.getState_LineWidth() - widthMil) <= toleranceMil)
+        .map(line => ({ start: { x: line.getState_StartX(), y: line.getState_StartY() },
+          end: { x: line.getState_EndX(), y: line.getState_EndY() } }));
+      await verifyFocus(api, copy);
+      if (!result.segments.every(s => covered(s.start, s.end, copper))) {
+        throw new BoardAccessError('PATH_READBACK_MISMATCH', '回读铜线未覆盖全部指定路径、图层和线宽。');
+      }
+      result.geometryVerified = true;
+      result.state = 'completed';
+    } catch (error) {
+      result.state = dispatched ? 'partial' : 'failed';
+      result.error = { code: error instanceof BoardAccessError ? error.code : 'PATH_HOST_ERROR',
+        message: error instanceof Error ? error.message : String(error) };
+    }
+    return result;
+  }
+
+  return function routePathCopy(fields: Record<string, unknown>) {
+    const args = pathArgs(fields);
+    const signature = JSON.stringify(args);
+    const existing = requests.get(args.requestId);
+    if (existing) {
+      if (existing.signature !== signature) throw new BoardAccessError('REQUEST_CONFLICT', '同一 requestId 已用于不同的路径。');
+      return existing.result;
+    }
+    const release = gate.acquire('routePathCopy ' + args.requestId);
+    const result = write(args).finally(release);
+    requests.set(args.requestId, { signature, result });
+    return result;
+  };
+}
