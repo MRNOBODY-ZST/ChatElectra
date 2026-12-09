@@ -1,12 +1,12 @@
 import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
-import { canvasRecords, openVerifiedCopy, type BoardWriteGate } from './board-copy';
+import { canvasRecords, openVerifiedCopy, type BoardWriteGate, type CanvasRecords } from './board-copy';
 import { checkRouteLayers } from './route-options';
 
 type Point = { x: number; y: number };
 type PathArgs = { boardId: string; requestId: string; net: string; layer: TPCB_LayersOfCopper; widthMil: number; points: Point[] };
 type PathResult = {
   sourceBoardId: string; copyId?: string; requestId: string; net: string; layer: number; widthMil: number;
-  state: 'failed' | 'partial' | 'completed'; geometryVerified: boolean; saved: boolean; verified: false;
+  state: 'failed' | 'partial' | 'completed'; geometryVerified: boolean; protectedRecordsVerified: boolean; saved: boolean; verified: false;
   segments: { id: string; start: Point; end: Point }[];
   error?: { code: string; message: string };
 };
@@ -59,12 +59,31 @@ function covered(start: Point, end: Point, copper: Copper[]): boolean {
   return false;
 }
 
+// Adding copper can split or merge unlocked LINE records on the target net.
+// Every other native record, including locked target copper, stays protected.
+function onlyTargetLinesDiffer(before: CanvasRecords, after: CanvasRecords, args: PathArgs) {
+  function permitted(key: string, value: string | undefined) {
+    if (value === undefined) return true;
+    if (JSON.parse(key).type !== 'LINE') return false;
+    const line = JSON.parse(value);
+    return line.netName === args.net && line.layerId === args.layer && line.locked === false;
+  }
+  for (const [key, value] of before) {
+    const next = after.get(key);
+    if (next !== value && !(permitted(key, value) && permitted(key, next))) return false;
+  }
+  for (const [key, value] of after) {
+    if (!before.has(key) && !permitted(key, value)) return false;
+  }
+  return true;
+}
+
 export function createRoutePath(api: EDA, gate: BoardWriteGate) {
   const requests = new Map<string, { signature: string; result: Promise<PathResult> }>();
   async function write(args: PathArgs): Promise<PathResult> {
     const { boardId, requestId, net, layer, widthMil, points } = args;
     const result: PathResult = { sourceBoardId: boardId, requestId, net, layer, widthMil,
-      state: 'failed', geometryVerified: false, saved: false, verified: false, segments: [] };
+      state: 'failed', geometryVerified: false, protectedRecordsVerified: false, saved: false, verified: false, segments: [] };
     let dispatched = false;
     try {
       const source = await activeBoard(api, boardId);
@@ -94,6 +113,12 @@ export function createRoutePath(api: EDA, gate: BoardWriteGate) {
         throw new BoardAccessError('PATH_READBACK_MISMATCH', '回读铜线未覆盖全部指定路径、图层和线宽。');
       }
       result.geometryVerified = true;
+      const after = await canvasRecords(api);
+      await verifyFocus(api, copy);
+      if (!onlyTargetLinesDiffer(original, after, args)) {
+        throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '回读发现锁定铜、非目标图元或其他工程记录变化。副本保留供核查。');
+      }
+      result.protectedRecordsVerified = true;
       if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '铜线回读已通过，但副本保存未获确认。');
       result.saved = true;
       await verifyFocus(api, copy);

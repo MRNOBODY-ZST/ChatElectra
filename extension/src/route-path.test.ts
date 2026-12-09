@@ -14,16 +14,17 @@ function fixture() {
   const getAll = vi.fn().mockResolvedValue([line(50, 0), line(50, 100)]);
   const copyPcb = vi.fn().mockResolvedValue('copy');
   const save = vi.fn().mockResolvedValue(true);
+  const getDocumentSource = vi.fn().mockResolvedValue('{"type":"DOCHEAD"}||{"docType":"PCB"}|\n{"type":"META","id":"a"}||{}|');
   const api = { dmt_SelectControl: { getCurrentDocumentInfo: async () => doc() },
     dmt_Project: { waitForReady: async () => true },
     dmt_Pcb: { copyPcb, getPcbInfo: async () => ({ uuid: 'copy', parentProjectUuid: 'project' }) },
     dmt_EditorControl: { openDocument: async () => { focused = 'copy'; return 'copy-tab'; }, waitForDocumentReady: async () => true },
-    sys_FileManager: { getDocumentSource: async () => '{"type":"DOCHEAD"}||{"docType":"PCB"}|\n{"type":"META","id":"a"}||{}|' },
+    sys_FileManager: { getDocumentSource },
     pcb_Layer: { getAllLayers: async () => [{ type: 'SIGNAL', id: 1, layerStatus: 1, locked: false }] },
     pcb_Net: { getNet: async () => ({ net: 'SIG' }) }, pcb_PrimitiveLine: { create, getAll }, pcb_Document: { save } };
   const args = { boardId: 'board', requestId: 'r', net: 'SIG', layer: 1, widthMil: 8, points: [{ x: 0, y: 0 }, { x: 100, y: 0 }] };
   const gate = createBoardWriteGate();
-  return { route: createRoutePath(api as unknown as EDA, gate), args, create, getAll, copyPcb, gate, save,
+  return { route: createRoutePath(api as unknown as EDA, gate), args, create, getAll, copyPcb, gate, save, getDocumentSource,
     switchTab: () => { focused = 'board'; } };
 }
 
@@ -70,5 +71,17 @@ describe('routePathCopy', () => {
     const { route, args, save } = fixture();
     save.mockResolvedValue(false);
     expect(await route(args)).toMatchObject({ state: 'partial', saved: false, geometryVerified: true, error: { code: 'COPY_SAVE_FAILED' } });
+  });
+  it.each([
+    { netName: 'SIG', layerId: 1, locked: true }, { netName: 'other', layerId: 1, locked: false },
+    { netName: 'SIG', layerId: 2, locked: false },
+  ])('does not save changes to a protected record', async record => {
+    const { route, args, save, getDocumentSource } = fixture();
+    const base = '{"type":"DOCHEAD"}||{"docType":"PCB"}|\n{"type":"META","id":"a"}||{}|';
+    const before = base + '\n{"type":"LINE","id":"locked"}||' + JSON.stringify(record) + '|';
+    getDocumentSource.mockResolvedValueOnce(before).mockResolvedValueOnce(before).mockResolvedValueOnce(base);
+    expect(await route(args)).toMatchObject({ state: 'partial', saved: false, geometryVerified: true,
+      protectedRecordsVerified: false, error: { code: 'PROTECTED_RECORD_CHANGED' } });
+    expect(save).not.toHaveBeenCalled();
   });
 });
