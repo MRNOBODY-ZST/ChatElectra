@@ -1,0 +1,68 @@
+{
+  "board": "qwiic-twist",
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "eaglePolygons": [
+    {
+      "net": "GND",
+      "width": "0.254",
+      "layer": "16",
+      "isolate": "0.254",
+      "rank": "2",
+      "vertices": 4
+    },
+    {
+      "net": "GND",
+      "width": "0.254",
+      "layer": "1",
+      "isolate": "0.254",
+      "rank": "2",
+      "vertices": 4
+    }
+  ],
+  "phase": "copy-scratch",
+  "source": "52caa9452ee66dee",
+  "project": "72dea59f4c5650eb1c3d470ee8f993060054ebca44455dc2e00de4baf4c2f7fc",
+  "hostVersion": "4.1.128",
+  "sourceRead": {
+    "spacing": [
+      {
+        "name": "safeClearance",
+        "unit": "mm",
+        "valuesByTable": {
+          "1": 0.1524
+        }
+      }
+    ],
+    "all": [],
+    "pours": [
+      {
+        "id": "ie52",
+        "layer": 2,
+        "net": "GND",
+        "method": "solid",
+        "preserveSilos": false,
+        "priority": 2,
+        "region": null
+      },
+      {
+        "id": "ie53",
+        "layer": 1,
+        "net": "GND",
+        "method": "solid",
+        "preserveSilos": false,
+        "priority": 2,
+        "region": null
+      },
+      {
+        "id": "ie546ie2",
+        "layer": 1,
+        "net": "",
+        "method": "solid",
+        "preserveSilos": false,
+        "priority": 1,
+        "region": null
+      }
+    ]
+  },
+  "hostError": "{'code': 'EXECUTION_ERROR', 'message': 'scratch copy failed', 'cause': {'name': 'Error'}}"
+}

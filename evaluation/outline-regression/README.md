@@ -39,3 +39,9 @@ node evaluation/trace-gap-regression.mjs ./trace-gap-replay.json
 同一临时 PCB 上的原生规则快照记录了 `ENCODER_A` 的 `Safe Spacing = default`。规则 `safeClearance` 的表 `1` 将 `Copper/Plane Zone` 行、`Track` 列储存在矩阵位置 `[7][0]`，值为 0.1524 mm，即 6 mil。它比源多边形的局部隔离小 4 mil。这个读数只覆盖普通间距表；现有快照无法证明覆铜专用配置、规则优先级及重填算法最终采用的间距。独立核验须读取实际填充边后测距，同时核对原始 10 mil 要求。运行 `python evaluation/verify_pour_spacing.py` 在本地冻结缓存上重算两个数值，覆盖规则与空单元格的测试可运行 `python -m unittest discover -s evaluation -p test_pour_observation.py`。[原生间距矩阵与目标网选择器](copper-gap/spacing-snapshot.json) · [独立计算脚本](../verify_pour_spacing.py)
 
 嘉立创 API 将覆铜边框和计算后的填充分开。通过边框的 `getCopperRegion()` 取得填充记录，经 `getState_PourFills()` 读取子区域的填充标志、线宽和复杂路径。复杂路径用 nonzero 绕组规则组合子路径，判断孔洞需要保留路径方向。API 包 `@jlceda/pro-api-types@0.4.33` 的此接口未提供逐热焊盘连通结论或“与当前板修订一致”的令牌。是否有可用的填充、重建后是否持久化均须在对应宿主单独验证。[关联填充](https://prodocs.lceda.cn/cn/api/reference/pro-api.ipcb_primitivepour.getcopperregion.html) · [填充子区域](https://prodocs.lceda.cn/cn/api/reference/pro-api.ipcb_primitivepoured.getstate_pourfills.html) · [复杂多边形](https://prodocs.lceda.cn/cn/api/reference/pro-api.ipcb_complexpolygon.html)
+
+再次从同一 SHA 的遮盖源板导入，LCEDA 4.1.128 的 `pcb_PrimitivePoured.getAll()` 返回空数组。GND 的顶层边框 `ie53` 和底层边框 `ie52` 都是 solid、优先级 2、关闭保留孤岛；两个边框的 `getCopperRegion()` 均无返回对象。另一个未分配网络的顶层边框也没有关联填充。只读检查确认当前源画布没有可供测距的填充几何。实际 10 mil 隔离、开窗轮廓和热焊盘连通性仍待验证。在这个直接导入的工程尝试原生副本时，尚未取得可用副本，未执行重建或新增任何走线。脚本默认仅读取临时导入的源板；加 `--try-native-copy` 可复验回执记载的副本阶段，保留实际停点。[源画布与副本尝试回执](copper-gap/poured-native.json) · [宿主探针](../probe_poured.py)
+
+```powershell
+python evaluation/probe_poured.py ./new-qwiic-pour-observation.json
+```
