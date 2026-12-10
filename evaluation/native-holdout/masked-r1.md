@@ -14,6 +14,10 @@
 
 对该轮次，原生 `.epcb` 的板框使用单一 `R` 指令表示无旋转的圆角矩形，圆角字段为 78.7402 mil。该版本规划器的 `R` 分支仅接受旋转和圆角字段都为零，实际产品回执停在板框检查。没有工程上的证据表明目标飞线本身无法连接。求解进程的参数仅有 PCB 身份、会话、网、层与请求 ID，查询窗口由遮盖板当前飞线产生。参考铜由独立验收阶段持有。[当次宿主适配器](../keygle-route.mjs) · [冻结板框分支](https://github.com/MRNOBODY-ZST/ChatElectra/blob/db8a465db2db1adfe65686765042807ac68cc811/extension/scripts/board-outline.mjs#L94)
 
+## 通用圆角矩形支持后的新版本复测
+
+`a0c406e` 识别无旋转、半径在物理边长所允许范围内的原生圆角矩形，把四角所在的整个矩形区域保守留空。在相同遮盖包的新导入工程上，9 项入组核对再次通过，宿主仍记录 1 条 KEY1 飞线和 14 项 DRC。8.696 秒后规划越过了板框检查，在 `ambiguous-width-or-spacing / track.rows` 停止。原生默认 `copperThickness1oz` 为 mm，`form.status=1`，只含键 `1` 的 5/10/100 mil 最小、名义、最大线宽，底层 2 的显式行数为 0。两个现有底层锚线均为 5 mil。这轮没有生成候选或副本，另一项设计上测得的全层投影没有被用于本四层工程。原先的首槽和本轮分别保留。[本次独立宿主回执](rounded-outline-r1-1.json) · [板框通用实现](../../extension/scripts/board-outline.mjs)
+
 复验时从该冻结遮盖包读取 solver/input.json，传对应 SHA-256、网名和层，结果写入新文件。原始归档和回执中工程数据的来源与 CC BY-SA 4.0 许可见[完整原板预检](original-host.md)。
 
 ```powershell
