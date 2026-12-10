@@ -1,4 +1,5 @@
 import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
+import { readBoardPair, type BoardPair } from './board-pair';
 
 // Host write APIs operate on the active editor tab. Route and placement share
 // one lease for this activation, including the lifetime of a submitted route.
@@ -104,4 +105,64 @@ export async function openVerifiedCopy(api: EDA, source: IDMT_EditorDocumentItem
     throw new BoardAccessError('COPY_DIFFERS', '副本内容与源画布不一致。请核对并保存源 PCB，再以新 requestId 尝试。');
   }
   return copy;
+}
+
+export async function openVerifiedBoardCopy(api: EDA, source: IDMT_EditorDocumentItem, original: CanvasRecords,
+                                            sourcePair: BoardPair, onBoard: (name: string) => void,
+                                            onPcb: (id: string) => void, onPair: (pair: BoardPair) => void) {
+  if (!source.parentProjectUuid) throw new BoardAccessError('NO_PROJECT', '源 PCB 缺少工程标识。');
+  await verifyFocus(api, source);
+  const copyName = await api.dmt_Board.copyBoard(sourcePair.boardName);
+  if (!copyName || copyName === sourcePair.boardName) {
+    throw new BoardAccessError('BOARD_COPY_FAILED', '宿主未创建独立的整板副本。');
+  }
+  onBoard(copyName);
+  if (!await api.dmt_Project.waitForReady(source.parentProjectUuid)) {
+    throw new BoardAccessError('COPY_NOT_READY', '整板副本已创建，工程树尚未就绪。');
+  }
+  const boards = await api.dmt_Board.getAllBoardsInfo();
+  const matches = boards.filter(board => board.name === copyName && board.parentProjectUuid === source.parentProjectUuid);
+  if (matches.length !== 1 || !matches[0].pcb?.uuid) {
+    throw new BoardAccessError('BOARD_COPY_MISMATCH', '整板副本的 Board、PCB 或工程身份不唯一。');
+  }
+  const pcb = matches[0].pcb.uuid;
+  if (pcb === sourcePair.pcbId) throw new BoardAccessError('BOARD_COPY_MISMATCH', '新 Board 引用了源 PCB。');
+  onPcb(pcb);
+  const pair = await readBoardPair(api, source.parentProjectUuid, pcb);
+  if (pair.boardName !== copyName || pair.pcbId === sourcePair.pcbId || pair.schematicId === sourcePair.schematicId ||
+      pair.projectId !== sourcePair.projectId || pair.pageIds.length !== sourcePair.pageIds.length ||
+      pair.pageIds.some(id => sourcePair.pageIds.includes(id))) {
+    throw new BoardAccessError('BOARD_COPY_MISMATCH', '整板副本没有独立的 PCB 与原理图配对。');
+  }
+  onPair(pair);
+  const focused = await activeBoard(api);
+  if (focused.parentProjectUuid !== source.parentProjectUuid ||
+      (focused.uuid !== pair.pcbId && (focused.uuid !== source.uuid || focused.tabId !== source.tabId))) {
+    throw new BoardAccessError('BOARD_CHANGED', '等待整板副本就绪时活动 PCB 已改变。');
+  }
+  await verifyBoardCopyPairs(api, sourcePair, pair);
+  await verifyFocus(api, focused);
+  const tabId = await api.dmt_EditorControl.openDocument(pair.pcbId);
+  if (!tabId || !await api.dmt_EditorControl.waitForDocumentReady(tabId)) {
+    throw new BoardAccessError('COPY_NOT_READY', '整板副本的 PCB 标签页尚未就绪。');
+  }
+  const copy = await activeBoard(api, pair.pcbId);
+  if (copy.tabId !== tabId || copy.parentProjectUuid !== source.parentProjectUuid) {
+    throw new BoardAccessError('COPY_MISMATCH', '当前活动标签页不是本请求创建的整板 PCB 副本。');
+  }
+  const copied = await canvasRecords(api);
+  await verifyFocus(api, copy);
+  if (!sameCanvas(original, copied)) {
+    throw new BoardAccessError('COPY_DIFFERS', '整板副本的 PCB 内容与源画布不一致。');
+  }
+  return copy;
+}
+
+export async function verifyBoardCopyPairs(api: EDA, source: BoardPair, copy: BoardPair) {
+  for (const pair of [source, copy]) {
+    const observed = await readBoardPair(api, pair.projectId, pair.pcbId);
+    if (canonicalJson(observed) !== canonicalJson(pair)) {
+      throw new BoardAccessError('BOARD_PAIR_CHANGED', '源板或整板副本的原理图配对在写入期间发生变化。');
+    }
+  }
 }

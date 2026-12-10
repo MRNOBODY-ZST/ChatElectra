@@ -96,7 +96,7 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
     register('bridgeInfo', '查询版本、坐标单位与可用工具；无需打开工程。', [], '', () => ({
       name: 'ChatElectra', version: manifest.version, protocolVersion: 1, namespace: 'chatElectra',
       hostVersion: api.sys_Environment.getEditorCurrentVersion(), unit: 'mil', tools: [...names],
-      capabilities: { regionPourState: true }
+      capabilities: { regionPourState: true, schematicBoardCopy: true }
     }));
     register('inspectBoard', '读取当前活动 PCB 概况、铜层、一页器件与网络。后续分页传 boardId。',
       [['boardId', 'string', '续页时绑定先前读取的 PCB UUID'], ...paging], '{limit: 20}', fields =>
@@ -167,7 +167,8 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
     register('routePathCopy', '在保真 PCB 副本上按有序坐标写单网单层折线，回读实际铜线覆盖。完成后可在副本另查飞线和 DRC。',
       [board, ['requestId', 'string', '重试时复用的请求 ID', true], ['net', 'string', '目标网络', true],
         ['layer', 'number', '已启用且未锁定的信号层 ID', true], ['widthMil', 'number', '线宽（mil）', true],
-        ['points', 'object[]', '2 至 129 个有序 mil 坐标 {x,y}', true]], '__CLI__.args', routePathCopy);
+        ['points', 'object[]', '2 至 129 个有序 mil 坐标 {x,y}', true],
+        ['copyScope', 'string', 'pcb-only（默认）或 board-with-schematic；后者复制并核验完整 Board', false]], '__CLI__.args', routePathCopy);
     register('routePathsCopy', '将两或三条不同网络的有序路径写到同一 PCB 副本，统一回读与保存。',
       [board, ['requestId', 'string', '重试时复用的请求 ID', true],
         ['paths', 'object[]', '每项为 {net,layer,widthMil,points}，网络名称唯一', true]], '__CLI__.args', routePathsCopy);

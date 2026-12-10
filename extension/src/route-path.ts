@@ -1,25 +1,29 @@
 import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
-import { canvasRecords, openVerifiedCopy, type BoardWriteGate, type CanvasRecords } from './board-copy';
+import { canvasRecords, openVerifiedBoardCopy, openVerifiedCopy, verifyBoardCopyPairs, type BoardWriteGate, type CanvasRecords } from './board-copy';
+import { readBoardPair, type BoardPair } from './board-pair';
 import { checkRouteLayers } from './route-options';
 
 type Point = { x: number; y: number };
-type PathArgs = { boardId: string; requestId: string; net: string; layer: TPCB_LayersOfCopper; widthMil: number; points: Point[] };
+type PathArgs = { boardId: string; requestId: string; net: string; layer: TPCB_LayersOfCopper; widthMil: number; points: Point[];
+  copyScope: 'pcb-only' | 'board-with-schematic' };
 type Segment = { id: string; start: Point; end: Point };
 type PathReadback = { net: string; layer: TPCB_LayersOfCopper; widthMil: number; segments: Segment[] };
 type BatchResult = {
   sourceBoardId: string; copyId?: string; requestId: string; paths: PathReadback[];
+  copyScope: 'pcb-only' | 'board-with-schematic'; sourcePair?: BoardPair; copyPair?: BoardPair; copyBoardName?: string;
   state: 'failed' | 'partial' | 'completed'; geometryVerified: boolean; protectedRecordsVerified: boolean; saved: boolean; verified: false;
   error?: { code: string; message: string };
 };
 const toleranceMil = 0.0001;
 
 function pathArgs(fields: Record<string, unknown>): PathArgs {
-  const { boardId, requestId, net, layer, widthMil, points } = fields;
+  const { boardId, requestId, net, layer, widthMil, points, copyScope = 'pcb-only' } = fields;
   const invalid = (msg: string): never => { throw new BoardAccessError('INVALID_PATH', msg); };
   if (typeof boardId !== 'string' || !boardId.trim() || typeof requestId !== 'string' ||
       !requestId.trim() || typeof net !== 'string' || !net.trim()) return invalid('需要 boardId、requestId 和精确网络名。');
   if (typeof layer !== 'number' || !Number.isSafeInteger(layer) || layer < 1 ||
       typeof widthMil !== 'number' || !Number.isFinite(widthMil) || widthMil <= 0) return invalid('需要有效图层和有限的正线宽。');
+  if (copyScope !== 'pcb-only' && copyScope !== 'board-with-schematic') return invalid('copyScope 只能是 pcb-only 或 board-with-schematic。');
   if (!Array.isArray(points) || points.length < 2 || points.length > 129) return invalid('points 须为 2 至 129 个连续 mil 坐标。');
   const path: Point[] = [];
   for (const point of points) {
@@ -33,7 +37,7 @@ function pathArgs(fields: Record<string, unknown>): PathArgs {
     }
     path.push({ x: point.x, y: point.y });
   }
-  return { boardId, requestId, net, layer, widthMil, points: path };
+  return { boardId, requestId, net, layer, widthMil, points: path, copyScope };
 }
 
 type Copper = { start: Point; end: Point; widthMil: number };
@@ -130,7 +134,7 @@ export function createPathWriter(api: EDA, gate: BoardWriteGate) {
 
   async function write(paths: PathArgs[]): Promise<BatchResult> {
     const { boardId, requestId } = paths[0];
-    const result: BatchResult = { sourceBoardId: boardId, requestId,
+    const result: BatchResult = { sourceBoardId: boardId, requestId, copyScope: paths[0].copyScope,
       paths: paths.map(({ net, layer, widthMil }) => ({ net, layer, widthMil, segments: [] })),
       state: 'failed', geometryVerified: false, protectedRecordsVerified: false, saved: false, verified: false };
     let dispatched = false;
@@ -142,7 +146,18 @@ export function createPathWriter(api: EDA, gate: BoardWriteGate) {
       }
       await checkRouteLayers(api, layers);
       const original = await canvasRecords(api);
-      const copy = await openVerifiedCopy(api, source, original, id => { result.copyId = id; });
+      let copy: IDMT_EditorDocumentItem;
+      if (paths[0].copyScope === 'board-with-schematic') {
+        if (!source.parentProjectUuid || !await api.dmt_Project.waitForReady(source.parentProjectUuid)) {
+          throw new BoardAccessError('BOARD_PAIR_UNAVAILABLE', '源 PCB 的工程身份或工程树尚未就绪。');
+        }
+        const sourcePair = await readBoardPair(api, source.parentProjectUuid, boardId);
+        result.sourcePair = sourcePair;
+        copy = await openVerifiedBoardCopy(api, source, original, sourcePair,
+          name => { result.copyBoardName = name; }, id => { result.copyId = id; }, pair => { result.copyPair = pair; });
+      } else {
+        copy = await openVerifiedCopy(api, source, original, id => { result.copyId = id; });
+      }
       await checkRouteLayers(api, layers);
       for (const [index, { net, layer, widthMil, points }] of paths.entries()) {
         for (let i = 1; i < points.length; i++) {
@@ -174,12 +189,16 @@ export function createPathWriter(api: EDA, gate: BoardWriteGate) {
         throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '回读发现受保护记录变化、原有铜线缺失或出现指定路径以外的铜线。副本保留供核查。');
       }
       result.protectedRecordsVerified = true;
+      if (result.sourcePair && result.copyPair) {
+        await verifyBoardCopyPairs(api, result.sourcePair, result.copyPair);
+        await verifyFocus(api, copy);
+      }
       if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '铜线回读已通过，但副本保存未获确认。');
       result.saved = true;
       await verifyFocus(api, copy);
       result.state = 'completed';
     } catch (error) {
-      result.state = dispatched ? 'partial' : 'failed';
+      result.state = dispatched || result.copyBoardName ? 'partial' : 'failed';
       result.error = { code: error instanceof BoardAccessError ? error.code : 'PATH_HOST_ERROR',
         message: error instanceof Error ? error.message : String(error) };
     }
@@ -206,6 +225,9 @@ export function createPathWriter(api: EDA, gate: BoardWriteGate) {
       return submit('routePathCopy', [pathArgs(fields)]).then(({ paths, ...result }) => ({ ...result, ...paths[0] }));
     },
     routePathsCopy(fields: Record<string, unknown>) {
+      if (fields.copyScope !== undefined) {
+        throw new BoardAccessError('INVALID_PATH', 'routePathsCopy 暂不支持 board-with-schematic，请使用 routePathCopy。');
+      }
       if (!Array.isArray(fields.paths) || fields.paths.length < 2 || fields.paths.length > 3) {
         throw new BoardAccessError('INVALID_PATH', '批量布线需要 2 至 3 个不同网络的路径。');
       }
@@ -214,7 +236,7 @@ export function createPathWriter(api: EDA, gate: BoardWriteGate) {
             Object.keys(path).some(key => !['net','layer','widthMil','points'].includes(key))) {
           throw new BoardAccessError('INVALID_PATH', '每项路径只接受 net、layer、widthMil 和 points。');
         }
-        return pathArgs({ ...path, boardId: fields.boardId, requestId: fields.requestId });
+        return pathArgs({ ...path, boardId: fields.boardId, requestId: fields.requestId, copyScope: fields.copyScope });
       });
       if (new Set(paths.map(p => p.net)).size !== paths.length) throw new BoardAccessError('INVALID_PATH', '网络名称重复。');
       return submit('routePathsCopy', paths);

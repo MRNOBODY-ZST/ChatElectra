@@ -20,7 +20,8 @@ describe('external.chatElectra contract', () => {
     const { api, functions } = registry();
     const names = registerBridge(api);
     expect(names).toEqual([...functions.keys()]);
-    expect(await functions.get('bridgeInfo')!()).toMatchObject({ name: 'ChatElectra', protocolVersion: 1, tools: names });
+    expect(await functions.get('bridgeInfo')!()).toMatchObject({ name: 'ChatElectra', protocolVersion: 1, tools: names,
+      capabilities: { schematicBoardCopy: true } });
   });
 
   it('rejects wrong fields and unbound board operations before contacting the host', async () => {
