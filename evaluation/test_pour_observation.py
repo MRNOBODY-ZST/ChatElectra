@@ -10,6 +10,25 @@ from probe_poured import copy_native_project, directory_digest, inspect_filesyst
 
 
 class PourComparison(unittest.TestCase):
+    def test_sealed_rebuild_tracks_fill_kind_and_checks_original_bytes(self):
+        base = Path(__file__).parent / "outline-regression/copper-gap"
+        receipt = json.loads((base / "rebuilt-project.json").read_text())
+        original = json.loads((base / "poured-native.json").read_text())
+        self.assertEqual(receipt["maskedSha256"], original["maskedSha256"])
+        self.assertEqual(receipt["source"], original["source"])
+        self.assertTrue(receipt["saved"])
+        self.assertEqual({r["sha256"] for r in receipt["sourceDirectoryChecks"]}, {receipt["sourceDirectorySha256"]})
+        self.assertEqual(receipt["copyBefore"]["all"], [])
+        for stage in ("copyAfter", "copyReopened"):
+            result = receipt[stage]
+            self.assertEqual(result["target"]["groundRatlines"], 0)
+            self.assertEqual(len(result["target"]["groundPins"]), 13)
+            self.assertEqual(result["topGroundToExistingTraces"]["status"], "unknown")
+            for layer, solid, stroked in ((1, 11, 27), (2, 3, 7)):
+                records = next(p["region"]["fills"] for p in result["pours"] if p["layer"] == layer and p["net"] == "GND")
+                self.assertEqual(sum(f["fill"] is True and f["width"] == 0 for f in records), solid)
+                self.assertEqual(sum(f["fill"] is False and f["width"] == 1 for f in records), stroked)
+
     def test_clone_has_independent_complete_directory_content(self):
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
