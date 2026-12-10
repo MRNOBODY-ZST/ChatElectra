@@ -14,6 +14,7 @@ from model_process import run_harness
 
 
 TIME_LIMIT_SECONDS = 210
+MAX_REPLY_BYTES = 8192
 CAPTURE_FILES = ("native.json", "bottom-full.gbl", "bottom-copperfilled.gbl")
 
 
@@ -27,6 +28,28 @@ def capture_root():
 
 def published(directory):
     return all((directory / name).is_file() and not (directory / name).is_symlink() for name in CAPTURE_FILES)
+
+
+def harness_reply(result):
+    def size(data):
+        return len(json.dumps(data, ensure_ascii=False).encode("utf8"))
+
+    if size(result) <= MAX_REPLY_BYTES:
+        return result
+    result = dict(result)
+    result["responseCompacted"] = True
+    if "pourFrames" in result:
+        result["pourFrameCount"] = len(result.pop("pourFrames"))
+        result["frameEvidence"] = "native.json#/frames"
+    if size(result) <= MAX_REPLY_BYTES:
+        return result
+    # A long path or net name must not hide the actual numerical answer.
+    compact = {k: result[k] for k in ("status", "captureId", "reason", "responseCompacted", "pourFrameCount",
+               "frameEvidence", "lowerNm", "upperNm", "lowerMil", "upperMil") if k in result}
+    for key in ("captureDir", "boardId", "trace", "pourNet", "designSha256", "gerberSha256", "upperWitness"):
+        if key in result and size({**compact, key: result[key]}) <= MAX_REPLY_BYTES:
+            compact[key] = result[key]
+    return compact
 
 
 def run(args):
@@ -74,8 +97,11 @@ def run(args):
                     or (trace["id"], trace["net"], trace["layer"]) != (args["traceId"], args["traceNet"], 2)
                     or result["pourNet"] != args["pourNet"]):
                 return {"status": "unknown", "reason": "measurement-identity-mismatch"}
-        elif not result.get("reason"):
-            raise ValueError("Unrecognized copper measurement response")
+        else:
+            reason = result.get("reason")
+            if not isinstance(reason, str) or not reason:
+                raise ValueError("Unrecognized copper measurement response")
+            result = {"status": "unknown", "reason": reason[:1200]}
     except subprocess.TimeoutExpired:
         result = {"status": "unknown", "reason": "workbench-measurement-timeout", "timeoutSeconds": TIME_LIMIT_SECONDS}
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
@@ -88,4 +114,4 @@ def run(args):
         result.update(captureId=capture_id, captureDir=str(directory))
     elif result["status"] == "bounded":
         return {"status": "unknown", "reason": "capture-not-found-or-incomplete"}
-    return result
+    return harness_reply(result)

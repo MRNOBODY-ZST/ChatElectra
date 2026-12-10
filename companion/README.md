@@ -111,6 +111,8 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 
 `bounded` 给出这根铜线相对该网铺铜的区间，按 `lowerNm` 与 `upperNm` 比较工程阈值。多网实铜归属不清、实际填充缺失或宿主图形无法完整建模时返回 `unknown` 与具体原因。每次调用最多 210 秒；若在两张图已保存后的分析阶段超时，返回的 `captureId` 可用于离线重算。[操作步骤与适用范围](../.agents/skills/review-pour-clearance/SKILL.md) · [实板采集与离线对照](../evaluation/rule-regression/bmp280-user-pour-entry/README.md)
 
+工作台返回给 Harness 的测量文本限 8 KiB。底层有大量同网铺铜框时，`responseCompacted` 提示本次结果已缩短，`pourFrameCount` 给出参与测量的框数。可打开同一捕获的 `native.json`，从 `frames` 核对各框、网名、关联填充和路径，或用操作步骤中的离线 CLI 读取完整测量结果。
+
 工作台在派发写入前将请求记入本机 SQLite。相同参数和 requestId 的重试返回已有结果。服务断线且未取得宿主回执时，返回 `outcome-unknown` 和 `saved:null`，同一请求保持单次派发。通过已有副本、网络和 DRC 对账后再决定后续操作。`no-local-record` 表示此本地库没有相应记录。原生 SDK 或其他机器发起的写入应在各自工程中检查。Windows 默认位置是 `%LOCALAPPDATA%\ChatElectra\write-receipts.sqlite3`，可用 `CHATELECTRA_RECEIPT_DB` 指定文件。
 
 从全新的测试项目运行 `node extension/scripts/test-live-workbench.mjs` 可检查握手、写副本、终止并重启工作台、重取同一回执和重开读网。在源板 `4a741480e59d081a` 对应的本次实测中，副本 `efbcc380e96dda49` 保存后读回 3 段铜、目标网 0 飞线、全板 DRC 3 → 1，跨进程重试新增副本 0 个。

@@ -178,6 +178,23 @@ class WorkbenchPour(unittest.TestCase):
         for field in ("captureId", "captureDir", "lowerNm", "upperNm"):
             self.assertNotIn(field, data)
 
+    def test_large_frame_inventories_keep_measurement_and_point_to_local_evidence(self):
+        evidence(self.store / CAPTURE)
+        raw = {**bounded(), "pourFrames": [
+            {"parent": f"frame-{i}", "pouredId": f"poured-{i}", "fillCount": 3} for i in range(2000)]}
+        child = subprocess.CompletedProcess([], 0, json.dumps(raw), "")
+        with patch("workbench_pour.run_harness", return_value=child):
+            reply, = rpc([call(OFFLINE)])
+        body = reply["content"][0]["text"]
+        self.assertLessEqual(len(body.encode("utf8")), 8192)
+        data = json.loads(body)
+        self.assertTrue(data["responseCompacted"])
+        self.assertEqual(data["pourFrameCount"], 2000)
+        self.assertNotIn("pourFrames", data)
+        self.assertEqual(data["frameEvidence"], "native.json#/frames")
+        self.assertEqual(data["gerberSha256"], raw["gerberSha256"])
+        self.assertEqual((data["captureId"], data["lowerNm"], data["upperNm"]), (CAPTURE, 24990, 25010))
+
     def test_timeout_after_publication_keeps_the_evidence_for_replay(self):
         def timed_out(command, prompt, cwd, timeout):
             target = self.check_command(command, live=True)
