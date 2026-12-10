@@ -2,7 +2,7 @@
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 
-**#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [发布包及校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0) · [赛事立项与提交](docs/contest-entry.md)
+**#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [0.5.1 插件及校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.1) · [赛事立项与提交](docs/contest-entry.md)
 
 | 在嘉立创专业版重开的工程 | 实际结果 |
 |---|---|
@@ -45,7 +45,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 ## 从安装到第一次调用
 
-可直接下载已在 LCEDA Pro 4.1.128 验证的安装包；需要在 Harness 中使用布线或知识检索时，同时取得仓库源码及下述依赖。[下载 0.5.0 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.5.0/chatelectra-bridge-0.5.0.eext) · [版本与 SHA-256](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0)
+当前安装包为 **0.5.1**，在 LCEDA Pro 4.1.128 验证。升级扩展后同步更新仓库源码，Codex 和 Claude Code 的规划脚本便能同时报告覆铜框、关联填充状态、目标窗口和受影响的原生对象。展开发布页中的 `SHA256SUMS.txt` 可核对下载。三案例的整板发布验收对应上文的 0.5.0。[下载 0.5.1 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.5.1/chatelectra-bridge-0.5.1.eext) · [SHA-256 和实机回执](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.1) · [BMP280 的实际预览](evaluation/rule-regression/bmp280-region-051/README.md)
 
 1. 在 Windows 安装并打开嘉立创 EDA 专业版。本版本针对 **4.1.128** 开发，终端应能找到 `lceda-pro`。用 `lceda-pro doctor | Out-String` 检查客户端连接。
 2. 用 Node.js 22 或更新版本构建插件。在仓库根目录运行以下命令。
