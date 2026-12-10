@@ -1,4 +1,4 @@
 # Run manifests check the exact bytes of each trial receipt.
 *-?.json text eol=lf
 # Preserve byte identities of the unzipped native manufacturing output.
-*.gbl -text
+*.gbl -text whitespace=-blank-at-eof
