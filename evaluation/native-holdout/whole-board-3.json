@@ -1,0 +1,11 @@
+{
+  "experiment": "native-whole-board-copy",
+  "sourceSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+  "runnerRevision": "62fef535103c7b3be35d9cf972dbb5735fae9853",
+  "phase": "capture-source",
+  "convertedSha256": "0925ef02319de7ada76679406c66c6084c2bcf5fb1d521730b775f5852fee971",
+  "convertedAfterSha256": "0925ef02319de7ada76679406c66c6084c2bcf5fb1d521730b775f5852fee971",
+  "status": "incomplete",
+  "reason": "{'code': 'EXECUTION_ERROR', 'message': \"Cannot read properties of undefined (reading 'length')\", 'cause': {'name': 'TypeError'}}",
+  "archiveAfterSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2"
+}

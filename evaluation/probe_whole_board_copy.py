@@ -19,7 +19,7 @@ CASE = ROOT / "native-holdout"
 READY = """
     let pcbs=[];
     for(let i=0;i<40 && !pcbs.length;i++){
-      pcbs=await eda.dmt_Pcb.getAllPcbsInfo();
+      pcbs=(await eda.dmt_Pcb.getAllPcbsInfo()) || [];
       if(!pcbs.length)await new Promise(r=>setTimeout(r,250));
     }
     const target=pcbs.find(p=>p.uuid===q.pcb);
