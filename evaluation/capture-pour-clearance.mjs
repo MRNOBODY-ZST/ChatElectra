@@ -5,18 +5,20 @@ import { captureCopper } from './bmp280-export-copper.mjs';
 import { normalizedRecordSha256 } from './copper-inventory.mjs';
 import { nativeRecords } from './native-records.mjs';
 
-async function checkpoint(invoke, boardId) {
+export async function checkpoint(invoke, boardId) {
   const result = await invoke(`
     const first = await eda.dmt_SelectControl.getCurrentDocumentInfo();
     if (first?.documentType !== 3 || first.uuid !== __CLI__.args.boardId || !first.tabId) throw Error('wrong active PCB');
     const source = await eda.sys_FileManager.getDocumentSource();
     const last = await eda.dmt_SelectControl.getCurrentDocumentInfo();
-    if (last?.uuid !== first.uuid || last.tabId !== first.tabId || last.documentType !== 3) throw Error('PCB changed during source read');
-    return {boardId:last.uuid,source};
+    if (last?.uuid !== first.uuid || last.tabId !== first.tabId || last.parentProjectUuid !== first.parentProjectUuid ||
+        last.documentType !== 3) throw Error('PCB changed during source read');
+    return {boardId:last.uuid,projectId:last.parentProjectUuid,tabId:last.tabId,source};
   `, {boardId});
   if (result.boardId !== boardId || typeof result.source !== 'string') throw Error('missing checkpoint or wrong PCB');
   const records = nativeRecords(result.source, boardId);
-  return {records, identity: {boardId: result.boardId, designSha256: normalizedRecordSha256(records)}};
+  return {records, projectId:result.projectId, tabId:result.tabId,
+    identity: {boardId: result.boardId, designSha256: normalizedRecordSha256(records)}};
 }
 
 export async function readActiveCopper(invoke, {session, boardId, traceId, traceNet, pourNet, additionalPourNets=[]}) {

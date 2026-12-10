@@ -35,7 +35,8 @@ async function readLinkedCopper(native, id, lineId, traceNet, pourNets) {
   }))};
 }
 
-export async function captureCopper({native, id, lineId, traceNet, pourNet, additionalPourNets=[], records, read, verifyInventoryWindow=false}) {
+export async function captureCopper({native, id, lineId, traceNet, pourNet, additionalPourNets=[], records, read,
+  verifyInventoryWindow=false, returnEndFrames=false}) {
   const pourNets=[pourNet,...additionalPourNets];
   const {frames,trace,globalBottomPoured} = await readLinkedCopper(native,id,lineId,traceNet,pourNets);
   const boardOutlineRecords = [...records].flatMap(([key,data])=>{
@@ -67,6 +68,7 @@ export async function captureCopper({native, id, lineId, traceNet, pourNet, addi
     const start = copperInventorySha256(frames, trace), end = copperInventorySha256(after.frames, after.trace);
     if (start!==end) throw Error('trace or bottom fill inventory changed during capture');
     result.inventoryWindow = {start,end};
+    if (returnEndFrames) result.endFrames = after.frames;
   }
   return result;
 }

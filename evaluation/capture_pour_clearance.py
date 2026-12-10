@@ -48,8 +48,8 @@ def write_copper_capture(directory, capture, **metadata):
         out.write("\n")
 
 
-def read_active(request):
-    entry = Path(__file__).with_name("capture-pour-clearance.mjs")
+def read_active(request, script="capture-pour-clearance.mjs"):
+    entry = Path(__file__).with_name(script)
     result = subprocess.run(["node", str(entry)], input=json.dumps(request), capture_output=True,
                             encoding="utf8", errors="strict", timeout=330)
     if result.returncode:
@@ -75,6 +75,12 @@ def capture_and_review(directory, *, session, board_id, trace_id, trace_net, pou
             or capture["sessionId"] != session or (trace["id"], trace["net"], trace["layer"]) != (trace_id, trace_net, 2)
             or capture["pourNet"] != pour_net or capture.get("additionalPourNets",[])!=extra):
         raise ValueError("capture identity changed before publication")
+    publish_capture(target, capture)
+    return {**review_capture(target, trace_id=trace_id, trace_net=trace_net, pour_net=pour_net,additional_pour_nets=extra),
+            "captureDir": str(target)}
+
+
+def publish_capture(target, capture):
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".ce-pour-", dir=target.parent) as work:
         stage = Path(work) / "evidence"
@@ -83,8 +89,6 @@ def capture_and_review(directory, *, session, board_id, trace_id, trace_net, pou
         if target.exists() or target.is_symlink():
             raise FileExistsError(f"capture directory already exists: {target}")
         stage.rename(target)
-    return {**review_capture(target, trace_id=trace_id, trace_net=trace_net, pour_net=pour_net,additional_pour_nets=extra),
-            "captureDir": str(target)}
 
 
 def main():
