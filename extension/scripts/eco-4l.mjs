@@ -64,7 +64,54 @@ function verifyMove(before, after, move) {
   }
 }
 
-async function evaluate(project, sourceOnly) {
+function copperGraph(net, state) {
+  const terminals=state.components.flatMap(c=>c.pins.filter(p=>p.net===net).map(p=>[p.x,p.y]));
+  const copper=state.lines.filter(l=>l.net===net), graph=new Map();
+  const key=p=>p.map(n=>Math.round(n*1000)).join(',');
+  for (const l of copper) {
+    if (l.layer!==1) return {net,status:'unsupported-layer'};
+    const [a,b]=[key(l.xy.slice(0,2)),key(l.xy.slice(2))];
+    if (!graph.has(a))graph.set(a,new Set()); if (!graph.has(b))graph.set(b,new Set());
+    graph.get(a).add(b);graph.get(b).add(a);
+  }
+  if (terminals.length!==2 || !terminals.every(p=>graph.has(key(p)))) return {net,status:'terminal-uncovered',segments:copper.length};
+  const stack=[key(terminals[0])],seen=new Set();
+  while (stack.length) {const p=stack.pop();if(seen.has(p))continue;seen.add(p);stack.push(...graph.get(p));}
+  const leaves=[...graph.keys()].filter(k=>graph.get(k).size===1);
+  const simple=seen.size===graph.size && graph.size===copper.length+1 && leaves.length===2 && terminals.every(p=>leaves.includes(key(p)));
+  return {net,status:simple?'single-chain':'unproven-chain',segments:copper.length};
+}
+
+async function tryNative(context, placementId, placed, sourceDrc) {
+  const {call,native,session,onBoard}=context;
+  // The DRC baseline can change editor bookkeeping; copy from its persisted version.
+  assert.equal(await native('return await eda.pcb_Document.save();'),true);
+  await focus(native,placementId,true);
+  let job=await call('routeCopy',{boardId:placementId,nets:contract.targetNets,layers:[1],requestId:'reroute-'+placementId});
+  const deadline=Date.now()+60000;
+  while (['submitted','queued','running'].includes(job.state) && Date.now()<deadline) {
+    await new Promise(resolve=>setTimeout(resolve,250));
+    job=await call('routeStatus',{jobId:job.jobId});
+  }
+  if(job.state!=='completed') {
+    if(job.jobId && ['submitted','queued','running'].includes(job.state))await call('cancelRoute',{jobId:job.jobId});
+    return {state:job.state,error:job.error,copyId:job.copyId,accepted:false};
+  }
+  const saved=await call('saveRouteCopy',{jobId:job.jobId}); assert.equal(saved.saved,true);
+  await focus(native,job.copyId,true);
+  const result=await onBoard(readInterface,job.copyId);
+  const drc=await captureSnapshot(call,session,job.copyId);
+  const details=compareSnapshots(sourceDrc,drc);
+  const outside=s=>s.lines.filter(l=>!contract.targetNets.includes(l.net));
+  const protectedUnchanged=['activeCopper','stack','components','pairs','pads','fills'].every(k=>sha(placed[k])===sha(result[k])) &&
+    sha(outside(placed))===sha(outside(result));
+  const graphs=contract.targetNets.map(net=>copperGraph(net,result));
+  return {state:job.state,copyId:job.copyId,saved:saved.saved,protectedUnchanged,ratlines:result.ratlines,
+    simpleCopperGraphs:graphs,wholeBoardDrc:details,accepted:protectedUnchanged && drc.state==='passed' &&
+      Object.values(result.ratlines).every(n=>n===0) && graphs.every(g=>g.status==='single-chain')};
+}
+
+async function evaluate(project, sourceOnly, runNative) {
   return withFixtureSession(project,'lceda-pro','chatelectra-eco-4l',async ({session,native,invoke,bridge,ids})=>{
     const started=performance.now();
     const call=(name,args)=>invoke('return await external.chatElectra.'+name+'(__CLI__.args);',args);
@@ -105,27 +152,28 @@ async function evaluate(project, sourceOnly) {
       assert.notEqual(comparison.status,'inconclusive');
       assert.ok(contract.targetNets.some(net=>copied.ratlines[net]>0),'expected open branches after moving routed parts');
       assert.deepEqual(await call('applyPlacementCopy',request),receipt);
+      const nativeOutcome=runNative ? await tryNative({call,native,session,onBoard},receipt.copyBoardId,copied,baseline) : undefined;
       await focus(native,project.pcbId);
       assert.deepEqual(await onBoard(readInterface,project.pcbId),original);
       report.variants.push({input:alternate,copyBoardId:receipt.copyBoardId,coordinates:copied.components.map(c=>[c.ref,c.x,c.y,c.angle]),
-        ratlinesAfterPlacement:copied.ratlines,drcAfterPlacement:comparison,fixedCopperAndPlaneMatch:true,sourceUnchanged:true});
+        ratlinesAfterPlacement:copied.ratlines,drcAfterPlacement:comparison,fixedCopperAndPlaneMatch:true,sourceUnchanged:true,nativeOutcome});
     }
-    assert.equal((await ids()).length,originals.length+contract.alternates.length);
+    assert.equal((await ids()).length,originals.length+contract.alternates.length+report.variants.filter(v=>v.nativeOutcome?.copyId).length);
     report.durationMs=Math.round(performance.now()-started);
     return report;
   });
 }
 
-const {values}=parseArgs({options:{export:{type:'string'},report:{type:'string'},help:{type:'boolean',short:'h'}}});
+const {values}=parseArgs({options:{export:{type:'string'},report:{type:'string'},native:{type:'boolean'},help:{type:'boolean',short:'h'}}});
 if(values.help) {
-  console.log('node extension/scripts/eco-4l.mjs [--report new-run.json]\n--export NEW_DIR  生成可打开的四层源板。');
+  console.log('node extension/scripts/eco-4l.mjs [--native] [--report new-run.json]\n--export NEW_DIR  生成可打开的四层源板。');
 } else {
-  if(values.export && values.report)throw Error('--export 与 --report 分别运行。');
+  if(values.export && (values.report||values.native))throw Error('--export 与评测选项分别运行。');
   const dir=values.export?path.resolve(values.export):await mkdtemp(path.join(tmpdir(),'ChatElectra-4L-'));
   if(values.export)await mkdir(dir);
   try {
     const project=await createFixtureProject(dir);
-    const report=await evaluate(project,Boolean(values.export));
+    const report=await evaluate(project,Boolean(values.export),values.native);
     if (values.export)console.log(JSON.stringify(project,null,2));
     else {
       const output=JSON.stringify(report,null,2)+'\n';
