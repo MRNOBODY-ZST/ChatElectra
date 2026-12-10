@@ -5,7 +5,7 @@ description: 检索 ChatElectra 本地 PCB 知识库并给出可追溯的出处�
 
 # 查找有适用条件的 PCB 资料
 
-先从问题取得对象和用途，例如 LCEDA 规则查询、特定器件的 USB 差分对、或某个夹具的实测间距。命令从仓库根目录执行，知识库可在 EDA 关闭时查询。
+先从问题取得对象和用途，例如 LCEDA 规则查询、特定器件的 USB 差分对、或某个夹具的实测间距。项目 MCP 服务 `chatelectra_knowledge` 的 `kb_scopes`、`kb_search`、`kb_show` 可直接返回卡片和来源。若已有与卡片适用条件一致的外部求解报告，可用 `kb_check_impedance` 对照阻抗区间。也可从仓库根目录用命令访问同一索引，知识库可在 EDA 关闭时查询。
 
 ```powershell
 python knowledge/kb.py scopes
