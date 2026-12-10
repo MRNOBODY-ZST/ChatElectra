@@ -74,6 +74,14 @@ class ProjectIntegration(unittest.TestCase):
         self.assertEqual(conf.read_bytes(), before)
         self.assertEqual(wrapper.read_text(), "my changes")
 
+    def test_removed_configuration_is_recreated_then_removed_cleanly(self):
+        self.change()
+        (self.directory / project.CLAUDE).unlink()
+        self.assertIn(project.CLAUDE, self.change())
+        (self.directory / project.CODEX).unlink()
+        self.change(True)
+        self.assertEqual(list(self.directory.iterdir()), [])
+
     def test_interrupted_first_install_is_recovered_on_next_command(self):
         with project.transaction(self.directory) as db:
             changes, dirs = project.plan(self.directory, False, sys.executable)

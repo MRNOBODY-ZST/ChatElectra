@@ -106,6 +106,8 @@ def check_entries(existing, expected, label):
 def plan_settings(kind, data, previous, services):
     original = (data or b"").decode("utf-8-sig")
     stripped = original
+    if data is None:
+        previous = {}
     old = previous.get("entries", {})
     if not isinstance(old, dict) or old.keys() - SERVICES:
         raise ValueError("接入记录中的服务名称无效")
@@ -353,9 +355,12 @@ def main():
                 changes, dirs = plan(project, args.action == "remove", args.lceda)
                 if changes:
                     apply(project, changes, dirs, db)
-        print(json.dumps({"action": args.action, "project": str(project), "checkout": str(ROOT),
-                          "files": {k: "create" if a is None else "remove" if b is None else "update"
-                                    for k, (a, b) in changes.items()}}, ensure_ascii=False, indent=2))
+        report = {"action": args.action, "project": str(project), "checkout": str(ROOT),
+                  "files": {k: "create" if a is None else "remove" if b is None else "update"
+                            for k, (a, b) in changes.items()}}
+        if args.action == "plan":
+            report["mcpServers"] = server_config(args.lceda)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
     except (ValueError, OSError, TypeError, KeyError, sqlite3.Error) as exc:
         parser.exit(1, f"{exc}\n")
 
