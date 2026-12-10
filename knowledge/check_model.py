@@ -19,7 +19,7 @@ PROMPT = """我手里的 USB 差分对已经核对为 ESP32-S3 原生接口，�
 仅输出 JSON，字段为 nominalOhm、tolerancePercent、sourceUrl、bridgeStatus（无证据填 no_evidence）。"""
 
 
-def evaluate():
+def ask(prompt, timeout=150):
     command = shutil.which("codex.cmd" if os.name == "nt" else "codex") or shutil.which("codex")
     if not command:
         raise RuntimeError("Codex CLI unavailable")
@@ -39,8 +39,8 @@ def evaluate():
     with tempfile.TemporaryDirectory(prefix="chatelectra-kb-model-") as directory:
         output = Path(directory) / "answer.json"
         start = perf_counter()
-        proc = subprocess.run([*options, "-o",str(output),"-"], cwd=directory, input=PROMPT, capture_output=True,
-                              text=True, encoding="utf-8", timeout=150, check=True)
+        proc = subprocess.run([*options, "-o",str(output),"-"], cwd=directory, input=prompt, capture_output=True,
+                              text=True, encoding="utf-8", timeout=timeout, check=True)
         seconds = round(perf_counter() - start, 2)
         items = [e["item"] for e in map(json.loads, proc.stdout.splitlines()) if e["type"] == "item.completed"]
         answer = json.loads(output.read_text(encoding="utf-8").strip().removeprefix("```json").removesuffix("```").strip())
@@ -58,14 +58,20 @@ def evaluate():
         payload = json.loads(next(block["text"] for block in contents if block["type"] == "text"))
         ids = [card["id"] for card in payload.get("hits", [])]
         records.append({"tool":item["tool"], "arguments":args, "status":payload.get("status", "ok"), "hitIds":ids})
+    return {"cli":version,"configuredModel":config.get("model"),"sessionSeconds":seconds,
+            "prompt":prompt,"completedTools":records,"answer":answer}
+
+
+def evaluate():
+    run = ask(PROMPT)
+    records, answer = run["completedTools"], run["answer"]
     assert any("esp32s3.usb-impedance" in record["hitIds"] or
                record["arguments"].get("id") == "esp32s3.usb-impedance" for record in records)
     assert any(record["arguments"].get("scope") == "cp2102n-usb" and record["status"] == "no_evidence" for record in records)
     assert (answer["nominalOhm"], answer["tolerancePercent"], answer["bridgeStatus"]) == (90, 10, "no_evidence")
     url = "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst"
     assert answer["sourceUrl"].startswith(url + "#L") and "402" in answer["sourceUrl"]
-    return {"ok":True, "cli":version, "configuredModel":config.get("model"), "sessionSeconds":seconds,
-            "prompt":PROMPT,"completedTools":records,"answer":answer}
+    return {"ok":True, **run}
 
 
 if __name__ == "__main__":

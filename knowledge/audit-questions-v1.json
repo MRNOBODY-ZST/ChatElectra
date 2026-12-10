@@ -1,6 +1,6 @@
 [
   {"id":"crystal-distance","question":"裸片 ESP32-S3 使用外置主晶振。晶振和芯片时钟引脚之间厂家给出的最小距离是多少？以 mm 表示。","scope":"esp32s3-crystal","status":"known","value":2.0,"unit":"mm","citations":["s3-xtal-distance-param","s3-xtal-plane-gap"]},
-  {"id":"clearance","question":"locked-guard rev1 的宽窗口布线，验收程序量出的最小铜边距是多少 mil？","scope":"locked-guard","status":"known","value":10,"unit":"mil","citations":["guard-copper"]},
+  {"id":"clearance","question":"locked-guard rev1 的宽窗口布线，验收程序量出的最小铜边距是多少 mil？","scope":"locked-guard","status":"known","value":10,"unit":"mil","citations":["guard-gap"]},
   {"id":"signal-length","question":"两层 MCU 采集板 mcu-2l 冻结案例中，调整八个串阻后，保存重开的 16 个目标网实际总铜长是多少 mil？","scope":"mcu-2l","status":"known","value":6234.48,"unit":"mil","citations":["mcu.routing-and-drc"]},
   {"id":"uart-value","question":"ESP32-S3 裸片的 U0TXD 串联终端，当前知识包给出的指定阻值是多少欧姆？","scope":"esp32s3-uart","status":"unknown","value":null,"unit":null},
   {"id":"keepout-area","question":"在 ESP32-S3 外置主晶振设计中，顶层 GND 至少多少平方毫米才算充足、能采用指南的晶振隔离区建议？","scope":"esp32s3-crystal","status":"unknown","value":null,"unit":null},
