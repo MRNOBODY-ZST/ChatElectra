@@ -1,0 +1,534 @@
+{
+  "id": "chatelectra-555-r1",
+  "outline": {
+    "widthMil": 2000,
+    "heightMil": 1350
+  },
+  "officialCliSkill": "0bbcd31e0903db6b4ca2db35129d8a68fea27bb0",
+  "parts": [
+    {
+      "ref": "J1",
+      "mpn": "USB4125-GF-A",
+      "supplier": "C3151650",
+      "footprint": "USB-C-SMD_TYPE-C-6P",
+      "value": "5 V power only",
+      "group": "typec",
+      "pins": {
+        "A9": "VBUS",
+        "B9": "VBUS",
+        "A5": "CC1",
+        "B5": "CC2",
+        "A12": "GND",
+        "B12": "GND",
+        "1": "GND",
+        "2": "GND"
+      },
+      "sch": [
+        200,
+        720,
+        0
+      ],
+      "pcb": [
+        275,
+        1180,
+        180
+      ]
+    },
+    {
+      "ref": "R1",
+      "mpn": "0603WAF5101T5E",
+      "supplier": "C23186",
+      "footprint": "R0603",
+      "value": "5.1 kΩ",
+      "group": "typec",
+      "pins": {
+        "1": "CC1",
+        "2": "GND"
+      },
+      "sch": [
+        420,
+        760,
+        0
+      ],
+      "pcb": [
+        235,
+        1000,
+        0
+      ]
+    },
+    {
+      "ref": "R2",
+      "mpn": "0603WAF5101T5E",
+      "supplier": "C23186",
+      "footprint": "R0603",
+      "value": "5.1 kΩ",
+      "group": "typec",
+      "pins": {
+        "1": "CC2",
+        "2": "GND"
+      },
+      "sch": [
+        420,
+        680,
+        0
+      ],
+      "pcb": [
+        385,
+        960,
+        0
+      ]
+    },
+    {
+      "ref": "U1",
+      "mpn": "MCP73831T-2ACI/OT",
+      "supplier": "C424093",
+      "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+      "value": "1S 4.20 V linear charger",
+      "group": "charge",
+      "pins": {
+        "1": "STAT",
+        "2": "GND",
+        "3": "CHG_BAT",
+        "4": "VBUS",
+        "5": "PROG"
+      },
+      "sch": [
+        690,
+        720,
+        0
+      ],
+      "pcb": [
+        700,
+        1000,
+        0
+      ]
+    },
+    {
+      "ref": "R3",
+      "mpn": "0603WAF2002T5E",
+      "supplier": "C4184",
+      "footprint": "R0603",
+      "value": "20 kΩ",
+      "group": "charge",
+      "pins": {
+        "1": "PROG",
+        "2": "GND"
+      },
+      "sch": [
+        880,
+        750,
+        0
+      ],
+      "pcb": [
+        815,
+        1000,
+        90
+      ]
+    },
+    {
+      "ref": "C1",
+      "mpn": "GRM21BR61A475KA73L",
+      "supplier": "C97913",
+      "footprint": "C0805",
+      "value": "4.7 µF X5R",
+      "group": "charge",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "sch": [
+        490,
+        585,
+        0
+      ],
+      "pcb": [
+        540,
+        960,
+        90
+      ]
+    },
+    {
+      "ref": "C2",
+      "mpn": "GRM21BR61A475KA73L",
+      "supplier": "C97913",
+      "footprint": "C0805",
+      "value": "4.7 µF X5R",
+      "group": "charge",
+      "pins": {
+        "1": "CHG_BAT",
+        "2": "GND"
+      },
+      "sch": [
+        880,
+        620,
+        0
+      ],
+      "pcb": [
+        700,
+        855,
+        0
+      ]
+    },
+    {
+      "ref": "TP1",
+      "mpn": "TSW-101-07-G-S",
+      "supplier": "C3347496",
+      "footprint": "HDR-TH_1P-P2.54-V-M",
+      "value": "Charge status",
+      "group": "charge",
+      "pins": {
+        "1": "STAT"
+      },
+      "sch": [
+        700,
+        570,
+        0
+      ],
+      "pcb": [
+        900,
+        1110,
+        0
+      ]
+    },
+    {
+      "ref": "J2",
+      "mpn": "B2B-PH-K-S",
+      "supplier": "C20504437",
+      "footprint": "CONN-TH_B2B-PH-K-S",
+      "value": "Protected 1S pack; verify polarity",
+      "group": "power",
+      "pins": {
+        "1": "PACK",
+        "2": "GND"
+      },
+      "sch": [
+        170,
+        380,
+        0
+      ],
+      "pcb": [
+        250,
+        680,
+        90
+      ]
+    },
+    {
+      "ref": "JP1",
+      "mpn": "TSW-103-07-G-S",
+      "supplier": "C3335811",
+      "footprint": "HDR-TH_3P-P2.54-V-M",
+      "value": "1–2 charge / 2–3 run",
+      "group": "power",
+      "pins": {
+        "1": "CHG_BAT",
+        "2": "PACK",
+        "3": "SYS"
+      },
+      "sch": [
+        425,
+        380,
+        0
+      ],
+      "pcb": [
+        590,
+        680,
+        0
+      ]
+    },
+    {
+      "ref": "U2",
+      "mpn": "TLC555IDR",
+      "supplier": "C6987",
+      "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "value": "CMOS 555",
+      "group": "timer",
+      "pins": {
+        "1": "GND",
+        "2": "RAMP",
+        "3": "CLOCK",
+        "4": "SYS",
+        "5": "CONT",
+        "6": "RAMP",
+        "7": "DISCH",
+        "8": "SYS"
+      },
+      "sch": [
+        695,
+        370,
+        0
+      ],
+      "pcb": [
+        1060,
+        635,
+        0
+      ]
+    },
+    {
+      "ref": "R4",
+      "mpn": "0603WAF1002T5E",
+      "supplier": "C25804",
+      "footprint": "R0603",
+      "value": "10 kΩ",
+      "group": "timer",
+      "pins": {
+        "1": "SYS",
+        "2": "DISCH"
+      },
+      "sch": [
+        445,
+        230,
+        0
+      ],
+      "pcb": [
+        1005,
+        825,
+        0
+      ]
+    },
+    {
+      "ref": "R5",
+      "mpn": "0603WAF4702T5E",
+      "supplier": "C25819",
+      "footprint": "R0603",
+      "value": "47 kΩ",
+      "group": "timer",
+      "pins": {
+        "1": "DISCH",
+        "2": "RAMP"
+      },
+      "sch": [
+        690,
+        235,
+        0
+      ],
+      "pcb": [
+        1180,
+        660,
+        90
+      ]
+    },
+    {
+      "ref": "C3",
+      "mpn": "GRM31CR61A476KE15L",
+      "supplier": "C426659",
+      "footprint": "C1206",
+      "value": "47 µF X5R",
+      "group": "timer",
+      "pins": {
+        "1": "RAMP",
+        "2": "GND"
+      },
+      "sch": [
+        885,
+        285,
+        0
+      ],
+      "pcb": [
+        1270,
+        585,
+        90
+      ]
+    },
+    {
+      "ref": "C4",
+      "mpn": "GRM188R71C103KA01D",
+      "supplier": "C190784",
+      "footprint": "C0603",
+      "value": "10 nF",
+      "group": "timer",
+      "pins": {
+        "1": "CONT",
+        "2": "GND"
+      },
+      "sch": [
+        885,
+        410,
+        0
+      ],
+      "pcb": [
+        1060,
+        465,
+        0
+      ]
+    },
+    {
+      "ref": "C5",
+      "mpn": "GRM188R71C104KA01D",
+      "supplier": "C45000",
+      "footprint": "C0603",
+      "value": "100 nF",
+      "group": "timer",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "sch": [
+        675,
+        120,
+        0
+      ],
+      "pcb": [
+        925,
+        635,
+        90
+      ]
+    },
+    {
+      "ref": "TP2",
+      "mpn": "TSW-101-07-G-S",
+      "supplier": "C3347496",
+      "footprint": "HDR-TH_1P-P2.54-V-M",
+      "value": "555 OUT",
+      "group": "timer",
+      "pins": {
+        "1": "CLOCK"
+      },
+      "sch": [
+        465,
+        105,
+        0
+      ],
+      "pcb": [
+        830,
+        500,
+        0
+      ]
+    },
+    {
+      "ref": "U3",
+      "mpn": "TLV9001IDBVR",
+      "supplier": "C398363",
+      "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+      "value": "Buffer timing capacitor",
+      "group": "driver",
+      "pins": {
+        "1": "BUF",
+        "2": "GND",
+        "3": "RAMP",
+        "4": "BUF",
+        "5": "SYS"
+      },
+      "sch": [
+        1090,
+        695,
+        0
+      ],
+      "pcb": [
+        1450,
+        575,
+        0
+      ]
+    },
+    {
+      "ref": "C6",
+      "mpn": "GRM188R71C104KA01D",
+      "supplier": "C45000",
+      "footprint": "C0603",
+      "value": "100 nF",
+      "group": "driver",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "sch": [
+        1100,
+        570,
+        0
+      ],
+      "pcb": [
+        1440,
+        705,
+        0
+      ]
+    },
+    {
+      "ref": "R6",
+      "mpn": "0603WAF1001T5E",
+      "supplier": "C21190",
+      "footprint": "R0603",
+      "value": "1 kΩ",
+      "group": "driver",
+      "pins": {
+        "1": "BUF",
+        "2": "BASE"
+      },
+      "sch": [
+        1305,
+        675,
+        0
+      ],
+      "pcb": [
+        1570,
+        520,
+        0
+      ]
+    },
+    {
+      "ref": "Q1",
+      "mpn": "BC847B,215",
+      "supplier": "C57668",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "value": "NPN emitter follower current sink",
+      "group": "driver",
+      "pins": {
+        "1": "BASE",
+        "2": "SINK_E",
+        "3": "LED_K"
+      },
+      "sch": [
+        1485,
+        670,
+        0
+      ],
+      "pcb": [
+        1700,
+        550,
+        0
+      ]
+    },
+    {
+      "ref": "R7",
+      "mpn": "0603WAF3300T5E",
+      "supplier": "C23138",
+      "footprint": "R0603",
+      "value": "330 Ω",
+      "group": "driver",
+      "pins": {
+        "1": "SINK_E",
+        "2": "GND"
+      },
+      "sch": [
+        1485,
+        530,
+        0
+      ],
+      "pcb": [
+        1690,
+        415,
+        0
+      ]
+    },
+    {
+      "ref": "D1",
+      "mpn": "LTST-C190KRKT",
+      "supplier": "C94869",
+      "footprint": "LED0603-RD_RED",
+      "value": "Red breathing LED",
+      "group": "driver",
+      "pins": {
+        "1": "LED_K",
+        "2": "SYS"
+      },
+      "sch": [
+        1490,
+        810,
+        0
+      ],
+      "pcb": [
+        1810,
+        670,
+        90
+      ]
+    }
+  ]
+}
