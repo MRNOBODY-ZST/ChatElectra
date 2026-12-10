@@ -110,6 +110,17 @@ lceda-pro open --path $entry.FullName | Out-String
 
 在工程树中双击与报告 UUID 对应的 PCB 标题。看 B 的原理图时双击 **P1**。不同运行各自产生新的板号，比较某次布线前后的画面应使用同一次报告中的源板和最终板。若找不到先前的 ID，可用 `python companion/chatelectra.py --runs $runs list` 找回最近 30 次状态。失败时按运行目录打开 `stderr.log` 查看具体阶段，例如桌面端未连接、系统库查询无匹配或宿主响应超时。保留失败记录，再串行重跑相应案例即可生成新的独立运行。[辅助程序及日志格式](../companion/README.md)
 
+## 从固定提交重新构建并运行软件测试
+
+下面的命令适用于开发者和复现者。用一个新目录接收结果。程序从本地 Git 对象创建临时干净检出，按 lockfile 安装依赖，校验 TypeScript，构建扩展，然后运行插件测试、几何微任务、辅助程序和知识库的离线测试。首次安装 npm 依赖需要网络。Python 测试使用空的用户缓存，需要上游板文件的测试会在日志中列为跳过。
+
+```powershell
+$result = Join-Path $env:TEMP ('ChatElectra-check-' + [guid]::NewGuid().ToString('N'))
+python companion/check_checkout.py $result --revision 7301901 --sha256 b8ec0caf506ce5d4703fb2d6d59edb3d40d636d8d8486ea45cd0877bec90ea43
+```
+
+该提交的扩展在 Windows 11、Node 24.14.0、Python 3.13.11 上重建，与 0.5.1 发布包 SHA-256 一致。输出目录包含构建得到的 `.eext`、每阶段原始日志及 `report.json`。切换自有提交时换成相应的 `--revision`，需要和指定发布包逐字节对照时再提供该包的 `--sha256`。实机 A、B、C 的新板号、落铜和重开结果由前面的宿主步骤独立产生。[构建包的实机版本与摘要](../evaluation/rule-regression/bmp280-region-051/README.md)
+
 ## 记录一次独立复现
 
 如果你在另一台电脑上试用，可以在项目 Issues 附上提交号、EDA 与插件版本、Node/Python 版本、使用的案例和是否加了 `--model`。成功时附三份 `verify` 返回的案例名、运行 ID 与 `reportHash`，并记录在工程树实际打开的 PCB 或原理图。失败时附上失败命令、具体阶段、相关错误行及重试结果。公开粘贴前可隐去 Windows 用户路径和账户信息。[提交使用反馈](https://github.com/MRNOBODY-ZST/ChatElectra/issues)
