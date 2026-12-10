@@ -182,7 +182,7 @@ export function verifyChain(lines, width, lengths, bounds, pads = board.pads, la
 export function edgeClearance(track, guard) {
   function pointToSegment(p,a,b) {
     const dx=b[0]-a[0], dy=b[1]-a[1];
-    const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)));
+    const t=dx===0 && dy===0 ? 0 : Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)));
     return Math.hypot(a[0]+t*dx-p[0],a[1]+t*dy-p[1]);
   }
   const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
@@ -192,9 +192,9 @@ export function edgeClearance(track, guard) {
   return centerDistance-(track.width+guard.width)/2;
 }
 
-async function captureEvidence(invoke, boardId, file) {
+export async function captureEvidence(invoke, boardId, file, region = board.cases.detour) {
   const frame = await invoke('return await external.chatElectra.captureBoard(__CLI__.args);',
-    { boardId, region: board.cases.detour });
+    { boardId, region });
   assert.equal(frame.boardId,boardId);
   assert.equal(frame.image.mimeType,'image/png');
   const bytes=Buffer.from(frame.image.base64,'base64');
@@ -206,7 +206,7 @@ async function captureEvidence(invoke, boardId, file) {
   return {file:path.basename(file),sha256:sha256(bytes),width,height,bytes:bytes.length};
 }
 
-async function evaluate(project, executable, report, images) {
+export async function withFixtureSession(project, executable, clientName, run) {
   const cli = (...args) => runCli(executable,...args);
   const opened = await cli('open','--path',project.projectPath,'--headless','true');
   assert.equal(opened.headless, true);
@@ -220,14 +220,28 @@ async function evaluate(project, executable, report, images) {
     return cli('invoke','--session',session,'--code-file',file,'--args',JSON.stringify(args),'--timeout','45000');
   };
   const invoke = (code,args = {})=>invokeExternal(client,session,45000,code,args);
-  const ids = () => native('return (await eda.dmt_Pcb.getAllPcbsInfo()).map(p=>p.uuid).sort();');
   try {
-    await initialize(client,'chatelectra-routing-benchmark');
+    await initialize(client, clientName);
     await focus(native,project.pcbId);
-    report.bridge = await activateBridge(invoke,native);
+    const bridge = await activateBridge(invoke,native);
     await invoke('return await external.chatElectra.inspectBoard(__CLI__.args);',{boardId:project.pcbId});
     assert.equal(await native('return await eda.pcb_Document.save();'), true);
     await focus(native,project.pcbId,true);
+    const ids = () => native('return (await eda.dmt_Pcb.getAllPcbsInfo()).map(p=>p.uuid).sort();');
+    return await run({ session, native, invoke, bridge, ids });
+  } finally {
+    try { await client.close(); }
+    finally {
+      const closed = await cli('session','close','--session',session,'--destroy','true');
+      assert.equal(closed.sessionId,session);
+      assert.equal(closed.status,'closed');
+    }
+  }
+}
+
+async function evaluate(project, executable, report, images) {
+  return withFixtureSession(project, executable, 'chatelectra-routing-benchmark', async ({ session, native, invoke, bridge, ids }) => {
+    report.bridge = bridge;
     const original = await snapshot(native,project.pcbId);
     assert.equal(original.ratlines,1);
     assert.deepEqual(original.pads.map(p=>[p.number,...p.center,p.net]),board.pads.map(p=>[p.number,p.x,p.y,board.net]));
@@ -286,14 +300,7 @@ async function evaluate(project, executable, report, images) {
       assert.notEqual(before.sha256,after.sha256,'source and routed PNGs were identical');
       report.images={region:query.bounds,before,after};
     }
-  } finally {
-    try { await client.close(); }
-    finally {
-      const closed = await cli('session','close','--session',session,'--destroy','true');
-      assert.equal(closed.sessionId,session);
-      assert.equal(closed.status,'closed');
-    }
-  }
+  });
 }
 
 async function main() {

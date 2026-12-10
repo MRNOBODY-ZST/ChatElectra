@@ -1,0 +1,327 @@
+{
+  "ok": true,
+  "fixture": "shared-corridor",
+  "fixtureSha256": "8bbce2c17ba5bffcaaf9541eef827b08b55ed24d87bfc0bc26c0f1a014e8746a",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.3.0",
+    "host": "4.1.128"
+  },
+  "boardId": "664c324ca6fbb6b7",
+  "copyId": "70164fb2e6038b6e",
+  "bounds": {
+    "left": 190,
+    "bottom": 350,
+    "right": 810,
+    "top": 620
+  },
+  "layer": 1,
+  "gridMil": 10,
+  "maxStatesPerOrder": 20000,
+  "sourceHash": "2992655419fcf8210bd2440538a976e3d183d40d76c7822dec7a375a3a60a717",
+  "protectedHash": "2992655419fcf8210bd2440538a976e3d183d40d76c7822dec7a375a3a60a717",
+  "baselineId": "1e7cdd153c7a874b89f232c951e76065d861b64055ba303cb935b47b292d9241",
+  "orders": [
+    {
+      "order": [
+        "KEY_B",
+        "LED_A"
+      ],
+      "completedNets": 2,
+      "totalLengthMil": 1291.126983722081,
+      "totalBends": 4,
+      "expandedStates": 3703,
+      "failures": []
+    },
+    {
+      "order": [
+        "LED_A",
+        "KEY_B"
+      ],
+      "completedNets": 1,
+      "totalLengthMil": 682.842712474619,
+      "totalBends": 2,
+      "expandedStates": 3887,
+      "failures": [
+        {
+          "net": "KEY_B",
+          "status": "blocked",
+          "reason": "no-grid-path",
+          "blockerIds": [
+            "1924222af1625664",
+            "candidate:LED_A:1"
+          ]
+        }
+      ]
+    }
+  ],
+  "persisted": [
+    {
+      "net": "KEY_B",
+      "widthMil": 10,
+      "layer": 1,
+      "endpointIds": [
+        "49342ed823309203",
+        "f6fcdbaab8f03fb6"
+      ],
+      "points": [
+        {
+          "x": 200,
+          "y": 590
+        },
+        {
+          "x": 210,
+          "y": 600
+        },
+        {
+          "x": 790,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 590
+        }
+      ],
+      "ratlinesBefore": 1,
+      "ratlinesAfter": 0,
+      "segments": 3,
+      "lengthMil": 608.2842712474619,
+      "minForeignGapMil": 10,
+      "clearanceMil": 6
+    },
+    {
+      "net": "LED_A",
+      "widthMil": 10,
+      "layer": 1,
+      "endpointIds": [
+        "24e26bd21d814c88",
+        "06d0c28ef1de9ec6"
+      ],
+      "points": [
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 500
+        }
+      ],
+      "ratlinesBefore": 1,
+      "ratlinesAfter": 0,
+      "segments": 3,
+      "lengthMil": 682.842712474619,
+      "minForeignGapMil": 10,
+      "clearanceMil": 6
+    }
+  ],
+  "beforeDrc": [
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "06d0c28ef1de9ec6"
+        ]
+      ],
+      "position": {
+        "x": 800,
+        "y": 500
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "24e26bd21d814c88"
+        ]
+      ],
+      "position": {
+        "x": 200,
+        "y": 500
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "49342ed823309203"
+        ]
+      ],
+      "position": {
+        "x": 200,
+        "y": 590
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "f6fcdbaab8f03fb6"
+        ]
+      ],
+      "position": {
+        "x": 800,
+        "y": 590
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "Track",
+          "1924222af1625664"
+        ]
+      ],
+      "position": {
+        "x": 500,
+        "y": 500
+      },
+      "rule": "Common"
+    }
+  ],
+  "afterDrc": [
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "Track",
+          "1924222af1625664"
+        ]
+      ],
+      "position": {
+        "x": 500,
+        "y": 500
+      },
+      "rule": "Common"
+    }
+  ],
+  "introducedViolations": [],
+  "sourceUnchanged": true,
+  "protectedRecordsVerified": true,
+  "copiesCreated": 1,
+  "additionalCopiesOnRetry": 0,
+  "images": {
+    "after": {
+      "file": "after.png",
+      "sha256": "2a3d108510a40fd6707290547370b5ed9c9a41c6d5719e319a2d228d14a9c937",
+      "width": 737,
+      "height": 608,
+      "bytes": 40480
+    },
+    "before": {
+      "file": "before.png",
+      "sha256": "6898a46e97966a060f1b7d223ff1b4a894e2e8f40955b408122f8c2ac51a7331",
+      "width": 737,
+      "height": 608,
+      "bytes": 40498
+    }
+  },
+  "nativeComparison": {
+    "copyId": "98e468e7c54668c2",
+    "request": {
+      "nets": [
+        "LED_A",
+        "KEY_B"
+      ],
+      "layers": [
+        1
+      ]
+    },
+    "hostAcceptsWindow": false,
+    "milliseconds": 7558,
+    "nets": [
+      {
+        "net": "LED_A",
+        "ratlines": 0,
+        "lineSegments": 3,
+        "nativeTraceCounts": {
+          "lines": 3,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "lineLengthMil": 681.9215219700657,
+        "copperWithinWindow": true,
+        "verifiedChain": true,
+        "minForeignGapMil": 8.888500000000022,
+        "actualWidthsMil": [
+          10
+        ],
+        "protectedHashMatches": true
+      },
+      {
+        "net": "KEY_B",
+        "ratlines": 0,
+        "lineSegments": 3,
+        "nativeTraceCounts": {
+          "lines": 3,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "lineLengthMil": 623.9896374006764,
+        "copperWithinWindow": false,
+        "verifiedChain": true,
+        "minForeignGapMil": 10.069899999999961,
+        "actualWidthsMil": [
+          10
+        ],
+        "protectedHashMatches": true
+      }
+    ],
+    "afterDrc": [
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "Track",
+            "1924222af1625664"
+          ]
+        ],
+        "position": {
+          "x": 500,
+          "y": 500
+        },
+        "rule": "Common"
+      }
+    ],
+    "introducedViolations": []
+  }
+}
