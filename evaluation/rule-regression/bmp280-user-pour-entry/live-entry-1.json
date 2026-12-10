@@ -1,0 +1,103 @@
+{
+  "runnerRevision": "338e86c2697d825c7caabda300078123e72f008a",
+  "phase": "completed",
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "sourceDirectorySha256": "8f249d167d8b06f1b9799b2852ca09f71e7b6050284e7f4dd13192b08bf44471",
+  "boardId": "52caa9452ee66dee",
+  "traceId": "9b3bd63c119ee19b",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.1",
+    "host": "4.1.128"
+  },
+  "sessionId": "b71b4a18-cf52-4672-ae38-8707d9856fb0",
+  "sessionClosed": true,
+  "freshMatchesDocumentReadback": {
+    "boardId": true,
+    "allRatlines": true,
+    "byNet": true,
+    "pours": true,
+    "pouredInventory": true,
+    "ruleSha256": true,
+    "targetRatlines": true,
+    "drc": true,
+    "normalizedRecordCount": true,
+    "normalizedRecordSha256": true,
+    "fillInventoryCheck": true
+  },
+  "unexpectedFreshFields": [],
+  "freshReadVerified": true,
+  "savedDesignSha256": "ebbe368b57fdd81f66dfb119238f08f28cfd3397be9893a28cb2388af0cde0eb",
+  "live": {
+    "status": "bounded",
+    "boardId": "52caa9452ee66dee",
+    "sessionId": "b71b4a18-cf52-4672-ae38-8707d9856fb0",
+    "designSha256": "ebbe368b57fdd81f66dfb119238f08f28cfd3397be9893a28cb2388af0cde0eb",
+    "fillInventorySha256": "66467a8c4578fd2c672f213d75787879428bd732b3a9862acc3907d22dbe7170",
+    "trace": {
+      "id": "9b3bd63c119ee19b",
+      "net": "CS",
+      "layer": 2,
+      "a": [
+        900,
+        225
+      ],
+      "b": [
+        900,
+        465
+      ],
+      "widthMil": 10
+    },
+    "pourNet": "GND",
+    "pourFrames": [
+      {
+        "parent": "ie1",
+        "pouredId": "ie1",
+        "fillCount": 5
+      }
+    ],
+    "plottedTrace": {
+      "line": 884,
+      "startNm": [
+        22860000,
+        5715000
+      ],
+      "endNm": [
+        22860000,
+        11811000
+      ],
+      "diameterNm": 254000
+    },
+    "registrationTolerancePerCoordinateAndDiameterNm": 5,
+    "sourceUnit": "mm",
+    "coordinateGridNm": 10,
+    "nativeSha256": "8cd1149fe2f3970cc7e645d9b8fb490294a93478f30fac7128fb632a4b47ef5a",
+    "gerberSha256": {
+      "bottom-full.gbl": "91318838fa9372d7f8df3fb1907e4b4eb6a8b78788d1d924a80febfdd6be1753",
+      "bottom-copperfilled.gbl": "81311750b200047bd3cd9a6d5859611555b8d207729462fb18c1f1d53e27f0c2"
+    },
+    "objectCounts": {
+      "region": 1,
+      "round-line": 43,
+      "round-arc": 61
+    },
+    "lowerNm": 205720.0,
+    "upperNm": 205740.0,
+    "lowerMil": 8.099212598425197,
+    "upperMil": 8.1,
+    "upperWitness": {
+      "objectIndex": 67,
+      "primitive": "round-line",
+      "sourceLine": 745,
+      "witness": "nearest-point"
+    },
+    "arcBoxesChecked": 35062,
+    "requestedArcToleranceNm": 20,
+    "captureDir": "capture"
+  },
+  "captureExitCode": 0,
+  "offlineExitCode": 0,
+  "offlineReportMatches": true,
+  "captureMatchesReopenedDesign": true,
+  "sourceDirectoryAfterSha256": "8f249d167d8b06f1b9799b2852ca09f71e7b6050284e7f4dd13192b08bf44471"
+}
