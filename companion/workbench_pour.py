@@ -1,0 +1,91 @@
+"""Run the shared bottom-copper capture and measurement CLIs for an MCP client."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from uuid import uuid4
+
+
+EVALUATION = Path(__file__).resolve().parents[1] / "evaluation"
+sys.path.insert(0, str(EVALUATION))
+from model_process import run_harness
+
+
+TIME_LIMIT_SECONDS = 210
+CAPTURE_FILES = ("native.json", "bottom-full.gbl", "bottom-copperfilled.gbl")
+
+
+def capture_root():
+    override = os.environ.get("CHATELECTRA_POUR_CAPTURES")
+    if override:
+        return Path(override).expanduser().resolve()
+    base = os.environ.get("LOCALAPPDATA" if os.name == "nt" else "XDG_STATE_HOME")
+    return (Path(base or Path.home() / ".local/state") / "ChatElectra" / "pour-captures").resolve()
+
+
+def published(directory):
+    return all((directory / name).is_file() and not (directory / name).is_symlink() for name in CAPTURE_FILES)
+
+
+def run(args):
+    live = "session" in args
+    if live == ("captureId" in args):
+        raise ValueError("Supply exactly one of session (capture) or captureId (offline replay)")
+    for field in ("boardId", "traceId", "traceNet", "pourNet", "session" if live else "captureId"):
+        value = args[field]
+        if not isinstance(value, str) or not value or value != value.strip() or "\0" in value:
+            raise ValueError("Expected nonempty, unpadded text for " + field)
+    if args["traceNet"] == args["pourNet"]:
+        raise ValueError("traceNet and pourNet must identify different nets")
+    capture_id = uuid4().hex if live else args["captureId"]
+    if not re.fullmatch(r"[0-9a-f]{32}", capture_id):
+        raise ValueError("Expected a 32-character lowercase hexadecimal captureId")
+    root = capture_root()
+    directory = root / capture_id
+    if directory.resolve().parent != root or directory.is_symlink():
+        raise ValueError("Invalid workbench capture directory")
+    if live and directory.exists():
+        raise FileExistsError("Capture ID already exists")
+    if not live and not published(directory):
+        return {"status": "unknown", "reason": "capture-not-found-or-incomplete"}
+    script = "capture_pour_clearance.py" if live else "review_pour_distance.py"
+    command = [sys.executable, str(EVALUATION / script), str(directory),
+               "--trace-id=" + args["traceId"], "--trace-net=" + args["traceNet"], "--pour-net=" + args["pourNet"]]
+    if live:
+        command += ["--session=" + args["session"], "--board-id=" + args["boardId"]]
+    try:
+        expected_status = "bounded"
+        try:
+            output = run_harness(command, "\n", EVALUATION, TIME_LIMIT_SECONDS).stdout
+        except subprocess.CalledProcessError as error:
+            # Both shared CLIs use exit 1 for a valid, evidence-based unknown.
+            if error.returncode != 1 or not error.stdout:
+                raise ValueError((error.stderr or "").strip()[:1200] or f"worker-exit-{error.returncode}") from error
+            expected_status = "unknown"
+            output = error.stdout
+        result = json.loads(output)
+        if result.get("status") != expected_status:
+            raise ValueError("Copper measurement status contradicts the worker exit")
+        if expected_status == "bounded":
+            trace = result["trace"]
+            if (result["boardId"] != args["boardId"] or (live and result["sessionId"] != args["session"])
+                    or (trace["id"], trace["net"], trace["layer"]) != (args["traceId"], args["traceNet"], 2)
+                    or result["pourNet"] != args["pourNet"]):
+                return {"status": "unknown", "reason": "measurement-identity-mismatch"}
+        elif not result.get("reason"):
+            raise ValueError("Unrecognized copper measurement response")
+    except subprocess.TimeoutExpired:
+        result = {"status": "unknown", "reason": "workbench-measurement-timeout", "timeoutSeconds": TIME_LIMIT_SECONDS}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        result = {"status": "unknown", "reason": str(error)[:1200]}
+    # The capture CLI publishes all three files together after checking the live
+    # readback. A later analysis timeout can leave a valid capture for replay.
+    result.pop("captureDir", None)
+    result.pop("captureId", None)
+    if published(directory):
+        result.update(captureId=capture_id, captureDir=str(directory))
+    elif result["status"] == "bounded":
+        return {"status": "unknown", "reason": "capture-not-found-or-incomplete"}
+    return result

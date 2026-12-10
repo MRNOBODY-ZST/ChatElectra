@@ -6,6 +6,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import workbench_pour
 import write_receipts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,9 @@ TOOLS = [
                {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates"),False),
     descriptor("inspect_route_net","从指定活动 PCB 读回指定网络的飞线、实际铜几何与是否有续页。",
                {"session":TEXT,"boardId":TEXT,"net":TEXT,"cursor":TEXT,"ratlineCursor":TEXT},("cursor","ratlineCursor")),
+    descriptor("review_pour_clearance","测量物理底层 2 的一整段直铜到指定异网铺铜的制造图边距。提供 session 时通过官方 MCP 只读导出并在本机新增证据目录；提供 captureId 时离线复算已有工件。二者必须且只能给一个。返回 bounded 及 nm/mil 区间或 unknown 和原因。",
+               {"boardId":TEXT,"traceId":TEXT,"traceNet":TEXT,"pourNet":TEXT,"session":TEXT,
+                "captureId":{"type":"string","pattern":"^[0-9a-f]{32}$"}},("session","captureId"),False),
     descriptor("inspect_placement_group","从指定活动 PCB 读取所选位号的原始 ID、绝对位姿及实际焊盘网名和位置。",
                {"session":TEXT,"boardId":TEXT,"refs":{"type":"array","items":TEXT,"uniqueItems":True,"minItems":1,"maxItems":32}}),
     descriptor("route_copy_receipt","按源板 ID 和 requestId 查询本机已持久化的写入回执，编辑器关闭时也能查看。",
@@ -57,6 +61,8 @@ def call_action(name, args):
         raise ValueError("outside the test session")
     if name=="route_copy_receipt":
         return write_receipts.status(args["boardId"],args["requestId"])
+    if name=="review_pour_clearance":
+        return workbench_pour.run(args)
     if name=="inspect_placement_group":
         refs=args["refs"]
         if not isinstance(refs,list) or not 1<=len(refs)<=32 or not all(isinstance(r,str) and r.strip() for r in refs) or len(set(refs))!=len(refs):
@@ -125,7 +131,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.0.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.1.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

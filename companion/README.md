@@ -98,7 +98,18 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 | `preview_routes` | `session, boardId, nets, layer, bounds, gridMil?, maxStates?`。nets 为 1–3 条普通网，bounds 为 mil 矩形；完整候选含 baselineId。 |
 | `apply_route_copy` | 相同的规划参数，加 `baselineId, requestId`。在工程树内新建副本并回读。保存阶段看 `state, copyId, saved`，超时或部分完成时先核对已有副本。 |
 | `inspect_route_net` | `session, boardId, net, cursor?, ratlineCursor?`。返回活动 PCB 上该网的几何、飞线、原始线段/过孔数和分页信息。 |
+| `review_pour_clearance` | `boardId, traceId, traceNet, pourNet` 加上 `session` 或 `captureId` 两者之一。测量物理底层一整段直线铜到指定异网铺铜的制造图边距，返回 nm 与 mil 上下界、最近处证据与两张 Gerber 的 SHA-256。 |
 | `route_copy_receipt` | 传源板 `boardId, requestId`。即使 EDA 已关闭，也可取回此工作台保存的宿主回执，包括部分完成的副本。|
+
+例如在 Harness 中提问「底层 CS 的这段铜离 GND 铺铜最近是多少？按 8 mil 比较，留存制造图」。先按所选 session 和活动板 UUID 读取选择集，或通过 `inspect_route_net` 分页取得所选直线的精确 ID。现场向 `review_pour_clearance` 传以下参数，将两个身份占位符及线段 ID 换成实读值。
+
+```json
+{"session":"<session>","boardId":"<PCB UUID>","traceId":"<底层直线 ID>","traceNet":"CS","pourNet":"GND"}
+```
+
+活动 PCB 全程只读。本机会新增独立证据目录，工具声明了这一副作用。结果中的 `captureDir` 含 `native.json`、底层全对象与仅铺铜两张 GBL；`captureId` 标识该次采集。关掉 EDA 后，在相同四个对象参数中用 `captureId` 替换 `session`，可对原始文件校验哈希并重新计算。Windows 默认根目录是 `%LOCALAPPDATA%\ChatElectra\pour-captures`，其他系统使用 `$XDG_STATE_HOME/ChatElectra/pour-captures` 或 `~/.local/state/ChatElectra/pour-captures`。可在工作台进程环境中设置 `CHATELECTRA_POUR_CAPTURES` 指定根目录。每次现场调用生成新 ID。
+
+`bounded` 给出这根铜线相对该网铺铜的区间，按 `lowerNm` 与 `upperNm` 比较工程阈值。多网实铜归属不清、实际填充缺失或宿主图形无法完整建模时返回 `unknown` 与具体原因。每次调用最多 210 秒；若在两张图已保存后的分析阶段超时，返回的 `captureId` 可用于离线重算。[操作步骤与适用范围](../.agents/skills/review-pour-clearance/SKILL.md) · [实板采集与离线对照](../evaluation/rule-regression/bmp280-user-pour-entry/README.md)
 
 工作台在派发写入前将请求记入本机 SQLite。相同参数和 requestId 的重试返回已有结果。服务断线且未取得宿主回执时，返回 `outcome-unknown` 和 `saved:null`，同一请求保持单次派发。通过已有副本、网络和 DRC 对账后再决定后续操作。`no-local-record` 表示此本地库没有相应记录。原生 SDK 或其他机器发起的写入应在各自工程中检查。Windows 默认位置是 `%LOCALAPPDATA%\ChatElectra\write-receipts.sqlite3`，可用 `CHATELECTRA_RECEIPT_DB` 指定文件。
 
