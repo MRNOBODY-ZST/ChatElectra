@@ -10,6 +10,9 @@ async function readLinks({boardId, projectId}) {
   const [boards, schematics] = await Promise.all([
     eda.dmt_Board.getAllBoardsInfo(), eda.dmt_Schematic.getAllSchematicsInfo(),
   ]);
+  if (!Array.isArray(boards) || !Array.isArray(schematics) || schematics.some(s=>!Array.isArray(s.page))) {
+    throw Error('incomplete-project-relationship-inventory');
+  }
   const after = await eda.dmt_SelectControl.getCurrentDocumentInfo();
   if (after?.documentType !== 3 || after.uuid !== boardId || after.tabId !== doc.tabId ||
       after.parentProjectUuid !== doc.parentProjectUuid) throw Error('active-pcb-changed-during-relation-read');

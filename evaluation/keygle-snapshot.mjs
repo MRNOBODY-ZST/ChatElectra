@@ -38,15 +38,15 @@ try {
   await focus(native,id);
   const bridge=await activateBridge(invoke,native);
   const board=await call('inspectBoard',{boardId:id,limit:100});
+  const projectLinks = await readProjectLinks(native, id, board.projectId);
   const live=await native(`
     const guard=async()=>{if((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==__CLI__.args.id)throw Error('wrong preflight PCB');};
     await guard();
-    const [names,layers,comp,lines,vias,standalone,rules,assignments,pairs,equal,padGroups,diff,sch]=await Promise.all([
+    const [names,layers,comp,lines,vias,standalone,rules,assignments,pairs,equal,padGroups,diff]=await Promise.all([
       eda.pcb_Net.getAllNetsName(),eda.pcb_Layer.getAllLayers(),eda.pcb_PrimitiveComponent.getAll(),
       eda.pcb_PrimitiveLine.getAll(),eda.pcb_PrimitiveVia.getAll(),eda.pcb_PrimitivePad.getAll(),
       eda.pcb_Drc.getCurrentRuleConfiguration(),eda.pcb_Drc.getNetRules(),eda.pcb_Drc.getNetByNetRules(),
-      eda.pcb_Drc.getAllEqualLengthNetGroups(),eda.pcb_Drc.getAllPadPairGroups(),eda.pcb_Drc.getAllDifferentialPairs(),
-      eda.dmt_Schematic.getAllSchematicsInfo()]);
+      eda.pcb_Drc.getAllEqualLengthNetGroups(),eda.pcb_Drc.getAllPadPairGroups(),eda.pcb_Drc.getAllDifferentialPairs()]);
     const pad=(p,ref)=>({id:p.getState_PrimitiveId(),ref,number:p.getState_PadNumber(),net:p.getState_Net(),
       x:p.getState_X(),y:p.getState_Y(),layer:p.getState_Layer()});
     const pins=[];
@@ -65,14 +65,13 @@ try {
     if((total!==undefined&&rats.length!==total)||new Set(rats.map(r=>r.primitiveId)).size!==rats.length)throw Error('incomplete ratline inventory');
     await guard();
     return {names,layers:layers.map(l=>({id:l.id, name:l.name,type:l.type,layerStatus:l.layerStatus})),rats,ruleData:{rules,assignments,pairs,equal,padGroups,diff},
-      schematicIds:sch.map(s=>s.uuid),designators:comp.map(c=>c.getState_Designator()).sort(),pins,
+      designators:comp.map(c=>c.getState_Designator()).sort(),pins,
       standalone:standalone.map(p=>pad(p,null)),ratlineCalculation:status,
       lines:lines.map(l=>({id:l.getState_PrimitiveId(),net:l.getState_Net(),layer:l.getState_Layer(),a:[l.getState_StartX(),l.getState_StartY()],
         b:[l.getState_EndX(),l.getState_EndY()],width:l.getState_LineWidth(),locked:l.getState_PrimitiveLock()})),
       vias:vias.map(v=>({id:v.getState_PrimitiveId(),net:v.getState_Net(),x:v.getState_X(),y:v.getState_Y()}))};`,{id});
   const raw=await native('return await eda.sys_FileManager.getDocumentSource();');
   const records=nativeRecords(raw,id);
-  const projectLinks = await readProjectLinks(native, id, board.projectId);
   const byType={},recordHashes={};
   for(const [k,data] of records){
     const type=JSON.parse(k).type;
@@ -83,5 +82,5 @@ try {
   const drc=(await violations(invoke,id)).map(JSON.parse);
   const ruleHash=sha(live.ruleData);
   console.log(JSON.stringify({bridge,boardId:id,boardTitle:selected.name??selected.title,board,
-    normalizedRecordCount:records.size,normalizedRecordSha256:normalizedRecordSha256(records),projectLinks,byType,recordHashes,ruleHash,netRules,drc,...live}));
+    normalizedRecordCount:records.size,normalizedRecordSha256:normalizedRecordSha256(records),projectLinks,schematicIds:projectLinks.schematics.map(s=>s.uuid),byType,recordHashes,ruleHash,netRules,drc,...live}));
 } finally {await client.close();}

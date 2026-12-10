@@ -16,11 +16,8 @@ def snapshot_context(snapshot):
         if not isinstance(observation, dict) or "error" in observation:
             reason = observation.get("error", "missing-relation-read") if isinstance(observation, dict) else "missing-relation-read"
             return {"status": "unknown", "reason": reason, "phase": phase}
-        project = observation.get("project")
-        if not isinstance(project, str):
-            return {"status": "unknown", "reason": "relation-has-no-project-id", "phase": phase}
         pairing = review_links({"boardId": snapshot["boardId"], "projectLinks": observation},
-                               snapshot["boardId"], project)
+                               snapshot["boardId"], snapshot["projectId"])
         if pairing["status"] == "unknown":
             return {**pairing, "phase": phase}
         results.append(pairing)
@@ -54,5 +51,5 @@ def compare_context(before, after):
 
 
 if __name__ == "__main__":
-    snapshots = json.load(sys.stdin)
+    snapshots = json.load(sys.stdin.buffer)
     print(json.dumps(compare_context(*snapshots), ensure_ascii=True))

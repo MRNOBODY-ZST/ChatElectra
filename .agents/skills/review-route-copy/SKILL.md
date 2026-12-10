@@ -1,6 +1,6 @@
 ---
 name: review-route-copy
-description: 验收嘉立创 EDA 布线副本。适用于工程师询问已保存的结果是否连通、哪些 DRC 是新增的、锁定对象是否保留，以及要求复核一次布线回执。
+description: 验收嘉立创 EDA 布线副本的连通、DRC 增量、原理图配对与锁定对象。可解释 PCB 副本为何少报网表错误。
 ---
 
 # 验收布线副本
@@ -28,3 +28,11 @@ node $audit compare --before './before.json' --after './after.json'
 ### 原理图端点与 PCB 副本
 
 需要确认网表一致时，从同一源工程分别读出原理图和源 PCB 的 JLCEDA 网表，再按器件 Unique ID、位号、料号、封装、脚号与网络比对。在 4.1.128 中要遍历 `components[uniqueId].pinInfoMap[pinNumber]`。打开多个 PCB 后，官方接口有时返回多份结果，先核对每份结果对应的签名；最终仍要绑定活动 PCB UUID，直接从每个封装的物理焊盘读网。保存重开后的独立副本可能缺少同板原理图，若只有副本 DRC 中的 `Import Changes` 消失，应报告源板原始违规与独立逐脚核对结果。具备配套原理图时，另收集 `sch_Drc.check(true,false,true)` 的全部错误和警告。[44 器件、88 端点的实机案例](../../../tests/cases/eco-4l/bank/README.md)
+
+## 核验 PCB 与原理图的关系
+
+上面的 `capture` 命令在 DRC 开始前和末页读完后各读取一次活动 PCB、Physical Board、原理图和图页。已装 0.5.1 扩展即可使用。离线 `compare` 命令通过 Python 3.11+ 复用项目的双向配对核验器，`schematicContext.source` 和 `.copy` 分别报告两块板的状态。状态为 `paired` 时还会列出对应原理图 UUID 和页 UUID。工程接入器安装在其他目录时，使用 ChatElectra 安装根下的脚本绝对路径，输出路径指向当前 PCB 工程。
+
+一端为 `detached`，表示工程内的 Physical Board 关联表与该 PCB 的父属性都显示它已游离。此时副本可能少检查一项原理图网表。两端各自为 `paired` 时，继续看 `comparison` 是否为同一原理图及同一组图页。旧快照、读取失败、关系不完整或 DRC 期间变更均保留 `unknown`。两次 DRC 的完整违规差分仍可在 `added`、`removed`、`remaining` 中核对。
+
+把写入回执中的源板和已保存副本 UUID 与快照一一核对。即便 PCB DRC 没有新增，也要报告检查范围和 `importChanges`。从配对源板到游离副本消失的 `Import Changes / Netlist Error` 计作上下文差异。若要判定网表设计一致，仍需逐脚核验，默认 `netlistConsistency` 为 `unverified`。Key-Gle 实例从 14 项降至 11 项，其中两项与修复的底层断口相符，一项因原理图检查上下文变化而不能归功于布线。[实板记录](../../../evaluation/native-holdout/direct-gap.md)

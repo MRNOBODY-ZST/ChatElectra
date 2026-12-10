@@ -1,7 +1,9 @@
 import { open, readFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { connect, initialize, invokeExternal } from '../../../../extension/scripts/official-mcp.mjs';
+import { readProjectLinks } from '../../../../extension/scripts/project-schematic-links.mjs';
 
 const format = 'chatelectra-drc-v1';
 const present = value => typeof value === 'string' && value.trim().length > 0;
@@ -25,7 +27,7 @@ function fingerprint(row) {
     objects, position: {x: row.position.x, y: row.position.y}, clearance: row.clearance, minDistance: row.minDistance });
 }
 
-export async function captureSnapshot(call, session, boardId) {
+export async function captureSnapshot(call, session, boardId, readRelations) {
   const info = await call('bridgeInfo', {});
   if (info.namespace !== 'chatElectra' || info.protocolVersion !== 1 || !info.tools?.includes('runDrc')) {
     throw Error('当前会话的 ChatElectra 接口不支持所需 DRC。');
@@ -34,6 +36,11 @@ export async function captureSnapshot(call, session, boardId) {
   if (board.boardId !== boardId || ![board.projectId,board.hostVersion,info.version].every(present)) {
     throw Error('无法绑定 PCB、工程和工具版本。');
   }
+  const captureRelations = async () => {
+    try { return await readRelations(boardId, board.projectId); }
+    catch (error) { return {error: String(error?.message || error)}; }
+  };
+  const initialLinks = readRelations ? await captureRelations() : undefined;
   const first = await call('runDrc', { boardId, limit: 100 });
   const { state, checkedAt, totalCount, failedItems, availableCount } = first;
   if (!['passed','failed','incomplete'].includes(state) || ![totalCount,failedItems,availableCount].every(count)) {
@@ -58,8 +65,10 @@ export async function captureSnapshot(call, session, boardId) {
     page = await call('runDrc', { boardId, limit: 100, expectedCheckedAt: checkedAt, offset: violations.length });
   }
   if (violations.length !== availableCount) throw Error('DRC 明细未读全。');
-  return { format, session, projectId: board.projectId, boardId, hostVersion: board.hostVersion, bridgeVersion: info.version,
+  const snapshot = { format, session, projectId: board.projectId, boardId, hostVersion: board.hostVersion, bridgeVersion: info.version,
     unit: 'mil', checkedAt, state, totalCount, availableCount, failedItems, violations };
+  if (readRelations) snapshot.projectLinkWindow = {before:initialLinks, after:await captureRelations()};
+  return snapshot;
 }
 
 function readRows(snapshot) {
@@ -102,6 +111,25 @@ export function compareSnapshots(before, after) {
     before: before.totalCount, remaining: after.totalCount, added, removed: subtract(source, copy) };
 }
 
+export function reviewSnapshots(before, after) {
+  const drc = compareSnapshots(before, after);
+  const summary = [before,after].map(({boardId,projectId,projectLinkWindow}) => ({boardId,projectId,projectLinkWindow}));
+  const script = fileURLToPath(new URL('../../../../evaluation/drc_schematic_context.py', import.meta.url));
+  const result = spawnSync('python', ['-B', script], {
+    input:JSON.stringify(summary), encoding:'utf8', windowsHide:true, timeout:15000, maxBuffer:2*1024*1024,
+  });
+  const context = result.status === 0 ? JSON.parse(result.stdout) : {
+    source:{status:'unknown'}, copy:{status:'unknown'}, comparison:'unknown',
+    reason:'schematic-context-verifier-unavailable', netlistConsistency:'unverified',
+  };
+  const isNetlistCheck = (rule, kind) => rule === 'Import Changes' && kind === 'Netlist Error';
+  const countNetlistChecks = snapshot => snapshot.violations.filter(row=>isNetlistCheck(row.ruleName,row.errorType)).length;
+  return {...drc, schematicContext:context, importChanges:{
+    before:countNetlistChecks(before), after:countNetlistChecks(after),
+    removed:(drc.removed || []).filter(row=>isNetlistCheck(row.rule,row.kind)), countAsRoutingRepair:false,
+  }, comparisonScope:'reported-pcb-drc-fingerprints', copyLineage:'verify-against-write-receipt'};
+}
+
 async function main(args) {
   const [command, ...rest] = args;
   if (!command || command === '--help' || command === '-h') {
@@ -114,7 +142,7 @@ async function main(args) {
   if (!keys.every(k => present(values[k]))) throw Error('缺少 ' + keys.join(' / ') + ' 参数。');
   if (command === 'compare') {
     const files = await Promise.all([values.before,values.after].map(async file => JSON.parse(await readFile(file,'utf8'))));
-    const comparison = compareSnapshots(...files);
+    const comparison = reviewSnapshots(...files);
     console.log(JSON.stringify(comparison, null, 2));
     process.exitCode = comparison.status === 'no-new-drc' ? 0 : comparison.status === 'new-drc' ? 2 : 3;
     return;
@@ -122,9 +150,9 @@ async function main(args) {
   const client = connect('lceda-pro', 120000);
   try {
     await initialize(client, 'chatelectra-review-route-copy');
-    const call = (name, input) => invokeExternal(client, values.session, 120000,
-      'return await external.chatElectra.' + name + '(__CLI__.args);', input);
-    const report = await captureSnapshot(call, values.session, values.board);
+    const invoke = (code,input) => invokeExternal(client, values.session, 120000, code, input);
+    const call = (name,input) => invoke('return await external.chatElectra.' + name + '(__CLI__.args);', input);
+    const report = await captureSnapshot(call, values.session, values.board, (id,project)=>readProjectLinks(invoke,id,project));
     const file = await open(values.out, 'wx');
     try { await file.writeFile(JSON.stringify(report, null, 2) + '\n'); }
     finally { await file.close(); }
