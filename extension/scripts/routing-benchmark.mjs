@@ -222,6 +222,14 @@ export async function withFixtureSession(project, executable, clientName, run) {
   const invoke = (code,args = {})=>invokeExternal(client,session,45000,code,args);
   try {
     await initialize(client, clientName);
+    // A folder project can accept invoke before its PCB tree is populated.
+    // Opening the document early can leave the host waiting on an empty tree.
+    const treeReady = await native(`for (let i=0; i<60; i++) {
+      const boards=await eda.dmt_Pcb.getAllPcbsInfo();
+      if (boards?.some(b=>b.uuid===__CLI__.args.pcbId)) return true;
+      await new Promise(resolve=>setTimeout(resolve,300));
+    } return false;`, { pcbId:project.pcbId });
+    assert.equal(treeReady,true,'fixture board missing from the loaded project');
     await focus(native,project.pcbId);
     const bridge = await activateBridge(invoke,native);
     await invoke('return await external.chatElectra.inspectBoard(__CLI__.args);',{boardId:project.pcbId});
