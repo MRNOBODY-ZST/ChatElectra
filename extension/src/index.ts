@@ -7,7 +7,7 @@ import { inspectNet } from './net';
 import { inspectNetRules } from './net-rules';
 import { createPlacement } from './placement';
 import { diagnoseConnection, inspectRegion } from './region';
-import { createRoutePath } from './route-path';
+import { createPathWriter } from './route-path';
 import { createRouting } from './routing';
 
 type Fields = Record<string, unknown>;
@@ -61,7 +61,7 @@ const job: Parameter[] = [['jobId', 'string', '本次扩展激活期间创建的
 export function registerBridge(api: EDA) {
   const host = createHost(api);
   const gate = createBoardWriteGate();
-  const routePathCopy = createRoutePath(api, gate);
+  const { routePathCopy, routePathsCopy } = createPathWriter(api, gate);
   const placement = createPlacement(api, gate);
   const routing = createRouting(api, gate);
   const names: string[] = [];
@@ -152,6 +152,9 @@ export function registerBridge(api: EDA) {
       [board, ['requestId', 'string', '重试时复用的请求 ID', true], ['net', 'string', '目标网络', true],
         ['layer', 'number', '已启用且未锁定的信号层 ID', true], ['widthMil', 'number', '线宽（mil）', true],
         ['points', 'object[]', '2 至 129 个有序 mil 坐标 {x,y}', true]], '__CLI__.args', routePathCopy);
+    register('routePathsCopy', '将两或三条不同网络的有序路径写到同一 PCB 副本，统一回读与保存。',
+      [board, ['requestId', 'string', '重试时复用的请求 ID', true],
+        ['paths', 'object[]', '每项为 {net,layer,widthMil,points}，网络名称唯一', true]], '__CLI__.args', routePathsCopy);
     register('cancelRoute', '请求取消本会话已知作业，保留 PCB 副本。', job, '__CLI__.args', routing.cancelRoute);
   } catch (error) {
     for (const name of names) api.sys_ExternalApi.unregister('chatElectra', name);

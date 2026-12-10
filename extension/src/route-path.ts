@@ -4,10 +4,11 @@ import { checkRouteLayers } from './route-options';
 
 type Point = { x: number; y: number };
 type PathArgs = { boardId: string; requestId: string; net: string; layer: TPCB_LayersOfCopper; widthMil: number; points: Point[] };
-type PathResult = {
-  sourceBoardId: string; copyId?: string; requestId: string; net: string; layer: number; widthMil: number;
+type Segment = { id: string; start: Point; end: Point };
+type PathReadback = { net: string; layer: TPCB_LayersOfCopper; widthMil: number; segments: Segment[] };
+type BatchResult = {
+  sourceBoardId: string; copyId?: string; requestId: string; paths: PathReadback[];
   state: 'failed' | 'partial' | 'completed'; geometryVerified: boolean; protectedRecordsVerified: boolean; saved: boolean; verified: false;
-  segments: { id: string; start: Point; end: Point }[];
   error?: { code: string; message: string };
 };
 const toleranceMil = 0.0001;
@@ -105,44 +106,71 @@ function onlyTargetLinesDiffer(before: CanvasRecords, after: CanvasRecords, args
   return missingBefore.every(line => covered(line, finalCopper)) && extraAfter.every(line => covered(line, expectedCopper));
 }
 
-export function createRoutePath(api: EDA, gate: BoardWriteGate) {
-  const requests = new Map<string, { signature: string; result: Promise<PathResult> }>();
-  async function write(args: PathArgs): Promise<PathResult> {
-    const { boardId, requestId, net, layer, widthMil, points } = args;
-    const result: PathResult = { sourceBoardId: boardId, requestId, net, layer, widthMil,
-      state: 'failed', geometryVerified: false, protectedRecordsVerified: false, saved: false, verified: false, segments: [] };
+// Partition the final delta by authorized net and reject every change outside
+// those partitions. The single-path geometry proof then applies to each net.
+function changesMatchPaths(before: CanvasRecords, after: CanvasRecords, paths: PathArgs[]) {
+  if (paths.length === 1) return onlyTargetLinesDiffer(before, after, paths[0]);
+  const byNet = new Map(paths.map(path => [path.net, {
+    path, before: new Map<string, string>(), after: new Map<string, string>()
+  }]));
+  for (const side of ['before', 'after'] as const) {
+    const current = side === 'before' ? before : after;
+    const other = side === 'before' ? after : before;
+    for (const [key, value] of current) {
+      const entry = JSON.parse(key).type === 'LINE' ? byNet.get(JSON.parse(value)?.netName) : undefined;
+      if (entry && targetLine(key, value, entry.path)) entry[side].set(key, value);
+      else if (other.get(key) !== value) return false;
+    }
+  }
+  return [...byNet.values()].every(entry => onlyTargetLinesDiffer(entry.before, entry.after, entry.path));
+}
+
+export function createPathWriter(api: EDA, gate: BoardWriteGate) {
+  const requests = new Map<string, { signature: string; result: Promise<BatchResult> }>();
+
+  async function write(paths: PathArgs[]): Promise<BatchResult> {
+    const { boardId, requestId } = paths[0];
+    const result: BatchResult = { sourceBoardId: boardId, requestId,
+      paths: paths.map(({ net, layer, widthMil }) => ({ net, layer, widthMil, segments: [] })),
+      state: 'failed', geometryVerified: false, protectedRecordsVerified: false, saved: false, verified: false };
     let dispatched = false;
     try {
       const source = await activeBoard(api, boardId);
-      const named = await api.pcb_Net.getNet(net);
-      if (named?.net !== net) throw new BoardAccessError('UNKNOWN_NET', '当前板上没有该网络。');
-      await checkRouteLayers(api, [layer]);
+      const layers = [...new Set(paths.map(path => path.layer))];
+      for (const { net } of paths) {
+        if ((await api.pcb_Net.getNet(net))?.net !== net) throw new BoardAccessError('UNKNOWN_NET', '当前板上没有该网络：' + net);
+      }
+      await checkRouteLayers(api, layers);
       const original = await canvasRecords(api);
       const copy = await openVerifiedCopy(api, source, original, id => { result.copyId = id; });
-      await checkRouteLayers(api, [layer]);
-      for (let i = 1; i < points.length; i++) {
-        const start = points[i - 1], end = points[i];
+      await checkRouteLayers(api, layers);
+      for (const [index, { net, layer, widthMil, points }] of paths.entries()) {
+        for (let i = 1; i < points.length; i++) {
+          const start = points[i - 1], end = points[i];
+          await verifyFocus(api, copy);
+          dispatched = true;
+          const line = await api.pcb_PrimitiveLine.create(net, layer, start.x, start.y, end.x, end.y, widthMil, false);
+          const id = line?.getState_PrimitiveId();
+          if (!id) throw new BoardAccessError('SEGMENT_UNCONFIRMED', '宿主未确认该线段，检查副本后再处理。');
+          result.paths[index].segments.push({ id, start, end });
+        }
+      }
+      for (const { net, layer, widthMil, segments } of result.paths) {
         await verifyFocus(api, copy);
-        dispatched = true;
-        const line = await api.pcb_PrimitiveLine.create(net, layer, start.x, start.y, end.x, end.y, widthMil, false);
-        const id = line?.getState_PrimitiveId();
-        if (!id) throw new BoardAccessError('SEGMENT_UNCONFIRMED', '宿主未确认该线段，检查副本后再处理。');
-        result.segments.push({ id, start, end });
+        const copper = (await api.pcb_PrimitiveLine.getAll(net, layer))
+          .filter(line => line.getState_Net() === net && line.getState_Layer() === layer &&
+            Math.abs(line.getState_LineWidth() - widthMil) <= toleranceMil)
+          .map(line => ({ start: { x: line.getState_StartX(), y: line.getState_StartY() },
+            end: { x: line.getState_EndX(), y: line.getState_EndY() }, widthMil: line.getState_LineWidth() }));
+        if (!segments.every(s => covered({ ...s, widthMil }, copper))) {
+          throw new BoardAccessError('PATH_READBACK_MISMATCH', '实际铜线未覆盖指定路径、图层和线宽：' + net);
+        }
       }
       await verifyFocus(api, copy);
-      const copper = (await api.pcb_PrimitiveLine.getAll(net, layer))
-        .filter(line => line.getState_Net() === net && line.getState_Layer() === layer &&
-          Math.abs(line.getState_LineWidth() - widthMil) <= toleranceMil)
-        .map(line => ({ start: { x: line.getState_StartX(), y: line.getState_StartY() },
-          end: { x: line.getState_EndX(), y: line.getState_EndY() }, widthMil: line.getState_LineWidth() }));
-      await verifyFocus(api, copy);
-      if (!result.segments.every(s => covered({ ...s, widthMil }, copper))) {
-        throw new BoardAccessError('PATH_READBACK_MISMATCH', '回读铜线未覆盖全部指定路径、图层和线宽。');
-      }
       result.geometryVerified = true;
       const after = await canvasRecords(api);
       await verifyFocus(api, copy);
-      if (!onlyTargetLinesDiffer(original, after, args)) {
+      if (!changesMatchPaths(original, after, paths)) {
         throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '回读发现受保护记录变化、原有铜线缺失或出现指定路径以外的铜线。副本保留供核查。');
       }
       result.protectedRecordsVerified = true;
@@ -158,17 +186,38 @@ export function createRoutePath(api: EDA, gate: BoardWriteGate) {
     return result;
   }
 
-  return function routePathCopy(fields: Record<string, unknown>) {
-    const args = pathArgs(fields);
-    const signature = JSON.stringify(args);
-    const existing = requests.get(args.requestId);
+  function submit(method: string, paths: PathArgs[]) {
+    const { requestId } = paths[0];
+    const signature = JSON.stringify([method, paths]);
+    const existing = requests.get(requestId);
     if (existing) {
       if (existing.signature !== signature) throw new BoardAccessError('REQUEST_CONFLICT', '同一 requestId 已用于不同的路径。');
       return existing.result;
     }
-    const release = gate.acquire('routePathCopy ' + args.requestId);
-    const result = write(args).finally(release);
-    requests.set(args.requestId, { signature, result });
+    const release = gate.acquire(method + ' ' + requestId);
+    const result = write(paths).finally(release);
+    requests.set(requestId, { signature, result });
     return result;
+  }
+
+  return {
+    routePathCopy(fields: Record<string, unknown>) {
+      // Keep the v0.2 receipt shape for existing single-net callers.
+      return submit('routePathCopy', [pathArgs(fields)]).then(({ paths, ...result }) => ({ ...result, ...paths[0] }));
+    },
+    routePathsCopy(fields: Record<string, unknown>) {
+      if (!Array.isArray(fields.paths) || fields.paths.length < 2 || fields.paths.length > 3) {
+        throw new BoardAccessError('INVALID_PATH', '批量布线需要 2 至 3 个不同网络的路径。');
+      }
+      const paths = fields.paths.map(path => {
+        if (!path || typeof path !== 'object' || Array.isArray(path) ||
+            Object.keys(path).some(key => !['net','layer','widthMil','points'].includes(key))) {
+          throw new BoardAccessError('INVALID_PATH', '每项路径只接受 net、layer、widthMil 和 points。');
+        }
+        return pathArgs({ ...path, boardId: fields.boardId, requestId: fields.requestId });
+      });
+      if (new Set(paths.map(p => p.net)).size !== paths.length) throw new BoardAccessError('INVALID_PATH', '网络名称重复。');
+      return submit('routePathsCopy', paths);
+    },
   };
 }

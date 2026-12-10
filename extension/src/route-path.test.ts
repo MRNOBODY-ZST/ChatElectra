@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createBoardWriteGate } from './board-copy';
-import { createRoutePath } from './route-path';
+import { createPathWriter } from './route-path';
 
 function line(a: number, b: number, width = 8, net = 'SIG', layer = 1) {
   return { getState_PrimitiveId: () => 'line' + a, getState_StartX: () => a, getState_StartY: () => 0,
@@ -29,10 +29,11 @@ function fixture() {
     dmt_EditorControl: { openDocument: async () => { focused = 'copy'; return 'copy-tab'; }, waitForDocumentReady: async () => true },
     sys_FileManager: { getDocumentSource },
     pcb_Layer: { getAllLayers: async () => [{ type: 'SIGNAL', id: 1, layerStatus: 1, locked: false }] },
-    pcb_Net: { getNet: async () => ({ net: 'SIG' }) }, pcb_PrimitiveLine: { create, getAll }, pcb_Document: { save } };
+    pcb_Net: { getNet: async (net: string) => ({ net: net === 'ALT' ? 'ALT' : 'SIG' }) }, pcb_PrimitiveLine: { create, getAll }, pcb_Document: { save } };
   const args = { boardId: 'board', requestId: 'r', net: 'SIG', layer: 1, widthMil: 8, points: [{ x: 0, y: 0 }, { x: 100, y: 0 }] };
   const gate = createBoardWriteGate();
-  return { route: createRoutePath(api as unknown as EDA, gate), args, create, getAll, copyPcb, gate, save, getDocumentSource,
+  const { routePathCopy: route, routePathsCopy: batch } = createPathWriter(api as unknown as EDA, gate);
+  return { route, batch, args, create, getAll, copyPcb, gate, save, getDocumentSource,
     switchTab: () => { focused = 'board'; } };
 }
 
@@ -125,5 +126,53 @@ describe('routePathCopy', () => {
     expect(await route(args)).toMatchObject({ state: 'completed', saved: true, geometryVerified: true,
       protectedRecordsVerified: true });
     expect(save).toHaveBeenCalledOnce();
+  });
+});
+
+describe('routePathsCopy', () => {
+  function multi() {
+    const f = fixture();
+    const { net, layer, widthMil, points } = f.args;
+    const second = { net: 'ALT', layer, widthMil, points: [{ x: 140, y: 0 }, { x: 240, y: 0 }] };
+    f.getAll.mockImplementation(async (name: string) => name === net ? [line(0,100)] : [line(140,240,8,'ALT')]);
+    const request = { boardId: f.args.boardId, requestId: f.args.requestId,
+      paths: [{ net, layer, widthMil, points }, second] };
+    const final = [baseCanvas, trace('s',0,100), trace('a',140,240).replace('SIG','ALT')].join('\n');
+    return { ...f, request, final };
+  }
+  it('writes two nets into exactly one verified copy and replays its receipt', async () => {
+    const f = multi();
+    f.getDocumentSource.mockResolvedValueOnce(baseCanvas).mockResolvedValueOnce(baseCanvas).mockResolvedValueOnce(f.final);
+    const [first,retry] = await Promise.all([f.batch(f.request), f.batch(f.request)]);
+    expect(first).toMatchObject({ state: 'completed', copyId: 'copy', saved: true, protectedRecordsVerified: true,
+      paths: [{net:'SIG',segments:[{id:'line0'}]}, {net:'ALT',segments:[{id:'line0'}]}] });
+    expect(retry).toEqual(first);
+    expect(f.copyPcb).toHaveBeenCalledOnce();
+    expect(f.save).toHaveBeenCalledOnce();
+    expect(() => f.route(f.args)).toThrow('requestId');
+  });
+  it('retains the first write receipt when the second net fails', async () => {
+    const f = multi();
+    f.create.mockResolvedValueOnce(line(0,100)).mockRejectedValueOnce(Error('stopped'));
+    expect(await f.batch(f.request)).toMatchObject({ state:'partial', saved:false, paths:[{segments:[{}]},{segments:[]}] });
+    expect(f.save).not.toHaveBeenCalled();
+    await f.batch(f.request);
+    expect(f.create).toHaveBeenCalledTimes(2);
+  });
+  it.each(['ALT','OTHER'])('detects out-of-scope geometry on %s after all writes', async net => {
+    const f = multi();
+    f.getDocumentSource.mockResolvedValueOnce(baseCanvas).mockResolvedValueOnce(baseCanvas)
+      .mockResolvedValueOnce(f.final + '\n' + trace('extra',300,400).replace('SIG',net));
+    expect(await f.batch(f.request)).toMatchObject({ state:'partial', error:{code:'PROTECTED_RECORD_CHANGED'},saved:false });
+    expect(f.save).not.toHaveBeenCalled();
+  });
+  it('validates the full set before creating a copy', async () => {
+    const f = multi();
+    const [first,second] = f.request.paths;
+    for (const paths of [[first],[first,first],[first,{...second,boardId:'wrong'}]]) {
+      expect(() => f.batch({...f.request, paths})).toThrow(/路径|重复/);
+    }
+    expect(await f.batch({...f.request,paths:[first,{...second,net:'missing'}]})).toMatchObject({state:'failed', error:{code:'UNKNOWN_NET'}});
+    expect(f.copyPcb).not.toHaveBeenCalled();
   });
 });
