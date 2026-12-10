@@ -18,3 +18,16 @@ node extension/scripts/eco-4l.mjs --export ./eco-source
 单独移动器件并保存重开后，每个变体的四个普通网合计产生 6 条飞线，保护对和地网仍为零飞线。北侧位置出现 13 项 DRC，南侧出现 12 项。两次都回读了完整违规明细，包括开路和间距冲突。这是局部改位的中间状态。[真实宿主的两次布局回读](placement-run.json)
 
 可加 `--native` 对每次改位后的板分别试跑宿主原生布线，保留旧铜并限顶层。实测北侧作业进入 completed，保存重开后尚有 3 条目标飞线和 8 项 DRC，保护铜未变。南侧宿主未返回独立作业 ID，桥接返回 unknown 和已创建副本的 UUID。两个结果均未通过验收；反复提交相同任务前需先核对工程树和既有作业。[原生对照报告](native-run.json)
+
+### 在已布板上替换目标支线
+
+v0.4.0 的 `previewEcoRoute` 接收每个普通双端网的实际旧直线 ID、层、线宽和候选点。宿主核对两个焊盘、已指名的全部可写直线和源板记录，给出 previewId。以源板 UUID、previewId 和唯一 requestId 调用 `applyEcoRouteCopy` 后，插件在一个独立副本内删除已列明的旧铜并生成新铜，精确比较新线段与所有保护记录，确认后保存。位置、规则、原铜或工程发生变化会使预览失效。
+
+这个案例以可移动组件的实测焊盘中心为输入，在固定连接器与串阻间设置两个平行 45° 折点。候选为此接口拓扑编写。两种变体各实际替换 4 条旧线、创建 8 段铜；重开后四个普通网均形成连接本网络两焊盘的单一连续链，7 网零飞线，完整宿主 DRC 通过、0 项违规。原板的 `Import Changes` 提示在复制的 PCB 上消失，项目里仍没有配套原理图，独立网表一致性待验。[两次换线与全板回验](eco-run.json)
+
+```powershell
+node extension/scripts/eco-4l.mjs --replace --report ./four-layer-result.json
+node extension/scripts/eco-4l.mjs --replace --export ./four-layer-demo
+```
+
+第二条命令保留源板、两份布局中间板及各自的最终布线板。打开输出路径的 `.eprj3`，按 `finishedBoards` 中的 UUID 区分两个最终方案；同目录的 `eco-report.json` 记录坐标、替换线和检查结果。

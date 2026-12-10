@@ -111,7 +111,57 @@ async function tryNative(context, placementId, placed, sourceDrc) {
       Object.values(result.ratlines).every(n=>n===0) && graphs.every(g=>g.status==='single-chain')};
 }
 
-async function evaluate(project, sourceOnly, runNative) {
+// Both rows have two terminals and move by the same translation. Stagger both
+// parallel diagonals at the same X beyond J1's footprint, before the resistors.
+// The independent host DRC checks actual polygon pads, width and clearance.
+function ecoPaths(placed) {
+  const fixed=placed.components.find(c=>c.ref==='J1');
+  const bendX=Math.max(...fixed.pins.map(p=>p.x))+80;
+  return contract.targetNets.map(net=>{
+    const ends=placed.components.flatMap(c=>c.pins.filter(p=>p.net===net).map(({x,y})=>({x,y}))).sort((a,b)=>a.x-b.x);
+    assert.equal(ends.length,2);
+    const [a,b]=ends,dy=Math.abs(b.y-a.y);
+    let points=[a,b];
+    if(dy>0.0001) {
+      assert.ok(bendX>a.x && bendX+dy<b.x,'fixture has no room for the 45-degree pair');
+      points=[a,{x:bendX,y:a.y},{x:bendX+dy,y:b.y},b];
+    }
+    const old=placed.lines.filter(l=>l.net===net);
+    assert.equal(old.length,1); assert.equal(old[0].locked,false);
+    return {net,layer:old[0].layer,widthMil:old[0].width,removeIds:old.map(l=>l.id),points};
+  });
+}
+
+async function verifyReplacement(context,placementId,placed,baseline,partState) {
+  const {call,native,session,onBoard}=context;
+  // Save DRC bookkeeping before capturing a baseline that the native copy loader can reproduce.
+  await focus(native,placementId);assert.equal(await native('return await eda.pcb_Document.save();'),true);
+  await focus(native,placementId,true);
+  const paths=ecoPaths(placed);
+  const preview=await call('previewEcoRoute',{boardId:placementId,paths});
+  const request={boardId:placementId,previewId:preview.previewId,requestId:'ECO-'+placementId};
+  const receipt=await call('applyEcoRouteCopy',request);
+  assert.equal(receipt.state,'completed',JSON.stringify(receipt));assert.equal(receipt.saved,true);
+  await focus(native,receipt.copyId,true);
+  const final=await onBoard(readInterface,receipt.copyId);
+  const graphs=contract.targetNets.map(net=>copperGraph(net,final));
+  assert.ok(graphs.every(g=>g.status==='single-chain'));
+  assert.ok(Object.values(final.ratlines).every(n=>n===0));
+  const fixed=s=>s.lines.filter(l=>!contract.targetNets.includes(l.net));
+  assert.deepEqual(fixed(final),fixed(partState));
+  for(const key of ['components','pads','fills','pairs','stack','activeCopper'])assert.deepEqual(final[key],placed[key]);
+  const drc=await captureSnapshot(call,session,receipt.copyId);
+  assert.equal(drc.failedItems,0);assert.equal(drc.violations.length,drc.totalCount);
+  const comparison=compareSnapshots(baseline,drc);
+  assert.equal(comparison.status,'no-new-drc',JSON.stringify(comparison));
+  assert.deepEqual(await call('applyEcoRouteCopy',request),receipt);
+  await focus(native,placementId);assert.deepEqual(await onBoard(readInterface,placementId),placed);
+  return {copyId:receipt.copyId,placementSourceId:placementId,requestId:request.requestId,geometryVerified:receipt.geometryVerified,
+    protectedRecordsVerified:receipt.protectedRecordsVerified,removedLineIds:receipt.removedIds,paths,
+    copperGraphs:graphs,ratlines:final.ratlines,remainingDrc:drc.violations,drcDelta:comparison,boardDrcState:drc.state};
+}
+
+async function evaluate(project, sourceOnly, runNative, runReplacement) {
   return withFixtureSession(project,'lceda-pro','chatelectra-eco-4l',async ({session,native,invoke,bridge,ids})=>{
     const started=performance.now();
     const call=(name,args)=>invoke('return await external.chatElectra.'+name+'(__CLI__.args);',args);
@@ -153,28 +203,33 @@ async function evaluate(project, sourceOnly, runNative) {
       assert.ok(contract.targetNets.some(net=>copied.ratlines[net]>0),'expected open branches after moving routed parts');
       assert.deepEqual(await call('applyPlacementCopy',request),receipt);
       const nativeOutcome=runNative ? await tryNative({call,native,session,onBoard},receipt.copyBoardId,copied,baseline) : undefined;
+      const replacement=runReplacement ? await verifyReplacement({call,native,session,onBoard},receipt.copyBoardId,copied,baseline,original) : undefined;
       await focus(native,project.pcbId);
       assert.deepEqual(await onBoard(readInterface,project.pcbId),original);
       report.variants.push({input:alternate,copyBoardId:receipt.copyBoardId,coordinates:copied.components.map(c=>[c.ref,c.x,c.y,c.angle]),
-        ratlinesAfterPlacement:copied.ratlines,drcAfterPlacement:comparison,fixedCopperAndPlaneMatch:true,sourceUnchanged:true,nativeOutcome});
+        ratlinesAfterPlacement:copied.ratlines,drcAfterPlacement:comparison,fixedCopperAndPlaneMatch:true,sourceUnchanged:true,nativeOutcome,replacement});
     }
-    assert.equal((await ids()).length,originals.length+contract.alternates.length+report.variants.filter(v=>v.nativeOutcome?.copyId).length);
+    assert.equal((await ids()).length,originals.length+contract.alternates.length+
+      report.variants.filter(v=>v.nativeOutcome?.copyId).length+report.variants.filter(v=>v.replacement?.copyId).length);
     report.durationMs=Math.round(performance.now()-started);
     return report;
   });
 }
 
-const {values}=parseArgs({options:{export:{type:'string'},report:{type:'string'},native:{type:'boolean'},help:{type:'boolean',short:'h'}}});
+const {values}=parseArgs({options:{export:{type:'string'},report:{type:'string'},native:{type:'boolean'},replace:{type:'boolean'},help:{type:'boolean',short:'h'}}});
 if(values.help) {
-  console.log('node extension/scripts/eco-4l.mjs [--native] [--report new-run.json]\n--export NEW_DIR  生成可打开的四层源板。');
+  console.log('node extension/scripts/eco-4l.mjs [--native] [--replace] [--report new-run.json]\n--export NEW_DIR  生成可打开的源板。配合 --replace 时也保留两组修订及报告。');
 } else {
-  if(values.export && (values.report||values.native))throw Error('--export 与评测选项分别运行。');
+  if(values.export && (values.report||values.native))throw Error('--export 可单独使用或配合 --replace。');
   const dir=values.export?path.resolve(values.export):await mkdtemp(path.join(tmpdir(),'ChatElectra-4L-'));
   if(values.export)await mkdir(dir);
   try {
     const project=await createFixtureProject(dir);
-    const report=await evaluate(project,Boolean(values.export),values.native);
-    if (values.export)console.log(JSON.stringify(project,null,2));
+    const report=await evaluate(project,Boolean(values.export)&&!values.replace,values.native,values.replace);
+    if (values.export) {
+      if(values.replace)await writeFile(path.join(dir,'eco-report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+      console.log(JSON.stringify({...project,finishedBoards:report.variants.map(v=>({name:v.input.name,boardId:v.replacement.copyId}))},null,2));
+    }
     else {
       const output=JSON.stringify(report,null,2)+'\n';
       if(values.report)await writeFile(values.report,output,{flag:'wx'});
