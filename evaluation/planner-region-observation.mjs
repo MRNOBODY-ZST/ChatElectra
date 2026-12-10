@@ -8,7 +8,7 @@ export async function observeRegionPlan(input, native, records) {
   const invoke = async (code, args) => {
     const response = await input.invoke(code, args);
     const method = /^return await external\.chatElectra\.(\w+)\(__CLI__\.args\);$/.exec(code)?.[1];
-    if (['inspectRegion', 'inspectNetRules', 'diagnoseConnection'].includes(method)) {
+    if (['bridgeInfo', 'inspectRegion', 'inspectNetRules', 'diagnoseConnection'].includes(method)) {
       calls.push({ method, args, response });
     }
     return response;
