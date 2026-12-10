@@ -63,7 +63,9 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 
 工作台命名工具 `review_pour_clearance` 已从一个新重开的 BMP280 副本实测。一次 stdio 进程采集，关闭宿主后用第二个进程按同一 captureId 复核，净距区间与证据摘要逐字段一致。KiCad 导入另有 12 条板边中心线逐段对照。TinyFPGA BX 的 4 条线宽在记录精度内一致；Olimex ESP32-PoE Rev D 的 8 条板边中心线吻合，绘图线宽从 10 mil 变为 5.90551 mil。成品铣边尺寸需要制造证据。[工作台实测](../evaluation/rule-regression/bmp280-workbench-pour/README.md) · [两块板的导入差异](../evaluation/FIDELITY.md)
 
-整板复制能力已在同一 Key-Gle 隔离工程用 `dmt_Board.copyBoard` 实测。复制后的 PCB、Board、原理图和图页均有独立身份，659 条 PCB 记录、规则、焊盘、飞线及原理图 905 条图元与 97 引脚网表规范化哈希一致，源板目录和工程归属保持不变。[整板配对复制回执](../evaluation/native-holdout/whole-board-4.json) · [复核说明](../evaluation/native-holdout/whole-board.md)。产品正在把这一能力作为单网 `copyScope=board-with-schematic` 选项接入预览、基线和幂等写入。默认 `pcb-only` 仍是游离 PCB 副本，多网明确保持该范围。新入口尚未形成 0.6.0 发布包，需在固定提交上完成构建、实机写入、重开和正式包校验后再计入安装验收。
+整板复制能力已在同一 Key-Gle 隔离工程用 `dmt_Board.copyBoard` 实测。复制后的 PCB、Board、原理图和图页均有独立身份，659 条 PCB 记录、规则、焊盘、飞线及原理图 905 条图元与 97 引脚网表规范化哈希一致，源板目录和工程归属保持不变。[整板配对复制回执](../evaluation/native-holdout/whole-board-4.json) · [复核说明](../evaluation/native-holdout/whole-board.md)
+
+0.6.0 已把单网 `copyScope=board-with-schematic` 接入预览、基线、保存和幂等重放。第二次固定包实机试验已在新会话重新读取 PCB 与原理图页，源板保持不变，副本补回实时飞线对应的 5 mil 底层 KEY1 铜，飞线从 1 条变为 0 条，完整原板和副本均保留 11 项间距及 1 项 `Import Changes` DRC。包 SHA-256 为 `2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d`，本次候选来自独立的实时飞线研究入口。通用规划器在该区域仍报告 `unmodeled-region-geometry`。单网默认及多网写入使用 `pcb-only`。[重开后实机回执](../evaluation/native-holdout/paired-repair-2.json) · [离线复核方法](../evaluation/native-holdout/whole-board.md)
 
 Claude 在 0.5.1 的第四份原始观测回执中答对八个锁线 ID，却认为还需间距才能确定闭环是否可以穿越，执行器拒收并恢复了源板。新的 `verified-enclosure` 模式让 Claude Code 在活动工程调用通用闭环验证工具。首次整例完成并恢复源板，实际模型为 `claude-opus-4-6`。它给出正确的停止动作、板号、两层和八个阻隔对象；解释中有一句把内外两个焊盘都说成在环内。端点归属以可重算的独立证书为准。新模式的 1/1 与历次原始观测的 0/4 分开统计。[原始读数与第四次拒收](../tests/cases/blocked-channel/claude/attempt-4.json) · [新模式回执及复验](../tests/cases/blocked-channel/verified-enclosure/README.md)
 
