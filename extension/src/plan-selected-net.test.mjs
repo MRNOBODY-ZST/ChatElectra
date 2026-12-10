@@ -67,6 +67,15 @@ describe('Harness ordinary two-pad workflow', () => {
     expect(f.write).not.toHaveBeenCalled();
   });
 
+  it('consumes every verified outline ID on segmented PCB boundaries', async () => {
+    const f=fixture();
+    const vertices=[[0,0],[500,0],[500,500],[0,500]];
+    f.state.outlines=vertices.map((p,i)=>({ ...f.state.outlines[0], id:'outline'+i,
+      path:[...p,'L',...vertices[(i+1)%4]] }));
+    f.items.push(...f.state.outlines.map(e=>({ id:e.id, type:'Polyline', layer:11 })));
+    expect(await planSelectedNet(f.input)).toMatchObject({ status:'planned', boardOutline:{kind:'rectangle',records:4,edgeBoxes:0} });
+  });
+
   it.each([
     ['unknown bridge protocol',f=>f.call.bridgeInfo.mockReturnValue({protocolVersion:2})],
     ['differential membership',f=>f.rules.differentialPairs.items.push({name:'pair'})],

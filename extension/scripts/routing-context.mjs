@@ -24,7 +24,8 @@ export async function readRoutingRevision(boardId, net, sha256) {
     if (header.type === 'DOCHEAD') { pcbHeader = data.docType === 'PCB'; continue; }
     records.push(canonical([header, data]));
     if (header.type !== 'LAYER' && (data?.layerId === 11 || data?.polyType === 'BOARD_OUTLINE')) {
-      outlines.push({ id: header.id, type: header.type, layer: data.layerId, kind: data.polyType, path: data.path, width: data.width });
+      const path = header.type === 'LINE' ? [data.startX,data.startY,'L',data.endX,data.endY] : data.path;
+      outlines.push({ id: header.id, type: header.type, layer: data.layerId, kind: data.polyType, path, width: data.width });
     }
   }
   if (!pcbHeader || !records.length) throw Error('[INCOMPLETE_SOURCE] PCB 快照不完整。');

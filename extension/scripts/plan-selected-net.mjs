@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { connect, initialize, invokeExternal } from './official-mcp.mjs';
 import { planTrace } from './route-planner.mjs';
 import { readRoutingRevision } from './routing-context.mjs';
+import { boardOutline, insideOutline, edgeObstacles } from './board-outline.mjs';
 
 // Official MCP invoke exposes a restricted editor sandbox. Use the pinned
 // browser-compatible hash implementation there without depending on WebCrypto.
@@ -28,16 +29,6 @@ const unsupported = (reason, detail = {}) => ({ status: 'unsupported', reason, .
 const validBox = b => b && [b.left,b.right,b.bottom,b.top].every(Number.isFinite) && b.left < b.right && b.bottom < b.top;
 const overlaps = (a,b) => a.left <= b.right && a.right >= b.left && a.bottom <= b.top && a.top >= b.bottom;
 const eps = 0.0001;
-
-function rectangularOutline(state) {
-  if (state.outlines.length !== 1) return;
-  const [shape] = state.outlines;
-  const p = shape.path;
-  if (shape.layer !== 11 || shape.type !== 'POLY' || shape.kind !== 'BOARD_OUTLINE' || !Array.isArray(p) ||
-      p.length !== 7 || p[0] !== 'R' || p[5] !== 0 || p[6] !== 0 || !p.slice(1).every(Number.isFinite) ||
-      !(p[3] > 0 && p[4] > 0 && Number.isFinite(shape.width) && shape.width >= 0)) return;
-  return { id: shape.id, width: shape.width, left: p[1], right: p[1] + p[3], bottom: p[2] - p[4], top: p[2] };
-}
 
 function rulesForLayer(rules, layer) {
   const widths = rules.track?.rows?.filter(row => row.layerId === layer);
@@ -85,7 +76,7 @@ function compileGeometry(items, rat, outline, layer, roi, net, board) {
   const obstacles = [], unsupportedIds = [];
   const boardLayers = board.copperLayers.map(l => l.id);
   for (const item of items) {
-    if (item.id === outline.id) continue;
+    if (outline.ids.has(item.id)) continue;
     if (!validBox(item.bbox)) return unsupported('unavailable-object-bounds', { objectId: item.id });
     if (!overlaps(item.bbox, roi)) continue;
     if (endpoints.includes(item.id)) continue;
@@ -140,7 +131,7 @@ export async function loadRoutingProblem(options) {
   if (!board.copperLayers.some(l => l.id === layer && l.type === 'SIGNAL' && !l.locked)) return unsupported('layer-unavailable');
   const readState = () => readSourceRevision(invoke, boardId, net);
   const state = await readState();
-  const outline = rectangularOutline(state);
+  const outline = boardOutline(state.outlines);
   if (!outline) return unsupported('unsupported-board-outline');
   if (state.hasPairOverrides) return unsupported('net-pair-rule-overrides');
   if (state.lengthControlled) return unsupported('length-matching-constraints');
@@ -197,16 +188,22 @@ export async function loadRoutingProblem(options) {
   if (rat.start.x > rat.end.x || (rat.start.x === rat.end.x && rat.start.y > rat.end.y)) {
     rat = { ...rat, start: rat.end, end: rat.start, startId: rat.endId, endId: rat.startId };
   }
+  if (![rat.start,rat.end].every(p => insideOutline(p,outline))) {
+    return { status:'blocked', reason:'endpoint-outside-board-contour' };
+  }
   const halo = clearanceMil + widthMil / 2;
   const roi = { left: area.left - halo, right: area.right + halo, top: area.top + halo, bottom: area.bottom - halo };
   const items = await regionItems(call, boardId, roi);
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
   const geometry = compileGeometry(items, rat, outline, layer, roi, net, board);
   if (geometry.status) return geometry;
-  const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil, obstacles: geometry.obstacles, gridMil, maxStates };
+  const boundary = edgeObstacles(outline,edgeMil,clearanceMil);
+  const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil,
+    obstacles: [...geometry.obstacles,...boundary], gridMil, maxStates };
   const metadata = { boardId, net, layer, bounds: input.bounds, usableBounds: area, widthMil, clearanceMil, gridMil, maxStates,
     sourceRevision: state.revision, ruleSources: { ...settings.sources, foreignSpacing }, endpointIds: [rat.startId,rat.endId],
-    obstacleCount: geometry.obstacles.length, directProbe: { verdict: diagnosis.probe.verdict,
+    obstacleCount: geometry.obstacles.length, boardOutline:{ kind:outline.kind, records:outline.ids.size,
+      edgeClearanceMil:edgeMil, edgeBoxes:boundary.length }, directProbe: { verdict: diagnosis.probe.verdict,
       conflictIds: diagnosis.probe.conflicts.map(c => c.id), hasMore: diagnosis.probe.hasMore } };
   return { input, trace, metadata };
 }
