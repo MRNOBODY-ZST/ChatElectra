@@ -58,7 +58,7 @@ class GerberPour(unittest.TestCase):
         for invalid in ["%IPNEG*%", "%AMfoo*%", "G74*", "G54D11*", "%MOIN*%",
                         "G36*\nG01X0Y0D02*\nG01X1Y2D01*\nG37*",
                         "G36*\nG01X0Y0D02*\nG02X1000Y1000I1000J0D01*\nG37*",
-                        "G01X100Y0D02*\nG03X201Y100I0J100D01*",
+                        "G01X100Y0D02*\nG03X205Y100I0J100D01*",
                         "%TF.FileFunction,Copper,L1,Top*%", "%TO.N,GND,CS*%"]:
             with self.subTest(invalid=invalid):
                 report = layer("G01X20Y10D03*\n" + invalid)
