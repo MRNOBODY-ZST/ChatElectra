@@ -90,6 +90,36 @@ codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--
 node extension/scripts/capture-board.mjs --session <session-id> --board <pcb-uuid> --region "50,50,350,250" --out ./pcb-review.png
 ```
 
+### 让 Codex 或 Claude Code 为普通信号规划走线
+
+已有 v0.2.0 插件的用户可以继续使用当前安装。将仓库更新到包含本 Skill 的版本，运行 `npm --prefix extension ci`，在仓库根目录打开 Harness。Codex 从 `.agents/skills` 发现 Skill，Claude Code 从 `.claude/skills` 加载同一份工作说明。[布线 Skill](.agents/skills/route-selected-nets/SKILL.md)
+
+要试用自制样板，在仓库根目录运行以下命令。打开输出路径中的 `.eprj3`，双击工程树中的 PCB，再把该工程的 session 和输出的 pcbId 填入指令。目标目录须为新目录。
+
+```powershell
+node extension/scripts/routing-benchmark.mjs --export ./locked-guard-demo
+```
+
+> 在 LCEDA 会话 `<session>`、PCB `<pcbId>` 上，为普通信号 LED_SIG 的两个焊盘规划顶层走线。可用范围为左 100、下 300、右 900、上 700 mil，保留中间的锁线。先只给我候选，列出拐点、线宽、间距规则和长度。
+
+预览时脚本从 EDA 读取两端焊盘、飞线、规则和区域障碍。八向 A* 在本机计算路径，返回带 `baselineId` 的 JSON。需要复现 Harness 的动作时可以直接在 PowerShell 中运行下面的命令。
+
+```powershell
+$routeArgs = @('--session','<session>', '--board','<pcbId>', '--net','LED_SIG', '--layer','1', '--bounds','100,300,900,700')
+node extension/scripts/plan-selected-net.mjs @routeArgs
+```
+
+工程师提出“把刚才的候选应用到一个新副本，保存、重开并检查连通和 DRC”后，Harness 用相同参数运行以下写入。每次新的写入意图生成一个 requestId，重试沿用原值。规划器再次读取源板和规则并核对候选；过期预览会返回 `STALE_BASELINE`。写入回执包含副本 ID 和保存状态。按 Skill 在副本上重开检查，并与源板违规明细逐项对比。
+
+```powershell
+$requestId = [guid]::NewGuid().ToString()
+node extension/scripts/plan-selected-net.mjs @routeArgs --apply --baseline '<预览的 baselineId>' --request-id $requestId
+```
+
+这一版面向矩形板框、明确的普通双焊盘信号、单根飞线和一个获准信号层。通过已支持障碍物的包围盒保守估计净距；网格与搜索预算可以调整。窗口被隔断返回 `blocked` 并附具体原因，预算耗尽返回 `budget-exhausted`。多端网、已有本网络走线、已登记的差分或等长约束，以及无法解析的区域或规则，返回 `unsupported`。网名本身无法证明电气角色，Harness 需从工程意图判断时钟、受控阻抗等专项要求。
+
+**实机复验。** 在 LCEDA Pro 4.1.128 的隔离工程中，宽窗口内生成了三段顶层铜，保存重开后飞线由 1 降至 0。收窄同一窗口后，锁线把两焊盘隔开，工程树新增 PCB 数为 0。要独立重跑，先构建插件，然后执行 `node extension/scripts/routing-benchmark.mjs`；可选 `--report ./run.json --images ./run-images` 保存该次运行。隐藏会话使用的插件来源记录在 `bridge.source`。[夹具与判据](tests/cases/locked-guard/README.md) · [实机报告](docs/evidence/route-selected-nets.json) · [源板画布](docs/evidence/locked-guard/before.png) · [保存后的副本](docs/evidence/locked-guard/after.png)
+
 ## 架构、性能与开发
 
 ```text

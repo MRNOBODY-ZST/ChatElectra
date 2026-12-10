@@ -13,3 +13,5 @@ Codex 和 Claude Code 是 AI 入口。在可信工程内使用项目的官方 LC
 选线宽或诊断飞线前，用 `inspectNetRules` 查目标网和网络类的标称规则，核对层、单位与局部例外。用 `inspectRegion` 获取障碍物和焊盘，再用 `diagnoseConnection` 检查给定层上一根飞线的直连候选。查看 `hasMore`、`unmodeled` 和规则来源。要看画布，运行 README 中的 `capture-board.mjs` 并打开输出图片。
 
 已有明确拐点时使用 `routePathCopy`；交给宿主求解时使用 `routeCopy`。器件位置使用 `previewPlacement` 预览、`applyPlacementCopy` 应用。将返回的副本 UUID 绑定到后续检查，回报比较的源板和副本、目标网络或器件、实际回读、DRC 结果和仍待验证的工程约束。
+
+需要为普通双焊盘信号自动找路时，使用 [route-selected-nets](.agents/skills/route-selected-nets/SKILL.md)。绑定 session、源板、网名、层和 mil 矩形后，运行 `plan-selected-net.mjs` 获取只读候选。写副本时沿用预览的参数、baselineId 与本次 requestId。样板的断连、铜路和保护对象可以用 [锁线夹具](tests/cases/locked-guard/README.md) 独立验收。
