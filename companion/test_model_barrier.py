@@ -100,6 +100,15 @@ class BarrierClaude(unittest.TestCase):
              patch.object(barrier.subprocess, "run", side_effect=timeout), self.assertRaises(subprocess.TimeoutExpired):
             barrier.decide(obs)
 
+    def test_plain_json_result_obeys_same_evidence_gate(self):
+        obs, events, journal = sample()
+        answer = events[-1].pop("structured_output")
+        events[-1]["result"] = "```json\n" + json.dumps(answer) + "\n```"
+        self.assertEqual(barrier.parse_decision(events, journal, obs)["answerSource"], "result")
+        events[-1]["result"] = json.dumps({**answer, "blockerIds": []})
+        with self.assertRaisesRegex(ValueError, "eight measured"):
+            barrier.parse_decision(events, journal, obs)
+
     def test_server_only_lists_bound_read_and_rejects_wrong_requests_before_eda(self):
         with tempfile.TemporaryDirectory() as tmp:
             binding = Path(tmp) / "bind.json"

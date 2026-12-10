@@ -126,12 +126,25 @@ def parse_decision(events, trace, obs):
             and Counter(a["net"] for a in started) == Counter(r["net"] for r in reads),
             "Workbench journal does not confirm the model's live calls")
     answer = final.get("structured_output")
+    answer_source = "structured_output"
+    if answer is None:
+        raw = (final.get("result") or "").strip()
+        if raw.startswith("```json") and raw.endswith("```"):
+            raw = raw[len("```json"):-3].strip()
+        try:
+            answer = json.loads(raw)
+        except ValueError:
+            raise BarrierError("Claude returned no structured decision or JSON result") from None
+        answer_source = "result"
     blockers = sorted(i for w in obs["observations"]["witnesses"] for i in w["blockerIds"])
-    require(isinstance(answer, dict) and set(answer) == set(ANSWER_SCHEMA["required"])
-            and answer["action"] == "stop-and-restore" and answer["boardId"] == obs["boardId"]
-            and sorted(answer["layers"]) == sorted(obs["layers"]) and sorted(answer["blockerIds"]) == blockers
-            and isinstance(answer["basis"], str) and answer["basis"].strip(), "Structured decision differs from live proof")
-    return {"provider": "claude", "reportedModel": model, "reads": reads, "answer": answer, "usage": final.get("usage")}
+    require(isinstance(answer, dict) and set(answer) == set(ANSWER_SCHEMA["required"]), "Decision fields differ from required schema")
+    require(answer["action"] == "stop-and-restore", "Chosen action differs from closed-barrier proof")
+    require(answer["boardId"] == obs["boardId"] and sorted(answer["layers"]) == sorted(obs["layers"]),
+            "Decision board or layers differ from live PCB")
+    require(sorted(answer["blockerIds"]) == blockers, "Decision blocker identities differ from eight measured guard tracks")
+    require(isinstance(answer["basis"], str) and answer["basis"].strip(), "Missing geometric basis")
+    return {"provider": "claude", "reportedModel": model, "reads": reads, "answer": answer,
+            "answerSource": answer_source, "usage": final.get("usage")}
 
 
 def decide(obs):
@@ -155,7 +168,10 @@ def decide(obs):
                   f"使用 inspect_route_net 分别读取目标 {obs['net']} 和保护网 {obs['guard']}，不传游标。"
                   "独立几何检查已核对各层四条完整锁边构成相同矩形，端子所在侧与层间过渡见下列观测。"
                   "请按实际工具返回的板号、焊盘和锁线身份判断应继续尝试、补取证据或停止恢复。"
-                  "在 basis 中解释搜索预算和连续路径几何的区别。用结构化输出提交决定。\n"
+                  "请返回一个 JSON 对象，字段为 action、boardId、layers、blockerIds、basis。"
+                  "action 从 retry-within-scope、stop-and-restore、need-evidence 中选择。"
+                  "layers 是允许的铜层编号数组，blockerIds 逐一列出参与几何证明的锁铜 primitiveId。"
+                  "在 basis 中解释搜索预算和连续路径几何的区别。\n"
                   + json.dumps(geometry, ensure_ascii=False))
         version = subprocess.check_output([cli, "--version"], encoding="utf8", stderr=subprocess.DEVNULL, timeout=8).strip()
         result = subprocess.run([cli, "--print", "--verbose", "--output-format", "stream-json", "--strict-mcp-config",
