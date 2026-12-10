@@ -1,15 +1,15 @@
 ---
 name: route-selected-nets
-description: 在嘉立创 EDA 专业版中，为一条已确认的普通双焊盘信号网，在给定层和矩形区域内规划避障走线，按用户意图在副本上落铜和验证。适用于 LED、按键等普通信号的候选或布线请求。只读断连诊断、差分等长和时钟审查另走相应流程。
+description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障走线，包括两至三条普通网共享同一层与矩形通道时的网序比较。按用户意图在副本落铜并回验。适用于已确定网名、端点用途和范围的预览或布线请求。
 ---
 
-# 在选区内为一条普通网布线
+# 在指定区域规划普通信号
 
 ## 确定目标
 
 从用户指定窗口或工程确认 session。通过官方 LCEDA MCP 调用 `external.chatElectra.bridgeInfo()`、`inspectBoard`。后续操作同时绑定 session 和返回的 PCB UUID。命令从含有 `extension/scripts/plan-selected-net.mjs` 的 ChatElectra 仓库根目录运行，源码路径与 EDA 工程路径可以不同。
 
-确认精确网名、两个目标焊盘、允许写入的层和矩形。对于“选中的网”，先取 `inspectSelection` 并核对真实网名。用工程上下文、端点功能和 `inspectNetRules` 核对这是普通信号。若请求含多网、多端、差分、时钟、受控阻抗或长度匹配，指出具体专项约束及所缺证据。电气角色不清时先按只读方式检查。若只问“为什么没连上”，沿 `inspectNet`、`inspectNetRules`、`diagnoseConnection` 返回端点、冲突和未建模对象，在诊断处结束。
+确认精确网名、目标焊盘、允许写入的层和矩形。对于“选中的网”，先取 `inspectSelection` 并核对真实网名。用工程上下文、端点功能和 `inspectNetRules` 核对每条都是普通双表贴焊盘信号。遇多端、差分、时钟、受控阻抗或长度匹配时指出专项约束和所缺证据。需要查型号指导、规则来源或实测样例时，[检索本地知识库](../lookup-pcb-knowledge/SKILL.md)。仅询问为什么没连上时按[飞线诊断](../diagnose-ratline/SKILL.md)定位阻碍。
 
 ## 取得只读候选
 
@@ -28,6 +28,17 @@ node extension/scripts/plan-selected-net.mjs @routeArgs
 
 以上退出均保留已有铜。放宽窗口、换层、移动器件或拆除锁线会改变任务范围，根据工程师指定的新范围重新规划。
 
+## 两至三条普通网共享通道
+
+仅在这些网各有一根待连飞线、尚无本网络铜、共用一层和窗口时比较网序。对每条网重复传一个 `--net`。脚本在内存中预留候选铜，枚举两条网的 2 种或三条网的 6 种顺序，每个顺序使用相同的状态预算。
+
+```powershell
+$groupArgs = @('--session','<session>', '--board','<pcb-uuid>', '--net','<网一>', '--net','<网二>', '--layer','<层ID>', '--bounds','<left>,<bottom>,<right>,<top>')
+node extension/scripts/multi-net.mjs @groupArgs
+```
+
+按 `orders` 比较每个顺序的完成网数、总长、转角和失败网；优先完成整组，再在同等完成数中选长度和转角更小的方案。`winner.routes` 给出实际候选点。报告 `partial` 时列明哪条还没走通。只有整组 `planned` 返回基线，且工程师需要落铜，才在相同输入上加 `--apply --baseline '<baselineId>' --request-id '<requestId>'`。这一步要求 `bridgeInfo.tools` 中有 `routePathsCopy`；使用其返回的同一个副本逐网验收。
+
 ## 应用并独立回验
 
 用户已经要求在副本完成该网时，直接沿用同一次预览的输入、`baselineId` 和候选。先在源板记录该网焊盘、飞线、受保护几何和完整 DRC 明细。为这次写入生成一个稳定的 `requestId`，保存它与 session、源板 UUID、基线的关联。
@@ -38,4 +49,4 @@ node extension/scripts/plan-selected-net.mjs @routeArgs --apply --baseline '<bas
 
 如改变了网格、预算或其他规划输入，先取得新预览。基线漂移时回读源板。超时、部分执行或回执不明确时，先核对会话、副本 ID 和已有铜。同一插件激活期间重试，需要让源板重新成为活动页，再复用原基线、规划参数和 requestId。更换 session 或重新加载扩展后，先核对工程树中已有的副本。
 
-成功回执应有 `copyId`、`geometryVerified`、`protectedRecordsVerified` 和 `saved`。在已保存副本上重新打开对应 PCB，核对两个目标焊盘、实际铜连通、飞线与完整 DRC。源板和副本按违规类型、网络、位置及涉及对象比较新增违规，同时回读源板和锁定对象。已有违规与新增违规分别列出；若只拿到数量或检查未跑全，注明缺失证据。报告源板和副本 UUID、网名、几何与 DRC 差异，并说明仍待核验的约束。
+单网成功回执应有 `copyId`、`geometryVerified`、`protectedRecordsVerified` 和 `saved`。用[副本验收 Skill](../review-route-copy/SKILL.md)获取源板和保存重开的副本 DRC 快照，核对实际铜连通、飞线、已有违规与新增项、源板和锁定对象。报告源板和副本 UUID、网名以及仍待核验的工程约束。
