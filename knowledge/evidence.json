@@ -193,6 +193,15 @@
       "sha256": "a7bce8d1c973bcfe15adeea546dba2ec4f6c3992d1b7ebec5f35ce8beb2de3dd",
       "retrieved": "2026-12-10",
       "path": "tests/cases/mcu-2l/decoupling/README.md"
+    },
+    "six-board-second-series": {
+      "title": "六板第二轮的 54 个槽位、阶段证据与铜几何复核",
+      "publisher": "ChatElectra",
+      "revision": "fa4157b068df04d9673c096a5d6517fa696722d8",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/fa4157b068df04d9673c096a5d6517fa696722d8/evaluation/holdout-v2/README.md",
+      "sha256": "279ac444aedf602fde5629d65ad5bd7af5339f3feb49dac50fb73fe682bbcb0a",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/holdout-v2/README.md"
     }
   },
   "passages": {
@@ -617,6 +626,62 @@
         12
       ],
       "excerpt": "每个长度对应一条真实线段序列，起止端点落在焊盘内切圆内。同层铜段按宿主坐标量化至 1 nm 后的共同端点连接，长度不含焊盘内部和器件。C2 的返回支路值得在画布上复核。覆盖范围不含跨层过孔、铜面、非共端的 T 接、管脚内部和实际高频回流。缺少该种线段序列时，仍需另查其他铜；零飞线也不能量出电感或验证去耦效果。"
+    },
+    "holdout.matrix": {
+      "source": "six-board-second-series",
+      "lines": [
+        7,
+        13
+      ],
+      "excerpt": "第二轮 6 板 × 3 模式 × 3 次共 54 个槽位全部封存，完整通过 0/54，每种模式三次都通过的板均为 0/6。两轮各自拥有完整的 54 份原生回执，六个重复测量的工程家族只计一次。逐槽索引保留遮盖工程哈希、回执 SHA-256 与实际用时。[第二轮索引](runs.json)\n\n| 模式 | 实测 | 通过 | 失败 | 不支持 | 超时 | 最短至最长原生进程内耗时 |\n|---|---:|---:|---:|---:|---:|---:|\n| R0 原生路由 | 18 | 0 | 4 | 0 | 14 | 46.230–122.316 秒 |\n| R1 确定性规划 | 18 | 0 | 0 | 14 | 4 | 20.866–48.731 秒 |\n| R2 Codex 与工程工具 | 18 | 0 | 0 | 12 | 6 | 48.012–132.496 秒 |"
+    },
+    "holdout.refusals": {
+      "source": "six-board-second-series",
+      "lines": [
+        15,
+        15
+      ],
+      "excerpt": "R1 的 14 次拒绝分别涉及线宽/间距（6）、现有飞线和端点条件（3）、网络规则扫描数量限制（3）、未建模区域（2）。R2 的 12 份返回工具回执分别为 5、3、3、1 次同类拒绝。两次 R2 在完成模型绑定后，Harness 子进程预算到期，分别发生在 ESP32-PoE 第 1 次和 Si5351 第 2 次。二者的正式超时回执均已写出，稍后 Windows 尝试清理被占用的临时目录时报错。后续版本的试验工具负责终止本次创建的模型子进程树。"
+    },
+    "holdout.unknown": {
+      "source": "six-board-second-series",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt": "17 次早期宿主调用超时缺少具体阶段观察，分别为 R0 的 9 次、R1 的 4 次、R2 的 4 次。单凭其 45 秒调用层超时无法把它们归入首次读树、模型或原生求解。后续 28 槽串行获得阶段记录，其中没有一次在首次 PCB 树读取处结束。运行机上其他验证曾分时使用同一编辑器，前后运行条件存在差异。没有逐笔取得模型账单，费用记为未知。[阶段统计复现](../trial_phases.py) · [ESP32-PoE 模型超时](esp32-poe-r2/stages/esp32-poe-R2-harness-1.json) · [Si5351 模型超时与回执后清理错误](si5351-r2/stages/si5351-R2-harness-2.json)"
+    },
+    "holdout.native": {
+      "source": "six-board-second-series",
+      "lines": [
+        21,
+        21
+      ],
+      "excerpt": "18 次 R0 中，4 次取得已保存并重开的副本，5 次收到作业号后到达 120 秒预算并收到取消回执，9 次宿主调用超时且未保留具体阶段记录。4 个已重开的结果都未通过指定掩码几何与非目标记录保护。Qwiic 第 2、3 次各将 ENCODER_A 的一根飞线降为零，完整 DRC 总数 43 → 21，但均新增 1 项 No Connection、改变 84 个原有 LINE 记录。目标铜读回宽 5.98 mil，冻结参考宽 6 mil。[Qwiic 第 2 次原生回执](qwiic-twist-r0/qwiic-twist-R0-native-2.json)"
+    },
+    "holdout.pads": {
+      "source": "six-board-second-series",
+      "lines": [
+        43,
+        43
+      ],
+      "excerpt": "用 EAGLE 的原始接脚、器件位姿和封装焊盘尺寸复算，MOSFET 的两个遮盖端点都位于 R3 的 2 号焊盘内，Si5351 的两个遮盖端点都位于 R7 的 1 号焊盘内。两例中端点都在焊盘的内切圆以内，因此即使焊盘外沿为全圆角，两端点仍可经现有铜面相连。宿主的零飞线符合实际导电几何。这两个例子可考核复原指定铜线几何，无法用于证明修复电气断路的能力。按预先登记的协议，两例仍在 54 槽分母内。四块 EAGLE 板均可用 `python evaluation/mask_contact.py` 重算。报告的 `no-shared-smd-witness` 只表示这项有限几何检查没有找到同一贴片焊盘的证据。[遮盖后端点及具体焊盘](mask-contact.json)"
+    },
+    "holdout.fidelity": {
+      "source": "six-board-second-series",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt": "判分要求有独立副本、保存后的目标铜与端点连接、无新 DRC、保护对象一致，并且源到原生工程的导入保真已核验。完整制造层叠、区域规则优先级、全部镀孔尺寸等尚无外部核验，回执将 `nativeFidelity` 记为 false。作业完成、铜段补回、或某个校验字段为 true 均可独立查阅。"
+    },
+    "holdout.bmp-rule": {
+      "source": "six-board-second-series",
+      "lines": [
+        63,
+        63
+      ],
+      "excerpt": "在 54 个槽位之外，用 `eb57d1f` 对同一 BMP280 遮盖输入单独执行一次只读 R1。缺口在原生底层 2，从 (900,225) 到 (900,465) mil，参考宽 10 mil。目标 CS 仍有 1 根飞线，全板原有 20 项 DRC。25.654 秒后返回 `ruleIssue.field=track.rows`、`matchingRows=0`。宿主匹配到以 mm 存储的默认 Track 规则 `config.Physics.Track.trackWidth`，该规则没有匹配目标层的单独宽度行。此次未生成布线副本。[单次诊断](../rule-regression/bmp280/bmp280-R1-deterministic-1.json) · [原生缺口位置](../holdout-native-import.json)"
     }
   }
 }

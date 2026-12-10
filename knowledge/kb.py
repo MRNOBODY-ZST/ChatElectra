@@ -18,6 +18,7 @@ import ddr4_skew
 DATA_DIR = Path(__file__).resolve().parent
 FORMAT = "chatelectra-kb-4"
 SCOPES = {
+    "holdout-v2": "六个冻结工程家族的 54 次第二轮遮盖铜段回归、宿主与模型阶段、独立诊断。",
     "avr-decoupling": "Microchip AN2519 的 AVR 电源引脚对、ADC 模拟供电与 AREF 去耦。",
     "am64x-am243x-ddr4": "TI SPRACU1A 的 AM64x / AM243x DDR4 同一 byte lane 走线审查。",
     "eco-4l-bank": "44 件、43 网、原理图关联的四层控制接口板，含两种 UART 局部改版。",

@@ -228,5 +228,35 @@
     "query": "案例 A 的 C2 到 MCU 地脚那条返回路径量出了多少 mil？",
     "scope": "mcu-2l",
     "expected": "mcu.decoupling-branches"
+  },
+  {
+    "query": "第二轮六块留出板有几个槽位按硬门通过，分母是多少？",
+    "scope": "holdout-v2",
+    "expected": "holdout.matrix"
+  },
+  {
+    "query": "那 17 个宿主调用超时都能归因于首次读取 PCB 树吗？",
+    "scope": "holdout-v2",
+    "expected": "holdout.timeout-stages"
+  },
+  {
+    "query": "为什么在 MOSFET 和 Si5351 遮盖后没有飞线，原来的端点落在哪个焊盘？",
+    "scope": "holdout-v2",
+    "expected": "holdout.pad-contact"
+  },
+  {
+    "query": "Qwiic Twist 的 DRC 已从 43 降到 21，为什么保存重开后仍未过关？",
+    "scope": "holdout-v2",
+    "expected": "holdout.qwiic-preservation"
+  },
+  {
+    "query": "BMP280 的 CS 底层断口，实际缺少哪一行线宽规则？",
+    "scope": "holdout-v2",
+    "expected": "holdout.bmp-track-layer"
+  },
+  {
+    "scope": "holdout-v3",
+    "query": "第三轮独立新板的 54 次通过率",
+    "expected": null
   }
 ]

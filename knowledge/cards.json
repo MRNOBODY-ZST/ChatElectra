@@ -855,5 +855,117 @@
       "mcu.decoupling-paths",
       "mcu.decoupling-method"
     ]
+  },
+  {
+    "id": "holdout.matrix",
+    "scope": "holdout-v2",
+    "title": "六板第二轮的完整通过数、分母与硬验收条件",
+    "summary": "六个已见工程家族各跑三种模式、每种三次，54/54 槽有原生回执。严格通过 0/54，各模式三次全过都是 0/6。R0 有 4 次失败、14 次超时，R1 有 14 次不支持、4 次超时，R2 有 12 次不支持、6 次超时。源到原生工程的完整导入保真仍待证明。",
+    "requires": "仅限冻结六板的遮盖铜段重建与第二轮路由版本；本轮和首轮共用六个工程家族。",
+    "keywords": [
+      "54",
+      "分母",
+      "通过率",
+      "留出板",
+      "重复",
+      "三次都通过",
+      "R0",
+      "R1",
+      "R2",
+      "硬门",
+      "完整保真"
+    ],
+    "evidence": [
+      "holdout.matrix",
+      "holdout.fidelity"
+    ]
+  },
+  {
+    "id": "holdout.timeout-stages",
+    "scope": "holdout-v2",
+    "title": "首次读树、宿主作业取消与 Harness 等待超时如何区分",
+    "summary": "17 个早期 REQUEST_TIMEOUT 缺少阶段证据。5 个 R0 有作业号，到 120 秒预算后取得取消回执。ESP32-PoE 与 Si5351 各有一次 R2 在模型绑定后超时。续跑的 28 次均有阶段记录，其中没有一次以首次读取 PCB 树错误结束。",
+    "requires": "结合各槽正式回执、jobId、模型绑定与可用的阶段采样；没有采样的笼统超时须保留未知。",
+    "keywords": [
+      "阶段",
+      "首次读树",
+      "getAllPcbsInfo",
+      "jobId",
+      "取消",
+      "模型绑定",
+      "预算",
+      "timeout",
+      "超时"
+    ],
+    "evidence": [
+      "holdout.unknown",
+      "holdout.refusals",
+      "holdout.native"
+    ]
+  },
+  {
+    "id": "holdout.pad-contact",
+    "scope": "holdout-v2",
+    "title": "MOSFET 和 Si5351 遮盖后仍经同一焊盘连通",
+    "summary": "两个被遮盖铜段的端点都落入同一同网贴片焊盘内切圆。MOSFET TX_LV 对应 R3.2，Si5351 SDA_5V 对应 R7.1。零飞线符合铜面接触，两项仍留在预登记分母内供几何复原验证。",
+    "requires": "仅限这两个冻结掩码及源 EAGLE 焊盘位姿。迁移到其他板需重算铜形、焊盘和端点。",
+    "keywords": [
+      "MOSFET",
+      "Si5351",
+      "TX_LV",
+      "SDA_5V",
+      "R3.2",
+      "R7.1",
+      "零飞线",
+      "已连通",
+      "焊盘内切圆",
+      "mask"
+    ],
+    "evidence": [
+      "holdout.pads"
+    ]
+  },
+  {
+    "id": "holdout.qwiic-preservation",
+    "scope": "holdout-v2",
+    "title": "Qwiic Twist 零飞线副本的新增 DRC 与改动范围",
+    "summary": "ENCODER_A 的第 2、3 次 R0 都从 1 根飞线到 0，DRC 总数 43 到 21，但各新增 1 项 No Connection，84 个原有 LINE 记录改变。目标铜实际 5.98 mil，冻结参考 6 mil。该副本未通过铜几何和保护对象硬门。",
+    "requires": "仅限 Qwiic Twist 二轮 R0 第 2、3 次回读；核对新增违规和保护对象，再解释总数。",
+    "keywords": [
+      "Qwiic",
+      "Twist",
+      "ENCODER_A",
+      "84",
+      "锁定保护",
+      "保护对象",
+      "No Connection",
+      "DRC",
+      "5.98",
+      "零飞线"
+    ],
+    "evidence": [
+      "holdout.native"
+    ]
+  },
+  {
+    "id": "holdout.bmp-track-layer",
+    "scope": "holdout-v2",
+    "title": "BMP280 底层 CS 缺口未匹配原生宽度行",
+    "summary": "在 eb57d1f 单次独立只读诊断中，CS 的原生底层 2 参考缺口宽为 10 mil。默认配置键 trackWidth 采用 mm 存储，track.rows 对目标层的匹配数为 0，因此规划未产生布线副本。这次诊断独立于 54 个冻结槽位。",
+    "requires": "核对本案例的遮盖文件、底层 ID 与诊断版本 eb57d1f。读其他工程应重新取得目标网及目标层的实际规则。",
+    "keywords": [
+      "BMP280",
+      "CS",
+      "底层",
+      "trackWidth",
+      "track.rows",
+      "matchingRows",
+      "线宽歧义",
+      "导入",
+      "10 mil"
+    ],
+    "evidence": [
+      "holdout.bmp-rule"
+    ]
   }
 ]
