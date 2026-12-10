@@ -16,6 +16,20 @@ python knowledge/kb.py show lceda.net-rules
 
 默认只查 `lceda-pro`，覆盖工程身份、网络类和单位、直连诊断、布局预览、写入副本、取消/重试、锁线保护、完整 DRC、搜索预算。样板测量和厂商数值须显式指定相应范围。确认端点属于 ESP32-S3 原生 USB 时才选 `esp32s3-native-usb`。CP2102N 等桥接器需要其自身的资料。无证据返回 `no_evidence`；命中也需核对 `requires`。一张包含相似关键词的卡只提供查阅线索。每项 `citations` 含文档修订、原文、章节和页码或行号、来源链接、抓取日期及 SHA-256。文本来源用 UTF-8、统一 LF，PDF 按原始文件字节求散列。
 
+### 在本机加入自己的设计资料
+
+可以显式导入 UTF-8 Markdown 或文本，例如某一块板的连接器朝向、允许改动清单、厂家已确认的工艺约束。每份资料使用工程范围、文档 ID 和标题。以下命令从根目录运行，文件名和范围换成实际工程。
+
+```powershell
+python knowledge/local_library.py import ./design-notes.md --scope project:controller-r1 --id layout --title "控制板 R1 布局约束"
+python knowledge/kb.py search "J5 缺口朝向" --scope project:controller-r1 --mode hybrid
+python knowledge/local_library.py source --scope project:controller-r1 --id layout --sha256 <引用中的完整摘要>
+```
+
+导入器按标题与源行切块，在事务中同时更新全文索引和稀疏向量索引。再次导入同一 ID 会更新当前版本，旧文本仍可按 SHA-256 复核。同一 MCP 进程的下一次查询即可发现新范围。搜索只在调用者指定的范围内进行。私有文档的摘录在查询时会返回给当前 Harness，选择导入材料时请考虑所用模型服务的数据约定。
+
+Windows 默认库位于 `%LOCALAPPDATA%\ChatElectra\libraries\<本仓库路径摘要>\notes.sqlite3`。设置 `CHATELECTRA_KB_LIBRARY` 可指定固定文件，备份它即可保留历史与索引。知识 MCP 保持只读，文件导入使用上面的本地命令。
+
 ### 让 Harness 直接查询
 
 在项目根目录运行 `python knowledge/mcp_server.py` 可启动本地 stdio MCP。服务名建议取 `chatelectra_knowledge`，四个工具分别为 `kb_scopes({})`、`kb_search({query,scope?,limit?,mode?})`、`kb_show({id})`、`kb_check_impedance({observation})`。先确认适用范围，再把问题交给检索器。每次调用都会检查知识卡版本，知识包更新后当前会话可查询新的索引。服务使用与 CLI 相同的数据和排序，不读取用户 PCB。

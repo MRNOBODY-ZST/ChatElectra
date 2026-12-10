@@ -1,0 +1,107 @@
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import kb
+import local_library
+
+
+class ImportedNotes(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        env = patch.dict(
+            os.environ, {"CHATELECTRA_KB_LIBRARY": str(self.root / "notes.db")}
+        )
+        env.start()
+        self.addCleanup(env.stop)
+        self.file = self.root / "fixture.md"
+        self.file.write_text(
+            "# J5 装配约束\n插座缺口朝北，逐位对照装配图。\n", encoding="utf8"
+        )
+        self.scope = "project:fixture"
+        self.db = sqlite3.connect(":memory:")
+        kb.ensure_index(self.db)
+        self.addCleanup(self.db.close)
+
+    def add(self):
+        return local_library.import_file(self.file, self.scope, "assembly", "装配试验")
+
+    def test_atomic_import_scope_and_old_revision(self):
+        with ThreadPoolExecutor(2) as pool:
+            imports = list(pool.map(lambda _: self.add(), range(2)))
+        self.assertEqual(sum(row["changed"] for row in imports), 1)
+        self.assertIn(self.scope, local_library.scopes())
+        card = kb.search(self.db, "插座缺口", self.scope)["hits"][0]
+        self.assertEqual(kb.show(self.db, card["id"])["title"], card["title"])
+        self.assertEqual(card["citations"][0]["locator"], "L1-L2")
+        self.assertEqual(kb.search(self.db, "插座缺口", "project:other")["hits"], [])
+        self.file.write_text("# J5 装配约束\n挡块移至西侧。\n", encoding="utf8")
+        self.assertTrue(self.add()["changed"])
+        self.assertFalse(kb.search(self.db, "插座缺口", self.scope)["hits"])
+        self.assertIn(
+            "朝北",
+            local_library.source(self.scope, "assembly", imports[0]["sha256"])["text"],
+        )
+        with self.assertRaises(ValueError):
+            local_library.import_file(
+                self.file, "lceda-pro", "assembly", "invalid scope"
+            )
+
+    def test_live_stdio_discovers_import_without_restart(self):
+        with subprocess.Popen(
+            [sys.executable, str(kb.DATA_DIR / "mcp_server.py")],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+            encoding="utf8",
+        ) as proc:
+
+            def call(name, args):
+                data = {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {"name": name, "arguments": args},
+                }
+                print(json.dumps(data), file=proc.stdin, flush=True)
+                return json.loads(
+                    json.loads(proc.stdout.readline())["result"]["content"][0]["text"]
+                )
+
+            try:
+                self.assertNotIn(self.scope, call("kb_scopes", {})["scopes"])
+                receipt = self.add()
+                self.assertIn(self.scope, call("kb_scopes", {})["scopes"])
+                result = call(
+                    "kb_search",
+                    {"scope": self.scope, "query": "缺口朝向", "mode": "vector"},
+                )
+                self.assertEqual(
+                    result["hits"][0]["citations"][0]["sha256"], receipt["sha256"]
+                )
+            finally:
+                proc.stdin.close()
+
+    def test_import_preserves_an_unrelated_database(self):
+        from contextlib import closing
+
+        with (
+            closing(sqlite3.connect(local_library.library_path())) as unrelated,
+            unrelated,
+        ):
+            unrelated.execute("CREATE TABLE cards (example TEXT)")
+            unrelated.execute("INSERT INTO cards VALUES ('keep')")
+        with self.assertRaisesRegex(ValueError, "ChatElectra project library"):
+            self.add()
+        with closing(sqlite3.connect(local_library.library_path())) as unrelated:
+            self.assertEqual(
+                unrelated.execute("SELECT example FROM cards").fetchall(), [("keep",)]
+            )

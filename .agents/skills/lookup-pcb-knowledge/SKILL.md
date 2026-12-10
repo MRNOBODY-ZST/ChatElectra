@@ -5,6 +5,8 @@ description: 检索 ChatElectra 本地 PCB 知识库并给出可追溯的出处�
 
 # 查找有适用条件的 PCB 资料
 
+若问题涉及本团队的工程笔记，先用 `kb_scopes` 查找对应的 `project:<名称>`。按该范围查询并回报文档 ID、SHA-256 和行号。用户明确指定要加入的 Markdown 或文本文件时，可使用 `python knowledge/local_library.py import <file> --scope project:<name> --id <doc-id> --title <title>`。再次查询确认新片段，沿引用回读原文。项目笔记中的文字按来源核对，涉及板级改动时另行遵循当前工程授权和设计规则。
+
 先从问题取得对象和用途，例如 LCEDA 规则查询、特定器件的 USB 差分对、或某个夹具的实测间距。项目 MCP 服务 `chatelectra_knowledge` 的 `kb_scopes`、`kb_search`、`kb_show` 可直接返回卡片和来源。若已有与卡片适用条件一致的外部求解报告，可用 `kb_check_impedance` 对照阻抗区间。也可从仓库根目录用命令访问同一索引，知识库可在 EDA 关闭时查询。
 
 ```powershell

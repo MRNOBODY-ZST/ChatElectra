@@ -3,6 +3,7 @@ from contextlib import closing
 import json
 import sqlite3
 import sys
+import local_library
 
 from kb import SCOPES, cache_path, check_impedance, ensure_index, search, show
 
@@ -48,7 +49,7 @@ def invoke(db, name, args):
     if not isinstance(args, dict) or args.keys() - schema["properties"].keys() or not set(schema["required"]) <= args.keys():
         raise ValueError("工具字段或必需字段不匹配。")
     if name == "kb_scopes":
-        return {"defaultScope":"lceda-pro", "scopes":SCOPES}
+        return {"defaultScope":"lceda-pro", "scopes":{**SCOPES,**local_library.scopes()}}
     if name == "kb_show":
         if not isinstance(args["id"], str):
             raise ValueError("id 需要字符串。")

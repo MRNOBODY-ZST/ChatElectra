@@ -11,6 +11,7 @@ import re
 import sqlite3
 import sys
 import unicodedata
+import local_library
 
 
 DATA_DIR = Path(__file__).resolve().parent
@@ -106,6 +107,10 @@ def sparse_vector(counts, idf):
 
 def populate(db, cards, evidence, digest):
     rows = list(materialize(cards, evidence))
+    populate_rows(db, rows, digest)
+
+
+def populate_rows(db, rows, digest):
     documents = []
     frequencies = Counter()
     for card in rows:
@@ -162,11 +167,24 @@ def search(db, query, scope="lceda-pro", limit=5, mode="hybrid"):
         raise ValueError("查询需为 1–512 个字符，limit 为 1–20。")
     if mode not in ("lexical", "vector", "hybrid"):
         raise ValueError("未知检索模式。")
+    if isinstance(scope,str) and scope.startswith("project:"):
+        local = local_library.read_only()
+        if local is not None:
+            with closing(local), local:
+                local.execute("BEGIN")
+                return search_index(local,query,scope,limit,mode)
+        return {"status":"no_evidence","mode":mode,"scope":scope,"hits":[]}
+    return search_index(db,query,scope,limit,mode)
+
+
+def search_index(db, query, scope, limit, mode):
     empty = {"status": "no_evidence", "mode": mode, "scope": scope, "hits": []}
     query_terms = terms(query)
-    if not query_terms or scope not in SCOPES:
+    if not query_terms:
         return empty
     records = {row[0]: row[1:] for row in db.execute("SELECT id,data,vector FROM cards WHERE scope=?", (scope,))}
+    if not records:
+        return empty
     idf = json.loads(db.execute("SELECT idf FROM metadata").fetchone()[0])
     vector = sparse_vector(Counter(vector_terms(query_terms)), idf)
     if not vector:
@@ -195,6 +213,16 @@ def search(db, query, scope="lceda-pro", limit=5, mode="hybrid"):
 
 
 def show(db, card_id):
+    if card_id.startswith("project:"):
+        local=local_library.read_only()
+        if local is not None:
+            with closing(local):
+                return show_index(local,card_id)
+        return {"status":"no_evidence","id":card_id}
+    return show_index(db,card_id)
+
+
+def show_index(db, card_id):
     row = db.execute("SELECT data FROM cards WHERE id=?", (card_id,)).fetchone()
     return json.loads(row[0]) if row else {"status": "no_evidence", "id": card_id}
 
@@ -249,7 +277,7 @@ def main():
     check.add_argument("--input", required=True, help="观测 JSON 文件路径，或 - 从 stdin 读取")
     args = parser.parse_args()
     if args.action == "scopes":
-        return {"defaultScope": "lceda-pro", "scopes": SCOPES}
+        return {"defaultScope": "lceda-pro", "scopes": {**SCOPES,**local_library.scopes()}}
     with closing(sqlite3.connect(cache_path(args.cache_dir), timeout=15)) as db:
         digest = ensure_index(db)
         with db:
