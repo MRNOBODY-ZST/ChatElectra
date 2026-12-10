@@ -4,7 +4,7 @@
 
 将 [A 的评阅表一](mcu-forms/reviewer-1.html) 和 [A 的评阅表二](mcu-forms/reviewer-2.html) 分别下载给两名工程师。每份表按独立盲码展示两块已保存重开的合格候选，折叠栏可查看初始板以定位 U1、接口和八根串阻。初始板有未布通的目标网，仅作为参照。两份表都附同范围的整板图与左侧 MCU 接口局部，评阅人可独立评估信号流、通道清晰度、装配位号并填写理由。当前尚无外部工程师回传。
 
-两种摆位来自同一原生源板，串阻列相差 35 mil。两个结果各通过 16 条目标网的实际铜连通、全板 DRC 和保护对象检查。原始宿主 PNG 是 737 × 608 像素；当前客户端对三块板均未提供请求的高清制造截图。输入、两终板及对应视窗可由组织者复核。[原生图、位姿与哈希](../../tests/cases/mcu-2l/layout-pair/pair.json) · [独立重开和高清导图能力检查](../../tests/cases/mcu-2l/layout-pair/native-reopen.json) · [A 的解码表](mcu-forms/organizer-key.json)
+两种摆位来自同一原生源板，串阻列相差 35 mil。两个结果各通过 16 条目标网的实际铜连通、全板 DRC 和保护对象检查。原始宿主 PNG 是 737 × 608 像素；当前客户端对三块板均未提供请求的高清制造截图。输入、两终板及对应视窗可由组织者复核。[原生图、位姿与哈希](../../tests/cases/mcu-2l/layout-pair/pair.json) · [独立重开和高清导图能力检查](../../tests/cases/mcu-2l/layout-pair/review-images.json) · [A 的解码表](mcu-forms/organizer-key.json)
 
 收表后使用本页的 `collect.py`，将解码表路径换为 `evaluation/blind-review/mcu-forms/organizer-key.json`。如需为新评阅人重新编盲码，运行 `python evaluation/blind-review/make_kit.py --case mcu-2l ./new-mcu-forms`。
 
