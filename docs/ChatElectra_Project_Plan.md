@@ -39,11 +39,33 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 |---|---|
 | G1 工程保真 | A 核对八只串阻的位姿、锁定支持铜及制造清单。B 在 44 件四层板上将原理图与 PCB 按器件 UID、封装、88 个引脚逐项对应，两次改位后重开；C 从副本停止后恢复并核对原生设计摘要和每条 DRC。[A](../tests/cases/mcu-2l/README.md) · [B](../tests/cases/eco-4l/bank/README.md) · [C](../tests/cases/blocked-channel/README.md) |
 | G2 连通和 DRC | A 的 16 个目标网铜连通，23 网整板零飞线、零 DRC。B 的两个最终副本各有 43 网零飞线、零 DRC，含 L2 地和固定参考对。C 维持一条有连续几何隔断证据的未连网。A/B 没有实物电气测试记录。[A 板完整报告](../tests/cases/mcu-2l/run.json) · [B 板完整报告](../tests/cases/eco-4l/bank/bank-report.json) · [C 的模型与回读](evidence/blocked-channel-model.json) |
-| G3 工程意图 | A 的模型读到真实间距冲突后调整八只串阻的位置。在 44 件 B 上，Codex 根据原生焊盘回读分别给出两个落位，执行器移动 J2、R1、R2 并替换四条 UART 支线。两个方向各有八段新增顶层铜，参考对、地铜和固定接口可在重开报告中核对。C 的 Codex 根据目标网与八个锁定图元停止。Claude Code 对同一场景的三次开发复测完整通过 0/3，源板恢复 3/3。[Claude 回执及版本差异](../tests/cases/blocked-channel/README.md)。[A 模型轨迹](../tests/cases/mcu-2l/model-run.json) · [B 两次模型决策](../tests/cases/eco-4l/bank/model/bank-report.json) · [B 持久化重开](../tests/cases/eco-4l/bank/model/reopen-report.json) |
+| G3 工程意图 | A 的模型读到真实间距冲突后调整八只串阻的位置。在 44 件 B 上，Codex 根据原生焊盘回读分别给出两个落位，执行器移动 J2、R1、R2 并替换四条 UART 支线。两个方向各有八段新增顶层铜，参考对、地铜和固定接口可在重开报告中核对。C 的 Codex 根据目标网与八个锁定图元停止。Claude Code 对同一场景的0.5.0 原始观测复测完整通过 0/3，源板恢复 3/3。[Claude 回执及版本差异](../tests/cases/blocked-channel/README.md)。[A 模型轨迹](../tests/cases/mcu-2l/model-run.json) · [B 两次模型决策](../tests/cases/eco-4l/bank/model/bank-report.json) · [B 持久化重开](../tests/cases/eco-4l/bank/model/reopen-report.json) |
 | G4 质量比较 | A 有原生及固定布局对照，共享通道有两种网序实测。六个独立板族的首轮为 0/54 完整通过。修复板框和导入线宽/孔径后，同板工程回归为 0/54，含 26 个不支持、24 个超时、4 个其他失败。冻结运行器将缺完整导入对照的保真门记为 false。总数需结合逐项读数解释。[保真审阅](../evaluation/FIDELITY.md)。两块板的遮盖端点实际落在同一同网焊盘，零飞线不足以证明指定铜段已恢复。A 的两份同源固定列候选均通过重开，目标铜各为 43 段，长度分别为 6074.26 和 6045.77 mil。A、B 的评阅表已备好，各待两位独立工程师回传。[冻结布局对照](../tests/cases/mcu-2l/layout-pair/pair.json) · [独立评阅材料](../evaluation/blind-review/README.md) · [A 对照](../tests/cases/mcu-2l/baselines.json) · [首轮与冻结判据](../evaluation/README.md) · [第二轮原始记录](../evaluation/holdout-v2/README.md) |
 | G5 性能 | 641 对象的 A 板抽取 120 次查询，覆盖 109 个原生 ID。热查询 p95 为按 ID 0.0119 ms、按区域 0.5154 ms。一次真实 Codex 整例中，新宿主启动 12.741 s，就绪至首条板概况 0.166 s，就绪至最终重开 DRC 95.988 s，含启动及制造导出共 113.593 s。冷启动计入时，首次有效板信息用了 12.907 s，超过 2 s 目标。端到端分位数仍需多次独立运行。[索引取样](evidence/mcu-index-latency.json) · [分段耗时与模型 token 用量](evidence/mcu-model-timing.json) |
-| Skill 与知识 | 仓库为 Codex 和 Claude Code 提供 10 个任务 Skill。内置 43 张卡、23 份来源、64 处引文，厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索 top-5 为 43/43，另有 9/9 无据问题正确返回空。在另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown、文本和有文本层的 PDF 可导入 SQLite。按 SHA-256、行号或物理页码查询，PDF 原件可逐字节恢复。常驻 MCP 可立即读到新版本。其他可信 PCB 工程可用本地接入器引用同一套工具和 Skill。[跨工程接入](../companion/README.md)。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 能核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
+| Skill 与知识 | 仓库为 Codex 和 Claude Code 提供 11 个任务 Skill。内置 51 张卡、37 份来源、97 处引文，厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索 top-5 为 57/57，另有 10/10 无据问题正确返回空。在另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown、文本和有文本层的 PDF 可导入 SQLite。按 SHA-256、行号或物理页码查询，PDF 原件可逐字节恢复。常驻 MCP 可立即读到新版本。其他可信 PCB 工程可用本地接入器引用同一套工具和 Skill。[跨工程接入](../companion/README.md)。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 能核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
 | 安装、制造与立项 | A 板把 25 件的 MPN、封装、面、中心和旋转逐位核对到 BOM 与贴片表，4 个直径 2.5 mm 非镀通孔与钻孔坐标相符。555 前置练习完成原理图、PCB、ERC/DRC、仿真及重开。0.5.0 标签通过 157 项插件测试。A/B/C 在该标签的三次模型整例实际用时分别为 159.760、296.515 和 59.094 s，含准备工程至最后复验。安装包、证据 ZIP、视频、字幕及校验和均已匿名下载核对。[冻结实机记录](evidence/qualification-v050.json) · [公开发布页](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0)。参赛者于 12 月 11 日确认尚未立项，已备好首次填报草案。独立用户复验及充电/温升等硬件量测仍待完成。[制造核查](evidence/mcu-manufacturing.json) · [Windows 独立复现](windows-reproduction.md) · [555 练习](../tests/cases/555-breather/README.md) · [本人填报草案](contest-entry.md) |
+
+### 2026-12-11 · 0.5.1 与独立工程复核
+
+在公开 Adafruit BMP280 板的独立导入工程，正式插件定位了 CS 底层 240 mil 缺口。唯一拦截物是 GND 边框 `ie1`，全板没有关联的实际填充。0.5.1 在 24.440 秒内回报端点、10 mil 宽、查询窗口和仍缺的几何，未写副本。安装包在 LCEDA Pro 4.1.128 上实际加载。配套脚本对旧插件继续提供基本诊断。[0.5.1 发布页](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.1) · [预览原始回执](../evaluation/rule-regression/bmp280-region-051/README.md)
+
+研究对照从两个隔离工程开始。完整板只重建地铜，遮盖板按自身飞线实际补一条 CS 线，再重建地铜。遮盖板由 15 根全板飞线、20 项 DRC 变为零飞线、2 项 DRC，与完整板结局一致。顶层和底层各新增一条派生 POURED。两个全新宿主会话分别验证 11 项保存状态，逐项核对全局与父框下的填充。这条受控修复超出冻结试验准许的单 LINE 写集；六板两轮仍各为 0/54。[独立双臂研究与失败边界](../evaluation/rule-regression/bmp280-region/README.md)
+
+另在同版 BMP280 补线副本导出了完整底层 Gerber 和仅含铺铜的底层 Gerber。原生 CS 两端与线宽在完整光绘中逐项匹配，独立填充清单只对应 GND。计入填充面、43 个直线圆笔对象和 61 个圆弧后，CS 到底层 GND 光绘铜边为 205720–205740 nm（8.09921–8.10000 mil），高于该工程此前读回的 8 mil 标称间距。第三方 Gerbonara 与 GEOS 数值复算约 8.09990 mil。此项只衡量这一版文件中这条线到该层铺铜的数字间距，制造实物和其他对象仍需独立核验。[制造图、输入与算法](../evaluation/rule-regression/bmp280-copper-capture/README.md) · [独立数值复算](../evaluation/rule-regression/bmp280-copper-capture/gerbonara-crosscheck.json)
+
+四张 EAGLE 板的板框已按逐段端点、圆弧扫角方向和宽度复核。Qwiic Twist 的 13 个 GND 接点跨三阶段逐项对应，为 9 顶、1 底、3 多层。原生孔径、镀层、逐孔焊环与热焊盘仍需另取证。[逐字段复验与数据](../evaluation/FIDELITY.md)
+
+新选取的开源三键键盘 Key-Gle 在送入求解器前冻结了工程文件、硬件授权、遮盖算法与验收条件。其 EasyEDA Pro 旧版归档经宿主官方接口转为本地 EPRJ3，24 个组件、21 个具名网、80 个已归网焊盘、25 个过孔和 197 条原线已与来源逐项核对。原板零飞线、12 项 DRC。源/目标的规则及派生铜记录格式有差异，完整工艺与逐层铜仍待核验。[来源和预登记](../evaluation/native-holdout/README.md) · [原板实机预检](../evaluation/native-holdout/original-host.md)
+
+正式 Key-Gle R1 试次读到两个独立锚线之间 73.9815 mil 的 KEY1 断口，因圆角板框格式返回零候选，记录为 0/1。修复板框后，下一次同板开发回归停在底层线宽缺行。另一次四层实机 DRC 校准用 34 条实线验证了该宿主唯一默认行的上下限；按这项证据续接 5 mil 锚线时，规划器能推进到有 GND 母区和派生铜的区域，在未建模几何处停止。这两次同板开发回归均未落铜。[正式试次、两次同板回归及原始回执](../evaluation/native-holdout/masked-r1.md) · [四层校准与多行反例](../evaluation/native-holdout/four-layer-track.md)
+
+独立的直连研究臂仅用遮盖板上的实际飞线和已校准的同宽锚线生成候选。35.792 秒内，保存后在新会话读到 73.9815 mil 长、5 mil 宽的一段底层 KEY1 铜，原来 659 项规范化设计记录逐项一致，整板飞线 1 → 0。复算冻结源及实机回执共 17 项通过。全板 DRC 14 → 11，减少了与两根锚线关联的两项未连接，另有一项原理图网表导入提示消失；后者单独核查。底层铺铜有 GND 和 VUSB，单网间距工具按实际范围返回未知。[研究修复、两份板号与工程范围](../evaluation/native-holdout/direct-gap.md) · [独立复算程序](../evaluation/native_trial_review.py)
+
+工作台命名工具 `review_pour_clearance` 已从一个新重开的 BMP280 副本实测。一次 stdio 进程采集，关闭宿主后用第二个进程按同一 captureId 复核，净距区间与证据摘要逐字段一致。KiCad 导入另有 12 条板边中心线逐段对照。TinyFPGA BX 的 4 条线宽在记录精度内一致；Olimex ESP32-PoE Rev D 的 8 条板边中心线吻合，绘图线宽从 10 mil 变为 5.90551 mil。成品铣边尺寸需要制造证据。[工作台实测](../evaluation/rule-regression/bmp280-workbench-pour/README.md) · [两块板的导入差异](../evaluation/FIDELITY.md)
+
+Claude 在 0.5.1 的第四份原始观测回执中答对八个锁线 ID，却认为还需间距才能确定闭环是否可以穿越，执行器拒收并恢复了源板。新的 `verified-enclosure` 模式让 Claude Code 在活动工程调用通用闭环验证工具。首次整例完成并恢复源板，实际模型为 `claude-opus-4-6`。它给出正确的停止动作、板号、两层和八个阻隔对象；解释中有一句把内外两个焊盘都说成在环内。端点归属以可重算的独立证书为准。新模式的 1/1 与历次原始观测的 0/4 分开统计。[原始读数与第四次拒收](../tests/cases/blocked-channel/claude/attempt-4.json) · [新模式回执及复验](../tests/cases/blocked-channel/verified-enclosure/README.md)
+
+在未点名 Skill 或知识工具的自然语言测试中，Codex 自行读了 DDR4 Skill 并送检八条报告记录。Claude Code 直接调用同一检查器。两者在明确分列数据的复测中均答对允许上限 2 ps、合成报告峰值 2.125 ps、两条超限位和原厂出处。首题 Claude 把字段填成峰值。该试验只覆盖一个专项审查任务。[题目、对照与逐次结果](../evaluation/skill-discovery/README.md)
 
 ## 01 · 立项决策与产品边界
 
@@ -286,7 +308,7 @@ G5 中查询延迟在每板建好索引后用至少 100 次随机有效 ID 查�
 
 ## 11 · 三个可以重放的案例与交互
 
-案例应来自自制或明确授权公开的工程。预先附上完整输入与“允许改动合同”，输出目录另存每次运行。下列板尺寸、器件量、时间和命令是**实现规格与样例命名**，工作区当前尚无这些命令。每例应能在干净环境从输入重建，不能以播放录屏或复用事先导出的走线当运行。
+案例应来自自制或明确授权公开的工程。预先附上完整输入与“允许改动合同”，输出目录另存每次运行。下表列出预定的板型与判据，已实现的三个整板案例和可执行入口见本节下方。每例应能在干净环境从输入重建，不能以播放录屏或复用事先导出的走线当运行。
 
 | 案例 | 初始板、用户输入与操作 | 评委如何独立判定 |
 |---|---|---|
@@ -296,14 +318,14 @@ G5 中查询延迟在每板建好索引后用至少 100 次随机有效 ID 查�
 
 **产品操作面。** 宿主内以“所选对象／受影响对象／证据”串起任务。板上点选对象就能看到当前规则来源、采用的单位和适用范围。候选列表只显示对选择有影响的指标。对比层提供“原图、候选、仅变化、仅锁定”切换。提交按钮展示将移动的位号、重布的网和副本名。求解时能取消，断线后按作业号恢复。失败报告中的每个问题都有“在 PCB 中定位”和可行的下一步，控制台保留完整机器结果。预算不足时优先做好这一条用户路径，不另建复杂 Web 控制台。
 
-**拟定的复现入口。** 安装说明分别列出支持的 Windows/LCEDA 构建、Python/Node 版本、模型配置、本地路由器选装版本，并提供可下载的样例包和校验和。README 用一条命令验证环境，一条命令执行案例，一条命令对输出重新判分。模型密钥从本地配置加载，归档中去除密钥和用户工程路径。
+**当前的复现入口。** 在可信 checkout 的根目录运行。A 与 44 件 B 的模型模式使用本机配置的 Codex，C 可以指定 Harness。命令返回运行 ID，验收程序用该 ID 离线复核输出。要独立构建指定提交并比对发布包 SHA-256，可使用干净检出验证程序。[Windows 安装、实机运行和固定版本构建](windows-reproduction.md)
 
-```text
-chatelectra doctor --host lceda
-chatelectra case run mcu-2l --provider <厂商配置> --out runs/A
-chatelectra case run eco-4l --provider <厂商配置> --out runs/B
-chatelectra case run blocked-channel --provider <厂商配置> --out runs/C
-chatelectra verify --run runs/B --reopen
+```powershell
+python companion/chatelectra.py doctor
+python companion/chatelectra.py run mcu-2l --model
+python companion/chatelectra.py run eco-4l-bank --model
+python companion/chatelectra.py run blocked-channel --harness codex
+python companion/chatelectra.py verify <上一步返回的运行ID>
 ```
 
 每次输出包含输入摘要、模型及路由器版本、原生输出工程或已恢复基线、带对象 ID 的差异、规则和 DRC 报告、前后同视图截图、逐阶段日志和总耗时。案例 C 的自动化用例通过条件是提交测试隔断的独立不可达证据，并验明恢复后 G1 定义的全板语义一致。仅超时另记，不通过主 C。其路由结果在统计中保留为未布通。视频建议控制在 4–5 分钟。前 30 秒介绍工程和锁定对象，90 秒运行 A，90 秒演示 B 的条件变更与保护检查，60 秒运行 C，再给出仓库、限制和复现入口。视频中的加速片段标出实际运行时间。
@@ -376,7 +398,7 @@ chatelectra verify --run runs/B --reopen
 
 ## 16 · 当前交付顺序与首轮验证记录
 
-截至 2026 年 12 月 11 日，可供参赛者安装的版本为 0.5.0。后续工作的责任和完成条件如下。
+截至 2026 年 12 月 11 日，可安装 0.5.1，安装包、校验和与原生诊断回执均已匿名下载核验。0.5.0 保留三项整板的冻结复验。新版本对缺失关联填充的覆铜框可报告具体板、层、网、窗口和对象 ID。[下载 0.5.1](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.1)
 
 | 下一步 | 责任方 | 何时算完成 |
 |---|---|---|

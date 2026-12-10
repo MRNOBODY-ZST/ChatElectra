@@ -15,12 +15,14 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。例如 Qwiic 原生副本有一次把目标飞线从 1 降至 0，同时改变了保护范围内的旧铜。BMP280 的独立复验已修复底层线宽缺行，随后停在未建模区域。[底层规则实测](evaluation/rule-regression/README.md) · [首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
 
+在另一个开源四层键盘 Key-Gle 上，正式规划器因圆角板框而拒绝首次试次。后续独立研究用实际飞线和两侧锚线生成一段底层 5 mil 的 KEY1 候选。35.792 秒内完成写入及新会话回读，原有 659 项规范化设计记录未变，整板飞线 1 → 0，DRC 14 → 11。独立验收从冻结源重算，17 项通过。这个结果覆盖该板的一段受控修复；同一板在正常规划入口仍会报告底层铺铜几何未建模。[公开板及原始试次](evaluation/native-holdout/masked-r1.md) · [研究副本和几何复算](evaluation/native-holdout/direct-gap.md)
+
 ## 从一个具体任务开始
 
 | 工程师要做什么 | 入口 |
 |---|---|
 | 查一个规则的出处、适用型号或工具行为 | [查阅 PCB 知识](.agents/skills/lookup-pcb-knowledge/SKILL.md) · [离线知识库及检索示例](knowledge/README.md) |
-| 看某根飞线为什么连不上、被哪个对象挡住 | [诊断飞线](.agents/skills/diagnose-ratline/SKILL.md) |
+| 看飞线被哪个对象挡住，或查验全部可走层是否形成闭合锁铜环 | [诊断飞线](.agents/skills/diagnose-ratline/SKILL.md) |
 | 为 1–3 条普通双焊盘信号规划候选，并在一个副本中应用 | [布线 Skill](.agents/skills/route-selected-nets/SKILL.md) · [多网共享通道实测](tests/cases/shared-corridor/README.md) |
 | 移动指定接口或串阻，比较位置与朝向 | [接口布局](.agents/skills/place-interface-group/SKILL.md) |
 | 改位后替换指定旧线，核对新增铜与受保护对象 | [ECO 支线替换](.agents/skills/replace-eco-traces/SKILL.md) |
@@ -39,7 +41,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 服务 | 作用 |
 |---|---|
 | 官方 LCEDA stdio MCP | 绑定目标会话，调用插件公开的板级接口。用 `external.chatElectra.bridgeInfo()` 查看已安装扩展的版本和方法。 |
-| `chatelectra_workbench` | 五个命名动作负责布线预览、应用副本、单网检查、查询写入回执和器件组检查。宿主操作走官方 stdio，回执可在进程重启后查询。[工作台与案例](companion/README.md) |
+| `chatelectra_workbench` | 可预览布线、应用副本、检查网络与器件组、查询写入回执、核验跨层锁铜闭环，以及测量指定底层走线到异网铺铜的制造图间距。板操作走官方 stdio。间距捕获可在关闭 EDA 后按 `captureId` 复算。[工作台与案例](companion/README.md) |
 | `chatelectra_knowledge` | 离线检索厂商原文、工程案例、Markdown 笔记及带文本层的 PDF。按文档 ID 与哈希可回读原始行或 PDF 物理页。在 EDA 关闭时也可查询。需要 Python 3.11+ 和 SQLite FTS5。[范围、导入与查询示例](knowledge/README.md) |
 
 用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对知识服务。需要单次显式加载时，可在仓库根目录运行 `codex -c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'`。
