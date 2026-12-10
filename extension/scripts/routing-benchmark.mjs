@@ -14,29 +14,29 @@ const fixtureText = (await readFile(new URL('../../tests/cases/locked-guard/boar
 const board = JSON.parse(fixtureText);
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 
-function nativeFixture() {
-  const records = [board.net, board.guard.net].flatMap(net => [
+export function nativeFixture(pads, guards, layer) {
+  const names = new Set([...pads, ...guards].map(item => item.net));
+  const records = [...names].flatMap(net => [
     { type: 'NET', recordId: JSON.stringify(['NET', net]), payload: {
       netType: null, specialColor: null, retLine: true, differentialName: null, isPositiveNet: false, equalLengthGroupName: null } },
     { type: 'RULE_SELECTOR', recordId: JSON.stringify(['RULE_SELECTOR', ['NET', net]]), payload: {
       ruleOrder: 4, ruleKeyValue: {}, copperValue: {}, innerPlaneValue: {}, parent: null } },
   ]);
-  for (const pad of board.pads) records.push({ type: 'PAD', payload: { partitionId: '', groupId: 0,
-    netName: board.net, layerId: board.layer, num: pad.number, centerX: pad.x, centerY: pad.y, padAngle: 0,
+  for (const pad of pads) records.push({ type: 'PAD', payload: { partitionId: '', groupId: 0,
+    netName: pad.net, layerId: layer, num: pad.number, centerX: pad.x, centerY: pad.y, padAngle: 0,
     hole: null, defaultPad: { padType: 'ELLIPSE', width: pad.diameter, height: pad.diameter }, specialPad: [],
     padOffsetX: 0, padOffsetY: 0, relativeAngle: null, plated: false, padType: 'NORMAL',
     topSolderExpansion: null, bottomSolderExpansion: null, topPasteExpansion: null, bottomPasteExpansion: null,
     locked: false, zIndex: -1, connectMode: null, spokeSpace: null, spokeWidth: null, spokeAngle: null,
     unusedInnerLayers: [], padLen: 0, propagationDelay: 0, attrsMap: {} } });
-  const g = board.guard;
-  records.push({ type: 'LINE', payload: { partitionId: '', groupId: 0, netName: g.net,
-    layerId: board.layer, startX: g.start.x, startY: g.start.y, endX: g.end.x, endY: g.end.y,
+  for (const g of guards) records.push({ type: 'LINE', payload: { partitionId: '', groupId: 0, netName: g.net,
+    layerId: layer, startX: g.start.x, startY: g.start.y, endX: g.end.x, endY: g.end.y,
     width: g.width, locked: g.locked, zIndex: -1 } });
   return records;
 }
 
 export function createLockedGuardProject(directory) {
-  return createFixtureProject(directory,nativeFixture());
+  return createFixtureProject(directory,nativeFixture(board.pads.map(p => ({ ...p, net: board.net })), [board.guard], board.layer));
 }
 
 export async function focus(native, boardId, reopen = false) {
@@ -78,7 +78,7 @@ export async function activateBridge(invoke, native) {
 }
 
 // Use the native SDK independently from the planning snapshot and write receipt.
-export async function snapshot(native, boardId) {
+export async function snapshot(native, boardId, net = board.net) {
   return native(`const {boardId,net} = __CLI__.args;
     if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('wrong readback board');
     const lines = (await eda.pcb_PrimitiveLine.getAll()).map(l => ({id:l.getState_PrimitiveId(), net:l.getState_Net(),
@@ -91,7 +91,7 @@ export async function snapshot(native, boardId) {
     if (rats.hasMore || (await eda.pcb_Document.getCalculatingRatlineStatus())!=='active') throw Error('ratline read incomplete');
     const raw = await eda.sys_FileManager.getDocumentSource();
     if (!raw || (await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('readback changed');
-    return {lines,pads,ratlines:rats.items.length,raw};`, { boardId, net: board.net });
+    return {lines,pads,ratlines:rats.items.length,raw};`, { boardId, net });
 }
 
 function canonical(object) {
@@ -101,20 +101,20 @@ function canonical(object) {
 
 // Compare source/native geometry, net assignments, rule selectors and board
 // outline. The editor can reorder JSON fields, tickets and presentation metadata.
-function designHash(raw, includeTarget = true) {
+export function designHash(raw, writableNets = [], writableLayer) {
   const records = [];
   for (const line of raw.split(/\r?\n/).filter(Boolean)) {
     const split = line.indexOf('||'), head = JSON.parse(line.slice(0, split));
     if (['DOCHEAD','META','PRIMITIVE'].includes(head.type)) continue;
     const payload = JSON.parse(line.slice(split + 2, line.endsWith('|') ? -1 : undefined));
-    if (!includeTarget && head.type === 'LINE' && payload.netName === board.net && !payload.locked && payload.layerId === board.layer) continue;
+    if (head.type === 'LINE' && writableNets.includes(payload.netName) && !payload.locked && payload.layerId === writableLayer) continue;
     records.push(canonical([head.type,head.id,payload]));
   }
   assert.ok(records.length > 4, 'missing fixture records');
   return sha256(records.sort().join('\n'));
 }
 
-async function violations(invoke, boardId) {
+export async function violations(invoke, boardId) {
   const inspect = args => invoke('return await external.chatElectra.runDrc(__CLI__.args);', args);
   let page = await inspect({ boardId, limit: 100 });
   const { checkedAt, totalCount } = page, all = [];
@@ -134,7 +134,7 @@ async function violations(invoke, boardId) {
     clearance: v.clearance, minDistance: v.minDistance })).sort();
 }
 
-function newlyIntroduced(before, after) {
+export function newlyIntroduced(before, after) {
   const remaining = [...before];
   return after.filter(key => {
     const i = remaining.indexOf(key);
@@ -144,12 +144,12 @@ function newlyIntroduced(before, after) {
   });
 }
 
-function verifyChain(lines, width, lengths, bounds) {
+export function verifyChain(lines, width, lengths, bounds, pads = board.pads, layer = board.layer) {
   // For this two-pad fixture the requested single-net path has no branches.
   const graph = new Map();
   let total = 0;
   for (const line of lines) {
-    assert.equal(line.layer, board.layer);
+    assert.equal(line.layer, layer);
     assert.equal(line.width, width);
     const [a,b] = [line.a,line.b].map(p => p.join(','));
     assert.notEqual(a,b);
@@ -163,7 +163,7 @@ function verifyChain(lines, width, lengths, bounds) {
       y-width/2 >= bounds.bottom-0.001 && y+width/2 <= bounds.top+0.001, 'copper outside allowed window');
     total += Math.hypot(dx,dy);
   }
-  const ends = board.pads.map(p => [p.x,p.y].join(','));
+  const ends = pads.map(p => [p.x,p.y].join(','));
   assert.deepEqual([...graph.keys()].filter(k=>graph.get(k).length === 1).sort(), [...ends].sort());
   const seen = new Set(), stack = [ends[0]];
   while (stack.length) {
@@ -179,7 +179,7 @@ function verifyChain(lines, width, lengths, bounds) {
 }
 
 // Independent Euclidean edge distance for the fixture's round-ended tracks.
-function edgeClearance(track, guard) {
+export function edgeClearance(track, guard) {
   function pointToSegment(p,a,b) {
     const dx=b[0]-a[0], dy=b[1]-a[1];
     const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)));
@@ -261,7 +261,7 @@ async function evaluate(project, executable, report, images) {
     assert.equal(saved.ratlines,0);
     assert.deepEqual(saved.pads,original.pads);
     assert.deepEqual(saved.lines.filter(l=>l.net!==board.net),original.lines);
-    assert.equal(designHash(saved.raw,false),designHash(original.raw,false),'out-of-scope records changed');
+    assert.equal(designHash(saved.raw,[board.net],board.layer),designHash(original.raw,[board.net],board.layer),'out-of-scope records changed');
     const copper = saved.lines.filter(l=>l.net===board.net);
     const lengthMil = verifyChain(copper, preview.widthMil, preview.lengthMil, query.bounds);
     const minGuardGapMil = Math.min(...copper.map(l=>edgeClearance(l,original.lines[0])));
