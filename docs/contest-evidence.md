@@ -1,0 +1,38 @@
+# 0.6.0 参赛目标与证据对照
+
+这份对照按项目计划第 10 章的原判据复核公开标签 `v0.6.0`（`300d016`），供参赛者填写已获批目标的实际完成情况。0.6.0 的三个 Codex 整例在同一台 Windows 开发机上分别新建工程，各通过一次。其他版本、开发回归及独立评阅分开列出。[原定判据](ChatElectra_Project_Plan.md#10--如何证明布通专业和稳定) · [同版资格复核](evidence/qualification-v060.md)
+
+| 计划判据 | 已通过及覆盖范围 | 仍缺的证据 |
+|---|---|---|
+| G1 工程保真 | 三个自制案例的许可写集与恢复判据通过。A、B 可重开，C 恢复设计摘要。B 独立比对 44 个器件、88 个端点。A、B 的默认终板采用独立 PCB 文档；另在 Key-Gle 单网实证了 PCB、原理图、图页都独立配对的 Board 副本。[三例回执](evidence/qualification-v060.json) · [配对试验](../evaluation/native-holdout/whole-board.md) | 跨板与跨格式保真部分完成。六板导入仍有原始孔径、镀层、填充和板框线宽等逐字段差异或待测项。[逐板审阅](../evaluation/FIDELITY.md) |
+| G2 连通与完整 DRC | 冻结 A 的 16 个目标网逐网检查实际铜接触。B 的 43 个网络均为宿主零飞线，42 个非 GND 双端网逐一验证顶层铜链，GND 另验 4 个锁定过孔和 1 个 L2 铜区。C 恢复原来 4 条 DRC 与 1 根飞线。[机器读数](evidence/qualification-v060.json) · [B 的检查器](../extension/scripts/eco-4l-bank-reopen.mjs) | 任意浮铜、孤立过孔及多层电源地完整连通图仍待验证。A 的 33 项原始 DRC 中还含 1 项原理图网表错误，副本脱离原理图之后消失，不能计作改线收益。[A 的检查范围](evidence/qualification-v060.md) |
+| G3 关键意图 | A 串阻朝向、B 的两个绝对改位与四网局部换线、B 的保护参考对及 C 的停止恢复通过。A 的 AVR 去耦有逐脚测量，其中 C2→U1.6 供电在同层方法内未确认，C3 未指定地返回脚。[去耦实测](../tests/cases/mcu-2l/decoupling/README.md) | 供电回路、高速时序、回流与实物性能仍分别需要相应输入和验证。现有 DDR4 专项针对厂商规定的同 byte 报告量，属于只读核查。[DDR4 检查](../.agents/skills/review-ddr4-byte-skew/SKILL.md) |
+| G4 质量与观感 | 同一块 A 板的两种合格固定布局均有 43 段目标铜、零新增过孔，线长为 6074.26 和 6045.77 mil。六个外部板族两轮按各自冻结口径均为 0/54 整例通过；已看过结果后的同板修复可评价工程进展。[固定布局对照](../tests/cases/mcu-2l/layout-pair/pair.json) · [公开板复验](../evaluation/holdout-v2/README.md) | 总体优于原生、跨板稳定性与观感均未证实。A、B 评阅表与回收工具已准备，需两位未参加开发的工程师分别评分。B 两张改位图服务不同的出线需求。[盲评说明与表单](../evaluation/blind-review/README.md) |
+| G5 产品性能 | A 实测从请求开始到首次有效板信息 11.137 s，超过 2 s 目标；其中宿主就绪后读板用时 0.081 s。原生路由调用至终态 4.768 s，就绪至重开 DRC 77.227 s。A/B/C 含建板墙钟分别 127.175、296.492、60.635 s。[同版阶段读数及统计口径](evidence/g5-v060.json) | 同版每个案例仅 1 次，没有端到端 p50/p95 或长期成功率。已有 120 次热查询是同一块板的本地 SQLite 计时，不能代替实际 GUI 或模型等待。账单成本、GUI 操作计时仍缺。[索引原件](evidence/mcu-index-latency.json) |
+
+## 日常操作和三个演示的区别
+
+在自己的受信任工程内运行接入器，从 Codex 或 Claude Code 确认会话和 PCB 后，可用工作台预览、写入、复查普通双焊盘网，也可通过官方 MCP 调用命名布局与换线接口。0.6.0 的锁线板由程序通过正常 stdio 工具完成预览、写副本、保存、重开和同请求重试。早期 0.4.0 的非交互 Codex 写入试验在客户端批准环节取消，实测创建副本数为零。交互 Harness 在任意用户工程从自然语言到全板设计的成功率还没有测量。[工程接入](../companion/README.md) · [工作台实机](../tests/cases/locked-guard/README.md) · [非交互模型试验](evidence/harness-write-approval.json)
+
+| 冻结整例 | 模型做了什么 | 专用控制器做了什么 |
+|---|---|---|
+| A | 看串阻位置与前次 DRC，在预设横移量中先选 0 mil 再选 −45 mil | 提供 8 个允许移动的位号、5 个候选横移量和 16 个目标网，执行预览、移动、宿主求解与独立回读。[控制器](../extension/scripts/mcu-2l-check.mjs) |
+| B | 两次通过 `inspect_placement_group` 读取 J1、J2、R1、R2，根据给定方向、位移给出绝对位姿和四个实际 UART 网 | 由该双通道板的几何生成待替换铜路，实际保存两块改版 PCB 并重开比对。[调度](../extension/scripts/eco-4l-bank.mjs) · [板级几何](../extension/scripts/eco-4l-verify.mjs) |
+| C | 根据控制器给出的实测两层铜环证书选择停止并恢复，答出板号、层与锁铜 ID | 建测试板和诊断副本，读几何求证书，重开并核对恢复结果。Claude Code 另有调用通用几何工具的独立试验。[Codex 控制器](../extension/scripts/blocked-channel.mjs) · [Claude 模式](../tests/cases/blocked-channel/verified-enclosure/README.md) |
+
+宿主菜单提供“桥接状态”“记录当前板为原图”“与原图对比”，支持切换板和定位可识别的变化对象。保存后的明细差分有原生回执。TinyFPGA 另有运行中收到取消后返回 `canceled` 的实机记录；工作台 SQLite 可在进程重启后查到此前保存的写入回执。原生作业映射保存在扩展实例内。运行中丢失连接、插件重载后接管旧作业，以及独立用户安装并从菜单完成流程仍待实机验证。[宿主差分](evidence/host-review.json) · [取消回执](../evaluation/native-poll-regression/tinyfpga-bx-R0-native-1.json) · [原生作业实现](../extension/src/routing.ts) · [独立复现指引](windows-reproduction.md)
+
+## 申报用素材与授权来源
+
+| 素材 | 填报或分发范围 |
+|---|---|
+| ChatElectra 源码和安装包 | 冻结仓库可公开读取，有真实提交、三例、发布包和校验和。该标签根目录没有项目通用 LICENSE；公开说明可写“源码可访问、可按固定提交复建”。为自有作品选择并声明对外开源许可由权利人决定。[固定源码树](https://github.com/MRNOBODY-ZST/ChatElectra/tree/300d016a33410268a6b4766cd622e00b9a9ec617) · [发布附件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) |
+| 作者先前的扩展与 MCP Server | 作者已允许本项目参考与复用。0.6.0 复用了按宿主查询、配置任务和采画布的思路，发布路径使用官方 MCP。两个对照修订的仓库树均未列通用 LICENSE；旧 Server 树还含宿主资源备份，不随本版打包。来源树和第三方材料需分别确认对外分发范围。[原扩展固定修订](https://github.com/jiangyiqi99/lceda_mcp_extension/tree/e64a247505f91fbb1a69a8ca0fdf5005110b787f) · [原 Server 固定修订](https://github.com/jiangyiqi99/lceda_mcp_server/tree/3564340aef414ae5b85fd7e3246b281b4fcd2dd6) · [本版打包清单](../extension/scripts/build.mjs) |
+| 案例、器件库、上游硬件 | A/B/C 为自制测试设计，A/B 的原生工程由宿主系统库生成器件实例，授权来源与自有控制器代码分别处理。六板目录的清单按设计逐个固定来源、修订、许可文件及哈希，涵盖 CC BY-SA 3.0/4.0、CERN-OHL-1.2、Apache-2.0。Key-Gle 材料按下方随附说明署名。[A 的器件来源](../tests/cases/mcu-2l/README.md) · [六板清单](../evaluation/holdout-v1.json) · [Key-Gle 来源与 NOTICE](../evaluation/native-holdout/README.md) |
+| 厂商知识 | Espressif 指南摘引与七张改编卡适用 CC BY-SA 4.0，中文卡收窄适用条件。TI 与 Microchip 项列出修订、页码、原厂链接和短引文。工程师自行导入的本地文档与官方指南保留各自授权。[知识材料与许可说明](../knowledge/README.md) |
+
+**Key-Gle 研究附件署名**
+
+硬件设计来自 @clomads / vdbx.io 的 Key-Gle，固定修订 `a84da78465f0fc2ee06b5334a71222cd4f0e09b6`。ChatElectra 在隔离工程中遮盖一段底层 KEY1 铜、在独立 Board 副本补线，并导出几何、网表及 DRC 对照。附件中的硬件设计衍生部分沿用 CC BY-SA 4.0。第三方来源依上游 NOTICE 的分项说明。[上游设计](https://github.com/vdbxio/key-gle/tree/a84da78465f0fc2ee06b5334a71222cd4f0e09b6/hardware) · [LICENSE](https://github.com/vdbxio/key-gle/blob/a84da78465f0fc2ee06b5334a71222cd4f0e09b6/LICENSE) · [NOTICE](https://github.com/vdbxio/key-gle/blob/a84da78465f0fc2ee06b5334a71222cd4f0e09b6/NOTICE.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+提交页面可使用仓库地址、带话题的 4 分 42 秒中文演示、0.6.0 的三个 Codex 实例、真实 Claude 专项、555 练习的工程／仿真结果及上面的来源说明。独立工程师评分、新用户 Windows 复现、打样后的充电电流与温升实测分别依赖外部评阅、独立环境和实物仪器。本人立项、宣传授权、获批目标及权重、提交回执和审核结论以活动账号为准。未取得获批原文时，不能从工程三例推导官方完成率。[填报草案与官方入口](contest-entry.md) · [视频和章节](demo/README.md) · [555 练习](../tests/cases/555-breather/README.md)
