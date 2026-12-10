@@ -114,14 +114,12 @@ def captured_fills(native):
         poured = frame["linked"]
         require(poured and frame["id"] == poured["parent"] and poured["layer"] == 2 and poured["fills"],
                 "poured-registration-identity-mismatch")
+        require(len({f["id"] for f in poured["fills"]}) == len(poured["fills"]), "duplicate-fill-in-poured-region")
         fills.extend(poured["fills"])
         inventory.append({"id": poured["id"], "parent": frame["id"], "layer": 2, "net": net,
                           "fillCount": len(poured["fills"])})
-    by_id = lambda row: row["id"]
-    require(len({r["id"] for r in inventory}) == len(inventory)
-            and sorted(native["globalBottomPoured"], key=by_id) == sorted(inventory, key=by_id),
-            "poured-inventory-mismatch")
-    require(len({f["id"] for f in fills}) == len(fills), "duplicate-fill")
+    by_region = lambda row: (row["parent"], row["id"])
+    require(sorted(native["globalBottomPoured"], key=by_region) == sorted(inventory, key=by_region), "poured-inventory-mismatch")
     return fills
 
 

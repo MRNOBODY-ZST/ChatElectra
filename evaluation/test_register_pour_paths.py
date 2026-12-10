@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from register_pour_paths import compare_arc, register_pour_paths
+from register_pour_paths import captured_fills, compare_arc, register_pour_paths
 
 
 CAPTURE = Path(__file__).parent / "rule-regression" / "bmp280-copper-capture"
@@ -67,6 +67,17 @@ class Registration(unittest.TestCase):
         another["frames"][0]["linked"]["fills"][1]["width"] = 0.1
         with self.assertRaisesRegex(ValueError, "stroke-width"):
             register_pour_paths(another, self.gerber)
+
+    def test_region_and_fill_ids_are_scoped_to_the_owning_frame(self):
+        native = copy.deepcopy(self.native)
+        frame = copy.deepcopy(native["frames"][0])
+        frame["id"] = frame["linked"]["parent"] = "second-frame"
+        native["frames"].append(frame)
+        native["globalBottomPoured"].append({**native["globalBottomPoured"][0], "parent": frame["id"]})
+        self.assertEqual(len(captured_fills(native)), 2 * len(frame["linked"]["fills"]))
+        frame["net"] = "different-net"
+        with self.assertRaisesRegex(ValueError, "need-one-registered-pour-net"):
+            captured_fills(native)
 
     def test_rejects_rebound_gerber_with_changed_stroke_or_arc(self):
         for old, new, reason in ((b"G01X1016000Y139446D01*", b"G01X1016001Y139446D01*", "coordinate-transform"),
