@@ -268,5 +268,15 @@
     "query": "J7.6 和 SW1.C 的层号是 12，能据此确认实机孔径和每个焊盘的热辐条吗？",
     "scope": "holdout-v2",
     "expected": "holdout.qwiic-ground-pad-layers"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "BMP280 气压板刚导入时，哪一个异网覆铜框包围了 CS 底层的 240 mil 缺口？",
+    "expected": "holdout.bmp-cs-pour-frame"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "ie1 的 linkedRegion 是空，间距表的八密耳能当作 CS 到地铜的实测净距吗？",
+    "expected": "holdout.bmp-cs-pour-frame"
   }
 ]

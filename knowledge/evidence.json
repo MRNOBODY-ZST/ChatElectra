@@ -229,6 +229,24 @@
       "sha256": "1bb8849028e72ea9eb76ffdfd52b2a376f68b1baa81130cf6d6f10919f7f62cb",
       "retrieved": "2026-12-10",
       "path": "evaluation/outline-regression/copper-gap/rebuilt-project.json"
+    },
+    "bmp-cs-pour-window": {
+      "title": "BMP280 CS 遮盖工程的独立原生闭环读取窗口",
+      "publisher": "ChatElectra（板源自 Adafruit，CC BY-SA 3.0）",
+      "revision": "90560899c213e365e10a294436bf3141410e3f60",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/90560899c213e365e10a294436bf3141410e3f60/evaluation/rule-regression/bmp280-region/README.md",
+      "sha256": "f87c39178c5e923de735195eb87e63617a20a27d580a4d236d3c9bbd42df2777",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/bmp280-region/README.md"
+    },
+    "bmp-cs-pour-readback": {
+      "title": "BMP280 遮盖工程的母框、关联填充、间距和区域原生回执",
+      "publisher": "ChatElectra（板源自 Adafruit，CC BY-SA 3.0）",
+      "revision": "90560899c213e365e10a294436bf3141410e3f60",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/90560899c213e365e10a294436bf3141410e3f60/evaluation/rule-regression/bmp280-region/bmp280-R1-deterministic-1.json",
+      "sha256": "09d2ba83f4fd83aa0a14479243f85ebd428d7a49a3efd6bd8807e54ab639e0c6",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/bmp280-region/bmp280-R1-deterministic-1.json"
     }
   },
   "passages": {
@@ -765,6 +783,54 @@
         1594
       ],
       "excerpt": "          \"ref\": \"J7\",\n          \"pin\": \"6\",\n          \"id\": \"ie415ie7\",\n          \"layer\": 12\n        },\n        {\n          \"ref\": \"SW1\",\n          \"pin\": \"C\",\n          \"id\": \"ie465ie20\",\n          \"layer\": 12"
+    },
+    "holdout.bmp-cs-gap": {
+      "source": "bmp-cs-pour-window",
+      "lines": [
+        7,
+        9
+      ],
+      "excerpt": "| 源 PCB / 网络 / 层 | `52caa9452ee66dee` / CS / 2 |\n| 真实飞线 | `ie171` (900,225) 至 `ie169` (900,465)，长 240 mil，目标网共 1 根飞线，基线全板 DRC 20 项 |\n| 锚线与层规则 | 两端铜线均为 10 mil，目标层允许 8 至 100 mil。Track 与 Track、Pad、Via 的标称间距为 8 mil |"
+    },
+    "holdout.bmp-cs-frame": {
+      "source": "bmp-cs-pour-window",
+      "lines": [
+        12,
+        17
+      ],
+      "excerpt": "| 最终编译窗口 | [887,212] 至 [913,478] mil。每侧扩 13 mil，等于半线宽 5 加间距 8。四页各 50、50、50、47 项，末页 `hasMore=false` |\n| 唯一拦截对象 | `ie1`，原生 `POUR`，GND，层 2，未锁，`solid`，优先级 1，边线宽度 0.2 mil，`keepIsland=false` |\n| 铺铜边界 | 原生路径从 (0,700) 经 (1000,700)、(1000,0)、(0,0) 回到 (0,700)。边框包含 CS 整个候选与查询窗口。含边线的查询包围盒为 [-0.1,-0.1] 至 [1000.1,700.1] mil |\n| 实铜与局部规则 | `getCopperRegion()=undefined` 在回执规范化为 null，全板 `pcb_PrimitivePoured.getAll()=[]`。原生 Region 列表与网对间距规则均为空。CS 的默认 Safe Spacing 表 `1` 的「Copper/Plane Zone 对 Track」单元为 0.2032 mm，即 8 mil |\n\n没有宿主填充轮廓，CS 至 GND 实铜的边距保持未知。`diagnoseConnection` 返回的首个 50 项页仍有续页，它的 `no-conflict-in-checked-primitives` 只覆盖该页可量测的对象。最终规划实际读取的编译窗口为上表单独列出的四页，197 项均保存在回执中。"
+    },
+    "holdout.bmp-native-frame": {
+      "source": "bmp-cs-pour-readback",
+      "lines": [
+        6410,
+        6414
+      ],
+      "excerpt": "          \"id\": \"ie1\",\n          \"type\": \"Pour\",\n          \"layer\": 2,\n          \"net\": \"GND\",\n          \"widthMil\": 0.2,"
+    },
+    "holdout.bmp-native-link": {
+      "source": "bmp-cs-pour-readback",
+      "lines": [
+        6428,
+        6431
+      ],
+      "excerpt": "          \"priority\": 1,\n          \"fillMethod\": \"solid\",\n          \"preserveSilos\": false,\n          \"linkedRegion\": null"
+    },
+    "holdout.bmp-native-spacing": {
+      "source": "bmp-cs-pour-readback",
+      "lines": [
+        6436,
+        6444
+      ],
+      "excerpt": "          \"key\": \"safeClearance\",\n          \"unit\": \"mm\",\n          \"row\": 7,\n          \"col\": 0,\n          \"entries\": [\n            {\n              \"table\": \"1\",\n              \"status\": 1,\n              \"value\": 0.2032"
+    },
+    "holdout.bmp-native-fill-list": {
+      "source": "bmp-cs-pour-readback",
+      "lines": [
+        6449,
+        6454
+      ],
+      "excerpt": "      \"pairRules\": {\n        \"Safe Spacing\": [],\n        \"Creepage Distance\": []\n      },\n      \"regions\": [],\n      \"allPoured\": []"
     }
   }
 }

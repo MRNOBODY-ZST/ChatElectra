@@ -1,6 +1,6 @@
 # ChatElectra 本地 PCB 知识库
 
-这个目录收录 44 张工程知识卡。22 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 69 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+这个目录收录 45 张工程知识卡。24 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 75 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
 
 ```powershell
 python knowledge/kb.py scopes
@@ -81,7 +81,7 @@ python -m unittest discover -s knowledge
 
 增加条目时，在 [证据清单](evidence.json) 登记来源修订、版权归属、定位与少量必要原文；在 [知识卡](cards.json) 说明适用范围、限制和引用 ID。新增设备范围须在 `SCOPES` 注册，并为该范围添加正例及型号不匹配反例。第一条核验命令检查本地固定修订及工作树漂移，列出受影响卡片。第二条命令还会访问清单中固定修订的乐鑫源码，核对全文哈希与每段引文。浅克隆没有历史对象时，以工作树文件与固定哈希核对。
 
-当前的开发问题集含 45 个正例与 9 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 40/45 和 44/45，稀疏向量命中 41/45 和 45/45，两路融合命中 40/45 和 45/45。三种模式均正确返回 9 个空结果。开发检索器时用这组问题排查过英文 timeout/retrying 的漏检。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
+当前的开发问题集含 47 个正例与 9 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 42/47 和 46/47，稀疏向量命中 43/47 和 47/47，两路融合命中 42/47 和 47/47。三种模式均正确返回 9 个空结果。开发检索器时用这组问题排查过英文 timeout/retrying 的漏检。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
 
 项目资料较多时，稀疏向量使用 SQLite 倒排表，按作用域和查询词取得相关行，选出候选后才读取卡片原文。既有 0.5.0 本地资料库仍可读，下一次有内容变更的导入会建立新索引。在单作用域的 3,200 段合成资料上，28 个查询各重复 3 次，混合查询 p95 从 32.016 ms 降至 2.168 ms。三种模式的前五个 ID、分数及余弦值各自与原实现完全一致。此处只计已建库的内存热查询。运行 `python knowledge/benchmark_search.py` 可重放，`--engine` 可指定旧检出的 knowledge 目录。[数据与口径](../docs/evidence/knowledge-search-performance.json)
 
@@ -102,3 +102,5 @@ TI SPRACU1A 与 Microchip AN2519 按文档编号、版次和官方 PDF 字节的
 六板第二轮与独立诊断使用 `holdout-v2`。例如查询 `python knowledge/kb.py search "早期未采样的超时能确定是首次读树吗" --scope holdout-v2 --limit 1`，可核对哪些槽位实际返回了作业号、模型绑定或只有宿主超时。
 
 要核对 Qwiic Twist 的镜像焊盘，在同一作用域查询“JP7.1 翻面后落在哪一层”，或运行 `python knowledge/kb.py show holdout.qwiic-ground-pad-layers`。卡片将 13 个 GND 接点的层别对到原生回执。三个通孔的孔径只在源封装中有数值，验证导入后的孔径与金属化仍需读取原生焊盘的孔字段。[保真对照](https://github.com/MRNOBODY-ZST/ChatElectra/blob/d03ccf9950ed69939e0f8ec617961ec35e30cdbd/evaluation/FIDELITY.md#L19-L25) · [重开后的原生焊盘记录](https://github.com/MRNOBODY-ZST/ChatElectra/blob/415404d51464b746d37302e96b0c4ac820e140ce/evaluation/outline-regression/copper-gap/rebuilt-project.json#L1546-L1626)
+
+查看冻结 BMP280 的导入态，运行 `python knowledge/kb.py show holdout.bmp-cs-pour-frame`。该阶段底层 CS 缺口的四页查询仅识别一个 GND 覆铜边框，尚无关联填充。返回的 8 mil 是这份工程的间距规则，实际铜边距留待取得轮廓后测量。[实机读取窗口和原始回执](https://github.com/MRNOBODY-ZST/ChatElectra/blob/90560899c213e365e10a294436bf3141410e3f60/evaluation/rule-regression/bmp280-region/README.md#L7-L17)

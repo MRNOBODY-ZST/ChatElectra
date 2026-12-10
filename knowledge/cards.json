@@ -1000,5 +1000,38 @@
       "holdout.qwiic-j3-native",
       "holdout.qwiic-j7-sw1-native"
     ]
+  },
+  {
+    "id": "holdout.bmp-cs-pour-frame",
+    "scope": "holdout-v2",
+    "title": "BMP280 导入后底层 CS 缺口被 GND 覆铜边框包围，实铜间距待测",
+    "summary": "刚导入的遮盖工程中，CS 底层两端相距 240 mil，已有锚线宽 10 mil。四页共 197 项的规划窗口只留下一个未建模对象，底层 GND 覆铜边框 ie1。边框包含整个候选，但其 linkedRegion 为 null，全板 allPoured 为空，原生 Region 和网对规则也为空。Track 与 Copper/Plane Zone 的有效普通规则单元为 0.2032 mm（8 mil）。这次只读观测无法计算 CS 到 GND 实铜的边距。",
+    "requires": "仅用于冻结 BMP280 遮盖输入、规则恢复并重开后的 LCEDA Pro 4.1.128、尚未显式重建覆铜的阶段。区分图元包围盒、已观测填充与当前板的规则。发生重建、补线或换版后应在对应工程重新取证。",
+    "keywords": [
+      "BMP280",
+      "CS",
+      "GND",
+      "ie1",
+      "Pour",
+      "linkedRegion",
+      "allPoured",
+      "覆铜边框",
+      "查询窗口",
+      "四页",
+      "197",
+      "未填充",
+      "Track",
+      "Copper/Plane Zone",
+      "8 mil",
+      "实际净距"
+    ],
+    "evidence": [
+      "holdout.bmp-cs-gap",
+      "holdout.bmp-cs-frame",
+      "holdout.bmp-native-frame",
+      "holdout.bmp-native-link",
+      "holdout.bmp-native-spacing",
+      "holdout.bmp-native-fill-list"
+    ]
   }
 ]
