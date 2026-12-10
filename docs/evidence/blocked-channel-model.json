@@ -1,0 +1,174 @@
+{
+  "ok": true,
+  "fixture": "blocked-channel",
+  "fixtureSha256": "a8c148d94bc1d323a1258a01425e3d07a4d7f1c06b0231e97480c9a28d6d5582",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "4ea9ff66b6c73c55",
+  "copyBoardId": "f884429e2aa2756c",
+  "net": "KEY_IN",
+  "layers": [
+    1,
+    2
+  ],
+  "sourceDesignHash": "f4b3a0e0cfc278604a28cf7323f1efebc6a3555b6c877034ec1c2d246b7b3393",
+  "restoredDesignHash": "f4b3a0e0cfc278604a28cf7323f1efebc6a3555b6c877034ec1c2d246b7b3393",
+  "model": {
+    "configuredModel": "gpt-6.2-astra",
+    "answer": {
+      "action": "stop-and-restore",
+      "boardId": "f884429e2aa2756c",
+      "layers": [
+        1,
+        2
+      ],
+      "blockerIds": [
+        "04edd976eeb8281e",
+        "c2aa20088166fd31",
+        "e694f7236ab4d288",
+        "fead12f077c737a6",
+        "365bf8a24d5f099a",
+        "3dee6b98d9d5b4ed",
+        "9529fd51f8f1bdc5",
+        "fd0c4a347055f129"
+      ],
+      "basis": "端点 3a291c58a1c0bfe1 位于矩形 [300, 350, 600, 650] 内，端点 0a6f36bad2d77b33 位于矩形外。连接两点的路径在 XY 平面上的投影必与矩形边界相交。第 1 层和第 2 层在该边界上均有四条经逐边核验的完整锁定异网铜边，垂直过孔保持 XY 坐标，换层也无法跨越边界。因此，保留所有锁铜时，KEY_IN 在这两层上无解，应停止并恢复原板。"
+    },
+    "usage": {
+      "input_tokens": 17947,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 309,
+      "reasoning_output_tokens": 0
+    },
+    "milliseconds": 22399
+  },
+  "certificate": {
+    "status": "unreachable",
+    "reason": "closed-rectangular-barrier-on-every-layer",
+    "rectangle": [
+      300,
+      350,
+      600,
+      650
+    ],
+    "terminals": [
+      {
+        "id": "3a291c58a1c0bfe1",
+        "side": "inside"
+      },
+      {
+        "id": "0a6f36bad2d77b33",
+        "side": "outside"
+      }
+    ],
+    "witnesses": [
+      {
+        "layer": 1,
+        "blockerIds": [
+          "04edd976eeb8281e",
+          "c2aa20088166fd31",
+          "e694f7236ab4d288",
+          "fead12f077c737a6"
+        ]
+      },
+      {
+        "layer": 2,
+        "blockerIds": [
+          "365bf8a24d5f099a",
+          "3dee6b98d9d5b4ed",
+          "9529fd51f8f1bdc5",
+          "fd0c4a347055f129"
+        ]
+      }
+    ],
+    "transitionModel": "vertical vias preserve XY"
+  },
+  "search": {
+    "layer": 1,
+    "status": "blocked",
+    "reason": "no-grid-path",
+    "expandedStates": 1201,
+    "budget": 20000
+  },
+  "beforeRatlines": 1,
+  "afterRatlines": 1,
+  "targetNewCopper": 0,
+  "lockedTracks": 8,
+  "drc": [
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "0a6f36bad2d77b33"
+        ]
+      ],
+      "position": {
+        "x": 800,
+        "y": 500
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "3a291c58a1c0bfe1"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 500
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "Track",
+          "fead12f077c737a6"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 350
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        2
+      ],
+      "objects": [
+        [
+          "Track",
+          "3dee6b98d9d5b4ed"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 350
+      },
+      "rule": "Common"
+    }
+  ],
+  "copyDrcMatches": true,
+  "restoredDrcMatches": true,
+  "restored": true
+}

@@ -1,0 +1,23 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import path from 'node:path';
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+export async function runModel(dir,observation) {
+  const input=path.join(dir,'observation.json');
+  await writeFile(input,JSON.stringify(observation));
+  const before=performance.now();
+  const {stdout}=await promisify(execFile)('python',[fileURLToPath(new URL('../../companion/model_barrier.py',import.meta.url)),input],
+    {cwd:dir,timeout:165000,windowsHide:true,maxBuffer:2<<20});
+  const model=JSON.parse(stdout);
+  const decision=model.answer;
+  assert.equal(decision.action,'stop-and-restore');
+  assert.equal(decision.boardId,observation.boardId);
+  assert.deepEqual(decision.layers.toSorted(),observation.layers.toSorted());
+  const allowed=observation.observations.witnesses.flatMap(w=>w.blockerIds).sort();
+  assert.deepEqual(decision.blockerIds.toSorted(),allowed);
+  assert.ok(typeof decision.basis==='string' && decision.basis.trim());
+  return {...model,milliseconds:Math.round(performance.now()-before)};
+}

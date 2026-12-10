@@ -110,7 +110,7 @@ def verify(run_dir):
 def run_case(args):
     name, runs = args.case, args.runs.resolve()
     ensure(not args.native or name in ("shared-corridor","eco-4l"), "--native applies to shared-corridor or eco-4l")
-    ensure(not args.model or name=="mcu-2l","--model applies to mcu-2l")
+    ensure(not args.model or name in ("mcu-2l","blocked-channel"),"--model applies to mcu-2l or blocked-channel")
     runs.mkdir(parents=True, exist_ok=True)
     job = uuid.uuid4().hex
     work = runs / job
@@ -131,6 +131,8 @@ def run_case(args):
             commands[-1].append("--model")
     if name=="eco-4l":
         command.append("--replace")
+    if name=="blocked-channel" and args.model:
+        command.append("--model")
     if args.native:
         command.append("--native")
     git = subprocess.run(["git","-C",str(ROOT),"rev-parse","HEAD"], capture_output=True,text=True)
