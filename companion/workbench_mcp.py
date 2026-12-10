@@ -34,6 +34,8 @@ TOOLS = [
                {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates"),False),
     descriptor("inspect_route_net","从指定活动 PCB 读回指定网络的飞线、实际铜几何与是否有续页。",
                {"session":TEXT,"boardId":TEXT,"net":TEXT,"cursor":TEXT,"ratlineCursor":TEXT},("cursor","ratlineCursor")),
+    descriptor("inspect_placement_group","从指定活动 PCB 读取所选位号的原始 ID、绝对位姿及实际焊盘网名和位置。",
+               {"session":TEXT,"boardId":TEXT,"refs":{"type":"array","items":TEXT,"uniqueItems":True,"minItems":1,"maxItems":32}}),
     descriptor("route_copy_receipt","按源板 ID 和 requestId 查询本机已持久化的写入回执，编辑器关闭时也能查看。",
                {"boardId":TEXT,"requestId":TEXT}),
 ]
@@ -55,7 +57,13 @@ def call_action(name, args):
         raise ValueError("outside the test session")
     if name=="route_copy_receipt":
         return write_receipts.status(args["boardId"],args["requestId"])
-    if name=="inspect_route_net":
+    if name=="inspect_placement_group":
+        refs=args["refs"]
+        if not isinstance(refs,list) or not 1<=len(refs)<=32 or not all(isinstance(r,str) and r.strip() for r in refs) or len(set(refs))!=len(refs):
+            raise ValueError("expected 1–32 distinct designators")
+        command=["node",str(CLI/"inspect-placement-group.mjs")]
+        input_json=json.dumps(args)
+    elif name=="inspect_route_net":
         command=["node",str(CLI/"inspect-route-net.mjs")]
         input_json=json.dumps(args)
     else:

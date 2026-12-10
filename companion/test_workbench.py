@@ -7,6 +7,19 @@ import workbench_mcp
 
 
 class Workbench(unittest.TestCase):
+    def test_placement_read_requires_distinct_designators_on_bound_board(self):
+        args = {"session":"test", "boardId":"source", "refs":["J1", "R2"]}
+        binding = {"session":"test", "boards":{"source"}}
+        with patch.object(workbench_mcp, "BINDING", binding):
+            for override in ({"refs":[]}, {"refs":["J1","J1"]}, {"refs":[{}]}, {"boardId":"other"}):
+                with self.subTest(override=override), self.assertRaises(ValueError):
+                    workbench_mcp.call_action("inspect_placement_group", {**args, **override})
+            with patch.object(workbench_mcp.subprocess, "run") as run:
+                run.return_value = subprocess.CompletedProcess([], 0, '{"boardId":"source","components":[]}', '')
+                result = workbench_mcp.call_action("inspect_placement_group", args)
+            self.assertEqual(result["boardId"], "source")
+            self.assertEqual(Path(run.call_args.args[0][1]).name, "inspect-placement-group.mjs")
+
     def test_negative_window_reaches_node_arg_parser_for_both_planners(self):
         # Exercise Node's actual parser without connecting to a user PCB.
         original_run = subprocess.run
