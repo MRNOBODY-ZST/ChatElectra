@@ -32,7 +32,9 @@ Windows 默认库位于 `%LOCALAPPDATA%\ChatElectra\libraries\<本仓库路径�
 
 ### 让 Harness 直接查询
 
-在项目根目录运行 `python knowledge/mcp_server.py` 可启动本地 stdio MCP。服务名建议取 `chatelectra_knowledge`，四个工具分别为 `kb_scopes({})`、`kb_search({query,scope?,limit?,mode?})`、`kb_show({id})`、`kb_check_impedance({observation})`。先确认适用范围，再把问题交给检索器。每次调用都会检查知识卡版本，知识包更新后当前会话可查询新的索引。服务使用与 CLI 相同的数据和排序，不读取用户 PCB。
+在项目根目录运行 `python knowledge/mcp_server.py` 可启动本地 stdio MCP。服务名建议取 `chatelectra_knowledge`。`kb_scopes({})`、`kb_search({query,scope?,limit?,mode?})` 和 `kb_show({id})` 用于查找资料。`kb_check_impedance({observation})` 对照 ESP32-S3 的阻抗报告，`kb_check_ddr4_skew({observation})` 按 TI DRS37 对照 DDR4 单个 byte 的归一化 PCB 布线报告。每次调用都会检查知识卡版本。MCP 与 CLI 使用同一索引与判定逻辑，工程观测由调用方传入。
+
+DDR4 检查以板 UUID 与固定板版、控制器和 DRAM 引脚映射、八个 DQ、所属 DQS 对、包含相同参考的报告记录为输入。结果保留每行的引脚、报告位置、有符号原值与绝对值。合成例中 DQ13 为 2.001 ps，超过 2 ps 上限，正负 2 ps 均在边界内。运行 `python knowledge/kb.py check ti.ddr4-byte-skew --input knowledge/examples/ddr4-drs37.synthetic.json` 可以重放；此数据不代表实板测量。[输入示例](examples/ddr4-drs37.synthetic.json) · [Codex 和 Claude Code 的操作流程](../.agents/skills/review-ddr4-byte-skew/SKILL.md)
 
 Codex CLI 0.175.0、配置模型 `gpt-6.2-astra` 的一次中文实测耗时 44.42 秒。测试在临时目录只启用本项目知识 MCP；模型先调用 `kb_scopes`，再分别查询 `cp2102n-usb` 和 `esp32s3-native-usb`。前者得到 `no_evidence`，后者首位命中 `esp32s3.usb-impedance`，模型准确返回 90 Ω、±10% 和乐鑫固定修订的 L402。要用自己的模型账号重跑，可运行 `python knowledge/check_model.py`；脚本从实际 JSONL 提取工具入参及返回结果，用固定的来源和数值断言核验。此次提示显式要求查知识库，未评估自动选择 Skill 的能力。
 
