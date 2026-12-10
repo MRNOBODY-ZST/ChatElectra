@@ -10,7 +10,7 @@ from zipfile import ZipFile
 from io import BytesIO
 
 from holdout import ROOT, digest
-from import_live import hidden, import_project
+from import_live import hidden, import_project, invoke
 from probe_poured import copy_native_project, directory_digest
 
 
@@ -66,7 +66,15 @@ def convert(work, payload):
     seed=json.loads(subprocess.check_output(["node",str(ROOT.parent/"extension/scripts/routing-benchmark.mjs"),
                                             "--export",str(work/"seed")],encoding="utf8"))
     with hidden(Path(seed["projectPath"])) as converter:
-        return import_project(work,converter,work/"converted",payload,".epro",file_type="EasyEDA Pro")
+        try:
+            return import_project(work,converter,work/"converted",payload,".epro",file_type="EasyEDA Pro")
+        except (RuntimeError,ValueError,subprocess.SubprocessError) as err:
+            # Query only our isolated converter, before its guaranteed close.
+            try:
+                recent=invoke(work,converter,"return (await eda.sys_Log.sort()).slice(-8).map(l=>({type:l.type,message:String(l.message).replace(/<[^>]*>/g,'').slice(0,220)}));")
+            except (RuntimeError,ValueError,subprocess.SubprocessError) as log_error:
+                recent={"unavailable":str(log_error)}
+            raise RuntimeError(str(err)+"; converterMessages="+json.dumps(recent,ensure_ascii=False).replace(str(work),"<converter>")) from err
 
 
 def snapshot(work, project, nets, wanted=None, timeout=180):
