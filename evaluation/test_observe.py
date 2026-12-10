@@ -4,6 +4,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
+from finish_series import PINS, ledger
+from holdout import ROOT
 from observe_native import describe, run_frozen
 
 
@@ -42,3 +44,25 @@ class FrozenObserver(unittest.TestCase):
             self.assertEqual(side["classification"],"initial-board-tree-request-ended-with-error")
             self.assertEqual(len(list((output/"stages").glob("setup-*.json"))),1)
             self.assertEqual(side["nativeStatus"],"timeout")
+            raw=output/"stages/mock-R0-native-1.raw"
+            self.assertEqual(json.loads(raw.read_bytes()),{"status":"timeout","reason":"native-attempt-error"})
+
+    def test_ledger_verifies_existing_receipts_before_adding_more(self):
+        boards=json.loads((ROOT/"holdout-preflight.json").read_bytes())["boards"]
+        board=boards[0]
+        with TemporaryDirectory() as t:
+            output=Path(t)
+            group=output/f"{board['id']}-r0"
+            (group/"stages").mkdir(parents=True)
+            (group/"stages"/"observation.json").write_text("{}")
+            self.assertEqual(sum(s["observed"] for s in ledger(output,boards)),0)
+            data={"board":board["id"],"mode":"R0-native","trial":1,"runnerRevision":PINS[0],
+                  "maskedSha256":board["maskedSha256"],"status":"timeout","wallSeconds":120.1}
+            receipt=group/f"{board['id']}-R0-native-1.json"
+            receipt.write_text(json.dumps(data))
+            self.assertEqual(ledger(output,boards)[0]["timeout"],1)
+            before=(output/"runs.json").read_bytes()
+            receipt.write_text(json.dumps({**data,"reason":"changed"}))
+            with self.assertRaisesRegex(ValueError,"hash"):
+                ledger(output,boards)
+            self.assertEqual((output/"runs.json").read_bytes(),before)

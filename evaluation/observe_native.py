@@ -103,7 +103,12 @@ def run_frozen(checkout, args):
             proc=actual_run(command,*pos,**kw)
             if proc.returncode==0:
                 result=json.loads(proc.stdout)
+                recovery=path.with_suffix(".raw")
+                recovery.write_text(json.dumps(result,ensure_ascii=False)+"\n",encoding="utf8",newline="\n")
             return proc
+        except subprocess.TimeoutExpired:
+            log["processOutcome"]="outer-process-timeout"
+            raise
         finally:
             stop.set()
             watcher.join()
@@ -119,6 +124,9 @@ def run_frozen(checkout, args):
             with patch.object(subprocess,"run",side_effect=invoke), patch.object(sys,"argv",[str(runner),*args]), \
                     patch.object(sys,"path",[str(runner.parent),*sys.path]):
                 exec(compile(frozen,str(runner),"exec"),{"__name__":"__main__","__file__":str(runner)})
+            for raw in stages.glob("*.raw"):
+                if (opts.out/(raw.stem+".json")).is_file():
+                    raw.unlink()
             return
         except (RuntimeError,subprocess.SubprocessError,OSError) as error:
             if launched:
