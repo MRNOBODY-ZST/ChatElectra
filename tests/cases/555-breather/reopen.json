@@ -1,0 +1,19 @@
+{
+  "case": "chatelectra-555-r1",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "boardId": "08e76108ab2ee709",
+  "sheetId": "ce70d0da3e40c52c",
+  "pcbParts": 23,
+  "nets": 17,
+  "terminals": 64,
+  "erc": 0,
+  "ratlines": 0,
+  "drc": 0,
+  "tracks": 195,
+  "vias": 8,
+  "schematicSha256": "9fd797f228b7af7317c5167fc5d4dc64968b02562329c6e31b01f0930a90ea5d"
+}

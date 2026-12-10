@@ -1,0 +1,841 @@
+{
+  "case": "chatelectra-555-r1",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "officialSkill": "0bbcd31e0903db6b4ca2db35129d8a68fea27bb0",
+  "sheetId": "ce70d0da3e40c52c",
+  "schematicId": "447d1f3bc23f32f5",
+  "schematicDrc": [],
+  "nativeNetlistsEqual": true,
+  "parts": 23,
+  "schematic": {
+    "terminals": 64,
+    "identities": [
+      {
+        "uid": "gge6",
+        "ref": "C1",
+        "part": "GRM21BR61A475KA73L",
+        "footprint": "C0805",
+        "pins": [
+          [
+            "1",
+            "VBUS"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge7",
+        "ref": "C2",
+        "part": "GRM21BR61A475KA73L",
+        "footprint": "C0805",
+        "pins": [
+          [
+            "1",
+            "CHG_BAT"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge14",
+        "ref": "C3",
+        "part": "GRM31CR61A476KE15L",
+        "footprint": "C1206",
+        "pins": [
+          [
+            "1",
+            "RAMP"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge15",
+        "ref": "C4",
+        "part": "GRM188R71C103KA01D",
+        "footprint": "C0603",
+        "pins": [
+          [
+            "1",
+            "CONT"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge16",
+        "ref": "C5",
+        "part": "GRM188R71C104KA01D",
+        "footprint": "C0603",
+        "pins": [
+          [
+            "1",
+            "SYS"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge19",
+        "ref": "C6",
+        "part": "GRM188R71C104KA01D",
+        "footprint": "C0603",
+        "pins": [
+          [
+            "1",
+            "SYS"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge23",
+        "ref": "D1",
+        "part": "LTST-C190KRKT",
+        "footprint": "LED0603-RD_RED",
+        "pins": [
+          [
+            "1",
+            "LED_K"
+          ],
+          [
+            "2",
+            "SYS"
+          ]
+        ]
+      },
+      {
+        "uid": "gge1",
+        "ref": "J1",
+        "part": "USB4125-GF-A",
+        "footprint": "USB-C-SMD_TYPE-C-6P",
+        "pins": [
+          [
+            "1",
+            "GND"
+          ],
+          [
+            "2",
+            "GND"
+          ],
+          [
+            "A12",
+            "GND"
+          ],
+          [
+            "A5",
+            "CC1"
+          ],
+          [
+            "A9",
+            "VBUS"
+          ],
+          [
+            "B12",
+            "GND"
+          ],
+          [
+            "B5",
+            "CC2"
+          ],
+          [
+            "B9",
+            "VBUS"
+          ]
+        ]
+      },
+      {
+        "uid": "gge9",
+        "ref": "J2",
+        "part": "B2B-PH-K-S",
+        "footprint": "CONN-TH_B2B-PH-K-S",
+        "pins": [
+          [
+            "1",
+            "PACK"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge10",
+        "ref": "JP1",
+        "part": "TSW-103-07-G-S",
+        "footprint": "HDR-TH_3P-P2.54-V-M",
+        "pins": [
+          [
+            "1",
+            "CHG_BAT"
+          ],
+          [
+            "2",
+            "PACK"
+          ],
+          [
+            "3",
+            "SYS"
+          ]
+        ]
+      },
+      {
+        "uid": "gge21",
+        "ref": "Q1",
+        "part": "BC847B,215",
+        "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+        "pins": [
+          [
+            "1",
+            "BASE"
+          ],
+          [
+            "2",
+            "SINK_E"
+          ],
+          [
+            "3",
+            "LED_K"
+          ]
+        ]
+      },
+      {
+        "uid": "gge2",
+        "ref": "R1",
+        "part": "0603WAF5101T5E",
+        "footprint": "R0603",
+        "pins": [
+          [
+            "1",
+            "CC1"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge3",
+        "ref": "R2",
+        "part": "0603WAF5101T5E",
+        "footprint": "R0603",
+        "pins": [
+          [
+            "1",
+            "CC2"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge5",
+        "ref": "R3",
+        "part": "0603WAF2002T5E",
+        "footprint": "R0603",
+        "pins": [
+          [
+            "1",
+            "PROG"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge12",
+        "ref": "R4",
+        "part": "0603WAF1002T5E",
+        "footprint": "R0603",
+        "pins": [
+          [
+            "1",
+            "SYS"
+          ],
+          [
+            "2",
+            "DISCH"
+          ]
+        ]
+      },
+      {
+        "uid": "gge13",
+        "ref": "R5",
+        "part": "0603WAF4702T5E",
+        "footprint": "R0603",
+        "pins": [
+          [
+            "1",
+            "DISCH"
+          ],
+          [
+            "2",
+            "RAMP"
+          ]
+        ]
+      },
+      {
+        "uid": "gge20",
+        "ref": "R6",
+        "part": "0603WAF1001T5E",
+        "footprint": "R0603",
+        "pins": [
+          [
+            "1",
+            "BUF"
+          ],
+          [
+            "2",
+            "BASE"
+          ]
+        ]
+      },
+      {
+        "uid": "gge22",
+        "ref": "R7",
+        "part": "0603WAF3300T5E",
+        "footprint": "R0603",
+        "pins": [
+          [
+            "1",
+            "SINK_E"
+          ],
+          [
+            "2",
+            "GND"
+          ]
+        ]
+      },
+      {
+        "uid": "gge8",
+        "ref": "TP1",
+        "part": "TSW-101-07-G-S",
+        "footprint": "HDR-TH_1P-P2.54-V-M",
+        "pins": [
+          [
+            "1",
+            "STAT"
+          ]
+        ]
+      },
+      {
+        "uid": "gge17",
+        "ref": "TP2",
+        "part": "TSW-101-07-G-S",
+        "footprint": "HDR-TH_1P-P2.54-V-M",
+        "pins": [
+          [
+            "1",
+            "CLOCK"
+          ]
+        ]
+      },
+      {
+        "uid": "gge4",
+        "ref": "U1",
+        "part": "MCP73831T-2ACI/OT",
+        "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+        "pins": [
+          [
+            "1",
+            "STAT"
+          ],
+          [
+            "2",
+            "GND"
+          ],
+          [
+            "3",
+            "CHG_BAT"
+          ],
+          [
+            "4",
+            "VBUS"
+          ],
+          [
+            "5",
+            "PROG"
+          ]
+        ]
+      },
+      {
+        "uid": "gge11",
+        "ref": "U2",
+        "part": "TLC555IDR",
+        "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+        "pins": [
+          [
+            "1",
+            "GND"
+          ],
+          [
+            "2",
+            "RAMP"
+          ],
+          [
+            "3",
+            "CLOCK"
+          ],
+          [
+            "4",
+            "SYS"
+          ],
+          [
+            "5",
+            "CONT"
+          ],
+          [
+            "6",
+            "RAMP"
+          ],
+          [
+            "7",
+            "DISCH"
+          ],
+          [
+            "8",
+            "SYS"
+          ]
+        ]
+      },
+      {
+        "uid": "gge18",
+        "ref": "U3",
+        "part": "TLV9001IDBVR",
+        "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+        "pins": [
+          [
+            "1",
+            "BUF"
+          ],
+          [
+            "2",
+            "GND"
+          ],
+          [
+            "3",
+            "RAMP"
+          ],
+          [
+            "4",
+            "BUF"
+          ],
+          [
+            "5",
+            "SYS"
+          ]
+        ]
+      }
+    ]
+  },
+  "routed": {
+    "boardId": "08e76108ab2ee709",
+    "sourceBoardId": "f4498c6640dc3017",
+    "requestId": "555-r1-f4498c6640dc3017",
+    "nets": [
+      "BASE",
+      "BUF",
+      "CC1",
+      "CC2",
+      "CHG_BAT",
+      "CLOCK",
+      "CONT",
+      "DISCH",
+      "GND",
+      "LED_K",
+      "PACK",
+      "PROG",
+      "RAMP",
+      "SINK_E",
+      "STAT",
+      "SYS",
+      "VBUS"
+    ],
+    "ratlines": [],
+    "drc": [],
+    "pads": [
+      [
+        "C1",
+        "1",
+        "VBUS"
+      ],
+      [
+        "C1",
+        "2",
+        "GND"
+      ],
+      [
+        "C2",
+        "1",
+        "CHG_BAT"
+      ],
+      [
+        "C2",
+        "2",
+        "GND"
+      ],
+      [
+        "C3",
+        "1",
+        "RAMP"
+      ],
+      [
+        "C3",
+        "2",
+        "GND"
+      ],
+      [
+        "C4",
+        "1",
+        "CONT"
+      ],
+      [
+        "C4",
+        "2",
+        "GND"
+      ],
+      [
+        "C5",
+        "1",
+        "SYS"
+      ],
+      [
+        "C5",
+        "2",
+        "GND"
+      ],
+      [
+        "C6",
+        "1",
+        "SYS"
+      ],
+      [
+        "C6",
+        "2",
+        "GND"
+      ],
+      [
+        "D1",
+        "1",
+        "LED_K"
+      ],
+      [
+        "D1",
+        "2",
+        "SYS"
+      ],
+      [
+        "J1",
+        "A12",
+        "GND"
+      ],
+      [
+        "J1",
+        "A9",
+        "VBUS"
+      ],
+      [
+        "J1",
+        "B5",
+        "CC2"
+      ],
+      [
+        "J1",
+        "A5",
+        "CC1"
+      ],
+      [
+        "J1",
+        "B9",
+        "VBUS"
+      ],
+      [
+        "J1",
+        "B12",
+        "GND"
+      ],
+      [
+        "J1",
+        "1",
+        "GND"
+      ],
+      [
+        "J1",
+        "1",
+        "GND"
+      ],
+      [
+        "J1",
+        "2",
+        "GND"
+      ],
+      [
+        "J1",
+        "2",
+        "GND"
+      ],
+      [
+        "J2",
+        "1",
+        "PACK"
+      ],
+      [
+        "J2",
+        "2",
+        "GND"
+      ],
+      [
+        "JP1",
+        "1",
+        "CHG_BAT"
+      ],
+      [
+        "JP1",
+        "2",
+        "PACK"
+      ],
+      [
+        "JP1",
+        "3",
+        "SYS"
+      ],
+      [
+        "Q1",
+        "1",
+        "BASE"
+      ],
+      [
+        "Q1",
+        "2",
+        "SINK_E"
+      ],
+      [
+        "Q1",
+        "3",
+        "LED_K"
+      ],
+      [
+        "R1",
+        "1",
+        "CC1"
+      ],
+      [
+        "R1",
+        "2",
+        "GND"
+      ],
+      [
+        "R2",
+        "1",
+        "CC2"
+      ],
+      [
+        "R2",
+        "2",
+        "GND"
+      ],
+      [
+        "R3",
+        "1",
+        "PROG"
+      ],
+      [
+        "R3",
+        "2",
+        "GND"
+      ],
+      [
+        "R4",
+        "1",
+        "SYS"
+      ],
+      [
+        "R4",
+        "2",
+        "DISCH"
+      ],
+      [
+        "R5",
+        "1",
+        "DISCH"
+      ],
+      [
+        "R5",
+        "2",
+        "RAMP"
+      ],
+      [
+        "R6",
+        "1",
+        "BUF"
+      ],
+      [
+        "R6",
+        "2",
+        "BASE"
+      ],
+      [
+        "R7",
+        "1",
+        "SINK_E"
+      ],
+      [
+        "R7",
+        "2",
+        "GND"
+      ],
+      [
+        "TP1",
+        "1",
+        "STAT"
+      ],
+      [
+        "TP2",
+        "1",
+        "CLOCK"
+      ],
+      [
+        "U1",
+        "1",
+        "STAT"
+      ],
+      [
+        "U1",
+        "2",
+        "GND"
+      ],
+      [
+        "U1",
+        "3",
+        "CHG_BAT"
+      ],
+      [
+        "U1",
+        "4",
+        "VBUS"
+      ],
+      [
+        "U1",
+        "5",
+        "PROG"
+      ],
+      [
+        "U2",
+        "1",
+        "GND"
+      ],
+      [
+        "U2",
+        "2",
+        "RAMP"
+      ],
+      [
+        "U2",
+        "3",
+        "CLOCK"
+      ],
+      [
+        "U2",
+        "4",
+        "SYS"
+      ],
+      [
+        "U2",
+        "5",
+        "CONT"
+      ],
+      [
+        "U2",
+        "6",
+        "RAMP"
+      ],
+      [
+        "U2",
+        "7",
+        "DISCH"
+      ],
+      [
+        "U2",
+        "8",
+        "SYS"
+      ],
+      [
+        "U3",
+        "1",
+        "BUF"
+      ],
+      [
+        "U3",
+        "2",
+        "GND"
+      ],
+      [
+        "U3",
+        "3",
+        "RAMP"
+      ],
+      [
+        "U3",
+        "4",
+        "BUF"
+      ],
+      [
+        "U3",
+        "5",
+        "SYS"
+      ]
+    ],
+    "copper": {
+      "tracks": 195,
+      "vias": 8
+    }
+  },
+  "preview": {
+    "file": "pcb.png",
+    "sha256": "a93982d9f6228b4d2312e66c33030bfc1a2d65752d96b76628c3316af78b9a06",
+    "width": 737,
+    "height": 402,
+    "bytes": 62960
+  },
+  "archive": {
+    "file": "555-project.zip",
+    "bytes": 157694,
+    "sha256": "68a4b9225c5a2c3c0accb6795bdeb86131bd5e8a37be5bacd9283789873f812c",
+    "entries": [
+      "ChatElectraLive-8c09e7b3a537c230.eprj3",
+      "pcb/Probe-f4498c6640dc3017.epcb2",
+      "pcb/Probe-f4498c6640dc3017_1.epcb2",
+      "sch/Schematic-447d1f3bc23f32f5/P1.esch2",
+      "sch/Schematic-447d1f3bc23f32f5/Schematic-447d1f3bc23f32f5.ecfg",
+      "sch/Schematic-447d1f3bc23f32f5/Schematic-447d1f3bc23f32f5.evar"
+    ]
+  }
+}

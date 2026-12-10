@@ -23,3 +23,20 @@ python tests/cases/555-breather/simulate.py
 ~~~
 
 ngspice-42 在 25 °C 的三个模型周期均约 3.393 s。3.0 V、3.7 V、4.2 V 下的模型 LED 电流分别为 0.93–3.41 mA、1.58–5.15 mA、2.06–6.13 mA。LED 全程保持微亮，实际亮暗和周期需用样机测量。 [SPICE 网表](breather.cir) · [三点实测仿真记录](spice-run.json)
+
+## 打开工程与复验
+
+在装有嘉立创专业版、可访问嘉立创系统库的计算机上从仓库根目录运行。该练习使用赛事指定 easyeda-cli Skill 的修订 0bbcd31e0903db6b4ca2db35129d8a68fea27bb0，按其检测器、doctor、mode query 和逐方法 CLI 文档核对了宿主。实际检测为大陆专业版 4.1.128.eafc08c8、HALF_OFFLINE、CLI 与已连接编辑器版本一致。运行当日官方下载页阻止了自动访问，所测版本以实机版本为准；报名前由本人通过官方下载页核对最新版。[官方 Skill](https://github.com/easyeda/easyeda-cli-skill/tree/0bbcd31e0903db6b4ca2db35129d8a68fea27bb0) · [官方专业版下载](https://lceda.cn/page/download)
+
+~~~powershell
+npm --prefix extension ci
+npm --prefix extension run build
+node extension/scripts/555-breather.mjs --export ./555-output
+Expand-Archive -LiteralPath ./555-output/555-project.zip -DestinationPath ./555-review
+$entry = Get-ChildItem ./555-review -Filter *.eprj3 | Select-Object -First 1
+node extension/scripts/555-reopen.mjs --project $entry.FullName --report ./555-output/run.json
+~~~
+
+在解压目录中打开 .eprj3。查看原理图 P1、原始布局 PCB 与名带后缀 `_1` 的布通 PCB，后者的 UUID 见 run.json 的 routed.boardId。生成器先按真实系统库料号和封装放置原理符号，依据宿主实际引脚坐标布线，保存重开后执行严格 ERC，再通过 `importChanges` 把原理图导入 PCB，保留 Unique ID 和引脚网。宿主布线完成后另存副本，以全板 DRC、飞线及实际焊盘映射核验。工程包含宿主自动写入的系统库符号和封装，公开仓库提供本地重建所需的设计与生成程序。
+
+归档验收再次从完整工程压缩包解压到新目录，关闭原会话，重新用官方 CLI 打开。源原理图有 23 个器件、64 个编号引脚、17 个网，严格 ERC 为 0。布线副本 `08e76108ab2ee709` 有 195 段线、8 个过孔，零飞线，全板 DRC 为 0。独立核对了每个器件的 Unique ID 与焊盘网名。新生成的工程 UUID 各异，宿主重布可能得到不同段数和过孔数，重开检查对比本次自己的 run.json。[生成报告](run.json) · [解压重开结果](reopen.json) · [原理图画布](schematic.png) · [PCB 画布](pcb.png)

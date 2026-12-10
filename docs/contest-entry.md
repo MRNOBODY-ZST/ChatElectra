@@ -4,7 +4,7 @@
 
 ## 报名前的 CLI 练习
 
-页面的“参赛流程 → 测试 CLI”要求手动安装并打开最新版嘉立创 EDA 专业版，然后把练习提示词发送给自己的 Agent，安装使用嘉立创 EDA CLI Skill，做一块锂电池供电、可通过 Type-C 充电的 555 呼吸灯板。公开要求止于上述功能，电池规格、充电电流、接口板尺寸、呼吸周期、实物打样和练习文件上传栏均未在该步骤列出。练习的 EDA 工程、验证记录和电气假设适合保留给本人复查。官方活动页面列出的教程示例视频是主办方的演示。[专业版下载](https://lceda.cn/page/download) · [主办方指定 CLI Skill](https://github.com/easyeda/easyeda-cli-skill) · [练习提示词](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+页面的“参赛流程 → 测试 CLI”要求手动安装并打开最新版嘉立创 EDA 专业版，然后把练习提示词发送给自己的 Agent，安装使用嘉立创 EDA CLI Skill，做一块锂电池供电、可通过 Type-C 充电的 555 呼吸灯板。公开要求止于上述功能，电池规格、充电电流、接口板尺寸、呼吸周期、实物打样和练习文件上传栏均未在该步骤列出。练习的 EDA 工程、验证记录和电气假设适合保留给本人复查。官方活动页面列出的教程示例视频是主办方的演示。[已完成的本地练习与可重建工程](../tests/cases/555-breather/README.md) · [专业版下载](https://lceda.cn/page/download) · [主办方指定 CLI Skill](https://github.com/easyeda/easyeda-cli-skill) · [练习提示词](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
 ## 本人立项
 
