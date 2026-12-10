@@ -223,12 +223,16 @@ export async function withFixtureSession(project, executable, clientName, run) {
   try {
     await initialize(client, clientName);
     // A folder project can accept invoke before its PCB tree is populated.
-    // Opening the document early can leave the host waiting on an empty tree.
-    const treeReady = await native(`for (let i=0; i<60; i++) {
-      const boards=await eda.dmt_Pcb.getAllPcbsInfo();
-      if (boards?.some(b=>b.uuid===__CLI__.args.pcbId)) return true;
-      await new Promise(resolve=>setTimeout(resolve,300));
-    } return false;`, { pcbId:project.pcbId });
+    // Release the editor command between reads so startup can finish independently.
+    const treeDeadline = Date.now() + 45000;
+    let treeReady = false;
+    while (!treeReady && Date.now() < treeDeadline) {
+      treeReady = await native(
+        'const boards = await eda.dmt_Pcb.getAllPcbsInfo(); return boards?.some(b => b.uuid === __CLI__.args.pcbId) ?? false;',
+        { pcbId: project.pcbId }
+      );
+      if (!treeReady) await new Promise(resolve => setTimeout(resolve, 300));
+    }
     assert.equal(treeReady,true,'fixture board missing from the loaded project');
     await focus(native,project.pcbId);
     const bridge = await activateBridge(invoke,native);
