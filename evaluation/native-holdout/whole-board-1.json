@@ -1,0 +1,11 @@
+{
+  "experiment": "native-whole-board-copy",
+  "sourceSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+  "runnerRevision": "53e92670c5c05c28c4f8728982d3fbbb29f1fe5c",
+  "phase": "capture-source",
+  "convertedSha256": "305eef8fbef1c11629865ef5ee7892ecef9563fecd7186fc0f4f1ded0dd47285",
+  "convertedAfterSha256": "305eef8fbef1c11629865ef5ee7892ecef9563fecd7186fc0f4f1ded0dd47285",
+  "status": "incomplete",
+  "reason": "{'code': 'EXECUTION_ERROR', 'message': 'project not ready', 'cause': {'name': 'Error'}}",
+  "archiveAfterSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2"
+}

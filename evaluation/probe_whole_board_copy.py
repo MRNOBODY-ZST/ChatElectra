@@ -14,6 +14,19 @@ from probe_poured import copy_native_project, directory_digest
 
 CASE = ROOT / "native-holdout"
 
+# A newly opened hidden workspace may return before its document tree is
+# populated. Bind the read to this project after the PCB becomes discoverable.
+READY = """
+    let pcbs=[];
+    for(let i=0;i<40 && !pcbs.length;i++){
+      pcbs=await eda.dmt_Pcb.getAllPcbsInfo();
+      if(!pcbs.length)await new Promise(r=>setTimeout(r,250));
+    }
+    const target=pcbs.find(p=>p.uuid===q.pcb);
+    if(!target || target.parentProjectUuid!==q.project)throw Error('wrong reopened PCB/project: '+JSON.stringify(pcbs.map(p=>[p.uuid,p.parentProjectUuid])));
+    if(!await eda.dmt_Project.waitForReady(q.project,15000))throw Error('project not ready after PCB readback');
+"""
+
 
 def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
@@ -85,9 +98,8 @@ def read_pages(work, project, binding):
     pages = []
     with hidden(project) as session:
         for uuid in binding["pages"]:
-            args = canonical({"uuid": uuid, "project": binding["project"], "schematic": binding["schematic"]})
-            reply = invoke(work, session, "const q=" + args + "; " + """
-                if(!await eda.dmt_Project.waitForReady(q.project))throw Error('project not ready');
+            args = canonical({"uuid": uuid, "project": binding["project"], "schematic": binding["schematic"], "pcb":binding["pcb"]})
+            reply = invoke(work, session, "const q=" + args + "; " + READY + """
                 const page=await eda.dmt_Schematic.getSchematicPageInfo(q.uuid);
                 if(page?.parentSchematicUuid!==q.schematic || page.uuid!==q.uuid)throw Error('unexpected page parent');
                 const tab=await eda.dmt_EditorControl.openDocument(q.uuid);
@@ -120,8 +132,7 @@ def read_board(work, project, pcb):
 
 def clone_board(work, project, binding):
     with hidden(project) as session:
-        return invoke(work, session, "const q=" + canonical(binding) + "; " + """
-            if(!await eda.dmt_Project.waitForReady(q.project))throw Error('project not ready');
+        return invoke(work, session, "const q=" + canonical(binding) + "; " + READY + """
             const before=await eda.dmt_Board.getAllBoardsInfo();
             if(before.length!==1 || before[0].name!==q.boardName || before[0].parentProjectUuid!==q.project
               || before[0].pcb?.uuid!==q.pcb || before[0].schematic?.uuid!==q.schematic)throw Error('wrong disposable Board');
