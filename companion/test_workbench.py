@@ -8,6 +8,19 @@ import workbench_mcp
 
 
 class Workbench(unittest.TestCase):
+    def test_first_board_read_remains_in_the_bound_fixture(self):
+        binding={"session":"lab","boardId":"source","boards":{"source","copy"}}
+        with patch.object(workbench_mcp,"BINDING",binding), patch.object(workbench_mcp.subprocess,"run") as run:
+            for fields in ({"session":"other"},{"session":"lab","boardId":"other"}):
+                with self.assertRaisesRegex(ValueError,"outside the test session"):
+                    workbench_mcp.call_action("inspect_active_board",fields)
+            run.assert_not_called()
+            run.return_value=subprocess.CompletedProcess([],0,'{"boardId":"source"}','')
+            workbench_mcp.call_action("inspect_active_board",{"session":"lab"})
+            self.assertEqual(workbench_mcp.json.loads(run.call_args.kwargs["input"]),{"session":"lab","boardId":"source"})
+            workbench_mcp.call_action("inspect_active_board",{"session":"lab","boardId":"copy"})
+            self.assertEqual(workbench_mcp.json.loads(run.call_args.kwargs["input"])["boardId"],"copy")
+
     def test_copy_scope_reaches_cli_and_is_bound_to_the_receipt(self):
         request={"session":"s","boardId":"pcb","nets":["A"],"layer":1,
                  "bounds":{"left":0,"bottom":0,"right":100,"top":100}}

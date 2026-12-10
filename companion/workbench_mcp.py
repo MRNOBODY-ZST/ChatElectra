@@ -30,6 +30,8 @@ def descriptor(name, description, properties, optional=(), read_only=True):
 
 
 TOOLS = [
+    descriptor("inspect_active_board","首次接入时用选定的 session 读取活动 PCB、工程 UUID、铜层、图元计数和桥接版本。已知板号时可传 boardId 核对当前活动板。",
+               {"session":TEXT,"boardId":TEXT},("boardId",)),
     descriptor("preview_routes","通过官方 EDA MCP 读取指定源 PCB，比较一至三条普通信号路径，返回候选与 baselineId。默认只读。",
                PLAN,("gridMil","maxStates","copyScope")),
     descriptor("apply_route_copy","按相同输入的 baselineId 和本次 requestId 创建并回读副本。单网可指定连同原理图复制。",
@@ -67,6 +69,8 @@ def call_action(name, args):
     for field in ("session","boardId","requestId","net","cursor","ratlineCursor"):
         if field in args and not (isinstance(args[field],str) and args[field].strip()):
             raise ValueError("expected nonempty text for "+field)
+    if BINDING and name=="inspect_active_board" and "boardId" not in args:
+        args={**args,"boardId":BINDING["boardId"]}
     if BINDING and (("session" in args and args["session"]!=BINDING["session"]) or args["boardId"] not in BINDING["boards"]):
         raise ValueError("outside the test session")
     if name=="route_copy_receipt":
@@ -75,7 +79,10 @@ def call_action(name, args):
         return workbench_pour.run(args)
     if name=="preview_gap_pour_clearance":
         return workbench_pour.run(args,gap=True)
-    if name=="inspect_placement_group":
+    if name=="inspect_active_board":
+        command=["node",str(CLI/"inspect-active-board.mjs")]
+        input_json=json.dumps(args)
+    elif name=="inspect_placement_group":
         refs=args["refs"]
         if not isinstance(refs,list) or not 1<=len(refs)<=32 or not all(isinstance(r,str) and r.strip() for r in refs) or len(set(refs))!=len(refs):
             raise ValueError("expected 1–32 distinct designators")
@@ -156,7 +163,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.3.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.4.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}
