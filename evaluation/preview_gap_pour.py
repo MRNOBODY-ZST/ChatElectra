@@ -1,12 +1,35 @@
 """Capture or replay a projected bottom-layer track across one current, equal-width trace gap."""
 import argparse
+from fractions import Fraction
 import json
+from math import ceil, isqrt
 from pathlib import Path
 import subprocess
 from zipfile import BadZipFile
 
 from capture_pour_clearance import publish_capture, read_active
 from review_gap_pour import KIND, review_gap_capture
+
+
+def native_candidate_bounds(result):
+    """Bound the exact mil capsule against the same current plot, including anchor rounding."""
+    gap, plotted = result["gap"], result["projectedCandidate"]
+    squared = []
+    for point, projected in (("start","startNm"),("end","endNm")):
+        squared.append(sum((Fraction(str(v))*25_400 - integer)**2
+                           for v,integer in zip(gap[point],plotted[projected],strict=True)))
+    # A straight centerline is a convex combination of its ends. The maximum
+    # endpoint displacement, plus the change of radius, bounds the whole capsule.
+    max_sq = max(squared)
+    displacement = isqrt(max_sq.numerator // max_sq.denominator)
+    if displacement**2 < max_sq:
+        displacement += 1
+    radius_error = abs(Fraction(str(gap["widthMil"]))*25_400 - plotted["diameterNm"])/2
+    error = displacement + ceil(radius_error)
+    return {"source":"native-mil-endpoints-and-width-to-current-pour-plot",
+            "maxEndpointDisplacementUpperNm":displacement, "radiusDifferenceUpperNm":ceil(radius_error),
+            "lowerNm":float(max(0,Fraction(str(result["lowerNm"]))-error)),
+            "upperNm":float(Fraction(str(result["upperNm"]))+error)}
 
 
 def preview_gap(directory, *, session=None, board_id, net, start_id, end_id, pour_net,
@@ -35,9 +58,12 @@ def preview_gap(directory, *, session=None, board_id, net, start_id, end_id, pou
             publish_capture(target, observed)
         elif design_sha256 is None:
             raise ValueError("offline replay requires the source design SHA-256")
-        return review_gap_capture(target, board_id=board_id, design_sha256=design_sha256, net=net,
-                                  start_id=start_id, end_id=end_id, pour_net=pour_net,
-                                  additional_pour_nets=additional_pour_nets)
+        result = review_gap_capture(target, board_id=board_id, design_sha256=design_sha256, net=net,
+                                    start_id=start_id, end_id=end_id, pour_net=pour_net,
+                                    additional_pour_nets=additional_pour_nets)
+        if result["status"] == "bounded":
+            result["nativeCandidateClearance"] = native_candidate_bounds(result)
+        return result
     except (ValueError, OSError, KeyError, TypeError, RuntimeError, BadZipFile, subprocess.SubprocessError) as error:
         return {"status":"unknown", "reason":str(error)}
 
