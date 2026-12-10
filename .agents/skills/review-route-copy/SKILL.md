@@ -25,3 +25,6 @@ node $audit compare --before './before.json' --after './after.json'
 对每个目标网调用 `inspectNet`，分别翻完几何和飞线页，检查 `ratlineCalculation`。按物理层和铜形核对路径从正确焊盘连接到目标焊盘，合并或拆分的共线段按几何覆盖比较。在多层工程中考虑过孔跨层范围和铜区回填，缺少这些数据时指出哪段连通尚待复核。宿主可能暂留旧飞线，保存状态由回执 `saved` 核实，重开前先处理工程师未保存的编辑。
 
 核对源板、副本的非目标铜、锁线、焊盘和器件。激活副本时以其 UUID 绑定后续读取。报告源/副本身份、目标端子、最终层/宽/长、飞线数、受保护对象的具体变化、DRC 残留或新增项，以及未覆盖的工程约束。已留存的报告可直接离线审查；缺少独立回读时，明确引用的是哪项已有证据。有关保护对象或宿主版本的依据可按需 [检索工程知识库](../lookup-pcb-knowledge/SKILL.md)。[单网实机验收样例](../../../tests/cases/locked-guard/README.md)
+### 原理图端点与 PCB 副本
+
+需要确认网表一致时，从同一源工程分别读出原理图和源 PCB 的 JLCEDA 网表，再按器件 Unique ID、位号、料号、封装、脚号与网络比对。在 4.1.128 中要遍历 `components[uniqueId].pinInfoMap[pinNumber]`。打开多个 PCB 后，官方接口有时返回多份结果，先核对每份结果对应的签名；最终仍要绑定活动 PCB UUID，直接从每个封装的物理焊盘读网。保存重开后的独立副本可能缺少同板原理图，若只有副本 DRC 中的 `Import Changes` 消失，应报告源板原始违规与独立逐脚核对结果。具备配套原理图时，另收集 `sch_Drc.check(true,false,true)` 的全部错误和警告。[44 器件、88 端点的实机案例](../../../tests/cases/eco-4l/bank/README.md)
