@@ -1,0 +1,246 @@
+{
+  "status": "bounded",
+  "runnerRevision": "c0f6607c7c17d9c990215f956377b2e393cefef1",
+  "maskedSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+  "phase": "completed",
+  "sourceConvertedSha256": "220605b270c664dfe04169e5ed7f6e13a8d06f641aa75d4da4ad22b08bb4ba4a",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "sourcePcb": "b1a12ccb16cd4299832d2f7785461795",
+  "sourceDesignSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+  "sourceRat": {
+    "primitiveId": "rate276e271",
+    "net": "KEY1",
+    "startId": "e276",
+    "endId": "e271",
+    "start": {
+      "x": 65,
+      "y": 60
+    },
+    "end": {
+      "x": 138.9815,
+      "y": 60
+    },
+    "length": 73.98150000000001,
+    "locked": false
+  },
+  "sourcePcbRecordCount": 659,
+  "sourceDrc": 14,
+  "liveMcp": {
+    "serverInfo": {
+      "name": "chatelectra-workbench",
+      "version": "1.3.0"
+    },
+    "tool": "preview_gap_pour_clearance",
+    "protocol": "2025-06-18",
+    "arguments": {
+      "session": "da85d91d-f7d3-4591-909c-aab94ee0fb40",
+      "boardId": "b1a12ccb16cd4299832d2f7785461795",
+      "designSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+      "net": "KEY1",
+      "startId": "e276",
+      "endId": "e271",
+      "pourNet": "GND",
+      "additionalPourNets": [
+        "VUSB"
+      ]
+    }
+  },
+  "live": {
+    "status": "bounded",
+    "kind": "unrouted-bottom-gap/v1",
+    "boardId": "b1a12ccb16cd4299832d2f7785461795",
+    "sessionId": "da85d91d-f7d3-4591-909c-aab94ee0fb40",
+    "projectId": "5788695125590f8aaa12dce5b33df12dc56c50366b7da58e7963760b750813fb",
+    "designSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+    "fillInventorySha256": "5e1854c1a04edaafc73c46cca87bbd99a0b8816293762a896253a70ae35df0c8",
+    "net": "KEY1",
+    "layer": 2,
+    "ratlineId": "rate276e271",
+    "tabId": "b1a12ccb16cd4299832d2f7785461795@5788695125590f8aaa12dce5b33df12dc56c50366b7da58e7963760b750813fb",
+    "startId": "e276",
+    "endId": "e271",
+    "pourNets": [
+      "GND",
+      "VUSB"
+    ],
+    "pourFrames": [
+      {
+        "parent": "e29",
+        "pouredId": "e29",
+        "fillCount": 12,
+        "net": "GND"
+      },
+      {
+        "parent": "e58",
+        "pouredId": "e58",
+        "fillCount": 8,
+        "net": "GND"
+      },
+      {
+        "parent": "e814",
+        "pouredId": "e814",
+        "fillCount": 6,
+        "net": "VUSB"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "e276",
+        "line": 538,
+        "startNm": [
+          1651000,
+          1524000
+        ],
+        "endNm": [
+          1016000,
+          2159000
+        ],
+        "diameterNm": 127000
+      },
+      {
+        "id": "e271",
+        "line": 533,
+        "startNm": [
+          3549420,
+          1543290
+        ],
+        "endNm": [
+          3530130,
+          1524000
+        ],
+        "diameterNm": 127000
+      }
+    ],
+    "gap": {
+      "net": "KEY1",
+      "layer": 2,
+      "startId": "e276",
+      "endId": "e271",
+      "start": [
+        65,
+        60
+      ],
+      "end": [
+        138.9815,
+        60
+      ],
+      "widthMil": 5,
+      "anchors": [
+        {
+          "id": "e276",
+          "net": "KEY1",
+          "layer": 2,
+          "a": [
+            65,
+            60
+          ],
+          "b": [
+            40,
+            85
+          ],
+          "widthMil": 5
+        },
+        {
+          "id": "e271",
+          "net": "KEY1",
+          "layer": 2,
+          "a": [
+            139.7408,
+            60.7593
+          ],
+          "b": [
+            138.9815,
+            60
+          ],
+          "widthMil": 5
+        }
+      ]
+    },
+    "projectedCandidate": {
+      "startNm": [
+        1651000,
+        1524000
+      ],
+      "endNm": [
+        3530130,
+        1524000
+      ],
+      "diameterNm": 127000
+    },
+    "coordinateGridNm": 10,
+    "endpointAbsErrorPerAxisNm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "diameterAbsErrorNm": 0.0,
+    "registrationTolerancePerCoordinateAndDiameterNm": 5,
+    "identicalPlottedStraightStrokeCount": 0,
+    "nativeSha256": "db25f891e716878aa6863c7677bcc3048f9a209b5e7bb1b596a395c66ea54ec6",
+    "gerberSha256": {
+      "bottom-full.gbl": "4fbf3790517db67776830a3a72ddcaa39a97ce5b5ea39b7048681f2545b65ba2",
+      "bottom-copperfilled.gbl": "5f96aa9424799221fba9b7f01656cb605cf87ea72b8c80b330ecbede43463873"
+    },
+    "objectCounts": {
+      "region": 4,
+      "round-line": 68,
+      "round-arc": 50
+    },
+    "lowerNm": 202519.0,
+    "upperNm": 202539.0,
+    "lowerMil": 7.973188976377953,
+    "upperMil": 7.973976377952756,
+    "upperWitness": {
+      "objectIndex": 43,
+      "primitive": "round-line",
+      "sourceLine": 283,
+      "witness": "nearest-point"
+    },
+    "arcBoxesChecked": 14632,
+    "requestedArcToleranceNm": 20,
+    "captureId": "f603685c2f7d4d979981b7043485e28d",
+    "captureDir": "captures/f603685c2f7d4d979981b7043485e28d"
+  },
+  "sessionClosed": true,
+  "sourceChecks": {
+    "sameBoardId": true,
+    "sameDesign": true,
+    "sameRecords": true,
+    "sameCopper": true,
+    "sameDrc": true,
+    "sameActiveRats": true
+  },
+  "offlineMcp": {
+    "serverInfo": {
+      "name": "chatelectra-workbench",
+      "version": "1.3.0"
+    },
+    "tool": "preview_gap_pour_clearance",
+    "protocol": "2025-06-18",
+    "arguments": {
+      "captureId": "f603685c2f7d4d979981b7043485e28d",
+      "boardId": "b1a12ccb16cd4299832d2f7785461795",
+      "designSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+      "net": "KEY1",
+      "startId": "e276",
+      "endId": "e271",
+      "pourNet": "GND",
+      "additionalPourNets": [
+        "VUSB"
+      ]
+    }
+  },
+  "identicalOfflineReplay": true,
+  "sourceConvertedAfterSha256": "220605b270c664dfe04169e5ed7f6e13a8d06f641aa75d4da4ad22b08bb4ba4a",
+  "archiveAfterSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2"
+}
