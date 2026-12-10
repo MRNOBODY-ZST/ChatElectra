@@ -1,0 +1,1095 @@
+{
+  "stage": "official-offline-import-and-independent-reopen",
+  "boards": [
+    {
+      "id": "qwiic-twist",
+      "format": "EAGLE",
+      "targetNet": "ENCODER_A",
+      "sourceSha256": "dfed45e9931decad58f1f23342074318c8881930a878545e39d298638c7c0551",
+      "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+      "original": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": true,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": null
+        },
+        "nativeCounts": {
+          "components": 61,
+          "nets": 22,
+          "vias": 33,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 84,
+          "targetLines": 8
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 22,
+          "components": 61,
+          "signalTrackRecords": 241,
+          "targetTrackRecords": 8,
+          "targetPadContacts": 3,
+          "vias": 33,
+          "namedPads": 84
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "targetPads": [
+          [
+            "C3",
+            "1"
+          ],
+          [
+            "R5",
+            "2"
+          ],
+          [
+            "U4",
+            "2"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/Attribute": 227,
+          "4/Attribute": 42,
+          "3/Polyline": 60,
+          "3/Region": 3,
+          "3/Fill": 1413,
+          "3/String": 4,
+          "4/Fill": 2645,
+          "4/Polyline": 40,
+          "4/Region": 1
+        },
+        "sourceBoardSilkTextCount": 0,
+        "missingSourceBoardSilkTexts": []
+      },
+      "masked": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": true,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": null
+        },
+        "nativeCounts": {
+          "components": 61,
+          "nets": 22,
+          "vias": 33,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 84,
+          "targetLines": 7
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 22,
+          "components": 61,
+          "signalTrackRecords": 241,
+          "targetTrackRecords": 8,
+          "targetPadContacts": 3,
+          "vias": 33,
+          "namedPads": 84
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "targetPads": [
+          [
+            "C3",
+            "1"
+          ],
+          [
+            "R5",
+            "2"
+          ],
+          [
+            "U4",
+            "2"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/Attribute": 227,
+          "4/Attribute": 42,
+          "3/Polyline": 60,
+          "3/Region": 3,
+          "3/Fill": 1413,
+          "3/String": 4,
+          "4/Fill": 2645,
+          "4/Polyline": 40,
+          "4/Region": 1
+        },
+        "sourceBoardSilkTextCount": 0,
+        "missingSourceBoardSilkTexts": []
+      },
+      "targetCopperDiff": {
+        "removed": 1,
+        "added": 0,
+        "removedGeometryMil": [
+          [
+            1,
+            [
+              760,
+              765.0
+            ],
+            [
+              840,
+              765.0
+            ],
+            6.0
+          ]
+        ]
+      },
+      "referenceWidthMm": 0.1524
+    },
+    {
+      "id": "mosfet-translator",
+      "format": "EAGLE",
+      "targetNet": "TX_LV",
+      "sourceSha256": "b1f1860007a36ad4af9e40fb265c877ca4c937b895a24771db955d1c337a6eb1",
+      "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+      "original": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": true,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 18,
+          "nets": 11,
+          "vias": 4,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 34,
+          "targetLines": 5
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 11,
+          "components": 18,
+          "signalTrackRecords": 66,
+          "targetTrackRecords": 5,
+          "targetPadContacts": 3,
+          "vias": 4,
+          "namedPads": 34
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "targetPads": [
+          [
+            "JP1",
+            "6"
+          ],
+          [
+            "Q1",
+            "2"
+          ],
+          [
+            "R3",
+            "2"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/String": 23,
+          "4/Fill": 23,
+          "3/Attribute": 62,
+          "4/Attribute": 10,
+          "3/Polyline": 39,
+          "3/Fill": 24,
+          "4/Polyline": 102,
+          "4/String": 1
+        },
+        "sourceBoardSilkTextCount": 19,
+        "missingSourceBoardSilkTexts": []
+      },
+      "masked": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": true,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 18,
+          "nets": 11,
+          "vias": 4,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 34,
+          "targetLines": 4
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 11,
+          "components": 18,
+          "signalTrackRecords": 66,
+          "targetTrackRecords": 5,
+          "targetPadContacts": 3,
+          "vias": 4,
+          "namedPads": 34
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "targetPads": [
+          [
+            "JP1",
+            "6"
+          ],
+          [
+            "Q1",
+            "2"
+          ],
+          [
+            "R3",
+            "2"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/String": 23,
+          "4/Fill": 23,
+          "3/Attribute": 62,
+          "4/Attribute": 10,
+          "3/Polyline": 39,
+          "3/Fill": 24,
+          "4/Polyline": 102,
+          "4/String": 1
+        },
+        "sourceBoardSilkTextCount": 19,
+        "missingSourceBoardSilkTexts": []
+      },
+      "targetCopperDiff": {
+        "removed": 1,
+        "added": 0,
+        "removedGeometryMil": [
+          [
+            1,
+            [
+              125,
+              150
+            ],
+            [
+              137.4016,
+              162.4016
+            ],
+            12.0
+          ]
+        ]
+      },
+      "referenceWidthMm": 0.3048
+    },
+    {
+      "id": "bmp280",
+      "format": "EAGLE",
+      "targetNet": "CS",
+      "sourceSha256": "298fc9dc2b29183778cda4863d27a83792e84cfe282ea07e38645042f2c15427",
+      "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+      "original": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": true,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 24,
+          "nets": 11,
+          "vias": 15,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 59,
+          "targetLines": 7
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 11,
+          "components": 24,
+          "signalTrackRecords": 158,
+          "targetTrackRecords": 7,
+          "targetPadContacts": 2,
+          "vias": 15,
+          "namedPads": 59
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "targetPads": [
+          [
+            "D2",
+            "C"
+          ],
+          [
+            "JP1",
+            "7"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/String": 13,
+          "4/String": 6,
+          "3/Polyline": 79,
+          "3/Fill": 1236,
+          "3/Attribute": 92,
+          "3/Region": 6,
+          "4/Region": 1,
+          "4/Attribute": 10,
+          "4/Fill": 2630,
+          "4/Polyline": 8
+        },
+        "sourceBoardSilkTextCount": 17,
+        "missingSourceBoardSilkTexts": []
+      },
+      "masked": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": true,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 24,
+          "nets": 11,
+          "vias": 15,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 59,
+          "targetLines": 6
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 11,
+          "components": 24,
+          "signalTrackRecords": 158,
+          "targetTrackRecords": 7,
+          "targetPadContacts": 2,
+          "vias": 15,
+          "namedPads": 59
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "targetPads": [
+          [
+            "D2",
+            "C"
+          ],
+          [
+            "JP1",
+            "7"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/String": 13,
+          "4/String": 6,
+          "3/Polyline": 79,
+          "3/Fill": 1236,
+          "3/Attribute": 92,
+          "3/Region": 6,
+          "4/Region": 1,
+          "4/Attribute": 10,
+          "4/Fill": 2630,
+          "4/Polyline": 8
+        },
+        "sourceBoardSilkTextCount": 17,
+        "missingSourceBoardSilkTexts": []
+      },
+      "targetCopperDiff": {
+        "removed": 1,
+        "added": 0,
+        "removedGeometryMil": [
+          [
+            2,
+            [
+              900,
+              225
+            ],
+            [
+              900,
+              465
+            ],
+            10
+          ]
+        ]
+      },
+      "referenceWidthMm": 0.254
+    },
+    {
+      "id": "si5351",
+      "format": "EAGLE",
+      "targetNet": "SDA_5V",
+      "sourceSha256": "c624d6518c8b3818b3aa2e5ef5e106ff63ac8e2b2d7a13e3a0c6091a2edbda2f",
+      "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+      "original": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": true,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 23,
+          "nets": 12,
+          "vias": 13,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 60,
+          "targetLines": 5
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 12,
+          "components": 23,
+          "signalTrackRecords": 102,
+          "targetTrackRecords": 5,
+          "targetPadContacts": 3,
+          "vias": 13,
+          "namedPads": 60
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "targetPads": [
+          [
+            "JP1",
+            "3"
+          ],
+          [
+            "Q1",
+            "3"
+          ],
+          [
+            "R7",
+            "1"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/String": 12,
+          "4/String": 2,
+          "3/Fill": 1175,
+          "3/Polyline": 164,
+          "3/Attribute": 94,
+          "3/Region": 2,
+          "4/Fill": 2896,
+          "4/Attribute": 2
+        },
+        "sourceBoardSilkTextCount": 14,
+        "missingSourceBoardSilkTexts": []
+      },
+      "masked": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": true,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 23,
+          "nets": 12,
+          "vias": 13,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 60,
+          "targetLines": 4
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 12,
+          "components": 23,
+          "signalTrackRecords": 102,
+          "targetTrackRecords": 5,
+          "targetPadContacts": 3,
+          "vias": 13,
+          "namedPads": 60
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "targetPads": [
+          [
+            "JP1",
+            "3"
+          ],
+          [
+            "Q1",
+            "3"
+          ],
+          [
+            "R7",
+            "1"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/String": 12,
+          "4/String": 2,
+          "3/Fill": 1175,
+          "3/Polyline": 164,
+          "3/Attribute": 94,
+          "3/Region": 2,
+          "4/Fill": 2896,
+          "4/Attribute": 2
+        },
+        "sourceBoardSilkTextCount": 14,
+        "missingSourceBoardSilkTexts": []
+      },
+      "targetCopperDiff": {
+        "removed": 1,
+        "added": 0,
+        "removedGeometryMil": [
+          [
+            1,
+            [
+              927.4016,
+              330
+            ],
+            [
+              930,
+              327.4016
+            ],
+            12.0
+          ]
+        ]
+      },
+      "referenceWidthMm": 0.3048
+    },
+    {
+      "id": "tinyfpga-bx",
+      "format": "KiCad",
+      "targetNet": "LED",
+      "sourceSha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+      "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+      "original": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": false,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 45,
+          "nets": 70,
+          "vias": 77,
+          "copperLayers": [
+            1,
+            2,
+            15,
+            16
+          ],
+          "namedPads": 231,
+          "targetLines": 14
+        },
+        "sourceCounts": {
+          "copperLayers": 4,
+          "nets": 70,
+          "components": 45,
+          "signalTrackRecords": 822,
+          "targetTrackRecords": 14,
+          "vias": 77,
+          "namedPads": 231
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [
+            "Net-(C6-Pad1)",
+            "Net-(C6-Pad2)",
+            "Net-(D1-Pad1)",
+            "Net-(D2-Pad1)",
+            "Net-(J3-Pad1)",
+            "Net-(J3-Pad2)",
+            "Net-(J3-Pad3)",
+            "Net-(J3-Pad4)"
+          ],
+          "extra": [
+            "NET-(J3-PAD1)",
+            "NET-(J3-PAD2)",
+            "NET-(J3-PAD3)",
+            "NET-(C6-PAD1)",
+            "NET-(C6-PAD2)",
+            "NET-(U1-PADC4)",
+            "NET-(U1-PADD3)",
+            "NET-(U1-PADE7)"
+          ]
+        },
+        "targetPads": [
+          [
+            "D2",
+            "2"
+          ],
+          [
+            "J5",
+            "3"
+          ],
+          [
+            "U1",
+            "B3"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/Attribute": 172,
+          "4/Attribute": 7,
+          "4/Polyline": 18,
+          "4/String": 54,
+          "3/String": 32,
+          "4/Fill": 18
+        },
+        "sourceBoardSilkTextCount": 86,
+        "missingSourceBoardSilkTexts": []
+      },
+      "masked": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": false,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 45,
+          "nets": 70,
+          "vias": 77,
+          "copperLayers": [
+            1,
+            2,
+            15,
+            16
+          ],
+          "namedPads": 231,
+          "targetLines": 13
+        },
+        "sourceCounts": {
+          "copperLayers": 4,
+          "nets": 70,
+          "components": 45,
+          "signalTrackRecords": 822,
+          "targetTrackRecords": 14,
+          "vias": 77,
+          "namedPads": 231
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [
+            "Net-(C6-Pad1)",
+            "Net-(C6-Pad2)",
+            "Net-(D1-Pad1)",
+            "Net-(D2-Pad1)",
+            "Net-(J3-Pad1)",
+            "Net-(J3-Pad2)",
+            "Net-(J3-Pad3)",
+            "Net-(J3-Pad4)"
+          ],
+          "extra": [
+            "NET-(J3-PAD1)",
+            "NET-(J3-PAD2)",
+            "NET-(J3-PAD3)",
+            "NET-(C6-PAD1)",
+            "NET-(C6-PAD2)",
+            "NET-(U1-PADC4)",
+            "NET-(U1-PADD3)",
+            "NET-(U1-PADE7)"
+          ]
+        },
+        "targetPads": [
+          [
+            "D2",
+            "2"
+          ],
+          [
+            "J5",
+            "3"
+          ],
+          [
+            "U1",
+            "B3"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/Attribute": 172,
+          "4/Attribute": 7,
+          "4/Polyline": 18,
+          "4/String": 54,
+          "3/String": 32,
+          "4/Fill": 18
+        },
+        "sourceBoardSilkTextCount": 86,
+        "missingSourceBoardSilkTexts": []
+      },
+      "targetCopperDiff": {
+        "removed": 1,
+        "added": 0,
+        "removedGeometryMil": [
+          [
+            1,
+            [
+              5912.5341,
+              -4304.1844
+            ],
+            [
+              5912.5341,
+              -4194.8918
+            ],
+            3.93701
+          ]
+        ]
+      },
+      "referenceWidthMm": 0.1
+    },
+    {
+      "id": "esp32-poe",
+      "format": "KiCad",
+      "targetNet": "/ESP_EN",
+      "sourceSha256": "d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6",
+      "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+      "original": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": false,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 128,
+          "nets": 127,
+          "vias": 234,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 458,
+          "targetLines": 29
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 127,
+          "components": 128,
+          "signalTrackRecords": 2882,
+          "targetTrackRecords": 29,
+          "vias": 234,
+          "namedPads": 458
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [
+            "/D_Com",
+            "Earth",
+            "Net-(ACT1-Pad1)",
+            "Net-(ACT1-Pad2)",
+            "Net-(BAT1-Pad1)",
+            "Net-(BAT_SENS_E1-Pad2)",
+            "Net-(BUT1-Pad2)",
+            "Net-(C10-Pad2)"
+          ],
+          "extra": [
+            "EARTH",
+            "NET-(C2-PAD2)",
+            "NET-(BAT1-PAD1)",
+            "NET-(BUT1-PAD2)",
+            "NET-(C11-PAD1)",
+            "NET-(L2-PAD1)",
+            "NET-(Q2-PAD1)",
+            "NET-(MICRO_SD1-PAD5)"
+          ]
+        },
+        "targetPads": [
+          [
+            "EXT1",
+            "4"
+          ],
+          [
+            "Q2",
+            "3"
+          ],
+          [
+            "R32",
+            "2"
+          ],
+          [
+            "RST1",
+            "1"
+          ],
+          [
+            "U9",
+            "3"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/Attribute": 397,
+          "3/Polyline": 301,
+          "4/Polyline": 712,
+          "4/Attribute": 206,
+          "4/String": 18,
+          "3/Region": 3,
+          "3/String": 38,
+          "4/Region": 13
+        },
+        "sourceBoardSilkTextCount": 37,
+        "missingSourceBoardSilkTexts": []
+      },
+      "masked": {
+        "boardId": "52caa9452ee66dee",
+        "checks": {
+          "layers": true,
+          "designators": true,
+          "netNames": false,
+          "netPadMembership": true,
+          "vias": true,
+          "targetCopperRecordCount": true,
+          "boardSilkTextCovered": true
+        },
+        "nativeCounts": {
+          "components": 128,
+          "nets": 127,
+          "vias": 234,
+          "copperLayers": [
+            1,
+            2
+          ],
+          "namedPads": 458,
+          "targetLines": 28
+        },
+        "sourceCounts": {
+          "copperLayers": 2,
+          "nets": 127,
+          "components": 128,
+          "signalTrackRecords": 2882,
+          "targetTrackRecords": 29,
+          "vias": 234,
+          "namedPads": 458
+        },
+        "padDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "designatorDifferences": {
+          "missing": [],
+          "extra": []
+        },
+        "netDifferences": {
+          "missing": [
+            "/D_Com",
+            "Earth",
+            "Net-(ACT1-Pad1)",
+            "Net-(ACT1-Pad2)",
+            "Net-(BAT1-Pad1)",
+            "Net-(BAT_SENS_E1-Pad2)",
+            "Net-(BUT1-Pad2)",
+            "Net-(C10-Pad2)"
+          ],
+          "extra": [
+            "EARTH",
+            "NET-(C2-PAD2)",
+            "NET-(BAT1-PAD1)",
+            "NET-(BUT1-PAD2)",
+            "NET-(C11-PAD1)",
+            "NET-(L2-PAD1)",
+            "NET-(Q2-PAD1)",
+            "NET-(MICRO_SD1-PAD5)"
+          ]
+        },
+        "targetPads": [
+          [
+            "EXT1",
+            "4"
+          ],
+          [
+            "Q2",
+            "3"
+          ],
+          [
+            "R32",
+            "2"
+          ],
+          [
+            "RST1",
+            "1"
+          ],
+          [
+            "U9",
+            "3"
+          ]
+        ],
+        "silkscreenPrimitivesByLayerAndType": {
+          "3/Attribute": 397,
+          "3/Polyline": 301,
+          "4/Polyline": 712,
+          "4/Attribute": 206,
+          "4/String": 18,
+          "3/Region": 3,
+          "3/String": 38,
+          "4/Region": 13
+        },
+        "sourceBoardSilkTextCount": 37,
+        "missingSourceBoardSilkTexts": []
+      },
+      "targetCopperDiff": {
+        "removed": 1,
+        "added": 0,
+        "removedGeometryMil": [
+          [
+            2,
+            [
+              3644.0,
+              -5071.0
+            ],
+            [
+              3644.0,
+              -4812.0
+            ],
+            6.0
+          ]
+        ]
+      },
+      "referenceWidthMm": 0.1524
+    }
+  ]
+}
