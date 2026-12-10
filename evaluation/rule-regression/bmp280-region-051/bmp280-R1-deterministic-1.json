@@ -1,0 +1,6595 @@
+{
+  "mode": "R1-deterministic",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.1",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3937
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.8001
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.4826
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 0.889
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.4826
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 0.889
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.2032
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.254
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "2",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": null,
+          "value": 0.2032
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "2",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": null,
+          "value": 0.254
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "2",
+            "maxValue"
+          ],
+          "unit": "mm",
+          "previous": null,
+          "value": 2.54
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.2032,
+        "maxMm": 0.508,
+        "minWidthMm": 0.2032,
+        "outerLayersOnly": true,
+        "targetUsesDefaultClass": true,
+        "minDrillMm": 0.3937,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.254,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.254
+            ]
+          },
+          "highpower": {
+            "classWidthMm": 0.3048,
+            "classDrillMm": 0.4826,
+            "nominalCandidateMm": 0.4064,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          },
+          "lowpower": {
+            "classWidthMm": 0.3048,
+            "classDrillMm": 0.4826,
+            "nominalCandidateMm": 0.3048,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "8mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "8mil",
+          "msDrill": "15.5mil"
+        }
+      },
+      "bottomProjection": {
+        "key": "trackWidth",
+        "layer": 2,
+        "row": {
+          "minValue": 0.2032,
+          "defaultValue": 0.254,
+          "maxValue": 2.54
+        },
+        "sourceMinimumMm": 0.2032,
+        "sourceNominalMm": 0.254,
+        "maximumBasis": "existing-native-global-row",
+        "host": "4.1.128",
+        "activeLayers": [
+          1,
+          2
+        ],
+        "target": "CS",
+        "assignment": "direct-net-to-default",
+        "regionCount": 0,
+        "nativeFormStatus": 1
+      },
+      "expectedTrackForms": {
+        "trackWidth": {
+          "status": 1,
+          "data": {
+            "1": {
+              "minValue": 0.2032,
+              "defaultValue": 0.254,
+              "maxValue": 2.54
+            },
+            "2": {
+              "minValue": 0.2032,
+              "defaultValue": 0.254,
+              "maxValue": 2.54
+            }
+          }
+        },
+        "highpower": {
+          "status": 1,
+          "data": {
+            "1": {
+              "minValue": 0.3048,
+              "defaultValue": 0.3048,
+              "maxValue": 2.54
+            }
+          }
+        },
+        "lowpower": {
+          "status": 1,
+          "data": {
+            "1": {
+              "minValue": 0.3048,
+              "defaultValue": 0.3048,
+              "maxValue": 2.54
+            }
+          }
+        }
+      },
+      "reopenedTrackForms": {
+        "highpower": {
+          "status": 1,
+          "data": {
+            "1": {
+              "minValue": 0.30479999999999996,
+              "defaultValue": 0.30479999999999996,
+              "maxValue": 2.54
+            }
+          }
+        },
+        "lowpower": {
+          "status": 1,
+          "data": {
+            "1": {
+              "minValue": 0.30479999999999996,
+              "defaultValue": 0.30479999999999996,
+              "maxValue": 2.54
+            }
+          }
+        },
+        "trackWidth": {
+          "status": 1,
+          "data": {
+            "1": {
+              "minValue": 0.2032,
+              "defaultValue": 0.254,
+              "maxValue": 2.54
+            },
+            "2": {
+              "minValue": 0.2032,
+              "defaultValue": 0.254,
+              "maxValue": 2.54
+            }
+          }
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 20,
+  "diagnostic": {
+    "kind": "read-only-planner-region-observation",
+    "net": "CS",
+    "layer": 2,
+    "unit": "mil",
+    "bounds": {
+      "left": 850,
+      "right": 950,
+      "bottom": 175,
+      "top": 515
+    },
+    "plan": {
+      "status": "unsupported",
+      "reason": "unmodeled-region-geometry",
+      "objectIds": [
+        "ie1"
+      ],
+      "objectCount": 1,
+      "objects": [
+        {
+          "id": "ie1",
+          "type": "Pour",
+          "layer": 2,
+          "net": "GND",
+          "bbox": {
+            "left": -0.1,
+            "right": 1000.1,
+            "top": 700.1,
+            "bottom": -0.1
+          },
+          "frameBboxRelation": "contains-query-bbox",
+          "cause": "no-linked-region",
+          "pour": {
+            "kind": "pour",
+            "frameWidthMil": 0.2,
+            "method": "solid",
+            "priority": 1,
+            "preserveSilos": false,
+            "link": {
+              "state": "no-linked-region"
+            }
+          },
+          "requiredEvidence": "current-linked-fill-contours-and-applicable-track-to-pour-spacing"
+        }
+      ],
+      "queryBbox": {
+        "left": 887,
+        "right": 913,
+        "bottom": 212,
+        "top": 478
+      },
+      "connectionMode": "trace-end-gap",
+      "boardId": "52caa9452ee66dee",
+      "net": "CS",
+      "layer": 2,
+      "unit": "mil",
+      "widthMil": 10,
+      "clearanceMil": 8,
+      "endpoints": [
+        {
+          "id": "ie171",
+          "x": 900,
+          "y": 225
+        },
+        {
+          "id": "ie169",
+          "x": 900,
+          "y": 465
+        }
+      ]
+    },
+    "calls": [
+      {
+        "method": "bridgeInfo",
+        "args": {},
+        "response": {
+          "name": "ChatElectra",
+          "version": "0.5.1",
+          "protocolVersion": 1,
+          "namespace": "chatElectra",
+          "hostVersion": "4.1.128",
+          "unit": "mil",
+          "tools": [
+            "bridgeInfo",
+            "inspectBoard",
+            "pinReviewSource",
+            "compareReviewBoard",
+            "inspectSelection",
+            "inspectNet",
+            "inspectRegion",
+            "inspectNetRules",
+            "diagnoseConnection",
+            "locateObject",
+            "captureBoard",
+            "runDrc",
+            "previewPlacement",
+            "applyPlacementCopy",
+            "previewEcoRoute",
+            "applyEcoRouteCopy",
+            "routeCopy",
+            "routeStatus",
+            "saveRouteCopy",
+            "routePathCopy",
+            "routePathsCopy",
+            "cancelRoute"
+          ],
+          "capabilities": {
+            "regionPourState": true
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "CS"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "CS",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "CS",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              },
+              {
+                "key": "2",
+                "layerId": 2,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 31.5,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 15.5,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectRegion",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "bbox": {
+            "left": 899.9999,
+            "right": 900.0001,
+            "bottom": 224.9999,
+            "top": 465.0001
+          },
+          "limit": 50
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "bbox": {
+            "left": 899.9999,
+            "right": 900.0001,
+            "bottom": 224.9999,
+            "top": 465.0001
+          },
+          "items": [
+            {
+              "id": "ie0",
+              "type": "Pour",
+              "net": "GND",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": -0.1,
+                "right": 1000.1,
+                "top": 700.1,
+                "bottom": -0.1
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie1",
+              "type": "Pour",
+              "net": "GND",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": -0.1,
+                "right": 1000.1,
+                "top": 700.1,
+                "bottom": -0.1
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie169",
+              "type": "Line",
+              "net": "CS",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 815,
+                "right": 905,
+                "top": 550,
+                "bottom": 460
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 820,
+                  "y": 545
+                },
+                "end": {
+                  "x": 900,
+                  "y": 465
+                },
+                "widthMil": 10
+              }
+            },
+            {
+              "id": "ie171",
+              "type": "Line",
+              "net": "CS",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 795,
+                "right": 905,
+                "top": 230,
+                "bottom": 120
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 900,
+                  "y": 225
+                },
+                "end": {
+                  "x": 800,
+                  "y": 125
+                },
+                "widthMil": 10
+              }
+            },
+            {
+              "id": "ie240",
+              "type": "Component",
+              "net": "",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 770.51181,
+                "right": 1057.71654,
+                "top": 483.8582650000001,
+                "bottom": 216.14173500000007
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie240ie0",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 900,
+                "right": 900,
+                "top": 350.00000000000006,
+                "bottom": 350.00000000000006
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie240ie12",
+              "type": "Polyline",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 809.8346500000001,
+                "right": 918.1968499999999,
+                "top": 234.88976000000008,
+                "bottom": 228.88976000000008
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie240ie8",
+              "type": "Polyline",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 811.8031500000001,
+                "right": 985.12598,
+                "top": 234.88976000000008,
+                "bottom": 228.88976000000008
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie241",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 900,
+                "right": 900,
+                "top": 350,
+                "bottom": 350
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie242",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 900,
+                "right": 900,
+                "top": 350.00000000000006,
+                "bottom": 350.00000000000006
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie243",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 839.4438127272726,
+                "right": 917.71654,
+                "top": 434.1097612121212,
+                "bottom": 188.89764
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265",
+              "type": "Component",
+              "net": "",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 884.4499499999997,
+                "right": 989.1900599999999,
+                "top": 539.2000200000001,
+                "bottom": 174.40000000000003
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie70",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.9900599999999,
+                "right": 900.1,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie71",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.9900599999999,
+                "right": 900.0999999999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie72",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.9900599999999,
+                "right": 900.0999999999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie73",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.9900599999999,
+                "right": 900.0999999999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie75",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 899.8999999999999,
+                "right": 901.00994,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie76",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 899.8999999999999,
+                "right": 901.00994,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie77",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 899.8999999999999,
+                "right": 901.00994,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie78",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 899.8999999999999,
+                "right": 901.00994,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie68",
+              "type": "Line",
+              "net": "VCC",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 887,
+                "right": 903,
+                "top": 453.00000000000006,
+                "bottom": 342.0000000000001
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 895,
+                  "y": 445.00000000000006
+                },
+                "end": {
+                  "x": 895,
+                  "y": 350.00000000000006
+                },
+                "widthMil": 16
+              }
+            },
+            {
+              "id": "ie69",
+              "type": "Line",
+              "net": "VCC",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 867.3149606299214,
+                "right": 903,
+                "top": 358.00000000000006,
+                "bottom": 322.31496062992136
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 895,
+                  "y": 350.00000000000006
+                },
+                "end": {
+                  "x": 875.3149606299213,
+                  "y": 330.3149606299213
+                },
+                "widthMil": 16
+              }
+            },
+            {
+              "id": "ie71",
+              "type": "Line",
+              "net": "VCC",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 848.5354330708661,
+                "right": 903,
+                "top": 491.4645669291338,
+                "bottom": 437.0000000000001
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 856.535433070866,
+                  "y": 483.46456692913387
+                },
+                "end": {
+                  "x": 895,
+                  "y": 445.00000000000006
+                },
+                "widthMil": 16
+              }
+            }
+          ],
+          "hasMore": false,
+          "total": 23
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "3.3V"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "3.3V",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "3.3V",
+              "references": {
+                "Track": "lowpower",
+                "Via Size": "lowpower",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "lowpower",
+              "ruleKey": "lowpower",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "lowpower"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 12,
+                "defaultMil": 12,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "lowpower",
+              "ruleKey": "lowpower",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "lowpower"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 35,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 19,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "CS_3V"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "CS_3V",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "CS_3V",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              },
+              {
+                "key": "2",
+                "layerId": 2,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 31.5,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 15.5,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "GND"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "GND",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "GND",
+              "references": {
+                "Track": "highpower",
+                "Via Size": "highpower",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "highpower",
+              "ruleKey": "highpower",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "highpower"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 12,
+                "defaultMil": 12,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "highpower",
+              "ruleKey": "highpower",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "highpower"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 35,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 19,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "N$1"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "N$1",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "N$1",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              },
+              {
+                "key": "2",
+                "layerId": 2,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 31.5,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 15.5,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SCK/SCL"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SCK/SCL",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "SCK/SCL",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              },
+              {
+                "key": "2",
+                "layerId": 2,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 31.5,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 15.5,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SCK_3V"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SCK_3V",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "SCK_3V",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              },
+              {
+                "key": "2",
+                "layerId": 2,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 31.5,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 15.5,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SDI/SDA"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SDI/SDA",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "SDI/SDA",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              },
+              {
+                "key": "2",
+                "layerId": 2,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 31.5,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 15.5,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SDI_3V"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SDI_3V",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "SDI_3V",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              },
+              {
+                "key": "2",
+                "layerId": 2,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 31.5,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 15.5,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SDO/ADR"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "SDO/ADR",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "SDO/ADR",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              },
+              {
+                "key": "2",
+                "layerId": 2,
+                "minMil": 8,
+                "defaultMil": 10,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 31.5,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 15.5,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "VCC"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "VCC",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "VCC",
+              "references": {
+                "Track": "highpower",
+                "Via Size": "highpower",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "highpower",
+              "ruleKey": "highpower",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "highpower"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 12,
+                "defaultMil": 12,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "highpower",
+              "ruleKey": "highpower",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "highpower"
+              ]
+            },
+            "outerDiameterMil": 40,
+            "holeDiameterMil": 24,
+            "outerMinMil": 35,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 19,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 8,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 8
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 10,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "diagnoseConnection",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "CS",
+          "layer": 2,
+          "widthMil": 10,
+          "clearanceMil": 8,
+          "limit": 50
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "net": "CS",
+          "ratlineCalculation": "active",
+          "ratline": {
+            "primitiveId": "ratie171ie169",
+            "net": "CS",
+            "startId": "ie171",
+            "endId": "ie169",
+            "start": {
+              "x": 900,
+              "y": 225
+            },
+            "end": {
+              "x": 900,
+              "y": 465
+            },
+            "length": 240,
+            "locked": false
+          },
+          "ratlineTotal": 1,
+          "status": "analyzed",
+          "probe": {
+            "kind": "single-layer-straight-segment",
+            "bbox": {
+              "left": 875,
+              "right": 925,
+              "bottom": 200,
+              "top": 490
+            },
+            "marginMil": 25,
+            "verified": false,
+            "verdict": "no-conflict-in-checked-primitives",
+            "layer": 2,
+            "widthMil": 10,
+            "clearanceMil": 8,
+            "ruleSource": "caller",
+            "checked": 1,
+            "conflicts": [],
+            "unmodeled": [
+              {
+                "id": "ie1",
+                "type": "Pour"
+              }
+            ],
+            "hasMore": true,
+            "nextCursor": "ie265ie134",
+            "pageCount": 50,
+            "total": 388
+          }
+        }
+      },
+      {
+        "method": "inspectRegion",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "bbox": {
+            "left": 887,
+            "right": 913,
+            "bottom": 212,
+            "top": 478
+          },
+          "limit": 50,
+          "includePourState": true
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "bbox": {
+            "left": 887,
+            "right": 913,
+            "bottom": 212,
+            "top": 478
+          },
+          "items": [
+            {
+              "id": "ie0",
+              "type": "Pour",
+              "net": "GND",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": -0.1,
+                "right": 1000.1,
+                "top": 700.1,
+                "bottom": -0.1
+              },
+              "detail": {
+                "kind": "pour",
+                "frameWidthMil": 0.2,
+                "method": "solid",
+                "priority": 1,
+                "preserveSilos": false,
+                "link": {
+                  "state": "no-linked-region"
+                }
+              }
+            },
+            {
+              "id": "ie1",
+              "type": "Pour",
+              "net": "GND",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": -0.1,
+                "right": 1000.1,
+                "top": 700.1,
+                "bottom": -0.1
+              },
+              "detail": {
+                "kind": "pour",
+                "frameWidthMil": 0.2,
+                "method": "solid",
+                "priority": 1,
+                "preserveSilos": false,
+                "link": {
+                  "state": "no-linked-region"
+                }
+              }
+            },
+            {
+              "id": "ie169",
+              "type": "Line",
+              "net": "CS",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 815,
+                "right": 905,
+                "top": 550,
+                "bottom": 460
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 820,
+                  "y": 545
+                },
+                "end": {
+                  "x": 900,
+                  "y": 465
+                },
+                "widthMil": 10
+              }
+            },
+            {
+              "id": "ie171",
+              "type": "Line",
+              "net": "CS",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 795,
+                "right": 905,
+                "top": 230,
+                "bottom": 120
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 900,
+                  "y": 225
+                },
+                "end": {
+                  "x": 800,
+                  "y": 125
+                },
+                "widthMil": 10
+              }
+            },
+            {
+              "id": "ie240",
+              "type": "Component",
+              "net": "",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 770.51181,
+                "right": 1057.71654,
+                "top": 483.8582650000001,
+                "bottom": 216.14173500000007
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie240ie0",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 900,
+                "right": 900,
+                "top": 350.00000000000006,
+                "bottom": 350.00000000000006
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie240ie10",
+              "type": "Polyline",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 811.8031500000001,
+                "right": 985.12598,
+                "top": 475.04724000000004,
+                "bottom": 469.0472400000001
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie240ie12",
+              "type": "Polyline",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 809.8346500000001,
+                "right": 918.1968499999999,
+                "top": 234.88976000000008,
+                "bottom": 228.88976000000008
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie240ie15",
+              "type": "Polyline",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 809.8346500000001,
+                "right": 918.1968499999999,
+                "top": 475.04724000000004,
+                "bottom": 469.0472400000001
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie240ie8",
+              "type": "Polyline",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 811.8031500000001,
+                "right": 985.12598,
+                "top": 234.88976000000008,
+                "bottom": 228.88976000000008
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie241",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 900,
+                "right": 900,
+                "top": 350,
+                "bottom": 350
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie242",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 900,
+                "right": 900,
+                "top": 350.00000000000006,
+                "bottom": 350.00000000000006
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie243",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 839.4438127272726,
+                "right": 917.71654,
+                "top": 434.1097612121212,
+                "bottom": 188.89764
+              },
+              "componentId": "ie240",
+              "designator": "CONN3",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265",
+              "type": "Component",
+              "net": "",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 884.4499499999997,
+                "right": 989.1900599999999,
+                "top": 539.2000200000001,
+                "bottom": 174.40000000000003
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie10",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 886.2599899999999,
+                "right": 887.37005,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie102",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.35005,
+                "right": 906.4599900000001,
+                "top": 231.89995000000008,
+                "bottom": 209.00002000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie103",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599900000001,
+                "top": 261.89995000000005,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie104",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599900000001,
+                "top": 296.49998000000005,
+                "bottom": 276.29998000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie105",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599900000001,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie106",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599900000001,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie107",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599900000001,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie108",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599899999998,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie109",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599899999998,
+                "top": 418.30005000000006,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie11",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 886.2599899999999,
+                "right": 887.37005,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie110",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599899999998,
+                "top": 437.39995,
+                "bottom": 429.00002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie111",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599899999998,
+                "top": 449.20002000000005,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie112",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 905.3500499999998,
+                "right": 906.4599899999998,
+                "top": 493.70002,
+                "bottom": 471.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie115",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999999,
+                "right": 907.37005,
+                "top": 231.89995000000008,
+                "bottom": 210.79998000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie116",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999999,
+                "right": 907.37005,
+                "top": 259.20002000000005,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie117",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999999,
+                "right": 907.37005,
+                "top": 296.49998000000005,
+                "bottom": 278.10005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie118",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999999,
+                "right": 907.37005,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie119",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999999,
+                "right": 907.37005,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie12",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 886.2599899999998,
+                "right": 887.37005,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie120",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999998,
+                "right": 907.37005,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie121",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999998,
+                "right": 907.37005,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie122",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999998,
+                "right": 907.37005,
+                "top": 416.49998000000005,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie123",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999998,
+                "right": 907.37005,
+                "top": 437.39995,
+                "bottom": 430.7999800000001
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie124",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999998,
+                "right": 907.37005,
+                "top": 450.99998000000005,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie125",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 906.2599899999998,
+                "right": 907.37005,
+                "top": 493.70002,
+                "bottom": 470.7999800000001
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie128",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.28,
+                "top": 231.89995000000008,
+                "bottom": 212.60005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie129",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.28,
+                "top": 258.30005000000006,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie13",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 886.2599899999998,
+                "right": 887.37005,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie130",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.28,
+                "top": 296.49998000000005,
+                "bottom": 279.90000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie131",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.28,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie132",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.28,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie133",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.28,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie134",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.2799999999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie135",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.2799999999999,
+                "top": 415.6,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie136",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.2799999999999,
+                "top": 437.39995,
+                "bottom": 432.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie137",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.2799999999999,
+                "top": 451.89995000000005,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            }
+          ],
+          "hasMore": true,
+          "nextCursor": "ie265ie137",
+          "total": 197
+        }
+      },
+      {
+        "method": "inspectRegion",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "bbox": {
+            "left": 887,
+            "right": 913,
+            "bottom": 212,
+            "top": 478
+          },
+          "limit": 50,
+          "cursor": "ie265ie137",
+          "includePourState": true
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "bbox": {
+            "left": 887,
+            "right": 913,
+            "bottom": 212,
+            "top": 478
+          },
+          "items": [
+            {
+              "id": "ie265ie138",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 907.1700499999998,
+                "right": 908.2799999999999,
+                "top": 495.59999999999997,
+                "bottom": 469.90000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie14",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 887.1700499999998,
+                "right": 888.28,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie141",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999999,
+                "right": 909.1900600000001,
+                "top": 231.89995000000008,
+                "bottom": 213.50002000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie142",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999999,
+                "right": 909.1900599999999,
+                "top": 257.39995000000005,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie143",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999999,
+                "right": 909.1900599999999,
+                "top": 296.49998000000005,
+                "bottom": 280.79998
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie144",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999999,
+                "right": 909.1900599999999,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie145",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999999,
+                "right": 909.1900599999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie146",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999998,
+                "right": 909.1900599999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie147",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999998,
+                "right": 909.1900599999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie148",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999998,
+                "right": 909.1900599999999,
+                "top": 414.6,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie149",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999998,
+                "right": 909.1900599999999,
+                "top": 437.39995,
+                "bottom": 433.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie15",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 887.1700499999998,
+                "right": 888.28,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie150",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999998,
+                "right": 909.1900599999999,
+                "top": 452.80004999999994,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie151",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.0799999999998,
+                "right": 909.1900599999999,
+                "top": 496.49998000000005,
+                "bottom": 469.00002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie154",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.1,
+                "top": 231.89995000000008,
+                "bottom": 214.40000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie155",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.1,
+                "top": 256.49998000000005,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie156",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.1,
+                "top": 296.49998000000005,
+                "bottom": 281.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie157",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.1,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie158",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.0999999999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie159",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.0999999999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie16",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 887.1700499999998,
+                "right": 888.28,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie160",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.0999999999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie161",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.0999999999999,
+                "top": 413.70002000000005,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie162",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.0999999999999,
+                "top": 437.39995,
+                "bottom": 435.4000000000001
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie163",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999999,
+                "right": 910.0999999999999,
+                "top": 453.70002,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie164",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 908.9900599999997,
+                "right": 910.0999999999999,
+                "top": 497.39995,
+                "bottom": 468.10005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie167",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.9,
+                "right": 911.00994,
+                "top": 231.89995000000008,
+                "bottom": 215.40000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie168",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.9,
+                "right": 911.00994,
+                "top": 255.60000000000005,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie169",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.9,
+                "right": 911.00994,
+                "top": 296.49998000000005,
+                "bottom": 282.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie17",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 887.1700499999998,
+                "right": 888.2799999999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie170",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.8999999999999,
+                "right": 911.00994,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie171",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.8999999999999,
+                "right": 911.00994,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie172",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.8999999999999,
+                "right": 911.00994,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie173",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.8999999999999,
+                "right": 911.00994,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie174",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.8999999999999,
+                "right": 911.00994,
+                "top": 413.70002000000005,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie175",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.8999999999999,
+                "right": 911.0099399999999,
+                "top": 453.70002,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie176",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 909.8999999999999,
+                "right": 911.0099399999999,
+                "top": 497.39995,
+                "bottom": 467.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie18",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 888.0799999999999,
+                "right": 889.1900599999999,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie180",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.9200000000001,
+                "top": 231.89995000000008,
+                "bottom": 215.40000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie181",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.9200000000001,
+                "top": 254.60000000000008,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie182",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.9200000000001,
+                "top": 272.80005000000006,
+                "bottom": 265.40000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie183",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.92,
+                "top": 296.49998000000005,
+                "bottom": 282.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie184",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.92,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie185",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.92,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie186",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.92,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie187",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.92,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie188",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999999,
+                "right": 911.92,
+                "top": 412.80005000000006,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie189",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999998,
+                "right": 911.92,
+                "top": 428.30005000000006,
+                "bottom": 423.5000200000001
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie19",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 888.0799999999999,
+                "right": 889.1900599999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie190",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999998,
+                "right": 911.92,
+                "top": 454.6,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            }
+          ],
+          "hasMore": true,
+          "nextCursor": "ie265ie190",
+          "total": 197
+        }
+      },
+      {
+        "method": "inspectRegion",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "bbox": {
+            "left": 887,
+            "right": 913,
+            "bottom": 212,
+            "top": 478
+          },
+          "limit": 50,
+          "cursor": "ie265ie190",
+          "includePourState": true
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "bbox": {
+            "left": 887,
+            "right": 913,
+            "bottom": 212,
+            "top": 478
+          },
+          "items": [
+            {
+              "id": "ie265ie191",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 910.8099399999998,
+                "right": 911.92,
+                "top": 498.30004999999994,
+                "bottom": 467.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie195",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.72,
+                "right": 912.82995,
+                "top": 231.89995000000008,
+                "bottom": 216.29998000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie196",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.72,
+                "right": 912.82995,
+                "top": 254.60000000000008,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie197",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.82995,
+                "top": 275.6000000000001,
+                "bottom": 262.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie198",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.82995,
+                "top": 296.49998000000005,
+                "bottom": 283.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie199",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.82995,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie20",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 888.0799999999998,
+                "right": 889.1900599999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie200",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.82995,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie201",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.82995,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie202",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.82995,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie203",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.82995,
+                "top": 412.80005000000006,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie204",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.8299499999998,
+                "top": 431.89995000000005,
+                "bottom": 420.7999800000001
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie205",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.8299499999998,
+                "top": 454.6,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie206",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 911.7199999999998,
+                "right": 912.8299499999998,
+                "top": 478.30005,
+                "bottom": 467.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie21",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 888.0799999999998,
+                "right": 889.1900599999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie211",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.7400100000001,
+                "top": 231.89995000000008,
+                "bottom": 216.29998000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie212",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.7400100000001,
+                "top": 254.60000000000008,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie213",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.7400100000001,
+                "top": 276.49998000000005,
+                "bottom": 261.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie214",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.7400100000001,
+                "top": 296.49998000000005,
+                "bottom": 283.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie215",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.74001,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie216",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.74001,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie217",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.74001,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie218",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.74001,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie219",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999999,
+                "right": 913.74001,
+                "top": 412.80005000000006,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie22",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 888.9900599999999,
+                "right": 890.1,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie220",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999998,
+                "right": 913.74001,
+                "top": 433.70002,
+                "bottom": 419.90000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie221",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999998,
+                "right": 913.74001,
+                "top": 455.6,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie222",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 912.6299499999998,
+                "right": 913.74001,
+                "top": 476.49998000000005,
+                "bottom": 466.29998000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie23",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 888.9900599999999,
+                "right": 890.0999999999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie24",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 888.9900599999999,
+                "right": 890.0999999999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie25",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 888.9900599999999,
+                "right": 890.0999999999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie26",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 889.8999999999999,
+                "right": 891.00994,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie27",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 889.8999999999999,
+                "right": 891.00994,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie28",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 889.8999999999999,
+                "right": 891.00994,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie29",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 889.8999999999999,
+                "right": 891.00994,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie30",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 890.8099399999999,
+                "right": 891.92,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie31",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 890.8099399999999,
+                "right": 891.92,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie32",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 890.8099399999999,
+                "right": 891.92,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie33",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 890.8099399999999,
+                "right": 891.92,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie34",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 891.7199999999998,
+                "right": 892.82995,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie35",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 891.7199999999998,
+                "right": 892.82995,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie36",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 891.7199999999998,
+                "right": 892.82995,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie37",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 891.7199999999998,
+                "right": 892.82995,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie38",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 892.6299499999999,
+                "right": 893.74001,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie39",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 892.6299499999999,
+                "right": 893.74001,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie40",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 892.6299499999999,
+                "right": 893.74001,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie41",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 892.6299499999999,
+                "right": 893.74001,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie42",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 893.5400099999998,
+                "right": 894.64995,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie43",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 893.5400099999998,
+                "right": 894.64995,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie44",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 893.5400099999998,
+                "right": 894.64995,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            }
+          ],
+          "hasMore": true,
+          "nextCursor": "ie265ie44",
+          "total": 197
+        }
+      },
+      {
+        "method": "inspectRegion",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "bbox": {
+            "left": 887,
+            "right": 913,
+            "bottom": 212,
+            "top": 478
+          },
+          "limit": 50,
+          "cursor": "ie265ie44",
+          "includePourState": true
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "bbox": {
+            "left": 887,
+            "right": 913,
+            "bottom": 212,
+            "top": 478
+          },
+          "items": [
+            {
+              "id": "ie265ie45",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 893.5400099999998,
+                "right": 894.64995,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie46",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 894.44995,
+                "right": 895.5500499999999,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie47",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 894.44995,
+                "right": 895.5500499999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie48",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 894.44995,
+                "right": 895.5500499999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie49",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 894.4499499999997,
+                "right": 895.5500499999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie50",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 895.3500499999998,
+                "right": 896.4599900000001,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie51",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 895.3500499999998,
+                "right": 896.4599900000001,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie52",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 895.3500499999998,
+                "right": 896.4599900000001,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie53",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 895.3500499999998,
+                "right": 896.4599899999998,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie55",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 896.2599899999999,
+                "right": 897.37005,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie56",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 896.2599899999999,
+                "right": 897.37005,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie57",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 896.2599899999998,
+                "right": 897.37005,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie58",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 896.2599899999998,
+                "right": 897.37005,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie60",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 897.1700499999998,
+                "right": 898.28,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie61",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 897.1700499999998,
+                "right": 898.28,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie62",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 897.1700499999998,
+                "right": 898.28,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie63",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 897.1700499999998,
+                "right": 898.2799999999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie65",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.0799999999999,
+                "right": 899.1900599999999,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie66",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.0799999999999,
+                "right": 899.1900599999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie67",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.0799999999998,
+                "right": 899.1900599999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie68",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.0799999999998,
+                "right": 899.1900599999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie70",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.9900599999999,
+                "right": 900.1,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie71",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.9900599999999,
+                "right": 900.0999999999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie72",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.9900599999999,
+                "right": 900.0999999999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie73",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 898.9900599999999,
+                "right": 900.0999999999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie75",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 899.8999999999999,
+                "right": 901.00994,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie76",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 899.8999999999999,
+                "right": 901.00994,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie77",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 899.8999999999999,
+                "right": 901.00994,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie78",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 899.8999999999999,
+                "right": 901.00994,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie80",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 900.8099399999999,
+                "right": 901.92,
+                "top": 320.99998,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie81",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 900.8099399999999,
+                "right": 901.92,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie82",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 900.8099399999999,
+                "right": 901.92,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie83",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 900.8099399999999,
+                "right": 901.92,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie89",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.44995,
+                "right": 905.55005,
+                "top": 231.89995000000008,
+                "bottom": 208.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie90",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.44995,
+                "right": 905.55005,
+                "top": 262.80005000000006,
+                "bottom": 238.10005000000004
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie91",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.44995,
+                "right": 905.5500499999999,
+                "top": 296.49998000000005,
+                "bottom": 275.40000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie92",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.44995,
+                "right": 905.5500499999999,
+                "top": 320.99998000000005,
+                "bottom": 302.60005
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie93",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.44995,
+                "right": 905.5500499999999,
+                "top": 345.6,
+                "bottom": 327.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie94",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.44995,
+                "right": 905.5500499999999,
+                "top": 370.09999999999997,
+                "bottom": 351.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie95",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.4499499999997,
+                "right": 905.5500499999999,
+                "top": 394.6,
+                "bottom": 377.19995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie96",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.4499499999997,
+                "right": 905.5500499999999,
+                "top": 419.20002000000005,
+                "bottom": 401.69995000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie97",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.4499499999997,
+                "right": 905.5500499999999,
+                "top": 437.39995,
+                "bottom": 428.1000500000001
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie98",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.4499499999997,
+                "right": 905.5500499999999,
+                "top": 446.49998000000005,
+                "bottom": 443.50002000000006
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie265ie99",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 904.4499499999997,
+                "right": 905.5500499999999,
+                "top": 495.59999999999997,
+                "bottom": 474.40000000000003
+              },
+              "componentId": "ie265",
+              "designator": "U$30",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie68",
+              "type": "Line",
+              "net": "VCC",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 887,
+                "right": 903,
+                "top": 453.00000000000006,
+                "bottom": 342.0000000000001
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 895,
+                  "y": 445.00000000000006
+                },
+                "end": {
+                  "x": 895,
+                  "y": 350.00000000000006
+                },
+                "widthMil": 16
+              }
+            },
+            {
+              "id": "ie69",
+              "type": "Line",
+              "net": "VCC",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 867.3149606299214,
+                "right": 903,
+                "top": 358.00000000000006,
+                "bottom": 322.31496062992136
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 895,
+                  "y": 350.00000000000006
+                },
+                "end": {
+                  "x": 875.3149606299213,
+                  "y": 330.3149606299213
+                },
+                "widthMil": 16
+              }
+            },
+            {
+              "id": "ie71",
+              "type": "Line",
+              "net": "VCC",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 848.5354330708661,
+                "right": 903,
+                "top": 491.4645669291338,
+                "bottom": 437.0000000000001
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 856.535433070866,
+                  "y": 483.46456692913387
+                },
+                "end": {
+                  "x": 895,
+                  "y": 445.00000000000006
+                },
+                "widthMil": 16
+              }
+            }
+          ],
+          "hasMore": false,
+          "total": 197
+        }
+      }
+    ],
+    "nativeRecords": [
+      {
+        "header": {
+          "id": "ie1",
+          "type": "POUR"
+        },
+        "data": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 2,
+          "width": 0.2,
+          "name": "POUR_1",
+          "order": 1,
+          "path": [
+            [
+              0,
+              700,
+              "L",
+              1000,
+              700,
+              1000,
+              0,
+              0,
+              0,
+              0,
+              700
+            ]
+          ],
+          "pourType": {
+            "pourType": "SOLID",
+            "fineness": 10
+          },
+          "keepIsland": false,
+          "locked": false,
+          "zIndex": 1
+        }
+      }
+    ],
+    "primitives": {
+      "observed": [
+        {
+          "id": "ie1",
+          "type": "Pour",
+          "layer": 2,
+          "net": "GND",
+          "widthMil": 0.2,
+          "path": [
+            0,
+            700,
+            "L",
+            1000,
+            700,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            700
+          ],
+          "priority": 1,
+          "fillMethod": "solid",
+          "preserveSilos": false,
+          "linkedRegion": null
+        }
+      ],
+      "pourSpacing": [
+        {
+          "key": "safeClearance",
+          "unit": "mm",
+          "row": 7,
+          "col": 0,
+          "entries": [
+            {
+              "table": "1",
+              "status": 1,
+              "value": 0.2032
+            }
+          ]
+        }
+      ],
+      "pairRules": {
+        "Safe Spacing": [],
+        "Creepage Distance": []
+      },
+      "regions": [],
+      "allPoured": []
+    }
+  },
+  "wallSeconds": 24.44,
+  "board": "bmp280",
+  "trial": 1,
+  "runnerRevision": "aebe62d663a7c88ba9c1a9b49ff9817110a9e761",
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "diagnostic"
+}
