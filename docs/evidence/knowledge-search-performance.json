@@ -1,0 +1,56 @@
+{
+  "fixture": "3,200 synthetic text passages in one scope; 20 exact identifiers and 8 shared topic queries",
+  "database": "in-memory SQLite, hot search only",
+  "baselineSource": "19ab6aa:knowledge/kb.py",
+  "indexedSourceSha256": "985ceb693cd304a480af2314bfc3e777860d25f0feeb75d06622a09d40a38bd2",
+  "priorScan": {
+    "python": "3.13.11",
+    "sqlite": "3.50.4",
+    "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "cards": 3200,
+    "queries": 28,
+    "runsPerQuery": 3,
+    "modes": {
+      "lexical": {
+        "top5Sha256": "688c30b5b9526221c27127411fe645ac9436cb9540cbc14cd51ca78769d940be",
+        "p50Ms": 22.406,
+        "p95Ms": 25.223
+      },
+      "vector": {
+        "top5Sha256": "b728db388112775a8180331c84042b863de96aeb4143ed674a69184e8c14d71d",
+        "p50Ms": 25.966,
+        "p95Ms": 32.58
+      },
+      "hybrid": {
+        "top5Sha256": "a4fe09904d9835e6efc1bf2c1898ec5f7656b481c371a68395b7b341c17b6ef5",
+        "p50Ms": 26.272,
+        "p95Ms": 32.016
+      }
+    }
+  },
+  "indexedSearch": {
+    "python": "3.13.11",
+    "sqlite": "3.50.4",
+    "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "cards": 3200,
+    "queries": 28,
+    "runsPerQuery": 3,
+    "modes": {
+      "lexical": {
+        "top5Sha256": "688c30b5b9526221c27127411fe645ac9436cb9540cbc14cd51ca78769d940be",
+        "p50Ms": 0.362,
+        "p95Ms": 1.971
+      },
+      "vector": {
+        "top5Sha256": "b728db388112775a8180331c84042b863de96aeb4143ed674a69184e8c14d71d",
+        "p50Ms": 0.017,
+        "p95Ms": 0.942
+      },
+      "hybrid": {
+        "top5Sha256": "a4fe09904d9835e6efc1bf2c1898ec5f7656b481c371a68395b7b341c17b6ef5",
+        "p50Ms": 0.38,
+        "p95Ms": 2.168
+      }
+    }
+  }
+}

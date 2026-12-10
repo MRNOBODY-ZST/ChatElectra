@@ -16,7 +16,7 @@ import ddr4_skew
 
 
 DATA_DIR = Path(__file__).resolve().parent
-FORMAT = "chatelectra-kb-3"
+FORMAT = "chatelectra-kb-4"
 SCOPES = {
     "avr-decoupling": "Microchip AN2519 的 AVR 电源引脚对、ADC 模拟供电与 AREF 去耦。",
     "am64x-am243x-ddr4": "TI SPRACU1A 的 AM64x / AM243x DDR4 同一 byte lane 走线审查。",
@@ -122,15 +122,24 @@ def populate_rows(db, rows, digest):
         frequencies.update(weights.keys())
         documents.append((card, title, aliases, summary, weights))
     idf = {term: 1 + math.log((1 + len(rows)) / (1 + df)) for term, df in frequencies.items()}
-    for table in ("metadata", "cards", "passages_fts"):
+    for table in ("metadata", "cards", "passages_fts", "vector_terms_index", "term_idf"):
         db.execute(f"DROP TABLE IF EXISTS {table}")
     db.execute("CREATE TABLE metadata (digest TEXT, idf TEXT)")
     db.execute("CREATE TABLE cards (id TEXT PRIMARY KEY, scope TEXT, data TEXT, vector TEXT)")
+    db.execute("CREATE INDEX cards_by_scope ON cards(scope, id)")
+    db.execute("CREATE TABLE term_idf (term TEXT PRIMARY KEY, weight REAL NOT NULL) WITHOUT ROWID")
+    db.executemany("INSERT INTO term_idf VALUES (?,?)", idf.items())
+    db.execute("""CREATE TABLE vector_terms_index (
+        scope TEXT, term TEXT, card INTEGER, weight REAL NOT NULL,
+        PRIMARY KEY(scope, term, card)) WITHOUT ROWID""")
     db.execute("""CREATE VIRTUAL TABLE passages_fts USING fts5(
         id UNINDEXED, title, aliases, summary, tokenize="unicode61 tokenchars '_'")""")
     for card, title, aliases, summary, weights in documents:
-        db.execute("INSERT INTO cards VALUES(?,?,?,?)", (
-            card["id"], card["scope"], json.dumps(card, ensure_ascii=False), json.dumps(sparse_vector(weights, idf))))
+        vector = sparse_vector(weights, idf)
+        inserted = db.execute("INSERT INTO cards VALUES(?,?,?,?)", (
+            card["id"], card["scope"], json.dumps(card, ensure_ascii=False), json.dumps(vector)))
+        db.executemany("INSERT INTO vector_terms_index VALUES(?,?,?,?)",
+                       ((card["scope"], term, inserted.lastrowid, weight) for term, weight in vector.items()))
         db.execute("INSERT INTO passages_fts VALUES(?,?,?,?)", (
             card["id"], " ".join(title), " ".join(aliases), " ".join(summary)))
     db.execute("INSERT INTO metadata VALUES(?,?)", (digest, json.dumps(idf)))
@@ -178,37 +187,53 @@ def search(db, query, scope="lceda-pro", limit=5, mode="hybrid"):
     return search_index(db,query,scope,limit,mode)
 
 
+def cosine_scores(db, query_terms, scope):
+    counts = Counter(vector_terms(query_terms))
+    indexed = db.execute("SELECT 1 FROM sqlite_master WHERE name='vector_terms_index' AND type='table'").fetchone()
+    if not indexed:
+        # Existing 0.5.0 project libraries remain readable before their next import.
+        idf = json.loads(db.execute("SELECT idf FROM metadata").fetchone()[0])
+        query = sparse_vector(counts, idf)
+        scores = {}
+        for key, packed in db.execute("SELECT id,vector FROM cards WHERE scope=?", (scope,)):
+            document = json.loads(packed)
+            score = sum(weight * document.get(term, 0) for term, weight in query.items())
+            if score:
+                scores[key] = score
+        return scores
+    placeholders = ",".join("?" for _ in counts)
+    idf = dict(db.execute(f"SELECT term,weight FROM term_idf WHERE term IN ({placeholders})", tuple(counts)))
+    scores = Counter()
+    for term, weight in sparse_vector(counts, idf).items():
+        matching = db.execute("""SELECT c.id, v.weight FROM vector_terms_index v
+            JOIN cards c ON c.rowid=v.card WHERE v.scope=? AND v.term=?""", (scope, term))
+        for key, stored_weight in matching:
+            scores[key] += weight * stored_weight
+    return scores
+
+
 def search_index(db, query, scope, limit, mode):
     empty = {"status": "no_evidence", "mode": mode, "scope": scope, "hits": []}
     query_terms = terms(query)
     if not query_terms:
         return empty
-    records = {row[0]: row[1:] for row in db.execute("SELECT id,data,vector FROM cards WHERE scope=?", (scope,))}
-    if not records:
-        return empty
-    idf = json.loads(db.execute("SELECT idf FROM metadata").fetchone()[0])
-    vector = sparse_vector(Counter(vector_terms(query_terms)), idf)
-    if not vector:
-        return empty
-    expression = " OR ".join('"' + t + '"' for t in dict.fromkeys(query_terms))
-    lexical = [row[0] for row in db.execute("""SELECT id FROM passages_fts
-        WHERE passages_fts MATCH ? AND id IN (SELECT id FROM cards WHERE scope=?)
-        ORDER BY bm25(passages_fts,0,3,2,1),id""", (expression, scope))]
-    cosine = {}
-    for key, (_, packed) in records.items():
-        doc = json.loads(packed)
-        similarity = sum(weight * doc.get(term, 0) for term, weight in vector.items())
-        if similarity > 0:
-            cosine[key] = similarity
-    nearest = sorted(cosine, key=lambda key: (-cosine[key], key))
-    rankings = {"lexical": [lexical], "vector": [nearest], "hybrid": [lexical, nearest]}[mode]
+    cosine = cosine_scores(db, query_terms, scope)
+    rankings = []
+    if mode != "vector":
+        expression = " OR ".join('"' + t + '"' for t in dict.fromkeys(query_terms))
+        lexical = db.execute("""SELECT id FROM passages_fts WHERE passages_fts MATCH ?
+            AND id IN (SELECT id FROM cards WHERE scope=?) ORDER BY bm25(passages_fts,0,3,2,1),id""",
+            (expression, scope))
+        rankings.append([key for (key,) in lexical])
+    if mode != "lexical":
+        rankings.append(sorted(cosine, key=lambda key: (-cosine[key], key)))
     scores = Counter()
     for ranking in rankings:
         for rank, key in enumerate(ranking, 1):
             scores[key] += 1 / (60 + rank)
     hits = []
     for key in sorted(scores, key=lambda key: (-scores[key], key))[:limit]:
-        card = json.loads(records[key][0])
+        card = show_index(db, key)
         hits.append({**card, "score": round(scores[key], 6), "cosine": round(cosine.get(key, 0), 5)})
     return {**empty, "status": "found" if hits else "no_evidence", "hits": hits}
 

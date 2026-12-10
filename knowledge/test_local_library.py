@@ -105,3 +105,18 @@ class ImportedNotes(unittest.TestCase):
             self.assertEqual(
                 unrelated.execute("SELECT example FROM cards").fetchall(), [("keep",)]
             )
+
+    def test_rank_and_citations_match_existing_project_libraries(self):
+        from contextlib import closing
+
+        self.add()
+        self.file.write_text("# J4 装配约束\n插座缺口朝西。\n", encoding="utf8")
+        local_library.import_file(self.file, self.scope, "alternate", "另一份装配指引")
+        modes = ("lexical", "vector", "hybrid")
+        expected = [kb.search(self.db, "装配缺口", self.scope, mode=mode) for mode in modes]
+        with closing(sqlite3.connect(local_library.library_path())) as notes, notes:
+            notes.execute("DROP TABLE vector_terms_index")
+            notes.execute("DROP TABLE term_idf")
+        previous = [kb.search(self.db, "装配缺口", self.scope, mode=mode) for mode in modes]
+        self.assertEqual(expected, previous)
+        self.assertEqual(len(previous[0]["hits"]), 2)
