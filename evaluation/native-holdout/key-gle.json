@@ -1,0 +1,21 @@
+{
+  "id": "key-gle",
+  "repository": "vdbxio/key-gle",
+  "revision": "a84da78465f0fc2ee06b5334a71222cd4f0e09b6",
+  "author": "@clomads / vdbx.io",
+  "hardwareLicense": "CC-BY-SA-4.0",
+  "files": [
+    {"path": "hardware/ProDoc_Key Gle_2026-07-29.epro", "sha256": "e0ffee9159ad8fa213180fd1210adef12cdc40c676909b595b859bbcaba644ce"},
+    {"path": "LICENSE", "sha256": "983a99abf6732d2fe715caedc4d4decee480c3ce4aa6873c92217d2d01339521"},
+    {"path": "NOTICE.md", "sha256": "11187ae7afb8a00f74487c62a39a8af05c968ab22408481e073e0cdefc904594"},
+    {"path": "hardware/README.md", "sha256": "2f9dfc7efa412138cc90925b44290d0f538a9b4529e92c277850c3d8331c3dad"}
+  ],
+  "packageBytes": 184923,
+  "board": "Key Gle",
+  "documents": {
+    "project.json": "d6f8b79d9bb70280575c450d8c63373e7ede592f6189320eee25619dd55fe24c",
+    "PCB/b1a12ccb16cd4299832d2f7785461795.epcb": "a1e69c3d2dbfc83e8ba62cd58ee8796ff30b1425e444ac568de3ee297549fcfb",
+    "SHEET/3d76f23d83d04c048bddee9c2be78cc7/1.esch": "d061ebd7d19cd8ed299862d7070cb3f885c0d2d8b3d7c10ec4cbe2a00e461d54"
+  },
+  "lowSpeedNetsForFutureMask": ["KEY1", "KEY2", "KEY3"]
+}
