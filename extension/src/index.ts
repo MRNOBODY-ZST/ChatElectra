@@ -2,6 +2,7 @@ import manifest from '../extension.json';
 import { BoardAccessError } from './board-context';
 import { createBoardWriteGate } from './board-copy';
 import { captureBoard } from './capture';
+import { createEcoRouteWriter } from './eco-route';
 import { createHost } from './host';
 import { inspectNet } from './net';
 import { inspectNetRules } from './net-rules';
@@ -62,6 +63,7 @@ export function registerBridge(api: EDA) {
   const host = createHost(api);
   const gate = createBoardWriteGate();
   const { routePathCopy, routePathsCopy } = createPathWriter(api, gate);
+  const eco = createEcoRouteWriter(api, gate);
   const placement = createPlacement(api, gate);
   const routing = createRouting(api, gate);
   const names: string[] = [];
@@ -140,6 +142,12 @@ export function registerBridge(api: EDA) {
     register('applyPlacementCopy', '将仍匹配源板的布局预览应用到独立 PCB 副本，核验位姿与保护记录并保存副本。',
       [board, ['previewId', 'string', 'previewPlacement 返回的预览 ID', true], ['requestId', 'string', '重试时复用的幂等键', true]],
       '__CLI__.args', placement.applyPlacementCopy);
+    register('previewEcoRoute', '预览 1–8 个普通双端网的旧直线置换。核对精确删除清单、焊盘中心和层，并绑定工程基线。',
+      [board,['paths','object[]','各项为 {net,layer,widthMil,points:[{x,y}],removeIds:[旧直线的 ID,...]}',true]],
+      '__CLI__.args', eco.previewEcoRoute);
+    register('applyEcoRouteCopy', '按已核对的预览，在独立副本上替换明示铜线。逐段回验并保存。',
+      [board,['previewId','string','previewEcoRoute 返回的预览标识',true],['requestId','string','同一意图重试时复用',true]],
+      '__CLI__.args', eco.applyEcoRouteCopy);
     register('routeCopy', '在工程内新增 PCB 副本，并在副本路由指定网络。相同 requestId 可查询或重取结果。',
       [board, ['nets', 'string[]', '非空、无重复的目标网络', true], ['requestId', 'string', '由调用者生成并保留的幂等键', true],
         ['layers', 'number[]', '可用且未锁定的信号层 ID'], ['cornerDegrees', 'number', '45 或 90'],
