@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "scope": "six independent hardware projects, one local repair per frozen board",
+  "holdoutPolicy": "Never use these boards to tune the shipping planner. Any algorithm revision creates a new evaluation series.",
+  "task": "Reconstruct one masked straight copper segment on the named net, on its original layer. Choose the longest non-curved segment whose endpoints each coincide with at least one other unchanged same-layer trace endpoint on that net. Ties use lexical endpoint coordinates. The source copper is ground truth for held-out verification and must be removed from the input presented to any solver.",
+  "qualityGate": [
+    "target endpoints connected on reopened native board",
+    "no new complete-DRC violations",
+    "unmodified copper, pads, stackup and rules outside allowed segment mask",
+    "native board and evidence fidelity verified before R0/R1/R2"
+  ],
+  "budget": {
+    "maxWallSecondsPerRun": 120,
+    "repetitions": 3,
+    "maxCandidates": 2,
+    "maxReplans": 1,
+    "modes": [
+      "R0-native",
+      "R1-deterministic",
+      "R2-harness"
+    ]
+  },
+  "boards": [
+    {
+      "id": "qwiic-twist",
+      "family": "rotary-encoder",
+      "repository": "sparkfun/Qwiic_Twist",
+      "revision": "f9bbde3fad9b549a7cbdb31b192a003f8ffae182",
+      "path": "Hardware/Qwiic Twist.brd",
+      "sourceSha256": "dfed45e9931decad58f1f23342074318c8881930a878545e39d298638c7c0551",
+      "license": "CC-BY-SA-4.0",
+      "licensePath": "License.md",
+      "licenseSha256": "6532771f09b24eadc3e75b9c2ecb035c38ebea295542833e892fab9018c678da",
+      "copperLayers": 2,
+      "targetNet": "ENCODER_A"
+    },
+    {
+      "id": "mosfet-translator",
+      "family": "bidirectional-level-translator",
+      "repository": "sparkfun/Logic_Level_Converter",
+      "revision": "ce154384212c1d125b75f1a50f894a8895a1d81e",
+      "path": "Hardware/Logic_Level_Converter.brd",
+      "sourceSha256": "b1f1860007a36ad4af9e40fb265c877ca4c937b895a24771db955d1c337a6eb1",
+      "license": "CC-BY-SA-3.0",
+      "licensePath": "README.md",
+      "licenseSha256": "33fa96221dcf2e575f6e1a0a50ba3b3518dabd0c1ca1a3d4026157d1857db941",
+      "copperLayers": 2,
+      "targetNet": "TX_LV"
+    },
+    {
+      "id": "bmp280",
+      "family": "pressure-sensor",
+      "repository": "adafruit/Adafruit-BMP280-Breakout-PCB",
+      "revision": "1ba329baf692f9e681e0deb891c98ce6579a5c26",
+      "path": "Adafruit BMP280 STEMMA QT.brd",
+      "sourceSha256": "298fc9dc2b29183778cda4863d27a83792e84cfe282ea07e38645042f2c15427",
+      "license": "CC-BY-SA-3.0",
+      "licensePath": "license.txt",
+      "licenseSha256": "1f63e1f4676a433423b2c2ff1ccd9e80093f341f10b81f0ac0106342bc7bbe89",
+      "copperLayers": 2,
+      "targetNet": "CS"
+    },
+    {
+      "id": "si5351",
+      "family": "clock-generator",
+      "repository": "adafruit/Adafruit-Si5351A-Clock-Generator-Breakout-PCB",
+      "revision": "14a50ca2041bbcccc6a2b1378cb72424603f5d20",
+      "path": "Adafruit Si5351A.brd",
+      "sourceSha256": "c624d6518c8b3818b3aa2e5ef5e106ff63ac8e2b2d7a13e3a0c6091a2edbda2f",
+      "license": "CC-BY-SA-3.0",
+      "licensePath": "license.txt",
+      "licenseSha256": "1f63e1f4676a433423b2c2ff1ccd9e80093f341f10b81f0ac0106342bc7bbe89",
+      "copperLayers": 2,
+      "targetNet": "SDA_5V"
+    },
+    {
+      "id": "tinyfpga-bx",
+      "family": "ice40-programmable-logic",
+      "repository": "tinyfpga/TinyFPGA-BX",
+      "revision": "27c97a36958cb65ee7529a5410650d07b9a1a3d2",
+      "path": "board/TinyFPGA-BX.kicad_pcb",
+      "sourceSha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+      "license": "CERN-OHL-1.2",
+      "licensePath": "LICENSE",
+      "licenseSha256": "c6c72291118aa040922faac5af99f1485bb1d725201082d76eee18c1f8ca4511",
+      "copperLayers": 4,
+      "targetNet": "LED"
+    },
+    {
+      "id": "esp32-poe",
+      "family": "ethernet-poe",
+      "repository": "OLIMEX/ESP32-POE",
+      "revision": "deb38a377d50eadb04ddc7118a17a5ae58b1ee53",
+      "path": "HARDWARE/ESP32-PoE-hardware-revision-D/ESP32-PoE_Rev_D.kicad_pcb",
+      "sourceSha256": "d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6",
+      "license": "Apache-2.0",
+      "licensePath": "LICENSE",
+      "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "copperLayers": 2,
+      "targetNet": "/ESP_EN"
+    }
+  ]
+}

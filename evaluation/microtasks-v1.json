@@ -1,0 +1,578 @@
+{
+  "version": 1,
+  "units": "mil",
+  "split": "frozen-synthetic-regression",
+  "budget": {
+    "gridMil": 5,
+    "maxStatesPerOrder": 12000,
+    "widthMil": 4,
+    "clearanceMil": 3,
+    "bounds": [
+      0,
+      0,
+      220,
+      140
+    ]
+  },
+  "cases": [
+    {
+      "id": "escape.clear",
+      "category": "escape",
+      "input": {
+        "nets": [
+          [
+            20,
+            60,
+            180,
+            60
+          ]
+        ],
+        "boxes": []
+      },
+      "expectedCompleted": [
+        1
+      ]
+    },
+    {
+      "id": "escape.off-grid",
+      "category": "escape",
+      "input": {
+        "nets": [
+          [
+            21.5,
+            37.25,
+            159.75,
+            92.125
+          ]
+        ],
+        "boxes": []
+      },
+      "expectedCompleted": [
+        1
+      ]
+    },
+    {
+      "id": "escape.pad-under-guard",
+      "category": "escape",
+      "input": {
+        "nets": [
+          [
+            21,
+            60,
+            190,
+            60
+          ]
+        ],
+        "boxes": [
+          [
+            18,
+            58,
+            22,
+            62
+          ]
+        ]
+      },
+      "expectedCompleted": [
+        0
+      ],
+      "assertion": "endpoint-obstructed"
+    },
+    {
+      "id": "escape.window-edge",
+      "category": "escape",
+      "input": {
+        "nets": [
+          [
+            1,
+            45,
+            180,
+            45
+          ]
+        ],
+        "boxes": []
+      },
+      "expectedCompleted": [
+        0
+      ],
+      "assertion": "endpoint-outside-writable-area"
+    },
+    {
+      "id": "detour.lower-wall",
+      "category": "detour",
+      "input": {
+        "nets": [
+          [
+            15,
+            45,
+            200,
+            45
+          ]
+        ],
+        "boxes": [
+          [
+            83,
+            0,
+            92,
+            79
+          ]
+        ]
+      },
+      "expectedCompleted": [
+        1
+      ]
+    },
+    {
+      "id": "detour.upper-wall",
+      "category": "detour",
+      "input": {
+        "nets": [
+          [
+            17,
+            99,
+            195,
+            96
+          ]
+        ],
+        "boxes": [
+          [
+            102,
+            66,
+            106,
+            140
+          ]
+        ]
+      },
+      "expectedCompleted": [
+        1
+      ]
+    },
+    {
+      "id": "detour.two-islands",
+      "category": "detour",
+      "input": {
+        "nets": [
+          [
+            17,
+            65,
+            197,
+            66
+          ]
+        ],
+        "boxes": [
+          [
+            68,
+            35,
+            79,
+            82
+          ],
+          [
+            132,
+            67,
+            146,
+            108
+          ]
+        ]
+      },
+      "expectedCompleted": [
+        1
+      ]
+    },
+    {
+      "id": "detour.wall-seals",
+      "category": "detour",
+      "input": {
+        "nets": [
+          [
+            25,
+            55,
+            195,
+            112
+          ]
+        ],
+        "boxes": [
+          [
+            91,
+            0,
+            101,
+            140
+          ]
+        ]
+      },
+      "expectedCompleted": [
+        0
+      ],
+      "assertion": "obstacle-spans-writable-area"
+    },
+    {
+      "id": "congestion.independent-pair",
+      "category": "congestion",
+      "input": {
+        "nets": [
+          [
+            25,
+            30,
+            190,
+            30
+          ],
+          [
+            20,
+            101,
+            200,
+            101
+          ]
+        ],
+        "boxes": []
+      },
+      "expectedCompleted": [
+        2
+      ]
+    },
+    {
+      "id": "congestion.parallel-triple",
+      "category": "congestion",
+      "input": {
+        "nets": [
+          [
+            20,
+            25,
+            195,
+            25
+          ],
+          [
+            20,
+            70,
+            195,
+            70
+          ],
+          [
+            20,
+            112,
+            195,
+            112
+          ]
+        ],
+        "boxes": [
+          [
+            93,
+            45,
+            101,
+            52
+          ]
+        ]
+      },
+      "expectedCompleted": [
+        3
+      ]
+    },
+    {
+      "id": "congestion.shared-pins-too-close",
+      "category": "congestion",
+      "input": {
+        "nets": [
+          [
+            21,
+            60,
+            192,
+            60
+          ],
+          [
+            21,
+            63,
+            192,
+            63
+          ]
+        ],
+        "boxes": []
+      },
+      "expectedCompleted": [
+        1
+      ]
+    },
+    {
+      "id": "congestion.one-net-cut",
+      "category": "congestion",
+      "input": {
+        "nets": [
+          [
+            20,
+            28,
+            65,
+            28
+          ],
+          [
+            32,
+            85,
+            190,
+            85
+          ]
+        ],
+        "boxes": [
+          [
+            99,
+            0,
+            103,
+            140
+          ]
+        ]
+      },
+      "expectedCompleted": [
+        1
+      ]
+    },
+    {
+      "id": "rework.pad-relocation",
+      "category": "rework",
+      "input": {
+        "nets": [
+          [
+            20,
+            25,
+            190,
+            25
+          ]
+        ],
+        "boxes": [],
+        "after": {
+          "nets": [
+            [
+              20,
+              25,
+              165,
+              90
+            ]
+          ],
+          "boxes": []
+        }
+      },
+      "expectedCompleted": [
+        1,
+        1
+      ],
+      "assertion": "length-changes"
+    },
+    {
+      "id": "rework.guard-added",
+      "category": "rework",
+      "input": {
+        "nets": [
+          [
+            24,
+            40,
+            188,
+            90
+          ]
+        ],
+        "boxes": [],
+        "after": {
+          "nets": [
+            [
+              24,
+              40,
+              188,
+              90
+            ]
+          ],
+          "boxes": [
+            [
+              98,
+              0,
+              103,
+              140
+            ]
+          ]
+        }
+      },
+      "expectedCompleted": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "rework.window-enlarged",
+      "category": "rework",
+      "input": {
+        "nets": [
+          [
+            25,
+            60,
+            188,
+            60
+          ]
+        ],
+        "bounds": [
+          10,
+          45,
+          205,
+          75
+        ],
+        "boxes": [
+          [
+            102,
+            35,
+            107,
+            85
+          ]
+        ],
+        "after": {
+          "nets": [
+            [
+              25,
+              60,
+              188,
+              60
+            ]
+          ],
+          "boxes": [
+            [
+              102,
+              35,
+              107,
+              85
+            ]
+          ]
+        }
+      },
+      "expectedCompleted": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "rework.wider-track",
+      "category": "rework",
+      "input": {
+        "nets": [
+          [
+            30,
+            48,
+            190,
+            48
+          ]
+        ],
+        "boxes": [
+          [
+            26,
+            56,
+            32,
+            66
+          ]
+        ],
+        "after": {
+          "nets": [
+            [
+              30,
+              48,
+              190,
+              48
+            ]
+          ],
+          "boxes": [
+            [
+              26,
+              56,
+              32,
+              66
+            ]
+          ],
+          "widthMil": 12
+        }
+      },
+      "expectedCompleted": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "stop.coincident",
+      "category": "correct-stop",
+      "input": {
+        "nets": [
+          [
+            44,
+            66,
+            44,
+            66
+          ]
+        ],
+        "boxes": []
+      },
+      "expectedCompleted": [
+        0
+      ],
+      "assertion": "coincident-endpoints"
+    },
+    {
+      "id": "stop.negative-clearance",
+      "category": "correct-stop",
+      "input": {
+        "nets": [
+          [
+            20,
+            42,
+            195,
+            42
+          ]
+        ],
+        "boxes": [],
+        "clearanceMil": -1
+      },
+      "expectedCompleted": [
+        0
+      ],
+      "assertion": "invalid-geometry"
+    },
+    {
+      "id": "stop.one-state",
+      "category": "correct-stop",
+      "input": {
+        "nets": [
+          [
+            15,
+            45,
+            200,
+            45
+          ]
+        ],
+        "boxes": [
+          [
+            83,
+            0,
+            92,
+            79
+          ]
+        ],
+        "maxStates": 1
+      },
+      "expectedCompleted": [
+        0
+      ],
+      "assertion": "state-budget-exhausted"
+    },
+    {
+      "id": "stop.full-width-cut",
+      "category": "correct-stop",
+      "input": {
+        "nets": [
+          [
+            37,
+            22,
+            169,
+            105
+          ]
+        ],
+        "boxes": [
+          [
+            0,
+            50,
+            220,
+            58
+          ]
+        ]
+      },
+      "expectedCompleted": [
+        0
+      ],
+      "assertion": "obstacle-spans-writable-area"
+    }
+  ]
+}
