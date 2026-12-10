@@ -19,6 +19,11 @@ export async function runModel(dir,observation,harness='codex') {
     throw new Error(timeout ? 'model-timeout' : 'model-process-failed: '+(error.stderr || 'no diagnostic').trim().split(/\r?\n/).at(-1).slice(0,300));
   }
   const model=JSON.parse(stdout);
+  if (model.rejected) {
+    const error=new Error(model.reason);
+    error.evidence=model;
+    throw error;
+  }
   const decision=model.answer;
   assert.equal(decision.action,'stop-and-restore');
   assert.equal(decision.boardId,observation.boardId);

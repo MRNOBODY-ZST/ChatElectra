@@ -61,9 +61,13 @@ async function evaluate(directory, harness) {
           ...(harness==='claude' ? {session,guard:f.guard} : {}),
           searched:{layer:1,status:attempt.status,reason:attempt.reason},
           observations:{rectangle:certificate.rectangle,terminals:certificate.terminals,witnesses:certificate.witnesses,
-            layerChanges:certificate.transitionModel}},harness);
+            layerChanges:certificate.transitionModel,...(harness==='claude' ? {
+              padsMil:padRecords.map(({center,radius,layer})=>({center,radius,layer})),
+              guardsMil:before.lines.filter(l=>l.net===f.guard).map(({layer,a,b,width,locked})=>({layer,a,b,width,locked}))
+            } : {})}},harness);
       } catch (error) {
-        modelFailure={harness,reason:error.message,milliseconds:Math.round(performance.now()-started)};
+        modelFailure={harness,reason:error.message,milliseconds:Math.round(performance.now()-started),
+          ...(error.evidence ? {evidence:error.evidence} : {})};
       }
     }
     const after = await snapshot(native,copy,f.target);

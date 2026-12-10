@@ -17,6 +17,12 @@ def sample():
     obs = {"session": "isolated-session", "boardId": board, "net": "KEY_IN", "guard": "GUARD",
            "layers": record["layers"], "observations": {**proof, "layerChanges": proof["transitionModel"]},
            "searched": record["search"]}
+    fixture = json.loads((Path(__file__).resolve().parents[1] / "tests/cases/blocked-channel/board.json").read_bytes())
+    obs["observations"]["padsMil"] = [{"center":[p["x"],p["y"]],"radius":p["diameter"]/2,"layer":fixture["padLayer"]}
+                                     for p in fixture["pads"]]
+    corners = fixture["corners"]
+    obs["observations"]["guardsMil"] = [{"layer":layer,"a":a,"b":corners[(i+1)%4],"width":fixture["guardWidth"],"locked":True}
+                                        for layer in fixture["allowedCopperLayers"] for i,a in enumerate(corners)]
     pads = [p["id"] for p in proof["terminals"]]
     guard_lines = [{"type": "Line", "locked": True, "net": "GUARD", "layerId": w["layer"], "primitiveId": i}
                    for w in proof["witnesses"] for i in w["blockerIds"]]
@@ -92,6 +98,8 @@ class BarrierClaude(unittest.TestCase):
             self.assertIn(barrier.CLAUDE_TOOL, args)
             self.assertLessEqual(kwargs["timeout"], 145)
             self.assertNotIn(obs["observations"]["witnesses"][0]["blockerIds"][0], kwargs["input"])
+            self.assertIn("guardTracksMil", kwargs["input"])
+            self.assertIn("padsMil", kwargs["input"])
             cfg = json.loads(Path(args[args.index("--mcp-config") + 1]).read_bytes())
             self.assertEqual(set(cfg["mcpServers"]), {barrier.SERVER})
             raise subprocess.TimeoutExpired(args[0], kwargs["timeout"])

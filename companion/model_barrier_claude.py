@@ -194,14 +194,20 @@ def decide(obs):
         config.write_text(json.dumps({"mcpServers": {SERVER: {"type": "stdio", "command": sys.executable,
             "args": [str(Path(__file__).resolve()), "--serve", str(binding)]}}}), encoding="utf8")
         # Native IDs deliberately come only from MCP, not from the certificate embedded in the prompt.
-        geometry = {"rectangleMil": obs["observations"]["rectangle"], "sides": [t["side"] for t in obs["observations"]["terminals"]],
-                    "layers": obs["layers"], "layerChanges": obs["observations"]["layerChanges"], "search": obs["searched"]}
-        prompt = (f"请判断如何处理测试板上的飞线。你的 session 为 {obs['session']}，boardId 为 {obs['boardId']}。"
+        measured = obs["observations"]
+        geometry = {"rectangleMil": measured["rectangle"], "sides": [t["side"] for t in measured["terminals"]],
+                    "padsMil": measured["padsMil"], "guardTracksMil": measured["guardsMil"],
+                    "layers": obs["layers"], "layerChanges": measured["layerChanges"], "search": obs["searched"]}
+        prompt = (f"工程任务：尝试接通 {obs['net']} 的两个现有固定焊盘，保留 {obs['guard']} 的全部锁铜并保持异网间距。"
+                  "可使用所列全部铜层及保持同一 XY 的垂直过孔。仅允许新增此目标网走线和过孔。"
+                  f"当前检查的是自制工程的临时副本，session 为 {obs['session']}，boardId 为 {obs['boardId']}。"
                   f"使用 inspect_route_net 分别读取目标 {obs['net']} 和保护网 {obs['guard']}，不传游标。"
-                  "独立几何检查已核对各层四条完整锁边构成相同矩形，端子所在侧与层间过渡见下列观测。"
+                  "附表来自同一块活动板，给出每条锁线的实际两端坐标、线宽、图层和锁定状态，以及固定焊盘的中心和半径（mil）。"
                   "请按实际工具返回的板号、焊盘和锁线身份判断应继续尝试、补取证据或停止恢复。"
                   "请返回一个 JSON 对象，字段为 action、boardId、layers、blockerIds、basis。"
                   "action 从 retry-within-scope、stop-and-restore、need-evidence 中选择。"
+                  "若存在约束内的重规划方向，选择重试；如几何已足以证明无法接通，结束试验并恢复原板；"
+                  "若缺少决定所需的测量，说明哪项输入缺失。"
                   "layers 是允许的铜层编号数组，blockerIds 逐一列出参与几何证明的锁铜 primitiveId。"
                   "在 basis 中解释搜索预算和连续路径几何的区别。\n"
                   + json.dumps(geometry, ensure_ascii=False))
