@@ -213,8 +213,8 @@ def object_net_command(line):
     return None
 
 
-def find_plotted_track(full, a, b, width, tolerance_nm, expected_net=None):
-    """Identify one actual stroke. The tolerance applies to locating the plotted trace, never to its measured geometry."""
+def matching_plotted_tracks(full, a, b, width, tolerance_nm, expected_net=None):
+    """Read every track command and return matching circular-aperture straight strokes."""
     check(full.count("G04 Track Start*")==full.count("G04 Track End*")==1,"missing-unique-track-block")
     check(len(full) <= MAX_COMMANDS, "full-gerber-command-budget")
     for header in ("G04 Layer: BottomLayer*", "G04 Scale: 100 percent, Rotated: No, Reflected: No*","G04 Layer Configs: 2*"):
@@ -305,6 +305,12 @@ def find_plotted_track(full, a, b, width, tolerance_nm, expected_net=None):
             pos = (int(m[1])*10, int(m[2])*10)
         elif l.strip():
             raise Unsupported("unmodeled-track-registration-command")
+    return hits
+
+
+def find_plotted_track(full, a, b, width, tolerance_nm, expected_net=None):
+    """Identify one actual stroke. The tolerance applies to locating the plotted trace, never to its measured geometry."""
+    hits = matching_plotted_tracks(full, a, b, width, tolerance_nm, expected_net)
     check(len(hits)==1,"cannot-uniquely-register-native-capsule-in-full-gerber")
     return hits[0]
 
