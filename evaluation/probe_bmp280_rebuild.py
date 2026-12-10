@@ -1,18 +1,16 @@
 """Compare original-rebuild and masked-ratline-repair-rebuild on independent native project copies."""
 import argparse
-import base64
-from io import BytesIO
 import json
 import os
 from pathlib import Path
 import subprocess
 import tempfile
-from zipfile import ZipFile
 
 from holdout import ROOT, MANIFEST, digest, get_board, inspect_eagle
 from import_live import hidden, import_project
 from probe_poured import copy_native_project, directory_digest
 from run_native import eagle_import_rules
+from capture_pour_clearance import write_copper_capture
 
 
 FRESH_FIELDS = ("boardId", "allRatlines", "byNet", "pours", "pouredInventory", "ruleSha256",
@@ -40,28 +38,8 @@ def launch(work, project, config):
 
 
 def save_capture(directory, capture, report):
-    plots = capture.pop("plots")
-    metadata = {}
-    for plot in plots:
-        archive = base64.b64decode(plot["archiveBase64"], validate=True)
-        with ZipFile(BytesIO(archive)) as zipped:
-            gbl = [i for i in zipped.infolist() if i.filename.lower().endswith(".gbl")]
-            if len(gbl) != 1:
-                raise ValueError("Expected one bottom copper Gerber in the exported archive")
-            data = zipped.read(gbl[0])
-            entry = gbl[0].filename
-        name = plot["name"] + ".gbl"
-        with (directory / name).open("xb") as out:
-            out.write(data)
-        metadata[name] = {"options":plot["options"], "archiveMember":entry, "archiveSha256":digest(archive),
-                          "bytes":len(data), "sha256":digest(data)}
-    if set(metadata) != {"bottom-full.gbl", "bottom-copperfilled.gbl"}:
-        raise ValueError("Both bottom-layer exports are required")
-    capture.update(board=report["board"], maskedSha256=report["maskedSha256"], runnerRevision=report["runnerRevision"],
-                   bridge=report["arms"]["masked"]["control"]["bridge"], unit="mil", gerber=metadata)
-    with (directory / "native.json").open("x", encoding="utf8", newline="\n") as out:
-        json.dump(capture, out, ensure_ascii=False, separators=(",", ":"))
-        out.write("\n")
+    write_copper_capture(directory, capture, board=report["board"], maskedSha256=report["maskedSha256"],
+                         runnerRevision=report["runnerRevision"], bridge=report["arms"]["masked"]["control"]["bridge"], unit="mil")
 
 
 def experiment(work, board, cache, report, capture_dir=None):

@@ -1,9 +1,7 @@
-import { createHash } from 'node:crypto';
 import { newlyIntroduced, focus } from '../extension/scripts/routing-benchmark.mjs';
+import { auditFillInventory, fillMultiset, normalizedRecordSha256, sha, stable } from './copper-inventory.mjs';
+export { auditFillInventory, copperInventorySha256, normalizedRecordSha256 } from './copper-inventory.mjs';
 
-const stable = object => JSON.stringify(object, (_, value) => value && typeof value === 'object' && !Array.isArray(value)
-  ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value);
-const sha = object => createHash('sha256').update(stable(object)).digest('hex');
 const guard = "if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==__CLI__.args.id) throw Error('control PCB mismatch');\n";
 
 export function recordDiff(before, after, allowed) {
@@ -24,43 +22,6 @@ export function recordDiff(before, after, allowed) {
     (category[type] ??= []).push(id);
   }
   return {outsideTargetLine:categories, allowedRecords};
-}
-
-function fillMultiset(region) {
-  if (!region.id || !region.parent || !Number.isInteger(region.layer) || !Array.isArray(region.fills)) {
-    throw Error('Unattributed or incomplete Poured region: ' + region.id);
-  }
-  return region.fills.map(f => {
-    if (typeof f.id !== 'string' || !f.id || typeof f.fill !== 'boolean' || !Number.isFinite(f.width) || f.width < 0 ||
-        !Array.isArray(f.paths) || !f.paths.length || !f.paths.every(path => Array.isArray(path) && path.length &&
-          path.every(token => typeof token === 'string' || Number.isFinite(token)))) throw Error('Incomplete Poured subregion: ' + region.id);
-    // Preserve path vertices, winding, duplicate subpaths and fill membership.
-    // Only sibling ordering is immaterial for this SDK inventory comparison.
-    return stable([f.id, f.fill, f.width, f.paths.map(stable).sort()]);
-  }).sort();
-}
-
-export function auditFillInventory(frames, allRegions) {
-  const key = r => stable([r.id, r.parent, r.layer]);
-  const unmatched = new Map();
-  for (const region of allRegions) {
-    const k = key(region);
-    if (unmatched.has(k)) throw Error('Duplicate global Poured identity: ' + k);
-    unmatched.set(k, fillMultiset(region));
-  }
-  const seenFrames = new Set();
-  for (const frame of frames) {
-    if (!frame.id || seenFrames.has(frame.id)) throw Error('Missing or duplicate Pour frame ID: ' + frame.id);
-    seenFrames.add(frame.id);
-    const r = frame.linked;
-    if (!r) continue;
-    const k = key(r);
-    if (r.parent !== frame.id || r.layer !== frame.layer || !unmatched.has(k)) throw Error('Unmatched linked Poured region: ' + k);
-    const linked = fillMultiset(r), global = unmatched.get(k);
-    if (linked.length !== global.length || linked.some((v, i) => v !== global[i])) throw Error('Poured fill multiset differs: ' + k);
-    unmatched.delete(k);
-  }
-  if (unmatched.size) throw Error('Orphan global Poured region: ' + unmatched.keys().next().value);
 }
 
 async function inventory(native, id) {
@@ -108,7 +69,7 @@ async function inventory(native, id) {
 
 export async function stage(native, id, observation) {
   return {...await inventory(native,id), targetRatlines:observation.rats, drc:observation.drc.map(JSON.parse),
-    normalizedRecordCount:observation.records.size, normalizedRecordSha256:sha([...observation.records].sort())};
+    normalizedRecordCount:observation.records.size, normalizedRecordSha256:normalizedRecordSha256(observation.records)};
 }
 
 export async function runControl({native, id, observe, before, arm}) {

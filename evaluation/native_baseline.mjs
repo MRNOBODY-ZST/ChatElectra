@@ -184,7 +184,9 @@ async function attempt() {
     const observed=await observe(id), read=await stage(native,id,observed);
     if (config.captureLineId) {
       const {captureCopper}=await import('./bmp280-export-copper.mjs');
-      const capture=await captureCopper({native,id,lineId:config.captureLineId,records:observed.records,read});
+      const capture=await captureCopper({native,id,lineId:config.captureLineId,traceNet:config.net,pourNet:'GND',
+        records:observed.records,read});
+      if(!capture.boardOutlineRecords.length) throw Error('missing source outline registration');
       if(sha([...(await observe(id)).records].sort())!==read.normalizedRecordSha256)
         throw Error('saved source changed while exporting copper evidence');
       return {status:'diagnostic',bridge,read,capture};

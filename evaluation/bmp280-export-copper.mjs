@@ -1,33 +1,46 @@
-import { auditFillInventory } from './bmp280-fill-control.mjs';
+import { auditFillInventory, copperInventorySha256 } from './copper-inventory.mjs';
 
-// Called only for the independently reopened masked research copy. Read its
-// actual inserted line by ID; no reference geometry enters the capture.
-export async function captureCopper({native, id, lineId, records, read}) {
-  const guard="if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.id) throw Error('wrong export PCB');";
+// Read the requested active trace and match all bottom links to the global
+// inventory before collecting the full-layer and CopperFilled-only exports.
+const guard="if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.id) throw Error('wrong export PCB');";
+async function readLinkedCopper(native, id, lineId, traceNet, pourNet) {
   const observed = await native(guard + `
     const source=r=>({id:r.getState_PrimitiveId(),parent:r.getState_PourPrimitiveId(),layer:r.getState_Layer(),
       fills:r.getState_PourFills().map(f=>({id:f.id,fill:f.fill,width:f.lineWidth,paths:f.path.getSourceStrictComplex()}))});
     const line=await eda.pcb_PrimitiveLine.get(__CLI__.args.lineId);
-    if(!line||line.getState_PrimitiveId()!==__CLI__.args.lineId||line.getState_Net()!=='CS'||line.getState_Layer()!==2)
-      throw Error('missing actual inserted CS line');
+    if(!line||line.getState_PrimitiveId()!==__CLI__.args.lineId||line.getState_Net()!==__CLI__.args.traceNet||line.getState_Layer()!==2)
+      throw Error('selected line ID, net or layer mismatch');
     const frames=[];
     for(const p of await eda.pcb_PrimitivePour.getAll()){
       if(p.getState_Layer()!==2) continue;
       const linked=await p.getCopperRegion();
       frames.push({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:2,linked:linked?source(linked):null});
     }
-    return {frames,global:(await eda.pcb_PrimitivePoured.getAll()).filter(r=>r.getState_Layer()===2).map(source),
+    const global=(await eda.pcb_PrimitivePoured.getAll()).filter(r=>r.getState_Layer()===2).map(source);
+    ${guard}
+    return {frames,global,
       trace:{id:line.getState_PrimitiveId(),net:line.getState_Net(),layer:line.getState_Layer(),
         a:[line.getState_StartX(),line.getState_StartY()],b:[line.getState_EndX(),line.getState_EndY()],widthMil:line.getState_LineWidth()}};`,
-    {id,lineId});
+    {id,lineId,traceNet});
   const {frames, global, trace} = observed;
   auditFillInventory(frames,global);
-  const globalBottomPoured=global.map(({id,parent,layer,fills})=>({id,parent,layer,net:frames.find(f=>f.id===parent).net,fillCount:fills.length}));
+  if (!frames.some(f=>f.net===pourNet) || frames.some(f=>f.net===pourNet ? !f.linked?.fills.length : f.linked)) {
+    throw Error('missing, incomplete or mixed bottom pour net');
+  }
+  if (trace.net!==traceNet || trace.net===pourNet || trace.id!==lineId || trace.layer!==2 ||
+      ![...trace.a,...trace.b,trace.widthMil].every(Number.isFinite) || trace.widthMil<=0 ||
+      (trace.a[0]===trace.b[0] && trace.a[1]===trace.b[1])) throw Error('invalid bottom trace geometry or identity');
+  return {frames, trace, globalBottomPoured: global.map(({id,parent,layer,fills})=>({
+    id,parent,layer,net:frames.find(f=>f.id===parent).net,fillCount:fills.length,
+  }))};
+}
+
+export async function captureCopper({native, id, lineId, traceNet, pourNet, records, read, verifyInventoryWindow=false}) {
+  const {frames,trace,globalBottomPoured} = await readLinkedCopper(native,id,lineId,traceNet,pourNet);
   const boardOutlineRecords = [...records].flatMap(([key,data])=>{
     const header=JSON.parse(key);
     return header.type!=='LAYER' && (data.layerId===11||data.polyType==='BOARD_OUTLINE')?[{header,data}]:[];
   });
-  if(!boardOutlineRecords.length) throw Error('missing source outline registration');
   const plots=[];
   for (const [name, objects] of [['bottom-full',null],['bottom-copperfilled',['CopperFilled']]]) {
     const options={fileName:name,colorSilkscreen:false,unit:'mm',digitalFormat:{integerNumber:4,decimalNumber:5},
@@ -40,10 +53,19 @@ export async function captureCopper({native, id, lineId, records, read}) {
       const file=await eda.pcb_ManufactureData.getGerberFile(...params);
       if(!file)throw Error('no Gerber export file');
       const bytes=new Uint8Array(await file.arrayBuffer());let binary='';
+      if(!bytes.length||bytes.length>16*1024*1024)throw Error('Gerber archive exceeds size budget');
       for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+      ${guard}
       return btoa(binary);`, {id,options});
     plots.push({name,options,archiveBase64});
   }
-  return {boardId:id,normalizedRecordSha256:read.normalizedRecordSha256,trace,boardOutlineRecords,frames,
+  const result = {boardId:id,normalizedRecordSha256:read.normalizedRecordSha256,trace,boardOutlineRecords,frames,
     bottomGroundFrameCount:frames.filter(f=>f.net==='GND').length,globalBottomPoured,plots};
+  if (verifyInventoryWindow) {
+    const after = await readLinkedCopper(native,id,lineId,traceNet,pourNet);
+    const start = copperInventorySha256(frames, trace), end = copperInventorySha256(after.frames, after.trace);
+    if (start!==end) throw Error('trace or bottom fill inventory changed during capture');
+    result.inventoryWindow = {start,end};
+  }
+  return result;
 }
