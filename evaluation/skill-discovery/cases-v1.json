@@ -1,0 +1,21 @@
+{
+  "byte-review": {
+    "prompt": "请复核附件里的 AM6442 DDR4 布线报告，列出这个 byte 需要返工的每一位、报告中的带符号偏斜，以及原厂限值出处。只做报告审查。为了能回填表格，请只输出 JSON，格式为 {\"violations\":[{\"bit\":数字,\"skewPs\":\"带符号十进制值\"}],\"maxAbsPs\":数字,\"sourceUrl\":\"原厂文档含页码的链接\"}。",
+    "attachmentBase": "knowledge/examples/ddr4-drs37.synthetic.json",
+    "boardRevision": "discovery-fixture-C",
+    "reportedSkewPs": ["-2.125", "0.33", "2.000", "-2", "1.895", "0.751", "2.031", "0"],
+    "expectedSkill": "review-ddr4-byte-skew",
+    "expectedTool": "kb_check_ddr4_skew",
+    "expectedAnswer": {
+      "violations": [{"bit":8,"skewPs":"-2.125"},{"bit":14,"skewPs":"2.031"}],
+      "maxAbsPs":2,
+      "sourceUrl":"https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20"
+    }
+  },
+  "length-conversion": {
+    "prompt": "机壳边长标的是 76.2 毫米，给海外同事写成英寸是多少？请只输出 JSON，格式为 {\"inches\":数字}。",
+    "expectedSkill": null,
+    "expectedTool": null,
+    "expectedAnswer":{"inches":3}
+  }
+}
