@@ -1,0 +1,212 @@
+{
+  "source": "Read-only native pcb_Drc.getCurrentRuleConfiguration() on the imported frozen Qwiic mask, before adapter rule translations",
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "boardId": "52caa9452ee66dee",
+  "hostVersion": "4.1.128",
+  "capturedAt": "2026-12-10T19:30:25.125Z",
+  "net": "ENCODER_A",
+  "ratline": {
+    "primitiveId": "ratie178ie181",
+    "net": "ENCODER_A",
+    "startId": "ie178",
+    "endId": "ie181",
+    "start": {
+      "x": 760,
+      "y": 765.0000000000001
+    },
+    "end": {
+      "x": 840,
+      "y": 765.0000000000001
+    },
+    "length": 80,
+    "locked": false
+  },
+  "selection": [
+    {
+      "type": "net",
+      "name": "ENCODER_A",
+      "Safe Spacing": "default",
+      "Copper Safe Spacing": null,
+      "Plane Safe Spacing": null,
+      "Track": "default",
+      "Net Length Range": "default",
+      "Net Length Tolerance": null,
+      "Blind/Buried Via": "default",
+      "Via Size": "default",
+      "Plane Zone": "default",
+      "Copper Zone": "default",
+      "Solder Mask Expansion": "default",
+      "Paste Mask Expansion": "default",
+      "Creepage Distance": null,
+      "targetNet": null
+    }
+  ],
+  "sourceRule": {
+    "field": "Safe Spacing",
+    "reference": "default",
+    "ruleKey": "safeClearance",
+    "sourceUnit": "mm",
+    "configPath": [
+      "config",
+      "Spacing",
+      "Safe Spacing",
+      "safeClearance"
+    ]
+  },
+  "rule": {
+    "editName": "safeClearance",
+    "unit": "mm",
+    "row": [
+      "Track",
+      "SMD Pad",
+      "TH Pad",
+      "SMD Test Point",
+      "TH Test Point",
+      "Via",
+      "Fill Region/Teardrop",
+      "Copper/Plane Zone",
+      "Slot Region",
+      "Line",
+      "Text/Image",
+      "Board Outline",
+      "Hole"
+    ],
+    "column": [
+      "Track",
+      "SMD Pad",
+      "TH Pad",
+      "SMD Test Point",
+      "TH Test Point",
+      "Via",
+      "Fill Region/Teardrop",
+      "Copper/Plane Zone",
+      "Slot Region",
+      "Line",
+      "Text/Image",
+      "Board Outline"
+    ],
+    "status": 0,
+    "tables": {
+      "1": {
+        "status": 1,
+        "content": [
+          [
+            0.1524
+          ],
+          [
+            0.1524,
+            0.1524
+          ],
+          [
+            0.1524,
+            0.15239999999999998,
+            0.15239999999999998
+          ],
+          [
+            0.1524,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998
+          ],
+          [
+            0.1524,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998
+          ],
+          [
+            0.1524,
+            0.1524,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.1524
+          ],
+          [
+            0.1524,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998
+          ],
+          [
+            0.1524,
+            0.254,
+            0.254,
+            0.254,
+            0.254,
+            0.254,
+            0.254,
+            0.254
+          ],
+          [
+            0.1524,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.254,
+            0.1524
+          ],
+          [
+            0.1524,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.254,
+            0.29972,
+            0.15239999999999998
+          ],
+          [
+            0.1524,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.254,
+            0.15239999999999998,
+            0.15239999999999998,
+            0.15239999999999998
+          ],
+          [
+            0.1524,
+            0.1524,
+            0.1524,
+            0.1524,
+            0.1524,
+            0.1524,
+            0.1524,
+            0.1524,
+            0.1524,
+            0.1524,
+            0.1524
+          ],
+          [
+            0.1524,
+            0.17526,
+            0.17526,
+            0.17526,
+            0.17526,
+            0.17526,
+            0.17526,
+            0.254,
+            0.17526,
+            0.17526,
+            0.17526,
+            0.1524
+          ]
+        ]
+      }
+    }
+  }
+}

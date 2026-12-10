@@ -31,3 +31,11 @@ node evaluation/trace-gap-regression.mjs ./trace-gap-replay.json
 ```
 
 **留出板后续复验。** Qwiic Twist 的 EAGLE 默认网络类宽度为 0，源板 `msWidth` 为 6 mil。原生导入时该层的 `minValue` 与 `defaultValue` 同为 0。评测器在临时工程以源板下限恢复最小线宽，并从剩余的目标网络铜读取唯一线宽，保存、重开后进入规划。R1 使用宿主飞线与已有两端铜，已通过板框、宽度、间距和端点检查。在 34.641 秒时因 `unmodeled-region-geometry` 退出，源板有 1 根飞线、43 项已有 DRC。独立查得两端线宽均为 6 mil，直连走廊与顶层 GND 覆铜边框 `ie53` 相交。仅凭覆铜边框不能推导导线到实际填充边的距离。本次未生成副本或新铜，也未取得留出任务的通过回执。[复验与规则转换明细](copper-gap/qwiic-twist-R1-deterministic-1.json) · [同一遮盖输入的区域回读](copper-gap/corridor-observation.json)
+
+## 覆铜隔离规则的来源和精度
+
+同一遮盖文件在 EAGLE 顶、底层各定义了一个四顶点的 GND 多边形。两者显式设置 `isolate="0.254"`、`width="0.254"`（单位 mm）及 `rank="2"`。按 1 mil = 0.0254 mm 精确换算，每个多边形局部隔离值为 10 mil。四个顶点描述铺铜边界。它们不能直接给出热焊盘辐条、填充岛或绝缘孔的轮廓。[冻结源版本及文件摘要](../holdout-v1.json)
+
+同一临时 PCB 上的原生规则快照记录了 `ENCODER_A` 的 `Safe Spacing = default`。规则 `safeClearance` 的表 `1` 将 `Copper/Plane Zone` 行、`Track` 列储存在矩阵位置 `[7][0]`，值为 0.1524 mm，即 6 mil。它比源多边形的局部隔离小 4 mil。这个读数只覆盖普通间距表；现有快照无法证明覆铜专用配置、规则优先级及重填算法最终采用的间距。独立核验须读取实际填充边后测距，同时核对原始 10 mil 要求。运行 `python evaluation/verify_pour_spacing.py` 在本地冻结缓存上重算两个数值，覆盖规则与空单元格的测试可运行 `python -m unittest discover -s evaluation -p test_pour_observation.py`。[原生间距矩阵与目标网选择器](copper-gap/spacing-snapshot.json) · [独立计算脚本](../verify_pour_spacing.py)
+
+嘉立创 API 将覆铜边框和计算后的填充分开。通过边框的 `getCopperRegion()` 取得填充记录，经 `getState_PourFills()` 读取子区域的填充标志、线宽和复杂路径。复杂路径用 nonzero 绕组规则组合子路径，判断孔洞需要保留路径方向。API 包 `@jlceda/pro-api-types@0.4.33` 的此接口未提供逐热焊盘连通结论或“与当前板修订一致”的令牌。是否有可用的填充、重建后是否持久化均须在对应宿主单独验证。[关联填充](https://prodocs.lceda.cn/cn/api/reference/pro-api.ipcb_primitivepour.getcopperregion.html) · [填充子区域](https://prodocs.lceda.cn/cn/api/reference/pro-api.ipcb_primitivepoured.getstate_pourfills.html) · [复杂多边形](https://prodocs.lceda.cn/cn/api/reference/pro-api.ipcb_complexpolygon.html)
