@@ -1,13 +1,16 @@
-"""Import explicitly chosen local Markdown/text notes into a project-scoped SQLite library."""
+"""Import selected Markdown, text or text-bearing PDFs into a project-scoped SQLite library."""
 
 import argparse
 from contextlib import closing
+from dataclasses import dataclass
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import sqlite3
+import shutil
+import subprocess
 import sys
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -71,6 +74,87 @@ def sections(text):
         yield title, start, start + len(lines) - 1, "\n".join(lines)
 
 
+@dataclass(frozen=True)
+class Document:
+    text: str
+    digest: str
+    pdf: bytes | None = None
+
+
+def pdf_pages(text):
+    # Poppler emits a form feed after each physical page, including blank pages.
+    return text.removesuffix("\f").split("\f")
+
+
+def read_document(path):
+    if path.suffix.lower() == ".pdf":
+        extractor = shutil.which("pdftotext")
+        if not extractor:
+            raise ValueError("Install Poppler pdftotext to import PDF files.")
+        original = path.read_bytes()
+        extracted = subprocess.run(
+            [extractor, "-layout", "-enc", "UTF-8", "-", "-"],
+            input=original,
+            capture_output=True,
+            check=False,
+        )
+        if extracted.returncode:
+            raise ValueError(
+                "pdftotext could not extract this PDF: "
+                + extracted.stderr.decode("utf8", errors="replace").strip()[:300]
+            )
+        text = extracted.stdout.decode("utf8").replace("\r\n", "\n").replace("\r", "\n")
+        if not text.strip():
+            raise ValueError(
+                "No extractable text in this PDF. A text or OCR version is needed."
+            )
+        return Document(text, hashlib.sha256(original).hexdigest(), original)
+    if path.suffix.lower() not in {".md", ".txt"}:
+        raise ValueError(
+            "Use a UTF-8 Markdown, plain text, or text-bearing PDF document."
+        )
+    text = path.read_text(encoding="utf-8-sig")
+    if not text.strip() or "\0" in text:
+        raise ValueError("The document must contain text.")
+    if any(len(line) > 3000 for line in text.splitlines()):
+        raise ValueError("Split lines longer than 3000 characters before indexing.")
+    return Document(text, hashlib.sha256(text.encode()).hexdigest())
+
+
+def current_cards(db):
+    documents = db.execute("""SELECT d.scope,d.id,d.digest,d.title,v.body,p.digest IS NOT NULL
+        FROM documents d JOIN versions v USING(scope,id,digest)
+        LEFT JOIN pdf_originals p USING(scope,id,digest) ORDER BY d.scope,d.id""")
+    for scope, doc, revision, label, body, is_pdf in documents:
+        pages = pdf_pages(body) if is_pdf else [body]
+        for page, page_text in enumerate(pages, 1):
+            for heading, first, last, chunk in sections(page_text):
+                locator = f"L{first}-L{last}"
+                suffix = str(first)
+                citation = {
+                    "source": doc,
+                    "title": label,
+                    "origin": "local-import",
+                    "sha256": revision,
+                    "revision": revision,
+                    "excerpt": chunk,
+                }
+                if is_pdf:
+                    locator = f"p. {page}, {locator}"
+                    suffix = f"p{page}-{first}"
+                    citation.update(page=page, mediaType="application/pdf")
+                citation["locator"] = locator
+                yield {
+                    "id": f"{scope}/{doc}/{revision}/{suffix}",
+                    "scope": scope,
+                    "title": label + (" · " + heading if heading else ""),
+                    "summary": chunk,
+                    "keywords": [doc],
+                    "requires": "工程本地资料，查明其有效板版、器件及批准状态后再用于设计。",
+                    "citations": [citation],
+                }
+
+
 def import_file(path, scope, key, title):
     from kb import populate_rows
 
@@ -84,14 +168,8 @@ def import_file(path, scope, key, title):
         raise ValueError(
             "Use project:<lowercase-name> as scope and a lowercase document ID."
         )
-    if path.suffix.lower() not in {".md", ".txt"}:
-        raise ValueError("Use a UTF-8 Markdown or plain text document.")
-    text = path.read_text(encoding="utf-8-sig")
-    if not text.strip() or "\0" in text:
-        raise ValueError("The document must contain text.")
-    if any(len(line) > 3000 for line in text.splitlines()):
-        raise ValueError("Split lines longer than 3000 characters before indexing.")
-    digest = hashlib.sha256(text.encode()).hexdigest()
+    document = read_document(path)
+    digest = document.digest
     location = library_path()
     location.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(location, timeout=20)) as db, db:
@@ -112,64 +190,59 @@ def import_file(path, scope, key, title):
         db.execute(
             "CREATE TABLE IF NOT EXISTS documents(scope TEXT,id TEXT,digest TEXT,title TEXT,PRIMARY KEY(scope,id))"
         )
+        db.execute("""CREATE TABLE IF NOT EXISTS pdf_originals(
+            scope TEXT,id TEXT,digest TEXT,content BLOB NOT NULL,PRIMARY KEY(scope,id,digest))""")
+        identity = (scope, key, digest)
+        stored = db.execute(
+            """SELECT p.digest IS NOT NULL FROM versions v
+            LEFT JOIN pdf_originals p USING(scope,id,digest)
+            WHERE v.scope=? AND v.id=? AND v.digest=?""",
+            identity,
+        ).fetchone()
+        if stored and bool(stored[0]) != (document.pdf is not None):
+            raise ValueError(
+                "The same revision was archived with a different file type. Use another document ID."
+            )
         current = db.execute(
             "SELECT digest,title FROM documents WHERE scope=? AND id=?", (scope, key)
         ).fetchone()
         if current != (digest, title):
             db.execute(
                 "INSERT OR IGNORE INTO versions VALUES(?,?,?,?)",
-                (scope, key, digest, text),
+                (scope, key, digest, document.text),
             )
+            if document.pdf is not None:
+                db.execute(
+                    "INSERT OR IGNORE INTO pdf_originals VALUES(?,?,?,?)",
+                    (*identity, document.pdf),
+                )
             db.execute(
                 "INSERT INTO documents VALUES(?,?,?,?) ON CONFLICT(scope,id) DO UPDATE SET digest=excluded.digest,title=excluded.title",
                 (scope, key, digest, title),
             )
-            rows = []
-            for (
-                saved_scope,
-                doc,
-                revision,
-                label,
-                body,
-            ) in db.execute("""SELECT scope,id,digest,title,body FROM documents
-                    JOIN versions USING(scope,id,digest) ORDER BY scope,id"""):
-                for heading, first, last, chunk in sections(body):
-                    rows.append(
-                        {
-                            "id": f"{saved_scope}/{doc}/{revision}/{first}",
-                            "scope": saved_scope,
-                            "title": label + (" · " + heading if heading else ""),
-                            "summary": chunk,
-                            "keywords": [doc],
-                            "requires": "工程本地资料，查明其有效板版、器件及批准状态后再用于设计。",
-                            "citations": [
-                                {
-                                    "source": doc,
-                                    "title": label,
-                                    "origin": "local-import",
-                                    "sha256": revision,
-                                    "revision": revision,
-                                    "locator": f"L{first}-L{last}",
-                                    "excerpt": chunk,
-                                }
-                            ],
-                        }
-                    )
+            rows = list(current_cards(db))
             version = hashlib.sha256(
                 json.dumps(
                     [(r["id"], r["title"]) for r in rows], ensure_ascii=False
                 ).encode()
             ).hexdigest()
             populate_rows(db, rows, version)
-    return {
+    result = {
         "scope": scope,
         "document": key,
         "sha256": digest,
         "changed": current != (digest, title),
     }
+    if document.pdf is not None:
+        pages = pdf_pages(document.text)
+        result.update(
+            pages=len(pages),
+            pagesWithoutText=[n for n, page in enumerate(pages, 1) if not page.strip()],
+        )
+    return result
 
 
-def source(scope, key, revision):
+def source(scope, key, revision, page=None, output=None):
     db = read_only()
     if db is not None:
         with closing(db):
@@ -178,12 +251,41 @@ def source(scope, key, revision):
                 (scope, key, revision),
             ).fetchone()
             if row is not None:
-                return {
-                    "scope": scope,
-                    "document": key,
-                    "sha256": revision,
-                    "text": row[0],
-                }
+                result = {"scope": scope, "document": key, "sha256": revision}
+                text = row[0]
+                if page is None and output is None:
+                    return {**result, "text": text}
+                table = db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE name='pdf_originals'"
+                ).fetchone()
+                identity = (scope, key, revision)
+                is_pdf = (
+                    table
+                    and db.execute(
+                        "SELECT 1 FROM pdf_originals WHERE scope=? AND id=? AND digest=?",
+                        identity,
+                    ).fetchone()
+                )
+                if page is not None:
+                    pages = pdf_pages(text)
+                    if not is_pdf or not 1 <= page <= len(pages):
+                        raise ValueError(
+                            "Choose an existing physical page of a PDF revision."
+                        )
+                    return {**result, "page": page, "text": pages[page - 1]}
+                data = (
+                    db.execute(
+                        "SELECT content FROM pdf_originals WHERE scope=? AND id=? AND digest=?",
+                        identity,
+                    ).fetchone()[0]
+                    if is_pdf
+                    else text.encode("utf8")
+                )
+                if hashlib.sha256(data).hexdigest() != revision:
+                    raise ValueError("Stored revision does not match its SHA-256.")
+                with output.open("xb") as file:
+                    file.write(data)
+                return {**result, "exported": str(output), "bytes": len(data)}
     raise ValueError("No such document revision in this local library")
 
 
@@ -196,6 +298,11 @@ if __name__ == "__main__":
     add.add_argument("--title", required=True)
     get = commands.add_parser("source")
     get.add_argument("--sha256", required=True)
+    selection = get.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--page", type=int, help="Read the extracted text of a physical PDF page"
+    )
+    selection.add_argument("--out", type=Path, help="Export the version to a new file")
     for cmd in (add, get):
         cmd.add_argument("--scope", required=True)
         cmd.add_argument("--id", required=True)
@@ -204,7 +311,7 @@ if __name__ == "__main__":
         result = (
             import_file(args.file, args.scope, args.id, args.title)
             if args.command == "import"
-            else source(args.scope, args.id, args.sha256)
+            else source(args.scope, args.id, args.sha256, args.page, args.out)
         )
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, OSError, sqlite3.Error) as err:

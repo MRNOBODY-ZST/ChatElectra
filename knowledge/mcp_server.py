@@ -33,6 +33,10 @@ TOOLS = {
         "scope":string("通过 kb_scopes 获取范围"), "limit":{"type":"integer","minimum":1,"maximum":20},
         "mode":{"type":"string","enum":["lexical","vector","hybrid"]}}, ["query"])),
     "kb_show": ("取出一张知识卡的完整适用条件、原文和引用。", object_schema({"id":string("知识卡 ID")}, ["id"])),
+    "kb_pdf_page": ("按本机工程文档的哈希和物理页码回读 PDF 文本，每次最多 8000 个字符。", object_schema({
+        "scope": string("引用中的 project:<名称>"), "document": string("文档 ID"),
+        "sha256": string("原 PDF 文件 SHA-256"), "page": {"type":"integer","minimum":1},
+        "offset": {"type":"integer","minimum":0}}, ["scope","document","sha256","page"])),
     "kb_scopes": ("列出可查的设备、夹具和宿主范围。", object_schema({})),
     "kb_check_impedance": ("比较用户给出的 ESP32-S3 原生 USB 阻抗预测与厂商范围，缺少输入时返回 unknown。",
                            object_schema({"observation":object_schema(OBSERVATION_FIELDS)}, ["observation"])),
@@ -57,6 +61,19 @@ def invoke(db, name, args):
         if not isinstance(args["id"], str):
             raise ValueError("id 需要字符串。")
         return show(db, args["id"])
+    if name == "kb_pdf_page":
+        if not all(isinstance(args[key], str) for key in ("scope", "document", "sha256")):
+            raise ValueError("scope、document 和 sha256 需要字符串。")
+        page, offset = args["page"], args.get("offset", 0)
+        if type(page) is not int or page < 1 or type(offset) is not int or offset < 0:
+            raise ValueError("page 从 1 开始，offset 从 0 开始，均为整数。")
+        result = local_library.source(args["scope"], args["document"], args["sha256"], page=page)
+        text = result["text"]
+        if offset > len(text):
+            raise ValueError("offset 超出所选页的文本。")
+        end = min(offset + 8000, len(text))
+        return {**result, "offset":offset, "nextOffset":end if end < len(text) else None,
+                "totalCharacters":len(text), "text":text[offset:end]}
     if name == "kb_check_impedance":
         obs = args["observation"]
         if not isinstance(obs, dict) or obs.keys() - OBSERVATION_FIELDS.keys():

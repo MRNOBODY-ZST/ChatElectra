@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
+import hashlib
 import os
 from pathlib import Path
 import sqlite3
@@ -10,6 +11,7 @@ import unittest
 from unittest.mock import patch
 import kb
 import local_library
+import mcp_server
 
 
 class ImportedNotes(unittest.TestCase):
@@ -113,10 +115,52 @@ class ImportedNotes(unittest.TestCase):
         self.file.write_text("# J4 装配约束\n插座缺口朝西。\n", encoding="utf8")
         local_library.import_file(self.file, self.scope, "alternate", "另一份装配指引")
         modes = ("lexical", "vector", "hybrid")
-        expected = [kb.search(self.db, "装配缺口", self.scope, mode=mode) for mode in modes]
+        expected = [
+            kb.search(self.db, "装配缺口", self.scope, mode=mode) for mode in modes
+        ]
         with closing(sqlite3.connect(local_library.library_path())) as notes, notes:
             notes.execute("DROP TABLE vector_terms_index")
             notes.execute("DROP TABLE term_idf")
-        previous = [kb.search(self.db, "装配缺口", self.scope, mode=mode) for mode in modes]
+        previous = [
+            kb.search(self.db, "装配缺口", self.scope, mode=mode) for mode in modes
+        ]
         self.assertEqual(expected, previous)
         self.assertEqual(len(previous[0]["hits"]), 2)
+
+    def test_pdf_keeps_physical_pages_and_original_revision(self):
+        pdf = self.root / "guide.pdf"
+        original = b"%PDF-1.4 test input"
+        pdf.write_bytes(original)
+        extracted = "\fFerrite bead\n" + "test line\n" * 1100 + "\f"
+        version = local_library.Document(
+            extracted, hashlib.sha256(original).hexdigest(), original
+        )
+        with patch.object(local_library, "read_document", return_value=version):
+            receipt = local_library.import_file(
+                pdf, self.scope, "guide", "Assembly guide"
+            )
+        self.assertEqual((receipt["pages"], receipt["pagesWithoutText"]), (2, [1]))
+        hit = kb.search(self.db, "Ferrite", self.scope)["hits"][0]["citations"][0]
+        self.assertEqual((hit["sha256"], hit["page"]), (version.digest, 2))
+        self.assertTrue(hit["locator"].startswith("p. 2, L1-"))
+        args = {
+            "scope": self.scope,
+            "document": "guide",
+            "sha256": version.digest,
+            "page": 2,
+        }
+        page = mcp_server.invoke(self.db, "kb_pdf_page", args)
+        rest = mcp_server.invoke(
+            self.db, "kb_pdf_page", {**args, "offset": page["nextOffset"]}
+        )
+        self.assertEqual(page["text"] + rest["text"], extracted.strip("\f"))
+        self.assertIsNone(rest["nextOffset"])
+        with self.assertRaises(ValueError):
+            mcp_server.invoke(self.db, "kb_pdf_page", {**args, "page": 3})
+        self.file.write_text("Latest assembly revision", encoding="utf8")
+        local_library.import_file(self.file, self.scope, "guide", "Assembly guide")
+        restored = self.root / "restored.pdf"
+        local_library.source(self.scope, "guide", version.digest, output=restored)
+        self.assertEqual(restored.read_bytes(), original)
+        with self.assertRaises(FileExistsError):
+            local_library.source(self.scope, "guide", version.digest, output=restored)

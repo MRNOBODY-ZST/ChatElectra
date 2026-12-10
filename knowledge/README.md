@@ -18,13 +18,23 @@ python knowledge/kb.py show lceda.net-rules
 
 ### 在本机加入自己的设计资料
 
-可以显式导入 UTF-8 Markdown 或文本，例如某一块板的连接器朝向、允许改动清单、厂家已确认的工艺约束。每份资料使用工程范围、文档 ID 和标题。以下命令从根目录运行，文件名和范围换成实际工程。
+可以显式导入带文本层的 PDF、UTF-8 Markdown 或文本，例如某一块板的连接器朝向、允许改动清单、厂家已确认的工艺约束。每份资料使用工程范围、文档 ID 和标题。以下命令从根目录运行，文件名和范围换成实际工程。
 
 ```powershell
 python knowledge/local_library.py import ./design-notes.md --scope project:controller-r1 --id layout --title "控制板 R1 布局约束"
 python knowledge/kb.py search "J5 缺口朝向" --scope project:controller-r1 --mode hybrid
 python knowledge/local_library.py source --scope project:controller-r1 --id layout --sha256 <引用中的完整摘要>
 ```
+
+PDF 导入需要本机能执行 Poppler 的 `pdftotext`。例如导入自己的数据手册后，可在同一个 Harness 会话中 `kb_search` 找到资料，用 `kb_pdf_page({scope,document,sha256,page})` 阅读该物理页，页内有剩余文本时传回 `nextOffset`。页内行号对应 Poppler 的保布局文本，核对示意图、合并表头或脚注时应打开原页。导入回执列出没有可抽取文字的页，全扫描 PDF 可先生成带文本层的副本。原始 PDF 字节保存在本地的对应修订。以下用法可读取单页或导出该版原件。
+
+```powershell
+python knowledge/local_library.py import ./datasheet.pdf --scope project:controller-r1 --id datasheet --title "控制器数据手册"
+python knowledge/local_library.py source --scope project:controller-r1 --id datasheet --sha256 <原文件摘要> --page 20
+python knowledge/local_library.py source --scope project:controller-r1 --id datasheet --sha256 <原文件摘要> --out ./saved-revision.pdf
+```
+
+实测导入原厂 TI SPRACU1A（30 页，959,989 字节），搜索 DRS37 命中物理第 20 页第 17–29 行，再经真实 stdio MCP 读回该页；导出的旧版 PDF 字节与原件完全相同，SHA-256 为 `2e070dcb654ee57e5614a22ddad0ccb6873fd90c805308aa8ac39a77b4bf7bb0`。[TI 原始 PDF](https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20)
 
 导入器按标题与源行切块，在事务中同时更新全文索引和稀疏向量索引。再次导入同一 ID 会更新当前版本，旧文本仍可按 SHA-256 复核。同一 MCP 进程的下一次查询即可发现新范围。搜索只在调用者指定的范围内进行。私有文档的摘录在查询时会返回给当前 Harness，选择导入材料时请考虑所用模型服务的数据约定。
 
