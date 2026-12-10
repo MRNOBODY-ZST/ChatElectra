@@ -25,6 +25,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 移动指定接口或串阻，比较位置与朝向 | [接口布局](.agents/skills/place-interface-group/SKILL.md) |
 | 改位后替换指定旧线，核对新增铜与受保护对象 | [ECO 支线替换](.agents/skills/replace-eco-traces/SKILL.md) |
 | 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
+| 测量底层一整段直铜到指定异网铺铜的制造图间距 | [复核铺铜间距](.agents/skills/review-pour-clearance/SKILL.md) · [实测与两种轮廓的差异](evaluation/rule-regression/bmp280-copper-capture/README.md) |
 | 拿到 BOM、贴片表和钻孔文件后，核对实板位号、装配面、旋转与孔位 | [制造输出核查](.agents/skills/review-manufacturing-outputs/SKILL.md) |
 | 审查 ESP32-S3 原生 USB、外置晶振和支持电路的布局条件 | [ESP32-S3 布局审查](.agents/skills/review-esp32s3-layout/SKILL.md) |
 | 沿实际铜段查 AVR 去耦电容到供电引脚及地返回引脚的路径 | [AVR 去耦支路](.agents/skills/review-avr-decoupling/SKILL.md) · [案例 A 实测](tests/cases/mcu-2l/decoupling/README.md) |

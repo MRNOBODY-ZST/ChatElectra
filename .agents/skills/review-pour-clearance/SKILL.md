@@ -1,0 +1,42 @@
+---
+name: review-pour-clearance
+description: 在嘉立创 EDA Pro 中只读测量一整段底层直铜与指定异网铺铜的边到边间距。适用于已有铜线与填充的制造图核查、与工程间距阈值比较，或复算此前采集的两份底层 Gerber。
+---
+
+# 复核底层直铜到铺铜的间距
+
+现场采集时，在官方 LCEDA MCP 确认目标 session，调用 `external.chatElectra.bridgeInfo()` 和 `inspectBoard`，记录活动 PCB UUID。对于画布选中的一段，从 `inspectSelection.items[]` 取 `id`、`layer` 和 `type`。也可用精确网名调用 `inspectNet`，按 `geometry` 游标取页，从 `geometry.items[]` 取 `primitiveId`、`layerId` 和 `type`。核对目标为物理层 2 的单个直线图元（SDK 类型 `Line`，原生记录 `LINE`），记下该 ID、精确网名及参考铺铜网名。沿同一路径的多段直线各有独立 ID。
+
+在 `chatelectra_workbench` 中发现 `review_pour_clearance` 后优先调用该工具。现场传 `{session, boardId, traceId, traceNet, pourNet}`，记下返回的 `captureId` 和 `captureDir`。要复算该工具已采集的工件，传 `{captureId, boardId, traceId, traceNet, pourNet}`。现场与离线各使用相应的一组参数。实际读取和制造导出走官方 LCEDA MCP，几何计算在本机进行。
+
+若在终端操作，或需要指定证据存放路径，从当前工程运行下列 PowerShell。将 `$repo` 设为工程接入器显示的 ChatElectra 安装根，替换会话、板 UUID、图元 ID 及两处网名。`$capture` 指向当前工程下一个未使用的目录。程序保存底层全对象图、仅铺铜图及 `native.json`，可以随时复算。
+
+```powershell
+$repo = 'D:/Tools/ChatElectra'
+$capture = Join-Path (Get-Location) 'pour-clearance-01'
+$line = '<直线图元ID>'
+$signal = '<走线网名>'
+$reference = '<参考铺铜网名>'
+python "$repo/evaluation/capture_pour_clearance.py" $capture --session '<session>' --board-id '<PCB UUID>' --trace-id $line --trace-net $signal --pour-net $reference
+```
+
+若已有上述入口保存的捕获，核对 `native.json` 中的 `trace.id`、`trace.net`、`pourNet` 与请求一致，然后用工程的 Python 3.11+ 和 Node.js 22+ 在本机复算。Node.js 用于按采集器相同的序列化规则重算图元摘要，LCEDA 可以关闭。
+
+```powershell
+$observed = Get-Content -Raw -Encoding utf8 (Join-Path $capture 'native.json') | ConvertFrom-Json
+python "$repo/evaluation/review_pour_distance.py" $capture --trace-id $observed.trace.id --trace-net $observed.trace.net --pour-net $observed.pourNet
+```
+
+复算项目已归档的真实用户入口样例时，设置 `$capture = "$repo/evaluation/rule-regression/bmp280-user-pour-entry/capture"` 即可执行上面两行。[实机采集与离线复算回执](../../../evaluation/rule-regression/bmp280-user-pour-entry/live-entry-1.json)
+
+仓库中较早的 `bmp280-copper-capture` 研究包采用保存重开回执作身份依据。遇到该包可直接运行以下两条命令，分别取得制造图边距和已配准的 SDK 原生面边距。采集格式及两者差约 5 mil 的原因见[实测说明](../../../evaluation/rule-regression/bmp280-copper-capture/README.md)。
+
+```powershell
+$sample = "$repo/evaluation/rule-regression/bmp280-copper-capture"
+python "$repo/evaluation/gerber_pour_distance.py" $sample
+python "$repo/evaluation/pour_clearance_bounds.py" "$sample/native.json" "$sample/bottom-copperfilled.gbl" --net GND
+```
+
+报告板 UUID、走线 ID 和端点、线宽、参考网、证据目录，以及 `lowerMil` 到 `upperMil` 的完整区间。距离取整条圆头铜线与参考网实际铺铜图形并集之间的最近边距。若有适用的最小间距，说明阈值及其来源，用原始 `lowerNm`、`upperNm` 比较，1 mil 等于 25,400 nm。下界达到阈值即可确认该对象对满足要求，上界低于阈值即可确认不足，区间跨过阈值时仍待判定。整板其余铜、焊盘、连通性与 DRC 另有独立对象和判据。
+
+`unknown` 时返回具体原因。两张图本身只按对象类型导出，铜所属网络需通过同一板、同一时间窗内全局及各边框关联的派生填充核实。若存在多个实际铺铜网、参考网的边框缺少派生填充、采集中活动板或记录签名变化，或制造图中的绘制指令无法建模，就保留未知。
