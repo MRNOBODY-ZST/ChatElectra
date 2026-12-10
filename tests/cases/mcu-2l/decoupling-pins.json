@@ -1,0 +1,9 @@
+{
+  "ic": "U1",
+  "capacitors": [
+    {"ref":"C1","supply":{"icPin":"4","capacitorPin":"1","net":"VCC"},"return":{"icPin":"3","capacitorPin":"2","net":"GND"}},
+    {"ref":"C2","supply":{"icPin":"6","capacitorPin":"2","net":"VCC"},"return":{"icPin":"5","capacitorPin":"1","net":"GND"}},
+    {"ref":"C3","supply":{"icPin":"18","capacitorPin":"1","net":"VCC"}},
+    {"ref":"C4","supply":{"icPin":"20","capacitorPin":"1","net":"AREF"},"return":{"icPin":"21","capacitorPin":"2","net":"GND"}}
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "boardId": "eec644a8024765c8",
+  "revision": "66b49ac3910ab305d25ad3be64ac6c84c088f810da2b4e5d2c682e51dfcd336e",
+  "ic": "U1",
+  "capacitors": [
+    {
+      "ref": "C1",
+      "branches": {
+        "supply": {
+          "net": "VCC",
+          "sourcePadId": "464a0a6d04b4a864e40",
+          "capacitorPadId": "beab8f24ac938771e15",
+          "centerDistanceMil": 98.0555,
+          "status": "observed",
+          "layer": 1,
+          "traceCenterlineMil": 118.553,
+          "lineIds": [
+            "ba72a560ae5f456f",
+            "429f39cccd69ccf8",
+            "564fd51aa5d4f5a4"
+          ]
+        },
+        "return": {
+          "net": "GND",
+          "sourcePadId": "464a0a6d04b4a864e41",
+          "capacitorPadId": "beab8f24ac938771e14",
+          "centerDistanceMil": 100.1007,
+          "status": "observed",
+          "layer": 1,
+          "traceCenterlineMil": 106.4165,
+          "lineIds": [
+            "0410b8c417e4552c",
+            "63065e6b0a5a58d1"
+          ]
+        }
+      }
+    },
+    {
+      "ref": "C2",
+      "branches": {
+        "supply": {
+          "net": "VCC",
+          "sourcePadId": "464a0a6d04b4a864e38",
+          "capacitorPadId": "893114135d288ab1e14",
+          "centerDistanceMil": 123.6493,
+          "status": "unknown",
+          "reason": "no-contiguous-line-chain-with-pad-interior-contacts"
+        },
+        "return": {
+          "net": "GND",
+          "sourcePadId": "464a0a6d04b4a864e39",
+          "capacitorPadId": "893114135d288ab1e15",
+          "centerDistanceMil": 110.8011,
+          "status": "observed",
+          "layer": 1,
+          "traceCenterlineMil": 325.4875,
+          "lineIds": [
+            "7bd0c82657ea2fbf",
+            "f2b315145a40b77c",
+            "57c6310b9c4055de",
+            "e3f9561f55bb20b3",
+            "247bed19aa57a8c2"
+          ]
+        }
+      }
+    },
+    {
+      "ref": "C3",
+      "branches": {
+        "supply": {
+          "net": "VCC",
+          "sourcePadId": "464a0a6d04b4a864e26",
+          "capacitorPadId": "f73c8d6f62ec9824e15",
+          "centerDistanceMil": 123.0171,
+          "status": "observed",
+          "layer": 1,
+          "traceCenterlineMil": 152.0155,
+          "lineIds": [
+            "49890a319657821e",
+            "d10954b8ef4efd6b",
+            "5b88a9dc9b5e2cc1",
+            "75d60f9cc0420f5b",
+            "ac7f827876abb0f9",
+            "cca38f553e1a65e8"
+          ]
+        },
+        "return": {
+          "status": "unknown",
+          "reason": "pin-pair-not-specified"
+        }
+      }
+    },
+    {
+      "ref": "C4",
+      "branches": {
+        "supply": {
+          "net": "AREF",
+          "sourcePadId": "464a0a6d04b4a864e24",
+          "capacitorPadId": "900cf4b72aa94a4ae15",
+          "centerDistanceMil": 108.2202,
+          "status": "observed",
+          "layer": 1,
+          "traceCenterlineMil": 101.1898,
+          "lineIds": [
+            "43179242dcb74274"
+          ]
+        },
+        "return": {
+          "net": "GND",
+          "sourcePadId": "464a0a6d04b4a864e23",
+          "capacitorPadId": "900cf4b72aa94a4ae14",
+          "centerDistanceMil": 109.3143,
+          "status": "observed",
+          "layer": 1,
+          "traceCenterlineMil": 114.9627,
+          "lineIds": [
+            "2b067ed00342ef20",
+            "b1df806c7943f2f4"
+          ]
+        }
+      }
+    }
+  ]
+}
