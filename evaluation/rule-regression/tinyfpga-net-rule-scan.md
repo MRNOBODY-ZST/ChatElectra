@@ -13,3 +13,9 @@
 第二次从同一遮盖包导入，读取目标 PCB 全部原生图层及该封装子图元。75 层名为 `B.CrtYd`，类型 `CUSTOM`，状态 2（使用但隐藏）；76 为 `F.CrtYd`。物理信号层为 1、2、15、16。J5 子图元的 SDK 网名为 null，笔宽 1.9685 mil，原生路径是一段水平直线，与原封装对应。层类型和所属器件给出了装配使用的封装占位外框证据。其他自定义层及规则区域各有自己的用途。[图层、路径与区域现场回读](tinyfpga-imported-layer/tinyfpga-bx-R1-deterministic-1.json) · [官方图层类型](https://prodocs.lceda.cn/cn/api/reference/pro-api.epcb_layertype.html)
 
 第三次在独立工程对同一遮盖包运行 R1。规划器检查了两页共 70 网，记录了 J5 在 `B.CrtYd` 上的无网子图元。它随后在膨胀障碍包围盒的端点检查处返回 `blocked / endpoint-obstructed`。19.647 秒内未生成候选或写入副本。源板有一条飞线、21 项 DRC，原导入的网名大小写差异仍然存在。[R1 回执](tinyfpga-courtyard-repair/tinyfpga-bx-R1-deterministic-1.json) · [试次索引](tinyfpga-courtyard-repair/runs.json)
+
+旧区域回执里，候选的起点 (5912.53409448819, −4304.18437007874) 与同层同网直线 `ie1064` 的端点 (5906.692913385827, −4310.025551181103) 是两段最近点。中心距 8.260677535 mil，减去两段线宽各一半后，边距为 4.323669661 mil，比该板标称间距多 0.386661787 mil。规划器用两条有限线段及其圆头验证整段净距，检查 SDK 包围盒与线宽/端点的一致性，对相切或穿越继续保留障碍。[原生端点和线宽](tinyfpga-imported-layer/tinyfpga-bx-R1-deterministic-1.json) · [精确几何](../../extension/scripts/exact-segments.mjs)
+
+第四次独立导入并运行同一顶层 LED 的 R1。28.786 秒内，从源 PCB `52caa9452ee66dee` 产生单独 PCB 副本 `da6018293f97541f` 并保存。规划回执记录 70 网、69 个异网、J5 的封装占位线和通过实距检查的 `ie1064`。独立重开后飞线从 1 变为 0，只增加一条宽 3.937 mil、长约 109.293 mil 的顶层 LED 直线，端点匹配冻结时遮盖的铜段。原记录无变化或删除，DRC 从 21 项变为 18 项，新增 0 项。此试次采用 `pcb-only`，DRC 总数变化不直接归因于补线。[实际铜段及全部验收字段](tinyfpga-exact-gap/tinyfpga-bx-R1-deterministic-1.json)
+
+该试次的 `maskRestored`、`reopenedConnected`、`protectedRecords`、`noNewDrc` 为真。`nativeFidelity` 仍为假，导入前后的部分网名大小写不同，完整叠层、规则优先级、局部约束和全部几何尚未核实，因此严格结果仍为 `failed`。六板冻结的原试次维持原有成绩。[定向研究试次索引](tinyfpga-exact-gap/runs.json) · [源板导入检查](../holdout-native-import.json)

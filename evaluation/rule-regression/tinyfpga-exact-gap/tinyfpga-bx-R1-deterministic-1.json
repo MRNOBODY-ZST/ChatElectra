@@ -1,0 +1,134 @@
+{
+  "mode": "R1-deterministic",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "not-applicable"
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 21,
+  "plannerEvidence": {
+    "netScan": {
+      "nets": 70,
+      "pages": 2,
+      "checkedForeignNets": 69
+    },
+    "directGapClearedLines": {
+      "count": 1,
+      "ids": [
+        "ie1064"
+      ]
+    },
+    "courtyardGraphics": [
+      {
+        "id": "ie20ie35",
+        "componentId": "ie20",
+        "designator": "J5",
+        "layer": 75,
+        "layerName": "B.CrtYd"
+      }
+    ]
+  },
+  "write": {
+    "sourceBoardId": "52caa9452ee66dee",
+    "requestId": "holdout-a5fff621-670e-453b-a8ef-596ae7f5afc6",
+    "copyScope": "pcb-only",
+    "state": "completed",
+    "geometryVerified": true,
+    "protectedRecordsVerified": true,
+    "saved": true,
+    "verified": false,
+    "copyId": "da6018293f97541f",
+    "net": "LED",
+    "layer": 1,
+    "widthMil": 3.937007874015748,
+    "segments": [
+      {
+        "id": "01e967ca32ba3035",
+        "start": {
+          "x": 5912.53409448819,
+          "y": -4304.18437007874
+        },
+        "end": {
+          "x": 5912.53409448819,
+          "y": -4194.891771653543
+        }
+      }
+    ]
+  },
+  "copyBoardId": "da6018293f97541f",
+  "reopenedRats": 0,
+  "afterDrc": 18,
+  "introducedViolations": [],
+  "actualRatline": {
+    "start": {
+      "x": 5912.53409448819,
+      "y": -4304.18437007874
+    },
+    "end": {
+      "x": 5912.53409448819,
+      "y": -4194.891771653543
+    }
+  },
+  "actualCopper": [
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "LED",
+      "layerId": 1,
+      "startX": 5912.5341,
+      "startY": -4304.1844,
+      "endX": 5912.5341,
+      "endY": -4194.8918,
+      "width": 3.937,
+      "locked": false,
+      "zIndex": -1
+    }
+  ],
+  "changedOtherTypes": [],
+  "removedTypes": [],
+  "reopenedConnected": true,
+  "protectedRecords": true,
+  "sourceDesignHash": "03336d518602df425f79385e5c89cbe7a6be6e4f0cd8c2cb0de0d3c6e359a2c9",
+  "postDesignHash": "758f39e4b001daeb6592e2fc7ce1053205a997d65673bb7f0a9017a1950f53ef",
+  "wallSeconds": 28.786,
+  "board": "tinyfpga-bx",
+  "trial": 1,
+  "runnerRevision": "2aefd5185e9e3fde9a74c5ca0bf11b7834b20019",
+  "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": false,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": false,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "noNewDrc": true,
+  "maskRestored": true,
+  "status": "failed"
+}
