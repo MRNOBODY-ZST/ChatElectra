@@ -33,23 +33,44 @@ const eps = 0.0001;
 function rulesForLayer(rules, layer, anchorWidth) {
   const widths = rules.track?.rows?.filter(row => row.layerId === layer);
   const tables = rules.spacing?.tables;
+  const stop = (field, observed) => unsupported('ambiguous-width-or-spacing', {
+    boardId: rules.boardId, net: rules.net, layer, unit: 'mil', ruleIssue: { field, observed },
+  });
+  if (rules.assignments?.length !== 1 || rules.assignments[0].differences?.length) {
+    return stop('assignments', { count: rules.assignments?.length ?? 0, matches: (rules.assignments ?? []).slice(0, 8) });
+  }
+  if (widths?.length !== 1) {
+    return stop('track.rows', { matchingRows: widths?.length ?? 0, source: rules.track?.source, reason: rules.track?.reason });
+  }
   // Multiple tables may have native per-layer activation/override semantics.
   // Only a single unambiguous nominal spacing matrix is supported here.
-  if (widths?.length !== 1 || rules.spacing?.state !== 'resolved' ||
-      tables?.length !== 1 || rules.assignments?.length !== 1 || rules.assignments[0].differences?.length) return;
+  if (rules.spacing?.state !== 'resolved' || tables?.length !== 1) {
+    return stop('spacing.tables', { state: rules.spacing?.state, reason: rules.spacing?.reason, source: rules.spacing?.source,
+      count: tables?.length ?? 0, tables: (tables ?? []).slice(0, 8).map(t => ({ key: t.tableKey, status: t.nativeStatus,
+        unknownCells: t.trackClearances?.filter(c => !Number.isFinite(c.clearanceMil)).map(c => c.other) })) });
+  }
   const width = widths[0];
   let widthMil = width.defaultMil;
   if (anchorWidth !== undefined) {
     // Bridging an existing trace takes its observed width, subject to known
     // limits for this net/layer. Missing limits do not authorize any width.
     if (!['partial','resolved'].includes(rules.track?.state) || !Number.isFinite(width.minMil) || width.minMil <= 0 || !Number.isFinite(width.maxMil) ||
-        width.maxMil < width.minMil || anchorWidth < width.minMil*(1-1e-12) || anchorWidth > width.maxMil*(1+1e-12)) return;
+        width.maxMil < width.minMil || anchorWidth < width.minMil*(1-1e-12) || anchorWidth > width.maxMil*(1+1e-12)) {
+      return stop('track.anchorWidthMil', { anchorWidthMil: anchorWidth, minMil: width.minMil, maxMil: width.maxMil,
+        state: rules.track?.state, source: rules.track?.source });
+    }
     widthMil = anchorWidth;
-  } else if (rules.track?.state !== 'resolved') return;
+  } else if (rules.track?.state !== 'resolved') {
+    return stop('track.state', { state: rules.track?.state, reason: rules.track?.reason, source: rules.track?.source, row: width });
+  }
   const lookup = name => tables[0].trackClearances.find(row => row.other === name)?.clearanceMil;
   const spacings = ['Track','SMD Pad','TH Pad','Via'].map(lookup);
   const edge = lookup('Board Outline');
-  if (!Number.isFinite(widthMil) || widthMil <= 0 || ![...spacings,edge].every(n => Number.isFinite(n) && n >= 0)) return;
+  if (!Number.isFinite(widthMil) || widthMil <= 0) return stop('track.widthMil', { widthMil, source: rules.track?.source });
+  if (![...spacings,edge].every(n => Number.isFinite(n) && n >= 0)) {
+    return stop('spacing.trackClearances', { tableKey: tables[0].tableKey, trackClearances: tables[0].trackClearances,
+      source: rules.spacing?.source });
+  }
   // Across supported obstacle types use the most restrictive of the nominal gaps.
   return { widthMil, clearanceMil: Math.max(...spacings), edgeMil: edge,
     sources: { width: rules.track.source, ...(anchorWidth === undefined ? {} : { widthRangeMil:[width.minMil,width.maxMil] }),
@@ -196,7 +217,7 @@ export async function loadRoutingProblem(options) {
   const anchorWidth = gap ? await readGapWidth(call, boardId, net, layer, targetRat) : undefined;
   if (gap && anchorWidth === undefined) return unsupported('unsupported-trace-gap-anchors');
   const settings = rulesForLayer(rules, layer, anchorWidth);
-  if (!settings) return unsupported('ambiguous-width-or-spacing');
+  if (settings.status) return settings;
   const { widthMil, edgeMil } = settings;
   let { clearanceMil } = settings;
   const inset = edgeMil + outline.width / 2;

@@ -163,4 +163,21 @@ describe('one observed gap between existing traces', () => {
     f.items.push({id:'foreign',layer:1,type:'Line',net:'OTHER',bbox:{left:240,right:260,bottom:195,top:205}});
     expect(await planSelectedNet(f.input)).toMatchObject({status:'blocked',reason:'trace-gap-obstructed',blockerIds:['foreign']});
   });
+  it('identifies the layer width and actual copper when a trace-gap preview is outside the rule',async()=>{
+    const f=gapFixture();
+    f.rules.track.rows[0].maxMil=7;
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'unsupported',reason:'ambiguous-width-or-spacing',
+      boardId:'board',net:'BUTTON',layer:1,unit:'mil',ruleIssue:{field:'track.anchorWidthMil',
+        observed:{anchorWidthMil:8,minMil:6,maxMil:7,source:{ruleKey:'std'}}}});
+    expect(f.write).not.toHaveBeenCalled();
+  });
+  it('reports the unresolved spacing cells from the host',async()=>{
+    const f=fixture();
+    f.rules.spacing.state='partial';
+    f.rules.spacing.reason='incomplete-spacing-matrix';
+    f.rules.spacing.tables[0].trackClearances.find(cell=>cell.other==='Via').clearanceMil=null;
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'unsupported',ruleIssue:{field:'spacing.tables',
+      observed:{state:'partial',reason:'incomplete-spacing-matrix',count:1,tables:[{key:'1',unknownCells:['Via']}]}}});
+    expect(f.write).not.toHaveBeenCalled();
+  });
 });

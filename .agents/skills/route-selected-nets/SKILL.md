@@ -28,6 +28,8 @@ node extension/scripts/plan-selected-net.mjs @routeArgs
 - `budget-exhausted` 表示本轮搜索预算用尽。记录粒度与搜索上限；需细化或增加预算时使用 `--grid-mil`、`--max-states` 重新预览。
 - `unsupported` 表示当前板况、规则或输入超出这版的建模范围。保留原因，转向指定对象的只读检查。
 
+宽度或间距歧义回执中的 `ruleIssue.field` 指向触发拒绝的字段。`track.anchorWidthMil` 需用 `observed` 中的实际线宽及该层允许范围比较；`spacing.tables` 给出表键、状态和缺少的对象间距；`assignments` 可见网络与网类的规则引用。报告网名、层、字段和已知数值。旧版本仅返回 `ambiguous-width-or-spacing` 时，要定位具体单元需再读取同一板的 `inspectNetRules`。
+
 以上退出均保留已有铜。放宽窗口、换层、移动器件或拆除锁线会改变任务范围，根据工程师指定的新范围重新规划。
 
 ## 两至三条普通网共享通道
