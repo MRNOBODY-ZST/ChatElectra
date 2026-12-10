@@ -31,7 +31,7 @@
     {"ref":"J10","kind":"isp","at":[1175,1450,0],"nets":["ISP_MISO","VCC","ISP_SCK","ISP_MOSI","RESET_N","GND"],"role":"AVR ISP"},
     {"ref":"R9","kind":"reset","at":[650,790,90],"nets":["RESET_N","VCC"],"role":"10 kOhm external reset pull-up"},
     {"ref":"C1","kind":"ceramic","at":[860,530,180],"nets":["VCC","GND"],"role":"100 nF at U1.4 and U1.3"},
-    {"ref":"C2","kind":"ceramic","at":[945,530,0],"nets":["GND","VCC"],"role":"100 nF at U1.5 and U1.6"},
+    {"ref":"C2","kind":"ceramic","at":[995,530,0],"nets":["GND","VCC"],"role":"100 nF at U1.5 and U1.6"},
     {"ref":"C3","kind":"ceramic","at":[1010,1080,180],"nets":["VCC","GND"],"role":"100 nF at U1.18 AVCC"},
     {"ref":"C4","kind":"ceramic","at":[895,1080,180],"nets":["AREF","GND"],"role":"100 nF AREF bypass at U1.20 and U1.21"},
     {"ref":"C5","kind":"bulk","at":[530,270,0],"nets":["VCC","GND"],"role":"10 uF at supply entry"}

@@ -79,7 +79,7 @@ export async function readDesign(boardId) {
     const pads=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id);
     components.push({id,ref:c.getState_Designator(),at:[c.getState_X(),c.getState_Y(),c.getState_Rotation()],
       locked:c.getState_PrimitiveLock(),pins:pads.map(p=>({num:p.getState_PadNumber(),net:p.getState_Net()||'',
-        x:p.getState_X(),y:p.getState_Y(),layer:p.getState_Layer()})).sort((a,b)=>Number(a.num)-Number(b.num))});
+        x:p.getState_X(),y:p.getState_Y(),layer:p.getState_Layer(),shape:p.getState_Pad(),angle:p.getState_Rotation()})).sort((a,b)=>Number(a.num)-Number(b.num))});
   }
   components.sort((a,b)=>a.ref.localeCompare(b.ref));
   const holes=(await eda.pcb_PrimitivePad.getAll()).filter(p=>/^H[1-4]$/.test(p.getState_PadNumber())).map(p=>({number:p.getState_PadNumber(), x:p.getState_X(),y:p.getState_Y(),

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -10,13 +10,12 @@ import { componentList, csv, populateBoard, readDesign, spec, supportNets, targe
 
 const parts = componentList();
 const nativeCall = (native,fn,value) => native('return await ('+fn.toString()+')(__CLI__.args.value);',{value});
-const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
 
-function verifyDesign(read, moved = false) {
+export function verifyDesign(read, moved = false, columnOffset = 0) {
   assert.deepEqual(read.components.map(c=>c.ref).sort(),parts.map(p=>p.ref).sort());
   for (const planned of parts) {
     const actual=read.components.find(c=>c.ref===planned.ref);
-    const pose = moved && planned.desired ? planned.desired : planned.at;
+    const pose = moved && planned.desired ? [planned.desired[0]+columnOffset, ...planned.desired.slice(1)] : planned.at;
     assert.deepEqual(actual.at.slice(0,2),pose.slice(0,2),planned.ref);
     assert.equal(((actual.at[2] - pose[2]) % 360 + 360) % 360,0,planned.ref);
     assert.equal(actual.locked,planned.locked,planned.ref);
@@ -32,36 +31,19 @@ function verifyDesign(read, moved = false) {
   assert.deepEqual(read.netNames.filter(Boolean),assigned);
 }
 
-// Author the benchmark from a complete route, then mask the sixteen specified
-// signal nets. This keeps the frozen input independent of native net filtering.
-async function routeSupport(native, boardId) {
-  const job = await native(`if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.id) throw Error('wrong PCB');
-    return await eda.pcb_Document.startAutoRouting({RoutingNets:__CLI__.args.nets,layers:[1,2],optimization:1,existingPrimitiveMode:'keep'});`,
-    {id:boardId,nets:[...supportNets,...targetNets]});
-  assert.ok(job.jobId);
-  let state;
-  const deadline=Date.now()+180000;
-  do {
-    await delay(300);
-    state=await native('return await eda.pcb_Document.getAutoJobStatus(__CLI__.args.id);',{id:job.jobId});
-  } while (['submitted','queued','running'].includes(state?.state) && Date.now()<deadline);
-  assert.equal(state?.state,'completed',JSON.stringify(state));
-  return native(`if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.id) throw Error('wrong PCB');
-    const counts={};
-    for (const type of ['Line','Arc','Polyline','Via']) {
-      const copper=(await eda['pcb_Primitive'+type].getAll()).filter(item=>type==='Via'||[1,2].includes(item.getState_Layer()));
-      const masked=[];
-      counts[type]=0;
-      for (const item of copper) {
-        if (__CLI__.args.mask.includes(item.getState_Net())) {masked.push(item.getState_PrimitiveId());continue;}
-        if (!__CLI__.args.nets.includes(item.getState_Net())) throw Error('unexpected '+type+' on '+item.getState_Net());
-        const update=item.toAsync();update.setState_PrimitiveLock(true);await update.done();
-        counts[type]++;
-      }
-      if (masked.length) await eda['pcb_Primitive'+type].delete(masked);
+// Fixture-owned locked copper captured from the original support-route baseline.
+async function installSupport(native, boardId) {
+  const copper = JSON.parse(await readFile(new URL('../../tests/cases/mcu-2l/protected-copper.json',import.meta.url),'utf8'));
+  return native(`const {boardId,lines,vias,nets}=__CLI__.args;
+    if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('wrong PCB');
+    for (const [net,layer,x1,y1,x2,y2,width] of lines) {
+      if (!nets.includes(net) || !await eda.pcb_PrimitiveLine.create(net,layer,x1,y1,x2,y2,width,true)) throw Error('failed support line');
     }
-    if (!await eda.pcb_Document.save()) throw Error('failed to save locked support copper');
-    return counts;`,{id:boardId,nets:supportNets,mask:targetNets});
+    for (const [net,x,y,hole,diameter] of vias) {
+      if (!nets.includes(net) || !await eda.pcb_PrimitiveVia.create(net,x,y,hole,diameter,undefined,undefined,undefined,true)) throw Error('failed support via');
+    }
+    if (!await eda.pcb_Document.save()) throw Error('failed to save fixture');
+    return {Line:lines.length,Via:vias.length};`,{boardId,nets:supportNets,lines:copper.lines,vias:copper.vias});
 }
 
 export async function generateInput(folder) {
@@ -71,7 +53,7 @@ export async function generateInput(folder) {
     await focus(native,project.pcbId,true);
     const read=await nativeCall(native,readDesign,project.pcbId);
     verifyDesign(read);
-    const lockCounts=await routeSupport(native,project.pcbId);
+    const lockCounts=await installSupport(native,project.pcbId);
     await focus(native,project.pcbId,true);
     const saved=await nativeCall(native,readDesign,project.pcbId);
     verifyDesign(saved);
