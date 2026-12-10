@@ -55,6 +55,8 @@ def result_record(path, data):
     candidates = data.get("candidates", 1)
     if data.get("diagnostic", {}).get("kind") == "read-only-planner-region-observation":
         candidates = int(data["diagnostic"]["plan"]["status"] == "planned")
+    elif data.get("mode") == "R1-deterministic" and "plannerStatus" in data:
+        candidates = int(data["plannerStatus"] == "planned")
     return {**{key:data[key] for key in ("board","mode","trial","status","wallSeconds","maskedSha256")},
             "evidenceFile":path.name,"evidenceSha256":digest(path.read_bytes()),
             "candidates":candidates,"replans":data.get("replans",0)}

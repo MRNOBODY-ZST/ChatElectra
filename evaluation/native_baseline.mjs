@@ -271,6 +271,7 @@ async function attempt() {
     if (plan.ruleSources?.netScan || plan.courtyardGraphics) {
       result.plannerEvidence={
         ...(plan.ruleSources?.netScan ? {netScan:plan.ruleSources.netScan} : {}),
+        ...(plan.blockerIds?.length ? {blockerIds:plan.blockerIds} : {}),
         ...(plan.courtyardGraphics ? {courtyardGraphics:plan.courtyardGraphics} : {})
       };
     }
