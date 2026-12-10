@@ -29,6 +29,14 @@ python "$repo/evaluation/review_pour_distance.py" $capture --trace-id $observed.
 
 复算项目已归档的真实用户入口样例时，设置 `$capture = "$repo/evaluation/rule-regression/bmp280-user-pour-entry/capture"` 即可执行上面两行。[实机采集与离线复算回执](../../../evaluation/rule-regression/bmp280-user-pour-entry/live-entry-1.json)
 
+若用户要的是这根直线到多个异网铺铜的最近间距，列出该底层所有实际铺铜网。在现场与离线命令中，保留一个 `--pour-net`，为其他网分别增加 `--additional-pour-net`。报告列出 `pourNets`、`pourFrames` 和到整个并集的净距。当用户指定只查一个网时，保持其范围；多个参考网的独立距离需要各有网络归属的图形证据。
+
+```powershell
+python "$repo/evaluation/review_pour_distance.py" "$repo/evaluation/native-holdout/direct-gap-capture-2" --trace-id bd944c15aa589c90 --trace-net KEY1 --pour-net GND --additional-pour-net VUSB
+```
+
+这个固定样本中，底层 GND 与 VUSB 共三个母区。读取一般及各网实际绑定的 `Copper Safe Spacing` 矩阵中 `Track` 对 `Copper/Plane Zone` 的单元，核对表的适用层、局部例外及网对覆盖。若参考网采用不同阈值，该并集的下界达到所有相关阈值时，可以证明每一项满足。与 DRC 对照时，核对分项和 PCB 对原理图的绑定是否一致。[Key-Gle 光绘实测、阈值与 DRC 差异](../../../evaluation/native-holdout/direct-gap.md)
+
 仓库中较早的 `bmp280-copper-capture` 研究包采用保存重开回执作身份依据。遇到该包可直接运行以下两条命令，分别取得制造图边距和已配准的 SDK 原生面边距。采集格式及两者差约 5 mil 的原因见[实测说明](../../../evaluation/rule-regression/bmp280-copper-capture/README.md)。
 
 ```powershell
@@ -39,4 +47,4 @@ python "$repo/evaluation/pour_clearance_bounds.py" "$sample/native.json" "$sampl
 
 报告板 UUID、走线 ID 和端点、线宽、参考网、证据目录，以及 `lowerMil` 到 `upperMil` 的完整区间。距离取整条圆头铜线与参考网实际铺铜图形并集之间的最近边距。若有适用的最小间距，说明阈值及其来源，用原始 `lowerNm`、`upperNm` 比较，1 mil 等于 25,400 nm。下界达到阈值即可确认该对象对满足要求，上界低于阈值即可确认不足，区间跨过阈值时仍待判定。整板其余铜、焊盘、连通性与 DRC 另有独立对象和判据。
 
-`unknown` 时返回具体原因。两张图本身只按对象类型导出，铜所属网络需通过同一板、同一时间窗内全局及各边框关联的派生填充核实。若存在多个实际铺铜网、参考网的边框缺少派生填充、采集中活动板或记录签名变化，或制造图中的绘制指令无法建模，就保留未知。
+`unknown` 时返回具体原因。两张图按对象类型导出，铜所属网络需通过同一板、同一时间窗内全局及各边框关联的派生填充核实。若实际铺铜网超出指定集合、所选网的边框缺少派生填充、采集中活动板或记录签名变化，或制造图中的绘制指令无法建模，就保留未知。
