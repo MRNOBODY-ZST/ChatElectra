@@ -1,0 +1,47 @@
+{
+  "board": "tinyfpga-bx",
+  "mode": "R2-harness",
+  "trial": 1,
+  "runnerSha256": "4837c2febedee48eff9b3f02379d449e58ab0bc48156b672c3805de58a9a97a8",
+  "phases": [
+    {
+      "phase": "first-board-tree-read",
+      "seconds": 0.75
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 4.77
+    },
+    {
+      "phase": "import-board-association",
+      "seconds": 8.53
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 14.79
+    },
+    {
+      "phase": "import-board-save",
+      "seconds": 15.54
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 16.3
+    },
+    {
+      "phase": "other-native-command",
+      "seconds": 19.83
+    },
+    {
+      "phase": "native-copper-readback",
+      "seconds": 20.83
+    },
+    {
+      "phase": "model-binding-created",
+      "seconds": 22.59
+    }
+  ],
+  "childWallSeconds": 62.448,
+  "classification": "model-tool-call-returned",
+  "nativeStatus": "unsupported"
+}

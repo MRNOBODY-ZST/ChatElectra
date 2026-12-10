@@ -1,0 +1,81 @@
+{
+  "mode": "R2-harness",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "not-applicable"
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 21,
+  "reason": "net-rule-scan-limit",
+  "answer": {
+    "status": "unsupported",
+    "reason": "net-rule-scan-limit",
+    "copyId": null
+  },
+  "toolCalls": [
+    {
+      "tool": "preview_routes",
+      "state": "completed",
+      "isError": false,
+      "status": "unsupported",
+      "reason": "net-rule-scan-limit",
+      "copyId": null,
+      "sourceBoardId": null,
+      "saved": null,
+      "args": {
+        "session": "b0a14686-a268-4760-8356-cb44ce79f97a",
+        "boardId": "52caa9452ee66dee",
+        "layer": 1,
+        "nets": [
+          "LED"
+        ],
+        "bounds": {
+          "left": 5862.53409448819,
+          "right": 5962.53409448819,
+          "bottom": -4354.18437007874,
+          "top": -4144.891771653543
+        }
+      }
+    }
+  ],
+  "configuredModel": "gpt-6.2-astra",
+  "cli": "codex-cli 0.175.0",
+  "wallSeconds": 57.234,
+  "board": "tinyfpga-bx",
+  "trial": 2,
+  "runnerRevision": "5269daf2dbbfc44cbb923d5656f0bab736a95989",
+  "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": false,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": false,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "unsupported"
+}
