@@ -3,10 +3,11 @@
 Optional audit dependencies: gerbonara==1.5.0 and shapely==2.1.2.
 """
 from collections import Counter
+import argparse
 import hashlib
 from importlib.metadata import version
 import json
-from math import dist, isclose
+from math import isclose
 from pathlib import Path
 
 
@@ -14,7 +15,7 @@ CAPTURE = Path(__file__).parent / "rule-regression/bmp280-copper-capture"
 MM_PER_MIL = 0.0254
 
 
-def compare(capture):
+def compare(capture, trace_net="CS", pour_nets=("GND",)):
     from gerbonara import GerberFile
     from gerbonara.apertures import CircleAperture
     from gerbonara.graphic_objects import Arc, Line, Region
@@ -24,10 +25,11 @@ def compare(capture):
 
     native = json.loads((capture / "native.json").read_bytes())
     trace = native["trace"]
-    ground = native["globalBottomPoured"]
-    if (trace["net"] != "CS" or trace["layer"] != 2 or native["bottomGroundFrameCount"] != 1
-            or len(ground) != 1 or ground[0]["layer"] != 2 or ground[0]["net"] != "GND"):
-        raise ValueError("Expected a CS trace and exactly one bottom-layer GND fill")
+    poured = native["globalBottomPoured"]
+    if (not pour_nets or len(set(pour_nets))!=len(pour_nets) or trace_net in pour_nets or
+            trace["net"]!=trace_net or trace["layer"]!=2 or any(row["layer"]!=2 for row in poured) or
+            {row["net"] for row in poured}!=set(pour_nets)):
+        raise ValueError("The native trace or the set of actual bottom pour nets differs from the query")
     layers, hashes = {}, {}
     for name in ("bottom-full", "bottom-copperfilled"):
         path = capture / (name + ".gbl")
@@ -40,19 +42,24 @@ def compare(capture):
             raise ValueError("Export hash, bottom layer, reflection or object filter differs")
         layers[name] = GerberFile.open(path).objects
     endpoints = [tuple(v * MM_PER_MIL for v in trace[key]) for key in ("a", "b")]
-    stroke = LineString(endpoints)
     width_mm = trace["widthMil"] * MM_PER_MIL
+    # RS-274X 4.5 mm coordinates round each numeric coordinate to a 10 nm grid.
+    half_grid_mm = 0.000005
     # Verify the registration against the actual native track in the complete plot.
     matching = []
     for i, obj in enumerate(layers["bottom-full"]):
         if not (isinstance(obj, Line) and obj.unit == MM and isinstance(obj.aperture, CircleAperture)
-                and obj.polarity_dark and isclose(obj.aperture.diameter, width_mm, rel_tol=0, abs_tol=1e-8)):
+                and obj.polarity_dark and isclose(obj.aperture.diameter, width_mm, rel_tol=0, abs_tol=half_grid_mm)):
             continue
         actual = [(obj.x1, obj.y1), (obj.x2, obj.y2)]
-        if any(all(dist(a,b) <= 1e-8 for a,b in zip(p, endpoints)) for p in (actual, actual[::-1])):
+        if any(all(isclose(x,y,rel_tol=0,abs_tol=half_grid_mm) for a,b in zip(p,endpoints) for x,y in zip(a,b))
+               for p in (actual,actual[::-1])):
             matching.append(i)
     if len(matching) != 1:
-        raise ValueError("Expected a unique matching CS segment in the complete Gerber")
+        raise ValueError("Expected a unique matching segment in the complete Gerber")
+    plotted=layers["bottom-full"][matching[0]]
+    stroke=LineString([(plotted.x1,plotted.y1),(plotted.x2,plotted.y2)])
+    width_mm=plotted.aperture.diameter
 
     objects = layers["bottom-copperfilled"]
     counts = Counter(type(o).__name__ for o in objects)
@@ -79,7 +86,7 @@ def compare(capture):
                 points = [(edges[0].x1, edges[0].y1), *((e.x2, e.y2) for e in edges)]
                 clearance = stroke.distance(LineString(points)) - (width_mm + obj.aperture.diameter) / 2
             else:
-                raise ValueError("Unsupported Gerber object in GND-only plot")
+                raise ValueError("Unsupported Gerber object in the selected pours")
             distances.append((max(0.0, clearance) / MM_PER_MIL, i))
         gap, nearest = min(distances)
         estimates.append({"requestedArcToleranceMm": tolerance, "gapEstimateMil": gap,
@@ -87,8 +94,15 @@ def compare(capture):
     return {"method": "numerical independent cross-check", "gerbonara": version("gerbonara"),
             "shapely": version("shapely"), "geos": geos_version_string, "boardId": native["boardId"],
             "nativeDesignHash": native["normalizedRecordSha256"], "plotHashes": hashes, "trace": trace,
-            "completePlotMatchingLineIndex": matching[0], "groundOnlyObjects": dict(counts), "estimates": estimates}
+            "completePlotMatchingLineIndex": matching[0],
+            **({"groundOnlyObjects":dict(counts)} if tuple(pour_nets)==("GND",) else {"pourNets":list(pour_nets),"pourOnlyObjects":dict(counts)}),
+            "estimates": estimates}
 
 
 if __name__ == "__main__":
-    print(json.dumps(compare(CAPTURE), indent=2, allow_nan=False))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("capture",nargs="?",type=Path,default=CAPTURE)
+    parser.add_argument("--trace-net",default="CS")
+    parser.add_argument("--pour-net",action="append",help="Include this bottom pour net in the union (repeatable)")
+    args=parser.parse_args()
+    print(json.dumps(compare(args.capture,args.trace_net,args.pour_net or ["GND"]), indent=2, allow_nan=False))

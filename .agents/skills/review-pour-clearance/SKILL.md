@@ -29,7 +29,7 @@ python "$repo/evaluation/review_pour_distance.py" $capture --trace-id $observed.
 
 复算项目已归档的真实用户入口样例时，设置 `$capture = "$repo/evaluation/rule-regression/bmp280-user-pour-entry/capture"` 即可执行上面两行。[实机采集与离线复算回执](../../../evaluation/rule-regression/bmp280-user-pour-entry/live-entry-1.json)
 
-若用户要的是这根直线到多个异网铺铜的最近间距，列出该底层所有实际铺铜网。在现场与离线命令中，保留一个 `--pour-net`，为其他网分别增加 `--additional-pour-net`。报告列出 `pourNets`、`pourFrames` 和到整个并集的净距。当用户指定只查一个网时，保持其范围；多个参考网的独立距离需要各有网络归属的图形证据。
+若用户要的是这根直线到多个异网铺铜的最近间距，列出该底层所有实际铺铜网。Workbench MCP 的现场及离线调用都支持例如 `"pourNet":"GND","additionalPourNets":["VUSB"]`，其余字段与单网模式相同。使用 CLI 时保留一个 `--pour-net`，为其他网分别增加 `--additional-pour-net`。报告列出 `pourNets`、`pourFrames` 和到整个并集的净距。当用户指定只查一个网时，保持其范围；多个参考网的独立距离需要各有网络归属的图形证据。
 
 ```powershell
 python "$repo/evaluation/review_pour_distance.py" "$repo/evaluation/native-holdout/direct-gap-capture-2" --trace-id bd944c15aa589c90 --trace-net KEY1 --pour-net GND --additional-pour-net VUSB

@@ -19,6 +19,8 @@
 
 底层两个 GND 母区 `e29`、`e58` 分别关联 12、8 个填充，VUSB 母区 `e814` 关联 6 个填充。全局清单与每一母区的派生清单按 ID、所属网及轮廓对账。完整光绘的 KEY1 铜线直径为 127000 nm，中心线从 (1651000,1524000) 到 (3530130,1524000) nm。到实铺 GND 和 VUSB 图形并集的最近铜边距为 **202519 至 202539 nm，即 7.973188976 至 7.973976378 mil**。测量包括 4 个实心区域、68 个圆笔直线和 50 个圆弧，不支持从这个并集结果分别推断每个网的最近距离。[投影与数值边界](direct-gap-2.json)
 
+用 Gerbonara 1.5.0 和 Shapely 2.1.2/GEOS 3.13.1 对同一两份 GBL 做独立数值复算，结果为 7.973009–7.973877 mil（圆弧误差分别为 0.0001 与 0.00001 mm），包围住制造图计算的区间。该复算要求设置 `PYTHONPATH` 指向包含这两个库的独立环境。[独立复算回执](direct-gap-gerbonara.json)
+
 原生规则中，KEY1、GND、VUSB 的 `Copper Safe Spacing` 均绑定 `Copper_copperRegion`；普通 `Safe Spacing` 命中默认 `copperThickness1oz`。两套规则的表 `1` 均启用，`Copper/Plane Zone` 对 `Track` 的单元 [7,0] 同为 0.1999996 mm，约 7.874 mil，网对间距覆盖表为空。光绘边距的下界高出该标称值约 0.0992 mil。原生轮廓的包围盒与求解器的一般障碍间距都不能替代这次铜边测量。[规则与实际分配](direct-gap-2.json)
 
 原板 DRC 的 12 项包含一项 `Import Changes / Netlist Error`。遮盖板另外增加两项 `Common / No Connection`，共 14 项。副本恢复导通后实测 11 项。项目树表明源 PCB 的 `parentBoardName` 为 `Key Gle`，配对原理图为 `3d76f23d83d04c048bddee9c2be78cc7`；副本位于同一个工程且 `parentBoardName=null`，该工程唯一的板级关系仍指向源 PCB。这一变化限制了副本 DRC 与原板间的比较。两项断连的消失可与修复对应，第三项网表 DRC 的消失不计为布线收益。此样本的铜与制造图证据不能证明已得到配对的原理图＋PCB 工程副本。[板、原理图和图页对应关系](direct-gap-2.json)

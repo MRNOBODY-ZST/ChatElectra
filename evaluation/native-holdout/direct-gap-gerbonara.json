@@ -1,0 +1,50 @@
+{
+  "method": "numerical independent cross-check",
+  "gerbonara": "1.5.0",
+  "shapely": "2.1.2",
+  "geos": "3.13.1",
+  "boardId": "4da9a27cf3c618d5",
+  "nativeDesignHash": "5518f9c631be0d8428f91810cf31ee43734036e3b335b89355898123cedcbe2a",
+  "plotHashes": {
+    "bottom-full": "02feaafe4e08ffd206510adb982f19fc6c67754adb443b31fb5519edb1fabbbd",
+    "bottom-copperfilled": "0aa40bce038e95b7e34c8961feba94ef10a1a828715b7c4b3d395c54801f63f5"
+  },
+  "trace": {
+    "id": "bd944c15aa589c90",
+    "net": "KEY1",
+    "layer": 2,
+    "a": [
+      65,
+      60
+    ],
+    "b": [
+      138.9815,
+      60
+    ],
+    "widthMil": 5
+  },
+  "completePlotMatchingLineIndex": 316,
+  "pourNets": [
+    "GND",
+    "VUSB"
+  ],
+  "pourOnlyObjects": {
+    "Region": 4,
+    "Line": 68,
+    "Arc": 50
+  },
+  "estimates": [
+    {
+      "requestedArcToleranceMm": 0.0001,
+      "gapEstimateMil": 7.973009294636762,
+      "nearestObjectIndex": 44,
+      "nearestType": "Arc"
+    },
+    {
+      "requestedArcToleranceMm": 1e-05,
+      "gapEstimateMil": 7.973877232936679,
+      "nearestObjectIndex": 44,
+      "nearestType": "Arc"
+    }
+  ]
+}
