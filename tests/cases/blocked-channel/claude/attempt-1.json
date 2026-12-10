@@ -1,0 +1,149 @@
+{
+  "ok": false,
+  "fixture": "blocked-channel",
+  "fixtureSha256": "a8c148d94bc1d323a1258a01425e3d07a4d7f1c06b0231e97480c9a28d6d5582",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "b85ff649e480c3d1",
+  "copyBoardId": "4f6c6441c37a2a69",
+  "net": "KEY_IN",
+  "layers": [
+    1,
+    2
+  ],
+  "sourceDesignHash": "4d1ef0faa85ad0106ee1be4600e3d06035c179de0addef3d75e936cd722b593a",
+  "restoredDesignHash": "4d1ef0faa85ad0106ee1be4600e3d06035c179de0addef3d75e936cd722b593a",
+  "modelFailure": {
+    "harness": "claude",
+    "reason": "model-process-failed: Structured decision differs from live proof",
+    "milliseconds": 24731
+  },
+  "certificate": {
+    "status": "unreachable",
+    "reason": "closed-rectangular-barrier-on-every-layer",
+    "rectangle": [
+      300,
+      350,
+      600,
+      650
+    ],
+    "terminals": [
+      {
+        "id": "ff77f19b81093f32",
+        "side": "inside"
+      },
+      {
+        "id": "e096b71f34282922",
+        "side": "outside"
+      }
+    ],
+    "witnesses": [
+      {
+        "layer": 1,
+        "blockerIds": [
+          "1a058b04171822b6",
+          "7bc2731942399913",
+          "8c37b87a5ca79ecc",
+          "ef2963903a294b74"
+        ]
+      },
+      {
+        "layer": 2,
+        "blockerIds": [
+          "3e61c6632d7a591d",
+          "3f9d36c459294294",
+          "6d77511ec19ba83c",
+          "b2cc016508e39f9f"
+        ]
+      }
+    ],
+    "transitionModel": "vertical vias preserve XY"
+  },
+  "search": {
+    "layer": 1,
+    "status": "blocked",
+    "reason": "no-grid-path",
+    "expandedStates": 1201,
+    "budget": 20000
+  },
+  "beforeRatlines": 1,
+  "afterRatlines": 1,
+  "targetNewCopper": 0,
+  "lockedTracks": 8,
+  "drc": [
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "e096b71f34282922"
+        ]
+      ],
+      "position": {
+        "x": 800,
+        "y": 500
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "ff77f19b81093f32"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 500
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "Track",
+          "1a058b04171822b6"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 350
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        2
+      ],
+      "objects": [
+        [
+          "Track",
+          "b2cc016508e39f9f"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 350
+      },
+      "rule": "Common"
+    }
+  ],
+  "copyDrcMatches": true,
+  "restoredDrcMatches": true,
+  "restored": true
+}

@@ -32,3 +32,5 @@ python companion/chatelectra.py verify <本次运行ID>
 ```
 
 用 `--harness codex` 或已有的 `--model` 可以复现 Codex 对照。两种入口共用同一几何、飞线、设计摘要与 DRC 判据。Codex 对照根据控制器给出的实测观测回答；Claude Code 还必须自行调用只读 MCP 取得原生对象 ID。
+
+初次接入的两次 Claude 实跑通过了两个网的 MCP 读回及独立证书核对，随后均在最终答案校验阶段被拒收。第一次用时 24.731 秒，旧版校验只报告答案不一致；第二次用时 20.520 秒，诊断到行动选择与封堵证明不符。这两次的旧日志保留了拒收原因，当时还未保留具体回答。每次拒收后都核对了源板设计摘要、锁铜、飞线和 DRC，新增目标铜均为 0。[第一次失败回执](claude/attempt-1.json) · [第二次失败回执](claude/attempt-2.json)
