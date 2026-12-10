@@ -35,3 +35,5 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 几何索引用 SQLite 整数 R-tree：原生 mil 包围盒四舍六入、遇半至偶，换算成整数纳米，返回保留原始 mil 字段的记录。对象 ID、网名、锁定属性、层、原生焊盘号和坐标保留，底层对象沿用宿主的板坐标。面积查询返回包围盒相交候选。铜区等只有摘要的对象按摘要保存，实际回填与电气连通需回到宿主验证。差异只比较同工程、同一观察区域内对象，列出新增、消失、内容变化及受影响的原锁定对象。因移动而出窗口的对象亦会列为消失。
 
 可用 `node extension/scripts/test-live-snapshot.mjs ./new-eir-case` 从隔离实板重放。0.3.0 在锁线夹具上从源板读出 4 个区域对象，落铜副本保存重开后读出 7 个。离线索引比较得到新增 3 段目标铜，其余对象与层映射保持一致。
+
+要测已建索引的查询耗时，运行 `python companion/profile_index.py ./after.json --samples 120`。种子固定，抽取有效原生 ID，分别测精确查询与包围盒相交查询，返回有效样本数、实际不同 ID 数与 p50 / p95。七个对象的小窗口只代表热内存 SQLite 微基准，完整 A 板、首次读取、求解及 EDA 回读应分别测量。[本次小窗口数据](../docs/evidence/small-region-latency.json)

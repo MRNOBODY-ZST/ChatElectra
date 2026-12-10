@@ -1,0 +1,23 @@
+{
+  "schema": "chatelectra.region/1",
+  "pcbRevision": "56e2fb54a3cb4eafa5f3674c6a74ebc64643379c85473b1dd25eb5247f61c7d0",
+  "observedObjects": 7,
+  "seed": 609,
+  "uniqueSelectedIds": 7,
+  "indexBuildMs": 0.6523,
+  "identity": {
+    "samples": 120,
+    "p50Ms": 0.0052,
+    "p95Ms": 0.0065,
+    "maxMs": 0.0242
+  },
+  "bbox": {
+    "samples": 120,
+    "p50Ms": 0.0218,
+    "p95Ms": 0.0302,
+    "maxMs": 0.0825
+  },
+  "storage": "warm in-memory SQLite",
+  "sqliteVersion": "3.50.4",
+  "pythonVersion": "3.13.11"
+}
