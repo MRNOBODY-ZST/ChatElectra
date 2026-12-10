@@ -145,10 +145,10 @@ def summarize(native, original, counts, net, masked):
             "sourceBoardSilkTextCount":sum(src_silk.values()), "missingSourceBoardSilkTexts":list(missing_silk.elements())[:8]}
 
 
-def import_project(directory, session, folder, data, ext):
+def import_project(directory, session, folder, data, ext, file_type=None):
     folder.mkdir()
     filename = json.dumps(folder.name+ext)
-    fmt = "EAGLE" if ext == ".brd" else "KiCad"
+    fmt = file_type or ("EAGLE" if ext == ".brd" else "KiCad")
     compressed = len(data)>650000
     payload = json.dumps(base64.b64encode(gzip.compress(data) if compressed else data).decode())
     unpack = ("await (async()=>{const r=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();"
