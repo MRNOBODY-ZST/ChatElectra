@@ -93,10 +93,21 @@ export function boardOutline(shapes) {
     const p = shape.path;
     if (p[0] === 'R') {
       if (shape.type !== 'POLY' || shapes.length !== 1 || p.length !== 7 || !p.slice(1).every(Number.isFinite) ||
-          p[5] !== 0 || p[6] !== 0 || p[3] <= 0 || p[4] <= 0) return;
+          p[5] !== 0 || p[3] <= 0 || p[4] <= 0) return;
       const right = p[1]+p[3], bottom = p[2]-p[4];
       if (!Number.isFinite(right) || !Number.isFinite(bottom) || right <= p[1] || bottom >= p[2]) return;
-      return { ids, width:shape.width, left:p[1], right, bottom, top:p[2], kind:'rectangle', edges:[] };
+      // Seven-field native POLY R: left, top, width, height, rotation, radius in mil.
+      // Rotated outlines and radii requiring host-specific clamping are unresolved.
+      const radius = p[6];
+      if (radius < 0 || radius > Math.min(p[3],p[4])/2) return;
+      const result = { ids, width:shape.width, left:p[1], right, bottom, top:p[2], kind:'rectangle', edges:[] };
+      if (radius === 0) return result;
+      const xRanges = [[p[1],p[1]+radius],[right-radius,right]];
+      const yRanges = [[bottom,bottom+radius],[p[2]-radius,p[2]]];
+      if ([...xRanges,...yRanges].some(([lo,hi]) => lo >= hi)) return;
+      const corners = xRanges.flatMap(([left,right]) => yRanges.map(([bottom,top]) =>
+        ({ id:shape.id, width:shape.width, box:{left,right,bottom,top} })));
+      return { ...result, kind:'rounded-rectangle', radius, corners };
     }
     if (!parseEdges(shape,edges)) return;
   }
@@ -111,6 +122,12 @@ export function boardOutline(shapes) {
 
 export function insideOutline(p, outline) {
   if (!(p?.x > outline.left && p.x < outline.right && p.y > outline.bottom && p.y < outline.top)) return false;
+  if (outline.kind === 'rounded-rectangle') {
+    const r = outline.radius;
+    const dx = Math.max(0, outline.left+r-p.x, p.x-(outline.right-r));
+    const dy = Math.max(0, outline.bottom+r-p.y, p.y-(outline.top-r));
+    return Math.hypot(dx,dy) < r;
+  }
   if (!outline.edges.length) return true;
   let inside = false;
   for (const {a,b} of outline.edges) {
@@ -120,7 +137,9 @@ export function insideOutline(p, outline) {
 }
 
 export function edgeObstacles(outline, edgeMil, clearanceMil) {
-  return outline.edges.map(({box,id,width},i) => {
+  // Straight sides of an R outline use the inset board bounds. Reserve each
+  // rounded corner's full square, as for an explicit quarter-circle ARC.
+  return (outline.corners ?? outline.edges).map(({box,id,width},i) => {
     // planTrace already adds clearanceMil and half the proposed trace width.
     const extra = Math.max(0, edgeMil + width/2 - clearanceMil);
     return { id:'board-edge/'+id+'/'+i, bbox:{ left:box.left-extra, right:box.right+extra,

@@ -30,6 +30,10 @@ describe('native board contours', () => {
     ['non-finite coordinate',[poly('n',[0,0,'L',NaN,3,20,0,0,0])]],
     ['over-precision coordinate',[poly('n',[0,0,'L',100.00000001,3,20,0,0,0])]],
     ['extra rectangle',[loop('a',square),poly('b',['R',1,2,3,4,0,0])]],
+    ['unverified native rotation',[poly('r',['R',-80,100,200,120,45,12])]],
+    ['overlapping corner radii',[poly('r',['R',-80,100,200,120,0,61])]],
+    ['negative radius',[poly('r',['R',-80,100,200,120,0,-1])]],
+    ['alternate eight-field R encoding',[poly('r',['R',-80,100,200,120,0,1,12])]],
   ])('rejects %s', (_label,shapes) => expect(boardOutline(shapes)).toBeUndefined());
 
   it('routes around a concave notch even when both endpoints and the straight shortcut are in the overall bbox', () => {
@@ -56,5 +60,37 @@ describe('native board contours', () => {
       widthMil:4,clearanceMil:1,gridMil:5,maxStates:20000,obstacles:edgeObstacles(outline,6,1) });
     expect(solve({x:15,y:15}).status).toBe('blocked');
     expect(solve({x:35,y:35}).status).toBe('planned');
+  });
+
+  it('computes rounded R membership in PCB coordinates and reserves all four corner envelopes', () => {
+    const outline=boardOutline([poly('rim',['R',-80,100,200,120,0,30],4)]);
+    expect(outline).toMatchObject({kind:'rounded-rectangle', left:-80,right:120,top:100,bottom:-20,radius:30});
+    for (const [cx,cy,sx,sy] of [[-50,70,-1,1],[90,70,1,1],[-50,10,-1,-1],[90,10,1,-1]]) {
+      for (const [delta,expected] of [[25,false],[20,true]]) {
+        expect(insideOutline({x:cx+sx*delta,y:cy+sy*delta},outline)).toBe(expected);
+      }
+    }
+    const obstacles=edgeObstacles(outline,8,3);
+    expect(obstacles).toHaveLength(4);
+    expect(obstacles[0].bbox).toEqual({left:-87,right:-43,bottom:-27,top:17});
+    const solve = (start,end) => planTrace({ start, end, widthMil:4, clearanceMil:3, gridMil:2,
+      bounds:{left:-70,bottom:-10,right:110,top:90}, obstacles, directOnly:true });
+    expect(solve({x:-65,y:30},{x:-35,y:0}).status).toBe('blocked');
+    expect(solve({x:0,y:20},{x:0,y:60}).status).toBe('planned');
+  });
+
+  it('keeps a tangent out and conservatively blocks corner paths, including a half-height fillet', () => {
+    const outline = boardOutline([poly('capsule',['R',0,100,200,100,0,50])]);
+    // The 30-40-50 triangle is exactly on the top-left circular boundary.
+    expect(insideOutline({x:20,y:90},outline)).toBe(false);
+    expect(insideOutline({x:21,y:90},outline)).toBe(true);
+    const obstacles=edgeObstacles(outline,0,0);
+    const along=(start,end)=>planTrace({start,end,bounds:{left:0,bottom:0,right:200,top:100},
+      obstacles,directOnly:true,widthMil:2,clearanceMil:0});
+    expect(along({x:25,y:80},{x:100,y:80}).status).toBe('blocked');
+    expect(along({x:60,y:50},{x:140,y:50}).status).toBe('planned');
+    const plain=boardOutline([poly('plain',['R',0,100,200,100,0,0])]);
+    expect(plain.kind).toBe('rectangle');
+    expect(edgeObstacles(plain,0,0)).toEqual([]);
   });
 });
