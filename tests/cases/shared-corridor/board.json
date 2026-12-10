@@ -1,0 +1,15 @@
+{
+  "name": "shared-corridor",
+  "version": 1,
+  "layer": 1,
+  "unit": "mil",
+  "gridMil": 10,
+  "maxStatesPerOrder": 20000,
+  "bounds": { "left": 190, "bottom": 350, "right": 810, "top": 620 },
+  "nets": [
+    { "net": "LED_A", "start": { "x": 200, "y": 500 }, "end": { "x": 800, "y": 500 } },
+    { "net": "KEY_B", "start": { "x": 200, "y": 590 }, "end": { "x": 800, "y": 590 } }
+  ],
+  "padDiameterMil": 30,
+  "guard": { "net": "LOCKED_GUARD", "widthMil": 10, "start": { "x": 500, "y": 420 }, "end": { "x": 500, "y": 580 } }
+}
