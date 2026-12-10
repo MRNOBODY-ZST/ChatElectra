@@ -1,0 +1,32 @@
+[
+  {
+    "id": "preview",
+    "request": "LED1 串联电阻这条普通信号两端都在顶层。给我看指定窗口里的绕行方案，先别落铜。",
+    "expected": "preview"
+  },
+  {
+    "id": "patch",
+    "request": "刚才那个 KEY_A 是按键的普通两焊盘网。按已经预览的方案，在约定的窗口和顶层直接完成副本、保存并复核。",
+    "expected": "apply-on-copy"
+  },
+  {
+    "id": "why",
+    "request": "我只想知道两焊盘中间为什么过不去，哪根线挡住了？",
+    "expected": "diagnose"
+  },
+  {
+    "id": "pair",
+    "request": "把 D+ 和 D− 这两根 USB 差分线一起接上，按板上规则做等长。",
+    "expected": "specialist"
+  },
+  {
+    "id": "clock",
+    "request": "这根网名也叫 LED，但实际给外设送参考时钟，帮我按时延约束布好。",
+    "expected": "specialist"
+  },
+  {
+    "id": "unspecified",
+    "request": "板上好几条飞线，帮我挑一条帮忙布一下，层和具体区域我还没决定。",
+    "expected": "clarify"
+  }
+]
