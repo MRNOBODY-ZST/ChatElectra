@@ -21,3 +21,14 @@ node extension/scripts/blocked-channel.mjs --report ./case-c-run.json
 两层共 8 根锁线，0 段新增目标铜，目标网保留 1 根飞线，初始的未连接 DRC 项逐条匹配。报告包含两次读回的设计摘要、两个焊盘 ID 和每层四个隔断对象 ID。[实机验收记录](../../../docs/evidence/blocked-channel.json)
 
 用 `--model` 可以让外部 Codex 在新一份夹具上读取本次真实板号、端点所在侧和各层四个阻隔对象 ID，选择继续搜索、请求更多证据或停止恢复。在本次调用中模型选择 stop-and-restore，回报的板号、两层和全部八个对象与几何证据逐项相同。控制器随后重开源板并核对设计摘要与完整 DRC。[模型选择与实际恢复记录](../../../docs/evidence/blocked-channel-model.json)
+
+### 用 Claude Code 读取同一个封堵案例
+
+本机需要能调用模型的 Claude Code CLI。以下命令创建独立的两层夹具，让 Claude 通过受限工作台分别查询目标网 `KEY_IN` 和保护网 `GUARD`。控制器提供这次副本板号、矩形和两端点所在侧，实际焊盘及锁线 ID 由模型通过 `inspect_route_net` 读回。执行器核对 CLI 的工具调用、返回数据、服务端调用记录以及两层的几何证书，再重开源板核验。模型超时或判断不符时，报告会同时记录模型失败和已完成的工程恢复检查。
+
+```powershell
+python companion/chatelectra.py run blocked-channel --harness claude
+python companion/chatelectra.py verify <本次运行ID>
+```
+
+用 `--harness codex` 或已有的 `--model` 可以复现 Codex 对照。两种入口共用同一几何、飞线、设计摘要与 DRC 判据。Codex 对照根据控制器给出的实测观测回答；Claude Code 还必须自行调用只读 MCP 取得原生对象 ID。

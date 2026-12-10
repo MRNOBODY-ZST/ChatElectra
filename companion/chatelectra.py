@@ -180,12 +180,29 @@ def verify(run_dir):
                    len(rep["ratlines"])==7 and not any(rep["ratlines"].values()),"four-layer replacement failed")
     elif name == "blocked-channel":
         proof = result["certificate"]
+        ensure("modelFailure" not in result, "blocked-channel model evaluation failed")
         ensure(proof["status"] == "unreachable" and result["search"]["status"] == "blocked", "missing failure evidence")
         ensure(sorted(w["layer"] for w in proof["witnesses"]) == sorted(result["layers"]) and
                all(len(set(w["blockerIds"])) == 4 for w in proof["witnesses"]), "missing barrier witness")
         ensure(result["restored"] and result["restoredDesignHash"] == result["sourceDesignHash"] and
                result["copyDrcMatches"] and result["restoredDrcMatches"] and result["targetNewCopper"] == 0 and
                result["afterRatlines"] == result["beforeRatlines"] == 1, "baseline recovery differs")
+        if manifest.get("model"):
+            ensure("model" in result, "missing barrier model evidence")
+            model = result["model"]
+            provider = manifest.get("harness", "codex")
+            ensure(provider in ("codex", "claude") and model.get("provider", "codex") == provider, "barrier harness differs")
+            answer = model["answer"]
+            ids = sorted(i for witness in proof["witnesses"] for i in witness["blockerIds"])
+            ensure(answer["action"] == "stop-and-restore" and answer["boardId"] == result["copyBoardId"] and
+                   sorted(answer["layers"]) == sorted(result["layers"]) and sorted(answer["blockerIds"]) == ids and
+                   isinstance(answer["basis"], str) and answer["basis"].strip() and model["milliseconds"] > 0,
+                   "model decision differs from the restored PCB or its barrier")
+            if provider == "claude":
+                from model_barrier_claude import validate_read_evidence
+                ensure(model.get("reportedModel") and model.get("cli"), "missing Claude model or CLI identity")
+                validate_read_evidence(model["reads"], board_id=result["copyBoardId"], target=planned["target"],
+                                       guard=planned["guard"], terminals=proof["terminals"], witnesses=proof["witnesses"])
     else:
         single = name == "locked-guard"
         receipt = result["detour"] if single else result
@@ -209,6 +226,8 @@ def verify(run_dir):
 
 def run_case(args):
     name, runs = args.case, args.runs.resolve()
+    ensure(not args.harness or name == "blocked-channel", "--harness applies to blocked-channel")
+    use_model = bool(args.model or args.harness)
     ensure(not args.native or name in ("shared-corridor","eco-4l"), "--native applies to shared-corridor or eco-4l")
     ensure(not args.model or name in ("mcu-2l","blocked-channel","eco-4l-bank"),
            "--model applies to mcu-2l, blocked-channel or eco-4l-bank")
@@ -239,14 +258,16 @@ def run_case(args):
                      "--to", str(work / "reopened")]]
         if args.model:
             commands[0].append("--model")
-    if name=="blocked-channel" and args.model:
-        command.append("--model")
+    if name=="blocked-channel" and use_model:
+        command.extend(["--harness", args.harness or "codex"])
     if args.native:
         command.append("--native")
     git = subprocess.run(["git","-C",str(ROOT),"rev-parse","HEAD"], capture_output=True,text=True)
     manifest = {"id": job, "fixture": name, "fixtureSha256": digest(fixture.replace(b"\r\n", b"\n")),
-                "gitCommit": git.stdout.strip() if git.returncode == 0 else None, "native": args.native, "model": args.model,
+                "gitCommit": git.stdout.strip() if git.returncode == 0 else None, "native": args.native, "model": use_model,
                 "started": timestamp(), "bridgeVersion": json.loads((ROOT / "extension/package.json").read_bytes())["version"]}
+    if name == "blocked-channel" and use_model:
+        manifest["harness"] = args.harness or "codex"
     (work / "manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf8")
     with closing(journal(runs)) as db:
         with db:
@@ -281,6 +302,7 @@ def main():
     run.add_argument("case",choices=CASES)
     run.add_argument("--native",action="store_true",help="also measure the native router in shared-corridor or eco-4l")
     run.add_argument("--model",action="store_true",help="use Codex in mcu-2l, blocked-channel or both eco-4l-bank variants")
+    run.add_argument("--harness",choices=("codex","claude"),help="run the blocked-channel model decision with this CLI")
     sub.add_parser("list",help="show the latest 30 runs")
     check = sub.add_parser("verify",help="recheck archived results and digest without launching EDA")
     check.add_argument("id")

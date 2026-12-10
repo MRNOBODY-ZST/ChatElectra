@@ -21,7 +21,7 @@ async function makeProject(directory) {
   return createFixtureProject(directory,[...records,...bottom]);
 }
 
-async function evaluate(directory, useModel) {
+async function evaluate(directory, harness) {
   const project = await makeProject(directory), { pcbId } = project;
   return withFixtureSession(project, 'lceda-pro', 'chatelectra-blocked-channel', async ({session,native,invoke,bridge,ids}) => {
     const call = (name,args) => invoke('return await external.chatElectra.'+name+'(__CLI__.args);',args);
@@ -52,13 +52,19 @@ async function evaluate(directory, useModel) {
     const attempt = await planSelectedNet({session,boardId:copy,net:f.target,layer:1,bounds:f.window,
       gridMil:20,maxStates:20000,invoke});
     assert.equal(attempt.status,'blocked',JSON.stringify(attempt));
-    let model;
-    if (useModel) {
+    let model, modelFailure;
+    if (harness) {
       const {runModel}=await import('./blocked-channel-model.mjs');
-      model=await runModel(directory,{bridge,boardId:copy,net:f.target,layers,
-        searched:{layer:1,status:attempt.status,reason:attempt.reason},
-        observations:{rectangle:certificate.rectangle,terminals:certificate.terminals,witnesses:certificate.witnesses,
-          layerChanges:certificate.transitionModel}});
+      const started=performance.now();
+      try {
+        model=await runModel(directory,{bridge,boardId:copy,net:f.target,layers,
+          ...(harness==='claude' ? {session,guard:f.guard} : {}),
+          searched:{layer:1,status:attempt.status,reason:attempt.reason},
+          observations:{rectangle:certificate.rectangle,terminals:certificate.terminals,witnesses:certificate.witnesses,
+            layerChanges:certificate.transitionModel}},harness);
+      } catch (error) {
+        modelFailure={harness,reason:error.message,milliseconds:Math.round(performance.now()-started)};
+      }
     }
     const after = await snapshot(native,copy,f.target);
     assert.equal(designHash(after.raw),sourceHash);
@@ -73,25 +79,34 @@ async function evaluate(directory, useModel) {
     assert.equal(restored.ratlines,original.ratlines);
     assert.deepEqual(await violations(invoke,pcbId),baselineDrc);
     assert.deepEqual(await ids(),[pcbId,copy].sort());
-    return {ok:true,fixture:f.name,fixtureSha256:createHash('sha256').update(fixtureText).digest('hex'),bridge,
+    return {ok:!modelFailure,fixture:f.name,fixtureSha256:createHash('sha256').update(fixtureText).digest('hex'),bridge,
       sourceBoardId:pcbId,copyBoardId:copy,net:f.target,layers,sourceDesignHash:sourceHash,restoredDesignHash:designHash(restored.raw),
-      ...(model?{model}:{}),certificate,search:{layer:1,status:attempt.status,reason:attempt.reason,expandedStates:attempt.expandedStates,budget:attempt.maxStates},
+      ...(model?{model}:{}),...(modelFailure?{modelFailure}:{}),
+      certificate,search:{layer:1,status:attempt.status,reason:attempt.reason,expandedStates:attempt.expandedStates,budget:attempt.maxStates},
       beforeRatlines:original.ratlines,afterRatlines:restored.ratlines,targetNewCopper:0,lockedTracks:restored.lines.length,
       drc:baselineDrc.map(JSON.parse),copyDrcMatches:true,restoredDrcMatches:true,restored:true};
   });
 }
 async function main() {
-  const {values}=parseArgs({options:{report:{type:'string'},export:{type:'string'},model:{type:'boolean'}}});
-  assert.ok(!(values.export && (values.report || values.model)),'Choose export or evaluation');
+  const {values}=parseArgs({options:{report:{type:'string'},export:{type:'string'},model:{type:'boolean'},harness:{type:'string'},help:{type:'boolean',short:'h'}}});
+  if (values.help) return console.log('node extension/scripts/blocked-channel.mjs [--report FILE] [--model | --harness codex|claude] or --export NEW_DIRECTORY');
+  const harness=values.harness ?? (values.model ? 'codex' : undefined);
+  if (harness!==undefined && !['codex','claude'].includes(harness)) throw Error('Choose codex or claude for --harness');
+  assert.ok(!(values.export && (values.report || harness)),'Choose export or evaluation');
   if (values.export) {
     const dir=path.resolve(values.export);
     await mkdir(dir); console.log(JSON.stringify(await makeProject(dir),null,2)); return;
   }
   const dir=await mkdtemp(path.join(tmpdir(),'ce-blocked-channel-'));
   try {
-    const result=JSON.stringify(await evaluate(dir,values.model),null,2);
+    const report=await evaluate(dir,harness);
+    const result=JSON.stringify(report,null,2);
     if(values.report) await writeFile(values.report,result+'\n',{flag:'wx'});
     console.log(result);
+    if (!report.ok) {
+      console.error(JSON.stringify({modelFailure:report.modelFailure,restored:report.restored}));
+      process.exitCode=1;
+    }
   } finally { await rm(dir,{recursive:true,force:true,maxRetries:3}); }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
