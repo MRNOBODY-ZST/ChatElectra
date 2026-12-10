@@ -15,7 +15,33 @@ node extension/scripts/eco-4l-bank.mjs --export ./control-breakout
 - 源板铜层为 1、15、16、2。L2 连续实心地铜经 4 个受保护地过孔接至四个地脚。顶层两条有端子、已配对、已锁定的 REF_P/N 线构成手工参考对。确认 42 个双端网各为单链，43 网全零飞线，原理图严格 DRC 与全 PCB DRC 都通过。
 - 两轮均从同一基线移动 J2、R1、R2，J1 固定。位移分别为 `(+40,+110)` 和 `(+40,−110)` mil。布局副本保存后出现断连和 DRC 错误，保留每条明细。每份最终副本仅替换 UART 的四条旧线，新建八个顶层线段。保存重开后核验四网单链、43 网零飞线、零 PCB DRC、保护记录精确不变，重新检查 88 个端点与源原理图一致。默认对照的候选路径由双通道接口的几何规则确定。
 
-[电路与输入规格](contract.json) · [原理图逐脚回读](schematic-readback.json) · [完整真实宿主报告](bank-report.json)
+[电路与输入规格](contract.json) · [原理图逐脚回读](schematic-readback.json) · [默定位移的宿主报告](bank-report.json) · [默定位移的重开报告](reopen-report.json)
+
+## 用中文改变台架条件
+
+需要已登录并能调用模型的 Codex CLI。在仓库根目录运行第一条命令，复制返回的运行 ID 替换第二条中的占位符。本机运行记录和原生工程位于 `%LOCALAPPDATA%\ChatElectra\runs\<运行ID>`。第一条命令会创建并关闭生成会话，再从独立目录重开工程。第二条离线核对这次运行归档的工程、报告、图像及验收字段。
+
+```powershell
+python companion/chatelectra.py run eco-4l-bank --model
+python companion/chatelectra.py verify <运行ID>
+```
+
+直接运行前面的 Node 生成命令后，也可以自行新建一份原生工程进行同样的重开实测。请提供尚未创建的目标目录。
+
+```powershell
+node extension/scripts/eco-4l-bank-reopen.mjs --from ./control-breakout --to ./control-breakout-reopened
+```
+
+实测使用 LCEDA Pro 4.1.128、ChatElectra 0.5.0、Codex CLI 0.175.0（配置模型 `gpt-6.2-astra`）。两次决策分别启动独立的 Codex，会话都从源板 `d7876b5eced0092e` 读取 J1、J2、R1、R2 的真实位置、焊盘网与原生 ID。固定 DUT 端 J1，保留旋转，PCB 坐标向右为正 X，向上为正 Y。模型给出绝对位姿和四个受影响网名，控制器用这些结果生成局部线段并在副本执行。报告中保留了完整中文指令、工具回读和模型答案。[两次模型决策与宿主回执](model/bank-report.json)
+
+| 台架条件 | 重开后 J2 / R1 / R2 的 (X,Y)，mil | 改位后 → 换线后 DRC 项数 | 模型决策用时 | 最终 PCB UUID |
+| --- | --- | --- | ---: | --- |
+| 出口移到北面。RACK 端及串阻向右 40、向上 110 mil | (1200,490) / (730,440) / (730,540) | 13 → 0 | 38.947 s | `adb7a3f363f1aeea` |
+| 改用南面出口。从同一原始板向右 40、向下 110 mil | (1200,270) / (730,220) / (730,320) | 12 → 0 | 33.494 s | `3f85ad91ac214e11` |
+
+源板 J2、R1、R2 分别位于 (1160,380)、(690,330)、(690,430) mil，角度为 90°、0°、0°。两个结果各移除 4 条 UART 旧线，写入 8 个顶层线段，新增过孔 0 个。独立会话重新打开源板和两份最终板，逐一核对每板的 44 个器件、88 个焊盘、42 个双端网的单链、43 个网的零飞线和全板零 DRC。两份结果都保留 42 段非目标铜线、4 个地过孔和 1 块 L2 地铜。报告中的 5 个 PCB UUID 还包含两个保留改位后 DRC 的中间副本。[重开实测](model/reopen-report.json)
+
+本机运行 `aa932db61ff2460bbcac1fbab62f3142` 的独立 `verify` 返回 `passed`，完整本地回执的 SHA-256 为 `217fcb4017bff278538fafe5da62f9e32682e6875660c949ef8314fb048b3e6d`。公开的模型报告省略临时编辑器会话 ID。以下原理图与截图取自前面的默定位移对照。
 
 ![与 PCB 配套的原理图](schematic.png)
 
