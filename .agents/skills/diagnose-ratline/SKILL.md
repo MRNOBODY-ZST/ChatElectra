@@ -1,0 +1,18 @@
+---
+name: diagnose-ratline
+description: 在嘉立创 EDA 中只读诊断一根飞线为什么不能直连，定位挡路的铜、量化间距缺口，并解释预算耗尽、模型缺失和区域封堵的区别。适用于断连调查或对失败规划的解释。
+---
+
+# 解释一根飞线的阻碍
+
+通过官方 LCEDA MCP 调用 `bridgeInfo` 和 `inspectBoard`，绑定用户指定的 session 与 PCB UUID。选中的对象用 `inspectSelection` 找到精确网名。用 `inspectNet` 核对两端焊盘、飞线 ID 和实际已有铜。同网上有多根飞线时，以请求的端子对辨认目标。计算未启用时记录 `ratlineCalculation`；飞线暂为零时需结合实际铜判断开路。
+
+对目标网调用 `inspectNetRules`，取得目标层的线宽、对应对象类别的间距单元、规则键和单位。间距来自网络对或区域例外时需先取得例外值。对异网铜核对该网适用规则。仅有标称规则时说明诊断所采用的假设。按需[查询如何解释这些规则](../lookup-pcb-knowledge/SKILL.md)。
+
+在已绑定 session 的官方 `invoke` 里执行 `return await external.chatElectra.diagnoseConnection(__CLI__.args);`。提供 `boardId, net, layer, widthMil, clearanceMil, limit`。结果只评估单层直线候选。对同一根飞线，保持 `ratlineCursor` 不变，用 `probe.nextCursor` 读取剩余几何。选择下一根时改用顶层 `nextRatlineCursor`，从无几何游标开始。以对象 ID 聚合 `probe.conflicts` 和 `probe.unmodeled`，用 `inspectRegion` 查对象包围盒及锁定状态。
+
+- 有冲突时给出对象 ID、网、层、两端点、`edgeClearanceMil` 和 `shortfallMil`。例如铜边距 −8 mil、要求 6 mil，缺口为 14 mil。负间距意味着铜重叠。只有某一种对象有额外间距时，按对应类别重检。
+- `no-conflict-in-checked-primitives` 只覆盖该页已测对象。将已测数量、未建模图元及仍未读取的页列出；单条直线碰撞并不能证明整个区域不可达。
+- 用户问到整个走廊时，可用[普通网只读预览](../route-selected-nets/SKILL.md)复核已授权层和窗口。返回 `obstacle-spans-writable-area` 时给出窗口和横断它的膨胀障碍；`no-grid-path` 只适用于本次网格和保守包围盒，`budget-exhausted` 则需说明预算和实际搜索量。
+
+返回最小可复核证据。如果工程师还要求改线，再带着层、网、窗口与诊断结果进入规划流程。[接口与分页说明](../../../README.md)
