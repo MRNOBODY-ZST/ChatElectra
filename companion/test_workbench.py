@@ -7,6 +7,20 @@ import workbench_mcp
 
 
 class Workbench(unittest.TestCase):
+    def test_enclosure_reads_only_the_requested_board_and_two_distinct_nets(self):
+        args = {"session":"test", "boardId":"pcb", "targetNet":"TX", "guardNet":"SHIELD"}
+        with patch.object(workbench_mcp, "BINDING", {"session":"test", "boards":{"pcb"}}), \
+                patch.object(workbench_mcp.subprocess, "run") as run:
+            for override in ({"boardId":"another"}, {"guardNet":"TX"}, {"targetNet":""}, {"layers":[1]}):
+                with self.subTest(override=override), self.assertRaises(ValueError):
+                    workbench_mcp.call_action("inspect_locked_enclosure", {**args, **override})
+            run.assert_not_called()
+            run.return_value = subprocess.CompletedProcess([], 0, '{"status":"unknown","reason":"open"}', '')
+            result = workbench_mcp.call_action("inspect_locked_enclosure", args)
+            self.assertEqual(result["status"], "unknown")
+            self.assertEqual(Path(run.call_args.args[0][1]).name, "inspect-locked-enclosure.mjs")
+            self.assertEqual(workbench_mcp.json.loads(run.call_args.kwargs["input"]), args)
+
     def test_placement_read_requires_distinct_designators_on_bound_board(self):
         args = {"session":"test", "boardId":"source", "refs":["J1", "R2"]}
         binding = {"session":"test", "boards":{"source"}}

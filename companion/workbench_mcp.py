@@ -35,6 +35,8 @@ TOOLS = [
                {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates"),False),
     descriptor("inspect_route_net","从指定活动 PCB 读回指定网络的飞线、实际铜几何与是否有续页。",
                {"session":TEXT,"boardId":TEXT,"net":TEXT,"cursor":TEXT,"ratlineCursor":TEXT},("cursor","ratlineCursor")),
+    descriptor("inspect_locked_enclosure","核查活动 PCB 上异网锁铜能否封住两个焊盘之间的所有板内走线。返回各物理铜层的闭环见证、端点内外侧或证据不足的原因。",
+               {"session":TEXT,"boardId":TEXT,"targetNet":TEXT,"guardNet":TEXT}),
     descriptor("review_pour_clearance","测量物理底层 2 的一整段直铜到指定异网铺铜的制造图边距。提供 session 时通过官方 MCP 只读导出并在本机新增证据目录；提供 captureId 时离线复算已有工件。二者必须且只能给一个。返回 bounded 及 nm/mil 区间或 unknown 和原因。",
                {"boardId":TEXT,"traceId":TEXT,"traceNet":TEXT,"pourNet":TEXT,"session":TEXT,
                 "captureId":{"type":"string","pattern":"^[0-9a-f]{32}$"}},("session","captureId"),False),
@@ -68,6 +70,12 @@ def call_action(name, args):
         if not isinstance(refs,list) or not 1<=len(refs)<=32 or not all(isinstance(r,str) and r.strip() for r in refs) or len(set(refs))!=len(refs):
             raise ValueError("expected 1–32 distinct designators")
         command=["node",str(CLI/"inspect-placement-group.mjs")]
+        input_json=json.dumps(args)
+    elif name=="inspect_locked_enclosure":
+        nets = [args["targetNet"], args["guardNet"]]
+        if not all(isinstance(net,str) and net.strip() and net.strip()==net for net in nets) or nets[0]==nets[1]:
+            raise ValueError("Expected two distinct, nonempty net names")
+        command=["node",str(CLI/"inspect-locked-enclosure.mjs")]
         input_json=json.dumps(args)
     elif name=="inspect_route_net":
         command=["node",str(CLI/"inspect-route-net.mjs")]
