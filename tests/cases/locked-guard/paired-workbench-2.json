@@ -1,0 +1,619 @@
+{
+  "fixture": "locked-guard",
+  "status": "passed",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "before": {
+    "format": "chatelectra-drc-v1",
+    "session": "ebbb2513-1300-4baf-b157-ffab1987cd0f",
+    "projectId": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+    "boardId": "82cfaa1e2f3fe5ce",
+    "hostVersion": "4.1.128",
+    "bridgeVersion": "0.6.0",
+    "unit": "mil",
+    "checkedAt": 1796944606300,
+    "state": "failed",
+    "totalCount": 3,
+    "availableCount": 3,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 500,
+          "y": 500
+        },
+        "obj1": "17a102a34ea2977a",
+        "obj1Type": "Track",
+        "explanation": "Common",
+        "globalIndex": "err0"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 200,
+          "y": 500
+        },
+        "obj1": "3fae61fc87c2f3a1",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err1"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 800,
+          "y": 500
+        },
+        "obj1": "786cfbd855c783f2",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err2"
+      }
+    ],
+    "projectLinkWindow": {
+      "before": {
+        "pcb": "82cfaa1e2f3fe5ce",
+        "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+        "parentBoardName": "Board1",
+        "boards": [
+          {
+            "name": "Board1",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "pcb": "82cfaa1e2f3fe5ce",
+            "schematic": "81481d00c6cc0c0a"
+          }
+        ],
+        "schematics": [
+          {
+            "uuid": "81481d00c6cc0c0a",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "parentBoardName": "Board1",
+            "pages": [
+              {
+                "uuid": "70472dff9b62bc89",
+                "parentSchematicUuid": "81481d00c6cc0c0a"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "pcb": "82cfaa1e2f3fe5ce",
+        "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+        "parentBoardName": "Board1",
+        "boards": [
+          {
+            "name": "Board1",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "pcb": "82cfaa1e2f3fe5ce",
+            "schematic": "81481d00c6cc0c0a"
+          }
+        ],
+        "schematics": [
+          {
+            "uuid": "81481d00c6cc0c0a",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "parentBoardName": "Board1",
+            "pages": [
+              {
+                "uuid": "70472dff9b62bc89",
+                "parentSchematicUuid": "81481d00c6cc0c0a"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "preview": {
+    "status": "planned",
+    "reason": "candidate",
+    "gridMil": 10,
+    "expandedStates": 3862,
+    "obstacleChecks": 44279,
+    "blockerIds": [
+      "17a102a34ea2977a"
+    ],
+    "points": [
+      {
+        "x": 200,
+        "y": 500
+      },
+      {
+        "x": 300,
+        "y": 600
+      },
+      {
+        "x": 700,
+        "y": 600
+      },
+      {
+        "x": 800,
+        "y": 500
+      }
+    ],
+    "lengthMil": 682.842712474619,
+    "bendCount": 2,
+    "boardId": "82cfaa1e2f3fe5ce",
+    "net": "LED_SIG",
+    "layer": 1,
+    "bounds": {
+      "left": 100,
+      "bottom": 300,
+      "right": 900,
+      "top": 700
+    },
+    "usableBounds": {
+      "left": 100,
+      "right": 900,
+      "bottom": 300,
+      "top": 700
+    },
+    "widthMil": 10,
+    "clearanceMil": 6,
+    "maxStates": 20000,
+    "copyScope": "board-with-schematic",
+    "sourceRevision": "7ab4ca5617cdfa4c1955ad9c8ce791a7fc12e29b8ac2f0868e98669ccb7390b4",
+    "ruleSources": {
+      "width": {
+        "field": "Track",
+        "reference": "default",
+        "ruleKey": "trackWidth",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Physics",
+          "Track",
+          "trackWidth"
+        ]
+      },
+      "spacing": {
+        "field": "Safe Spacing",
+        "reference": "default",
+        "ruleKey": "safeClearance",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Spacing",
+          "Safe Spacing",
+          "safeClearance"
+        ]
+      },
+      "table": "1",
+      "foreignSpacing": [],
+      "netScan": {
+        "nets": 2,
+        "pages": 2,
+        "checkedForeignNets": 1
+      }
+    },
+    "endpointIds": [
+      "3fae61fc87c2f3a1",
+      "786cfbd855c783f2"
+    ],
+    "obstacleCount": 1,
+    "connectionMode": "two-pads",
+    "widthSelection": "layer-default",
+    "boardOutline": {
+      "kind": "rectangle",
+      "records": 1,
+      "edgeClearanceMil": 11.8,
+      "edgeBoxes": 0
+    },
+    "directProbe": {
+      "verdict": "clearance-conflict",
+      "conflictIds": [
+        "17a102a34ea2977a"
+      ],
+      "hasMore": false
+    },
+    "baselineId": "f0e5fa7683e5f168c87c8818430e6234d0a688061c54d1ce9b8f11826166b2a9"
+  },
+  "write": {
+    "sourceBoardId": "82cfaa1e2f3fe5ce",
+    "requestId": "cf0d4889-d6e9-4ebd-922e-39c3a456fba2",
+    "copyScope": "board-with-schematic",
+    "state": "completed",
+    "geometryVerified": true,
+    "protectedRecordsVerified": true,
+    "saved": true,
+    "verified": false,
+    "sourcePair": {
+      "projectId": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+      "boardName": "Board1",
+      "pcbId": "82cfaa1e2f3fe5ce",
+      "schematicId": "81481d00c6cc0c0a",
+      "pageIds": [
+        "70472dff9b62bc89"
+      ]
+    },
+    "copyBoardName": "Board1_1",
+    "copyId": "0f6fac0b13b65185",
+    "copyPair": {
+      "projectId": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+      "boardName": "Board1_1",
+      "pcbId": "0f6fac0b13b65185",
+      "schematicId": "30f995afb1b3903f",
+      "pageIds": [
+        "ab4c6ef410d060df"
+      ]
+    },
+    "net": "LED_SIG",
+    "layer": 1,
+    "widthMil": 10,
+    "segments": [
+      {
+        "id": "fc870b8f366cbd47",
+        "start": {
+          "x": 200,
+          "y": 500
+        },
+        "end": {
+          "x": 300,
+          "y": 600
+        }
+      },
+      {
+        "id": "f18213e97c59016e",
+        "start": {
+          "x": 300,
+          "y": 600
+        },
+        "end": {
+          "x": 700,
+          "y": 600
+        }
+      },
+      {
+        "id": "035af79b9455aaaf",
+        "start": {
+          "x": 700,
+          "y": 600
+        },
+        "end": {
+          "x": 800,
+          "y": 500
+        }
+      }
+    ]
+  },
+  "after": {
+    "format": "chatelectra-drc-v1",
+    "session": "ebbb2513-1300-4baf-b157-ffab1987cd0f",
+    "projectId": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+    "boardId": "0f6fac0b13b65185",
+    "hostVersion": "4.1.128",
+    "bridgeVersion": "0.6.0",
+    "unit": "mil",
+    "checkedAt": 1796944615666,
+    "state": "failed",
+    "totalCount": 1,
+    "availableCount": 1,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 500,
+          "y": 500
+        },
+        "obj1": "17a102a34ea2977a",
+        "obj1Type": "Track",
+        "explanation": "Common",
+        "globalIndex": "err0"
+      }
+    ],
+    "projectLinkWindow": {
+      "before": {
+        "pcb": "0f6fac0b13b65185",
+        "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+        "parentBoardName": "Board1_1",
+        "boards": [
+          {
+            "name": "Board1",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "pcb": "82cfaa1e2f3fe5ce",
+            "schematic": "81481d00c6cc0c0a"
+          },
+          {
+            "name": "Board1_1",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "pcb": "0f6fac0b13b65185",
+            "schematic": "30f995afb1b3903f"
+          }
+        ],
+        "schematics": [
+          {
+            "uuid": "81481d00c6cc0c0a",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "parentBoardName": "Board1",
+            "pages": [
+              {
+                "uuid": "70472dff9b62bc89",
+                "parentSchematicUuid": "81481d00c6cc0c0a"
+              }
+            ]
+          },
+          {
+            "uuid": "30f995afb1b3903f",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "parentBoardName": "Board1_1",
+            "pages": [
+              {
+                "uuid": "ab4c6ef410d060df",
+                "parentSchematicUuid": "30f995afb1b3903f"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "pcb": "0f6fac0b13b65185",
+        "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+        "parentBoardName": "Board1_1",
+        "boards": [
+          {
+            "name": "Board1",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "pcb": "82cfaa1e2f3fe5ce",
+            "schematic": "81481d00c6cc0c0a"
+          },
+          {
+            "name": "Board1_1",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "pcb": "0f6fac0b13b65185",
+            "schematic": "30f995afb1b3903f"
+          }
+        ],
+        "schematics": [
+          {
+            "uuid": "81481d00c6cc0c0a",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "parentBoardName": "Board1",
+            "pages": [
+              {
+                "uuid": "70472dff9b62bc89",
+                "parentSchematicUuid": "81481d00c6cc0c0a"
+              }
+            ]
+          },
+          {
+            "uuid": "30f995afb1b3903f",
+            "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+            "parentBoardName": "Board1_1",
+            "pages": [
+              {
+                "uuid": "ab4c6ef410d060df",
+                "parentSchematicUuid": "30f995afb1b3903f"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "drc": {
+    "sourceBoardId": "82cfaa1e2f3fe5ce",
+    "copyBoardId": "0f6fac0b13b65185",
+    "status": "no-new-drc",
+    "before": 3,
+    "remaining": 1,
+    "added": [],
+    "removed": [
+      {
+        "rule": "Common",
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "3fae61fc87c2f3a1"
+          ]
+        ],
+        "position": {
+          "x": 200,
+          "y": 500
+        },
+        "count": 1
+      },
+      {
+        "rule": "Common",
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "786cfbd855c783f2"
+          ]
+        ],
+        "position": {
+          "x": 800,
+          "y": 500
+        },
+        "count": 1
+      }
+    ],
+    "schematicContext": {
+      "source": {
+        "status": "paired",
+        "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+        "pcb": "82cfaa1e2f3fe5ce",
+        "boardName": "Board1",
+        "schematic": "81481d00c6cc0c0a",
+        "pages": [
+          "70472dff9b62bc89"
+        ]
+      },
+      "copy": {
+        "status": "paired",
+        "project": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+        "pcb": "0f6fac0b13b65185",
+        "boardName": "Board1_1",
+        "schematic": "30f995afb1b3903f",
+        "pages": [
+          "ab4c6ef410d060df"
+        ]
+      },
+      "comparison": "different-schematics",
+      "netlistConsistency": "unverified"
+    },
+    "importChanges": {
+      "before": 0,
+      "after": 0,
+      "removed": [],
+      "countAsRoutingRepair": false
+    },
+    "comparisonScope": "reported-pcb-drc-fingerprints",
+    "copyLineage": "verify-against-write-receipt"
+  },
+  "pcbIdsAfterRetry": [
+    "0f6fac0b13b65185",
+    "82cfaa1e2f3fe5ce"
+  ],
+  "reopened": {
+    "segments": [
+      {
+        "id": "035af79b9455aaaf",
+        "net": "LED_SIG",
+        "layer": 1,
+        "width": 10,
+        "locked": false,
+        "a": [
+          700,
+          600
+        ],
+        "b": [
+          800,
+          500
+        ]
+      },
+      {
+        "id": "f18213e97c59016e",
+        "net": "LED_SIG",
+        "layer": 1,
+        "width": 10,
+        "locked": false,
+        "a": [
+          300,
+          600
+        ],
+        "b": [
+          700,
+          600
+        ]
+      },
+      {
+        "id": "fc870b8f366cbd47",
+        "net": "LED_SIG",
+        "layer": 1,
+        "width": 10,
+        "locked": false,
+        "a": [
+          200,
+          500
+        ],
+        "b": [
+          300,
+          600
+        ]
+      }
+    ],
+    "lengthMil": 682.842712474619,
+    "sourceRatlines": 1,
+    "copyRatlines": 0,
+    "sourceUnchanged": true
+  },
+  "offlineReceipt": {
+    "sourceBoardId": "82cfaa1e2f3fe5ce",
+    "requestId": "cf0d4889-d6e9-4ebd-922e-39c3a456fba2",
+    "copyScope": "board-with-schematic",
+    "state": "completed",
+    "geometryVerified": true,
+    "protectedRecordsVerified": true,
+    "saved": true,
+    "verified": false,
+    "sourcePair": {
+      "projectId": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+      "boardName": "Board1",
+      "pcbId": "82cfaa1e2f3fe5ce",
+      "schematicId": "81481d00c6cc0c0a",
+      "pageIds": [
+        "70472dff9b62bc89"
+      ]
+    },
+    "copyBoardName": "Board1_1",
+    "copyId": "0f6fac0b13b65185",
+    "copyPair": {
+      "projectId": "ceb95b9cd19157dfd7c2946faf27ebce68e7008ed3fdff29bd76a35d34c92fed",
+      "boardName": "Board1_1",
+      "pcbId": "0f6fac0b13b65185",
+      "schematicId": "30f995afb1b3903f",
+      "pageIds": [
+        "ab4c6ef410d060df"
+      ]
+    },
+    "net": "LED_SIG",
+    "layer": 1,
+    "widthMil": 10,
+    "segments": [
+      {
+        "id": "fc870b8f366cbd47",
+        "start": {
+          "x": 200,
+          "y": 500
+        },
+        "end": {
+          "x": 300,
+          "y": 600
+        }
+      },
+      {
+        "id": "f18213e97c59016e",
+        "start": {
+          "x": 300,
+          "y": 600
+        },
+        "end": {
+          "x": 700,
+          "y": 600
+        }
+      },
+      {
+        "id": "035af79b9455aaaf",
+        "start": {
+          "x": 700,
+          "y": 600
+        },
+        "end": {
+          "x": 800,
+          "y": 500
+        }
+      }
+    ]
+  }
+}

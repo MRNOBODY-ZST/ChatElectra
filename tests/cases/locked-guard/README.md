@@ -28,3 +28,13 @@ node extension/scripts/routing-benchmark.mjs --export ./locked-guard-project
 ```
 
 打开输出中列出的 `.eprj3` 文件，再打开工程树中的 PCB。两种窗口共用这一份源板。负向案例只收窄可写窗口，不需要改动铜线。
+
+## 带原理图的工作台副本
+
+从项目根目录运行以下命令。它生成新的临时工程，以独立 stdio 进程调用 `preview_routes` 和 `apply_route_copy`，在两次请求中都使用 `copyScope=board-with-schematic`。保留输出的 JSON 可查源板与副本身份、完整 DRC、保存后重新读到的三段铜和关闭宿主后的持久化回执。
+
+```powershell
+node evaluation/probe-paired-workbench.mjs "$env:TEMP/paired-workbench-$([guid]::NewGuid()).json"
+```
+
+0.6.0 实机从源 PCB `82cfaa1e2f3fe5ce` 得到副本 `0f6fac0b13b65185`。两份 PCB 各自关联一份独立的原理图和图页。重开后，682.843 mil 铜路导通，飞线 1 → 0，完整 DRC 3 → 1，剩余项指向原有锁线。相同请求再次调用后，工程仍只有两份 PCB。关闭临时会话后，从另一工作台进程读取的写入回执逐字段一致。首次试验已读回副本的铜与 DRC，但复核脚本在副本活动时试图直接关闭源板标签，后续源板和幂等检查未运行。修正标签切换并从新工程复验后全程通过。[首轮回执](paired-workbench-1.json) · [第二轮回执](paired-workbench-2.json)
