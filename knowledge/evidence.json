@@ -202,6 +202,15 @@
       "sha256": "279ac444aedf602fde5629d65ad5bd7af5339f3feb49dac50fb73fe682bbcb0a",
       "retrieved": "2026-12-10",
       "path": "evaluation/holdout-v2/README.md"
+    },
+    "bmp-track-calibration": {
+      "title": "BMP280 原生 DRC 全层与显式底层规则校准、保存重开及单次回归",
+      "publisher": "ChatElectra",
+      "revision": "b59723f5fa45894130b1462970337ead187a490a",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/b59723f5fa45894130b1462970337ead187a490a/evaluation/rule-regression/README.md",
+      "sha256": "f180d5dffcbafa484f01774ae30fa7148cae37ecb27cc59669a0797ebca351a7",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/README.md"
     }
   },
   "passages": {
@@ -682,6 +691,22 @@
         63
       ],
       "excerpt": "在 54 个槽位之外，用 `eb57d1f` 对同一 BMP280 遮盖输入单独执行一次只读 R1。缺口在原生底层 2，从 (900,225) 到 (900,465) mil，参考宽 10 mil。目标 CS 仍有 1 根飞线，全板原有 20 项 DRC。25.654 秒后返回 `ruleIssue.field=track.rows`、`matchingRows=0`。宿主匹配到以 mm 存储的默认 Track 规则 `config.Physics.Track.trackWidth`，该规则没有匹配目标层的单独宽度行。此次未生成布线副本。[单次诊断](../rule-regression/bmp280/bmp280-R1-deterministic-1.json) · [原生缺口位置](../holdout-native-import.json)"
+    },
+    "holdout.width-calibration": {
+      "source": "bmp-track-calibration",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt": "对这台宿主、两层普通信号和此规则形态，单设第 1 行时其下限在两层都生效。显式第 2 行优先。顶层和底层都为 8 mil 时，整板违规条数也与仅设 8 mil 第 1 行一致（34 项）。校准结果含实际规则、6 个目标铜 ID、完整检查总数及各条件下匹配的违规，可用 `python evaluation/probe_eagle_track_layers.py --out NEW.json` 重测。[五组原生校准结果](bmp280/layer-mode.json)"
+    },
+    "holdout.width-next-stage": {
+      "source": "bmp-track-calibration",
+      "lines": [
+        25,
+        25
+      ],
+      "excerpt": "用 `3f922e5` 在另一份全新 BMP280 遮盖导入工程运行一次 R1，耗时 23.552 秒。默认 `trackWidth` 底层 2 重开后的最小、名义、最大宽分别为 0.2032、0.254、2.54 mm（8、10、100 mil），所有 Track 类 form 的字段与数值检查通过。CS 有 1 根飞线，基线全板 20 项 DRC。规划越过原先的 `track.rows` 缺行拒绝后，因 `unmodeled-region-geometry` 停止。此次没有生成布线副本，区域中具体哪一种几何导致拒绝未在这份回执中记录。各次诊断分别封存，第二轮完整通过数仍为 0/54。[独立新版本回执](bmp280-field-readback/bmp280-R1-deterministic-1.json) · [冻结系列](../holdout-v2/README.md)"
     }
   }
 }

@@ -950,9 +950,9 @@
   {
     "id": "holdout.bmp-track-layer",
     "scope": "holdout-v2",
-    "title": "BMP280 底层 CS 缺口未匹配原生宽度行",
-    "summary": "在 eb57d1f 单次独立只读诊断中，CS 的原生底层 2 参考缺口宽为 10 mil。默认配置键 trackWidth 采用 mm 存储，track.rows 对目标层的匹配数为 0，因此规划未产生布线副本。这次诊断独立于 54 个冻结槽位。",
-    "requires": "核对本案例的遮盖文件、底层 ID 与诊断版本 eb57d1f。读其他工程应重新取得目标网及目标层的实际规则。",
+    "title": "BMP280 底层 CS 线宽缺行、实机层规则及修复后状态",
+    "summary": "在 eb57d1f 单次独立只读诊断中，CS 的原生底层 2 参考缺口宽为 10 mil。默认配置键 trackWidth 采用 mm 存储，track.rows 对目标层的匹配数为 0，因此规划未产生布线副本。这次诊断独立于 54 个冻结槽位。 新修订 3f922e5 在满足已校准条件的临时工程中显式化等效底层行：保存重开后为 8/10/100 mil（最小/名义/最大），随后在未建模区域几何处停止，未产生布线副本。",
+    "requires": "核对本案例遮盖文件、底层 ID、宿主 4.1.128 与试验修订；早期诊断在 eb57d1f，修复后回执在 3f922e5。其他板应重新取得实际规则。",
     "keywords": [
       "BMP280",
       "CS",
@@ -965,7 +965,9 @@
       "10 mil"
     ],
     "evidence": [
-      "holdout.bmp-rule"
+      "holdout.bmp-rule",
+      "holdout.width-calibration",
+      "holdout.width-next-stage"
     ]
   }
 ]
