@@ -60,3 +60,5 @@ python evaluation/run_native.py --board qwiic-twist --mode R0-native --mode R1-d
 ```
 
 第一条命令重新校验 54 份回执的字节哈希、板指纹、模式、试验号、状态和时间。第二条在新目录重跑一个板族的 9 个槽位；中断后附加 `--resume` 可继续同一目录。
+
+修复 Workbench 负坐标参数转发后，MOSFET 的独立 R2 复验一次到达真实规划器。模型收到 `unsupported-board-outline` 并返回空副本 ID。该次单列用于验证修复，首轮指标沿用原来的 54 个槽位。[修复后单次模型回执](negative-window-regression/mosfet-translator-R2-harness-1.json)

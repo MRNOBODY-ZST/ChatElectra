@@ -1,0 +1,14 @@
+[
+  {
+    "board": "mosfet-translator",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 47.028,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R2-harness-1.json",
+    "evidenceSha256": "67b9c34b0e53077c1b09e969f564781e97e215712935f3b6a1224ab44abfc916",
+    "candidates": 1,
+    "replans": 0
+  }
+]
