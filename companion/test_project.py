@@ -1,0 +1,136 @@
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+import unittest
+from unittest.mock import patch
+
+import project
+
+
+class ProjectIntegration(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.directory = Path(self.tmp.name) / "板 project"
+        self.directory.mkdir()
+        # Keep transaction recovery and MCP data in this test's private temp root.
+        cache = Path(self.tmp.name) / "cache"
+        cache.mkdir()
+        clock = patch("project.tempfile.gettempdir", return_value=str(cache))
+        clock.start()
+        self.addCleanup(clock.stop)
+
+    def change(self, remove=False):
+        with project.transaction(self.directory) as db:
+            changes, dirs = project.plan(self.directory, remove, sys.executable)
+            if changes:
+                project.apply(self.directory, changes, dirs, db)
+        return changes
+
+    def test_preview_idempotent_install_and_preservation(self):
+        codex = self.directory / project.CODEX
+        codex.parent.mkdir()
+        original_toml = b'\xef\xbb\xbf# mine\r\n[mcp_servers.team]\r\ncommand="my-tool"'
+        codex.write_bytes(original_toml)
+        claude = self.directory / project.CLAUDE
+        original_json = b'\xef\xbb\xbf{ "mcpServers" : {\r\n  "team" : {"command":"my-tool"} \r\n } , "local":2\r\n}  '
+        claude.write_bytes(original_json)
+        before, _ = project.plan(self.directory, False, sys.executable)
+        self.assertEqual(claude.read_bytes(), original_json)
+        self.assertEqual(self.change(), before)
+        self.assertEqual(self.change(), {})
+        installed = tomllib.loads(codex.read_text(encoding="utf-8-sig"))["mcp_servers"]
+        self.assertEqual(installed["lceda"]["command"], str(Path(sys.executable).resolve()))
+        self.assertEqual(installed["chatelectra_workbench"]["env"]["CHATELECTRA_LCEDA_CLI"], installed["lceda"]["command"])
+        for directory in [".agents", ".claude"]:
+            wrapper = self.directory / directory / "skills/lookup-pcb-knowledge/SKILL.md"
+            self.assertIn(str(project.ROOT / ".agents/skills/lookup-pcb-knowledge/SKILL.md"), wrapper.read_text(encoding="utf8"))
+        codex.write_bytes(codex.read_bytes() + b'\n[mcp_servers.later]\ncommand="new"')
+        claude.write_bytes(claude.read_bytes().replace(b'"local":2', b'"local":3'))
+        self.change(True)
+        self.assertEqual(codex.read_bytes(), original_toml + b'\n[mcp_servers.later]\ncommand="new"')
+        self.assertEqual(claude.read_bytes(), original_json.replace(b'"local":2', b'"local":3'))
+        self.assertEqual(self.change(True), {})
+        self.assertEqual(sorted(v.name for v in self.directory.iterdir()), [".codex", ".mcp.json"])
+
+    def test_collision_and_edited_skill_preflight(self):
+        conf = self.directory / project.CLAUDE
+        conf.write_text('{"mcpServers":{"lceda":{"command":"my-lceda"}}}', encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "同名服务"):
+            self.change()
+        self.assertEqual(list(self.directory.iterdir()), [conf])
+        conf.unlink()
+        self.change()
+        wrapper = self.directory / ".claude/skills/lookup-pcb-knowledge/SKILL.md"
+        wrapper.write_text("my changes", encoding="utf8")
+        before = conf.read_bytes()
+        with self.assertRaisesRegex(ValueError, "Skill 入口已被修改"):
+            self.change(True)
+        self.assertEqual(conf.read_bytes(), before)
+        self.assertEqual(wrapper.read_text(), "my changes")
+
+    def test_interrupted_first_install_is_recovered_on_next_command(self):
+        with project.transaction(self.directory) as db:
+            changes, dirs = project.plan(self.directory, False, sys.executable)
+            # Simulate termination after the first file is replaced with a committed undo journal.
+            before, after = changes[project.CODEX]
+            with db:
+                db.execute("INSERT INTO undo VALUES (?, ?, ?)", (project.CODEX, before, project.digest(after)))
+                db.execute("INSERT INTO new_dirs VALUES (?)", (".codex",))
+            project.replace(self.directory / project.CODEX, after)
+        self.change()
+        self.change(True)
+        self.assertEqual(list(self.directory.iterdir()), [])
+
+    def test_external_stdio_scoped_query_and_workbench_tools(self):
+        self.change()
+        config = json.loads((self.directory / project.CLAUDE).read_bytes())["mcpServers"]
+        env = {**os.environ, "LOCALAPPDATA": self.tmp.name, "XDG_CACHE_HOME": self.tmp.name,
+               "CHATELECTRA_KB_LIBRARY": str(Path(self.tmp.name) / "library")}
+        for key in ("chatelectra_knowledge", "chatelectra_workbench"):
+            service = config[key]
+            packets = [
+                {"id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18",
+                 "capabilities": {}, "clientInfo": {"name": "project-test", "version": "1"}}},
+                {"method": "notifications/initialized"},
+                {"id": 2, "method": "tools/list"},
+            ]
+            if key == "chatelectra_knowledge":
+                packets.append({"id": 3, "method": "tools/call", "params": {"name": "kb_search", "arguments":
+                    {"scope": "lceda-pro", "query": "inspectNetRules", "limit": 1}}})
+            lines = "".join(json.dumps({"jsonrpc": "2.0", **packet}) + "\n" for packet in packets)
+            proc = subprocess.run([service["command"], *service["args"]], cwd=self.directory,
+                                  env={**env, **service.get("env", {})}, input=lines.encode("utf8"),
+                                  capture_output=True, check=True, timeout=30)
+            results = {r["id"]: r["result"] for r in map(json.loads, proc.stdout.splitlines())}
+            self.assertEqual(results[1]["protocolVersion"], "2025-06-18")
+            names = [tool["name"] for tool in results[2]["tools"]]
+            if key == "chatelectra_workbench":
+                self.assertIn("preview_routes", names)
+            else:
+                self.assertIn("kb_search", names)
+                result = json.loads(results[3]["content"][0]["text"])
+                self.assertEqual(result["scope"], "lceda-pro")
+                self.assertEqual(result["hits"][0]["id"], "lceda.net-rules")
+                self.assertTrue(result["hits"][0]["citations"])
+
+    @unittest.skipUnless(shutil.which("node"), "Node unavailable")
+    def test_nested_planner_uses_the_configured_official_cli(self):
+        script = (project.ROOT / "extension/scripts/official-mcp.mjs").as_uri()
+        js = f"import {{connect}} from {json.dumps(script)}; const c = connect('lceda-pro', 5000);" + (
+             "try { await c.request('initialize', {}); } catch (error) { console.error(error.message); } finally { c.close(); }")
+        # Empty PATH and a missing sentinel ensure the failure cannot contact an editor.
+        missing = str(self.directory / "absent-cli")
+        env = {**os.environ, "PATH": str(self.directory), "CHATELECTRA_LCEDA_CLI": missing}
+        run = subprocess.run([shutil.which("node"), "--input-type=module", "-e", js],
+                             cwd=self.directory, env=env, capture_output=True, timeout=10)
+        self.assertIn(os.fsencode("absent-cli"), run.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

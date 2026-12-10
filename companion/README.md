@@ -4,6 +4,35 @@
 
 首次在 Windows 安装时，可按步骤核对官方系统库、桌面插件与 CLI 连接，运行案例并按报告的 UUID 在工程树打开对应 PCB。[从零复现 A、B、C](../docs/windows-reproduction.md)
 
+## 在自己的 PCB 工程使用 Codex 或 Claude Code
+
+保留一份本机 ChatElectra checkout 并安装对应版本的 EDA 扩展。在 PowerShell 将以下两个路径换成实际位置。项目接入器需要 Python 3.11+。先用 `plan` 查看将创建或更新的文件，`install` 后在原 PCB 工程目录直接启动 AI 客户端。
+
+```powershell
+$integration = 'D:\Tools\ChatElectra\companion\project.py'
+$boardProject = 'D:\Boards\传感器主板'
+python $integration plan $boardProject
+python $integration install $boardProject
+Set-Location -LiteralPath $boardProject
+codex
+# 在另一个终端或退出 Codex 后，也可从同一目录启动
+claude
+```
+
+接入器将三个服务加到项目的 `.codex/config.toml` 与 `.mcp.json`。官方 `lceda` 运行本机 LCEDA CLI 的 `--mcp stdio`。知识与工作台服务使用安装时的 Python 和 checkout 内脚本的绝对路径。LCEDA CLI 未加入 PATH 时，在 `plan` 和 `install` 后附 `--lceda 'C:\Program Files\lceda-pro\lceda-pro.exe'`。工作台启动子规划器时也使用这个可执行文件。
+
+接入器为每个仓库 Skill 生成两个轻量入口，分别放在工程的 `.agents/skills` 与 `.claude/skills`。入口指向 checkout 中的完整正文，指明脚本、相邻案例、用户输入与输出各自的根目录。可以在客户端中先提问「请用项目知识库查询 LCEDA Pro 网络类的线宽和间距，附出处」。知识检索可在 EDA 关闭时使用。要读取实际 PCB，再按项目约定绑定已打开的 session 和 PCB UUID。Codex 要求信任项目才会加载工程设置，Claude Code 首次启用项目 MCP 时按客户端提示核对服务器命令。[Codex 项目配置](https://developers.openai.com/codex/config-basic) · [Codex Skills](https://developers.openai.com/codex/skills) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Claude Code Skills](https://code.claude.com/docs/en/skills)
+
+更新 checkout 后再次运行 `install` 即可同步 Skill 列表与命令路径。配置含这台机器的绝对路径，团队其他成员应在各自的检出目录执行接入。同名但配置不同的服务、同名的私有 Skill 或被手工修改的受管理入口会在写入前报告所在文件。任一已存在的等价服务仍由用户管理。卸载时使用以下命令。
+
+```powershell
+python $integration remove $boardProject
+```
+
+本地 `.chatelectra-harness.json` 记录接入器拥有的条目和 Skill 入口摘要，保留它以支持更新和卸载。卸载只移除接入器写入的内容及其创建的空目录。若安装进程中断，再运行 `install` 或 `remove` 可先从本机临时事务恢复。全局 Harness 配置、登录状态和 PCB 文件均由原工具管理。
+
+## 在 ChatElectra 仓库运行验收案例
+
 ```powershell
 npm --prefix extension ci
 npm --prefix extension run build

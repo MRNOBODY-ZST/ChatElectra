@@ -4,7 +4,8 @@ import { once } from 'node:events';
 
 // MCP stdio uses one JSON-RPC message per line. The Windows CLI also emits blank lines.
 export function connect(executable, timeout) {
-  const child = spawn(executable, ['--mcp', 'stdio'], { windowsHide: true, stdio: 'pipe' });
+  const command = executable === 'lceda-pro' ? process.env.CHATELECTRA_LCEDA_CLI || executable : executable;
+  const child = spawn(command, ['--mcp', 'stdio'], { windowsHide: true, stdio: 'pipe' });
   const input = createInterface({ input: child.stdout, crlfDelay: Infinity });
   const pending = new Map();
   let nextId = 1;
