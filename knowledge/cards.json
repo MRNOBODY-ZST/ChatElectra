@@ -1225,5 +1225,28 @@
       "keygle.direct-rule",
       "keygle.direct-schematic"
     ]
+  },
+  {
+    "id": "keygle.unplotted-gap",
+    "scope": "key-gle",
+    "title": "尚未落铜时，Key-Gle 源板如何预览两根锚线之间拟布直线的净空",
+    "summary": "冻结的遮盖源板仍有飞线 rate276e271。将 5 mil 圆头候选从 e276 接到 e271，两条原有锚线在当前底层全对象 Gerber 唯一匹配。底层 GND 与 VUSB 的现状铺铜并集距取整候选 202519 至 202539 nm。读取后再次打开源 PCB，659 项记录、14 项 DRC 与该飞线保持一致。",
+    "requires": "适用固定遮盖源板 b1a12ccb16cd4299832d2f7785461795、文中设计签名与两个锚点。结果仅对应当前制造图和未落铜候选，重新铺铜与整板路由需另外验证。",
+    "keywords": [
+      "未落铜",
+      "遮盖源板",
+      "未布线候选",
+      "拟布",
+      "落铜前",
+      "两个锚点",
+      "e276",
+      "e271",
+      "rate276e271",
+      "preview_gap_pour_clearance"
+    ],
+    "evidence": [
+      "keygle.gap-source-study",
+      "keygle.gap-source-measurement"
+    ]
   }
 ]

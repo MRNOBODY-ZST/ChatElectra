@@ -346,6 +346,15 @@
       "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/fdecba22a417de2ec30c586e0dcd9ad93047c308/evaluation/native-holdout/direct-gap.md",
       "retrieved": "2026-12-10",
       "sha256": "06cb2ffa1d04bbf85f43bc9fd7710c1987f659dd65aecc48031edff0b04aade8"
+    },
+    "keygle-source-gap-pours": {
+      "title": "Key-Gle 遮盖源板尚未落铜时的实时飞线与底层光绘",
+      "publisher": "ChatElectra",
+      "revision": "8ea336168841268fa5af2f0de85f3222e8fd5564",
+      "path": "evaluation/native-holdout/gap-pour-2/README.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/8ea336168841268fa5af2f0de85f3222e8fd5564/evaluation/native-holdout/gap-pour-2/README.md",
+      "retrieved": "2026-12-10",
+      "sha256": "7598ea29e35d6a4bdbb752d2425461921426b61fff94916cec5c5a4cfd87feb5"
     }
   },
   "passages": {
@@ -1154,6 +1163,22 @@
         26
       ],
       "excerpt": "原板 DRC 的 12 项包含一项 `Import Changes / Netlist Error`。遮盖板另外增加两项 `Common / No Connection`，共 14 项。副本恢复导通后实测 11 项。项目树表明源 PCB 的 `parentBoardName` 为 `Key Gle`，配对原理图为 `3d76f23d83d04c048bddee9c2be78cc7`；副本位于同一个工程且 `parentBoardName=null`，该工程唯一的板级关系仍指向源 PCB。这一变化限制了副本 DRC 与原板间的比较。两项断连的消失可与修复对应，第三项网表 DRC 的消失不计为布线收益。此样本的铜与制造图证据不能证明已得到配对的原理图＋PCB 工程副本。[板、原理图和图页对应关系](direct-gap-2.json)"
+    },
+    "keygle.gap-source-study": {
+      "source": "keygle-source-gap-pours",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "这个回执来自冻结的 Key-Gle 遮盖源工程。遮盖操作删除了 `KEY1` 的一条底层 `LINE`。工作台从该 PCB 读取实时飞线、两个原有等宽锚线和底层派生填充，再导出全对象及仅铺铜两份制造图。关闭后重开，全部 659 项原始记录、14 项 DRC 和这条飞线保持一致。[完整回执](report.json)"
+    },
+    "keygle.gap-source-measurement": {
+      "source": "keygle-source-gap-pours",
+      "lines": [
+        7,
+        14
+      ],
+      "excerpt": "| 源 PCB / 原生设计摘要 | `b1a12ccb16cd4299832d2f7785461795` / `764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f` |\n| 目标网与锚点 | `KEY1`，`e276` → `e271`，实时飞线 `rate276e271` |\n| 候选 | 底层 2，(65, 60) → (138.9815, 60) mil，直线宽 5 mil |\n| 参考铺铜 | `GND` 与 `VUSB` 的并集 |\n| 光绘净距 | `7.973188976`–`7.973976378` mil，即 `202519`–`202539` nm |\n| 光绘配准 | 两条已有锚线均唯一匹配，4 个区域、68 条圆笔直线、50 条圆弧。与候选同端点同宽的直线数量为 0 |\n| 绑定检查 | 源 PCB、工程、活动标签、设计摘要、规则摘要、飞线 ID 和底层填充清单在导出前后保持一致 |\n| 离线重放 | 与现场结果逐字段一致 |"
     }
   }
 }

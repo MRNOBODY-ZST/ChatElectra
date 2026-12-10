@@ -348,5 +348,10 @@
     "scope": "key-gle",
     "query": "Gerbonara 的细弦化复算会给这块板怎样的点估值？",
     "expected": "keygle.direct-gap-review"
+  },
+  {
+    "scope": "key-gle",
+    "query": "还没落铜的源板上，e276 到 e271 拟布直线怎么预览？",
+    "expected": "keygle.unplotted-gap"
   }
 ]
