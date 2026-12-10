@@ -23,10 +23,12 @@ class GapReview(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.directory = Path(temp.name)
         self.query = dict(board_id="source", design_sha256="f"*64, net="KEY", start_id="left", end_id="right", pour_net="GND")
-        witness = {"boardId": "source", "designSha256": "f"*64}
+        witness = {"boardId": "source", "designSha256": "f"*64, "projectId": "trial", "sessionId": "isolated",
+                   "tabId": "source-tab", "ratlineId": "flight-LR"}
         self.native = {"kind": KIND, "boardId": "source", "projectId": "trial", "sessionId": "isolated",
                        "unit": "mil", "normalizedRecordSha256": "f"*64, "captureStart": dict(witness),
-                       "captureEnd": dict(witness), "pourNet": "GND", "ratlineCount": 1, "ratlineCalculation": "active"}
+                       "captureEnd": dict(witness), "pourNet": "GND", "ratlineCount": 1,
+                       "ratlineCalculation": "active", "ratlineId": "flight-LR"}
         self.gap = {"net": "KEY", "layer": 2, "start": [0.0001, 0], "end": [40, 0], "startId": "left", "endId": "right",
                     "widthMil": 4, "anchors": [
                         {"id":"right","net":"KEY","layer":2,"a":[40,0],"b":[50,10],"widthMil":4},
@@ -70,8 +72,29 @@ class GapReview(unittest.TestCase):
         self.assertEqual((data["lowerNm"], data["upperNm"]), (407200, 407200))
         self.assertEqual(data["projectedCandidate"], {"startNm": (0,0), "endNm": (1016000,0), "diameterNm": 101600})
         self.assertEqual(data["endpointAbsErrorPerAxisNm"], [[2.54,0],[0,0]])
+        self.assertEqual((data["ratlineId"], data["tabId"]), ("flight-LR","source-tab"))
         self.assertEqual(data["identicalPlottedStraightStrokeCount"], 0)
         self.assertEqual([a["id"] for a in data["anchors"]], ["left","right"])
+
+    def test_top_level_or_either_window_cannot_replace_the_target_ratline_tab_project_or_session(self):
+        for key in ("sessionId", "projectId", "ratlineId", "tabId"):
+            for stage in ("captureStart", "captureEnd"):
+                with self.subTest(field=key, stage=stage):
+                    witness = self.native[stage]
+                    original = witness[key]
+                    witness[key] = "elsewhere"
+                    self.unknown("mismatch" if key != "sessionId" else "changed")
+                    del witness[key]
+                    self.unknown("missing-gap-field")
+                    witness[key] = original
+        self.native["ratlineId"] = "different-rat"
+        self.unknown("mismatch")
+
+    def test_projection_does_not_turn_back_across_an_inward_facing_anchor(self):
+        self.gap["anchors"][1]["b"] = [10,10]
+        self.strokes = self.left.replace("X-25400", "X25400") + self.right
+        stamp(self.native)
+        self.unknown("backtracks-over-anchor")
 
     def test_stale_board_ids_end_order_saved_trace_and_inactive_rats_are_rejected(self):
         for args in ({"board_id":"copy"}, {"design_sha256":"c"*64}, {"start_id":"right","end_id":"left"}):

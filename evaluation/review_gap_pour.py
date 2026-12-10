@@ -33,10 +33,13 @@ def projected_anchors(native, full):
     check(type(gap["widthMil"]) in (int, float) and 0 < gap["widthMil"] <= 100_000_000, "invalid-gap-width")
     observations, targets, native_points, plotted_points, errors = [], [], [], [], []
     by_id = {a["id"]: a for a in anchors}
-    for uid, target in zip(ids, ends):
+    for i, (uid, target) in enumerate(zip(ids, ends)):
         anchor = by_id[uid]
         a,b,width = native_trace({"trace": anchor, "unit": native["unit"]}, uid, gap["net"])
         check(width == Fraction(str(gap["widthMil"])) * 25_400 and target in (a, b), "gap-not-at-equal-width-anchor")
+        far, opposite = (b if a == target else a), ends[1-i]
+        check(sum((outside-tip)*(across-tip) for outside, tip, across in zip(far, target, opposite)) <= 0,
+              "candidate-backtracks-over-anchor")
         plotted = find_plotted_track(full, a, b, width, MATCH_TOLERANCE_NM, expected_net=gap["net"])
         p, q = plotted["startNm"], plotted["endNm"]
         orientations = [pair for pair in ((p, q), (q, p))
@@ -83,6 +86,11 @@ def review_gap_capture(directory, *, board_id, design_sha256, net, start_id, end
         check(native.get("kind") == KIND and "trace" not in native, "expected-an-unrouted-gap-capture")
         board, session, design, inventory = capture_identity(native)
         check(board == board_id and design == design_sha256 and identifier(native["projectId"]), "gap-board-or-revision-mismatch")
+        start, end = native["captureStart"], native["captureEnd"]
+        rat_id = native["ratlineId"]
+        check(identifier(rat_id) and identifier(start["tabId"]) and end["tabId"] == start["tabId"] and
+              all(w["ratlineId"] == rat_id and w["projectId"] == native["projectId"] and w["sessionId"] == session
+                  for w in (start, end)), "gap-window-ratline-project-tab-or-session-mismatch")
         check(native["unit"] == "mil" and native["ratlineCalculation"] == "active" and
               type(native["ratlineCount"]) is int and native["ratlineCount"] == 1, "missing-single-active-ratline")
         gap = native["gap"]
@@ -101,6 +109,7 @@ def review_gap_capture(directory, *, board_id, design_sha256, net, start_id, end
         bounds = measure(geometry, a, b, diameter, refine_arc_upper=True)
         return {"status": "bounded", "kind": KIND, "boardId": board, "sessionId": session, "projectId": native["projectId"],
                 "designSha256": design, "fillInventorySha256": inventory, "net": net, "layer": 2,
+                "ratlineId": rat_id, "tabId": start["tabId"],
                 "startId": start_id, "endId": end_id, "pourNets": names, "pourFrames": frames,
                 "anchors": anchors, "gap": gap, "projectedCandidate": {"startNm": a, "endNm": b, "diameterNm": diameter},
                 "coordinateGridNm": geometry["coordinateGridNm"], "endpointAbsErrorPerAxisNm": errors,
