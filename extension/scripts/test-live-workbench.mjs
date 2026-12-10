@@ -12,8 +12,19 @@ const dir=await mkdtemp(path.join(tmpdir(),'ce-tools-live-'));
 try {
   const project=await createLockedGuardProject(dir);
   const report=await withFixtureSession(project,'lceda-pro','chatelectra-tools-client',async({session,native,invoke,ids})=>{
-    const server=spawn('python',[fileURLToPath(new URL('../../companion/workbench_mcp.py',import.meta.url))],{stdio:['pipe','pipe','inherit'],windowsHide:true});
-    const output=createInterface({input:server.stdout})[Symbol.asyncIterator]();
+    let server,output;
+    function start() {
+      server=spawn('python',[fileURLToPath(new URL('../../companion/workbench_mcp.py',import.meta.url))],{
+        stdio:['pipe','pipe','inherit'],windowsHide:true,env:{...process.env,CHATELECTRA_RECEIPT_DB:path.join(dir,'receipts.sqlite3')}
+      });
+      output=createInterface({input:server.stdout})[Symbol.asyncIterator]();
+    }
+    async function stop() {
+      const stopped=once(server,'exit');
+      server.stdin.end();
+      await stopped;
+    }
+    start();
     let sequence=0;
     async function request(method,params) {
       const id=++sequence;server.stdin.write(JSON.stringify({jsonrpc:'2.0',id,method,params})+'\n');
@@ -30,13 +41,21 @@ try {
       await request('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'lifecycle-test',version:'1'}});
       server.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
       const list=await request('tools/list',{});
-      assert.deepEqual(list.tools.map(t=>t.name),['preview_routes','apply_route_copy','inspect_route_net']);
+      assert.deepEqual(list.tools.map(t=>t.name),['preview_routes','apply_route_copy','inspect_route_net','route_copy_receipt']);
       const args={session,boardId:project.pcbId,layer:1,nets:['LED_SIG'],bounds:{left:100,bottom:300,right:900,top:700}};
       const baselineDrc=await violations(invoke,project.pcbId);
       const preview=await tool('preview_routes',args);
       assert.equal(preview.status,'planned');
-      const receipt=await tool('apply_route_copy',{...args,baselineId:preview.baselineId,requestId:'workbench-'+project.pcbId});
+      const write={...args,baselineId:preview.baselineId,requestId:'workbench-'+project.pcbId};
+      const receipt=await tool('apply_route_copy',write);
       assert.equal(receipt.saved,true);
+      await stop();
+      start();
+      await request('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'restarted-client',version:'1'}});
+      server.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
+      const replay=await tool('route_copy_receipt',{boardId:write.boardId,requestId:write.requestId});
+      assert.deepEqual(replay,receipt);
+      assert.deepEqual(await tool('apply_route_copy',write),receipt);
       await focus(native,receipt.copyId,true);
       const target=await tool('inspect_route_net',{session,boardId:receipt.copyId,net:'LED_SIG'});
       assert.equal(target.traces.lines,3);assert.equal(target.ratlines.items.length,0);
@@ -46,8 +65,9 @@ try {
       assert.equal((await snapshot(native,project.pcbId,'LED_SIG')).ratlines,1);
       assert.deepEqual(await ids(),[project.pcbId,receipt.copyId].sort());
       return {tools:list.tools.map(t=>t.name),boardId:project.pcbId,copyId:receipt.copyId,saved:receipt.saved,
+        receiptSurvivedServiceRestart:true,additionalCopiesOnRetry:0,
         remainingRatlines:target.ratlines.items.length,segments:target.traces.lines,drc:[baselineDrc.length,finalDrc.length]};
-    } finally {const stopped=once(server,'exit');server.stdin.end();await stopped;}
+    } finally {await stop();}
   });
   console.log(JSON.stringify(report,null,2));
 } finally {await rm(dir,{recursive:true,force:true,maxRetries:3});}

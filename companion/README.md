@@ -44,15 +44,18 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 
 ## 从 Harness 直接调用工程工具
 
-项目级 `chatelectra_workbench` stdio 服务将三个常用操作映射到相同的本地规划器和嘉立创官方 MCP。它不需要 API Key 或监听端口。需要跟踪网络结构时，`inspect_route_net` 支持独立的几何和飞线游标。
+项目级 `chatelectra_workbench` 使用 stdio，板操作经本地规划器和嘉立创官方 MCP。需要跟踪网络结构时，`inspect_route_net` 支持独立的几何和飞线游标。
 
 | 工具 | 输入与返回 |
 |---|---|
 | `preview_routes` | `session, boardId, nets, layer, bounds, gridMil?, maxStates?`。nets 为 1–3 条普通网，bounds 为 mil 矩形；完整候选含 baselineId。 |
 | `apply_route_copy` | 相同的规划参数，加 `baselineId, requestId`。在工程树内新建副本并回读。保存阶段看 `state, copyId, saved`，超时或部分完成时先核对已有副本。 |
 | `inspect_route_net` | `session, boardId, net, cursor?, ratlineCursor?`。返回活动 PCB 上该网的几何、飞线、原始线段/过孔数和分页信息。 |
+| `route_copy_receipt` | 传源板 `boardId, requestId`。即使 EDA 已关闭，也可取回此工作台保存的宿主回执，包括部分完成的副本。|
 
-用 `node extension/scripts/test-live-workbench.mjs` 从一个全新的测试项目检查真实 stdio 握手、列举工具、预览、写入和重开回读。已在自制板通过三次工程动作，重开后 3 段铜、目标网 0 飞线、完整 DRC 3 → 1。
+工作台在派发写入前将请求记入本机 SQLite。相同参数和 requestId 的重试返回已有结果。服务断线且未取得宿主回执时，返回 `outcome-unknown` 和 `saved:null`，同一请求保持单次派发。通过已有副本、网络和 DRC 对账后再决定后续操作。`no-local-record` 表示此本地库没有相应记录。原生 SDK 或其他机器发起的写入应在各自工程中检查。Windows 默认位置是 `%LOCALAPPDATA%\ChatElectra\write-receipts.sqlite3`，可用 `CHATELECTRA_RECEIPT_DB` 指定文件。
+
+从全新的测试项目运行 `node extension/scripts/test-live-workbench.mjs` 可检查握手、写副本、终止并重启工作台、重取同一回执和重开读网。在源板 `4a741480e59d081a` 对应的本次实测中，副本 `efbcc380e96dda49` 保存后读回 3 段铜、目标网 0 飞线、全板 DRC 3 → 1，跨进程重试新增副本 0 个。
 
 单独的 `node extension/scripts/test-model-write.mjs ./model-report.json` 使用实际 Codex 帐户在新建并绑定的夹具上尝试“预览、写入、读网”。本机 Codex CLI 0.175.0 的非交互 exec 完成了预览，但在服务收到写请求前，客户端由于无法打开交互批准界面取消了该调用。模型返回 saved=false，独立核对新增副本数为零、源板与 DRC 未变。常规交互 Harness 的批准提示由客户端管理。另一个真实模型实验已在 A 板运行了 DRC 驱动的候选选择与控制器写入。[非交互调用记录](../docs/evidence/harness-write-approval.json) · [模型指导的 A 板运行](../tests/cases/mcu-2l/model-run.json)
 

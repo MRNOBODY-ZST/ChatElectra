@@ -1,8 +1,12 @@
 """Named engineering actions for external harnesses, forwarded to official LCEDA MCP."""
 import json
+import math
 from pathlib import Path
+import re
+import sqlite3
 import subprocess
 import sys
+import write_receipts
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "extension/scripts"
@@ -30,6 +34,8 @@ TOOLS = [
                {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates"),False),
     descriptor("inspect_route_net","从指定活动 PCB 读回指定网络的飞线、实际铜几何与是否有续页。",
                {"session":TEXT,"boardId":TEXT,"net":TEXT,"cursor":TEXT,"ratlineCursor":TEXT},("cursor","ratlineCursor")),
+    descriptor("route_copy_receipt","按源板 ID 和 requestId 查询本机已持久化的写入回执，编辑器关闭时也能查看。",
+               {"boardId":TEXT,"requestId":TEXT}),
 ]
 
 
@@ -42,8 +48,13 @@ def call_action(name, args):
     schema=tool["inputSchema"]
     if set(args)-set(schema["properties"]) or set(schema["required"])-set(args):
         raise ValueError("missing or unexpected arguments")
-    if BINDING and (args["session"]!=BINDING["session"] or args["boardId"] not in BINDING["boards"]):
+    for field in ("session","boardId","requestId","net","cursor","ratlineCursor"):
+        if field in args and not (isinstance(args[field],str) and args[field].strip()):
+            raise ValueError("expected nonempty text for "+field)
+    if BINDING and (("session" in args and args["session"]!=BINDING["session"]) or args["boardId"] not in BINDING["boards"]):
         raise ValueError("outside the test session")
+    if name=="route_copy_receipt":
+        return write_receipts.status(args["boardId"],args["requestId"])
     if name=="inspect_route_net":
         command=["node",str(CLI/"inspect-route-net.mjs")]
         input_json=json.dumps(args)
@@ -53,6 +64,12 @@ def call_action(name, args):
             raise ValueError("expected 1–3 distinct net names")
         if not isinstance(args["bounds"],dict) or set(args["bounds"])!=set(BOX["properties"]):
             raise ValueError("invalid bounds")
+        left,bottom,right,top = [args["bounds"][k] for k in ("left","bottom","right","top")]
+        values=[left,bottom,right,top,args.get("gridMil",10)]
+        if not all(type(v) in (int,float) and math.isfinite(v) for v in values) or not (left<right and bottom<top and values[-1]>0):
+            raise ValueError("expected finite positive-area bounds and positive gridMil")
+        if type(args["layer"]) is not int or args["layer"]<1 or type(args.get("maxStates",20000)) is not int or not 1<=args.get("maxStates",20000)<=100000:
+            raise ValueError("unexpected layer or search budget")
         command=["node",str(CLI/("plan-selected-net.mjs" if len(nets)==1 else "multi-net.mjs")),
                  "--session",args["session"],"--board",args["boardId"],"--layer",str(args["layer"]),
                  "--bounds",",".join(str(args["bounds"][k]) for k in ("left","bottom","right","top"))]
@@ -63,12 +80,18 @@ def call_action(name, args):
         if BINDING and any(args[k]!=BINDING[k] for k in ("nets","layer","bounds")):
             raise ValueError("outside the test request")
         if name=="apply_route_copy":
+            if not isinstance(args["baselineId"],str) or not re.fullmatch(r"[0-9a-f]{64}",args["baselineId"]):
+                raise ValueError("expected a preview baselineId")
             command.extend(["--apply","--baseline",args["baselineId"],"--request-id",args["requestId"]])
         input_json=None
-    proc=subprocess.run(command,cwd=ROOT,input=input_json,capture_output=True,text=True,encoding="utf8",timeout=240)
-    if proc.returncode and not proc.stdout.strip():
-        raise ValueError(proc.stderr.strip() or f"child exited {proc.returncode}")
-    result=json.loads(proc.stdout)
+
+    def execute():
+        proc=subprocess.run(command,cwd=ROOT,input=input_json,capture_output=True,text=True,encoding="utf8",timeout=240)
+        if proc.returncode and not proc.stdout.strip():
+            raise ValueError(proc.stderr.strip() or f"child exited {proc.returncode}")
+        return json.loads(proc.stdout)
+
+    result=write_receipts.dispatch(args,execute) if name=="apply_route_copy" else execute()
     if name=="apply_route_copy" and BINDING and result.get("copyId"):
         BINDING["boards"].add(result["copyId"])
     return result
@@ -105,7 +128,7 @@ def serve():
                 data=call_action(params["name"],params.get("arguments",{}))
                 evaluation_event({"tool":params.get("name"),"event":"returned","status":data.get("status") or data.get("state"),"reason":data.get("reason"),"copyId":data.get("copyId")})
                 reply["result"]={"content":[{"type":"text","text":json.dumps(data,ensure_ascii=False)}]}
-            except (KeyError,ValueError,TypeError,OSError,subprocess.TimeoutExpired) as exc:
+            except (KeyError,ValueError,TypeError,OSError,sqlite3.Error,subprocess.TimeoutExpired) as exc:
                 evaluation_event({"tool":params.get("name"),"event":"failed","reason":str(exc)[:500]})
                 reply["result"]={"isError":True,"content":[{"type":"text","text":str(exc)}]}
         else:
