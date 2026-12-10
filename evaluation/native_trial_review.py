@@ -50,9 +50,19 @@ def matches_line(line, reference):
             and within(line["width"], reference[9]) and matches_ends(line["a"], line["b"], reference))
 
 
+def same_gap(a, b):
+    if a["net"] != b["net"]:
+        return False
+    def endpoint(gap, side):
+        return gap[side + "Id"], gap[side]["x"], gap[side]["y"]
+    left = sorted(endpoint(a, side) for side in ("start", "end"))
+    right = sorted(endpoint(b, side) for side in ("start", "end"))
+    return all(i == j and within(x, u) and within(y, v) for (i, x, y), (j, u, v) in zip(left, right))
+
+
 def review_trial(report, original, reference, manifest_proof):
     checks = {}
-    result = {"status": "incomplete", "accepted": False, "checks": checks}
+    result = {"status": "incomplete", "accepted": False, "mode": report.get("mode"), "checks": checks}
     try:
         line = reference["referenceRecord"]
         task = manifest_proof["solverInput"]
@@ -88,7 +98,8 @@ def review_trial(report, original, reference, manifest_proof):
                 for anchor, point in ((anchor_map[gap["startId"]], gap["start"]), (anchor_map[gap["endId"]], gap["end"])))
         attempt = report["attempt"]
         checks["attemptIdentity"] = (attempt["boardId"] == before["boardId"] and attempt["net"] == task["net"]
-                                     and attempt["layer"] == task["layer"])
+                                     and attempt["layer"] == task["layer"] and len(gaps) == 1
+                                     and same_gap(attempt["gap"], gaps[0]))
         limit = task["maxWallSeconds"]
         elapsed, candidates, replans = (report[k] for k in ("wallSeconds", "candidates", "replans"))
         checks["budget"] = (report["wallLimitSeconds"] == limit and type(elapsed) in (int, float)
@@ -104,7 +115,10 @@ def review_trial(report, original, reference, manifest_proof):
         write = report["attempt"]["write"]
         verify = report["verification"]
         after, source = verify["copyHost"], verify["sourceHost"]
-        checks["savedAndReopened"] = (write["saved"] is True and bool(write["copyId"])
+        checks["writeIdentity"] = (write["sourceBoardId"] == before["boardId"] and bool(attempt["requestId"])
+                                   and write["requestId"] == attempt["requestId"] and write["net"] == task["net"]
+                                   and write["layer"] == task["layer"] and within(write["widthMil"], line[9]))
+        checks["savedAndReopened"] = (write["saved"] is True and write["state"] == "completed" and bool(write["copyId"])
                                       and write["copyId"] == verify["boardId"] == after["boardId"]
                                       and after["boardId"] != before["boardId"] == source["boardId"])
         checks["sourceUnchanged"] = (fingerprints(source) == before_records and source["ruleHash"] == before["ruleHash"]
@@ -117,6 +131,8 @@ def review_trial(report, original, reference, manifest_proof):
         retained = [r for r in after["lines"] if ("LINE", r["id"]) not in added]
         checks["exactCopper"] = (len(new_lines) == 1 and matches_line(new_lines[0], line)
                                  and as_multiset(retained) == as_multiset(before["lines"]))
+        checks["writtenCopperReopened"] = (len(write["segments"]) == len(new_lines) == 1 and
+                                           write["segments"][0]["id"] == new_lines[0]["id"])
         checks["connected"] = (after["ratlineCalculation"] == source["ratlineCalculation"] == "active"
                                and after["rats"] == [])
         checks["rulesAndDrc"] = (after["ruleHash"] == before["ruleHash"]

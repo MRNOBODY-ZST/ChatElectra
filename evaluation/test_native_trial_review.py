@@ -60,7 +60,9 @@ def trial_data():
               "net": NET, "layer": LAYER, "wallSeconds": 30, "wallLimitSeconds": 120, "candidates": 1, "replans": 0,
               "maskedHost": bare, "attempt": {"boardId": BOARD, "net": NET, "layer": LAYER, "gap": gap,
                    "plan": {"status": "planned", "baselineId": "fixture"}, "requestId": "fixture",
-                   "solverWallSeconds": 20, "write": {"copyId": COPY, "saved": True}},
+                   "solverWallSeconds": 20, "write": {"copyId": COPY, "sourceBoardId": BOARD, "saved": True,
+                     "requestId": "fixture", "state": "completed", "net": NET, "layer": LAYER, "widthMil": WIDTH,
+                     "segments": [{"id": replacement["id"]}]}},
               "verification": {"boardId": COPY, "gates": {"targetConnected": True, "referenceCopperRestored": True},
                                "sourceHost": deepcopy(bare), "copyHost": host(COPY, [left, right, replacement], [])}}
     return report, original, reference, proof
@@ -106,6 +108,24 @@ class NativeTrialReview(unittest.TestCase):
                 data = trial_data()
                 data[0]["attempt"][field] = other
                 self.assert_rejected(data)
+
+    def test_returned_write_receipt_belongs_to_this_request_and_native_reopened_copper(self):
+        for field, value in (("sourceBoardId", COPY), ("requestId", "older"), ("state", "partial"),
+                             ("net", "other"), ("widthMil", 1), ("segments", [{"id": "prior"}])):
+            with self.subTest(field=field):
+                data = trial_data()
+                data[0]["attempt"]["write"][field] = value
+                self.assert_rejected(data)
+
+    def test_solver_gap_has_both_the_observed_anchor_ids_and_positions(self):
+        data = trial_data()
+        gap = deepcopy(data[0]["attempt"]["gap"])
+        data[0]["attempt"]["gap"] = gap
+        gap["start"], gap["end"] = gap["end"], gap["start"]
+        gap["startId"], gap["endId"] = gap["endId"], gap["startId"]
+        self.assertTrue(review_trial(*data)["accepted"])
+        gap["startId"], gap["endId"] = gap["endId"], gap["startId"]
+        self.assert_rejected(data)
 
     def test_time_and_candidate_budgets_are_taken_from_frozen_protocol(self):
         for field, value in (("wallSeconds", 120.001), ("candidates", 0), ("candidates", 3), ("replans", 2)):
