@@ -8,15 +8,17 @@ const present = value => typeof value === 'string' && value.trim().length > 0;
 const count = value => Number.isSafeInteger(value) && value >= 0;
 
 function fingerprint(row) {
-  if (!row || ![row.ruleName, row.errorType, row.obj1Type, row.obj1].every(present) ||
+  if (!row || ![row.ruleName, row.errorType, row.obj1Type].every(present) || typeof row.obj1 !== 'string' ||
       !Array.isArray(row.layerIds) || !row.layerIds.every(Number.isSafeInteger) ||
       !Number.isFinite(row.position?.x) || !Number.isFinite(row.position?.y) ||
-      Boolean(row.obj2) !== Boolean(row.obj2Type) || (row.obj2 && ![row.obj2, row.obj2Type].every(present)) ||
+      (row.obj2 !== undefined && typeof row.obj2 !== 'string') || (row.obj2 && !present(row.obj2Type)) ||
+      (row.obj2Type !== undefined && typeof row.obj2Type !== 'string') ||
       ![row.clearance, row.minDistance].every(value => value === undefined || Number.isFinite(value))) {
     throw Error('DRC 违规记录缺少有效的类别、对象、位置或测量值。');
   }
   const objects = [[row.obj1Type, row.obj1]];
-  if (row.obj2) objects.push([row.obj2Type, row.obj2]);
+  // Whole-document checks (e.g. Import Changes) can carry only object types.
+  if (row.obj2Type) objects.push([row.obj2Type, row.obj2 ?? '']);
   // The editor can swap the two objects or renumber globalIndex on a rerun.
   objects.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b), 'en'));
   return JSON.stringify({ rule: row.ruleName, kind: row.errorType, layers: [...row.layerIds].sort((a,b) => a-b),

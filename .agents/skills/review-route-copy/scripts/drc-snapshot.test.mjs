@@ -49,3 +49,11 @@ test('binds all DRC pages to the same board, timestamp and offset', async () => 
 test('a malformed violation cannot be mistaken for a matching fingerprint', () => {
   assert.throws(() => compareSnapshots(snap('source',[{...row,position:{}}]),snap('copy',[row])), /违规记录/);
 });
+
+test('preserves document-level netlist DRC whose associated objects have no primitive IDs', () => {
+  const mismatch = {ruleName:'Import Changes',errorType:'Netlist Error',layerIds:[],position:{x:0,y:0},
+    obj1:'',obj1Type:'Schematic Netlist',obj2Type:'PCB Netlist'};
+  const result = compareSnapshots(snap('source',[]),snap('copy',[mismatch]));
+  assert.equal(result.status,'new-drc');
+  assert.deepEqual(result.added[0].objects,[['PCB Netlist',''],['Schematic Netlist','']]);
+});
