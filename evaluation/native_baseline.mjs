@@ -11,6 +11,7 @@ import { runCli } from '../extension/scripts/fixture-project.mjs';
 import { activateBridge,focus,violations,newlyIntroduced } from '../extension/scripts/routing-benchmark.mjs';
 import { applySelectedNet,planSelectedNet } from '../extension/scripts/plan-selected-net.mjs';
 import { projectBottomTrackRow } from './eagle-track.mjs';
+import { nativeRecords } from './native-records.mjs';
 
 const config=JSON.parse(await readFile(process.argv[2],'utf8'));
 // Only the imported project opened by the parent of this subprocess is in scope.
@@ -33,14 +34,7 @@ async function observe(id) {
   const nets=await call('inspectNet',{boardId:id,net:config.net,limit:100});
   if(nets.ratlines.hasMore||nets.ratlineCalculation!=='active')throw Error('incomplete ratsnest');
   const raw=await native('return await eda.sys_FileManager.getDocumentSource()');
-  const records=new Map();
-  for(const l of raw.split(/\r?\n/).filter(Boolean)){
-    const ix=l.indexOf('||'),header=JSON.parse(l.slice(0,ix)),data=JSON.parse(l.slice(ix+2,l.endsWith('|')?-1:undefined));
-    if(header.type==='DOCHEAD'||header.type==='META')continue;
-    if(header.type==='PRIMITIVE'&&String(header.id).match(/0-(DRC|PROHIBITEDREGION|BOARDSHAPE|PARTITION)/))delete data.display;
-    delete header.ticket;
-    records.set(canonical(header),data);
-  }
+  const records=nativeRecords(raw);
   const drc=await violations(invoke,id);
   return {rats:nets.ratlines.items.length,ratlines:nets.ratlines.items.map(r=>({start:r.start,end:r.end})),drc,records};
 }

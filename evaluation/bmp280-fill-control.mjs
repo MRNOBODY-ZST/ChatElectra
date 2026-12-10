@@ -13,8 +13,9 @@ export function recordDiff(before, after, allowed) {
     const a = before.get(key), b = after.get(key);
     if (stable(a) === stable(b)) continue;
     const {id, type} = JSON.parse(key);
-    if (allowed && !a && type === 'LINE' && id === allowed.id && b.netName === 'CS' && b.layerId === 2 &&
-        Math.abs(b.width - allowed.widthMil) < 1e-8 && stable([[b.startX,b.startY],[b.endX,b.endY]].sort()) ===
+    if (allowed && !before.has(key) && type === 'LINE' && id === allowed.id && b.netName === 'CS' && b.layerId === 2 &&
+        b.locked === false && Number.isFinite(b.width) && Math.abs(b.width - allowed.widthMil) < 1e-8 &&
+        stable([[b.startX,b.startY],[b.endX,b.endY]].sort()) ===
         stable([[allowed.a.x,allowed.a.y],[allowed.b.x,allowed.b.y]].sort())) {
       allowedRecords.push({id, type, data:b});
       continue;
@@ -23,6 +24,43 @@ export function recordDiff(before, after, allowed) {
     (category[type] ??= []).push(id);
   }
   return {outsideTargetLine:categories, allowedRecords};
+}
+
+function fillMultiset(region) {
+  if (!region.id || !region.parent || !Number.isInteger(region.layer) || !Array.isArray(region.fills)) {
+    throw Error('Unattributed or incomplete Poured region: ' + region.id);
+  }
+  return region.fills.map(f => {
+    if (typeof f.id !== 'string' || !f.id || typeof f.fill !== 'boolean' || !Number.isFinite(f.width) || f.width < 0 ||
+        !Array.isArray(f.paths) || !f.paths.length || !f.paths.every(path => Array.isArray(path) && path.length &&
+          path.every(token => typeof token === 'string' || Number.isFinite(token)))) throw Error('Incomplete Poured subregion: ' + region.id);
+    // Preserve path vertices, winding, duplicate subpaths and fill membership.
+    // Only sibling ordering is immaterial for this SDK inventory comparison.
+    return stable([f.id, f.fill, f.width, f.paths.map(stable).sort()]);
+  }).sort();
+}
+
+export function auditFillInventory(frames, allRegions) {
+  const key = r => stable([r.id, r.parent, r.layer]);
+  const unmatched = new Map();
+  for (const region of allRegions) {
+    const k = key(region);
+    if (unmatched.has(k)) throw Error('Duplicate global Poured identity: ' + k);
+    unmatched.set(k, fillMultiset(region));
+  }
+  const seenFrames = new Set();
+  for (const frame of frames) {
+    if (!frame.id || seenFrames.has(frame.id)) throw Error('Missing or duplicate Pour frame ID: ' + frame.id);
+    seenFrames.add(frame.id);
+    const r = frame.linked;
+    if (!r) continue;
+    const k = key(r);
+    if (r.parent !== frame.id || r.layer !== frame.layer || !unmatched.has(k)) throw Error('Unmatched linked Poured region: ' + k);
+    const linked = fillMultiset(r), global = unmatched.get(k);
+    if (linked.length !== global.length || linked.some((v, i) => v !== global[i])) throw Error('Poured fill multiset differs: ' + k);
+    unmatched.delete(k);
+  }
+  if (unmatched.size) throw Error('Orphan global Poured region: ' + unmatched.keys().next().value);
 }
 
 async function inventory(native, id) {
@@ -40,28 +78,30 @@ async function inventory(native, id) {
     const ids=new Set(rats.map(r=>r.primitiveId));
     if(ids.size!==rats.length) throw Error('duplicate ratline ID');
     const byNet={};for(const rat of rats)byNet[rat.net]=(byNet[rat.net]||0)+1;
+    const readRegion = r => ({id:r.getState_PrimitiveId(), parent:r.getState_PourPrimitiveId(), layer:r.getState_Layer(),
+      fills:r.getState_PourFills().map(f=>({id:f.id,fill:f.fill,width:f.lineWidth,paths:f.path?.getSourceStrictComplex?.()??null}))});
     const pours=[];
     for(const p of await eda.pcb_PrimitivePour.getAll()){
       const linked=await p.getCopperRegion();
       pours.push({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:p.getState_Layer(),
-        linked:linked?{id:linked.getState_PrimitiveId(),parent:linked.getState_PourPrimitiveId(),layer:linked.getState_Layer(),
-          fills:linked.getState_PourFills().map(f=>({fill:f.fill,width:f.lineWidth,
-            paths:f.path?.getSourceStrictComplex?.()??null}))}:null});
+        linked:linked?readRegion(linked):null});
     }
     const [rules, pairs, nets] = await Promise.all([eda.pcb_Drc.getCurrentRuleConfiguration(),
       eda.pcb_Drc.getNetByNetRules(), eda.pcb_Drc.getNetRules()]);
     return {boardId:__CLI__.args.id,allRatlines:rats.length,byNet,pours,rules:{rules,pairs,nets},
-      pouredInventory:(await eda.pcb_PrimitivePoured.getAll()).map(p=>({id:p.getState_PrimitiveId(),parent:p.getState_PourPrimitiveId(),
-        layer:p.getState_Layer(),fills:p.getState_PourFills().length}))};`, {id});
+      pouredInventory:(await eda.pcb_PrimitivePoured.getAll()).map(readRegion)};`, {id});
   data.ruleSha256 = sha(data.rules);
   delete data.rules;
+  auditFillInventory(data.pours, data.pouredInventory);
+  data.fillInventoryCheck = 'matched-bidirectional-identity-and-fill-path-multisets';
+  data.pouredInventory = data.pouredInventory.map(r => ({id:r.id, parent:r.parent, layer:r.layer, fills:r.fills.length,
+    fillMultisetSha256:sha(fillMultiset(r))}));
   for (const p of data.pours) if (p.linked) {
-    const inventory = data.pouredInventory.filter(x => x.id === p.linked.id && x.parent === p.id && x.layer === p.layer);
-    p.linked.matchesInventory = inventory.length === 1 && inventory[0].fills === p.linked.fills.length &&
-      p.linked.parent === p.id && p.linked.layer === p.layer;
-    p.linked.geometrySha256 = sha(p.linked.fills);
-    p.linked.fills = p.linked.fills.map(f=>({fill:f.fill,width:f.width,pathCount:f.paths?.length??null,
-      pathsSha256:f.paths?sha(f.paths):null}));
+    p.linked.matchesInventory = true;
+    p.linked.fillMultisetSha256 = sha(fillMultiset(p.linked));
+    // The earlier geometry-only hash omits transient SDK subregion IDs.
+    p.linked.geometrySha256 = sha(p.linked.fills.map(({fill,width,paths})=>({fill,width,paths})));
+    p.linked.fills = p.linked.fills.map(f=>({id:f.id,fill:f.fill,width:f.width,pathCount:f.paths.length,pathsSha256:sha(f.paths)}));
   }
   return data;
 }
