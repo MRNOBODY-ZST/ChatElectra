@@ -4,6 +4,8 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {performance} from 'node:perf_hooks';
+import {nativeRecords} from './native-records.mjs';
+import {sha} from './copper-inventory.mjs';
 import {runCli} from '../extension/scripts/fixture-project.mjs';
 import {activateBridge,focus} from '../extension/scripts/routing-benchmark.mjs';
 import {connect,initialize,invokeExternal} from '../extension/scripts/official-mcp.mjs';
@@ -32,7 +34,34 @@ try {
   const input={session:cfg.session,boardId:cfg.boardId,net:cfg.net,layer:cfg.layer,bounds,invoke};
   const plan=await planSelectedNet(input);
   const receipt={bridge,boardId:cfg.boardId,net:cfg.net,layer:cfg.layer,gap,bounds,plan,requestId:cfg.requestId};
-  if(plan.status==='planned')receipt.write=await applySelectedNet({...input,baselineId:plan.baselineId,requestId:cfg.requestId});
+  if(cfg.mode==='R&D-direct-gap-copy'){
+    // Evaluation only. Leave the shipping planner's refusal intact; the experiment
+    // supplies exactly the one straight segment between two verified live anchors.
+    receipt.modeling=plan;
+    const endpoints=[{...a,id:gap.startId},{...b,id:gap.endId}];
+    if(plan.status!=='unsupported'||plan.reason!=='unmodeled-region-geometry'||
+        plan.connectionMode!=='trace-end-gap'||!(plan.widthMil>0)||
+        plan.ruleSources?.widthBoundsScope!=='single-all-layer-row-for-existing-traces'||
+        plan.boardId!==cfg.boardId||plan.net!==cfg.net||plan.layer!==cfg.layer||
+        plan.endpoints?.length!==2||!endpoints.every(p=>plan.endpoints.some(q=>q.id===p.id&&q.x===p.x&&q.y===p.y))){
+      throw Error('research candidate lacks two live endpoints and calibrated anchor width');
+    }
+    const points=endpoints.map(({x,y})=>({x,y}));
+    receipt.plan={status:'planned',strategy:'direct-live-gap-on-isolated-copy',points,widthMil:plan.widthMil};
+    const records=async id=>nativeRecords(await native(`if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.id) throw Error('wrong research PCB');
+      return await eda.sys_FileManager.getDocumentSource();`,{id}),id);
+    const before=await records(cfg.boardId);
+    receipt.write=await call('routePathCopy',{boardId:cfg.boardId,net:cfg.net,layer:cfg.layer,widthMil:plan.widthMil,points,requestId:cfg.requestId});
+    if(receipt.write.copyId && !receipt.write.saved){
+      await focus(native,receipt.write.copyId);
+      const after=await records(receipt.write.copyId);
+      receipt.unsavedDelta=[...new Set([...before.keys(),...after.keys()])].flatMap(key=>{
+        const original=before.has(key)?sha(before.get(key)):null;
+        const observed=after.has(key)?sha(after.get(key)):null;
+        return original===observed?[]:[{key:JSON.parse(key),original,observed}];
+      });
+    }
+  }else if(plan.status==='planned')receipt.write=await applySelectedNet({...input,baselineId:plan.baselineId,requestId:cfg.requestId});
   receipt.solverWallSeconds=(performance.now()-started)/1000;
   console.log(JSON.stringify(receipt));
 } finally {await client.close();}

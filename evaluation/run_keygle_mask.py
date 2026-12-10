@@ -12,6 +12,7 @@ from holdout import ROOT, digest
 from import_live import hidden
 from probe_keygle import convert, snapshot, source_comparison
 from probe_poured import copy_native_project, directory_digest
+from capture_pour_clearance import capture_and_review
 
 CASE = ROOT / "native-holdout"
 TIME_LIMIT = 120
@@ -57,11 +58,11 @@ def qualify(original, masked, net, layer):
     return checks,diff,reference
 
 
-def solver(work,clone,board_id,net,layer):
+def solver(work,clone,board_id,net,layer,mode):
     with hidden(clone) as session:
         cfg=work/"solver.json"
         cfg.write_text(json.dumps({"work":str(work),"session":session,"boardId":board_id,"net":net,"layer":layer,
-                                   "requestId":"native-keygle-"+uuid4().hex}),encoding="utf8")
+                                   "mode":mode,"requestId":"native-keygle-"+uuid4().hex}),encoding="utf8")
         result=subprocess.run(["node",str(ROOT/"keygle-route.mjs"),str(cfg)],capture_output=True,encoding="utf8",errors="replace",timeout=TIME_LIMIT)
         if result.returncode:raise RuntimeError(result.stderr.replace(str(work),"<masked-project>")[-1100:])
         return json.loads(result.stdout)
@@ -72,7 +73,7 @@ def drc_new(before, after):
     return [json.loads(k) for k in (keys(after)-keys(before)).elements()]
 
 
-def trial(work, raw, original, meta, net, layer, report):
+def trial(work, raw, original, meta, net, layer, report, capture_dir=None):
     project=convert(work,raw)
     clone,source_hash=copy_native_project(work/"converted",project,work/"independent")
     report["maskedConvertedDirectorySha256"]=source_hash
@@ -90,13 +91,13 @@ def trial(work, raw, original, meta, net, layer, report):
         report["phase"]="plan-and-if-supported-save"
         clock=time.monotonic()
         try:
-            attempt=report["attempt"]=solver(work,clone,masked["boardId"],net,layer)
+            attempt=report["attempt"]=solver(work,clone,masked["boardId"],net,layer,report["mode"])
             report["candidates"]=int(attempt["plan"]["status"]=="planned")
             if attempt["plan"]["status"]!="planned":
                 report["status"]=attempt["plan"]["status"]
                 return
             write=attempt.get("write",{})
-            report["replans"]=1  # applySelectedNet reruns planning while validating the approved baseline.
+            report["replans"]=int(report["mode"]=="R1-deterministic")  # applySelectedNet reruns planning.
             copy=write.get("copyId")
             if not copy or copy==masked["boardId"] or write.get("saved") is not True:
                 report["status"]="copy-not-saved"
@@ -126,6 +127,24 @@ def trial(work, raw, original, meta, net, layer, report):
             report["wallSeconds"]=round(time.monotonic()-clock,3)
             if report["wallSeconds"]>TIME_LIMIT:report["status"]="timeout"
             report["phase"]="completed"
+        if capture_dir and len(report.get("verification",{}).get("copper",[]))==1:
+            copy=report["verification"]["boardId"]
+            trace=report["verification"]["copper"][0]["id"]
+            with hidden(clone) as session:
+                cfg=work/"plot-bind.json"
+                cfg.write_text(json.dumps({"work":str(work),"session":session,"wantedBoardId":copy,"nets":[net]}),encoding="utf8")
+                shot=subprocess.run(["node",str(ROOT/"keygle-snapshot.mjs"),str(cfg)],capture_output=True,encoding="utf8",timeout=150,check=True)
+                fresh=json.loads(shot.stdout)
+                before=report["verification"]["copyHost"]
+                if (any(fresh[key]!=previous for key,previous in before.items() if key not in ("rats","drc","lines"))
+                        or any(drc_new(fresh[key],before[key]) or drc_new(before[key],fresh[key]) for key in ("rats","drc","lines"))):
+                    raise ValueError("Plot capture session diverges from independently reopened candidate")
+                try:
+                    measurement=capture_and_review(capture_dir,session=session,board_id=copy,trace_id=trace,trace_net=net,pour_net="GND")
+                    measurement["captureDir"]=capture_dir.name
+                except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as exc:
+                    measurement={"status":"unknown","reason":str(exc)}
+                report["manufacturingReview"]=measurement
     finally:
         report["maskedConvertedAfterSha256"]=directory_digest(work/"converted")[0]
         if report["maskedConvertedAfterSha256"]!=source_hash:raise ValueError("Masked source converted project changed")
@@ -138,19 +157,22 @@ def main():
     parser.add_argument("--net",choices=["KEY1","KEY2","KEY3"],required=True)
     parser.add_argument("--layer",type=int,required=True)
     parser.add_argument("--report",type=Path,required=True)
+    parser.add_argument("--direct-gap-capture",type=Path,metavar="NEW_DIRECTORY",help="Run a separate research-only straight bridge and export its reopened bottom copper")
     opts=parser.parse_args()
     if opts.report.exists():raise FileExistsError(opts.report)
+    if opts.direct_gap_capture and opts.direct_gap_capture.exists():raise FileExistsError(opts.direct_gap_capture)
     raw=opts.masked.read_bytes()
     if digest(raw)!=opts.sha256:raise ValueError("Mask does not match the independent verifier's SHA-256")
     original=json.loads((CASE/"original-host-1.json").read_bytes())
     meta=json.loads((CASE/"key-gle.json").read_bytes())
-    report={"board":meta["id"],"mode":"R1-deterministic","net":opts.net,"layer":opts.layer,"maskedSha256":digest(raw),
+    mode="R&D-direct-gap-copy" if opts.direct_gap_capture else "R1-deterministic"
+    report={"board":meta["id"],"mode":mode,"net":opts.net,"layer":opts.layer,"maskedSha256":digest(raw),
             "sourceSha256":original["sourceSha256"],"originalEvidenceSha256":digest((CASE/"original-host-1.json").read_bytes()),
             "runnerRevision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
             "phase":"convert-masked-archive","wallLimitSeconds":TIME_LIMIT,"candidates":0,"replans":0}
     try:
         with tempfile.TemporaryDirectory(prefix="ce-keygle-") as tmp:
-            trial(Path(tmp),raw,original["host"],meta,opts.net,opts.layer,report)
+            trial(Path(tmp),raw,original["host"],meta,opts.net,opts.layer,report,opts.direct_gap_capture)
     except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as err:
         report["error"]=str(err)
         report["status"]="timeout" if isinstance(err,subprocess.TimeoutExpired) else "failed"
