@@ -25,3 +25,9 @@ $fixture = Join-Path $env:LOCALAPPDATA 'ChatElectra/native-trials/key-gle/a84da7
 $inputData = Get-Content -Raw (Join-Path $fixture 'input.json') | ConvertFrom-Json
 python evaluation/run_keygle_mask.py --masked (Join-Path $fixture $inputData.file) --sha256 $inputData.sha256 --net $inputData.net --layer $inputData.layer --report "$env:TEMP/keygle-r1-new.json"
 ```
+
+## 四层线宽校准后的复测
+
+`b4dba66` 通过四层校准的适用条件，在同一遮盖包的全新工程确认两个既有锚段均为 5 mil，处于单行规则的 5 至 100 mil 范围内；普通间距读到 5.9843 mil。9 项入组核对通过，10.367 秒后返回 `unmodeled-region-geometry`，零候选、零写入。[四层校准与反例](four-layer-track.md) · [本次宿主数据和精确查询窗口](single-row-r1-1.json)
+
+搜索窗口内有真实的底层 GND 母铺铜 `e58`，与母区绑定的 8 个填充，以及同层 GND 派生图元 `e1166`。宿主还枚举出 48 层折线 `e42e2`、49 层填充 `e2e28` 和 50 层填充 `e42e20`，其层类型均为 OTHER。官方定义依次为元件外形层、元件标识层、引脚焊接层。本轮只取得这些对象的包围盒和层身份，尚无针对这三个对象的独立开关对照来量化它们对底层光绘和宿主 DRC 的作用。验证实际间距需要匹配目标走线和已导出的铺铜轮廓。[官方 EPCB_LayerId 图层表](https://prodocs.lceda.cn/cn/api/reference/pro-api.epcb_layerid.html)
