@@ -14,6 +14,7 @@
     {"name":"north-east","dx":40,"dy":110},
     {"name":"south-east","dx":40,"dy":-110}
   ],
+  "fixedConnector":"J1",
   "allowedComponents":["R1","R2","J2"],
   "targetNets":["GPIO_A_IN","GPIO_A_OUT","GPIO_B_IN","GPIO_B_OUT"],
   "reference":{"layer":15,"net":"GND","rect":[30,970,940,940],"anchors":[[100,100],[900,100]]},
