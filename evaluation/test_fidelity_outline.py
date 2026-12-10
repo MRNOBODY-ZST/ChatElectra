@@ -8,7 +8,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 from holdout import digest
-from outline_fidelity import audit_eagle_outline, compare_outline
+from outline_fidelity import audit_outline, compare_outline
 
 
 BOARD = """<board><plain>
@@ -122,12 +122,12 @@ class OutlineFidelity(unittest.TestCase):
         capture = json.dumps([self.row]).encode("utf8")
         with patch("outline_fidelity.CAPTURE") as archive, patch("outline_fidelity.CAPTURE_SHA", digest(capture)):
             archive.read_bytes.return_value = capture
-            self.assertEqual(audit_eagle_outline(spec, original, original)["status"], "verified")
+            self.assertEqual(audit_outline(spec, original, original)["status"], "verified")
             # Whitespace leaves all edges unchanged but belongs to another file revision.
-            self.assertEqual(audit_eagle_outline(spec, original, original + b"\n")["status"], "mismatch")
-            self.assertEqual(audit_eagle_outline(spec, original + b"\n", original)["status"], "mismatch")
+            self.assertEqual(audit_outline(spec, original, original + b"\n")["status"], "mismatch")
+            self.assertEqual(audit_outline(spec, original + b"\n", original)["status"], "mismatch")
             archive.read_bytes.return_value = capture + b" "
-            self.assertEqual(audit_eagle_outline(spec, original, original)["status"], "mismatch")
+            self.assertEqual(audit_outline(spec, original, original)["status"], "mismatch")
 
     def test_cached_frozen_eagle_files_match_independent_imports(self):
         from holdout import MANIFEST, get_board, inspect_eagle

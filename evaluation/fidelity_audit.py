@@ -185,9 +185,8 @@ def audit(board, cache, trial=None):
     if preflight["maskedSha256"] != digest(masked) or preflight["sourceSha256"] != digest(original):
         raise ValueError("The independent source/mask hashes do not bind to this preflight")
     partial = legacy_checks(board, original, masked, preflight)
-    if board["path"].endswith(".brd"):
-        from outline_fidelity import audit_eagle_outline
-        partial.append(audit_eagle_outline(board, original, masked))
+    from outline_fidelity import audit_outline
+    partial.append(audit_outline(board, original, masked))
     if board["id"] == "qwiic-twist":
         from fidelity_qwiic import qwiic_checks
         partial.extend(qwiic_checks(masked, preflight))

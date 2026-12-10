@@ -134,8 +134,8 @@ def native_edges(row):
     return table, unknown
 
 
-def compare_outline(board_xml, native_row):
-    source, unknown_source = eagle_edges(board_xml)
+def compare_eagle_edges(inventory, native_row):
+    source, unknown_source = inventory
     native, unknown_native = native_edges(native_row)
     matches, missing, extra = [], [], []
     for part in sorted(source.keys() | native.keys()):
@@ -156,10 +156,16 @@ def compare_outline(board_xml, native_row):
             "precision": {"coordinateMil": 1 / SCALE, "widthMil": 1 / SCALE, "sweepDeg": 1 / SCALE}}
 
 
-def audit_eagle_outline(spec, original, masked):
+def compare_outline(board_xml, native_row):
+    return compare_eagle_edges(eagle_edges(board_xml), native_row)
+
+
+def audit_outline(spec, original, masked):
+    kicad = spec.get("path", "").endswith(".kicad_pcb")
     evidence = {"sourceSha256": digest(original), "maskedSha256": digest(masked), "capture": "outline-regression/imported-outlines.json",
                 "captureRevision": "ec6308ef3388781e83151d239c6639269d3a36dd"}
-    check = {"id": "masked.outline-centerlines", "detail": "EAGLE Dimension 对原生板边线段和圆弧。仅核对中心线端点、带符号扫角及线宽。",
+    check = {"id": "masked.outline-centerlines", "detail": ("KiCad Edge.Cuts 对原生板边。逐段核对中心线与绘图线宽。"
+             if kicad else "EAGLE Dimension 对原生板边线段和圆弧。仅核对中心线端点、带符号扫角及线宽。"),
              "evidence": evidence}
     try:
         data = CAPTURE.read_bytes().replace(b"\r\n", b"\n")
@@ -169,12 +175,18 @@ def audit_eagle_outline(spec, original, masked):
         rows = [r for r in json.loads(data) if r["id"] == spec["id"]]
         if len(rows) != 1 or rows[0]["maskedSha256"] != evidence["maskedSha256"]:
             return {**check, "status": "mismatch", "reason": "Native outline inventory is not bound to this masked input"}
-        source_board, mask_board = (ElementTree.fromstring(raw).find("./drawing/board") for raw in (original, masked))
-        if source_board is None or mask_board is None:
-            raise ValueError("Missing EAGLE board")
-        if eagle_edges(source_board) != eagle_edges(mask_board):
+        if kicad:
+            from kicad_outline_fidelity import compare_kicad_outline, source_edges
+            source, mask = source_edges(original), source_edges(masked)
+            result = compare_kicad_outline(source, rows[0])
+        else:
+            source_board, mask_board = (ElementTree.fromstring(raw).find("./drawing/board") for raw in (original, masked))
+            if source_board is None or mask_board is None:
+                raise ValueError("Missing EAGLE board")
+            source, mask = eagle_edges(source_board), eagle_edges(mask_board)
+            result = compare_eagle_edges(source, rows[0])
+        if source != mask:
             return {**check, "status": "mismatch", "reason": "Mask changed the source outline inventory"}
-        result = compare_outline(source_board, rows[0])
         status = result.pop("status")
         return {**check, "status": status, "evidence": {**evidence, **result}}
     except (OSError, ElementTree.ParseError, ValueError, KeyError, TypeError) as exc:
