@@ -24,6 +24,18 @@ Qwiic 专项检查对照冻结 EAGLE 源、原生间距表和两份实机回执�
 
 运行上方 Qwiic 命令，在 `importObservations` 中查看 `qwiic-ground-pad-layers`。源端按 `contactref → element → library/package → smd/pad` 读取封装原语及放置镜像，原生端按实际位号、脚号、图元 ID 和 SDK 层枚举取证。每个阶段列出完整的 13 条读数及缺失、额外项。例中三个通孔的源孔径依次是 1.016、0.508、1.1 mm，原生回执只保存了它们的层类别，孔径、孔壁金属化与各铜层焊环仍待取证。[独立读取与比对](pad_layer_fidelity.py) · [原生采集](probe_poured.py) · [Autodesk 元件翻面](https://help.autodesk.com/cloudhelp/ENU/Fusion-ECAD/files/ECD-CLI-F.htm#flip) · [嘉立创 SDK 0.4.33 类型定义](https://unpkg.com/@jlceda/pro-api-types@0.4.33/index.d.ts)
 
+## 对照 EAGLE 和原生板边的中心线
+
+在有冻结源文件缓存的机器上运行 `python evaluation/fidelity_audit.py --board bmp280`，也可将板名换成 `qwiic-twist`。查看 `masked.outline-centerlines`。审计先核对完整源文件、遮盖输入与原生归档的 SHA-256，并核定遮盖前后板边记录一致。随后独立读取源 XML 中的 Dimension 层 20 和导入后磁盘记录中的板框层 11，逐段比对板坐标系中的起点、终点、带符号扫角和描线宽度。mm 转 mil 后，长度按 0.000001 mil、角度按 0.000001° 就近量化；两端反向时同时取反扫角。同一几何出现两次会计作两段。[只读核验器](outline_fidelity.py) · [冻结原生记录](outline-regression/imported-outlines.json)
+
+| 冻结板 | 源文件与原生匹配 | 实际对照 |
+|---|---:|---|
+| BMP280 | 8/8 | 4 段直线、4 段圆弧，记录线宽均为 0。源端第一角从 (0, 2.54) 到 (2.54, 0) mm，扫角 +90°；原生 `ie174` 从 (0, 100) 到 (100, 0) mil，扫角 +90°。 |
+| Qwiic Twist | 4/4 | 4 段直线，源宽 0.2032 mm，原生均为 8 mil。原生 `ie275` 从 (0, 0) 到 (0, 1000) mil。 |
+| MOSFET Translator / Si5351 | 4/4、8/8 | 前者为宽 8 mil 的矩形。后者的 4 个圆角按原始走向读取均为 −90°，还有 4 段直线，记录宽度均为 0。 |
+
+输出列出每个匹配段的源 XML 位置、原生图元 ID 和段序号，以及仅在一方读到的记录。出现未知指令、非有限坐标或 Dimension 层中尚不支持的对象时，未解析项保留在输出，检查状态为 `unverified`。这项几何核验的范围止于两份设计记录中的中心线及线宽。铣刀轨迹、加工补偿、公差、独立钻孔和 KiCad 板边仍需各自的证据；整板保真继续按下文的七个维度复核。
+
 ## 历史门槛如何解读
 
 冻结的 `run_native.py` 对所有板发出 `nativeFidelity=false`，只在返回 `observed` 后计算走线结果。其中 `maskRestored` 要求正好一条新增线在原层匹配原始线宽和两端点，0.001 mil 容差，允许端点掉头。两段共线铜在物理上可能等效，但按冻结的单段要求不能计为恢复。原生作业完成或源网飞线为零均不足以替代这项复核。
