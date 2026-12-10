@@ -1,0 +1,1241 @@
+{
+  "fixture": "mcu-2l",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "6cf5912662b96a34",
+  "layoutBoardId": "00af5de2c270828e",
+  "routedBoardId": "8ee4c931e6488ae8",
+  "verifiedRefs": 25,
+  "sourceRatlines": [
+    "GPIO_B0_IO",
+    "GPIO_B0_MCU",
+    "GPIO_D5_IO",
+    "GPIO_D5_MCU",
+    "GPIO_D6_IO",
+    "GPIO_D6_MCU",
+    "GPIO_D7_IO",
+    "GPIO_D7_MCU",
+    "SENSE2_IO",
+    "SENSE2_MCU",
+    "SENSE3_IO",
+    "SENSE3_MCU",
+    "UART_RX_IO",
+    "UART_RX_MCU",
+    "UART_TX_IO",
+    "UART_TX_MCU"
+  ],
+  "remainingRatlines": [],
+  "protectedHash": "90ad29f19d94db0088eacbaf2b398575999bdc176de18f85e6aec40906e2bc66",
+  "targetCopper": [
+    {
+      "net": "UART_TX_MCU",
+      "endpoints": [
+        "R1.1",
+        "U1.31"
+      ],
+      "segments": 10,
+      "vias": 0,
+      "lengthMil": 1292.190047605997
+    },
+    {
+      "net": "UART_TX_IO",
+      "endpoints": [
+        "J1.1",
+        "R1.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 256.05003669729854
+    },
+    {
+      "net": "UART_RX_MCU",
+      "endpoints": [
+        "R2.1",
+        "U1.30"
+      ],
+      "segments": 5,
+      "vias": 0,
+      "lengthMil": 408.12057180853486
+    },
+    {
+      "net": "UART_RX_IO",
+      "endpoints": [
+        "J2.1",
+        "R2.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 256.0499659866557
+    },
+    {
+      "net": "SENSE3_MCU",
+      "endpoints": [
+        "R3.1",
+        "U1.26"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 262.35624632269725
+    },
+    {
+      "net": "SENSE3_IO",
+      "endpoints": [
+        "J3.1",
+        "R3.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 256.05003669729854
+    },
+    {
+      "net": "SENSE2_MCU",
+      "endpoints": [
+        "R4.1",
+        "U1.25"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 436.20440804549963
+    },
+    {
+      "net": "SENSE2_IO",
+      "endpoints": [
+        "J4.1",
+        "R4.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 256.04996598665565
+    },
+    {
+      "net": "GPIO_D5_MCU",
+      "endpoints": [
+        "R5.1",
+        "U1.9"
+      ],
+      "segments": 3,
+      "vias": 0,
+      "lengthMil": 424.48300325896605
+    },
+    {
+      "net": "GPIO_D5_IO",
+      "endpoints": [
+        "J5.1",
+        "R5.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 346.04976598665564
+    },
+    {
+      "net": "GPIO_D6_MCU",
+      "endpoints": [
+        "R6.1",
+        "U1.10"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 172.35644632269722
+    },
+    {
+      "net": "GPIO_D6_IO",
+      "endpoints": [
+        "J6.1",
+        "R6.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 346.0496952759421
+    },
+    {
+      "net": "GPIO_D7_MCU",
+      "endpoints": [
+        "R7.1",
+        "U1.11"
+      ],
+      "segments": 3,
+      "vias": 0,
+      "lengthMil": 281.9634032589661
+    },
+    {
+      "net": "GPIO_D7_IO",
+      "endpoints": [
+        "J7.1",
+        "R7.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 346.04976598665564
+    },
+    {
+      "net": "GPIO_B0_MCU",
+      "endpoints": [
+        "R8.1",
+        "U1.12"
+      ],
+      "segments": 4,
+      "vias": 0,
+      "lengthMil": 548.4107349985193
+    },
+    {
+      "net": "GPIO_B0_IO",
+      "endpoints": [
+        "J8.1",
+        "R8.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 346.04969527594204
+    }
+  ],
+  "sourceUnchanged": true,
+  "candidates": [
+    {
+      "offsetMil": 0,
+      "copyId": "d75d6643ed95b811",
+      "conflicts": [
+        {
+          "clearance": 0.6,
+          "kind": "Safe Spacing",
+          "layers": [
+            1
+          ],
+          "minDistance": 0,
+          "objects": [
+            [
+              "SMD Pad",
+              "a0f95b1accc30c1ce8"
+            ],
+            [
+              "Track",
+              "1c4f235ab9c77023"
+            ]
+          ],
+          "position": {
+            "x": 555.5355000000001,
+            "y": 334.9260750613289
+          },
+          "rule": "safeClearance"
+        }
+      ]
+    },
+    {
+      "offsetMil": -45,
+      "copyId": "00af5de2c270828e",
+      "conflicts": []
+    }
+  ],
+  "modelDecisions": [
+    {
+      "observation": {
+        "sourceBoardId": "6cf5912662b96a34",
+        "remaining": [
+          0,
+          45,
+          -45,
+          80,
+          -80
+        ],
+        "series": [
+          {
+            "ref": "R1",
+            "actual": [
+              510,
+              405,
+              90
+            ],
+            "nominal": [
+              510,
+              350,
+              180
+            ]
+          },
+          {
+            "ref": "R2",
+            "actual": [
+              510,
+              705,
+              90
+            ],
+            "nominal": [
+              510,
+              650,
+              180
+            ]
+          },
+          {
+            "ref": "R3",
+            "actual": [
+              510,
+              1005,
+              90
+            ],
+            "nominal": [
+              510,
+              950,
+              180
+            ]
+          },
+          {
+            "ref": "R4",
+            "actual": [
+              510,
+              1305,
+              90
+            ],
+            "nominal": [
+              510,
+              1250,
+              180
+            ]
+          },
+          {
+            "ref": "R5",
+            "actual": [
+              1290,
+              405,
+              90
+            ],
+            "nominal": [
+              1290,
+              350,
+              0
+            ]
+          },
+          {
+            "ref": "R6",
+            "actual": [
+              1290,
+              705,
+              90
+            ],
+            "nominal": [
+              1290,
+              650,
+              0
+            ]
+          },
+          {
+            "ref": "R7",
+            "actual": [
+              1290,
+              1005,
+              90
+            ],
+            "nominal": [
+              1290,
+              950,
+              0
+            ]
+          },
+          {
+            "ref": "R8",
+            "actual": [
+              1290,
+              1305,
+              90
+            ],
+            "nominal": [
+              1290,
+              1250,
+              0
+            ]
+          }
+        ],
+        "tried": []
+      },
+      "decision": {
+        "offsetMil": 0,
+        "configuredModel": "gpt-6.2-astra",
+        "milliseconds": 24816,
+        "usage": {
+          "input_tokens": 18449,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "observation": {
+        "sourceBoardId": "6cf5912662b96a34",
+        "remaining": [
+          45,
+          -45,
+          80,
+          -80
+        ],
+        "series": [
+          {
+            "ref": "R1",
+            "actual": [
+              510,
+              405,
+              90
+            ],
+            "nominal": [
+              510,
+              350,
+              180
+            ]
+          },
+          {
+            "ref": "R2",
+            "actual": [
+              510,
+              705,
+              90
+            ],
+            "nominal": [
+              510,
+              650,
+              180
+            ]
+          },
+          {
+            "ref": "R3",
+            "actual": [
+              510,
+              1005,
+              90
+            ],
+            "nominal": [
+              510,
+              950,
+              180
+            ]
+          },
+          {
+            "ref": "R4",
+            "actual": [
+              510,
+              1305,
+              90
+            ],
+            "nominal": [
+              510,
+              1250,
+              180
+            ]
+          },
+          {
+            "ref": "R5",
+            "actual": [
+              1290,
+              405,
+              90
+            ],
+            "nominal": [
+              1290,
+              350,
+              0
+            ]
+          },
+          {
+            "ref": "R6",
+            "actual": [
+              1290,
+              705,
+              90
+            ],
+            "nominal": [
+              1290,
+              650,
+              0
+            ]
+          },
+          {
+            "ref": "R7",
+            "actual": [
+              1290,
+              1005,
+              90
+            ],
+            "nominal": [
+              1290,
+              950,
+              0
+            ]
+          },
+          {
+            "ref": "R8",
+            "actual": [
+              1290,
+              1305,
+              90
+            ],
+            "nominal": [
+              1290,
+              1250,
+              0
+            ]
+          }
+        ],
+        "tried": [
+          {
+            "offsetMil": 0,
+            "conflicts": [
+              {
+                "clearance": 0.6,
+                "kind": "Safe Spacing",
+                "layers": [
+                  1
+                ],
+                "minDistance": 0,
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "a0f95b1accc30c1ce8"
+                  ],
+                  [
+                    "Track",
+                    "1c4f235ab9c77023"
+                  ]
+                ],
+                "position": {
+                  "x": 555.5355000000001,
+                  "y": 334.9260750613289
+                },
+                "rule": "safeClearance"
+              }
+            ]
+          }
+        ]
+      },
+      "decision": {
+        "offsetMil": -45,
+        "configuredModel": "gpt-6.2-astra",
+        "milliseconds": 16853,
+        "usage": {
+          "input_tokens": 18567,
+          "cached_input_tokens": 16768,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11,
+          "reasoning_output_tokens": 0
+        }
+      }
+    }
+  ],
+  "elapsedMs": 68717,
+  "moved": [
+    {
+      "ref": "R1",
+      "from": [
+        510,
+        405,
+        90
+      ],
+      "to": [
+        465,
+        350,
+        180
+      ]
+    },
+    {
+      "ref": "R2",
+      "from": [
+        510,
+        705,
+        90
+      ],
+      "to": [
+        465,
+        650,
+        180
+      ]
+    },
+    {
+      "ref": "R3",
+      "from": [
+        510,
+        1005,
+        90
+      ],
+      "to": [
+        465,
+        950,
+        180
+      ]
+    },
+    {
+      "ref": "R4",
+      "from": [
+        510,
+        1305,
+        90
+      ],
+      "to": [
+        465,
+        1250,
+        180
+      ]
+    },
+    {
+      "ref": "R5",
+      "from": [
+        1290,
+        405,
+        90
+      ],
+      "to": [
+        1245,
+        350,
+        0
+      ]
+    },
+    {
+      "ref": "R6",
+      "from": [
+        1290,
+        705,
+        90
+      ],
+      "to": [
+        1245,
+        650,
+        0
+      ]
+    },
+    {
+      "ref": "R7",
+      "from": [
+        1290,
+        1005,
+        90
+      ],
+      "to": [
+        1245,
+        950,
+        0
+      ]
+    },
+    {
+      "ref": "R8",
+      "from": [
+        1290,
+        1305,
+        90
+      ],
+      "to": [
+        1245,
+        1250,
+        0
+      ]
+    }
+  ],
+  "drcBefore": [
+    {
+      "kind": "Netlist Error",
+      "layers": [],
+      "objects": [
+        [
+          "Schematic Netlist",
+          ""
+        ]
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "rule": "Import Changes"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        12
+      ],
+      "objects": [
+        [
+          "TH Pad",
+          "3d4550974068b927e10"
+        ]
+      ],
+      "position": {
+        "x": 200,
+        "y": 299.99999999999994
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        12
+      ],
+      "objects": [
+        [
+          "TH Pad",
+          "6afa486c5f223674e10"
+        ]
+      ],
+      "position": {
+        "x": 200,
+        "y": 1200
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        12
+      ],
+      "objects": [
+        [
+          "TH Pad",
+          "6c0607f3bdad15bbe10"
+        ]
+      ],
+      "position": {
+        "x": 1600,
+        "y": 600
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        12
+      ],
+      "objects": [
+        [
+          "TH Pad",
+          "956dac4ebfc5a55ae10"
+        ]
+      ],
+      "position": {
+        "x": 1600,
+        "y": 300
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        12
+      ],
+      "objects": [
+        [
+          "TH Pad",
+          "a256d7c4cdf8ef27e10"
+        ]
+      ],
+      "position": {
+        "x": 200,
+        "y": 900
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        12
+      ],
+      "objects": [
+        [
+          "TH Pad",
+          "b54dee639b72884ce10"
+        ]
+      ],
+      "position": {
+        "x": 200,
+        "y": 600
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        12
+      ],
+      "objects": [
+        [
+          "TH Pad",
+          "f46c0c376abbd4c4e10"
+        ]
+      ],
+      "position": {
+        "x": 1600,
+        "y": 900
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        12
+      ],
+      "objects": [
+        [
+          "TH Pad",
+          "fd62781d388deefde10"
+        ]
+      ],
+      "position": {
+        "x": 1600,
+        "y": 1200
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "2d0411a83bff3252e7"
+        ]
+      ],
+      "position": {
+        "x": 510,
+        "y": 1334.66
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "2d0411a83bff3252e8"
+        ]
+      ],
+      "position": {
+        "x": 509.9999999999999,
+        "y": 1275.3400000000001
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "305f90f3d09480bee13"
+        ]
+      ],
+      "position": {
+        "x": 727.5,
+        "y": 721.26
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "305f90f3d09480bee14"
+        ]
+      ],
+      "position": {
+        "x": 727.5,
+        "y": 752.756
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "305f90f3d09480bee18"
+        ]
+      ],
+      "position": {
+        "x": 727.5,
+        "y": 878.74
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "305f90f3d09480bee19"
+        ]
+      ],
+      "position": {
+        "x": 727.5,
+        "y": 910.236
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "305f90f3d09480bee32"
+        ]
+      ],
+      "position": {
+        "x": 1072.5,
+        "y": 784.2520000000001
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "305f90f3d09480bee33"
+        ]
+      ],
+      "position": {
+        "x": 1072.5,
+        "y": 752.756
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "305f90f3d09480bee34"
+        ]
+      ],
+      "position": {
+        "x": 1072.5,
+        "y": 721.26
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "305f90f3d09480bee35"
+        ]
+      ],
+      "position": {
+        "x": 1072.5,
+        "y": 689.764
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "3fc23bec764eac07e7"
+        ]
+      ],
+      "position": {
+        "x": 1290,
+        "y": 734.66
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "3fc23bec764eac07e8"
+        ]
+      ],
+      "position": {
+        "x": 1290,
+        "y": 675.34
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "52d399b070ee3e71e7"
+        ]
+      ],
+      "position": {
+        "x": 510,
+        "y": 734.66
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "52d399b070ee3e71e8"
+        ]
+      ],
+      "position": {
+        "x": 510,
+        "y": 675.34
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "6c403bfba5610c06e7"
+        ]
+      ],
+      "position": {
+        "x": 1290,
+        "y": 1034.6599999999999
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "6c403bfba5610c06e8"
+        ]
+      ],
+      "position": {
+        "x": 1290,
+        "y": 975.34
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "7a1b39846fc5b2d8e7"
+        ]
+      ],
+      "position": {
+        "x": 510.0000000000001,
+        "y": 1034.6599999999999
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "7a1b39846fc5b2d8e8"
+        ]
+      ],
+      "position": {
+        "x": 509.9999999999999,
+        "y": 975.34
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "a0f95b1accc30c1ce7"
+        ]
+      ],
+      "position": {
+        "x": 510.00000000000006,
+        "y": 434.66
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "a0f95b1accc30c1ce8"
+        ]
+      ],
+      "position": {
+        "x": 509.99999999999994,
+        "y": 375.34
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "d5fe0e38bc0e7ac1e7"
+        ]
+      ],
+      "position": {
+        "x": 1290,
+        "y": 1334.66
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "d5fe0e38bc0e7ac1e8"
+        ]
+      ],
+      "position": {
+        "x": 1290,
+        "y": 1275.3400000000001
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "e0d12a381c72d751e7"
+        ]
+      ],
+      "position": {
+        "x": 1290,
+        "y": 434.6600000000001
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "e0d12a381c72d751e8"
+        ]
+      ],
+      "position": {
+        "x": 1290,
+        "y": 375.3399999999999
+      },
+      "rule": "Common"
+    }
+  ],
+  "drcAfter": [],
+  "introducedViolations": [],
+  "beforeImage": {
+    "file": "before.png",
+    "sha256": "771228e200a71e18da39ead308454a9950cc8950fbe854a331889c395abca2e2",
+    "width": 737,
+    "height": 608,
+    "bytes": 119671
+  },
+  "afterImage": {
+    "file": "after.png",
+    "sha256": "09744aa6aec4d0fb9fbcdce2a30f3359e06f29b6a145e2a65e38cfd49be29e1b",
+    "width": 737,
+    "height": 608,
+    "bytes": 106485
+  },
+  "exports": {
+    "gerber.zip": {
+      "bytes": 37492,
+      "sha256": "ab3e4689410f3e2d3e128235734a75040be22706408dd5066662a05c8aa1ecb4",
+      "entries": [
+        "Drill_NPTH_Through.DRL",
+        "Drill_PTH_Through.DRL",
+        "Drill_PTH_Through_Via.DRL",
+        "FlyingProbeTesting.json",
+        "Gerber_BoardOutlineLayer.GKO",
+        "Gerber_BottomLayer.GBL",
+        "Gerber_BottomSilkscreenLayer.GBO",
+        "Gerber_BottomSolderMaskLayer.GBS",
+        "Gerber_DocumentLayer.GDL",
+        "Gerber_DrillDrawingLayer.GDD",
+        "Gerber_TopLayer.GTL",
+        "Gerber_TopPasteMaskLayer.GTP",
+        "Gerber_TopSilkscreenLayer.GTO",
+        "Gerber_TopSolderMaskLayer.GTS",
+        "PCB下单必读.txt"
+      ]
+    },
+    "pick-and-place.csv": {
+      "bytes": 9408,
+      "sha256": "51c6ed696813fb32f839a69fb170851501a248561df0411f36f11c0a081aca29",
+      "verifiedDesignators": 25
+    },
+    "eda-bom.csv": {
+      "bytes": 1336,
+      "sha256": "175a917772aac5e85e5254c9c82702f872563d8cceb81a07e16eddd678b4a853",
+      "verifiedDesignators": 25
+    }
+  },
+  "engineeringDrcPassed": true
+}

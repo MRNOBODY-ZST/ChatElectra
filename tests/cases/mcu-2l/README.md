@@ -33,3 +33,9 @@ node extension/scripts/mcu-2l-check.mjs --input ./mcu-input/case-input.json --ou
 ### 同一输入上的基线
 
 运行 `node extension/scripts/mcu-2l-baselines.mjs --input ./mcu-input/case-input.json --report ./mcu-baselines.json`。两次运行均另建 PCB 副本。原布局直接交给原生引擎，16 网连通、零 DRC、目标线长 6789.24 mil，8 个串阻仍在原位。另一对照按固定目标列移动 8 个串阻，出现 1 项焊盘与保护铜间距违规，遂停在布局副本。上面的有界搜索经过两个失败位置后，找到符合约束的第三个位置。这三种运行给出这一个自制设计上的结果；候选决策由本地代码完成。[原生与固定列对照](baselines.json)
+
+### 实际模型选择布局候选
+
+`mcu-2l-check.mjs` 的 `--model` 选项需要 Python 3.11+、已配置模型的 Codex CLI。助手读取 `place-interface-group` Skill、原始串阻位置、剩余可选偏移及前一次实体副本的 DRC 明细。每次模型输出一个候选偏移。控制器验证动作在许可列表中，然后用官方 MCP 执行位姿预览、副本写入、检查和后续布线。评测使用本项目的自制板，模型调用记录仅留本轮观测、数值动作、模型配置、时间和用量计数。
+
+同一冻结板的实测中，Codex 配置的 `gpt-6.2-astra` 先选择名义列位 0 mil，真实 DRC 检出一项焊盘与铜线的间距违规。模型看到位置及对象后选择 −45 mil；移动八个串阻后该项消失，16 网布通，最终整板零 DRC。模型共选两次，比按固定顺序尝试的三次少一次。自首次候选选择至完成回验及导出约 68.7 秒，两次模型调用分别为 24.8 秒和 16.9 秒。相同任务只有这一份模型运行，统计泛化仍待独立板型和重复试验。[含逐步观测、决策、回读与用量的实测记录](model-run.json)

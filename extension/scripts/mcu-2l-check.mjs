@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import JSZip from 'jszip';
 import { captureEvidence, edgeClearance, focus, newlyIntroduced, violations, withFixtureSession } from './routing-benchmark.mjs';
@@ -127,7 +128,7 @@ export async function routeAndReopen(call,native,boardId,requestId) {
   return job;
 }
 
-async function evaluate(input,folder) {
+async function evaluate(input,folder,model) {
   return withFixtureSession(input,'lceda-pro','chatelectra-mcu-eco',async({invoke,native,bridge,ids})=>{
     const read=boardId=>native('return await ('+readDesign.toString()+')(__CLI__.args.boardId);',{boardId});
     const call=(name,args)=>invoke('return await external.chatElectra.'+name+'(__CLI__.args);',args);
@@ -141,9 +142,23 @@ async function evaluate(input,folder) {
     // Detailed DRC updates editor bookkeeping. Freeze that actual canvas before asking the host to copy it.
     assert.equal(await native('return await eda.pcb_Document.save();'),true);
     await focus(native,input.pcbId,true);
-    const candidates=[];
+    const candidates=[], decisions=[], allowed=[0,45,-45,80,-80];
     let placement;
-    for (const offset of [0,45,-45,80,-80]) {
+    const began=performance.now();
+    while (candidates.length < allowed.length) {
+      const remaining=allowed.filter(value=>!candidates.some(c=>c.offsetMil===value));
+      let offset=remaining[0];
+      if (model) {
+        const observation={sourceBoardId:input.pcbId,remaining,series:parts.filter(p=>p.desired).map(p=>({ref:p.ref,
+          actual:p.at,nominal:p.desired})),tried:candidates.map(c=>({offsetMil:c.offsetMil,conflicts:c.conflicts}))};
+        const proc=spawnSync('python',[fileURLToPath(new URL('./mcu-2l-model.py',import.meta.url))],{
+          input:JSON.stringify(observation),encoding:'utf8',windowsHide:true,timeout:125000});
+        if (proc.error || proc.status!==0) throw Error('model decision failed: '+(proc.error?.message || proc.stderr));
+        const decision=JSON.parse(proc.stdout);
+        assert.ok(remaining.includes(decision.offsetMil));
+        decisions.push({observation,decision});
+        offset=decision.offsetMil;
+      }
       await focus(native,input.pcbId);
       const moves=parts.filter(p=>p.desired).map(p=>({id:original.components.find(c=>c.ref===p.ref).id,
         x:p.desired[0]+offset,y:p.desired[1],rotation:p.desired[2]}));
@@ -189,19 +204,20 @@ async function evaluate(input,folder) {
     assert.equal(protectedRouteHash(sourceAfter.raw),protectedRouteHash(original.raw));
     return {fixture:'mcu-2l',bridge,sourceBoardId:input.pcbId,layoutBoardId:placement.copyBoardId,routedBoardId:job.copyId,
       verifiedRefs:parts.length,sourceRatlines:original.ratlines,remainingRatlines:result.ratlines,protectedHash,targetCopper,
-      sourceUnchanged:true,candidates,moved:parts.filter(p=>p.desired).map(p=>({ref:p.ref,from:p.at,to:[p.desired[0]+offset,p.desired[1],p.desired[2]]})),
+      sourceUnchanged:true,candidates,modelDecisions:model ? decisions : undefined,elapsedMs:Math.round(performance.now()-began),
+      moved:parts.filter(p=>p.desired).map(p=>({ref:p.ref,from:p.at,to:[p.desired[0]+offset,p.desired[1],p.desired[2]]})),
       drcBefore:drcBefore.map(JSON.parse),drcAfter:drcAfter.map(JSON.parse),introducedViolations:newlyIntroduced(drcBefore,drcAfter).map(JSON.parse),
       beforeImage,afterImage,exports,engineeringDrcPassed:!result.ratlines.length && !drcAfter.length};
   });
 }
 
 async function main() {
-  const {values}=parseArgs({options:{input:{type:'string'},out:{type:'string'},help:{type:'boolean',short:'h'}}});
-  if (values.help) return console.log('node extension/scripts/mcu-2l-check.mjs --input <generated case-input.json> --out <new directory>');
+  const {values}=parseArgs({options:{input:{type:'string'},out:{type:'string'},model:{type:'boolean'},help:{type:'boolean',short:'h'}}});
+  if (values.help) return console.log('node extension/scripts/mcu-2l-check.mjs --input <generated case-input.json> --out <new directory> [--model]');
   if (!values.input || !values.out) throw Error('需要生成的 --input 和结果 --out 目录');
   const input=JSON.parse(await readFile(values.input,'utf8')), folder=path.resolve(values.out);
   await mkdir(folder);
-  const json=await evaluate(input,folder);
+  const json=await evaluate(input,folder,values.model);
   await writeFile(path.join(folder,'report.json'),JSON.stringify(json,null,2)+'\n');
   console.log(JSON.stringify({fixture:json.fixture,source:json.sourceBoardId,copy:json.routedBoardId,ratlines:json.remainingRatlines,
     drc:json.drcAfter,report:path.join(folder,'report.json')},null,2));
