@@ -1,0 +1,14 @@
+[
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "diagnostic",
+    "wallSeconds": 20.145,
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "evidenceFile": "tinyfpga-bx-R1-deterministic-1.json",
+    "evidenceSha256": "2acd678e41c81df6a5aa014ea21cc8c0545cc01d43312cfd37ed7503554c6ccd",
+    "candidates": 0,
+    "replans": 0
+  }
+]
