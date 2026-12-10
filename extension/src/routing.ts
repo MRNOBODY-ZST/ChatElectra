@@ -14,6 +14,7 @@ interface RouteResult {
   progress?: number;
   partial?: boolean;
   error?: { code: string; message: string };
+  startupRuleWarnings?: ('invalid-via-size' | 'invalid-track-width')[];
   cancellation?: 'requested' | 'unconfirmed' | 'declined';
   saved: boolean;
   verified: false;
@@ -80,6 +81,7 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
   async function start(input: RouteInput, entry: Entry) {
     const result = entry.result;
     let submitting = false;
+    let submittedAt = 0;
     try {
       const source = await activeBoard(api, input.boardId);
       if (!source.parentProjectUuid) throw new BoardAccessError('NO_PROJECT', '源 PCB 缺少工程标识。');
@@ -90,6 +92,7 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
       await Promise.all([checkNets(input.nets), checkRouteLayers(api, input.options.layers)]);
       await verifyFocus(api, copy);
       submitting = true;
+      submittedAt = Date.now();
       const job = await api.pcb_Document.startAutoRouting({
         RoutingNets: [...input.nets],
         ...conventionalRouteSettings(input.options),
@@ -108,6 +111,20 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
         code: rejected ? code : error instanceof BoardAccessError ? error.code : 'ROUTE_HOST_ERROR',
         message: error && typeof error === 'object' && 'message' in error ? String(error.message) : String(error),
       };
+      if (result.state === 'unknown' && entry.copy) {
+        // Host 4.1 can return an untyped rejection while its editor log
+        // identifies invalid import rules. Preserve the uncertain job state.
+        try {
+          await verifyFocus(api, entry.copy);
+          const logs = await api.sys_Log.sort('error' as ESYS_LogType);
+          await verifyFocus(api, entry.copy);
+          const recent = logs.filter(line => line.timestamp >= submittedAt && line.timestamp <= Date.now());
+          const warnings: NonNullable<RouteResult['startupRuleWarnings']> = [];
+          if (recent.some(line => /Found incorrect via size/i.test(line.message))) warnings.push('invalid-via-size');
+          if (recent.some(line => /Found incorrect track width/i.test(line.message))) warnings.push('invalid-track-width');
+          if (warnings.length) result.startupRuleWarnings = warnings;
+        } catch { /* A missing log service cannot establish the submission outcome. */ }
+      }
       if (result.state === 'failed') { active = undefined; entry.release(); }
     }
   }

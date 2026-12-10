@@ -14,6 +14,7 @@ function fixture() {
       uuid: current, tabId: 'tab-' + current, documentType: 3, parentProjectUuid: 'project',
     })) },
     pcb_Net: { getAllNetsName: vi.fn(async () => ['GPIO', 'UART']) },
+    sys_Log: { sort: vi.fn(async (): Promise<{ timestamp:number; message:string }[]> => []) },
     pcb_Layer: { getAllLayers: vi.fn(async () => [
       { id: 1, type: 'SIGNAL', layerStatus: 1 }, { id: 2, type: 'SIGNAL', layerStatus: 2 },
       { id: 15, type: 'PLANE', layerStatus: 1 }, { id: 16, type: 'SIGNAL', layerStatus: 0 },
@@ -44,6 +45,17 @@ function fixture() {
 }
 
 describe('copy-scoped routing', () => {
+  it('identifies recent import-rule errors without reclassifying a missing job or exposing unrelated logs', async () => {
+    const {api,input,routing}=fixture();
+    api.pcb_Document.startAutoRouting.mockRejectedValueOnce(new Error('untyped start rejection'));
+    api.sys_Log.sort.mockImplementationOnce(async () => [
+      {timestamp:0,message:'Found incorrect track width'},
+      {timestamp:Date.now(),message:'<span>Found incorrect via size of</span> Design Rule'},
+      {timestamp:Date.now(),message:'unrelated message'}]);
+    const receipt=await routing.routeCopy(input);
+    expect(receipt).toMatchObject({state:'unknown',startupRuleWarnings:['invalid-via-size']});
+    expect(JSON.stringify(receipt)).not.toContain('unrelated message');
+  });
   it('passes normalized conventional options to the router and compares them on retries', async () => {
     const { api, input, routing } = fixture();
     const request = { ...input, layers: [2, 1], cornerDegrees: 90, priority: 'speed' };
