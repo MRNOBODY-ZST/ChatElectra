@@ -301,6 +301,15 @@
       "sha256": "9ae42a2ad0cff920db6cc36b1cb7868d2378c4b412c02ebe45057310533c6d0c",
       "retrieved": "2026-12-10",
       "path": "evaluation/rule-regression/bmp280-region/rebuild-control-2.json"
+    },
+    "bmp280-exported-copper": {
+      "title": "BMP280 重建副本的底层 Gerber 与 SDK 填充测距",
+      "publisher": "ChatElectra",
+      "revision": "f05bea264041a0599a495a99c8459725bf1c2f62",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/f05bea264041a0599a495a99c8459725bf1c2f62/evaluation/rule-regression/bmp280-copper-capture/README.md",
+      "sha256": "bb5a63ea2e811c097dd2ada5894c77e6c02c42c815f253f666b305baa552d996",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/rule-regression/bmp280-copper-capture/README.md"
     }
   },
   "passages": {
@@ -965,6 +974,30 @@
         4367
       ],
       "excerpt": "          {\n            \"id\": \"ie0\",\n            \"parent\": \"ie0\",\n            \"layer\": 1,\n            \"fills\": 24,\n            \"fillMultisetSha256\": \"198a04724a460426dd0e614d4fffb596c5865d94e57802fcaf49143a47317117\"\n          },\n          {\n            \"id\": \"ie1\",\n            \"parent\": \"ie1\",\n            \"layer\": 2,\n            \"fills\": 5,\n            \"fillMultisetSha256\": \"27d055b767398c96f95bbfa135efa62f7fae3e41891ed807d631bd71f6eeb9ac\"\n          }\n        ],\n        \"ruleSha256\": \"5fa2188479d2eb7c1abfa23ed26a205c099d968fde18f6706ec970211a2c4876\",\n        \"fillInventoryCheck\": \"matched-bidirectional-identity-and-fill-path-multisets\",\n        \"targetRatlines\": 0,"
+    },
+    "holdout.bmp-cam-bounds": {
+      "source": "bmp280-exported-copper",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt": "对底层 CS 两端的圆帽和全段 10 mil 宽的铜一起测量。制造输出中的最短边到边距离落在 **205,720–205,740 nm（8.0992125984–8.1000000000 mil）**。若用 8 mil 作比较阈值，下界高出 2,520 nm。该结果覆盖这一次重建、保存并重开的设计中这一条直线与所有底层 GND 铺铜的间距。其他铜对象、制造公差和整板 DRC 需分别检验。[制造图测量回执](gerber-clearance.json)"
+    },
+    "holdout.bmp-cam-renderer": {
+      "source": "bmp280-exported-copper",
+      "lines": [
+        21,
+        21
+      ],
+      "excerpt": "SDK 的 `getSourceStrictComplex()` 给出面边界与独立笔画。在这份捕获中，3 个不共线锚点及全部 104 段配准为两轴同向、原生坐标每单位 10 mil，正扫角对应 G03、负扫角对应 G02。4 条原生描边都是直径 10 mil 的圆笔。另有一条 4.309° 的原生弧在制造图中被替为端点连线。用非零绕组解释原生面，按 0.001 mil 弦误差细分圆弧，CS 边到 SDK 面及其独立描边并集的距离为 **13.099318–13.101364 mil**。最近的实铜上界见证位于 fill `3bf3d5743440fe0e` 的第三条子路径附近。制造图另沿原生宽度为 0 的面边界绘制了直径 10 mil 的圆笔，其半径解释了两种结果约 5 mil 的差距。该坐标比例和描边来自本次导出的逐段配准。[原生面测量与配准证据](native-clearance.json)"
+    },
+    "holdout.bmp-cam-crosscheck": {
+      "source": "bmp280-exported-copper",
+      "lines": [
+        23,
+        23
+      ],
+      "excerpt": "独立数值对照用 Gerbonara 1.5.0 解析 GBL，用 Shapely 2.1.2 重建实心区并计算边距。在请求圆弧弦化误差 0.00001 mm 时得到近似值 **8.099903081770645 mil**，位于制造图的上下界内。需要复算此对照时，可在独立 Python 环境中安装这两个版本，然后运行 `python evaluation/crosscheck_bmp280_plot.py`。[第三方几何库对照回执](gerbonara-crosscheck.json) · [对照程序](../../crosscheck_bmp280_plot.py)"
     }
   }
 }

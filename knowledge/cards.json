@@ -1093,5 +1093,34 @@
       "holdout.bmp-region-051-result",
       "holdout.bmp-region-051-pour-record"
     ]
+  },
+  {
+    "id": "holdout.bmp-gerber-clearance",
+    "scope": "holdout-v2",
+    "title": "BMP280 研究副本底层 CS 到 GND 的 Gerber 净距和 SDK 轮廓差异",
+    "summary": "在这一份补线、回填、保存重开的 BMP280 副本中，按同版制造光绘匹配 CS 的 10 mil 铜段及 GND 的全部底层铺铜，铜边净距为 205720–205740 nm，即 8.0992125984–8.1 mil。相对 8 mil 比较值至少多 2520 nm。Gerbonara 与 GEOS 的独立近似为 8.099903 mil。仅按配准后的原生面与辐条建模约为 13.10 mil。该宿主光绘另用直径 10 mil 的圆笔描出实心面边界，半径约 5 mil。",
+    "requires": "仅限这次 BMP280 研究副本、目标 CS LINE、底层 GND 铺铜和归档的两份 Gerber 哈希。面对不同板、导出器或坐标约定，先核对原生板版、唯一覆铜网、铜块和走线配准。初始未回填的正式预览仍缺形状。成品板的蚀刻和实际物理尺寸待量测。",
+    "keywords": [
+      "Gerber",
+      "CAM",
+      "CopperFilled",
+      "BMP280",
+      "CS",
+      "GND",
+      "205720 nm",
+      "铜边",
+      "实际净距",
+      "底层光绘",
+      "圆笔",
+      "完整制造图",
+      "13.1 mil",
+      "8.1 mil",
+      "描边半径"
+    ],
+    "evidence": [
+      "holdout.bmp-cam-bounds",
+      "holdout.bmp-cam-renderer",
+      "holdout.bmp-cam-crosscheck"
+    ]
   }
 ]

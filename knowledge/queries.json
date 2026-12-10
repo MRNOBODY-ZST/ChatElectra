@@ -293,5 +293,15 @@
     "scope": "holdout-v2",
     "query": "BMP280 第二组重建控制如何核对全局填充列表？顶、底层各有多少实际子区域？",
     "expected": "holdout.bmp-cs-rebuild-controls"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "BMP280 重建副本导出底层 Gerber 后，CS 到 GND 整段铜边最短距离和上下界是多少？",
+    "expected": "holdout.bmp-gerber-clearance"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "为什么这个 BMP280 单算 SDK 填充比制造光绘多出约五密耳净距？",
+    "expected": "holdout.bmp-gerber-clearance"
   }
 ]
