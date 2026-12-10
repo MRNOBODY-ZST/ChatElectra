@@ -1,4 +1,5 @@
 """Check one real Harness answer batch against questions frozen before the run."""
+import argparse
 import json
 import sys
 
@@ -6,7 +7,7 @@ from check_model import ask
 from kb import DATA_DIR, materialize, read_catalog
 
 
-def audit():
+def audit(ask_model=ask):
     cases = json.loads((DATA_DIR / "audit-questions-v1.json").read_text(encoding="utf8"))
     cards, evidence, catalog_hash = read_catalog()
     urls = {citation["id"]:citation["url"] for card in materialize(cards,evidence) for citation in card["citations"]}
@@ -15,7 +16,7 @@ def audit():
               "每题输出 id、status（known 或 unknown）、value（数值或 null）、unit（单位或 null）、"
               "sourceUrls（用到的全部必要文献段落的固定行号链接数组）。分清方法与实测结果。"
               "缺少原厂数值时填 unknown。仅返回 JSON 数组。\n"+json.dumps(public,ensure_ascii=False))
-    run = ask(prompt, timeout=240)
+    run = ask_model(prompt, timeout=240)
     result = {item["id"]:item for item in run["answer"]}
     if len(result)!=len(cases) or len(result)!=len(run["answer"]) or result.keys()!={case["id"] for case in cases}:
         raise ValueError("Unexpected answer identifiers")
@@ -35,4 +36,11 @@ def audit():
 
 if __name__=="__main__":
     sys.stdout.reconfigure(encoding="utf8")
-    print(json.dumps(audit(),indent=2,ensure_ascii=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--harness", choices=("codex", "claude"), default="codex")
+    args = parser.parse_args()
+    if args.harness == "claude":
+        from check_claude import ask as run_model
+    else:
+        run_model = ask
+    print(json.dumps(audit(run_model),indent=2,ensure_ascii=False))

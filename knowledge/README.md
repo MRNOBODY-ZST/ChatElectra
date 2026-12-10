@@ -75,6 +75,8 @@ python -m unittest discover -s knowledge
 
 另有 6 道在运行前冻结的问答，测模型能否引用实测值、读对厂商型号条件以及在资料缺失时保留未知。一次真实 Codex CLI 0.175.0 会话中，配置模型 `gpt-6.2-astra` 对 5 个范围各查询一次，耗时 43.39 秒。3 道数值题的数值、单位和必要段落链接全部正确。另 3 题关于 UART 串阻阻值、顶层地铜面积阈值、其他收发器的 USB 容差，全部返回 unknown。提示中给出了范围并明确要求使用 MCP，两个晶振问题在同一上下文回答。该实验衡量给定条件下的工具使用，模型自主发现范围和开放式提问的误用率仍需单独评测。运行 `python knowledge/audit_model.py` 可开启一次新的模型评测。[冻结题目与判据](audit-questions-v1.json) · [真实查询及原始答案](audit-result-v1.json)
 
+在同一组六道冻结题上，另用 Claude Code 2.1.90 运行只读知识 MCP，模型回报 `claude-opus-4-6`。一次带 JSON 输出约束的会话用时 35.15 秒，完成 7 次知识工具调用。3 题的数值、单位和指定出处齐全，3 题在证据不足时给出 unknown。6 题中有 5 题实际查询了题目指定的作用域；对另一款收发器的题，模型查询了默认范围，所以该题的专属范围检查未通过。之前两次运行未能形成可评分结果，一次末条输出无法解析，一次调用超出测试允许的工具集合。重放命令为 `python knowledge/audit_model.py --harness claude`。[Claude 实际查询、模型答案与逐题结果](audit-result-claude-v1.json)
+
 ### 厂商资料归属
 
 ESP32-S3 原生 USB、外置主晶振与 UART0 的七张卡摘引并改写了 Espressif Systems 的《ESP Hardware Design Guidelines》。英文引文保留原文，中文摘要缩小适用对象，并增加工程核查所需字段。上述引用和七张改编卡依 CC BY-SA 4.0 提供。[固定版本原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L392-L405) · [晶振布局原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L82-L135) · [UART 原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L326-L330) · [源项目许可说明](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/README.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
