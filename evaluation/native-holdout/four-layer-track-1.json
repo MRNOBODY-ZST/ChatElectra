@@ -1,0 +1,1789 @@
+{
+  "board": "key-gle",
+  "maskedSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+  "runnerRevision": "c1a282e88d3df0665d9cb3ad61fecd4e82da71ab",
+  "sourceProjectBeforeSha256": "ecd8bcf100d1dd1765c006bab6680e5b55b90f2366c1e08ad007d471f6d42f78",
+  "boardId": "b1a12ccb16cd4299832d2f7785461795",
+  "initial": {
+    "host": "4.1.128",
+    "rule": {
+      "editName": "copperThickness1oz",
+      "unit": "mm",
+      "isSetDefault": true,
+      "form": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          }
+        }
+      }
+    },
+    "layers": [
+      1,
+      2,
+      15,
+      16
+    ],
+    "regions": [],
+    "assignments": [
+      {
+        "type": "net",
+        "name": "VUSB",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": "Copper_copperRegion",
+        "Plane Safe Spacing": "Plane_innerPlane",
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      },
+      {
+        "type": "net",
+        "name": "KEY1",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": "Copper_copperRegion",
+        "Plane Safe Spacing": "Plane_innerPlane",
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      },
+      {
+        "type": "net",
+        "name": "KEY2",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": "Copper_copperRegion",
+        "Plane Safe Spacing": "Plane_innerPlane",
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "e218",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e219",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e224",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e225",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e226",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e271",
+        "net": "KEY1",
+        "layer": 2,
+        "widthMil": 5
+      },
+      {
+        "id": "e272",
+        "net": "KEY1",
+        "layer": 2,
+        "widthMil": 5
+      },
+      {
+        "id": "e273",
+        "net": "KEY1",
+        "layer": 2,
+        "widthMil": 5
+      },
+      {
+        "id": "e276",
+        "net": "KEY1",
+        "layer": 2,
+        "widthMil": 5
+      },
+      {
+        "id": "e450",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e453",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e454",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e455",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e471",
+        "net": "KEY1",
+        "layer": 1,
+        "widthMil": 10
+      },
+      {
+        "id": "e901",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e905",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e906",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e907",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e908",
+        "net": "VUSB",
+        "layer": 16,
+        "widthMil": 10
+      },
+      {
+        "id": "e1013",
+        "net": "KEY1",
+        "layer": 1,
+        "widthMil": 10
+      },
+      {
+        "id": "e1014",
+        "net": "KEY1",
+        "layer": 1,
+        "widthMil": 10
+      },
+      {
+        "id": "e1015",
+        "net": "KEY1",
+        "layer": 1,
+        "widthMil": 10
+      },
+      {
+        "id": "e1016",
+        "net": "KEY1",
+        "layer": 1,
+        "widthMil": 10
+      },
+      {
+        "id": "e1017",
+        "net": "KEY1",
+        "layer": 2,
+        "widthMil": 5
+      },
+      {
+        "id": "e1018",
+        "net": "KEY1",
+        "layer": 2,
+        "widthMil": 5
+      },
+      {
+        "id": "e1019",
+        "net": "KEY1",
+        "layer": 1,
+        "widthMil": 10
+      },
+      {
+        "id": "e1020",
+        "net": "KEY1",
+        "layer": 1,
+        "widthMil": 10
+      },
+      {
+        "id": "e1065",
+        "net": "KEY2",
+        "layer": 15,
+        "widthMil": 10
+      },
+      {
+        "id": "e1072",
+        "net": "KEY2",
+        "layer": 15,
+        "widthMil": 10
+      },
+      {
+        "id": "e1073",
+        "net": "KEY2",
+        "layer": 15,
+        "widthMil": 10
+      },
+      {
+        "id": "e1074",
+        "net": "KEY2",
+        "layer": 15,
+        "widthMil": 10
+      },
+      {
+        "id": "e1084",
+        "net": "KEY2",
+        "layer": 15,
+        "widthMil": 10
+      },
+      {
+        "id": "e1085",
+        "net": "KEY2",
+        "layer": 15,
+        "widthMil": 10
+      },
+      {
+        "id": "e1086",
+        "net": "KEY2",
+        "layer": 15,
+        "widthMil": 10
+      }
+    ]
+  },
+  "samples": [
+    {
+      "label": "single-baseline",
+      "requestedMil": {
+        "1": [
+          5,
+          10,
+          100
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 14,
+      "failedItems": 0,
+      "actual": [],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [],
+      "observedViolatingIds": [],
+      "interpretationMatches": true,
+      "observedCountsByLayer": {}
+    },
+    {
+      "label": "single-high-min",
+      "requestedMil": {
+        "1": [
+          12,
+          15,
+          100
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.30479999999999996,
+            "defaultValue": 0.381,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 213,
+      "failedItems": 0,
+      "actual": [
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e271"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e272"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e273"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e276"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e1017"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e1018"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e471"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1013"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1014"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1015"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1016"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1019"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1020"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1065"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1072"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1073"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1074"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1084"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1085"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1086"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e218"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e219"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e224"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e225"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e226"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e450"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e453"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e454"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e455"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e901"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e905"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e906"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e907"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e908"
+        }
+      ],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [
+        "e1013",
+        "e1014",
+        "e1015",
+        "e1016",
+        "e1017",
+        "e1018",
+        "e1019",
+        "e1020",
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086",
+        "e218",
+        "e219",
+        "e224",
+        "e225",
+        "e226",
+        "e271",
+        "e272",
+        "e273",
+        "e276",
+        "e450",
+        "e453",
+        "e454",
+        "e455",
+        "e471",
+        "e901",
+        "e905",
+        "e906",
+        "e907",
+        "e908"
+      ],
+      "observedViolatingIds": [
+        "e1013",
+        "e1014",
+        "e1015",
+        "e1016",
+        "e1017",
+        "e1018",
+        "e1019",
+        "e1020",
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086",
+        "e218",
+        "e219",
+        "e224",
+        "e225",
+        "e226",
+        "e271",
+        "e272",
+        "e273",
+        "e276",
+        "e450",
+        "e453",
+        "e454",
+        "e455",
+        "e471",
+        "e901",
+        "e905",
+        "e906",
+        "e907",
+        "e908"
+      ],
+      "interpretationMatches": true,
+      "observedCountsByLayer": {
+        "16": 14,
+        "2": 6,
+        "1": 7,
+        "15": 7
+      }
+    },
+    {
+      "label": "single-low-max",
+      "requestedMil": {
+        "1": [
+          2,
+          3,
+          4
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.0508,
+            "defaultValue": 0.07619999999999999,
+            "maxValue": 0.1016
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 213,
+      "failedItems": 0,
+      "actual": [
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e271"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e272"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e273"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e276"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e1017"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            2
+          ],
+          "obj1": "e1018"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e471"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1013"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1014"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1015"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1016"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1019"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1020"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1065"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1072"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1073"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1074"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1084"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1085"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1086"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e218"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e219"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e224"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e225"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e226"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e450"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e453"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e454"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e455"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e901"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e905"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e906"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e907"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e908"
+        }
+      ],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [
+        "e1013",
+        "e1014",
+        "e1015",
+        "e1016",
+        "e1017",
+        "e1018",
+        "e1019",
+        "e1020",
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086",
+        "e218",
+        "e219",
+        "e224",
+        "e225",
+        "e226",
+        "e271",
+        "e272",
+        "e273",
+        "e276",
+        "e450",
+        "e453",
+        "e454",
+        "e455",
+        "e471",
+        "e901",
+        "e905",
+        "e906",
+        "e907",
+        "e908"
+      ],
+      "observedViolatingIds": [
+        "e1013",
+        "e1014",
+        "e1015",
+        "e1016",
+        "e1017",
+        "e1018",
+        "e1019",
+        "e1020",
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086",
+        "e218",
+        "e219",
+        "e224",
+        "e225",
+        "e226",
+        "e271",
+        "e272",
+        "e273",
+        "e276",
+        "e450",
+        "e453",
+        "e454",
+        "e455",
+        "e471",
+        "e901",
+        "e905",
+        "e906",
+        "e907",
+        "e908"
+      ],
+      "interpretationMatches": true,
+      "observedCountsByLayer": {
+        "16": 14,
+        "2": 6,
+        "1": 7,
+        "15": 7
+      }
+    },
+    {
+      "label": "bottom-high-min",
+      "requestedMil": {
+        "1": [
+          5,
+          10,
+          100
+        ],
+        "2": [
+          12,
+          15,
+          100
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.30479999999999996,
+            "defaultValue": 0.381,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 14,
+      "failedItems": 0,
+      "actual": [],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [
+        "e1017",
+        "e1018",
+        "e271",
+        "e272",
+        "e273",
+        "e276"
+      ],
+      "observedViolatingIds": [],
+      "interpretationMatches": false,
+      "observedCountsByLayer": {}
+    },
+    {
+      "label": "inner15-high-min",
+      "requestedMil": {
+        "1": [
+          5,
+          10,
+          100
+        ],
+        "15": [
+          12,
+          15,
+          100
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          },
+          "15": {
+            "minValue": 0.30479999999999996,
+            "defaultValue": 0.381,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 14,
+      "failedItems": 0,
+      "actual": [],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086"
+      ],
+      "observedViolatingIds": [],
+      "interpretationMatches": false,
+      "observedCountsByLayer": {}
+    },
+    {
+      "label": "inner16-low-max",
+      "requestedMil": {
+        "1": [
+          5,
+          10,
+          100
+        ],
+        "16": [
+          2,
+          3,
+          4
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          },
+          "16": {
+            "minValue": 0.0508,
+            "defaultValue": 0.07619999999999999,
+            "maxValue": 0.1016
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 14,
+      "failedItems": 0,
+      "actual": [],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [
+        "e218",
+        "e219",
+        "e224",
+        "e225",
+        "e226",
+        "e450",
+        "e453",
+        "e454",
+        "e455",
+        "e901",
+        "e905",
+        "e906",
+        "e907",
+        "e908"
+      ],
+      "observedViolatingIds": [],
+      "interpretationMatches": false,
+      "observedCountsByLayer": {}
+    },
+    {
+      "label": "single-high-with-bottom-exception",
+      "requestedMil": {
+        "1": [
+          12,
+          15,
+          100
+        ],
+        "2": [
+          5,
+          10,
+          100
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.30479999999999996,
+            "defaultValue": 0.381,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 106,
+      "failedItems": 0,
+      "actual": [
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e471"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1013"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1014"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1015"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1016"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1019"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1020"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1065"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1072"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1073"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1074"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1084"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1085"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1086"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e218"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e219"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e224"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e225"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e226"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e450"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e453"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e454"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e455"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e901"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e905"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e906"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e907"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            16
+          ],
+          "obj1": "e908"
+        }
+      ],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [
+        "e1013",
+        "e1014",
+        "e1015",
+        "e1016",
+        "e1019",
+        "e1020",
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086",
+        "e218",
+        "e219",
+        "e224",
+        "e225",
+        "e226",
+        "e450",
+        "e453",
+        "e454",
+        "e455",
+        "e471",
+        "e901",
+        "e905",
+        "e906",
+        "e907",
+        "e908"
+      ],
+      "observedViolatingIds": [
+        "e1013",
+        "e1014",
+        "e1015",
+        "e1016",
+        "e1019",
+        "e1020",
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086",
+        "e218",
+        "e219",
+        "e224",
+        "e225",
+        "e226",
+        "e450",
+        "e453",
+        "e454",
+        "e455",
+        "e471",
+        "e901",
+        "e905",
+        "e906",
+        "e907",
+        "e908"
+      ],
+      "interpretationMatches": true,
+      "observedCountsByLayer": {
+        "16": 14,
+        "1": 7,
+        "15": 7
+      }
+    },
+    {
+      "label": "full-distinct-rows",
+      "requestedMil": {
+        "1": [
+          12,
+          15,
+          100
+        ],
+        "2": [
+          5,
+          10,
+          100
+        ],
+        "15": [
+          2,
+          3,
+          4
+        ],
+        "16": [
+          5,
+          10,
+          100
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.30479999999999996,
+            "defaultValue": 0.381,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          },
+          "15": {
+            "minValue": 0.0508,
+            "defaultValue": 0.07619999999999999,
+            "maxValue": 0.1016
+          },
+          "16": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 91,
+      "failedItems": 0,
+      "actual": [
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e471"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1013"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1014"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1015"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1016"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1019"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            1
+          ],
+          "obj1": "e1020"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1065"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1072"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1073"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1074"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1084"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1085"
+        },
+        {
+          "rule": "copperThickness1oz",
+          "kind": "Track Error",
+          "layers": [
+            15
+          ],
+          "obj1": "e1086"
+        }
+      ],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [
+        "e1013",
+        "e1014",
+        "e1015",
+        "e1016",
+        "e1019",
+        "e1020",
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086",
+        "e471"
+      ],
+      "observedViolatingIds": [
+        "e1013",
+        "e1014",
+        "e1015",
+        "e1016",
+        "e1019",
+        "e1020",
+        "e1065",
+        "e1072",
+        "e1073",
+        "e1074",
+        "e1084",
+        "e1085",
+        "e1086",
+        "e471"
+      ],
+      "interpretationMatches": true,
+      "observedCountsByLayer": {
+        "1": 7,
+        "15": 7
+      }
+    },
+    {
+      "label": "restored",
+      "requestedMil": {
+        "1": [
+          5,
+          10,
+          100
+        ]
+      },
+      "formRead": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.127,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 14,
+      "failedItems": 0,
+      "actual": [],
+      "ruleReadbackMatches": true,
+      "expectedViolatingIds": [],
+      "observedViolatingIds": [],
+      "interpretationMatches": true,
+      "observedCountsByLayer": {}
+    }
+  ],
+  "sourceProjectAfterSha256": "ecd8bcf100d1dd1765c006bab6680e5b55b90f2366c1e08ad007d471f6d42f78",
+  "inputAfterSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+  "allObservedBoundsMatch": false
+}
