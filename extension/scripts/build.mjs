@@ -26,7 +26,8 @@ const compiled = await build({
 const archive = new JSZip();
 // Stamp entries consistently so an identical source and lockfile produce the same artifact.
 const options = { date: new Date('2026-01-01T00:00:00Z'), createFolders: false };
-archive.file('extension.json', manifestText, options);
+// Match the shipped Windows manifest byte-for-byte even in a Git LF checkout.
+archive.file('extension.json', manifestText.replace(/\r\n|\r|\n/g, '\r\n'), options);
 archive.file(manifest.entry.replace(/^\.\//, '') + '.js', compiled.outputFiles[0].contents, options);
 const name = `${manifest.name}-${manifest.version}.eext`;
 await mkdir(path.join(root, 'build'), { recursive: true });
