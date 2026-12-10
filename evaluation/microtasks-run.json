@@ -1,0 +1,336 @@
+{
+  "scope": "in-memory geometry and planner regression",
+  "sourceSha256": "12880bfbc703b5b99f857f55b80720f40604fef2ac99e6270e8772a3a3a38faf",
+  "cases": 20,
+  "passed": 20,
+  "results": [
+    {
+      "id": "escape.clear",
+      "category": "escape",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 160,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "escape.off-grid",
+      "category": "escape",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 160.9799692352236,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "escape.pad-under-guard",
+      "category": "escape",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "blocked",
+              "reason": "endpoint-obstructed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escape.window-edge",
+      "category": "escape",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "blocked",
+              "reason": "endpoint-outside-writable-area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detour.lower-wall",
+      "category": "detour",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 218.1370849898476,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "detour.upper-wall",
+      "category": "detour",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 209.89444430272832,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "detour.two-islands",
+      "category": "detour",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 205.2670273047588,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "detour.wall-seals",
+      "category": "detour",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "blocked",
+              "reason": "obstacle-spans-writable-area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "congestion.independent-pair",
+      "category": "congestion",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 2,
+          "lengthMil": 345,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "congestion.parallel-triple",
+      "category": "congestion",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 3,
+          "lengthMil": 525,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "congestion.shared-pins-too-close",
+      "category": "congestion",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 171,
+          "failures": [
+            {
+              "net": "net-1",
+              "status": "blocked",
+              "reason": "endpoint-obstructed",
+              "blockerIds": [
+                "candidate:net-0:1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "congestion.one-net-cut",
+      "category": "congestion",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 45,
+          "failures": [
+            {
+              "net": "net-1",
+              "status": "blocked",
+              "reason": "obstacle-spans-writable-area",
+              "blockerIds": [
+                "box-0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rework.pad-relocation",
+      "category": "rework",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 170,
+          "failures": []
+        },
+        {
+          "completed": 1,
+          "lengthMil": 171.92388155425118,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "rework.guard-added",
+      "category": "rework",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 184.71067811865476,
+          "failures": []
+        },
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "blocked",
+              "reason": "obstacle-spans-writable-area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rework.window-enlarged",
+      "category": "rework",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "blocked",
+              "reason": "obstacle-spans-writable-area"
+            }
+          ]
+        },
+        {
+          "completed": 1,
+          "lengthMil": 191.99494936611666,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "id": "rework.wider-track",
+      "category": "rework",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 1,
+          "lengthMil": 160,
+          "failures": []
+        },
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "blocked",
+              "reason": "endpoint-obstructed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop.coincident",
+      "category": "correct-stop",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "unsupported",
+              "reason": "coincident-endpoints"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop.negative-clearance",
+      "category": "correct-stop",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "unsupported",
+              "reason": "invalid-geometry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop.one-state",
+      "category": "correct-stop",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "budget-exhausted",
+              "reason": "state-budget-exhausted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop.full-width-cut",
+      "category": "correct-stop",
+      "passed": true,
+      "stages": [
+        {
+          "completed": 0,
+          "lengthMil": 0,
+          "failures": [
+            {
+              "status": "blocked",
+              "reason": "obstacle-spans-writable-area"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
