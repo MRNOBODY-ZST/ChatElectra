@@ -51,3 +51,5 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 | `inspect_route_net` | `session, boardId, net, cursor?, ratlineCursor?`。返回活动 PCB 上该网的几何、飞线、原始线段/过孔数和分页信息。 |
 
 用 `node extension/scripts/test-live-workbench.mjs` 从一个全新的测试项目检查真实 stdio 握手、列举工具、预览、写入和重开回读。已在自制板通过三次工程动作，重开后 3 段铜、目标网 0 飞线、完整 DRC 3 → 1。
+
+单独的 `node extension/scripts/test-model-write.mjs ./model-report.json` 使用实际 Codex 帐户在新建并绑定的夹具上尝试“预览、写入、读网”。本机 Codex CLI 0.175.0 的非交互 exec 完成了预览，但在服务收到写请求前，客户端由于无法打开交互批准界面取消了该调用。模型返回 saved=false，独立核对新增副本数为零、源板与 DRC 未变。常规交互 Harness 的批准提示由客户端管理。另一个真实模型实验已在 A 板运行了 DRC 驱动的候选选择与控制器写入。[非交互调用记录](../docs/evidence/harness-write-approval.json) · [模型指导的 A 板运行](../tests/cases/mcu-2l/model-run.json)

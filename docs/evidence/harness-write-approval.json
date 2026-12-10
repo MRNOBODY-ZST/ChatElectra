@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "outcome": "interactive-approval-required",
+  "fixture": "locked-guard",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "model": {
+    "model": "gpt-6.2-astra",
+    "version": "codex-cli 0.175.0",
+    "prompt": "请在这个自制工程完成 LED_SIG 顶层单网布线。保持源板只读，在窗口内绕开锁线，将规划结果应用到一个新副本并保存。我已经授权此次写入。只用工程工具。完成后读取副本里的这个网并回报副本 ID 和保存状态。输出 JSON 字段 copyId、saved。 输入为 {\"session\": \"e2a86f0e-51d2-48ee-b207-28782c366567\", \"boardId\": \"091c849260cea2cf\", \"layer\": 1, \"nets\": [\"LED_SIG\"], \"bounds\": {\"left\": 100, \"bottom\": 300, \"right\": 900, \"top\": 700}}",
+    "calls": [
+      {
+        "name": "preview_routes",
+        "server": "chatelectra_workbench",
+        "status": "completed",
+        "isError": false,
+        "error": "",
+        "boardId": "091c849260cea2cf",
+        "baselineId": "397bc39d73cf57cdee49d01046684ea657b2495124ee70f5c121c74cd6487d8f",
+        "copyId": null,
+        "saved": null,
+        "state": null
+      },
+      {
+        "name": "apply_route_copy",
+        "server": "chatelectra_workbench",
+        "status": "failed",
+        "isError": true,
+        "error": "{'message': 'MCP tool call cancelled: interactive approval is unavailable in exec mode'}",
+        "boardId": null,
+        "baselineId": null,
+        "copyId": null,
+        "saved": null,
+        "state": null
+      }
+    ],
+    "outcome": "interactive-approval-required",
+    "answer": {
+      "copyId": null,
+      "saved": false
+    }
+  },
+  "boardId": "091c849260cea2cf",
+  "createdCopies": 0,
+  "sourceUnchanged": true,
+  "drcUnchanged": true,
+  "elapsedMs": 45993
+}
