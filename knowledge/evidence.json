@@ -247,6 +247,42 @@
       "sha256": "09d2ba83f4fd83aa0a14479243f85ebd428d7a49a3efd6bd8807e54ab639e0c6",
       "retrieved": "2026-12-10",
       "path": "evaluation/rule-regression/bmp280-region/bmp280-R1-deterministic-1.json"
+    },
+    "bmp-control-readme": {
+      "title": "BMP280 完整板与遮盖板独立覆铜重建控制说明",
+      "publisher": "ChatElectra（板源自 Adafruit，CC BY-SA 3.0）",
+      "revision": "90872d7148caf883bf715f7a30f918f7fc738a93",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/90872d7148caf883bf715f7a30f918f7fc738a93/evaluation/rule-regression/bmp280-region/README.md",
+      "sha256": "c2b04fdda11b4836a4b5ccb3d507665ff4d700ef205d58a25a6ff09670a94612",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/bmp280-region/README.md"
+    },
+    "bmp-control-json": {
+      "title": "BMP280 完整板与遮盖板独立重建原生回执",
+      "publisher": "ChatElectra（板源自 Adafruit，CC BY-SA 3.0）",
+      "revision": "90872d7148caf883bf715f7a30f918f7fc738a93",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/90872d7148caf883bf715f7a30f918f7fc738a93/evaluation/rule-regression/bmp280-region/rebuild-control-1.json",
+      "sha256": "e5a998e3cb8b692ea20dac3ae072124adb40dec863fded686758b2ef88ed1d60",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/bmp280-region/rebuild-control-1.json"
+    },
+    "bmp-region-051-readme": {
+      "title": "ChatElectra 0.5.1 BMP280 CS 覆铜未关联只读预览",
+      "publisher": "ChatElectra（板源自 Adafruit，CC BY-SA 3.0）",
+      "revision": "ab1edbdc79a8ba5717dabeac0463b7d2023f5563",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/ab1edbdc79a8ba5717dabeac0463b7d2023f5563/evaluation/rule-regression/bmp280-region-051/README.md",
+      "sha256": "cbdf9015c417243628e88251d3dfb2d11e8d6ae7bf978336ccb7e14bd0df77e5",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/bmp280-region-051/README.md"
+    },
+    "bmp-region-051-json": {
+      "title": "ChatElectra 0.5.1 BMP280 CS 覆铜未关联原生回执",
+      "publisher": "ChatElectra（板源自 Adafruit，CC BY-SA 3.0）",
+      "revision": "ab1edbdc79a8ba5717dabeac0463b7d2023f5563",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/ab1edbdc79a8ba5717dabeac0463b7d2023f5563/evaluation/rule-regression/bmp280-region-051/bmp280-R1-deterministic-1.json",
+      "sha256": "d555697ba2abb838f5c7f780b09c82007cb7e311303c47cba5a0a49b5eb8ff40",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/bmp280-region-051/bmp280-R1-deterministic-1.json"
     }
   },
   "passages": {
@@ -831,6 +867,62 @@
         6454
       ],
       "excerpt": "      \"pairRules\": {\n        \"Safe Spacing\": [],\n        \"Creepage Distance\": []\n      },\n      \"regions\": [],\n      \"allPoured\": []"
+    },
+    "holdout.bmp-rebuild-summary": {
+      "source": "bmp-control-readme",
+      "lines": [
+        34,
+        42
+      ],
+      "excerpt": "| 完整板基线 | 0 / 14 / 14 | 18 | — |\n| 完整板重建、保存、重开 | 0 / 0 / 0 | 2 | 增加顶部和底部各 1 条 POURED |\n| 遮盖板基线 | 1 / 14 / 15 | 20 | — |\n| 仅补 CS，尚未重建 | 0 / 14 / 14 | 18 | 仅 1 条新 CS LINE |\n| 补线后重建、保存、重开 | 0 / 0 / 0 | 2 | 1 条 CS LINE，外加顶部和底部各 1 条 POURED |\n\n两个独立源目录的前后文件清单哈希一致。两臂重开后的残留项均为 `otherClearance / Other Spacing`（器件到通孔焊盘，规则 1 mil，实测 0）和 `Import Changes / Netlist Error`（原理图网表）；相对各自基线的新增 DRC 均为 0。保存后的两个 PCB 又各用一个全新隐藏会话打开，十项快照字段与先前文档重开结果逐项相同，其中包含所有飞线、DRC、规则签名和设计记录签名。两臂各自产生了实际 GND 填充，顶层 24 个 fill、底层 5 个，同一读回阶段同一层的路径序列哈希在两臂间一致；重建即刻与落盘重开之间的序列哈希不同。另有两个空网名的器件关联 Pour 始终没有返回链接填充。\n\n第一组记录有两处取证边界。旧评测器使用去除 ticket 的 header 当作 Map 键，遇到重复键可能覆盖。旧版铺铜清单对账核对父子 ID、层与 fill 数量，尚未核对全局和链接接口返回的每个 fill 的完整路径。表中「图元记录差异」对应这一版本读到的规范化记录。这里也没有单独量测新增 CS 铜到实铜边缘的最小距离。按冻结任务只允许补一条 CS LINE 的门槛，两个新增 POURED 属于额外改动。这组研究对照没有更改正式 R1 的能力或六板成绩。[第一组完整回执](rebuild-control-1.json) · [隔离对照程序](../../probe_bmp280_rebuild.py)"
+    },
+    "holdout.bmp-rebuild-original": {
+      "source": "bmp-control-json",
+      "lines": [
+        345,
+        357
+      ],
+      "excerpt": "        \"arm\": \"original\",\n        \"rebuilt\": [\n          {\n            \"id\": \"ie0\",\n            \"parent\": \"ie0\",\n            \"layer\": 1,\n            \"fills\": 24\n          },\n          {\n            \"id\": \"ie1\",\n            \"parent\": \"ie1\",\n            \"layer\": 2,\n            \"fills\": 5"
+    },
+    "holdout.bmp-rebuild-masked": {
+      "source": "bmp-control-json",
+      "lines": [
+        2202,
+        2217
+      ],
+      "excerpt": "        \"arm\": \"masked\",\n        \"created\": {\n          \"id\": \"f1203d88c6c711a2\",\n          \"a\": {\n            \"x\": 900,\n            \"y\": 225\n          },\n          \"b\": {\n            \"x\": 900,\n            \"y\": 465\n          },\n          \"anchorIds\": [\n            \"ie171\",\n            \"ie169\"\n          ],\n          \"widthMil\": 10"
+    },
+    "holdout.bmp-rebuild-reopen": {
+      "source": "bmp-control-json",
+      "lines": [
+        4143,
+        4157
+      ],
+      "excerpt": "          {\n            \"id\": \"ie0\",\n            \"parent\": \"ie0\",\n            \"layer\": 1,\n            \"fills\": 24\n          },\n          {\n            \"id\": \"ie1\",\n            \"parent\": \"ie1\",\n            \"layer\": 2,\n            \"fills\": 5\n          }\n        ],\n        \"ruleSha256\": \"5fa2188479d2eb7c1abfa23ed26a205c099d968fde18f6706ec970211a2c4876\",\n        \"targetRatlines\": 0,"
+    },
+    "holdout.bmp-region-051-summary": {
+      "source": "bmp-region-051-readme",
+      "lines": [
+        3,
+        5
+      ],
+      "excerpt": "在固定提交 `aebe62d663a7c88ba9c1a9b49ff9817110a9e761` 的独立检出中，使用 SHA-256 为 `b8ec0caf506ce5d4703fb2d6d59edb3d40d636d8d8486ea45cd0877bec90ea43` 的 0.5.1 扩展包。按上一组的同一命令，重新导入相同遮盖输入到全新的隐藏工程。官方 MCP 实际查询到 `ChatElectra 0.5.1`、`regionPourState=true` 与 `LCEDA Pro 4.1.128`，24.440 秒完成预览。[原始调用与原生记录](bmp280-R1-deterministic-1.json) · [回执摘要与字节哈希](diagnostics.json)\n\n本次产品 `planSelectedNet` 自身返回 1 个拦截对象 `ie1`、类型 `Pour`、层 2、网络 GND、`cause=no-linked-region`。它同时定位了实际窗口 [887,212] 至 [913,478] mil、`contains-query-bbox` 和 CS 两个 10 mil 锚线端点；关联所需证据为当前有效填充轮廓和可适用的走线到铺铜间距。检查时 CS 有 1 根飞线、全板 20 项 DRC。预览状态仍为 `unsupported / unmodeled-region-geometry`，创建副本数为零。此试次独立于六板评分。[同版规划实现](../../../extension/scripts/plan-selected-net.mjs) · [0.5.0 控制观测、复现命令和上游设计许可](../bmp280-region/README.md)"
+    },
+    "holdout.bmp-region-051-result": {
+      "source": "bmp-region-051-json",
+      "lines": [
+        353,
+        378
+      ],
+      "excerpt": "      \"objectCount\": 1,\n      \"objects\": [\n        {\n          \"id\": \"ie1\",\n          \"type\": \"Pour\",\n          \"layer\": 2,\n          \"net\": \"GND\",\n          \"bbox\": {\n            \"left\": -0.1,\n            \"right\": 1000.1,\n            \"top\": 700.1,\n            \"bottom\": -0.1\n          },\n          \"frameBboxRelation\": \"contains-query-bbox\",\n          \"cause\": \"no-linked-region\",\n          \"pour\": {\n            \"kind\": \"pour\",\n            \"frameWidthMil\": 0.2,\n            \"method\": \"solid\",\n            \"priority\": 1,\n            \"preserveSilos\": false,\n            \"link\": {\n              \"state\": \"no-linked-region\"\n            }\n          },\n          \"requiredEvidence\": \"current-linked-fill-contours-and-applicable-track-to-pour-spacing\""
+    },
+    "holdout.bmp-region-051-pour-record": {
+      "source": "bmp-region-051-json",
+      "lines": [
+        6538,
+        6541
+      ],
+      "excerpt": "          \"priority\": 1,\n          \"fillMethod\": \"solid\",\n          \"preserveSilos\": false,\n          \"linkedRegion\": null"
     }
   }
 }

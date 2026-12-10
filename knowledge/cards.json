@@ -1033,5 +1033,58 @@
       "holdout.bmp-native-spacing",
       "holdout.bmp-native-fill-list"
     ]
+  },
+  {
+    "id": "holdout.bmp-cs-rebuild-controls",
+    "scope": "holdout-v2",
+    "title": "BMP280 CS 遮盖线与完整板的独立覆铜重建对照",
+    "summary": "独立研究将同一 BMP280 完整板和 CS 遮盖板分别重建覆铜并保存重开。两臂重开后全板飞线为零，完整 DRC 各剩 2 项，目标线外各新增顶部与底部 POURED。遮盖板在重建前先创建一条 CS 线，因此这组对照证明了阶段性连通与填充读回，不证明 CS 到地铜的最小距离，也不属于六板正式评分。",
+    "requires": "仅适用于固定 BMP280 源版本、遮盖 SHA、宿主版本和提交中记录的独立研究。只能分别绑定完整板臂或遮盖板臂的源目录、PCB UUID 和重开回执。不得把这组额外 POURED 或旧回执的重复键处理当作当前规划器的写入保护。",
+    "keywords": [
+      "BMP280",
+      "CS",
+      "GND",
+      "重建",
+      "覆铜",
+      "POURED",
+      "rebuild",
+      "control",
+      "完整板",
+      "遮盖板",
+      "重开",
+      "zero rats",
+      "最小距离"
+    ],
+    "evidence": [
+      "holdout.bmp-rebuild-summary",
+      "holdout.bmp-rebuild-original",
+      "holdout.bmp-rebuild-masked",
+      "holdout.bmp-rebuild-reopen"
+    ]
+  },
+  {
+    "id": "holdout.bmp-region-state-051",
+    "scope": "holdout-v2",
+    "title": "ChatElectra 0.5.1 BMP280 CS 规划器的覆铜关联状态",
+    "summary": "0.5.1 在新导入的 BMP280 遮盖板上实际发现底层 GND Pour ie1，regionPourState 为 true，边框包含规划窗口但 回执中 pour.link.state 为 no-linked-region。规划器返回 unsupported / unmodeled-region-geometry，没有创建副本或 baseline。8 mil 只是适用的 Track 到 Copper/Plane Zone 规则单元，实铜边距仍未知。",
+    "requires": "需同一 0.5.1 提交、LCEDA Pro 4.1.128、CS 遮盖 SHA、session 与 PCB UUID。重建或保存重开后的副本应重新取得填充、父子 ID、目标网和 DRC 证据，不能沿用此导入阶段状态。",
+    "keywords": [
+      "BMP280",
+      "CS",
+      "ie1",
+      "Pour",
+      "regionPourState",
+      "no-linked-region",
+      "unmodeled-region-geometry",
+      "unsupported",
+      "baseline",
+      "8 mil",
+      "Copper/Plane Zone"
+    ],
+    "evidence": [
+      "holdout.bmp-region-051-summary",
+      "holdout.bmp-region-051-result",
+      "holdout.bmp-region-051-pour-record"
+    ]
   }
 ]

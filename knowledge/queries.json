@@ -278,5 +278,15 @@
     "scope": "holdout-v2",
     "query": "ie1 的 linkedRegion 是空，间距表的八密耳能当作 CS 到地铜的实测净距吗？",
     "expected": "holdout.bmp-cs-pour-frame"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "BMP280 完整板和先补 CS 的遮盖板重建后，哪些结果可以报告，哪些仍不能证明？",
+    "expected": "holdout.bmp-cs-rebuild-controls"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "ChatElectra 0.5.1 遇到 BMP280 底层 GND Pour ie1 且 linkedRegion 为空时，能不能生成布线副本？",
+    "expected": "holdout.bmp-region-state-051"
   }
 ]
