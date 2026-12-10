@@ -1,6 +1,6 @@
 ---
 name: review-ddr4-byte-skew
-description: 按 TI SPRACU1A 表 2-7，只读复核 AM64x、AM243x DDR4 某一 byte 的 DQ 对所属 DQS 差分对偏斜。适用于有原理图引脚映射及同版布线报告，希望逐位找出超限和缺失证据的工程。
+description: 按 TI SPRACU1A 表 2-7，只读复核 AM64x、AM243x DDR4 某一 byte 内 DQ 对所属 DQS 差分对的归一化 PCB 偏斜。适用于已有原理图引脚映射与同版布线报告，需逐位找出超限或缺失证据的工程。
 ---
 
 # 核对一个 DDR4 byte 的 DRS37

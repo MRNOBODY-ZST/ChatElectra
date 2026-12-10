@@ -27,6 +27,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
 | 拿到 BOM、贴片表和钻孔文件后，核对实板位号、装配面、旋转与孔位 | [制造输出核查](.agents/skills/review-manufacturing-outputs/SKILL.md) |
 | 审查 ESP32-S3 原生 USB、外置晶振和支持电路的布局条件 | [ESP32-S3 布局审查](.agents/skills/review-esp32s3-layout/SKILL.md) |
+| 沿实际铜段查 AVR 去耦电容到供电引脚及地返回引脚的路径 | [AVR 去耦支路](.agents/skills/review-avr-decoupling/SKILL.md) · [案例 A 实测](tests/cases/mcu-2l/decoupling/README.md) |
 | 核对 TI 指定处理器 DDR4 同一 byte 的 DQS–DQ 归一化 PCB 偏斜 | [按原厂 DRS37 审读时延报告](.agents/skills/review-ddr4-byte-skew/SKILL.md) |
 | 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
 
