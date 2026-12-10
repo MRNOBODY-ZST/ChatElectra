@@ -22,7 +22,8 @@ export async function runCli(executable, ...args) {
 
 // Self-authored folder project: two copper layers, a rectangular outline and no
 // source design. Generate new identities each run, even with parallel test processes.
-export async function createFixtureProject(dir, pcbRecords = []) {
+export async function createFixtureProject(dir, pcbRecords = [], { widthMil = 1000, heightMil = 1000 } = {}) {
+  if (![widthMil,heightMil].every(n => Number.isFinite(n) && n > 0)) throw Error('Fixture outline dimensions must be positive mil values');
   const id = () => randomBytes(8).toString('hex');
   const boardId = id(), pcbId = id(), owner = randomBytes(16).toString('hex');
   const title = 'ChatElectraLive-' + boardId, pcbName = 'Probe-' + pcbId, version = Date.now();
@@ -47,7 +48,7 @@ export async function createFixtureProject(dir, pcbRecords = []) {
     docHead('PCB', pcbId),
     atom({ type: 'META', ticket: 2, id: 'META' }, { title: pcbName, board: boardId, parent: '', source: '', zIndex: null }),
     atom({ type: 'POLY', ticket: 3, id: id() }, { partitionId: '', groupId: 0, netName: '', layerId: 11, width: 10,
-      path: ['R', 0, 1000, 1000, 1000, 0, 0], locked: false, zIndex: -1, polyType: 'BOARD_OUTLINE' }),
+      path: ['R', 0, heightMil, widthMil, heightMil, 0, 0], locked: false, zIndex: -1, polyType: 'BOARD_OUTLINE' }),
     ...pcbRecords.map(({ type, recordId, payload }, i) => atom({ type, id: recordId ?? id(), ticket: i + 4 }, payload)),
   ];
   const projectPath = path.join(dir, title + '.eprj3');
