@@ -5,6 +5,8 @@ description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障�
 
 # 在指定区域规划普通信号
 
+项目服务 `chatelectra_workbench` 提供可直接发现的 `preview_routes`、`apply_route_copy`、`inspect_route_net`。传入 `session, boardId, nets, layer, bounds`；`bounds` 为 mil 的 `{left,bottom,right,top}`。预览后，若工程师要求写副本，沿用同一组字段并附 `baselineId, requestId`。该服务调用下文同一套 CLI 及嘉立创官方 MCP，结果可以交给后续独立验收。
+
 ## 确定目标
 
 从用户指定窗口或工程确认 session。通过官方 LCEDA MCP 调用 `external.chatElectra.bridgeInfo()`、`inspectBoard`。后续操作同时绑定 session 和返回的 PCB UUID。命令从含有 `extension/scripts/plan-selected-net.mjs` 的 ChatElectra 仓库根目录运行，源码路径与 EDA 工程路径可以不同。

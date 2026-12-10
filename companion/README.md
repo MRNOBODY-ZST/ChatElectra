@@ -39,3 +39,15 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 要测已建索引的查询耗时，运行 `python companion/profile_index.py ./after.json --samples 120`。种子固定，抽取有效原生 ID，分别测精确查询与包围盒相交查询，返回有效样本数、实际不同 ID 数与 p50 / p95。七个对象的小窗口只代表热内存 SQLite 微基准，完整 A 板、首次读取、求解及 EDA 回读应分别测量。[本次小窗口数据](../docs/evidence/small-region-latency.json)
 
 同一基准在 25 器件的 MCU 样板区域索引中读取了 641 个对象。120 次抽样覆盖 109 个不同对象，身份查询 p95 为 0.0119 ms，空间查询 p95 为 0.5154 ms。此计时从内存中的 SQLite 查询开始，含行解码。[A 板索引基准](../docs/evidence/mcu-index-latency.json)
+
+## 从 Harness 直接调用工程工具
+
+项目级 `chatelectra_workbench` stdio 服务将三个常用操作映射到相同的本地规划器和嘉立创官方 MCP。它不需要 API Key 或监听端口。需要跟踪网络结构时，`inspect_route_net` 支持独立的几何和飞线游标。
+
+| 工具 | 输入与返回 |
+|---|---|
+| `preview_routes` | `session, boardId, nets, layer, bounds, gridMil?, maxStates?`。nets 为 1–3 条普通网，bounds 为 mil 矩形；完整候选含 baselineId。 |
+| `apply_route_copy` | 相同的规划参数，加 `baselineId, requestId`。在工程树内新建副本并回读。保存阶段看 `state, copyId, saved`，超时或部分完成时先核对已有副本。 |
+| `inspect_route_net` | `session, boardId, net, cursor?, ratlineCursor?`。返回活动 PCB 上该网的几何、飞线、原始线段/过孔数和分页信息。 |
+
+用 `node extension/scripts/test-live-workbench.mjs` 从一个全新的测试项目检查真实 stdio 握手、列举工具、预览、写入和重开回读。已在自制板通过三次工程动作，重开后 3 段铜、目标网 0 飞线、完整 DRC 3 → 1。

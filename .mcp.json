@@ -3,12 +3,24 @@
     "lceda": {
       "type": "stdio",
       "command": "lceda-pro",
-      "args": ["--mcp", "stdio"]
+      "args": [
+        "--mcp",
+        "stdio"
+      ]
     },
     "chatelectra_knowledge": {
       "type": "stdio",
       "command": "python",
-      "args": ["knowledge/mcp_server.py"]
+      "args": [
+        "knowledge/mcp_server.py"
+      ]
+    },
+    "chatelectra_workbench": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "companion/workbench_mcp.py"
+      ]
     }
   }
 }

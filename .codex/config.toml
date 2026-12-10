@@ -6,3 +6,8 @@ tool_timeout_sec = 120
 [mcp_servers.chatelectra_knowledge]
 command = "python"
 args = ["knowledge/mcp_server.py"]
+
+[mcp_servers.chatelectra_workbench]
+command = "python"
+args = ["companion/workbench_mcp.py"]
+tool_timeout_sec = 250

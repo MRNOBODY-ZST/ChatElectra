@@ -12,7 +12,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
 | 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
 
-从仓库根目录启动 Harness。两个项目配置分别提供官方 LCEDA MCP 和本地只读 `chatelectra_knowledge` 服务。知识服务需要 Python 3.11+ 及 SQLite FTS5，可在 EDA 关闭时查询。用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对。在忽略项目信任配置的 Codex CLI 中，启动时可加 `-c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'` 显式加载。已安装 0.2.0 的用户可直接更新仓库使用知识服务与只读多网预览；向同一副本写入多网需要导入 0.3.0，更新后在 `bridgeInfo().tools` 中核对 `routePathsCopy`。
+从仓库根目录启动 Harness。Codex 和 Claude Code 的项目配置都提供官方 LCEDA MCP、本地只读知识服务 `chatelectra_knowledge`，以及可直接执行工程动作的 `chatelectra_workbench`。后者提供预览、在副本应用和回读网络三个命名操作，底层继续经官方 stdio 访问指定编辑器。知识服务需要 Python 3.11+ 及 SQLite FTS5，可在 EDA 关闭时查询。用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对。在忽略项目信任配置的 Codex CLI 中，启动时可加 `-c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'` 显式加载。已安装 0.2.0 的用户可直接更新仓库使用知识服务与只读多网预览；向同一副本写入多网需要导入 0.3.0，更新后在 `bridgeInfo().tools` 中核对 `routePathsCopy`。
 
 ## 从安装到第一次调用
 

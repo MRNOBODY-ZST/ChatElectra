@@ -1,0 +1,123 @@
+"""Named engineering actions for external harnesses, forwarded to official LCEDA MCP."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+CLI = ROOT / "extension/scripts"
+TEXT = {"type":"string","minLength":1}
+NUMBER = {"type":"number"}
+PROTOCOLS = ("2024-11-05","2025-03-26","2025-06-18","2025-11-25")
+BOX = {"type":"object","properties":{k:NUMBER for k in ("left","bottom","right","top")},
+       "required":["left","bottom","right","top"],"additionalProperties":False}
+PLAN = {"session":TEXT,"boardId":TEXT,"layer":{"type":"integer","minimum":1},"bounds":BOX,
+        "nets":{"type":"array","minItems":1,"maxItems":3,"uniqueItems":True,"items":TEXT},
+        "gridMil":{"type":"number","exclusiveMinimum":0},"maxStates":{"type":"integer","minimum":1,"maximum":100000}}
+BINDING = None
+
+
+def descriptor(name, description, properties, optional=(), read_only=True):
+    return {"name":name,"description":description,"inputSchema":{"type":"object","properties":properties,
+            "required":[key for key in properties if key not in optional],"additionalProperties":False},
+            "annotations":{"readOnlyHint":read_only,"destructiveHint":False}}
+
+
+TOOLS = [
+    descriptor("preview_routes","通过官方 EDA MCP 读取指定源 PCB，比较一至三条普通信号路径，返回候选与 baselineId。默认只读。",
+               PLAN,("gridMil","maxStates")),
+    descriptor("apply_route_copy","按已有相同输入的 baselineId 和本次 requestId 在当前工程新增独立 PCB 副本，回读并保存。",
+               {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates"),False),
+    descriptor("inspect_route_net","从指定活动 PCB 读回指定网络的飞线、实际铜几何与是否有续页。",
+               {"session":TEXT,"boardId":TEXT,"net":TEXT,"cursor":TEXT,"ratlineCursor":TEXT},("cursor","ratlineCursor")),
+]
+
+
+def call_action(name, args):
+    if not isinstance(args,dict):
+        raise ValueError("arguments must be an object")
+    tool = next((v for v in TOOLS if v["name"]==name),None)
+    if tool is None:
+        raise ValueError("unknown action")
+    schema=tool["inputSchema"]
+    if set(args)-set(schema["properties"]) or set(schema["required"])-set(args):
+        raise ValueError("missing or unexpected arguments")
+    if BINDING and (args["session"]!=BINDING["session"] or args["boardId"] not in BINDING["boards"]):
+        raise ValueError("outside the test session")
+    if name=="inspect_route_net":
+        command=["node",str(CLI/"inspect-route-net.mjs")]
+        input_json=json.dumps(args)
+    else:
+        nets=args["nets"]
+        if not isinstance(nets,list) or not 1<=len(nets)<=3 or len(set(nets))!=len(nets) or not all(isinstance(n,str) and n.strip() for n in nets):
+            raise ValueError("expected 1–3 distinct net names")
+        if not isinstance(args["bounds"],dict) or set(args["bounds"])!=set(BOX["properties"]):
+            raise ValueError("invalid bounds")
+        command=["node",str(CLI/("plan-selected-net.mjs" if len(nets)==1 else "multi-net.mjs")),
+                 "--session",args["session"],"--board",args["boardId"],"--layer",str(args["layer"]),
+                 "--bounds",",".join(str(args["bounds"][k]) for k in ("left","bottom","right","top"))]
+        for net in nets:
+            command.extend(["--net",net])
+        for field,flag in (("gridMil","--grid-mil"),("maxStates","--max-states")):
+            if field in args: command.extend([flag,str(args[field])])
+        if BINDING and any(args[k]!=BINDING[k] for k in ("nets","layer","bounds")):
+            raise ValueError("outside the test request")
+        if name=="apply_route_copy":
+            command.extend(["--apply","--baseline",args["baselineId"],"--request-id",args["requestId"]])
+        input_json=None
+    proc=subprocess.run(command,cwd=ROOT,input=input_json,capture_output=True,text=True,encoding="utf8",timeout=240)
+    if proc.returncode and not proc.stdout.strip():
+        raise ValueError(proc.stderr.strip() or f"child exited {proc.returncode}")
+    result=json.loads(proc.stdout)
+    if name=="apply_route_copy" and BINDING and result.get("copyId"):
+        BINDING["boards"].add(result["copyId"])
+    return result
+
+
+def evaluation_event(fields):
+    if BINDING and BINDING.get("traceFile"):
+        with Path(BINDING["traceFile"]).open("a",encoding="utf8") as out:
+            print(json.dumps(fields,ensure_ascii=False),file=out)
+
+
+def serve():
+    for line in sys.stdin:
+        try:
+            request=json.loads(line)
+        except ValueError:
+            print(json.dumps({"jsonrpc":"2.0","id":None,"error":{"code":-32700,"message":"invalid JSON"}}),flush=True)
+            continue
+        if not isinstance(request,dict) or "id" not in request:
+            continue
+        reply={"jsonrpc":"2.0","id":request["id"]}
+        method=request.get("method")
+        if method=="initialize":
+            proposed=request.get("params",{}).get("protocolVersion")
+            version=proposed if proposed in PROTOCOLS else "2025-06-18"
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.0.0"},
+                             "capabilities":{"tools":{}}}
+        elif method=="ping":reply["result"]={}
+        elif method=="tools/list":reply["result"]={"tools":TOOLS}
+        elif method=="tools/call":
+            params=request.get("params") or {}
+            evaluation_event({"tool":params.get("name"),"event":"started","args":params.get("arguments")})
+            try:
+                data=call_action(params["name"],params.get("arguments",{}))
+                evaluation_event({"tool":params.get("name"),"event":"returned","status":data.get("status") or data.get("state"),"reason":data.get("reason"),"copyId":data.get("copyId")})
+                reply["result"]={"content":[{"type":"text","text":json.dumps(data,ensure_ascii=False)}]}
+            except (KeyError,ValueError,TypeError,OSError,subprocess.TimeoutExpired) as exc:
+                evaluation_event({"tool":params.get("name"),"event":"failed","reason":str(exc)[:500]})
+                reply["result"]={"isError":True,"content":[{"type":"text","text":str(exc)}]}
+        else:
+            reply["error"]={"code":-32601,"message":"method not found"}
+        print(json.dumps(reply,ensure_ascii=False),flush=True)
+
+
+if __name__=="__main__":
+    sys.stdout.reconfigure(encoding="utf8"); sys.stdin.reconfigure(encoding="utf8")
+    if len(sys.argv)==3 and sys.argv[1]=="--bind-fixture":
+        BINDING=json.loads(Path(sys.argv[2]).read_text(encoding="utf8"))
+        BINDING["boards"]={BINDING["boardId"]}
+    elif len(sys.argv)!=1:
+        raise SystemExit("use without arguments for the project service")
+    serve()
