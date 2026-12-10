@@ -13,7 +13,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 0.5.0 从冻结提交 `f813bc2` 构建，并分别生成 A、B、C 三个新工程，由真实 Codex 参与决策。含建板、模型、重开及输出的墙钟时间分别为 159.760 秒、296.515 秒和 59.094 秒。[复验清单](docs/evidence/qualification-v050.json) · [可下载的逐板报告与截图](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.5.0/ChatElectra-0.5.0-native-evidence.zip)
 
-这些自制板覆盖指定布局和布线任务。第一轮另取六个公开板族做既有铜段修复，R0/R1/R2 各重复三次，按完整判据通过 **0/54**。其中暴露了板框覆盖、参数转发与原生路由的状态观测问题。每份回执和后续独立复测均可查阅。[跨板评测与原始数据](evaluation/README.md)
+六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。例如 Qwiic 原生副本有一次把目标飞线从 1 降至 0，同时改变了保护范围内的旧铜。[首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
 
 ## 从一个具体任务开始
 
@@ -31,13 +31,15 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 核对 TI 指定处理器 DDR4 同一 byte 的 DQS–DQ 归一化 PCB 偏斜 | [按原厂 DRS37 审读时延报告](.agents/skills/review-ddr4-byte-skew/SKILL.md) |
 | 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
 
-从仓库根目录启动 Codex 或 Claude Code。工程配置提供三个 MCP 服务。
+在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
+
+工程配置提供三个 MCP 服务。
 
 | 服务 | 作用 |
 |---|---|
 | 官方 LCEDA stdio MCP | 绑定目标会话，调用插件公开的板级接口。用 `external.chatElectra.bridgeInfo()` 查看已安装扩展的版本和方法。 |
 | `chatelectra_workbench` | 五个命名动作负责布线预览、应用副本、单网检查、查询写入回执和器件组检查。宿主操作走官方 stdio，回执可在进程重启后查询。[工作台与案例](companion/README.md) |
-| `chatelectra_knowledge` | 离线检索厂商原文、工程案例或显式导入的项目笔记。每段笔记可按文档 ID、修订哈希和行号回读。在 EDA 关闭时也可查询。需要 Python 3.11+ 和 SQLite FTS5。[范围、导入与查询示例](knowledge/README.md) |
+| `chatelectra_knowledge` | 离线检索厂商原文、工程案例、Markdown 笔记及带文本层的 PDF。按文档 ID 与哈希可回读原始行或 PDF 物理页。在 EDA 关闭时也可查询。需要 Python 3.11+ 和 SQLite FTS5。[范围、导入与查询示例](knowledge/README.md) |
 
 用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对知识服务。需要单次显式加载时，可在仓库根目录运行 `codex -c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'`。
 
