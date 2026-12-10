@@ -2,6 +2,8 @@
 
 在仓库根目录运行。需要 Python 3.11+、Node.js 22+、构建好的扩展和可连接的 LCEDA Pro。本地 SQLite 记录每次运行的 ID、状态、开始/结束时间、报告 SHA-256 和故障原因。每次运行会打开独立的隐藏编辑器，只读当前用户工程之外的自制夹具，并在该夹具内测试写入。它会保存实际报告、输入参数、工具输出和该案例的画布，便于关闭编辑器后复查。
 
+首次在 Windows 安装时，可按步骤核对官方系统库、桌面插件与 CLI 连接，运行案例并按报告的 UUID 在工程树打开对应 PCB。[从零复现 A、B、C](../docs/windows-reproduction.md)
+
 ```powershell
 npm --prefix extension ci
 npm --prefix extension run build
