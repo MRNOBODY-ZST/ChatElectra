@@ -138,7 +138,49 @@ function gapFixture() {
   return f;
 }
 
+function fourLayerGap() {
+  const f=gapFixture();
+  f.input.layer=2;
+  for (const p of f.items) p.layer=2;
+  for (const p of f.call.inspectNet().geometry.items) p.layerId=2;
+  const board=f.call.inspectBoard();
+  board.copperLayers=[1,2,15,16].map(id=>({id,type:'SIGNAL',locked:false}));
+  f.call.inspectBoard.mockReturnValue(board);
+  f.call.bridgeInfo.mockReturnValue({...f.call.bridgeInfo(),hostVersion:'4.1.128'});
+  Object.assign(f.rules.track,{nativeStatus:1,source:{reference:'default',ruleKey:'example',sourceUnit:'mm'}});
+  Object.assign(f.rules.track.rows[0],{key:'1',minMil:5,defaultMil:10,maxMil:100});
+  f.rules.assignments=[{scope:'net',name:f.input.net,references:{Track:'default'}}];
+  const invoke=f.input.invoke, regions=vi.fn(()=>({boardId:f.input.boardId,noRegions:true}));
+  f.input.invoke=(code,args)=>code.includes('pcb_PrimitiveRegion.getAll()')?regions():invoke(code,args);
+  return {...f,board,regions};
+}
+
 describe('one observed gap between existing traces', () => {
+  it('uses the measured anchors and the calibrated bounds of one native all-layer row', async()=>{
+    const f=fourLayerGap();
+    const plan=await planSelectedNet(f.input);
+    expect(plan).toMatchObject({status:'planned',widthMil:8,ruleSources:{widthRangeMil:[5,100],widthBoundsRow:'1',
+      widthBoundsScope:'single-all-layer-row-for-existing-traces'}});
+    expect(f.regions).toHaveBeenCalledOnce();
+    f.rules.track.rows[0].maxMil=7;
+    f.rules.track.rows[0].defaultMil=6;
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'unsupported',ruleIssue:{field:'track.anchorWidthMil'}});
+  });
+  it.each([
+    ['multiple stored rows',f=>f.rules.track.rows.push({...f.rules.track.rows[0],layerId:15,key:'15'})],
+    ['unverified stack',f=>f.board.copperLayers.pop()],
+    ['plane layer',f=>{f.board.copperLayers[2].type='PLANE';}],
+    ['different host',f=>f.call.bridgeInfo.mockReturnValue({...f.call.bridgeInfo(),hostVersion:'4.2.0'})],
+    ['named class',f=>{f.rules.assignments[0].scope='netClass';}],
+    ['different mode',f=>{f.rules.track.nativeStatus=0;}],
+    ['invalid limits',f=>{f.rules.track.rows[0].defaultMil=110;}],
+    ['local region or unread inventory',f=>f.regions.mockReturnValue({boardId:f.input.boardId,noRegions:false})],
+    ['incorrect board',f=>f.regions.mockReturnValue({boardId:'other',noRegions:true})],
+  ])('does not inherit an absent layer row with %s',async(_name,change)=>{
+    const f=fourLayerGap();change(f);
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'unsupported',ruleIssue:{field:'track.rows'}});
+    expect(f.write).not.toHaveBeenCalled();
+  });
   it('uses matching native endpoint widths within the layer rules and only emits the direct link', async()=>{
     const f=gapFixture();
     const plan=await planSelectedNet(f.input);

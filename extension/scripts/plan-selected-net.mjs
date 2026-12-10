@@ -30,7 +30,25 @@ const validBox = b => b && [b.left,b.right,b.bottom,b.top].every(Number.isFinite
 const overlaps = (a,b) => a.left <= b.right && a.right >= b.left && a.bottom <= b.top && a.top >= b.bottom;
 const eps = 0.0001;
 
-function rulesForLayer(rules, layer, anchorWidth) {
+async function sharedGapLimits(invoke, board, bridge, rules, layer, anchorWidth) {
+  const track=rules.track, row=track?.rows?.[0], assignment=rules.assignments?.[0];
+  // Four active signal layers, a direct default assignment and only the all-layer
+  // row. The calibration covers existing trace limits, not new-track nominal widths.
+  if (!Number.isFinite(anchorWidth) || ![2,15,16].includes(layer) || bridge.hostVersion!=='4.1.128' ||
+      track?.nativeStatus!==1 || track.state!=='resolved' || track.rows?.length!==1 ||
+      row?.key!=='1' || row.layerId!==1 || track.source?.sourceUnit!=='mm' || track.source.reference!=='default' ||
+      ![row.minMil,row.defaultMil,row.maxMil].every(Number.isFinite) || !(0<row.minMil && row.minMil<=row.defaultMil && row.defaultMil<=row.maxMil) ||
+      rules.assignments?.length!==1 || assignment?.scope!=='net' || assignment.name!==rules.net || assignment.references?.Track!=='default' ||
+      board.copperLayers.length!==4 || ![1,2,15,16].every(id=>board.copperLayers.some(l=>l.id===id && l.type==='SIGNAL'))) return;
+  const clear=await invoke(`const id=__CLI__.args.boardId;
+    const focused=async()=>{if((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==id)throw Error('[BOARD_CHANGED] wrong active board');};
+    await focused();let regions;
+    try{regions=await eda.pcb_PrimitiveRegion.getAll();}catch{regions=null;}
+    await focused();return {boardId:id,noRegions:Array.isArray(regions)&&regions.length===0};`,{boardId:rules.boardId});
+  if(clear?.boardId===rules.boardId && clear.noRegions===true) return row;
+}
+
+function rulesForLayer(rules, layer, anchorWidth, sharedLimits) {
   const widths = rules.track?.rows?.filter(row => row.layerId === layer);
   const tables = rules.spacing?.tables;
   const stop = (field, observed) => unsupported('ambiguous-width-or-spacing', {
@@ -39,7 +57,7 @@ function rulesForLayer(rules, layer, anchorWidth) {
   if (rules.assignments?.length !== 1 || rules.assignments[0].differences?.length) {
     return stop('assignments', { count: rules.assignments?.length ?? 0, matches: (rules.assignments ?? []).slice(0, 8) });
   }
-  if (widths?.length !== 1) {
+  if (widths?.length !== 1 && !sharedLimits) {
     return stop('track.rows', { matchingRows: widths?.length ?? 0, source: rules.track?.source, reason: rules.track?.reason });
   }
   // Multiple tables may have native per-layer activation/override semantics.
@@ -49,7 +67,7 @@ function rulesForLayer(rules, layer, anchorWidth) {
       count: tables?.length ?? 0, tables: (tables ?? []).slice(0, 8).map(t => ({ key: t.tableKey, status: t.nativeStatus,
         unknownCells: t.trackClearances?.filter(c => !Number.isFinite(c.clearanceMil)).map(c => c.other) })) });
   }
-  const width = widths[0];
+  const width = sharedLimits ?? widths[0];
   let widthMil = width.defaultMil;
   if (anchorWidth !== undefined) {
     // Bridging an existing trace takes its observed width, subject to known
@@ -74,6 +92,7 @@ function rulesForLayer(rules, layer, anchorWidth) {
   // Across supported obstacle types use the most restrictive of the nominal gaps.
   return { widthMil, clearanceMil: Math.max(...spacings), edgeMil: edge,
     sources: { width: rules.track.source, ...(anchorWidth === undefined ? {} : { widthRangeMil:[width.minMil,width.maxMil] }),
+      ...(sharedLimits ? {widthBoundsScope:'single-all-layer-row-for-existing-traces',widthBoundsRow:width.key} : {}),
       spacing: rules.spacing.source, table: tables[0].tableKey } };
 }
 
@@ -237,7 +256,8 @@ export async function loadRoutingProblem(options) {
       Object.values(target.traces).some(n => n !== 0))) return unsupported('requires-one-unrouted-two-pad-net');
   const anchorWidth = gap ? await readGapWidth(call, boardId, net, layer, targetRat) : undefined;
   if (gap && anchorWidth === undefined) return unsupported('unsupported-trace-gap-anchors');
-  const settings = rulesForLayer(rules, layer, anchorWidth);
+  const sharedLimits=await sharedGapLimits(invoke,board,bridge,rules,layer,anchorWidth);
+  const settings = rulesForLayer(rules, layer, anchorWidth, sharedLimits);
   if (settings.status) return settings;
   const { widthMil, edgeMil } = settings;
   let { clearanceMil } = settings;
@@ -294,6 +314,7 @@ export async function loadRoutingProblem(options) {
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
   const geometry = compileGeometry(items, rat, outline, layer, roi, net, board,gap);
   if (geometry.status) return { ...geometry, boardId, net, layer, unit:'mil', widthMil, clearanceMil,
+    ruleSources:{...settings.sources,foreignSpacing},
     endpoints:[{id:rat.startId,...rat.start}, {id:rat.endId,...rat.end}] };
   const boundary = edgeObstacles(outline,edgeMil,clearanceMil);
   const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil,
