@@ -71,7 +71,8 @@ class BarrierClaude(unittest.TestCase):
             "partial geometry": lambda e, j: change_read(e, "geometry", {"items": [], "hasMore": True}),
             "wrong target copper": lambda e, j: change_read(e, "traces", {"lines": 1, "vias": 0, "arcs": 0, "polylines": 0}),
             "unstructured final": lambda e, j: e[-1].pop("structured_output"),
-            "invented blocker": lambda e, j: e[-1]["structured_output"]["blockerIds"].append("invented"),
+            "malformed blocker": lambda e, j: e[-1]["structured_output"]["blockerIds"].append({"id": "invented"}),
+            "missing basis": lambda e, j: e[-1]["structured_output"].update(basis=""),
             "CLI error": lambda e, j: e[-1].update(subtype="error", is_error=True),
         }
         for name, modify in scenarios.items():
@@ -106,8 +107,51 @@ class BarrierClaude(unittest.TestCase):
         events[-1]["result"] = "```json\n" + json.dumps(answer) + "\n```"
         self.assertEqual(barrier.parse_decision(events, journal, obs)["answerSource"], "result")
         events[-1]["result"] = json.dumps({**answer, "blockerIds": []})
-        with self.assertRaisesRegex(ValueError, "eight measured"):
-            barrier.parse_decision(events, journal, obs)
+        rejected = barrier.parse_decision(events, journal, obs)
+        self.assertTrue(rejected["rejected"])
+        self.assertIn("eight measured", rejected["reason"])
+        self.assertEqual(rejected["answerSource"], "result")
+        self.assertEqual(rejected["answer"]["blockerIds"], [])
+
+    def test_record_semantic_mismatches_only_after_both_reads_are_proven(self):
+        for change, reason in [({"action": "need-evidence"}, "Chosen action"), ({"boardId": "some-other-pcb"}, "board or layers"),
+                               ({"layers": [1]}, "board or layers"), ({"blockerIds": ["invented"]}, "blocker identities")]:
+            with self.subTest(change=change):
+                obs, events, journal = sample()
+                answer = events[-1]["structured_output"]
+                answer.update(change)
+                result = barrier.parse_decision(events, journal, obs)
+                self.assertTrue(result["rejected"])
+                self.assertIn(reason, result["reason"])
+                self.assertEqual(result["answer"], answer)
+                self.assertEqual(result["reportedModel"], "test-model")
+                self.assertEqual(result["answerSource"], "structured_output")
+                self.assertEqual({r["net"] for r in result["reads"]}, {"KEY_IN", "GUARD"})
+                with self.assertRaisesRegex(barrier.BarrierError, "journal"):
+                    barrier.parse_decision(events, [], obs)
+
+    def test_rejected_cli_receipt_keeps_counts_and_redacts_private_text(self):
+        obs, events, journal = sample()
+        answer = events[-1]["structured_output"]
+        answer.update(action="retry-within-scope", boardId=obs["session"],
+                      basis="retry in " + obs["session"].upper() + r" C:\Users\local\file, access_token=private-value")
+        events[-1]["usage"] = {"input_tokens": 30, "output_tokens": 8, "session": obs["session"]}
+
+        def mock_turn(args, **kwargs):
+            (kwargs["cwd"] / "trace.jsonl").write_text("\n".join(map(json.dumps, journal)), encoding="utf8")
+            return subprocess.CompletedProcess(args, 0, "\n".join(map(json.dumps, events)), "")
+
+        with patch.object(barrier.shutil, "which", return_value="mock-claude"), \
+             patch.object(barrier.subprocess, "check_output", return_value="mock-claude 1"), \
+             patch.object(barrier.subprocess, "run", side_effect=mock_turn):
+            result = barrier.decide(obs)
+        self.assertTrue(result["rejected"] and result["answerRedacted"])
+        self.assertEqual(result["usage"], {"input_tokens": 30, "output_tokens": 8})
+        self.assertEqual(result["cli"], "mock-claude 1")
+        self.assertEqual(result["answer"]["action"], "retry-within-scope")
+        public = json.dumps(result).lower()
+        for private in (obs["session"], "private-value", "users"):
+            self.assertNotIn(private, public)
 
     def test_server_only_lists_bound_read_and_rejects_wrong_requests_before_eda(self):
         with tempfile.TemporaryDirectory() as tmp:

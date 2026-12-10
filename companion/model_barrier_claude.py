@@ -3,6 +3,7 @@ from collections import Counter
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -77,6 +78,30 @@ def validate_read_evidence(reads, *, board_id, target, guard, terminals, witness
         raise BarrierError("Malformed archived barrier evidence") from error
 
 
+def public_text(value, session):
+    value = re.sub(re.escape(session), "[session]", value, flags=re.IGNORECASE)
+    # The model sees only the disposable fixture. Its justifications can still echo a local path or credential.
+    value = re.sub(r"""(?i)(?:[a-z]:[\\/]|/(?:Users|home)/)[^\s"'，。；]+""", "[local path]", value)
+    value = re.sub(r"(?i)\b(?:Bearer\s+|(?:api[_-]?key|access[_-]?token|authorization)\s*[:=]\s*)\S+"
+                   r"|\b(?:sk-|ghp_|github_pat_)[a-zA-Z0-9_-]{12,}", "[credential]", value)
+    return value[:4096]
+
+
+def rejected_evidence(evidence, session, reason):
+    answer = evidence["answer"]
+    public = {**answer, **{k: public_text(answer[k], session) for k in ("action", "boardId", "basis")},
+              "blockerIds": [public_text(item, session) for item in answer["blockerIds"]]}
+    # Preserve the CLI's token counters without copying arbitrary event/session metadata into a public failure.
+    usage = evidence.get("usage")
+    if isinstance(usage, dict):
+        counters = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+        usage = {k: usage[k] for k in counters if type(usage.get(k)) is int}
+    else:
+        usage = None
+    return {**evidence, "rejected": True, "reason": reason, "answer": public, "usage": usage,
+            "reportedModel": public_text(evidence["reportedModel"], session), "answerRedacted": public != answer}
+
+
 def parse_decision(events, trace, obs):
     pending, formatting, seen = {}, set(), set()
     reads = []
@@ -137,14 +162,21 @@ def parse_decision(events, trace, obs):
             raise BarrierError("Claude returned no structured decision or JSON result") from None
         answer_source = "result"
     blockers = sorted(i for w in obs["observations"]["witnesses"] for i in w["blockerIds"])
-    require(isinstance(answer, dict) and set(answer) == set(ANSWER_SCHEMA["required"]), "Decision fields differ from required schema")
-    require(answer["action"] == "stop-and-restore", "Chosen action differs from closed-barrier proof")
-    require(answer["boardId"] == obs["boardId"] and sorted(answer["layers"]) == sorted(obs["layers"]),
-            "Decision board or layers differ from live PCB")
-    require(sorted(answer["blockerIds"]) == blockers, "Decision blocker identities differ from eight measured guard tracks")
-    require(isinstance(answer["basis"], str) and answer["basis"].strip(), "Missing geometric basis")
-    return {"provider": "claude", "reportedModel": model, "reads": reads, "answer": answer,
-            "answerSource": answer_source, "usage": final.get("usage")}
+    require(isinstance(answer, dict) and set(answer) == set(ANSWER_SCHEMA["required"])
+            and all(isinstance(answer[k], str) for k in ("action", "boardId", "basis"))
+            and isinstance(answer["layers"], list) and all(type(i) is int for i in answer["layers"])
+            and isinstance(answer["blockerIds"], list) and all(isinstance(i, str) for i in answer["blockerIds"]),
+            "Decision fields differ from required schema")
+    require(answer["basis"].strip(), "Missing geometric basis")
+    evidence = {"provider": "claude", "reportedModel": model, "reads": reads, "answer": answer,
+                "answerSource": answer_source, "usage": final.get("usage")}
+    if answer["action"] != "stop-and-restore":
+        return rejected_evidence(evidence, obs["session"], "Chosen action differs from closed-barrier proof")
+    if answer["boardId"] != obs["boardId"] or sorted(answer["layers"]) != sorted(obs["layers"]):
+        return rejected_evidence(evidence, obs["session"], "Decision board or layers differ from live PCB")
+    if sorted(answer["blockerIds"]) != blockers:
+        return rejected_evidence(evidence, obs["session"], "Decision blocker identities differ from eight measured guard tracks")
+    return evidence
 
 
 def decide(obs):
@@ -182,7 +214,7 @@ def decide(obs):
         trace = trace_path.read_text(encoding="utf8").splitlines() if trace_path.exists() else []
         evidence = parse_decision([json.loads(line) for line in result.stdout.splitlines() if line.strip()],
                                   [json.loads(line) for line in trace if line.strip()], obs)
-        return {"cli": version, **evidence}
+        return {"cli": public_text(version, obs["session"]) if evidence.get("rejected") else version, **evidence}
 
 
 if __name__ == "__main__":
