@@ -1,0 +1,142 @@
+{
+  "mode": "R1-deterministic",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3937
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.8001
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.2032
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.254
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.2032,
+        "maxMm": 0.508,
+        "minWidthMm": 0.2032,
+        "minDrillMm": 0.3937,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.254,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": [
+              0.254,
+              0.3048
+            ]
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "8mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "8mil",
+          "msDrill": "15.5mil"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 0,
+  "beforeDrc": 28,
+  "plannerStatus": "unsupported",
+  "reason": "requires-one-unrouted-two-pad-net",
+  "wallSeconds": 22.559,
+  "board": "si5351",
+  "trial": 1,
+  "runnerRevision": "5269daf2dbbfc44cbb923d5656f0bab736a95989",
+  "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "unsupported"
+}

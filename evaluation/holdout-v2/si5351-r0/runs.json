@@ -22,5 +22,17 @@
     "evidenceSha256": "bf76065b162f3b492d9850a4efd2cd948cd23129aa55af4e107939ceaf1e6cc2",
     "candidates": 1,
     "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "failed",
+    "wallSeconds": 64.187,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R0-native-3.json",
+    "evidenceSha256": "45c71e049669f2d056ddff229289d0ef11de72b86d0b0cc42ae34e42939678c5",
+    "candidates": 1,
+    "replans": 0
   }
 ]

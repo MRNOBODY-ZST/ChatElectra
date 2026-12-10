@@ -1,0 +1,63 @@
+{
+  "board": "si5351",
+  "mode": "R0-native",
+  "trial": 3,
+  "runnerSha256": "4837c2febedee48eff9b3f02379d449e58ab0bc48156b672c3805de58a9a97a8",
+  "phases": [
+    {
+      "phase": "first-board-tree-read",
+      "seconds": 0.75
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 4.26
+    },
+    {
+      "phase": "import-board-association",
+      "seconds": 8.02
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 14.28
+    },
+    {
+      "phase": "import-rule-translation",
+      "seconds": 15.04
+    },
+    {
+      "phase": "import-board-save",
+      "seconds": 15.8
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 17.05
+    },
+    {
+      "phase": "other-native-command",
+      "seconds": 20.08
+    },
+    {
+      "phase": "reopened-rule-readback",
+      "seconds": 20.84
+    },
+    {
+      "phase": "native-copper-readback",
+      "seconds": 21.59
+    },
+    {
+      "phase": "other-native-command",
+      "seconds": 23.09
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 59.91
+    },
+    {
+      "phase": "native-copper-readback",
+      "seconds": 63.17
+    }
+  ],
+  "childWallSeconds": 64.355,
+  "classification": "native-job-acknowledged",
+  "nativeStatus": "observed"
+}

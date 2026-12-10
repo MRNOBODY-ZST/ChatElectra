@@ -1,0 +1,38 @@
+[
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 118.197,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R2-harness-1.json",
+    "evidenceSha256": "05a9fb1c346ecb38ed4df0724c689e3f0635a36e88fdeb3c67e29fd56e1f0fe0",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "timeout",
+    "wallSeconds": 132.496,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R2-harness-2.json",
+    "evidenceSha256": "7aee3c04f13b82cfddf187662b6efdbe76595fe0b7432be884385156511cf801",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 86.133,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R2-harness-3.json",
+    "evidenceSha256": "230d374b0a5cb9d92c2822e0c56f1e1e7596104fefab5280870ed058054d55e3",
+    "candidates": 1,
+    "replans": 0
+  }
+]

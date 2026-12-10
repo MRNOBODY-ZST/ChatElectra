@@ -1,0 +1,38 @@
+[
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 21.76,
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "evidenceFile": "tinyfpga-bx-R1-deterministic-1.json",
+    "evidenceSha256": "5f788ac487691a34babd52fa0874992e60fae59774967e3a9f57d5d7bc2c23b3",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 22.332,
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "evidenceFile": "tinyfpga-bx-R1-deterministic-2.json",
+    "evidenceSha256": "cf7aa0f0640ffa4473f0c63ecc725a5422fd15bc28b107246caf886a176aaec8",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 22.648,
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "evidenceFile": "tinyfpga-bx-R1-deterministic-3.json",
+    "evidenceSha256": "2db4de3e91981cba0e3a375bcdf005488242fcd07e9f65e621afa875a0c285ab",
+    "candidates": 1,
+    "replans": 0
+  }
+]

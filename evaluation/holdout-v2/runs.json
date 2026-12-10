@@ -456,6 +456,90 @@
     "replans": 0
   },
   {
+    "board": "si5351",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "failed",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "wallSeconds": 64.187,
+    "evidenceFile": "si5351-r0/si5351-R0-native-3.json",
+    "evidenceSha256": "45c71e049669f2d056ddff229289d0ef11de72b86d0b0cc42ae34e42939678c5",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "wallSeconds": 22.559,
+    "evidenceFile": "si5351-r1/si5351-R1-deterministic-1.json",
+    "evidenceSha256": "bb004b8a0a6bc4e69dc8dd5c3a7294c9d4e6c8c4d3b009bb294a619a526ec683",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "wallSeconds": 23.969,
+    "evidenceFile": "si5351-r1/si5351-R1-deterministic-2.json",
+    "evidenceSha256": "316619aec29e3d005bc966d32e2b023d222a8e54c2358ad297ffc74904023019",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "wallSeconds": 23.116,
+    "evidenceFile": "si5351-r1/si5351-R1-deterministic-3.json",
+    "evidenceSha256": "f65164bc0c9be42adaff611cefadee30a1075ea4cd73326d4e4c0663c29f7ce0",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "unsupported",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "wallSeconds": 118.197,
+    "evidenceFile": "si5351-r2/si5351-R2-harness-1.json",
+    "evidenceSha256": "05a9fb1c346ecb38ed4df0724c689e3f0635a36e88fdeb3c67e29fd56e1f0fe0",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "timeout",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "wallSeconds": 132.496,
+    "evidenceFile": "si5351-r2/si5351-R2-harness-2.json",
+    "evidenceSha256": "7aee3c04f13b82cfddf187662b6efdbe76595fe0b7432be884385156511cf801",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "unsupported",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "wallSeconds": 86.133,
+    "evidenceFile": "si5351-r2/si5351-R2-harness-3.json",
+    "evidenceSha256": "230d374b0a5cb9d92c2822e0c56f1e1e7596104fefab5280870ed058054d55e3",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
     "board": "tinyfpga-bx",
     "mode": "R0-native",
     "trial": 1,
@@ -488,6 +572,42 @@
     "wallSeconds": 48.99,
     "evidenceFile": "tinyfpga-bx-r0/tinyfpga-bx-R0-native-3.json",
     "evidenceSha256": "56263170a1cae6f3f5519db34c726d219298a629727f4e37522e67d78c1267fb",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "wallSeconds": 21.76,
+    "evidenceFile": "tinyfpga-bx-r1/tinyfpga-bx-R1-deterministic-1.json",
+    "evidenceSha256": "5f788ac487691a34babd52fa0874992e60fae59774967e3a9f57d5d7bc2c23b3",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "wallSeconds": 22.332,
+    "evidenceFile": "tinyfpga-bx-r1/tinyfpga-bx-R1-deterministic-2.json",
+    "evidenceSha256": "cf7aa0f0640ffa4473f0c63ecc725a5422fd15bc28b107246caf886a176aaec8",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "wallSeconds": 22.648,
+    "evidenceFile": "tinyfpga-bx-r1/tinyfpga-bx-R1-deterministic-3.json",
+    "evidenceSha256": "2db4de3e91981cba0e3a375bcdf005488242fcd07e9f65e621afa875a0c285ab",
     "candidates": 1,
     "replans": 0
   }

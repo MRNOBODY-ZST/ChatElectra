@@ -2,6 +2,12 @@
 
 本批复用首轮暴露缺陷的六个板族、六个遮盖文件和原始验收条件，用于衡量修复效果。每块板在每种模式下重复三次。首轮与本轮分别统计，新增板族的泛化能力需要新的独立留出输入。[冻结输入与预算](../holdout-v1.json) · [首轮记录](../holdout-runs-v1.json)
 
+## 原生 R0 保存与保护对象
+
+18 次 R0 中，4 次取得已保存并重开的副本，5 次收到作业号后到达 120 秒预算并收到取消回执，9 次宿主调用超时且未保留具体阶段记录。4 个已重开的结果都未通过指定掩码几何与非目标记录保护。Qwiic 第 2、3 次各将 ENCODER_A 的一根飞线降为零，完整 DRC 总数 43 → 21，但均新增 1 项 No Connection、改变 84 个原有 LINE 记录。目标铜读回宽 5.98 mil，冻结参考宽 6 mil。[Qwiic 第 2 次原生回执](qwiic-twist-r0/qwiic-twist-R0-native-2.json)
+
+MOSFET 第 1 次和 Si5351 第 3 次分别有 1、44 个原有 LINE 记录变更。二者起始目标网已无飞线，保存重开后的 DRC 总数分别从 2 降至 1、从 28 降至 15，均无新增项。两张板的原始焊盘接触复算见下文。[MOSFET 回执](mosfet-translator-r0/mosfet-translator-R0-native-1.json) · [Si5351 回执](si5351-r0/si5351-R0-native-3.json)
+
 ## 四块 EAGLE 导入板的规则
 
 在 Qwiic 和 MOSFET 的独立 PCB 副本，源板和副本几何一致，读回的活动文档 UUID 正确，飞线计算状态为 active。常规引擎没有交回 jobId，编辑器错误日志给出了具体原因：`Found incorrect via size of Design Rule`。MOSFET 默认孔外径为 0 mm，默认内径约为 0.6096 mm。只恢复孔环以后，下一次启动又记录 `Found incorrect track width of Design Rule`。BMP280 的具名网类还有一个不同的导入结果，原 EAGLE class drill 为 0.4826 mm，导入器将该值写进孔外径，而默认内径仍约为 0.6096 mm。[实机诊断节选](import-diagnostics.json)
