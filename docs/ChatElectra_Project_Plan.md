@@ -1,6 +1,6 @@
 # ChatElectra｜AI PCB 设计助手项目计划书
 
-**参赛立项与工程实施版 · 2026 年 12 月 10 日 · v1.0**
+**参赛立项与工程实施版 · 2026 年 12 月 11 日更新**
 
 面向使用嘉立创 EDA 专业版的硬件工程师，以及需要独立安装、复验作品的评委。计划基于同目录的 [ChatElectra 项目蓝图 v1.0](ChatElectra_Project_Blueprint.md)。计划起草时，工作区只有蓝图文档。随后实现及验收进展见下方实施记录。本机已有可连接的专业版客户端。以下案例规模、工时、预算、性能门槛和日期分工均为拟定目标。文中单独注明已核对的外部事实与本机实证。
 
@@ -39,11 +39,11 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 |---|---|
 | G1 工程保真 | A 核对八只串阻的位姿、锁定支持铜及制造清单。B 在 44 件四层板上将原理图与 PCB 按器件 UID、封装、88 个引脚逐项对应，两次改位后重开；C 从副本停止后恢复并核对原生设计摘要和每条 DRC。[A](../tests/cases/mcu-2l/README.md) · [B](../tests/cases/eco-4l/bank/README.md) · [C](../tests/cases/blocked-channel/README.md) |
 | G2 连通和 DRC | A 的 16 个目标网铜连通，23 网整板零飞线、零 DRC。B 的两个最终副本各有 43 网零飞线、零 DRC，含 L2 地和固定参考对。C 维持一条有连续几何隔断证据的未连网。A/B 没有实物电气测试记录。[A 板完整报告](../tests/cases/mcu-2l/run.json) · [B 板完整报告](../tests/cases/eco-4l/bank/bank-report.json) · [C 的模型与回读](evidence/blocked-channel-model.json) |
-| G3 工程意图 | A 在真实间距冲突后更换八只串阻的位置；B 仅改 J2、R1、R2 及其四条 UART 支线，两个位置各写八段新顶层铜，参考对、地铜及固定接口逐项受保护。C 模型根据本次目标网及八个锁定图元停止。差分阻抗、时序、热及供电实测需相应工艺参数与实物。[A 的模型轨迹](../tests/cases/mcu-2l/model-run.json) · [B 的允许改动范围](../tests/cases/eco-4l/bank/contract.json) |
-| G4 质量比较 | 同一 A 板的原生与固定布局对照、共享通道的两种网序均有实测。六个独立公开板族的第一轮 54 个槽位全部封存，完整通过 0 次。修复或扩大支持范围后的回测另列批次。专业观感盲评仍需独立工程师。[A 对照](../tests/cases/mcu-2l/baselines.json) · [共享通道](../tests/cases/shared-corridor/README.md) · [留出集的分母、失败和复测](../evaluation/README.md) |
-| G5 性能 | A 的 641 对象索引抽取 120 次，覆盖 109 个不同原生 ID，热查询 p95 为身份 0.0119 ms、区域 0.5154 ms。A 的一次真实模型运行从候选选择到回验和导出约 68.7 秒。首次有效进度、冷启动及多次端到端分位数仍须按同一计时边界采集。[索引取样](evidence/mcu-index-latency.json) · [模型用时](../tests/cases/mcu-2l/model-run.json) |
-| Skill 与知识 | 两种 Harness 可发现 6 个项目 Skill。知识库 27 张卡、15 个来源、38 处引文，支持独立作用域、SQLite 全文和稀疏向量检索。6 道另行封存的真实模型问答中，3 题给出正确数值、单位与对应引文，3 题在缺证据时保留未知。Claude Code 已验证 MCP 连接。[知识库](../knowledge/README.md) · [问答实测](../knowledge/audit-result-v1.json) |
-| 安装、开发与竞赛材料 | GitHub 仓库公开并保留历史。0.4.0 通过干净检出编译及 127 项插件测试，发布包、中文视频及字幕已匿名下载并核对散列。前置 555 练习含真实原理图、PCB、ERC/DRC、SPICE 及重开记录。独立用户复验、本人报名及作品提交、硬件量测各自保留待办。[版本与校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.4.0) · [4 分 42 秒演示](demo/README.md) · [555 练习](../tests/cases/555-breather/README.md) · [本人提交材料](contest-entry.md) |
+| G3 工程意图 | A 的模型读到真实间距冲突后调整八只串阻的位置。在 44 件 B 上，Codex 根据原生焊盘回读分别给出两个落位，执行器移动 J2、R1、R2 并替换四条 UART 支线。两个方向各有八段新增顶层铜，参考对、地铜和固定接口可在重开报告中核对。C 的模型根据目标网与八个锁定图元停止。[A 模型轨迹](../tests/cases/mcu-2l/model-run.json) · [B 两次模型决策](../tests/cases/eco-4l/bank/model/bank-report.json) · [B 持久化重开](../tests/cases/eco-4l/bank/model/reopen-report.json) |
+| G4 质量比较 | A 有原生及固定布局对照，共享通道有两种网序实测。六个独立板族的首轮为 0/54 完整通过。修复板框和导入线宽/孔径后，第二轮首批已封存 26 个槽，0 个完整通过。两块板的遮盖端点实际落在同一同网焊盘，零飞线不足以证明指定铜段已恢复。A 的两份同源固定列候选均通过重开，目标铜各为 43 段，长度分别为 6074.26 和 6045.77 mil。A、B 的评阅表已备好，各待两位独立工程师回传。[冻结布局对照](../tests/cases/mcu-2l/layout-pair/pair.json) · [独立评阅材料](../evaluation/blind-review/README.md) · [A 对照](../tests/cases/mcu-2l/baselines.json) · [首轮与冻结判据](../evaluation/README.md) · [第二轮原始记录](../evaluation/holdout-v2/README.md) |
+| G5 性能 | 641 对象的 A 板抽取 120 次查询，覆盖 109 个原生 ID。热查询 p95 为按 ID 0.0119 ms、按区域 0.5154 ms。一次真实 Codex 整例中，新宿主启动 12.741 s，就绪至首条板概况 0.166 s，就绪至最终重开 DRC 95.988 s，含启动及制造导出共 113.593 s。冷启动计入时，首次有效板信息用了 12.907 s，超过 2 s 目标。端到端分位数仍需多次独立运行。[索引取样](evidence/mcu-index-latency.json) · [分段耗时与模型 token 用量](evidence/mcu-model-timing.json) |
+| Skill 与知识 | 仓库为 Codex 和 Claude Code 提供 9 个任务 Skill。内置 37 张卡、20 份来源、53 处引文，厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索 top-5 为 37/37，另有 8/8 无据问题正确返回空。在另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown/文本可按作用域导入本机，全文、稀疏向量和旧版原文用 SQLite 保存。常驻 MCP 可立即读到新版本。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 能核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
+| 安装、制造与立项 | A 板把 25 件的 MPN、封装、面、中心和旋转逐位核对到 BOM 与贴片表，4 个直径 2.5 mm 非镀通孔与钻孔坐标相符。555 前置练习完成原理图、PCB、ERC/DRC、仿真及重开。0.5.0 标签通过 157 项插件测试。A/B/C 在该标签的三次模型整例实际用时分别为 159.760、296.515 和 59.094 s，含准备工程至最后复验。安装包、证据 ZIP、视频、字幕及校验和均已匿名下载核对。[冻结实机记录](evidence/qualification-v050.json) · [公开发布页](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0)。参赛者于 12 月 11 日确认尚未立项，已备好首次填报草案。独立用户复验及充电/温升等硬件量测仍待完成。[制造核查](evidence/mcu-manufacturing.json) · [Windows 独立复现](windows-reproduction.md) · [555 练习](../tests/cases/555-breather/README.md) · [本人填报草案](contest-entry.md) |
 
 ## 01 · 立项决策与产品边界
 
@@ -374,7 +374,18 @@ chatelectra verify --run runs/B --reopen
 
 工程师选择手工接管时，应能在失败对象处打开工程副本。保留已证明合法的候选或可复现的原始状态，解释放开哪一个可移动器件、哪条允许层限制或哪个缺参会改变结果。板框、制造极限和锁定对象均由工程师决定是否改变。任何放宽都重新生成预览和验收清单。
 
-## 16 · 接下来 72 小时可以完成什么
+## 16 · 当前交付顺序与首轮验证记录
+
+截至 2026 年 12 月 11 日，可供参赛者安装的版本为 0.5.0。后续工作的责任和完成条件如下。
+
+| 下一步 | 责任方 | 何时算完成 |
+|---|---|---|
+| 首次报名立项 | 参赛者本人 | 在官方页面填写并提交，保存提交回执。取得审批结论与目标原文后，才填写目标完成情况。[可复制草案](contest-entry.md) |
+| 提升真实板修复成功数 | 开发者 | 以原先六个板族的第二轮作为工程回归。分别记录导入、规划、写入、重开、铜连通、DRC 与保护对象；后续新增独立板族再评价泛化。[试验协议](../evaluation/README.md) |
+| 验收布局观感与可安装性 | 两名独立硬件工程师及一名新用户 | 分发盲码图，回收原始 JSON 与打分理由；新用户在独立 Windows 环境按指南生成自己的板号和回执。[评阅包](../evaluation/blind-review/README.md) · [复现指南](windows-reproduction.md) |
+| 核验实物电气表现 | 打样与台架测试人员 | 按实际板版核充电电流、呼吸周期、温升，归档供电条件、仪器和原始读数。[555 工程条件](../tests/cases/555-breather/README.md) |
+
+### 项目启动时的首个 72 小时验证设计
 
 1. **第一个工作段，约 3 小时。** 核对本人赛事立项及公开仓库状态，按实际进度完成对应步骤。记录 CLI 与编辑器版本、空白工程副本和最小哨兵板。放入一个底层旋转器件、两个同名显示属性但身份不同的对象、一根锁线、一处禁布和两个待连焊盘，保存原图及人工核对表。
 2. **第二个工作段，约 4 小时。** 用本机版本的接口完成一次只读导出和一次限定写入。记录输入板哈希、当前会话、层坐标、端点与锁定几何。空目标直接停止。先在副本上只布一根普通网，再跑一次故意放不下的任务，检查作业状态与最终铜。
