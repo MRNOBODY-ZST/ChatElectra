@@ -128,7 +128,19 @@ export async function openVerifiedBoardCopy(api: EDA, source: IDMT_EditorDocumen
   const pcb = matches[0].pcb.uuid;
   if (pcb === sourcePair.pcbId) throw new BoardAccessError('BOARD_COPY_MISMATCH', '新 Board 引用了源 PCB。');
   onPcb(pcb);
-  const pair = await readBoardPair(api, source.parentProjectUuid, pcb);
+  // A copied Board and its PCB appear in the tree before the copied schematic
+  // pages become available. Retry only incomplete reads of this exact PCB.
+  let pair: BoardPair;
+  const deadline = Date.now() + 6500;
+  for (;;) {
+    try {
+      pair = await readBoardPair(api, source.parentProjectUuid, pcb);
+      break;
+    } catch (error) {
+      if (!(error instanceof BoardAccessError) || error.code !== 'BOARD_PAIR_UNAVAILABLE' || Date.now() >= deadline) throw error;
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+  }
   if (pair.boardName !== copyName || pair.pcbId === sourcePair.pcbId || pair.schematicId === sourcePair.schematicId ||
       pair.projectId !== sourcePair.projectId || pair.pageIds.length !== sourcePair.pageIds.length ||
       pair.pageIds.some(id => sourcePair.pageIds.includes(id))) {

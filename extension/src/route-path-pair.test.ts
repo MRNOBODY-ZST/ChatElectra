@@ -55,6 +55,21 @@ function fixture() {
 }
 
 describe('routePathCopy with schematic ownership', () => {
+  it('waits for the copied schematic pages without cloning a second Board', async () => {
+    const f = fixture();
+    let firstCopyRead = true;
+    f.getSchematicInfo.mockImplementation(async id => {
+      const sch = f.boards.find(b => b.schematic.uuid === id)?.schematic;
+      if (sch === f.copy.schematic && firstCopyRead) {
+        firstCopyRead = false;
+        return { ...sch, page: [] };
+      }
+      return sch;
+    });
+    expect(await f.route(whole)).toMatchObject({ state: 'completed', saved: true, copyPair: { pageIds: ['page-b'] } });
+    expect(f.copyBoard).toHaveBeenCalledOnce();
+    expect(f.create).toHaveBeenCalledOnce();
+  });
   it('saves the copper on the independent paired PCB and returns both complete Board identities', async () => {
     const f = fixture();
     const [first, replay] = await Promise.all([f.route(whole), f.route(whole)]);
