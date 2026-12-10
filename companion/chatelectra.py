@@ -54,8 +54,8 @@ def verify(run_dir):
     report_bytes = (run_dir / "report.json").read_bytes()
     result = json.loads(report_bytes)
     frozen = (run_dir / "fixture.json").read_bytes().replace(b"\r\n", b"\n")
-    ensure(result["fixture"] == json.loads(frozen)["name"] and result.get("ok",True) is True, "host case rejected")
     ensure(digest(frozen) == manifest["fixtureSha256"], "fixture digest differs")
+    ensure(result["fixture"] == json.loads(frozen)["name"] and result.get("ok",True) is True, "host case rejected")
     if name not in ("mcu-2l","eco-4l"):
         ensure(result["fixtureSha256"] == manifest["fixtureSha256"], "host fixture digest differs")
     if name == "mcu-2l":
