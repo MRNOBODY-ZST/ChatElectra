@@ -184,6 +184,15 @@
       "path": "tests/cases/mcu-2l/README.md",
       "retrieved": "2026-12-11",
       "sha256": "502c916c0ae6b4adb018ca2c79411abe0f867600a96d93a242d12a3265ccf066"
+    },
+    "mcu-decoupling-review": {
+      "title": "两层 MCU 板 C1 至 C4 的原生供电及返回铜支路",
+      "publisher": "ChatElectra",
+      "revision": "6d3e7b062628fd965eb7544104e6f30bd64f6153",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/6d3e7b062628fd965eb7544104e6f30bd64f6153/tests/cases/mcu-2l/decoupling/README.md",
+      "sha256": "a7bce8d1c973bcfe15adeea546dba2ec4f6c3992d1b7ebec5f35ce8beb2de3dd",
+      "retrieved": "2026-12-10",
+      "path": "tests/cases/mcu-2l/decoupling/README.md"
     }
   },
   "passages": {
@@ -592,6 +601,22 @@
         47
       ],
       "excerpt": "0.5.0 在 Windows、Ryzen 9 9950X 上的一次新工程实测中，启动独立会话、激活、重开源板用了 12.741 秒。会话准备好之后，首条包含板身份、25 件器件和 23 网的进度在 0.166 秒返回。从就绪至重开布通副本并完成 DRC 为 95.988 秒，其中原生路由派发到终态观察共 5.494 秒。含启动、制造导出和源板复核总计 113.593 秒。两次模型调用耗时和 token 分项可查，实际账户费用未从账单核对。数据为一次运行。[完整阶段记录](../../../docs/evidence/mcu-model-timing.json)"
+    },
+    "mcu.decoupling-paths": {
+      "source": "mcu-decoupling-review",
+      "lines": [
+        5,
+        10
+      ],
+      "excerpt": "| 电容与对应 MCU 引脚 | 供电或 AREF 支路中心线 | 返回支路中心线 |\n|---|---:|---:|\n| C1 → U1.4 / U1.3 | 118.5530 mil | 106.4165 mil |\n| C2 → U1.6 / U1.5 | 未在本方法识别的铜中确认 | 325.4875 mil |\n| C3 → U1.18 | 152.0155 mil | 未指定返回引脚 |\n| C4 → U1.20 / U1.21 | 101.1898 mil | 114.9627 mil |"
+    },
+    "mcu.decoupling-method": {
+      "source": "mcu-decoupling-review",
+      "lines": [
+        12,
+        12
+      ],
+      "excerpt": "每个长度对应一条真实线段序列，起止端点落在焊盘内切圆内。同层铜段按宿主坐标量化至 1 nm 后的共同端点连接，长度不含焊盘内部和器件。C2 的返回支路值得在画布上复核。覆盖范围不含跨层过孔、铜面、非共端的 T 接、管脚内部和实际高频回流。缺少该种线段序列时，仍需另查其他铜；零飞线也不能量出电感或验证去耦效果。"
     }
   }
 }

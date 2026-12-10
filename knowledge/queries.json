@@ -223,5 +223,10 @@
     "scope": "other-adc",
     "query": "AREF 典型值 100nF 吗",
     "expected": null
+  },
+  {
+    "query": "案例 A 的 C2 到 MCU 地脚那条返回路径量出了多少 mil？",
+    "scope": "mcu-2l",
+    "expected": "mcu.decoupling-branches"
   }
 ]

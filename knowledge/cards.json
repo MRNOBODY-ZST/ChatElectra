@@ -827,5 +827,33 @@
     "evidence": [
       "mcu.latency"
     ]
+  },
+  {
+    "id": "mcu.decoupling-branches",
+    "scope": "mcu-2l",
+    "title": "案例 A 的 AVR 去耦电容供电与返回支路读数",
+    "summary": "在 0.5.0 冻结源板上，C1 对 U1.4 / U1.3 的同层直铜中心线分别为 118.5530 / 106.4165 mil。C2 到 U1.6 的供电路径在该方法内未确认，至 U1.5 的返回支路为 325.4875 mil。C3 到 AVCC U1.18 为 152.0155 mil，返回引脚未指定。C4 对 AREF U1.20 / U1.21 为 101.1898 / 114.9627 mil。测量覆盖共端同层铜，不包括跨层过孔、铜面及实际高频回流。",
+    "requires": "核对本案例的冻结源板和 MCU 引脚对。数值是板上铜长观测，器件设计目标与实际去耦效果另需相应证据。",
+    "keywords": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "U1.5",
+      "U1.18",
+      "AVCC",
+      "AREF",
+      "供电支路",
+      "返回路径",
+      "中心线长度",
+      "去耦",
+      "325.4875",
+      "decoupling",
+      "return path"
+    ],
+    "evidence": [
+      "mcu.decoupling-paths",
+      "mcu.decoupling-method"
+    ]
   }
 ]
