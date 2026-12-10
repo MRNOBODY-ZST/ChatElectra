@@ -48,3 +48,5 @@ python evaluation/native_trial_review.py evaluation/native-holdout/masked-r1-2.j
 ```
 
 有副本的回执须含重新打开的副本和源板读数。复核器核对源副本身份、原件到遮盖板的单条差异、预算、源板原有记录、保留铜及规则，逐项计数 DRC，独立比较新铜两端、网、层和宽。公开输出只有通过状态、检查项和停止原因。[离线回执复核器](../native_trial_review.py)
+
+需要核实网表提示或 PCB 与原理图关系时，可对照游离 PCB 副本与整个 Board 独立复制的真实结果，分别复核原理图实体、图页、工程树和 DRC 多重集。[原理图配对与整板复制对照](whole-board.md)
