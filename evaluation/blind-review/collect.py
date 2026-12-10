@@ -12,19 +12,20 @@ DIMENSIONS = ("flow", "group", "marks")
 def collect(key_path, answers):
     key = json.loads(key_path.read_bytes())
     sources = key["sourceSha256"]
+    rated = {name for name in sources if name not in key.get("contextImages", [])}
     forms = key["forms"]
     for form in forms.values():
         content = (key_path.parent / form["file"]).read_bytes()
         if sha256(content).hexdigest() != form["sha256"]:
             raise ValueError(f"Review form digest mismatch: {form['file']}")
         codes = form["mapping"]
-        if len(codes) != len(sources) or set(codes.values()) != set(sources):
+        if len(codes) != len(rated) or set(codes.values()) != rated:
             raise ValueError(f"Incomplete codebook: {form['file']}")
 
     reviewers = []
     seen_packets = set()
     seen_reviewers = set()
-    images = {name: {dim: [] for dim in DIMENSIONS} for name in sources}
+    images = {name: {dim: [] for dim in DIMENSIONS} for name in sources if name in rated}
     for path in answers:
         content = path.read_bytes()
         data = json.loads(content)

@@ -19,6 +19,12 @@ def mock_answer(packet, reviewer, mapping):
 
 
 class BlindReview(unittest.TestCase):
+    def test_mcu_source_is_only_context(self):
+        result = collector.collect(ROOT / "mcu-forms/organizer-key.json", [])
+        self.assertEqual(set(result["scoresByImage"]), {"reference", "alternate"})
+        self.assertIn("source", result["sourceSha256"])
+        self.assertEqual(result["received"], 0)
+
     def test_empty_and_independent_mappings(self):
         self.assertEqual(collector.collect(KEY, [])["received"], 0)
         forms = json.loads(KEY.read_bytes())["forms"]

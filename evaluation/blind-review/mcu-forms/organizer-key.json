@@ -1,0 +1,43 @@
+{
+  "case": "mcu-2l",
+  "sourceSha256": {
+    "source": "771228e200a71e18da39ead308454a9950cc8950fbe854a331889c395abca2e2",
+    "reference": "bab51e7ba41fac3f2ed7ebca363f8a3970035f4d1a5aee8740da6527210fecf6",
+    "alternate": "a664276ef5bb3c939bd4bab879293bbd4c2aad672a4b3ca04e54c97c332e96d8"
+  },
+  "cropPixels": {
+    "board": [
+      78,
+      24,
+      680,
+      563
+    ],
+    "detail": [
+      112,
+      222,
+      447,
+      484
+    ]
+  },
+  "forms": {
+    "529f4ef049ec": {
+      "file": "reviewer-1.html",
+      "mapping": {
+        "K": "alternate",
+        "M": "reference"
+      },
+      "sha256": "4374cf45fab2048d32802207530158bfda1135454d621f60819a394f7d3a9997"
+    },
+    "21c5869f7a79": {
+      "file": "reviewer-2.html",
+      "mapping": {
+        "K": "reference",
+        "M": "alternate"
+      },
+      "sha256": "fda9330b9776ba0fe25140656c58b437e8b2a60af8e3c6645c94f1556331d731"
+    }
+  },
+  "contextImages": [
+    "source"
+  ]
+}

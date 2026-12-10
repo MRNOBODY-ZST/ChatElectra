@@ -1,2 +1,3 @@
 # Keep the downloadable participant forms identical to the organizer's hashes.
 forms/*.html text eol=lf
+mcu-forms/*.html text eol=lf
