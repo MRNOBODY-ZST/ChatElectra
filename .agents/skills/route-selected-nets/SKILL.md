@@ -1,6 +1,6 @@
 ---
 name: route-selected-nets
-description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障走线，比较两至三网共享通道的网序，或在器件改位后按明确的旧线清单置换支线。适用于已确定网名、端点用途和范围的布线预览及副本写入。
+description: 在嘉立创 EDA 专业版为指定普通信号的双焊盘规划避障走线，直连两段已有等宽导线的断口，比较两至三网共享通道的网序，或在器件改位后按明确的旧线清单置换支线。适用于已确定网名、端点用途和范围的布线预览及副本写入。
 ---
 
 # 在指定区域规划普通信号
@@ -11,7 +11,7 @@ description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障�
 
 从用户指定窗口或工程确认 session。通过官方 LCEDA MCP 调用 `external.chatElectra.bridgeInfo()`、`inspectBoard`。后续操作同时绑定 session 和返回的 PCB UUID。命令从含有 `extension/scripts/plan-selected-net.mjs` 的 ChatElectra 仓库根目录运行，源码路径与 EDA 工程路径可以不同。
 
-确认精确网名、目标焊盘、允许写入的层和矩形。对于“选中的网”，先取 `inspectSelection` 并核对真实网名。用工程上下文、端点功能和 `inspectNetRules` 核对每条都是普通双焊盘信号。自动寻找新线要求两个受支持的表贴端点。遇多端、差分、时钟、受控阻抗或长度匹配时指出专项约束和所缺证据。需要查型号指导、规则来源或实测样例时，[检索本地知识库](../lookup-pcb-knowledge/SKILL.md)。仅询问为什么没连上时按[飞线诊断](../diagnose-ratline/SKILL.md)定位阻碍。
+确认精确网名、连接端点、允许写入的层和矩形。对于“选中的网”，先取 `inspectSelection` 并核对真实网名。用工程上下文、端点功能和 `inspectNetRules` 核对普通信号的适用范围。自动寻找绕障新线要求一对受支持的表贴端点。补接已有铜线时，可沿用相同的单网预览命令；当前网络应只有一根飞线，其两端都位于所选层两条等宽直铜的端点，且该宽度满足本层明示的最小和最大值。此模式只预览水平、垂直或 45° 的单段直连，回执中 `connectionMode` 为 `trace-end-gap`，`ruleSources.widthRangeMil` 给出核过的上下限。遇复杂多端拓扑、差分、时钟、受控阻抗或长度匹配时指出专项约束和所缺证据。需要查型号指导、规则来源或实测样例时，[检索本地知识库](../lookup-pcb-knowledge/SKILL.md)。仅询问为什么没连上时按[飞线诊断](../diagnose-ratline/SKILL.md)定位阻碍。
 
 ## 取得只读候选
 
