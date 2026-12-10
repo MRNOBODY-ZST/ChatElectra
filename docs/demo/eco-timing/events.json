@@ -1,0 +1,148 @@
+{
+  "fixture": "eco-4l-interface",
+  "input": {
+    "name": "north-east",
+    "dx": 40,
+    "dy": 110
+  },
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "dacba7fc1204e473",
+  "placementBoardId": "9a91c8b6a7c3e60f",
+  "savedBoardId": "be0525c6ecff4651",
+  "region": {
+    "left": 70,
+    "bottom": 175,
+    "right": 900,
+    "top": 855
+  },
+  "initialRatlines": 6,
+  "before": {
+    "file": "before.png",
+    "sha256": "4b8c1c901809f5899e2dd868e2db375f8ff691c987aa2907f0cfed3deb6d8658",
+    "width": 737,
+    "height": 608,
+    "bytes": 60605
+  },
+  "after": {
+    "file": "after.png",
+    "sha256": "35130969e75fbd51df3daafe9ec9ce42d31b633158e562486c23acf07b934d2a",
+    "width": 737,
+    "height": 608,
+    "bytes": 57741
+  },
+  "events": [
+    {
+      "t": 4025,
+      "method": "previewEcoRoute",
+      "phase": "call",
+      "boardId": "9a91c8b6a7c3e60f"
+    },
+    {
+      "t": 5034,
+      "method": "previewEcoRoute",
+      "phase": "return",
+      "previewId": "eco-mxhnsc16-5wqo8650siu-1",
+      "oldLines": 4
+    },
+    {
+      "t": 5034,
+      "method": "applyEcoRouteCopy",
+      "phase": "call",
+      "boardId": "9a91c8b6a7c3e60f"
+    },
+    {
+      "t": 9764,
+      "method": "applyEcoRouteCopy",
+      "phase": "return",
+      "copyId": "be0525c6ecff4651",
+      "state": "completed",
+      "saved": true
+    },
+    {
+      "t": 14567,
+      "method": "readInterface",
+      "phase": "return",
+      "boardId": "be0525c6ecff4651",
+      "ratlines": {
+        "GPIO_A_IN": 0,
+        "GPIO_A_OUT": 0,
+        "GPIO_B_IN": 0,
+        "GPIO_B_OUT": 0,
+        "GND": 0,
+        "REF_P": 0,
+        "REF_N": 0
+      }
+    },
+    {
+      "t": 14568,
+      "method": "bridgeInfo",
+      "phase": "call"
+    },
+    {
+      "t": 14627,
+      "method": "bridgeInfo",
+      "phase": "return"
+    },
+    {
+      "t": 14627,
+      "method": "inspectBoard",
+      "phase": "call",
+      "boardId": "be0525c6ecff4651"
+    },
+    {
+      "t": 14684,
+      "method": "inspectBoard",
+      "phase": "return"
+    },
+    {
+      "t": 14684,
+      "method": "runDrc",
+      "phase": "call",
+      "boardId": "be0525c6ecff4651"
+    },
+    {
+      "t": 15215,
+      "method": "runDrc",
+      "phase": "return",
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0
+    },
+    {
+      "t": 15215,
+      "method": "applyEcoRouteCopy",
+      "phase": "call",
+      "boardId": "9a91c8b6a7c3e60f"
+    },
+    {
+      "t": 15271,
+      "method": "applyEcoRouteCopy",
+      "phase": "return",
+      "copyId": "be0525c6ecff4651",
+      "state": "completed",
+      "saved": true
+    },
+    {
+      "t": 17925,
+      "method": "readInterface",
+      "phase": "return",
+      "boardId": "9a91c8b6a7c3e60f",
+      "ratlines": {
+        "GPIO_A_IN": 1,
+        "GPIO_A_OUT": 2,
+        "GPIO_B_IN": 1,
+        "GPIO_B_OUT": 2,
+        "GND": 0,
+        "REF_P": 0,
+        "REF_N": 0
+      }
+    }
+  ],
+  "totalMs": 17925,
+  "geometryVerified": true,
+  "protectedRecordsVerified": true
+}
