@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { connect, initialize, invokeExternal } from './official-mcp.mjs';
 import { planTrace } from './route-planner.mjs';
+import { scanBoardNetRules } from './foreign-rule-scan.mjs';
 import { readRoutingRevision } from './routing-context.mjs';
 import { boardOutline, insideOutline, edgeObstacles } from './board-outline.mjs';
 
@@ -31,7 +32,6 @@ const unsupported = (reason, detail = {}) => ({ status: 'unsupported', reason, .
 const validBox = b => b && [b.left,b.right,b.bottom,b.top].every(Number.isFinite) && b.left < b.right && b.bottom < b.top;
 const overlaps = (a,b) => a.left <= b.right && a.right >= b.left && a.bottom <= b.top && a.top >= b.bottom;
 const eps = 0.0001;
-
 async function sharedGapLimits(invoke, board, bridge, rules, layer, anchorWidth) {
   const track=rules.track, row=track?.rows?.[0], assignment=rules.assignments?.[0];
   // Four active signal layers, a direct default assignment and only the all-layer
@@ -275,29 +275,11 @@ export async function loadRoutingProblem(options) {
   if (!validBox(area)) return unsupported('window-outside-usable-board');
   // A foreign net can specify a larger clearance even when its copper is just
   // outside the window. Enumerate the board's net names before sizing the ROI.
-  const netNames = new Set(board.nets);
-  const count = board.counts.nets;
-  if (!Number.isSafeInteger(count) || count > 64) return unsupported('net-rule-scan-limit');
-  if (board.netsTruncated) {
-    const page = await call('inspectBoard', { boardId, limit: 100 });
-    if (page.boardId !== boardId || page.netsTruncated) return unsupported('net-rule-scan-limit');
-    for (const name of page.nets) netNames.add(name);
-  }
-  if (netNames.size !== count || !netNames.has(net)) return unsupported('incomplete-net-list');
-  const foreignSpacing = [];
-  for (const name of [...netNames].sort()) {
-    if (name === net) continue;
-    const other = await call('inspectNetRules', { boardId, net: name });
-    const rows = other.spacing?.tables;
-    if (other.boardId !== boardId || other.net !== name || other.unit !== 'mil' ||
-        other.spacing?.state !== 'resolved' || rows?.length !== 1 || other.assignments?.length !== 1 ||
-        other.assignments[0].differences?.length) return unsupported('unresolved-foreign-net-clearance', { objectNet: name });
-    const gaps = ['Track','Via','SMD Pad','TH Pad'].map(kind => rows[0].trackClearances.find(r => r.other === kind)?.clearanceMil);
-    if (!gaps.every(n => Number.isFinite(n) && n >= 0)) return unsupported('unresolved-foreign-net-clearance', { objectNet:name });
-    const gap = Math.max(...gaps);
-    if (gap > settings.clearanceMil) foreignSpacing.push({ net: name, clearanceMil: gap, spacing: other.spacing.source, table: rows[0].tableKey });
-    clearanceMil = Math.max(clearanceMil, gap);
-  }
+  const scanned = await scanBoardNetRules(invoke,board,net,clearanceMil);
+  if (scanned.status) return scanned;
+  const { foreignSpacing, netScan } = scanned;
+  clearanceMil = scanned.clearanceMil;
+  const ruleSources = { ...settings.sources, foreignSpacing, netScan };
   const diagnosis = await call('diagnoseConnection', { boardId, net, layer, widthMil, clearanceMil, limit: 50 });
   let rat = diagnosis.ratline;
   if (diagnosis.status !== 'analyzed' || rat?.net !== net || rat.startId === rat.endId ||
@@ -322,14 +304,14 @@ export async function loadRoutingProblem(options) {
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
   const geometry = compileGeometry(items, rat, outline, layer, roi, net, board,gap);
   if (geometry.status) return { ...geometry, boardId, net, layer, unit:'mil', widthMil, clearanceMil,
-    ruleSources:{...settings.sources,foreignSpacing},
+    ruleSources,
     endpoints:[{id:rat.startId,...rat.start}, {id:rat.endId,...rat.end}] };
   const boundary = edgeObstacles(outline,edgeMil,clearanceMil);
   const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil,
     obstacles: [...geometry.obstacles,...boundary], directOnly:gap, gridMil, maxStates };
   const metadata = { boardId, net, layer, bounds: input.bounds, usableBounds: area, widthMil, clearanceMil, gridMil, maxStates,
     ...(input.copyScope ? { copyScope: input.copyScope } : {}),
-    sourceRevision: state.revision, ruleSources: { ...settings.sources, foreignSpacing }, endpointIds: [rat.startId,rat.endId],
+    sourceRevision: state.revision, ruleSources, endpointIds: [rat.startId,rat.endId],
     obstacleCount: geometry.obstacles.length, connectionMode:gap ? 'trace-end-gap' : 'two-pads',
     widthSelection:gap ? 'matching-existing-traces-within-layer-limits' : 'layer-default',
     boardOutline:{ kind:outline.kind, records:outline.ids.size,
