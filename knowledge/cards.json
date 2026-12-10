@@ -448,5 +448,96 @@
     "evidence": [
       "s3-reference"
     ]
+  },
+  {
+    "id": "mcu.io-pins",
+    "scope": "mcu-2l",
+    "title": "MCU 封装、串阻两侧网与逐焊盘身份",
+    "summary": "A 板实际使用 ATmega328P-AU 的 32 脚 TQFP。串联电阻把八条信号分成十六条独立目标网，需要逐焊盘核对。",
+    "requires": "确认夹具为 mcu-2l，封装为 TQFP32；其他封装重新查引脚表。",
+    "keywords": [
+      "引脚",
+      "GPIO",
+      "串阻",
+      "封装",
+      "ATmega328P",
+      "UART"
+    ],
+    "evidence": [
+      "mcu.io-pins"
+    ]
+  },
+  {
+    "id": "mcu.routing-and-drc",
+    "scope": "mcu-2l",
+    "title": "三组布局候选与保存后的连通、DRC",
+    "summary": "对该自制板比较串阻列位，选定可行候选后，实际飞线由 16 降至 0，DRC 33 降至 0。结果依赖该版的器件位置与保护铜。",
+    "requires": "指定冻结 A 板及报告版本；若问题涉及实板上电或信号完整性，另取相关测量。",
+    "keywords": [
+      "布局",
+      "回验",
+      "飞线",
+      "串阻",
+      "布通",
+      "DRC"
+    ],
+    "evidence": [
+      "mcu.routing-and-drc"
+    ]
+  },
+  {
+    "id": "eco.copy-netlist",
+    "scope": "eco-4l",
+    "title": "四层改位副本的零 DRC 与原理图一致性",
+    "summary": "两种接口改版的铜路均通过重开检查。复制的 PCB 上源工程原有的 Import Changes 提示消失，此现象不能作为原理图与 PCB 一致的判据。",
+    "requires": "限定四器件 ECO 测试版，需区分设计铜证据与源工程原理图关联。",
+    "keywords": [
+      "网表",
+      "原理图",
+      "Import Changes",
+      "DRC",
+      "改版",
+      "保护",
+      "差分"
+    ],
+    "evidence": [
+      "eco.copy-netlist"
+    ]
+  },
+  {
+    "id": "blocked.rectangle-proof",
+    "scope": "blocked-channel",
+    "title": "垂直过孔能否绕开闭合锁铜",
+    "summary": "各可走层都有相同 XY 投影的闭环。内外焊盘要接通必须穿过闭环；垂直过孔不能改变投影位置。反证依赖所有可走层均被覆盖。",
+    "requires": "实际铜层完整、闭环边端点吻合、铜线均锁定、两焊盘整个铜面处于不同侧。",
+    "keywords": [
+      "不可达",
+      "闭环",
+      "绕过",
+      "过孔",
+      "隔断",
+      "证明"
+    ],
+    "evidence": [
+      "blocked.rectangle-proof"
+    ]
+  },
+  {
+    "id": "blocked.baseline",
+    "scope": "blocked-channel",
+    "title": "失败后的原工程恢复证据",
+    "summary": "回到持久化源板后逐项比对几何、目标飞线和 DRC。此例保持一条飞线、八根锁铜和原有违规。",
+    "requires": "评估该夹具的失败处理，核原生数据、范围和工程身份。",
+    "keywords": [
+      "恢复",
+      "基线",
+      "失败",
+      "撤销",
+      "锁铜",
+      "飞线"
+    ],
+    "evidence": [
+      "blocked.baseline"
+    ]
   }
 ]

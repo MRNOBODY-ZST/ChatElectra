@@ -1,6 +1,6 @@
 # ChatElectra 本地 PCB 知识库
 
-这个目录收录 18 张工程知识卡。11 份 ChatElectra 冻结源码或实机记录与一份乐鑫硬件指南，共提供 28 处带行号的证据。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+这个目录收录 23 张工程知识卡。14 份 ChatElectra 冻结源码或实机记录与一份乐鑫硬件指南，共提供 33 处带行号的证据。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
 
 ```powershell
 python knowledge/kb.py scopes
@@ -51,8 +51,10 @@ python -m unittest discover -s knowledge
 
 增加条目时，在 [证据清单](evidence.json) 登记来源修订、版权归属、定位与少量必要原文；在 [知识卡](cards.json) 说明适用范围、限制和引用 ID。新增设备范围须在 `SCOPES` 注册，并为该范围添加正例及型号不匹配反例。第一条核验命令检查本地固定修订及工作树漂移，列出受影响卡片。第二条命令还会访问清单中固定修订的乐鑫源码，核对全文哈希与每段引文。浅克隆没有历史对象时，以工作树文件与固定哈希核对。
 
-当前的 [开发问题集](queries.json) 含 18 个正例与 3 个无证据问题，每道正例指定一张应召回的卡。相同输入下，BM25 的前 1/前 5 命中为 14/18、17/18；向量路为 15/18、18/18；融合为 14/18、18/18。三路均正确返回 3 个空结果。词形改动来自这些问题中英文 timeout/retrying 的漏检；独立留出板与真实新问法还需另测。评测脚本打印该机的内存索引热查询 p95，不含进程启动、首次建库、模型或 EDA 耗时。
+当前的 [开发问题集](queries.json) 含 23 个正例与 4 个无证据问题，每道正例指定一张应召回的卡。相同输入下，BM25 的前 1/前 5 命中为 19/23、22/23；向量路为 20/23、23/23；融合为 19/23、23/23。三路均正确返回 4 个空结果。词形改动来自这些问题中英文 timeout/retrying 的漏检；独立留出板与真实新问法还需另测。评测脚本打印该机的内存索引热查询 p95，不含进程启动、首次建库、模型或 EDA 耗时。
 
 ### 厂商资料归属
 
 ESP32-S3 原生 USB 三张卡摘引并改写了 Espressif Systems 的《ESP Hardware Design Guidelines》。英文引文保留原文，中文摘要缩小适用对象，并增加工程核查所需字段。上述引用和三张改编卡依 CC BY-SA 4.0 提供。[固定版本原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L392-L405) · [源项目许可说明](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/README.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+案例 A、四器件 ECO、案例 C 的新记录分别使用 `mcu-2l`、`eco-4l` 和 `blocked-channel` 作用域。例如运行 `python knowledge/kb.py search "垂直过孔能绕过两层闭环吗" --scope blocked-channel --limit 1`。

@@ -110,6 +110,33 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "英文引文保持原文。适用范围收窄至 ESP32-S3 原生 USB，并增加中文摘要及本地核查前提。"
+    },
+    "case-mcu-2l": {
+      "title": "mcu-2l 冻结案例记录",
+      "publisher": "ChatElectra",
+      "revision": "bab45100a9511ef96ffece103b952487b4b12f74",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/bab45100a9511ef96ffece103b952487b4b12f74/tests/cases/mcu-2l/README.md",
+      "sha256": "3889c2b5f7cb24128bc789eae3f37af2dcc484f89b2e5fb6e2885e957d3a5e34",
+      "retrieved": "2026-12-10",
+      "path": "tests/cases/mcu-2l/README.md"
+    },
+    "case-eco-4l": {
+      "title": "eco-4l 冻结案例记录",
+      "publisher": "ChatElectra",
+      "revision": "2e4ee0375e56406150a23886d2ab8e1a12e0658a",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/2e4ee0375e56406150a23886d2ab8e1a12e0658a/tests/cases/eco-4l/README.md",
+      "sha256": "9cbb5ae9eb70d364be16ca6e3f7313b7514e969d99e5aaf27f2194e7a67d2e0a",
+      "retrieved": "2026-12-10",
+      "path": "tests/cases/eco-4l/README.md"
+    },
+    "case-blocked-channel": {
+      "title": "blocked-channel 冻结案例记录",
+      "publisher": "ChatElectra",
+      "revision": "7aef0328dc32ad337f38fc1b880dd2408aac6f84",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7aef0328dc32ad337f38fc1b880dd2408aac6f84/tests/cases/blocked-channel/README.md",
+      "sha256": "92ed67e0e66100bad8280e793af3b836ee3fe238e2e0dc9018fb579f5ceb4d69",
+      "retrieved": "2026-12-10",
+      "path": "tests/cases/blocked-channel/README.md"
     }
   },
   "passages": {
@@ -336,6 +363,46 @@
         404
       ],
       "excerpt": "    - Ensure there is a continuous reference layer (a ground layer is recommended) beneath the USB traces."
+    },
+    "mcu.io-pins": {
+      "source": "case-mcu-2l",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt": "MCU 采用芯片资料图 1-1 的 **32 TQFP Top View**。数据手册镜像文件的 SHA-256 为 `29fd4feb39bbbb559e38affe8174f99e9c0827cb2b2b002a5975065301f65d0d`。引脚映射保存在输入的 `channels`、`mcuSupportPins` 与 `intentionallyUnusedPins`。8 个信号各分为 MCU 至串阻、串阻至接口两条目标网，共 16 条。编译输入时由 EDA 在自己的系统库按 MPN 和 LCSC 编码双重比对，实例化后逐位号、逐焊盘读取。仓库记录型号、输入规格和自己的构建程序，运行时使用该用户有权访问的库。[Microchip 产品页](https://www.microchip.com/en-us/product/ATmega328P) · [Atmel 原厂数据手册镜像，第 2 页图 1-1](https://cdn-shop.adafruit.com/datasheets/ATMEGA328P.pdf#page=2)"
+    },
+    "mcu.routing-and-drc": {
+      "source": "case-mcu-2l",
+      "lines": [
+        29,
+        29
+      ],
+      "excerpt": "2026-12-10 在 LCEDA Pro 4.1.128 实机运行时，固定串阻列的横向偏移 0、+45、−45 mil 分别出现 1、2、0 项布局阶段的间距冲突。最终移动并旋转 8 个串阻。重开后的两层 PCB 飞线 16 → 0，全板详细 DRC 33 → 0。独立读取 16 个目标网的实际焊盘、同层铜线宽和跨层过孔，按铜表面接触建图，每个网两端与该网所有铜均在同一连通分量。目标铜共 47 段，6234.48 mil，新增过孔为 0。非目标铜、孔位、固定器件及源板核验通过。[实机报告](run.json) · [布局前](before.png) · [保存重开后](after.png)"
+    },
+    "eco.copy-netlist": {
+      "source": "case-eco-4l",
+      "lines": [
+        26,
+        26
+      ],
+      "excerpt": "这个案例以可移动组件的实测焊盘中心为输入，在固定连接器与串阻间设置两个平行 45° 折点。候选为此接口拓扑编写。两种变体各实际替换 4 条旧线、创建 8 段铜；重开后四个普通网均形成连接本网络两焊盘的单一连续链，7 网零飞线，完整宿主 DRC 通过、0 项违规。原板的 `Import Changes` 提示在复制的 PCB 上消失，项目里仍没有配套原理图，独立网表一致性待验。[两次换线与全板回验](eco-run.json)"
+    },
+    "blocked.rectangle-proof": {
+      "source": "case-blocked-channel",
+      "lines": [
+        19,
+        19
+      ],
+      "excerpt": "每个可用铜层上都必须有相同投影的四条完整矩形边。证明器独立核对层、锁定属性、异网身份、端点闭合，以及每个圆形焊盘的整个铜面处于内侧或外侧。任何连接这两个焊盘的连续路径在 XY 投影上都必须经过矩形边界。垂直过孔保持 XY 坐标，因此换层也会在某一铜层碰到 GUARD。这个证据在格点分辨率改变时仍然成立。只要出现开口、铜环错位、未覆盖的层或端点边界不明，证明器返回 `unknown`。格点搜索的状态另列在报告的 `search` 字段。"
+    },
+    "blocked.baseline": {
+      "source": "case-blocked-channel",
+      "lines": [
+        21,
+        21
+      ],
+      "excerpt": "两层共 8 根锁线，0 段新增目标铜，目标网保留 1 根飞线，初始的未连接 DRC 项逐条匹配。报告包含两次读回的设计摘要、两个焊盘 ID 和每层四个隔断对象 ID。[实机验收记录](../../../docs/evidence/blocked-channel.json)"
     }
   }
 }

@@ -16,6 +16,9 @@ import unicodedata
 DATA_DIR = Path(__file__).resolve().parent
 FORMAT = "chatelectra-kb-2"
 SCOPES = {
+    "mcu-2l": "25 器件 ATmega328P-AU 两层测试采集板的冻结输入与实机结果。",
+    "eco-4l": "四器件四层接口 ECO 夹具；核对已保存副本的铜与原理图关联。",
+    "blocked-channel": "双层闭合铜环与垂直过孔的隔断反证、源工程恢复。",
     "lceda-pro": "ChatElectra PCB 工作流，已测宿主 4.1.128。具体数值从目标板读取。",
     "locked-guard": "仅限 locked-guard rev1 自制样板，LCEDA Pro 4.1.128 的实机记录。",
     "esp32s3-native-usb": "仅限已核实端点为 ESP32-S3 原生 USB 的差分对。单独的 USB 转串口桥需要该收发器的资料。",

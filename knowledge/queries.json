@@ -90,6 +90,36 @@
     "expected": "esp32s3.usb-reference"
   },
   {
+    "query": "AVR 串阻的两侧各归哪个网、对应什么引脚？",
+    "scope": "mcu-2l",
+    "expected": "mcu.io-pins"
+  },
+  {
+    "query": "这块板调整布局后重开，飞线和 DRC 各有多少？",
+    "scope": "mcu-2l",
+    "expected": "mcu.routing-and-drc"
+  },
+  {
+    "query": "接口改版副本的 Import Changes 提示消失能说明网表一致吗？",
+    "scope": "eco-4l",
+    "expected": "eco.copy-netlist"
+  },
+  {
+    "query": "通孔换层以后能逃出锁线围成的闭环吗？",
+    "scope": "blocked-channel",
+    "expected": "blocked.rectangle-proof"
+  },
+  {
+    "query": "没有布通后恢复源工程时拿什么与基线比对？",
+    "scope": "blocked-channel",
+    "expected": "blocked.baseline"
+  },
+  {
+    "query": "ATmega328P-AU 两层测试采集板重开后几条飞线？",
+    "scope": "unknown-avr-board",
+    "expected": null
+  },
+  {
     "query": "CP2102N 的 USB 差分线宽配多少？",
     "scope": "cp2102n-usb",
     "expected": null
