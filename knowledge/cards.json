@@ -1230,7 +1230,7 @@
     "id": "keygle.unplotted-gap",
     "scope": "key-gle",
     "title": "尚未落铜时，Key-Gle 源板如何预览两根锚线之间拟布直线的净空",
-    "summary": "冻结的遮盖源板仍有飞线 rate276e271。将 5 mil 圆头候选从 e276 接到 e271，两条原有锚线在当前底层全对象 Gerber 唯一匹配。底层 GND 与 VUSB 的现状铺铜并集距取整候选 202519 至 202539 nm。读取后再次打开源 PCB，659 项记录、14 项 DRC 与该飞线保持一致。",
+    "summary": "冻结的遮盖源板仍有飞线 rate276e271。将 5 mil 圆头候选从 e276 接到 e271，两条原有锚线在当前底层全对象 Gerber 唯一匹配。底层 GND 与 VUSB 的现状铺铜并集距取整候选 202519 至 202539 nm。读取后再次打开源 PCB，659 项记录、14 项 DRC 与该飞线保持一致。 按原生 mil 端点和线宽计入配准误差后，保守区间为 202518–202540 nm，较六项共同标称矩阵门限约 199999.6 nm 的最小余量为 2518.4 nm。",
     "requires": "适用固定遮盖源板 b1a12ccb16cd4299832d2f7785461795、文中设计签名与两个锚点。结果仅对应当前制造图和未落铜候选，重新铺铜与整板路由需另外验证。",
     "keywords": [
       "未落铜",
@@ -1242,11 +1242,43 @@
       "e276",
       "e271",
       "rate276e271",
-      "preview_gap_pour_clearance"
+      "preview_gap_pour_clearance",
+      "原生候选",
+      "未布线间距余量",
+      "2518.4 nm",
+      "meets-nominal-matrix"
     ],
     "evidence": [
       "keygle.gap-source-study",
-      "keygle.gap-source-measurement"
+      "keygle.gap-source-measurement",
+      "keygle.gap-native-matrix"
+    ]
+  },
+  {
+    "id": "holdout.tinyfpga-led-gap",
+    "scope": "holdout-v2",
+    "title": "TinyFPGA-BX 的 70 网如何通过规则扫描，LED 缺线修复为何仍未通过导入保真验收",
+    "summary": "按两页读取 70 网并检查 69 个异网。J5 的 ie20ie35 是 B.CrtYd，无网的 75 层封装占位线。候选 LED 与相邻同网线 ie1064 的圆头铜边距为 4.323669661 mil，工程标称 3.937007874 mil。后续单次 R1 在 28.786 秒内完成 PCB 副本补线，重开飞线 1→0，保存的 3.937 mil 顶层直线匹配遮盖段，DRC 21→18，新增 0。",
+    "requires": "固定 TinyFPGA-BX 顶层 LED 遮盖包、文中列出的导入研究阶段与 0.6.0 桥接。此处 PCB-only 副本不能核实整板原理图配对，原网名大小写差异、叠层和局部规则使 nativeFidelity=false，严格验收仍为 failed。其他板须重新核验自定义层名、规则与几何。",
+    "keywords": [
+      "TinyFPGA-BX",
+      "LED",
+      "net-rule-scan-limit",
+      "70网",
+      "J5",
+      "ie1064",
+      "ie20ie35",
+      "B.CrtYd",
+      "4.323669661 mil",
+      "端点包围盒",
+      "导入保真",
+      "圆头线"
+    ],
+    "evidence": [
+      "tinyfpga.led-scan",
+      "tinyfpga.led-courtyard",
+      "tinyfpga.led-clearance",
+      "tinyfpga.led-reopen"
     ]
   }
 ]

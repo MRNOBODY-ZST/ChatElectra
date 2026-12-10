@@ -353,5 +353,20 @@
     "scope": "key-gle",
     "query": "还没落铜的源板上，e276 到 e271 拟布直线怎么预览？",
     "expected": "keygle.unplotted-gap"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA-BX 的 LED 邻线实际净距多少，补线后严格验收过了没？",
+    "expected": "holdout.tinyfpga-led-gap"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "70 网板上 J5 的 B.CrtYd 为何能从布线障碍中移除？",
+    "expected": "holdout.tinyfpga-led-gap"
+  },
+  {
+    "scope": "key-gle",
+    "query": "KEY1 落铜前，原生候选减去两种标称矩阵门限还剩多少余量？",
+    "expected": "keygle.unplotted-gap"
   }
 ]
