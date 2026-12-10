@@ -50,6 +50,18 @@ node extension/scripts/mcu-2l-pair.mjs --out ./mcu-layout-pair
 
 命令分别保存重开的 25 件零违规板、16 个目标网的铜连通图、保护记录校验、装配与制造复核、同视窗 PNG。只有两种位姿都通过、源板 ID 和规范化设计哈希一致、截图尺寸一致且内容不同时，输出根目录才会出现 `pair.json`。原生工程位于 `project/`，`reference/` 和 `alternate/` 各自保留完整报告与制造文件。评阅前由组织者另行对图片盲码。
 
+本次配对从源板 `d711c2fb90fe279d` 出发。重开后两份布局均有 43 段目标铜、零新增过孔、16 条目标网铜连通、全板零飞线与零 DRC。按每段中心线的欧氏长度求和，−45 mil 的结果为 6074.26 mil，−80 mil 的结果为 6045.77 mil，相差 28.49 mil。两份结果的源板截图哈希相同，装配核对均覆盖全部 25 个器件及 4 个非金属化安装孔。这次只比较此板的两个固定列位，未测信号质量或实际板卡。[配对数据](layout-pair/pair.json) · [−45 mil 完整报告](layout-pair/reference/report.json) · [−80 mil 完整报告](layout-pair/alternate/report.json)
+
+| 源板 | −45 mil 列位 | −80 mil 列位 |
+| --- | --- | --- |
+| [原始画布](layout-pair/source.png) | [重开后的画布](layout-pair/reference/after.png) | [重开后的画布](layout-pair/alternate/after.png) |
+
+三图均为宿主实际返回的 737 × 608 PNG，使用相同的整板观察范围。另将原生工程复制到临时目录，用独立会话核对源板及两份终板的位姿、铜、飞线和 DRC；请求三份 1800 × 1600 制造图时，本机 4.1.128 会话未提供类型声明中标为 alpha 的 `getPngFile`，报告逐板记录了 `unsupported`。可以用下列命令在其他版本复测。[独立重开与制造图能力记录](layout-pair/review-images.json)
+
+```powershell
+node extension/scripts/mcu-2l-review-images.mjs --from ./mcu-layout-pair --out ./mcu-review-images
+```
+
 ### G5 进度与预算
 
 运行 `python companion/chatelectra.py run mcu-2l --model` 时，验收程序在本次运行目录的 `output/progress.jsonl` 逐阶段落盘，也写入 stderr 日志。宿主就绪、首次确认板身份和统计数、源板检查、模型决策、每个布局副本的 DRC、路由和重开回验均带单调时钟时间。原生路由轮询预算 120 秒，到期若仍在求解会请求取消并保留回执。

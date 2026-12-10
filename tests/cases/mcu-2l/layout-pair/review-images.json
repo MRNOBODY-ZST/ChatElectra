@@ -1,0 +1,513 @@
+{
+  "fixture": "mcu-2l",
+  "method": "eda.pcb_ManufactureData.getPngFile",
+  "request": {
+    "fileName": "board",
+    "width": 1800,
+    "height": 1600
+  },
+  "sourceBoardId": "d711c2fb90fe279d",
+  "status": "failed",
+  "boards": [
+    {
+      "name": "source",
+      "boardId": "d711c2fb90fe279d",
+      "parts": 25,
+      "ratlines": 16,
+      "violations": 33,
+      "sourceDesignHash": "1e63e221d54cd5fc4234748b6aa094cbb304e4b7b1646b58992bf49c519d0de8",
+      "image": {
+        "status": "unsupported",
+        "reason": "getPngFile is unavailable"
+      }
+    },
+    {
+      "name": "reference",
+      "boardId": "eb61fbd5a634b875",
+      "parts": 25,
+      "ratlines": 0,
+      "violations": 0,
+      "offsetMil": -45,
+      "protectedHash": "d84e22d90a329126c88125284196be7a7d12fbfb935beb8b21d28168f0be11c0",
+      "targetCopper": [
+        {
+          "net": "UART_TX_MCU",
+          "endpoints": [
+            "R1.1",
+            "U1.31"
+          ],
+          "segments": 8,
+          "vias": 0,
+          "lengthMil": 1264.6874329380576
+        },
+        {
+          "net": "UART_TX_IO",
+          "endpoints": [
+            "J1.1",
+            "R1.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 256.05003669729854
+        },
+        {
+          "net": "UART_RX_MCU",
+          "endpoints": [
+            "R2.1",
+            "U1.30"
+          ],
+          "segments": 3,
+          "vias": 0,
+          "lengthMil": 275.4040321160859
+        },
+        {
+          "net": "UART_RX_IO",
+          "endpoints": [
+            "J2.1",
+            "R2.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 256.0499659866557
+        },
+        {
+          "net": "SENSE3_MCU",
+          "endpoints": [
+            "R3.1",
+            "U1.26"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 262.35624632269725
+        },
+        {
+          "net": "SENSE3_IO",
+          "endpoints": [
+            "J3.1",
+            "R3.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 256.05003669729854
+        },
+        {
+          "net": "SENSE2_MCU",
+          "endpoints": [
+            "R4.1",
+            "U1.25"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 436.20440804549963
+        },
+        {
+          "net": "SENSE2_IO",
+          "endpoints": [
+            "J4.1",
+            "R4.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 256.04996598665565
+        },
+        {
+          "net": "GPIO_D5_MCU",
+          "endpoints": [
+            "R5.1",
+            "U1.9"
+          ],
+          "segments": 3,
+          "vias": 0,
+          "lengthMil": 424.48300325896605
+        },
+        {
+          "net": "GPIO_D5_IO",
+          "endpoints": [
+            "J5.1",
+            "R5.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 346.04976598665564
+        },
+        {
+          "net": "GPIO_D6_MCU",
+          "endpoints": [
+            "R6.1",
+            "U1.10"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 172.35644632269722
+        },
+        {
+          "net": "GPIO_D6_IO",
+          "endpoints": [
+            "J6.1",
+            "R6.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 346.0496952759421
+        },
+        {
+          "net": "GPIO_D7_MCU",
+          "endpoints": [
+            "R7.1",
+            "U1.11"
+          ],
+          "segments": 3,
+          "vias": 0,
+          "lengthMil": 281.9634032589661
+        },
+        {
+          "net": "GPIO_D7_IO",
+          "endpoints": [
+            "J7.1",
+            "R7.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 346.04976598665564
+        },
+        {
+          "net": "GPIO_B0_MCU",
+          "endpoints": [
+            "R8.1",
+            "U1.12"
+          ],
+          "segments": 4,
+          "vias": 0,
+          "lengthMil": 548.4107349985193
+        },
+        {
+          "net": "GPIO_B0_IO",
+          "endpoints": [
+            "J8.1",
+            "R8.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 346.04969527594204
+        }
+      ],
+      "placements": [
+        {
+          "ref": "R1",
+          "at": [
+            465,
+            350,
+            180
+          ]
+        },
+        {
+          "ref": "R2",
+          "at": [
+            465,
+            650,
+            180
+          ]
+        },
+        {
+          "ref": "R3",
+          "at": [
+            465,
+            950,
+            180
+          ]
+        },
+        {
+          "ref": "R4",
+          "at": [
+            465,
+            1250,
+            180
+          ]
+        },
+        {
+          "ref": "R5",
+          "at": [
+            1245,
+            350,
+            0
+          ]
+        },
+        {
+          "ref": "R6",
+          "at": [
+            1245,
+            650,
+            0
+          ]
+        },
+        {
+          "ref": "R7",
+          "at": [
+            1245,
+            950,
+            0
+          ]
+        },
+        {
+          "ref": "R8",
+          "at": [
+            1245,
+            1250,
+            0
+          ]
+        }
+      ],
+      "image": {
+        "status": "unsupported",
+        "reason": "getPngFile is unavailable"
+      }
+    },
+    {
+      "name": "alternate",
+      "boardId": "ed709955650a8782",
+      "parts": 25,
+      "ratlines": 0,
+      "violations": 0,
+      "offsetMil": -80,
+      "protectedHash": "d2d1f925db3df1cd07c0905249cbcb0c8e93fd1120fba37bebae29aa1df65f9c",
+      "targetCopper": [
+        {
+          "net": "UART_TX_MCU",
+          "endpoints": [
+            "R1.1",
+            "U1.31"
+          ],
+          "segments": 8,
+          "vias": 0,
+          "lengthMil": 1232.2532775348636
+        },
+        {
+          "net": "UART_TX_IO",
+          "endpoints": [
+            "J1.1",
+            "R1.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 221.0501366972985
+        },
+        {
+          "net": "UART_RX_MCU",
+          "endpoints": [
+            "R2.1",
+            "U1.30"
+          ],
+          "segments": 3,
+          "vias": 0,
+          "lengthMil": 310.4039321160859
+        },
+        {
+          "net": "UART_RX_IO",
+          "endpoints": [
+            "J2.1",
+            "R2.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 221.05006598665568
+        },
+        {
+          "net": "SENSE3_MCU",
+          "endpoints": [
+            "R3.1",
+            "U1.26"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 297.35614632269727
+        },
+        {
+          "net": "SENSE3_IO",
+          "endpoints": [
+            "J3.1",
+            "R3.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 221.0501366972985
+        },
+        {
+          "net": "SENSE2_MCU",
+          "endpoints": [
+            "R4.1",
+            "U1.25"
+          ],
+          "segments": 3,
+          "vias": 0,
+          "lengthMil": 474.19767674177325
+        },
+        {
+          "net": "SENSE2_IO",
+          "endpoints": [
+            "J4.1",
+            "R4.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 221.05006598665562
+        },
+        {
+          "net": "GPIO_D5_MCU",
+          "endpoints": [
+            "R5.1",
+            "U1.9"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 384.42776630224586
+        },
+        {
+          "net": "GPIO_D5_IO",
+          "endpoints": [
+            "J5.1",
+            "R5.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 381.04966598665567
+        },
+        {
+          "net": "GPIO_D6_MCU",
+          "endpoints": [
+            "R6.1",
+            "U1.10"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 137.3565463226972
+        },
+        {
+          "net": "GPIO_D6_IO",
+          "endpoints": [
+            "J6.1",
+            "R6.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 381.0495952759421
+        },
+        {
+          "net": "GPIO_D7_MCU",
+          "endpoints": [
+            "R7.1",
+            "U1.11"
+          ],
+          "segments": 3,
+          "vias": 0,
+          "lengthMil": 267.465969997264
+        },
+        {
+          "net": "GPIO_D7_IO",
+          "endpoints": [
+            "J7.1",
+            "R7.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 381.04966598665567
+        },
+        {
+          "net": "GPIO_B0_MCU",
+          "endpoints": [
+            "R8.1",
+            "U1.12"
+          ],
+          "segments": 4,
+          "vias": 0,
+          "lengthMil": 533.9133017368172
+        },
+        {
+          "net": "GPIO_B0_IO",
+          "endpoints": [
+            "J8.1",
+            "R8.2"
+          ],
+          "segments": 2,
+          "vias": 0,
+          "lengthMil": 381.04959527594207
+        }
+      ],
+      "placements": [
+        {
+          "ref": "R1",
+          "at": [
+            430,
+            350,
+            180
+          ]
+        },
+        {
+          "ref": "R2",
+          "at": [
+            430,
+            650,
+            180
+          ]
+        },
+        {
+          "ref": "R3",
+          "at": [
+            430,
+            950,
+            180
+          ]
+        },
+        {
+          "ref": "R4",
+          "at": [
+            430,
+            1250,
+            180
+          ]
+        },
+        {
+          "ref": "R5",
+          "at": [
+            1210,
+            350,
+            0
+          ]
+        },
+        {
+          "ref": "R6",
+          "at": [
+            1210,
+            650,
+            0
+          ]
+        },
+        {
+          "ref": "R7",
+          "at": [
+            1210,
+            950,
+            0
+          ]
+        },
+        {
+          "ref": "R8",
+          "at": [
+            1210,
+            1250,
+            0
+          ]
+        }
+      ],
+      "image": {
+        "status": "unsupported",
+        "reason": "getPngFile is unavailable"
+      }
+    }
+  ],
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "reason": "one or more getPngFile exports failed; see the per-board capability results"
+}

@@ -1,0 +1,264 @@
+{
+  "fixture": "mcu-2l",
+  "sourceBoardId": "d711c2fb90fe279d",
+  "viewportMil": {
+    "left": 0,
+    "bottom": 0,
+    "right": 1800,
+    "top": 1600
+  },
+  "candidates": [
+    {
+      "name": "reference",
+      "offsetMil": -45,
+      "sourceDesignHash": "1e63e221d54cd5fc4234748b6aa094cbb304e4b7b1646b58992bf49c519d0de8",
+      "boardId": "eb61fbd5a634b875",
+      "moved": [
+        {
+          "ref": "R1",
+          "from": [
+            510,
+            405,
+            90
+          ],
+          "to": [
+            465,
+            350,
+            180
+          ]
+        },
+        {
+          "ref": "R2",
+          "from": [
+            510,
+            705,
+            90
+          ],
+          "to": [
+            465,
+            650,
+            180
+          ]
+        },
+        {
+          "ref": "R3",
+          "from": [
+            510,
+            1005,
+            90
+          ],
+          "to": [
+            465,
+            950,
+            180
+          ]
+        },
+        {
+          "ref": "R4",
+          "from": [
+            510,
+            1305,
+            90
+          ],
+          "to": [
+            465,
+            1250,
+            180
+          ]
+        },
+        {
+          "ref": "R5",
+          "from": [
+            1290,
+            405,
+            90
+          ],
+          "to": [
+            1245,
+            350,
+            0
+          ]
+        },
+        {
+          "ref": "R6",
+          "from": [
+            1290,
+            705,
+            90
+          ],
+          "to": [
+            1245,
+            650,
+            0
+          ]
+        },
+        {
+          "ref": "R7",
+          "from": [
+            1290,
+            1005,
+            90
+          ],
+          "to": [
+            1245,
+            950,
+            0
+          ]
+        },
+        {
+          "ref": "R8",
+          "from": [
+            1290,
+            1305,
+            90
+          ],
+          "to": [
+            1245,
+            1250,
+            0
+          ]
+        }
+      ],
+      "verifiedParts": 25,
+      "connectedTargets": 16,
+      "ratlines": 0,
+      "violations": 0,
+      "segments": 43,
+      "vias": 0,
+      "lengthMil": 6074.264635154592,
+      "image": {
+        "file": "reference/after.png",
+        "width": 737,
+        "height": 608,
+        "sha256": "bab51e7ba41fac3f2ed7ebca363f8a3970035f4d1a5aee8740da6527210fecf6"
+      },
+      "report": "reference/report.json"
+    },
+    {
+      "name": "alternate",
+      "offsetMil": -80,
+      "sourceDesignHash": "1e63e221d54cd5fc4234748b6aa094cbb304e4b7b1646b58992bf49c519d0de8",
+      "boardId": "ed709955650a8782",
+      "moved": [
+        {
+          "ref": "R1",
+          "from": [
+            510,
+            405,
+            90
+          ],
+          "to": [
+            430,
+            350,
+            180
+          ]
+        },
+        {
+          "ref": "R2",
+          "from": [
+            510,
+            705,
+            90
+          ],
+          "to": [
+            430,
+            650,
+            180
+          ]
+        },
+        {
+          "ref": "R3",
+          "from": [
+            510,
+            1005,
+            90
+          ],
+          "to": [
+            430,
+            950,
+            180
+          ]
+        },
+        {
+          "ref": "R4",
+          "from": [
+            510,
+            1305,
+            90
+          ],
+          "to": [
+            430,
+            1250,
+            180
+          ]
+        },
+        {
+          "ref": "R5",
+          "from": [
+            1290,
+            405,
+            90
+          ],
+          "to": [
+            1210,
+            350,
+            0
+          ]
+        },
+        {
+          "ref": "R6",
+          "from": [
+            1290,
+            705,
+            90
+          ],
+          "to": [
+            1210,
+            650,
+            0
+          ]
+        },
+        {
+          "ref": "R7",
+          "from": [
+            1290,
+            1005,
+            90
+          ],
+          "to": [
+            1210,
+            950,
+            0
+          ]
+        },
+        {
+          "ref": "R8",
+          "from": [
+            1290,
+            1305,
+            90
+          ],
+          "to": [
+            1210,
+            1250,
+            0
+          ]
+        }
+      ],
+      "verifiedParts": 25,
+      "connectedTargets": 16,
+      "ratlines": 0,
+      "violations": 0,
+      "segments": 43,
+      "vias": 0,
+      "lengthMil": 6045.773544967548,
+      "image": {
+        "file": "alternate/after.png",
+        "width": 737,
+        "height": 608,
+        "sha256": "a664276ef5bb3c939bd4bab879293bbd4c2aad672a4b3ca04e54c97c332e96d8"
+      },
+      "report": "alternate/report.json"
+    }
+  ]
+}
