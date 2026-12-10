@@ -1,0 +1,131 @@
+"""Exercise native Board ownership and DRC comparisons independently of any EDA process."""
+from copy import deepcopy
+import json
+import subprocess
+import sys
+import unittest
+
+from schematic_pair_review import CASE, review, review_links
+
+
+def host(pcb, schematic, sheet):
+    parent = "My Board"
+    return {"boardId": pcb, "projectLinks": {"pcb": pcb, "project": "project", "parentBoardName": parent,
+            "boards": [{"name": parent, "project": "project", "pcb": pcb, "schematic": schematic}],
+            "schematics": [{"uuid": schematic, "project": "project", "parentBoardName": parent,
+                            "pages": [{"uuid": sheet, "parentSchematicUuid": schematic}]}]}, "drc": []}
+
+
+def fixture():
+    preflight = {"project": {"pcbUuid": "src", "schematicUuid": "sch", "sheetUuid": "page"},
+                 "source": {"files": [{"path": "test.epro", "sha256": "a" * 64}]}}
+    masked = host("src", "sch", "page")
+    masked["board"] = {"projectId": "project"}
+    copy = host("copy", "other", "other-page")
+    original = {"sourceSha256": "a" * 64, "host": deepcopy(masked)}
+    report = {"sourceSha256": original["sourceSha256"], "maskedHost": masked,
+              "attempt": {"write": {"sourceBoardId": "src", "copyId": "copy", "saved": True}},
+              "verification": {"boardId": "copy", "sourceHost": deepcopy(masked), "copyHost": copy}}
+    return report, original, preflight
+
+
+class SchematicPairReview(unittest.TestCase):
+    def test_generic_project_without_archive_still_requires_mutual_ownership(self):
+        snapshot = host("pcb-124", "sch-7", "drawing-3")
+        paired = review_links(snapshot, "pcb-124", "project")
+        self.assertEqual((paired["status"], paired["schematic"], paired["pages"]), ("paired", "sch-7", ["drawing-3"]))
+        snapshot["projectLinks"]["schematics"][0]["pages"][0]["parentSchematicUuid"] = "other"
+        self.assertEqual(review_links(snapshot, "pcb-124", "project", None)["status"], "unknown")
+
+    def test_confirmed_different_schematic_is_unverified_even_with_no_drc(self):
+        result = review(*fixture())
+        self.assertEqual(result["sourcePairingComparison"], "unchanged")
+        pairs = result["pairing"]
+        self.assertEqual(pairs["masked"]["status"], "paired-frozen")
+        self.assertEqual(pairs["reopenedSource"]["pages"], ["page"])
+        self.assertEqual(pairs["reopenedCopy"]["status"], "paired-other-unverified")
+        self.assertEqual(result["netlistConsistency"], "unverified")
+
+    def test_null_parent_must_also_have_no_reverse_owner_for_detached(self):
+        data = fixture()
+        links = data[0]["verification"]["copyHost"]["projectLinks"]
+        links["parentBoardName"] = None
+        self.assertEqual(review(*data)["pairing"]["reopenedCopy"]["status"], "unknown")
+        for field in ("boards", "schematics"):
+            links[field] = data[0]["maskedHost"]["projectLinks"][field]
+        self.assertEqual(review(*data)["pairing"]["reopenedCopy"]["status"], "detached")
+        del links["parentBoardName"]
+        self.assertEqual(review(*data)["pairing"]["reopenedCopy"]["status"], "unknown")
+
+    def test_missing_page_ambiguous_membership_or_mismatched_reverse_links_remain_unknown(self):
+        for mode in ("other-project", "missing-member", "duplicate-board", "wrong-pcb", "wrong-sch-parent",
+                     "missing-frozen-page", "wrong-page-parent", "duplicate-page", "shared-page"):
+            with self.subTest(mode=mode):
+                data = fixture()
+                links = data[0]["verification"]["sourceHost"]["projectLinks"]
+                sch = links["schematics"][0]
+                if mode == "other-project":
+                    links["project"] = "other"
+                elif mode == "missing-member":
+                    links["boards"] = []
+                elif mode == "duplicate-board":
+                    links["boards"].append(deepcopy(links["boards"][0]))
+                elif mode == "wrong-pcb":
+                    links["pcb"] = "other"
+                elif mode == "wrong-sch-parent":
+                    sch["parentBoardName"] = "another"
+                elif mode == "missing-frozen-page":
+                    sch["pages"][0]["uuid"] = "another"
+                elif mode == "wrong-page-parent":
+                    sch["pages"][0]["parentSchematicUuid"] = "other"
+                elif mode == "duplicate-page":
+                    sch["pages"] *= 2
+                else:
+                    links["schematics"].append({**sch, "uuid": "other"})
+                result = review(*data)
+                self.assertEqual(result["pairing"]["reopenedSource"]["status"], "unknown")
+                self.assertEqual(result["sourcePairingComparison"], "unknown")
+
+    def test_source_is_changed_if_it_has_lost_its_binding_after_reopen(self):
+        data = fixture()
+        reopened = data[0]["verification"]["sourceHost"]["projectLinks"]
+        reopened.update(parentBoardName=None, boards=[])
+        reopened["schematics"][0]["parentBoardName"] = None
+        self.assertEqual(review(*data)["sourcePairingComparison"], "changed")
+
+    def test_copy_must_belong_to_its_saved_trial(self):
+        for change in ({"saved": False}, {"copyId": "src"}, {"sourceBoardId": "outside"}):
+            with self.subTest(change=change):
+                data = fixture()
+                data[0]["attempt"]["write"].update(change)
+                result = review(*data)
+                self.assertEqual(result["pairing"]["reopenedCopy"]["status"], "unknown")
+                self.assertEqual(result["drc"]["changes"]["reopenedSourceToReopenedCopy"]["status"], "unknown")
+
+    def test_counts_and_differences_use_full_drc_rows_and_multiplicity(self):
+        data = fixture()
+        source = data[0]["verification"]["sourceHost"]
+        target = data[0]["verification"]["copyHost"]
+        row = {"kind": "Netlist Error", "rule": "Import Changes", "objects": [["pin", "J1"]]}
+        source["drc"] = [row, row]
+        target["drc"] = [{**row, "objects": [["pin", "J2"]]}]
+        changes = review(*data)["drc"]["changes"]["reopenedSourceToReopenedCopy"]
+        self.assertEqual(changes["importChanges"], {"before": 2, "after": 1})
+        self.assertEqual(changes["removed"], [{"count": 2, "record": row}])
+        self.assertEqual(changes["added"], [{"count": 1, "record": target["drc"][0]}])
+        del target["drc"]
+        self.assertEqual(review(*data)["drc"]["stages"]["reopenedCopy"]["status"], "unknown")
+
+    def test_cli_reads_legacy_report_and_preserves_observed_drc_with_unknown_ownership(self):
+        helper = CASE.parent / "schematic_pair_review.py"
+        child = subprocess.run([sys.executable, "-B", str(helper), str(CASE / "direct-gap-1.json")],
+                               check=True, capture_output=True, encoding="utf8", timeout=15)
+        result = json.loads(child.stdout)
+        self.assertTrue(all(s["status"] == "unknown" for s in result["pairing"].values()))
+        stages = result["drc"]["stages"]
+        self.assertEqual([stages[k]["total"] for k in ("original", "masked", "reopenedSource", "reopenedCopy")],
+                         [12, 14, 14, 11])
+        self.assertEqual(stages["reopenedCopy"]["kinds"], {"Safe Spacing": 11})
+        self.assertEqual(result["drc"]["changes"]["reopenedSourceToReopenedCopy"]["importChanges"],
+                         {"before": 1, "after": 0})
+        self.assertEqual(result["netlistConsistency"], "unverified")
