@@ -98,7 +98,8 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 | `preview_routes` | `session, boardId, nets, layer, bounds, gridMil?, maxStates?`。nets 为 1–3 条普通网，bounds 为 mil 矩形；完整候选含 baselineId。 |
 | `apply_route_copy` | 相同的规划参数，加 `baselineId, requestId`。在工程树内新建副本并回读。保存阶段看 `state, copyId, saved`，超时或部分完成时先核对已有副本。 |
 | `inspect_route_net` | `session, boardId, net, cursor?, ratlineCursor?`。返回活动 PCB 上该网的几何、飞线、原始线段/过孔数和分页信息。 |
-| `review_pour_clearance` | `boardId, traceId, traceNet, pourNet` 加上 `session` 或 `captureId` 两者之一。测量物理底层一整段直线铜到指定异网铺铜的制造图边距，返回 nm 与 mil 上下界、最近处证据与两张 Gerber 的 SHA-256。 |
+| `inspect_locked_enclosure` | `session, boardId, targetNet, guardNet`。在当前板核对两个目标焊盘和保护网锁铜。若全部可走层形成同投影的闭环，返回逐层图元 ID、端子内外位置和不可达证据。 |
+| `review_pour_clearance` | `boardId, traceId, traceNet, pourNet` 加上 `session` 或 `captureId` 两者之一。可用 `additionalPourNets` 指定其他参考铺铜网。返回该底层直线到所列铺铜并集的边距上下界（nm、mil）、最近处证据与两张 Gerber 的 SHA-256。 |
 | `route_copy_receipt` | 传源板 `boardId, requestId`。即使 EDA 已关闭，也可取回此工作台保存的宿主回执，包括部分完成的副本。|
 
 例如在 Harness 中提问「底层 CS 的这段铜离 GND 铺铜最近是多少？按 8 mil 比较，留存制造图」。先按所选 session 和活动板 UUID 读取选择集，或通过 `inspect_route_net` 分页取得所选直线的精确 ID。现场向 `review_pour_clearance` 传以下参数，将两个身份占位符及线段 ID 换成实读值。
@@ -106,6 +107,8 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 ```json
 {"session":"<session>","boardId":"<PCB UUID>","traceId":"<底层直线 ID>","traceNet":"CS","pourNet":"GND"}
 ```
+
+例如 Key-Gle 的底层含 GND 和 VUSB 两种铺铜，可以传 `"pourNet":"GND","additionalPourNets":["VUSB"]`。同一组网名用于复算。工具核对原生填充清单是否完整覆盖请求的网集合，报告到两网铜形并集的最短距离；若要分别归因到某一个网，需该网独立的光绘证据。[Key-Gle 实机测量与工程规则](../evaluation/native-holdout/direct-gap.md)
 
 活动 PCB 全程只读。本机会新增独立证据目录，工具声明了这一副作用。结果中的 `captureDir` 含 `native.json`、底层全对象与仅铺铜两张 GBL；`captureId` 标识该次采集。关掉 EDA 后，在相同四个对象参数中用 `captureId` 替换 `session`，可对原始文件校验哈希并重新计算。Windows 默认根目录是 `%LOCALAPPDATA%\ChatElectra\pour-captures`，其他系统使用 `$XDG_STATE_HOME/ChatElectra/pour-captures` 或 `~/.local/state/ChatElectra/pour-captures`。可在工作台进程环境中设置 `CHATELECTRA_POUR_CAPTURES` 指定根目录。每次现场调用生成新 ID。
 

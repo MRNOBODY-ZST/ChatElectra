@@ -42,7 +42,7 @@ try {
       server.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
       const list=await request('tools/list',{});
       assert.deepEqual(list.tools.map(tool => tool.name).sort(), [
-        'apply_route_copy', 'inspect_placement_group', 'inspect_route_net', 'preview_routes', 'review_pour_clearance', 'route_copy_receipt'
+        'apply_route_copy', 'inspect_locked_enclosure', 'inspect_placement_group', 'inspect_route_net', 'preview_routes', 'review_pour_clearance', 'route_copy_receipt'
       ]);
       const placementTool = list.tools.find(tool => tool.name === 'inspect_placement_group');
       assert.equal(placementTool.annotations.readOnlyHint, true);

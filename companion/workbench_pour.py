@@ -46,7 +46,11 @@ def harness_reply(result):
     # A long path or net name must not hide the actual numerical answer.
     compact = {k: result[k] for k in ("status", "captureId", "reason", "responseCompacted", "pourFrameCount",
                "frameEvidence", "lowerNm", "upperNm", "lowerMil", "upperMil") if k in result}
-    for key in ("captureDir", "boardId", "trace", "pourNet", "designSha256", "gerberSha256", "upperWitness"):
+    if "pourNets" in result:
+        compact["pourNetCount"] = len(result["pourNets"])
+        compact["netScope"] = "union-of-requested-pour-nets"
+        compact["netEvidence"] = "native.json#/frames"
+    for key in ("pourNets", "pourNet", "captureDir", "boardId", "trace", "designSha256", "gerberSha256", "upperWitness"):
         if key in result and size({**compact, key: result[key]}) <= MAX_REPLY_BYTES:
             compact[key] = result[key]
     return compact
@@ -60,8 +64,13 @@ def run(args):
         value = args[field]
         if not isinstance(value, str) or not value or value != value.strip() or "\0" in value:
             raise ValueError("Expected nonempty, unpadded text for " + field)
-    if args["traceNet"] == args["pourNet"]:
-        raise ValueError("traceNet and pourNet must identify different nets")
+    extra_nets = args.get("additionalPourNets", [])
+    if not isinstance(extra_nets, list) or not all(
+            isinstance(net, str) and net and net == net.strip() and "\0" not in net for net in extra_nets):
+        raise ValueError("additionalPourNets must be a list of exact nonempty net names")
+    net_names = [args["pourNet"], *extra_nets]
+    if len(net_names) != len(set(net_names)) or args["traceNet"] in net_names:
+        raise ValueError("Reference pour nets and traceNet must all be distinct")
     capture_id = uuid4().hex if live else args["captureId"]
     if not re.fullmatch(r"[0-9a-f]{32}", capture_id):
         raise ValueError("Expected a 32-character lowercase hexadecimal captureId")
@@ -76,6 +85,7 @@ def run(args):
     script = "capture_pour_clearance.py" if live else "review_pour_distance.py"
     command = [sys.executable, str(EVALUATION / script), str(directory),
                "--trace-id=" + args["traceId"], "--trace-net=" + args["traceNet"], "--pour-net=" + args["pourNet"]]
+    command.extend("--additional-pour-net=" + net for net in extra_nets)
     if live:
         command += ["--session=" + args["session"], "--board-id=" + args["boardId"]]
     try:
@@ -93,9 +103,11 @@ def run(args):
             raise ValueError("Copper measurement status contradicts the worker exit")
         if expected_status == "bounded":
             trace = result["trace"]
+            scope_matches = (result.get("pourNets") == net_names and "pourNet" not in result if extra_nets
+                             else result.get("pourNet") == args["pourNet"] and "pourNets" not in result)
             if (result["boardId"] != args["boardId"] or (live and result["sessionId"] != args["session"])
                     or (trace["id"], trace["net"], trace["layer"]) != (args["traceId"], args["traceNet"], 2)
-                    or result["pourNet"] != args["pourNet"]):
+                    or not scope_matches):
                 return {"status": "unknown", "reason": "measurement-identity-mismatch"}
         else:
             reason = result.get("reason")

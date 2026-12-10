@@ -78,7 +78,7 @@ class WorkbenchPour(unittest.TestCase):
         self.assertFalse(matches[0]["annotations"]["readOnlyHint"])
         self.assertFalse(matches[0]["annotations"]["destructiveHint"])
         self.assertFalse(schema["additionalProperties"])
-        self.assertEqual(set(schema["properties"]), set(QUERY) | {"session", "captureId"})
+        self.assertEqual(set(schema["properties"]), set(QUERY) | {"session", "captureId", "additionalPourNets"})
         self.assertEqual(set(schema["required"]), set(QUERY))
         for selector in ("captureId", "session"):
             self.assertIn(selector, matches[0]["description"])
@@ -89,6 +89,8 @@ class WorkbenchPour(unittest.TestCase):
             {**LIVE, "pourNet": LIVE["traceNet"]}, {**OFFLINE, "captureId": "../outside"},
             {**OFFLINE, "captureId": str(self.store)}, {**OFFLINE, "captureId": "1" * 31},
             {**OFFLINE, "captureId": "G" * 32}, {**LIVE, "traceId": "  "}, {**LIVE, "pourNet": None},
+            *[{**LIVE, "additionalPourNets": value} for value in ("VUSB", None, [32], [""], [" padded"],
+                                                                 ["GND"], [QUERY["traceNet"]], ["VUSB", "VUSB"])],
             *[{k: v for k, v in LIVE.items() if k != field} for field in QUERY],
         ]
         with patch("workbench_pour.run_harness", side_effect=AssertionError("invalid request launched a child")):
@@ -158,6 +160,16 @@ class WorkbenchPour(unittest.TestCase):
         self.assertEqual(data["status"], "unknown")
         for field in ("captureId", "captureDir", "lowerNm", "upperNm"):
             self.assertNotIn(field, data)
+
+    def test_live_union_rejects_a_partial_worker_scope(self):
+        def capture(command, *_):
+            self.assertEqual(command.count("--additional-pour-net=-VUSB"), 1)
+            evidence(Path(command[2]))
+            return subprocess.CompletedProcess(command, 0, json.dumps(bounded()), "")
+
+        with patch("workbench_pour.run_harness", side_effect=capture):
+            response = workbench_mcp.call_action(TOOL, {**LIVE, "additionalPourNets": ["-VUSB"]})
+        self.assertEqual(response, {"status": "unknown", "reason": "measurement-identity-mismatch"})
 
     def test_bounded_requires_a_successful_worker_exit_even_if_files_were_published(self):
         def mismatched(command, *_):
@@ -236,6 +248,22 @@ class WorkbenchPour(unittest.TestCase):
         self.assertEqual(result.pop("captureId"), CAPTURE)
         self.assertEqual(Path(result.pop("captureDir")), self.store / CAPTURE)
         self.assertEqual(result, {k: v for k, v in receipt["live"].items() if k != "captureDir"})
+
+    def test_keygle_union_from_real_capture_and_incomplete_requested_set(self):
+        case = workbench_mcp.ROOT / "evaluation/native-holdout"
+        capture = case / "direct-gap-capture-2"
+        manifest = json.loads((capture / "native.json").read_bytes())
+        shutil.copytree(capture, self.store / CAPTURE)
+        query = {"boardId": manifest["captureStart"]["boardId"], "captureId": CAPTURE,
+                 "traceId": manifest["trace"]["id"], "traceNet": "KEY1", "pourNet": "GND"}
+        union_reply, single_reply = rpc([call({**query, "additionalPourNets": ["VUSB"]}), call(query)])
+        union = json.loads(union_reply["content"][0]["text"])
+        self.assertEqual((union["status"], union["pourNets"]), ("bounded", ["GND", "VUSB"]))
+        self.assertEqual((union["lowerNm"], union["upperNm"]), (202519, 202539))
+        self.assertNotIn("pourNet", union)
+        single = json.loads(single_reply["content"][0]["text"])
+        self.assertEqual(single["status"], "unknown")
+        self.assertNotIn("lowerNm", single)
 
     def test_bounded_reply_requires_the_requested_board_trace_and_pour(self):
         evidence(self.store / CAPTURE)
