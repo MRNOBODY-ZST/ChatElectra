@@ -115,7 +115,7 @@ def trial(work, raw, original, meta, net, layer, report):
                    "noAdditionalDrc":not new,"sameRules":masked["ruleHash"]==read["ruleHash"],
                    "sourceRecordsUnchanged":masked["recordHashes"]==source["recordHashes"],
                    "sourceDrcUnchanged":not drc_new(masked["drc"],source["drc"]) and not drc_new(source["drc"],masked["drc"])}
-            fields=("boardId","recordHashes","ruleHash","drc","rats","lines")
+            fields=("boardId","recordHashes","ruleHash","drc","rats","ratlineCalculation","lines")
             report.update(verification={"boardId":copy,"gates":gates,"copper":copper,"newDrc":new,"recordDelta":delta,
                           "copyHost":{key:read[key] for key in fields},"sourceHost":{key:source[key] for key in fields}},
                           status="passed" if all(gates.values()) else "failed-acceptance")
