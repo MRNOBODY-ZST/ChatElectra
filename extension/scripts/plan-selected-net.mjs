@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { connect, initialize, invokeExternal } from './official-mcp.mjs';
 import { planTrace } from './route-planner.mjs';
+import { straightGapClearsLine } from './exact-segments.mjs';
 import { scanBoardNetRules } from './foreign-rule-scan.mjs';
 import { readCourtyardGraphics } from './footprint-courtyard.mjs';
 import { readRoutingRevision } from './routing-context.mjs';
@@ -139,10 +140,10 @@ function unmodeledObject(item, roi) {
   return { ...object, cause:'unsupported-primitive-type' };
 }
 
-function compileGeometry(items, rat, outline, layer, roi, net, board, gap) {
+function compileGeometry(items, rat, outline, layer, roi, net, board, gap, widthMil, clearanceMil) {
   const ignoredLayers = new Set([3,4,5,6,7,8,9,10]);
   const endpoints = [rat.startId,rat.endId];
-  const obstacles = [], unmodeled = [];
+  const obstacles = [], unmodeled = [], separatedLineIds = [];
   const boardLayers = board.copperLayers.map(l => l.id);
   for (const item of items) {
     if (outline.ids.has(item.id)) continue;
@@ -163,6 +164,10 @@ function compileGeometry(items, rat, outline, layer, roi, net, board, gap) {
     } else if ((boardLayers.includes(item.layer) && item.layer !== layer) || ignoredLayers.has(item.layer)) {
       continue;
     } else if (item.layer === layer && ['Line','Arc','Polyline','Pad','ComponentPad'].includes(item.type)) {
+      if (gap && item.type === 'Line' && straightGapClearsLine(rat,widthMil,clearanceMil,item.detail,item.bbox)) {
+        separatedLineIds.push(item.id);
+        continue;
+      }
       obstacles.push({ id: item.id, bbox: item.bbox });
     } else {
       unmodeled.push(unmodeledObject(item, roi));
@@ -175,7 +180,7 @@ function compileGeometry(items, rat, outline, layer, roi, net, board, gap) {
   }
   if (gap) {
     if (!endpoints.every(id => items.some(item => item.id === id))) return unsupported('missing-trace-gap-anchors');
-    return { obstacles: obstacles.sort((a,b) => a.id.localeCompare(b.id)) };
+    return { obstacles: obstacles.sort((a,b) => a.id.localeCompare(b.id)), separatedLineIds };
   }
   for (const [i, id] of endpoints.entries()) {
     const pad = items.find(item => item.id === id);
@@ -305,8 +310,11 @@ export async function loadRoutingProblem(options) {
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
   const courtyardGraphics = await readCourtyardGraphics(invoke,board,items);
   const courtyardIds = new Set(courtyardGraphics.map(graphic=>graphic.id));
-  const geometry = compileGeometry(items.filter(item=>!courtyardIds.has(item.id)), rat, outline, layer, roi, net, board,gap);
+  const geometry = compileGeometry(items.filter(item=>!courtyardIds.has(item.id)), rat, outline, layer, roi, net, board,gap,widthMil,clearanceMil);
   const geometrySources = courtyardGraphics.length ? {courtyardGraphics} : {};
+  if (geometry.separatedLineIds?.length) geometrySources.directGapClearedLines = {
+    count:geometry.separatedLineIds.length, ids:geometry.separatedLineIds.sort().slice(0,32)
+  };
   if (geometry.status) return { ...geometry, boardId, net, layer, unit:'mil', widthMil, clearanceMil,
     ruleSources, ...geometrySources,
     endpoints:[{id:rat.startId,...rat.start}, {id:rat.endId,...rat.end}] };

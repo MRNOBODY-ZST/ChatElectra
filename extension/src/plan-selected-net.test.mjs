@@ -228,6 +228,18 @@ describe('one observed gap between existing traces', () => {
     f.items.push({id:'foreign',layer:1,type:'Line',net:'OTHER',bbox:{left:240,right:260,bottom:195,top:205}});
     expect(await planSelectedNet(f.input)).toMatchObject({status:'blocked',reason:'trace-gap-obstructed',blockerIds:['foreign']});
   });
+  it.each(['BUTTON','OTHER'])('checks the real copper of a nearby %s line over the whole direct gap',async(net)=>{
+    const f=gapFixture();
+    const adjacent={id:'adjacent',layer:1,type:'Line',net,locked:true,
+      detail:{kind:'line',widthMil:8,start:{x:90,y:189},end:{x:90,y:150}},
+      bbox:{left:86,right:94,bottom:146,top:193}};
+    f.items.push(adjacent);
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'planned',directGapClearedLines:{count:1,ids:['adjacent']}});
+    adjacent.detail.start.y+=2;
+    adjacent.bbox.top+=2;
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'blocked',blockerIds:['adjacent']});
+    expect(f.write).not.toHaveBeenCalled();
+  });
   it.each([
     ['no-linked-region', true], ['linked-empty', true], ['linked-fills-observed', true], ['pour-detail-unavailable', false]
   ])('locates the pour relative to the scanned gap and retains its native state: %s', async (cause, enabled) => {

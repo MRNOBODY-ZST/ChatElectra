@@ -272,6 +272,7 @@ async function attempt() {
       result.plannerEvidence={
         ...(plan.ruleSources?.netScan ? {netScan:plan.ruleSources.netScan} : {}),
         ...(plan.blockerIds?.length ? {blockerIds:plan.blockerIds} : {}),
+        ...(plan.directGapClearedLines ? {directGapClearedLines:plan.directGapClearedLines} : {}),
         ...(plan.courtyardGraphics ? {courtyardGraphics:plan.courtyardGraphics} : {})
       };
     }

@@ -1,3 +1,5 @@
+import { exactGrid, cross, dot, intersects, pointClearsSegment } from './exact-segments.mjs';
+
 // A sufficient certificate for routes whose XY projection is continuous,
 // including layer changes through vertical vias. The caller supplies the full
 // list of enabled routing copper layers and disks containing the two terminals.
@@ -11,43 +13,8 @@ const physicalCopper = id => id === 1 || id === 2 || (Number.isInteger(id) && id
 const xy = p => Array.isArray(p) && p.length === 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]);
 const positive = n => Number.isFinite(n) && n > 0;
 
-// Decode the exact finite binary64 values onto one common integer grid.
-// No coordinate or near-coincident vertex is snapped to a tolerance.
-function exactGrid(numbers) {
-  const bits = new DataView(new ArrayBuffer(8));
-  const parts = new Map();
-  let least = Infinity;
-  for (const value of numbers) {
-    if (value === 0 || parts.has(value)) continue;
-    bits.setFloat64(0, Math.abs(value));
-    const word = bits.getBigUint64(0);
-    const exponentBits = Number(word >> 52n);
-    const exponent = Math.max(1, exponentBits) - 1075;
-    let mantissa = word & ((1n << 52n) - 1n);
-    if (exponentBits) mantissa += 1n << 52n;
-    parts.set(value, [value < 0 ? -mantissa : mantissa, exponent]);
-    least = Math.min(least, exponent);
-  }
-  const scaled = new Map([[0, 0n]]);
-  for (const [value, [mantissa, exponent]] of parts) scaled.set(value, mantissa << BigInt(exponent - least));
-  return value => scaled.get(value);
-}
-
-const cross = (a,b,c) => (b.x-a.x)*(c.y-a.y) - (b.y-a.y)*(c.x-a.x);
-const dot = (ax,ay,bx,by) => ax*bx + ay*by;
 const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const comparePoint = (a,b) => cmp(a.x,b.x) || cmp(a.y,b.y);
-const between = (n,a,b) => (a <= n && n <= b) || (b <= n && n <= a);
-
-function intersects(a,b,c,d) {
-  const abC = cross(a,b,c), abD = cross(a,b,d), cdA = cross(c,d,a), cdB = cross(c,d,b);
-  const on = (p,q,r) => between(r.x,p.x,q.x) && between(r.y,p.y,q.y);
-  return (abC === 0n && on(a,b,c)) || (abD === 0n && on(a,b,d)) ||
-    (cdA === 0n && on(c,d,a)) || (cdB === 0n && on(c,d,b)) ||
-    (((abC < 0n && abD > 0n) || (abC > 0n && abD < 0n)) &&
-     ((cdA < 0n && cdB > 0n) || (cdA > 0n && cdB < 0n)));
-}
-
 function canonical(vertices) {
   const corners = [];
   for (let i=0; i<vertices.length; i++) {
@@ -136,22 +103,6 @@ function inside(p, polygon) {
   return winding !== 0;
 }
 
-// Strict disk/capsule separation, including when the nearest point is an end cap.
-// Compare squared distances with exact integers, keeping diameters undivided.
-function clears(p, edge) {
-  const {a,b} = edge;
-  const dx = b.x-a.x, dy = b.y-a.y, px = p.x-a.x, py = p.y-a.y;
-  const norm = dot(dx,dy,dx,dy), t = dot(dx,dy,px,py);
-  const diameter = 2n*p.radius + edge.width;
-  if (t <= 0n) return 4n*dot(px,py,px,py) > diameter*diameter;
-  if (t >= norm) {
-    const qx=p.x-b.x, qy=p.y-b.y;
-    return 4n*dot(qx,qy,qx,qy) > diameter*diameter;
-  }
-  const area = cross(a,b,p);
-  return 4n*area*area > diameter*diameter*norm;
-}
-
 function rectangle(polygon) {
   if (polygon.length !== 4 || polygon.some((a,i) => {
     const b = polygon[(i+1)%4];
@@ -214,7 +165,7 @@ function verify(input, rectangleOnly) {
     if (budget < 0) return unknown('barrier-proof-intersection-budget');
     if (!simpleRing(polygon)) continue;
     const sides = disks.map(p => inside(p, polygon) ? 'inside' : 'outside');
-    if (sides[0] === sides[1] || disks.some(p => matched.some(ring => !ring.edges.every(e => clears(p,e))))) continue;
+    if (sides[0] === sides[1] || disks.some(p => matched.some(ring => !ring.edges.every(e => pointClearsSegment(p,e.a,e.b,2n*p.radius+e.width))))) continue;
     return {status:'unreachable',reason: box ? 'closed-rectangular-barrier-on-every-layer' : 'closed-polygonal-barrier-on-every-layer',
       ...(box ? {rectangle:box} : {}), polygon:polygon.map(p=>p.xy),
       terminals:pads.map((p,i)=>({id:p.id,side:sides[i]})),
