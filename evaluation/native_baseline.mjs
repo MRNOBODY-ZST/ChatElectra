@@ -219,7 +219,8 @@ async function attempt() {
     const input={session:config.session,boardId:id,net:config.net,layer:config.layer,bounds,invoke};
     const plan=await planSelectedNet(input);
     if(plan.status!=='planned'){
-      return {...result,status:plan.status==='unsupported'?'unsupported':'failed',plannerStatus:plan.status,reason:plan.reason};
+      return {...result,status:plan.status==='unsupported'?'unsupported':'failed',plannerStatus:plan.status,reason:plan.reason,
+        ...(plan.ruleIssue ? { ruleIssue:plan.ruleIssue } : {})};
     }
     const write=await applySelectedNet({...input,baselineId:plan.baselineId,requestId:'holdout-'+config.session});
     if(write.state!=='completed'||!write.saved||!write.copyId||write.copyId===id){

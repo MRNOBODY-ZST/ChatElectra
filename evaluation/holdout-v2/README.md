@@ -37,3 +37,5 @@ python evaluation/trial_phases.py --summary
 `stages/` 旁路记录只观察临时命令标记与模型绑定文件，可帮助区分首次读取 PCB 树、已交给模型、已拿到原生 jobId 等阶段。采样间隔为 250 ms，短调用可能未被捕捉。早期已完成而未采样的槽位保留阶段未知。`runs.json` 只纳入正式原生回执，准备异常、恢复用的临时 `.raw` 和阶段观察均单列。
 
 `trial_phases.py` 先验证正式回执，再按每槽能证明的最远阶段分类。若回执本身保留了模型工具调用、规划器决定、宿主作业号或重开的副本，直接按该证据分类。仅有笼统超时且无旁路采样时归入 `stage-unknown`。省略 `--summary` 可逐次查看原因、耗时和阶段日志路径。
+
+BMP280 的六次 R1/R2 完成都得到 `ambiguous-width-or-spacing`。冻结的 EAGLE 遮盖文件中，CS 使用默认网类，保留下来的铜段宽度一致，为 0.254 mm（10 mil），板级 `msWidth`、`mdWireWire`、`mdWirePad`、`mdWireVia` 均为 8 mil。R1 回执证明默认 Track 的第 1 行最小值和名义值已转译并重开回读。冻结回执没有保存规划器拒绝的具体字段，因此仅凭这些源板数值仍无法区分宿主的规则指派、逐层宽度和间距矩阵问题。[源板与遮盖选择](../holdout-v1.json) · [本轮 R1 原始回执](bmp280-r1/bmp280-R1-deterministic-1.json)
