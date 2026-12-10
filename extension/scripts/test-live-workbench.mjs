@@ -41,7 +41,12 @@ try {
       await request('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'lifecycle-test',version:'1'}});
       server.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
       const list=await request('tools/list',{});
-      assert.deepEqual(list.tools.map(t=>t.name),['preview_routes','apply_route_copy','inspect_route_net','route_copy_receipt']);
+      assert.deepEqual(list.tools.map(tool => tool.name).sort(), [
+        'apply_route_copy', 'inspect_placement_group', 'inspect_route_net', 'preview_routes', 'route_copy_receipt'
+      ]);
+      const placementTool = list.tools.find(tool => tool.name === 'inspect_placement_group');
+      assert.equal(placementTool.annotations.readOnlyHint, true);
+      assert.deepEqual([...placementTool.inputSchema.required].sort(), ['boardId', 'refs', 'session']);
       const args={session,boardId:project.pcbId,layer:1,nets:['LED_SIG'],bounds:{left:100,bottom:300,right:900,top:700}};
       const baselineDrc=await violations(invoke,project.pcbId);
       const preview=await tool('preview_routes',args);
