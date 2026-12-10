@@ -1,0 +1,41 @@
+{
+  "sourceSha256": {
+    "source-board": "96cffa4fccf6894325e77ed72a30546fd9c61b33ade30275f24fb15658d63bc9",
+    "north-east": "402000f97645e9dd49b520f197b875d0e7c42fc7636ad1a44df663211119aa53",
+    "south-east": "57cbe6a5da277a5df011273f5a44f16c7f01d5d8703b8e767ccb1e320bcd026c"
+  },
+  "cropPixels": {
+    "board": [
+      238,
+      21,
+      519,
+      361
+    ],
+    "detail": [
+      238,
+      285,
+      365,
+      351
+    ]
+  },
+  "forms": {
+    "01f0a6f7cf4e": {
+      "file": "reviewer-1.html",
+      "mapping": {
+        "K": "north-east",
+        "M": "south-east",
+        "T": "source-board"
+      },
+      "sha256": "b31191b4a1c0f31507d2c47cb390008fa29b22bd38398fb16497e86388a88f63"
+    },
+    "d7c916d7a821": {
+      "file": "reviewer-2.html",
+      "mapping": {
+        "K": "south-east",
+        "M": "source-board",
+        "T": "north-east"
+      },
+      "sha256": "6a709a90e49161a2875e59f3b4047c4d7c4f31db5cd101efab3f7f2354da0939"
+    }
+  }
+}
