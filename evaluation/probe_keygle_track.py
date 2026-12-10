@@ -2,14 +2,14 @@
 import argparse
 from collections import Counter
 import json
-import os
 from pathlib import Path
 import subprocess
 import tempfile
 
 from holdout import ROOT, digest
 from import_live import hidden, invoke
-from probe_keygle import CASE, convert
+from native_source_preflight import CASE
+from probe_keygle import convert
 from probe_poured import copy_native_project, directory_digest, focus_import
 
 
