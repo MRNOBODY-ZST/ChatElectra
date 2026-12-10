@@ -1,0 +1,148 @@
+{
+  "fixture": "mcu-2l",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "1ed1396e46baffef",
+  "layoutBoardId": "ab0c9a0eb5695d43",
+  "routedBoardId": "1a02056ccf307d5a",
+  "timing": {
+    "clock": "performance.now",
+    "environment": {
+      "platform": "win32",
+      "release": "10.0.26300",
+      "cpu": "AMD Ryzen 9 9950X 16-Core Processor            ",
+      "logicalCpus": 32,
+      "memoryGiB": 126,
+      "node": "v24.14.0"
+    },
+    "coldSessionStartupMs": 12741,
+    "readyToFirstBoardSummaryMs": 166,
+    "readyToReopenAndDrcMs": 95988,
+    "totalIncludingStartupAndExportsMs": 113593,
+    "userWaitMs": 0,
+    "events": [
+      {
+        "stage": "start",
+        "atMs": 0,
+        "sourceBoardId": "1ed1396e46baffef",
+        "model": true
+      },
+      {
+        "stage": "session-ready",
+        "atMs": 12741,
+        "boardId": "1ed1396e46baffef",
+        "bridge": {
+          "source": "packaged-entry",
+          "version": "0.5.0",
+          "host": "4.1.128"
+        }
+      },
+      {
+        "stage": "board-confirmed",
+        "atMs": 12907,
+        "boardId": "1ed1396e46baffef",
+        "counts": {
+          "components": 25,
+          "nets": 23,
+          "copperLayers": 2,
+          "tracks": 100,
+          "vias": 4
+        }
+      },
+      {
+        "stage": "source-checked",
+        "atMs": 15706,
+        "objects": 641,
+        "ratlines": 16,
+        "drc": 33
+      },
+      {
+        "stage": "model-decided",
+        "atMs": 57338,
+        "offsetMil": 0
+      },
+      {
+        "stage": "placement-checked",
+        "atMs": 67418,
+        "offsetMil": 0,
+        "boardId": "ab148e3b51d8ac35",
+        "conflicts": 1
+      },
+      {
+        "stage": "model-decided",
+        "atMs": 86191,
+        "offsetMil": -45
+      },
+      {
+        "stage": "placement-checked",
+        "atMs": 93785,
+        "offsetMil": -45,
+        "boardId": "ab0c9a0eb5695d43",
+        "conflicts": 0
+      },
+      {
+        "stage": "route-dispatched",
+        "atMs": 101068,
+        "boardId": "ab0c9a0eb5695d43",
+        "copyId": "1a02056ccf307d5a",
+        "jobId": "autoroute-1"
+      },
+      {
+        "stage": "route-finished",
+        "atMs": 103824,
+        "state": "completed",
+        "copyId": "1a02056ccf307d5a",
+        "elapsedMs": 5494
+      },
+      {
+        "stage": "route-copy-reopened",
+        "atMs": 107260,
+        "boardId": "1a02056ccf307d5a",
+        "saved": true
+      },
+      {
+        "stage": "routed-board-checked",
+        "atMs": 108729,
+        "boardId": "1a02056ccf307d5a",
+        "ratlines": 0,
+        "drc": 0
+      },
+      {
+        "stage": "exports-and-source-checked",
+        "atMs": 113593,
+        "sourceBoardId": "1ed1396e46baffef"
+      }
+    ]
+  },
+  "engineeringDrcPassed": true,
+  "inputFixtureSha256": "bbdb1bf6f1b16ce97134f9234b2cf08d56aaa3401be081084e1c8ef7e79f10a2",
+  "modelDecisions": [
+    {
+      "offsetMil": 0,
+      "configuredModel": "gpt-6.2-astra",
+      "milliseconds": 36630,
+      "usage": {
+        "input_tokens": 18451,
+        "cached_input_tokens": 16768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "offsetMil": -45,
+      "configuredModel": "gpt-6.2-astra",
+      "milliseconds": 18667,
+      "usage": {
+        "input_tokens": 18563,
+        "cached_input_tokens": 16768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

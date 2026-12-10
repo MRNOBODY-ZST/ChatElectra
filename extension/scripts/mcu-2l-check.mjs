@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { appendFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -114,30 +116,53 @@ async function exportFiles(native,boardId,folder) {
   return exports;
 }
 
-export async function routeAndReopen(call,native,boardId,requestId) {
+export async function routeAndReopen(call,native,boardId,requestId,progress=()=>{}) {
+  const started=performance.now();
   let job=await call('routeCopy',{boardId,nets:targetNets,layers:[1,2],requestId});
   assert.ok(job.copyId && job.jobId,JSON.stringify(job));
-  const deadline=Date.now()+180000;
-  while(['queued','running','submitted'].includes(job.state) && Date.now()<deadline) {
+  progress('route-dispatched',{boardId,copyId:job.copyId,jobId:job.jobId});
+  const active=()=>['queued','running','submitted'].includes(job.state);
+  while(active() && performance.now()-started<120000) {
     await pause(400);job=await call('routeStatus',{jobId:job.jobId});
   }
+  if (active()) {
+    const cancel=await call('cancelRoute',{jobId:job.jobId});
+    progress('route-budget-ended',{boardId,copyId:job.copyId,state:cancel.state,elapsedMs:Math.round(performance.now()-started)});
+    throw Error('route budget reached: '+JSON.stringify(cancel));
+  }
+  progress('route-finished',{state:job.state,copyId:job.copyId,elapsedMs:Math.round(performance.now()-started)});
   assert.equal(job.state,'completed',JSON.stringify(job));
   const receipt=await call('saveRouteCopy',{jobId:job.jobId});
   assert.ok(receipt.saved);
   await focus(native,job.copyId,true);
+  progress('route-copy-reopened',{boardId:job.copyId,saved:receipt.saved});
   return job;
 }
 
 async function evaluate(input,folder,model) {
-  return withFixtureSession(input,'lceda-pro','chatelectra-mcu-eco',async({invoke,native,bridge,ids})=>{
+  const start=performance.now(),events=[];
+  const progress=(stage,detail={})=>{
+    const event={stage,atMs:Math.round(performance.now()-start),...detail};
+    appendFileSync(path.join(folder,'progress.jsonl'),JSON.stringify(event)+'\n','utf8');
+    console.error(JSON.stringify(event));
+    events.push(event);
+    return event.atMs;
+  };
+  progress('start',{sourceBoardId:input.pcbId,model:Boolean(model)});
+  try { return await withFixtureSession(input,'lceda-pro','chatelectra-mcu-eco',async({invoke,native,bridge,ids})=>{
+    const ready=progress('session-ready',{boardId:input.pcbId,bridge});
     const read=boardId=>native('return await ('+readDesign.toString()+')(__CLI__.args.boardId);',{boardId});
     const call=(name,args)=>invoke('return await external.chatElectra.'+name+'(__CLI__.args);',args);
+    const board=await call('inspectBoard',{boardId:input.pcbId,limit:1});
+    assert.equal(board.boardId,input.pcbId);
+    const first=progress('board-confirmed',{boardId:board.boardId,counts:board.counts});
     const original=await read(input.pcbId), initialIds=await ids();
     const localSnapshot=await captureRegionSnapshot({invoke,boardId:input.pcbId,bounds:region});
     await writeFile(path.join(folder,'source-snapshot.json'),JSON.stringify(localSnapshot)+'\n',{flag:'wx'});
     verifyDesign(original);
     assert.deepEqual(original.ratlines.sort(),[...targetNets].sort());
     const drcBefore=await violations(invoke,input.pcbId);
+    progress('source-checked',{objects:localSnapshot.objects.length,ratlines:original.ratlines.length,drc:drcBefore.length});
     const beforeImage=await captureEvidence(invoke,input.pcbId,path.join(folder,'before.png'),region);
     // Detailed DRC updates editor bookkeeping. Freeze that actual canvas before asking the host to copy it.
     assert.equal(await native('return await eda.pcb_Document.save();'),true);
@@ -158,6 +183,7 @@ async function evaluate(input,folder,model) {
         assert.ok(remaining.includes(decision.offsetMil));
         decisions.push({observation,decision});
         offset=decision.offsetMil;
+        progress('model-decided',{offsetMil:offset});
       }
       await focus(native,input.pcbId);
       const moves=parts.filter(p=>p.desired).map(p=>({id:original.components.find(c=>c.ref===p.ref).id,
@@ -170,6 +196,7 @@ async function evaluate(input,folder,model) {
       const drcLayout=await violations(invoke,candidate.copyBoardId);
       const conflicts=drcLayout.filter(v=>!['No Connection','Netlist Error'].includes(JSON.parse(v).kind));
       candidates.push({offsetMil:offset,copyId:candidate.copyBoardId,conflicts:conflicts.map(JSON.parse)});
+      progress('placement-checked',{offsetMil:offset,boardId:candidate.copyBoardId,conflicts:conflicts.length});
       if (!conflicts.length) {placement=candidate;break;}
     }
     assert.ok(placement,'no layout candidate meets board spacing: '+JSON.stringify(candidates));
@@ -190,11 +217,12 @@ async function evaluate(input,folder,model) {
     assert.equal(unexpectedPlacement.length,0,JSON.stringify(unexpectedPlacement));
     assert.equal(await native('return await eda.pcb_Document.save();'),true);
     await focus(native,placement.copyBoardId,true);
-    const job=await routeAndReopen(call,native,placement.copyBoardId,'route-'+input.pcbId);
+    const job=await routeAndReopen(call,native,placement.copyBoardId,'route-'+input.pcbId,progress);
     const result=await read(job.copyId);verifyDesign(result,true,offset);
     assert.equal(protectedRouteHash(result.raw),protectedHash,'protected native records');
     const targetCopper=verifyTargetCopper(result);
     const drcAfter=await violations(invoke,job.copyId);
+    const verified=progress('routed-board-checked',{boardId:job.copyId,ratlines:result.ratlines.length,drc:drcAfter.length});
     const afterImage=await captureEvidence(invoke,job.copyId,path.join(folder,'after.png'),region);
     const exports=await exportFiles(native,job.copyId,folder);
     assert.deepEqual(await ids(),[...initialIds,...candidates.map(c=>c.copyId),job.copyId].sort());
@@ -202,13 +230,21 @@ async function evaluate(input,folder,model) {
     const sourceAfter=await read(input.pcbId);
     assert.deepEqual(sourceAfter.ratlines.sort(),original.ratlines);
     assert.equal(protectedRouteHash(sourceAfter.raw),protectedRouteHash(original.raw));
+    const finished=progress('exports-and-source-checked',{sourceBoardId:input.pcbId});
     return {fixture:'mcu-2l',bridge,sourceBoardId:input.pcbId,layoutBoardId:placement.copyBoardId,routedBoardId:job.copyId,
+      timing:{clock:'performance.now',environment:{platform:process.platform,release:os.release(),cpu:os.cpus()[0]?.model,
+        logicalCpus:os.availableParallelism(),memoryGiB:Math.round(os.totalmem()/2**30),node:process.version},
+        coldSessionStartupMs:ready,readyToFirstBoardSummaryMs:first-ready,readyToReopenAndDrcMs:verified-ready,
+        totalIncludingStartupAndExportsMs:finished,userWaitMs:0,events},
       verifiedRefs:parts.length,sourceRatlines:original.ratlines,remainingRatlines:result.ratlines,protectedHash,targetCopper,
       sourceUnchanged:true,candidates,modelDecisions:model ? decisions : undefined,elapsedMs:Math.round(performance.now()-began),
       moved:parts.filter(p=>p.desired).map(p=>({ref:p.ref,from:p.at,to:[p.desired[0]+offset,p.desired[1],p.desired[2]]})),
       drcBefore:drcBefore.map(JSON.parse),drcAfter:drcAfter.map(JSON.parse),introducedViolations:newlyIntroduced(drcBefore,drcAfter).map(JSON.parse),
       beforeImage,afterImage,exports,engineeringDrcPassed:!result.ratlines.length && !drcAfter.length};
-  });
+  }); } catch (error) {
+    progress('failed',{reason:error.message});
+    throw error;
+  }
 }
 
 async function main() {
