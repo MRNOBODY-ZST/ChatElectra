@@ -1,0 +1,442 @@
+[
+  {
+    "id": "qwiic-twist",
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "shapes": [
+      {
+        "id": "ie275",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 8,
+        "path": [
+          0,
+          0,
+          "L",
+          0,
+          1000
+        ]
+      },
+      {
+        "id": "ie276",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 8,
+        "path": [
+          0,
+          1000,
+          "L",
+          1200,
+          1000
+        ]
+      },
+      {
+        "id": "ie277",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 8,
+        "path": [
+          1200,
+          1000,
+          "L",
+          1200,
+          0
+        ]
+      },
+      {
+        "id": "ie278",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 8,
+        "path": [
+          1200,
+          0,
+          "L",
+          0,
+          0
+        ]
+      }
+    ],
+    "classification": "rectangle",
+    "reservedEdgeBoxes": 0
+  },
+  {
+    "id": "mosfet-translator",
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "shapes": [
+      {
+        "id": "ie69",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 8,
+        "path": [
+          0,
+          0,
+          "L",
+          600,
+          0
+        ]
+      },
+      {
+        "id": "ie70",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 8,
+        "path": [
+          600,
+          0,
+          "L",
+          600,
+          500
+        ]
+      },
+      {
+        "id": "ie71",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 8,
+        "path": [
+          600,
+          500,
+          "L",
+          0,
+          500
+        ]
+      },
+      {
+        "id": "ie72",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 8,
+        "path": [
+          0,
+          500,
+          "L",
+          0,
+          0
+        ]
+      }
+    ],
+    "classification": "rectangle",
+    "reservedEdgeBoxes": 0
+  },
+  {
+    "id": "bmp280",
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "shapes": [
+      {
+        "id": "ie173",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          0,
+          600,
+          "L",
+          0,
+          100
+        ]
+      },
+      {
+        "id": "ie174",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          0,
+          100,
+          "ARC",
+          90,
+          100,
+          0
+        ]
+      },
+      {
+        "id": "ie175",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          100,
+          0,
+          "L",
+          900,
+          0
+        ]
+      },
+      {
+        "id": "ie176",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          900,
+          0,
+          "ARC",
+          90,
+          1000,
+          100
+        ]
+      },
+      {
+        "id": "ie177",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          1000,
+          100,
+          "L",
+          1000,
+          600
+        ]
+      },
+      {
+        "id": "ie178",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          1000,
+          600,
+          "ARC",
+          90,
+          900,
+          700
+        ]
+      },
+      {
+        "id": "ie179",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          900,
+          700,
+          "L",
+          100,
+          700
+        ]
+      },
+      {
+        "id": "ie180",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          100,
+          700,
+          "ARC",
+          90,
+          0,
+          600
+        ]
+      }
+    ],
+    "classification": "contour-with-edge-boxes",
+    "reservedEdgeBoxes": 8
+  },
+  {
+    "id": "si5351",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "shapes": [
+      {
+        "id": "ie116",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          0,
+          100,
+          "L",
+          0,
+          750
+        ]
+      },
+      {
+        "id": "ie117",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          0,
+          750,
+          "ARC",
+          -90,
+          100,
+          850
+        ]
+      },
+      {
+        "id": "ie118",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          100,
+          850,
+          "L",
+          1100,
+          850
+        ]
+      },
+      {
+        "id": "ie119",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          1100,
+          850,
+          "ARC",
+          -90,
+          1200,
+          750
+        ]
+      },
+      {
+        "id": "ie120",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          1200,
+          750,
+          "L",
+          1200,
+          100
+        ]
+      },
+      {
+        "id": "ie121",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          1200,
+          100,
+          "ARC",
+          -90,
+          1100,
+          0
+        ]
+      },
+      {
+        "id": "ie122",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          1100,
+          0,
+          "L",
+          100,
+          0
+        ]
+      },
+      {
+        "id": "ie123",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 0,
+        "path": [
+          100,
+          0,
+          "ARC",
+          -90,
+          0,
+          100
+        ]
+      }
+    ],
+    "classification": "contour-with-edge-boxes",
+    "reservedEdgeBoxes": 8
+  },
+  {
+    "id": "tinyfpga-bx",
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "shapes": [
+      {
+        "id": "ie1191",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 5.90551,
+        "path": [
+          5600.23622,
+          -3800.35827,
+          "L",
+          6300.23622,
+          -3800.35827,
+          6300.23622,
+          -5200.35827,
+          5600.23622,
+          -5200.35827,
+          5600.23622,
+          -3800.35827
+        ]
+      }
+    ],
+    "classification": "rectangle",
+    "reservedEdgeBoxes": 0
+  },
+  {
+    "id": "esp32-poe",
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "shapes": [
+      {
+        "id": "ie3787",
+        "type": "POLY",
+        "kind": "BOARD_OUTLINE",
+        "layer": 11,
+        "width": 5.90551,
+        "path": [
+          4651.5748,
+          -6698.8189,
+          "L",
+          4651.5748,
+          -3746.06299,
+          3549.2126,
+          -3746.06299,
+          3549.2126,
+          -6010,
+          3595,
+          -6055,
+          3595,
+          -6405,
+          3549.2126,
+          -6450,
+          3549.2126,
+          -6698.8189,
+          4651.5748,
+          -6698.8189
+        ]
+      }
+    ],
+    "classification": "contour-with-edge-boxes",
+    "reservedEdgeBoxes": 8
+  }
+]
