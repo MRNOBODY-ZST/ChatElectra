@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 
 
 CASE = Path(__file__).with_name("native-holdout")
@@ -101,6 +102,65 @@ def compare_drc(left, right):
             "importChanges": {"before": imports[0], "after": imports[1]}}
 
 
+def page_observations(pages, binding):
+    """Bind each native header to its observed page. Keep per-page netlist counts separate."""
+    need(isinstance(pages, list), "missing-page-observations")
+    indexed = {}
+    for p in pages:
+        uid = p["uuid"]
+        need(named(uid) and uid not in indexed and uid == p["documentUuid"] and p["docType"] == "SCH_PAGE",
+             "invalid-or-duplicate-page-document")
+        need(named(p["name"]), "missing-page-name")
+        kinds, count, electrical = p["drawingKinds"], p["drawingRecords"], p["electrical"]
+        need(isinstance(kinds, dict) and kinds and all(named(k) and type(v) is int and v > 0 for k, v in kinds.items())
+             and type(count) is int and sum(kinds.values()) == count, "invalid-drawing-inventory")
+        need(electrical["status"] == "observed" and type(electrical["components"]) is int and electrical["components"] > 0
+             and type(electrical["pins"]) is int and electrical["pins"] >= 0, "invalid-netlist-counts")
+        for digest in (p["drawingSha256"], electrical["canonicalNetlistSha256"], electrical["componentAndPinSha256"]):
+            need(isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest), "invalid-page-digest")
+        indexed[uid] = {"name": p["name"], "drawingRecords": count, "drawingKinds": kinds,
+                        "drawingSha256": p["drawingSha256"], "components": electrical["components"],
+                        "pins": electrical["pins"], "canonicalNetlistSha256": electrical["canonicalNetlistSha256"],
+                        "componentAndPinSha256": electrical["componentAndPinSha256"]}
+    need(sorted(indexed) == binding["pages"], "observed-pages-differ-from-reopened-tree")
+    return indexed
+
+
+def paired_copy_review(report, pairs):
+    try:
+        attempt = report["attempt"]
+        write = attempt["write"]
+        source, copy = pairs["reopenedSource"], pairs["reopenedCopy"]
+        need(write["copyScope"] == "board-with-schematic" and write["state"] == "completed" and write["saved"] is True,
+             "missing-completed-paired-write")
+        need(named(attempt["requestId"]) and write["requestId"] == attempt["requestId"] and
+             attempt["boardId"] == write["sourceBoardId"], "paired-write-request-mismatch")
+        need(source["status"] == "paired-frozen" and source == pairs["masked"] and
+             copy["status"] == "paired-other-unverified", "reopened-board-pairing-unverified")
+        need(write["copyBoardName"] == copy["boardName"] and copy["boardName"] != source["boardName"] and
+             source["project"] == copy["project"], "unexpected-copy-board")
+        source_docs = [source["pcb"], source["schematic"], *source["pages"]]
+        copy_docs = [copy["pcb"], copy["schematic"], *copy["pages"]]
+        need(len(set(source_docs + copy_docs)) == len(source_docs) + len(copy_docs), "aliased-document-uuid")
+        for receipt, binding in ((write["sourcePair"], source), (write["copyPair"], copy)):
+            need((receipt["projectId"], receipt["boardName"], receipt["pcbId"], receipt["schematicId"]) ==
+                 (binding["project"], binding["boardName"], binding["pcb"], binding["schematic"])
+                 and isinstance(receipt["pageIds"], list) and sorted(receipt["pageIds"]) == binding["pages"],
+                 "paired-write-receipt-differs-from-reopened-tree")
+        verification = report["pairedVerification"]
+        before = page_observations(report["sourcePagesBefore"], source)
+        after = page_observations(verification["sourcePages"], source)
+        copied = page_observations(verification["copyPages"], copy)
+        need(before == after, "source-schematic-changed-after-reopen")
+        # Names can repeat across sheets. Compare the full evidence multiset instead of zipping rows.
+        def signatures(index):
+            return Counter(json.dumps(value, sort_keys=True, separators=(",", ":")) for value in index.values())
+        need(signatures(after) == signatures(copied), "copy-drawing-or-netlist-differs")
+        return {"status": "paired-copy-verified", "sourcePages": after, "copyPages": copied}
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        return {"status": "unverified", "reason": str(error)}
+
+
 def review(report, original, preflight):
     frozen = preflight["project"]
     need(all(named(frozen[k]) for k in ("pcbUuid", "schematicUuid", "sheetUuid")), "missing-frozen-identities")
@@ -137,9 +197,16 @@ def review(report, original, preflight):
     before, after = pairs["masked"], pairs["reopenedSource"]
     source_change = "unknown" if "unknown" in (before["status"], after["status"]) else (
         "unchanged" if before == after else "changed")
-    return {"frozen": {k: frozen[k] for k in ("pcbUuid", "schematicUuid", "sheetUuid")}, "pairing": pairs,
-            "sourcePairingComparison": source_change, "drc": {"stages": stages, "changes": changes},
-            "netlistConsistency": "unverified"}
+    result = {"frozen": {k: frozen[k] for k in ("pcbUuid", "schematicUuid", "sheetUuid")}, "pairing": pairs,
+              "sourcePairingComparison": source_change, "drc": {"stages": stages, "changes": changes},
+              "netlistConsistency": "unverified"}
+    if write.get("copyScope") == "board-with-schematic" or "pairedVerification" in report:
+        result["pairedCopyReview"] = paired_copy_review(report, pairs)
+        if result["pairedCopyReview"]["status"] == "paired-copy-verified":
+            pairs["reopenedCopy"]["status"] = "paired-copy-verified"
+        changes["originalToReopenedCopy"] = (compare_drc(rows["original"], rows["reopenedCopy"])
+                                             if "original" in rows and "reopenedCopy" in rows else {"status": "unknown"})
+    return result
 
 
 def main():

@@ -65,6 +65,75 @@ class SchematicPairReview(unittest.TestCase):
         self.assertEqual(pairs["reopenedCopy"]["status"], "paired-other-unverified")
         self.assertEqual(result["netlistConsistency"], "unverified")
 
+    def paired_trial(self):
+        return tuple(json.loads((CASE / name).read_bytes())
+                     for name in ("paired-repair-2.json", "original-host-1.json", "preflight.json"))
+
+    def test_real_paired_receipt_confirms_both_page_observations_but_keeps_import_changes(self):
+        data = self.paired_trial()
+        data[0]["pairedVerification"]["checks"] = {}
+        result = review(*data)
+        observed = result["pairedCopyReview"]
+        self.assertEqual(observed["status"], "paired-copy-verified")
+        self.assertEqual(result["pairing"]["reopenedCopy"]["status"], observed["status"])
+        copy_page, = observed["copyPages"].values()
+        self.assertEqual((copy_page["drawingRecords"], copy_page["components"], copy_page["pins"]), (905, 25, 97))
+        delta = result["drc"]["changes"]["originalToReopenedCopy"]
+        self.assertEqual((delta["removed"], delta["added"], delta["importChanges"]), ([], [], {"before": 1, "after": 1}))
+        self.assertEqual(result["netlistConsistency"], "unverified")
+
+    def test_inconsistent_receipt_or_missing_page_evidence_cannot_be_verified_by_a_summary_flag(self):
+        cases = [
+            (("attempt", "write", "sourcePair", "schematicId"), "elsewhere"),
+            (("attempt", "write", "copyPair", "pageIds"), []),
+            (("attempt", "write", "copyBoardName"), "unrelated"),
+            (("attempt", "write", "copyScope"), "pcb-only"),
+            (("attempt", "write", "requestId"), "different-request"),
+            (("pairedVerification", "copyPages", 0, "documentUuid"), "another-page"),
+            (("pairedVerification", "copyPages", 0, "docType"), "PCB"),
+            (("pairedVerification", "copyPages", 0, "drawingSha256"), "0" * 64),
+            (("pairedVerification", "copyPages", 0, "drawingRecords"), 906),
+            (("pairedVerification", "copyPages", 0, "electrical", "components"), 26),
+            (("pairedVerification", "copyPages", 0, "electrical", "pins"), True),
+            (("pairedVerification", "copyPages", 0, "electrical", "componentAndPinSha256"), "0" * 64),
+            (("pairedVerification", "copyPages", 0, "electrical", "canonicalNetlistSha256"), "bad"),
+            (("sourcePagesBefore", 0, "electrical", "canonicalNetlistSha256"), "1" * 64),
+            (("pairedVerification", "sourcePages"), []),
+        ]
+        for path, value in cases:
+            with self.subTest(field=path):
+                data = self.paired_trial()
+                field = data[0]
+                for key in path[:-1]:
+                    field = field[key]
+                field[path[-1]] = value
+                observed = review(*data)
+                self.assertEqual(observed["pairedCopyReview"]["status"], "unverified")
+                self.assertNotEqual(observed["pairing"]["reopenedCopy"]["status"], "paired-copy-verified")
+
+    def test_two_pages_with_repeated_names_use_uuid_binding_and_full_signatures_regardless_of_order(self):
+        data = self.paired_trial()
+        report = data[0]
+        write = report["attempt"]["write"]
+        second_pages = {write["sourcePair"]["schematicId"]: "new-source-page", write["copyPair"]["schematicId"]: "new-copy-page"}
+        for snapshot in (report["maskedHost"], report["verification"]["sourceHost"], report["verification"]["copyHost"]):
+            for schematic in snapshot["projectLinks"]["schematics"]:
+                parent = schematic["uuid"]
+                schematic["pages"].append({"uuid": second_pages[parent], "parentSchematicUuid": parent})
+        for pair in (write["sourcePair"], write["copyPair"]):
+            pair["pageIds"].append(second_pages[pair["schematicId"]])
+        for pages, uid in ((report["sourcePagesBefore"], "new-source-page"),
+                           (report["pairedVerification"]["sourcePages"], "new-source-page"),
+                           (report["pairedVerification"]["copyPages"], "new-copy-page")):
+            extra = deepcopy(pages[0])
+            extra.update(uuid=uid, documentUuid=uid, drawingSha256="e" * 64)
+            extra["electrical"].update(components=3, pins=5, canonicalNetlistSha256="9" * 64)
+            pages.append(extra)
+        report["pairedVerification"]["copyPages"].reverse()
+        self.assertEqual(review(*data)["pairedCopyReview"]["status"], "paired-copy-verified")
+        report["pairedVerification"]["sourcePages"][0]["uuid"] = "new-source-page"
+        self.assertEqual(review(*data)["pairedCopyReview"]["status"], "unverified")
+
     def test_null_parent_must_also_have_no_reverse_owner_for_detached(self):
         data = fixture()
         links = data[0]["verification"]["copyHost"]["projectLinks"]
