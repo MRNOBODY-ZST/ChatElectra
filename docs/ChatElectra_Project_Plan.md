@@ -59,7 +59,7 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 
 正式 Key-Gle R1 试次读到两个独立锚线之间 73.9815 mil 的 KEY1 断口，因圆角板框格式返回零候选，记录为 0/1。修复板框后，下一次同板开发回归停在底层线宽缺行。另一次四层实机 DRC 校准用 34 条实线验证了该宿主唯一默认行的上下限；按这项证据续接 5 mil 锚线时，规划器能推进到有 GND 母区和派生铜的区域，在未建模几何处停止。这两次同板开发回归均未落铜。[正式试次、两次同板回归及原始回执](../evaluation/native-holdout/masked-r1.md) · [四层校准与多行反例](../evaluation/native-holdout/four-layer-track.md)
 
-独立的直连研究臂仅用遮盖板上的实际飞线和已校准的同宽锚线生成候选。35.792 秒内，保存后在新会话读到 73.9815 mil 长、5 mil 宽的一段底层 KEY1 铜，原来 659 项规范化设计记录逐项一致，整板飞线 1 → 0。复算冻结源及实机回执共 17 项通过。全板 DRC 14 → 11，减少了与两根锚线关联的两项未连接，另有一项原理图网表导入提示消失；后者单独核查。底层铺铜有 GND 和 VUSB，单网间距工具按实际范围返回未知。[研究修复、两份板号与工程范围](../evaluation/native-holdout/direct-gap.md) · [独立复算程序](../evaluation/native_trial_review.py)
+独立的直连研究只用遮盖板的实际飞线和同宽锚线生成候选。两次从头运行用时 35.792、37.037 秒，各自保存重开均读到长 73.9815 mil、宽 5 mil 的一段底层 KEY1 铜。既有 659 项设计记录一致，飞线 1 → 0。全板 DRC 14 → 11 中两项断连随补线消失。第二个 PCB 副本的原理图归属为空，另少的一项网表导入提示不能计为布线改善。对这个副本的两份底层 Gerber 复算，KEY1 距 GND 与 VUSB 铺铜并集为 202519–202539 nm，约 7.97319–7.97398 mil，规则为 0.1999996 mm，约 7.874 mil。此值适用于同一板号、同一文件和明确列出的铺铜网。[两份板号及制造图](../evaluation/native-holdout/direct-gap.md) · [独立回执复算](../evaluation/native_trial_review.py)
 
 工作台命名工具 `review_pour_clearance` 已从一个新重开的 BMP280 副本实测。一次 stdio 进程采集，关闭宿主后用第二个进程按同一 captureId 复核，净距区间与证据摘要逐字段一致。KiCad 导入另有 12 条板边中心线逐段对照。TinyFPGA BX 的 4 条线宽在记录精度内一致；Olimex ESP32-PoE Rev D 的 8 条板边中心线吻合，绘图线宽从 10 mil 变为 5.90551 mil。成品铣边尺寸需要制造证据。[工作台实测](../evaluation/rule-regression/bmp280-workbench-pour/README.md) · [两块板的导入差异](../evaluation/FIDELITY.md)
 
