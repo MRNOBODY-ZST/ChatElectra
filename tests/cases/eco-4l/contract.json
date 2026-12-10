@@ -1,0 +1,21 @@
+{
+  "name": "eco-4l-interface",
+  "revision": 1,
+  "unit": "mil",
+  "fixtureScope": "PCB-only interface ECO exercise",
+  "copperStack": [1, 15, 16, 2],
+  "parts": [
+    {"ref":"J1","mpn":"TSM-102-01-L-SV","footprint":"CONN-SMD_TSM-102-01-L-SV","x":160,"y":420,"angle":90,"locked":true,"nets":["GPIO_A_IN","GPIO_B_IN"]},
+    {"ref":"R1","mpn":"0603WAF3300T5E","footprint":"R0603","x":455,"y":370,"angle":0,"locked":false,"nets":["GPIO_A_IN","GPIO_A_OUT"]},
+    {"ref":"R2","mpn":"0603WAF3300T5E","footprint":"R0603","x":455,"y":470,"angle":0,"locked":false,"nets":["GPIO_B_IN","GPIO_B_OUT"]},
+    {"ref":"J2","mpn":"TSM-102-01-L-SV","footprint":"CONN-SMD_TSM-102-01-L-SV","x":760,"y":420,"angle":90,"locked":false,"nets":["GPIO_A_OUT","GPIO_B_OUT"]}
+  ],
+  "alternates": [
+    {"name":"north-east","dx":40,"dy":110},
+    {"name":"south-east","dx":40,"dy":-110}
+  ],
+  "allowedComponents":["R1","R2","J2"],
+  "targetNets":["GPIO_A_IN","GPIO_A_OUT","GPIO_B_IN","GPIO_B_OUT"],
+  "reference":{"layer":15,"net":"GND","rect":[30,970,940,940],"anchors":[[100,100],[900,100]]},
+  "protectedPair":{"name":"ECO_REF","positive":"REF_P","negative":"REF_N","layer":1,"x":[180,820],"y":[780,815],"widthMil":10}
+}
