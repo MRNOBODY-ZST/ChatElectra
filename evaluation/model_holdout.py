@@ -8,6 +8,8 @@ import subprocess
 import sys
 import tomllib
 
+from model_process import run_harness
+
 
 def classify(calls, answer, board_id):
     previews = [c for c in calls if c["tool"]=="preview_routes" and not c["isError"]]
@@ -50,8 +52,11 @@ def run(path):
             "则保留现状，用 JSON 报告 status、reason（沿用工具原因）、copyId。本轮最多一个候选。"
             +json.dumps(binding,ensure_ascii=False))
     answer_path=path.with_suffix(".answer")
-    proc=subprocess.run([*opts,"-o",str(answer_path),"-"],input=prompt,cwd=path.parent,capture_output=True,
-                        encoding="utf8",errors="replace",timeout=100,check=True)
+    try:
+        proc=run_harness([*opts,"-o",str(answer_path),"-"], prompt, path.parent, timeout=100)
+    except subprocess.TimeoutExpired:
+        return {"status":"timeout","reason":"model-call-timeout","processTreeCleanup":"terminated",
+                "harnessBudgetSeconds":100,"lastConfirmedStage":"harness-started"}
     items=[e["item"] for e in map(json.loads,proc.stdout.splitlines()) if e["type"]=="item.completed"]
     calls=[]
     for item in items:
