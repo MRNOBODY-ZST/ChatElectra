@@ -1,0 +1,44 @@
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+
+from observe_native import describe, run_frozen
+
+
+class FrozenObserver(unittest.TestCase):
+    def test_cold_tree_and_solver_are_reported_separately(self):
+        tree=[{"phase":"first-board-tree-read"}]
+        self.assertEqual(describe({"reason":"native-attempt-error"},tree),"initial-board-tree-request-ended-with-error")
+        self.assertEqual(describe({"job":{"jobId":"j"}},tree),"native-job-acknowledged")
+        self.assertEqual(describe({"reason":"model-call-timeout"},tree),"harness-process-timeout")
+
+    def test_unchanged_child_and_recorded_setup_retry_offline(self):
+        with TemporaryDirectory() as t:
+            root=Path(t)
+            src=root/"evaluation"
+            src.mkdir()
+            output=root/"out"
+            mock=src/"native_baseline.mjs"
+            mock.write_text("""import {writeFileSync} from 'node:fs';
+            import path from 'node:path';const dir=path.dirname(process.argv[2]);
+            writeFileSync(path.join(dir,'readback.js'),'return await eda.dmt_Pcb.getAllPcbsInfo()');
+            await new Promise(r=>setTimeout(r,650));
+            console.log(JSON.stringify({status:'timeout',reason:'native-attempt-error'}));""",encoding="utf8")
+            cfg=root/"args.json"
+            cfg.write_text(json.dumps({"mode":"R0-native","directory":str(root)}))
+            runner=src/"run_native.py"
+            runner.write_text("import subprocess\nfrom pathlib import Path\n"
+                f"w=Path({str(root/'setup')!r})\nif not w.exists():\n w.touch()\n raise RuntimeError('setup timeout')\n"
+                f"subprocess.run(['node',{str(mock)!r},{str(cfg)!r}],capture_output=True,text=True,check=True)\n",encoding="utf8")
+            for options in (["init","-q"],["add","evaluation/run_native.py"],
+                            ["-c","user.email=fixture@example.invalid","-c","user.name=fixture","commit","-qm","fixture"]):
+                subprocess.run(["git",*options],cwd=root,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            # Prove the observer executes the committed bytes.
+            runner.write_text("raise RuntimeError('modified checkout')\n")
+            run_frozen(root,["--board","mock","--mode","R0-native","--out",str(output),"--trials","1","--resume"])
+            side=json.loads((output/"stages/mock-R0-native-1.json").read_text())
+            self.assertEqual(side["classification"],"initial-board-tree-request-ended-with-error")
+            self.assertEqual(len(list((output/"stages").glob("setup-*.json"))),1)
+            self.assertEqual(side["nativeStatus"],"timeout")
