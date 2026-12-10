@@ -57,7 +57,7 @@ def result_record(path, data):
             "candidates":data.get("candidates",1),"replans":data.get("replans",0)}
 
 
-def run(board, preflight, tools, cache, output, repeat):
+def run(board, preflight, tools, cache, output, repeat, inspect_region_only=False):
     revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     original = get_board(board, cache, False)
     ext = Path(board["path"]).suffix
@@ -94,7 +94,8 @@ def run(board, preflight, tools, cache, output, repeat):
                         cfg=work/"args.json"
                         cfg.write_text(json.dumps({"directory":temp,"session":session,"mode":mode,
                                                    "layer":reference[0],"net":board["targetNet"],
-                                                   "sourceAnnulus":source_annulus}),encoding="utf8")
+                                                   "sourceAnnulus":source_annulus,
+                                                   "inspectRegionOnly":inspect_region_only}),encoding="utf8")
                         proc=subprocess.run(["node",str(ROOT/"native_baseline.mjs"),str(cfg)],capture_output=True,
                                             encoding="utf8",errors="replace",timeout=150)
                     if proc.returncode:
@@ -113,7 +114,7 @@ def run(board, preflight, tools, cache, output, repeat):
                         data["maskRestored"]=matches_reference(data["actualCopper"],reference)
                         status="passed" if all(data.get(k) is True for k in (
                             "nativeFidelity","noNewDrc","reopenedConnected","protectedRecords","maskRestored")) else "failed"
-                    if data["wallSeconds"] > MANIFEST["budget"]["maxWallSecondsPerRun"]:
+                    if not inspect_region_only and data["wallSeconds"] > MANIFEST["budget"]["maxWallSecondsPerRun"]:
                         status="timeout"
                     data["status"]=status
                     with path.open("x",encoding="utf8",newline="\n") as f:
@@ -138,13 +139,20 @@ if __name__=="__main__":
     parser.add_argument("--trials",type=int,choices=[1,2,3],default=3)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--resume",action="store_true",help="Reuse completed slots in a previously interrupted output directory")
+    parser.add_argument("--inspect-region-only",action="store_true",
+                        help="Capture one R1 preview and native region evidence in a fresh output directory, without applying or scoring")
     base=os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_CACHE_HOME") or Path.home()/".cache"
     parser.add_argument("--cache-dir",type=Path,default=Path(base)/"ChatElectra"/"holdout-v1")
     args=parser.parse_args()
+    if args.inspect_region_only and (args.trials != 1 or args.mode != ["R1-deterministic"] or args.resume):
+        parser.error("--inspect-region-only requires one R1-deterministic trial and a fresh output directory")
     args.out.mkdir(parents=True,exist_ok=args.resume)
     b=next(b for b in MANIFEST["boards"] if b["id"]==args.board)
     preflight=json.loads((ROOT/"holdout-native-import.json").read_text(encoding="utf-8"))
     p=next(p for p in preflight["boards"] if p["id"]==args.board)
-    runs=run(b,p,args.mode,args.cache_dir,args.out,args.trials)
-    (args.out/"runs.json").write_text(json.dumps(runs,indent=2)+"\n",encoding="utf8",newline="\n")
+    runs=run(b,p,args.mode,args.cache_dir,args.out,args.trials,args.inspect_region_only)
+    index="diagnostics.json" if args.inspect_region_only else "runs.json"
+    (args.out/index).write_text(json.dumps(runs,indent=2)+"\n",encoding="utf8",newline="\n")
     print(json.dumps(runs,indent=2))
+    if args.inspect_region_only and any(r["status"] != "diagnostic" for r in runs):
+        raise SystemExit(1)

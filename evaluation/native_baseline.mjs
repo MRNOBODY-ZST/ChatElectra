@@ -247,6 +247,11 @@ async function attempt() {
       }
     }
     const input={session:config.session,boardId:id,net:config.net,layer:config.layer,bounds,invoke};
+    if (config.inspectRegionOnly) {
+      const {observeRegionPlan} = await import('./planner-region-observation.mjs');
+      const diagnostic = await observeRegionPlan(input, native, before.records);
+      return {...result,status:'diagnostic',diagnostic};
+    }
     const plan=await planSelectedNet(input);
     if(plan.status!=='planned'){
       return {...result,status:plan.status==='unsupported'?'unsupported':'failed',plannerStatus:plan.status,reason:plan.reason,
