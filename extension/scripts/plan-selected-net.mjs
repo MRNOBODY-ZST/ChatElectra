@@ -22,6 +22,8 @@ export function writeRoutingCopy(invoke, boardId, net, expected, write, batch = 
   const method = batch ? 'routePathsCopy' : 'routePathCopy';
   return invoke(revisionCall +
     "if (revision.revision !== __CLI__.args.expected) throw Error('[STALE_BASELINE] 源板已变化');" +
+    (write.copyScope === 'board-with-schematic'
+      ? "if ((await external.chatElectra.bridgeInfo()).capabilities?.schematicBoardCopy !== true) throw Error('[UNSUPPORTED_BRIDGE] 需要支持连同原理图复制的插件');" : '') +
     'return await external.chatElectra.' + method + '(__CLI__.args.write);',
     { boardId, net, expected, write });
 }
@@ -214,14 +216,17 @@ async function readGapWidth(call, boardId, net, layer, rat) {
   return widths[0];
 }
 
-function checkedInput({ session, boardId, net, layer, bounds, gridMil = 10, maxStates = 20000 }) {
+function checkedInput({ session, boardId, net, layer, bounds, gridMil = 10, maxStates = 20000, copyScope = 'pcb-only' }) {
+  if (!['pcb-only', 'board-with-schematic'].includes(copyScope)) throw Error('[INVALID_INPUT] 未识别的 copyScope。');
   if (![session,boardId,net].every(v => typeof v === 'string' && v.trim()) ||
       !Number.isSafeInteger(layer) || layer <= 0 || !validBox(bounds) ||
       !Number.isFinite(gridMil) || gridMil <= 0 || !Number.isSafeInteger(maxStates) || maxStates < 1) {
     throw Error('[INVALID_INPUT] 需要 session、源板 UUID、精确网名、图层、正面积 mil 窗口和有效搜索预算。');
   }
   const { left, bottom, right, top } = bounds;
-  return { session, boardId, net, layer, bounds: { left,bottom,right,top }, gridMil, maxStates };
+  // Older previews and receipt signatures omit the default scope.
+  return { session, boardId, net, layer, bounds: { left,bottom,right,top }, gridMil, maxStates,
+    ...(copyScope === 'pcb-only' ? {} : { copyScope }) };
 }
 
 export async function loadRoutingProblem(options) {
@@ -232,6 +237,9 @@ export async function loadRoutingProblem(options) {
   const required = ['inspectBoard','inspectNet','inspectNetRules','inspectRegion','diagnoseConnection'];
   if (bridge.namespace !== 'chatElectra' || bridge.protocolVersion !== 1 || bridge.unit !== 'mil' ||
       !required.every(name => bridge.tools?.includes(name))) return unsupported('incompatible-bridge-protocol');
+  if (input.copyScope && bridge.capabilities?.schematicBoardCopy !== true) {
+    return unsupported('schematic-board-copy-unavailable', { boardId, copyScope: input.copyScope });
+  }
   const board = await call('inspectBoard', { boardId, limit: 1 });
   if (board.boardId !== boardId || board.unit !== 'mil') throw Error('[BOARD_CHANGED] 未能绑定预期 PCB。');
   if (!board.copperLayers.some(l => l.id === layer && l.type === 'SIGNAL' && !l.locked)) return unsupported('layer-unavailable');
@@ -320,6 +328,7 @@ export async function loadRoutingProblem(options) {
   const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil,
     obstacles: [...geometry.obstacles,...boundary], directOnly:gap, gridMil, maxStates };
   const metadata = { boardId, net, layer, bounds: input.bounds, usableBounds: area, widthMil, clearanceMil, gridMil, maxStates,
+    ...(input.copyScope ? { copyScope: input.copyScope } : {}),
     sourceRevision: state.revision, ruleSources: { ...settings.sources, foreignSpacing }, endpointIds: [rat.startId,rat.endId],
     obstacleCount: geometry.obstacles.length, connectionMode:gap ? 'trace-end-gap' : 'two-pads',
     widthSelection:gap ? 'matching-existing-traces-within-layer-limits' : 'layer-default',
@@ -353,22 +362,23 @@ export async function applySelectedNet(options) {
   }
   const { boardId, net, layer, widthMil, points } = plan;
   return writeRoutingCopy(options.invoke, boardId, net, plan.sourceRevision,
-    { boardId, net, layer, widthMil, points, requestId: options.requestId });
+    { boardId, net, layer, widthMil, points, requestId: options.requestId, ...(plan.copyScope ? { copyScope: plan.copyScope } : {}) });
 }
 
 async function main() {
   const { values: v } = parseArgs({ options: {
     session: { type: 'string' }, board: { type: 'string' }, net: { type: 'string' }, layer: { type: 'string' },
     bounds: { type: 'string' }, 'grid-mil': { type: 'string' }, 'max-states': { type: 'string' },
-    apply: { type: 'boolean' }, baseline: { type: 'string' }, 'request-id': { type: 'string' },
+    'copy-scope': { type: 'string' }, apply: { type: 'boolean' }, baseline: { type: 'string' }, 'request-id': { type: 'string' },
     help: { type: 'boolean', short: 'h' },
   } });
-  if (v.help) { console.log('node extension/scripts/plan-selected-net.mjs --session ID --board UUID --net NAME --layer ID --bounds "left,bottom,right,top" [--grid-mil N] [--max-states N] [--apply --baseline HASH --request-id ID]'); return; }
+  if (v.help) { console.log('node extension/scripts/plan-selected-net.mjs --session ID --board UUID --net NAME --layer ID --bounds "left,bottom,right,top" [--grid-mil N] [--max-states N] [--copy-scope pcb-only|board-with-schematic] [--apply --baseline HASH --request-id ID]'); return; }
   const coords = v.bounds?.split(',');
   if (coords?.length !== 4 || coords.some(c => !c.trim())) throw Error('--bounds 需要 left,bottom,right,top 四个 mil 坐标');
   if (!v.apply && (v.baseline || v['request-id'])) throw Error('写入参数需要 --apply');
   const [left,bottom,right,top] = coords.map(Number);
   const options = checkedInput({ session: v.session, boardId: v.board, net: v.net, layer: Number(v.layer), bounds: { left,bottom,right,top },
+    copyScope: v['copy-scope'],
     gridMil: v['grid-mil'] === undefined ? undefined : Number(v['grid-mil']), maxStates: v['max-states'] === undefined ? undefined : Number(v['max-states']) });
   const client = connect('lceda-pro', 45000);
   try {

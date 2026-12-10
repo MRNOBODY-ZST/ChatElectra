@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { applySelectedNet, planSelectedNet } from '../scripts/plan-selected-net.mjs';
+import { planMultipleNets } from '../scripts/multi-net.mjs';
 
 function fixture() {
   const boardId = 'board', net = 'BUTTON';
@@ -41,6 +42,28 @@ function fixture() {
 }
 
 describe('Harness ordinary two-pad workflow', () => {
+  it('binds a paired write to explicit host support and a matching single-net preview', async () => {
+    const f = fixture();
+    const paired = {...f.input, copyScope:'board-with-schematic'};
+    const oldPreview = await planSelectedNet(f.input);
+    expect(await planSelectedNet({...f.input, copyScope:'pcb-only'})).toEqual(oldPreview);
+    expect(await planSelectedNet(paired)).toMatchObject({status:'unsupported', reason:'schematic-board-copy-unavailable'});
+    f.call.bridgeInfo.mockReturnValue({...f.call.bridgeInfo(), capabilities:{schematicBoardCopy:true}});
+    const preview = await planSelectedNet(paired);
+    expect(preview).toMatchObject({status:'planned', copyScope:paired.copyScope, points:oldPreview.points});
+    expect(preview.baselineId).not.toBe(oldPreview.baselineId);
+    await expect(applySelectedNet({...paired, baselineId:oldPreview.baselineId, requestId:'r'})).rejects.toThrow('STALE_BASELINE');
+    expect(f.write).not.toHaveBeenCalled();
+    await applySelectedNet({...paired, baselineId:preview.baselineId, requestId:'r'});
+    expect(f.write).toHaveBeenCalledWith(expect.objectContaining({copyScope:paired.copyScope}));
+  });
+
+  it('rejects bad copy scopes before contacting the editor', async () => {
+    const f = fixture();
+    await expect(planSelectedNet({...f.input, copyScope:'unknown'})).rejects.toThrow('INVALID_INPUT');
+    await expect(planMultipleNets({...f.input, nets:['A','B'], copyScope:'board-with-schematic'})).rejects.toThrow('INVALID_INPUT');
+    expect(f.call.bridgeInfo).not.toHaveBeenCalled();
+  });
   it('reads paged geometry, uses nominal rules, and binds the preview to scope and exact path', async () => {
     const f=fixture();
     const plan=await planSelectedNet(f.input);

@@ -7,6 +7,8 @@ description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障�
 
 项目服务 `chatelectra_workbench` 提供可直接发现的 `preview_routes`、`apply_route_copy`、`inspect_route_net`。传入 `session, boardId, nets, layer, bounds`；`bounds` 为 mil 的 `{left,bottom,right,top}`。预览后，若工程师要求写副本，沿用同一组字段并附 `baselineId, requestId`。该服务调用下文同一套 CLI 及嘉立创官方 MCP，结果可以交给后续独立验收。
 
+单网改版需要保留原理图归属时，在预览、写入两步都传 `copyScope: "board-with-schematic"`（CLI 为 `--copy-scope board-with-schematic`）。这会在同一工程复制 Board、PCB 和原理图。检查回执中的 `sourcePair`、`copyPair`、独立图页 ID 及保存状态，再在重开后对照网表与完整 DRC。默认 `pcb-only` 单独复制 PCB，多网写入也采用这一范围。范围变更需要重新预览；旧插件缺少 `schematicBoardCopy` 时先升级。
+
 ## 确定目标
 
 从用户指定窗口或工程确认 session。通过官方 LCEDA MCP 调用 `external.chatElectra.bridgeInfo()`、`inspectBoard`。后续操作同时绑定 session 和返回的 PCB UUID。命令从含有 `extension/scripts/plan-selected-net.mjs` 的 ChatElectra 仓库根目录运行，源码路径与 EDA 工程路径可以不同。

@@ -72,6 +72,9 @@ export function compareNetOrders(problems, maxStates) {
 
 export async function planMultipleNets(options) {
   const { nets, session, boardId, layer, invoke, maxStates = 20000 } = options;
+  if (options.copyScope !== undefined && options.copyScope !== 'pcb-only') {
+    throw Error('[INVALID_INPUT] 多网规划仅支持 pcb-only。');
+  }
   if (!Array.isArray(nets) || nets.length < 2 || nets.length > maxNets || new Set(nets).size !== nets.length ||
       !nets.every(net => typeof net === 'string' && net.trim()) ||
       !Number.isSafeInteger(maxStates) || maxStates < 1 || maxStates > 100000) {
@@ -124,10 +127,11 @@ async function main() {
   const { values: v } = parseArgs({ options: {
     session: { type: 'string' }, board: { type: 'string' }, net: { type: 'string', multiple: true }, layer: { type: 'string' },
     bounds: { type: 'string' }, 'grid-mil': { type: 'string' }, 'max-states': { type: 'string' },
-    apply: { type: 'boolean' }, baseline: { type: 'string' }, 'request-id': { type: 'string' }, help: { type: 'boolean', short: 'h' },
+    'copy-scope': { type: 'string' }, apply: { type: 'boolean' }, baseline: { type: 'string' }, 'request-id': { type: 'string' }, help: { type: 'boolean', short: 'h' },
   } });
   if (v.help) return console.log('node extension/scripts/multi-net.mjs --session ID --board UUID --net A --net B [--net C] --layer ID --bounds "left,bottom,right,top" [--grid-mil N] [--max-states N] [--apply --baseline HASH --request-id ID]');
   if (!v.apply && (v.baseline || v['request-id'])) throw Error('写入参数需要 --apply');
+  if (v['copy-scope'] !== undefined && v['copy-scope'] !== 'pcb-only') throw Error('[INVALID_INPUT] 多网规划仅支持 pcb-only。');
   const coords = v.bounds?.split(',');
   if (coords?.length !== 4 || coords.some(c => !c.trim())) throw Error('--bounds 需要 left,bottom,right,top 四个 mil 坐标');
   const [left, bottom, right, top] = coords.map(Number);

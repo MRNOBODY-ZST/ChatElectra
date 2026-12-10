@@ -17,6 +17,7 @@ PROTOCOLS = ("2024-11-05","2025-03-26","2025-06-18","2025-11-25")
 BOX = {"type":"object","properties":{k:NUMBER for k in ("left","bottom","right","top")},
        "required":["left","bottom","right","top"],"additionalProperties":False}
 PLAN = {"session":TEXT,"boardId":TEXT,"layer":{"type":"integer","minimum":1},"bounds":BOX,
+        "copyScope":{"type":"string","enum":["pcb-only","board-with-schematic"],"description":"单网需要保留原理图关联时，在预览和写入阶段都指定 board-with-schematic。默认 pcb-only。"},
         "nets":{"type":"array","minItems":1,"maxItems":3,"uniqueItems":True,"items":TEXT},
         "gridMil":{"type":"number","exclusiveMinimum":0},"maxStates":{"type":"integer","minimum":1,"maximum":100000}}
 BINDING = None
@@ -30,9 +31,9 @@ def descriptor(name, description, properties, optional=(), read_only=True):
 
 TOOLS = [
     descriptor("preview_routes","通过官方 EDA MCP 读取指定源 PCB，比较一至三条普通信号路径，返回候选与 baselineId。默认只读。",
-               PLAN,("gridMil","maxStates")),
-    descriptor("apply_route_copy","按已有相同输入的 baselineId 和本次 requestId 在当前工程新增独立 PCB 副本，回读并保存。",
-               {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates"),False),
+               PLAN,("gridMil","maxStates","copyScope")),
+    descriptor("apply_route_copy","按相同输入的 baselineId 和本次 requestId 创建并回读副本。单网可指定连同原理图复制。",
+               {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates","copyScope"),False),
     descriptor("inspect_route_net","从指定活动 PCB 读回指定网络的飞线、实际铜几何与是否有续页。",
                {"session":TEXT,"boardId":TEXT,"net":TEXT,"cursor":TEXT,"ratlineCursor":TEXT},("cursor","ratlineCursor")),
     descriptor("inspect_locked_enclosure","核查活动 PCB 上异网锁铜能否封住两个焊盘之间的所有板内走线。返回各物理铜层的闭环见证、端点内外侧或证据不足的原因。",
@@ -83,8 +84,15 @@ def call_action(name, args):
         input_json=json.dumps(args)
     else:
         nets=args["nets"]
-        if not isinstance(nets,list) or not 1<=len(nets)<=3 or len(set(nets))!=len(nets) or not all(isinstance(n,str) and n.strip() for n in nets):
+        if not isinstance(nets,list) or not 1<=len(nets)<=3 or not all(isinstance(n,str) and n.strip() for n in nets) or len(set(nets))!=len(nets):
             raise ValueError("expected 1–3 distinct net names")
+        scope=args.get("copyScope","pcb-only")
+        if scope not in ("pcb-only","board-with-schematic") or (scope=="board-with-schematic" and len(nets)!=1):
+            raise ValueError("board-with-schematic is available for one net only. Otherwise use pcb-only.")
+        if BINDING and scope!=BINDING.get("copyScope","pcb-only"):
+            raise ValueError("outside the test copy scope")
+        if "copyScope" in args and scope=="pcb-only":
+            args={key:value for key,value in args.items() if key!="copyScope"}
         if not isinstance(args["bounds"],dict) or set(args["bounds"])!=set(BOX["properties"]):
             raise ValueError("invalid bounds")
         left,bottom,right,top = [args["bounds"][k] for k in ("left","bottom","right","top")]
@@ -98,7 +106,7 @@ def call_action(name, args):
                  "--bounds="+",".join(str(v) for v in (left,bottom,right,top))]
         for net in nets:
             command.extend(["--net",net])
-        for field,flag in (("gridMil","--grid-mil"),("maxStates","--max-states")):
+        for field,flag in (("gridMil","--grid-mil"),("maxStates","--max-states"),("copyScope","--copy-scope")):
             if field in args: command.extend([flag,str(args[field])])
         if BINDING and any(args[k]!=BINDING[k] for k in ("nets","layer","bounds")):
             raise ValueError("outside the test request")
@@ -140,7 +148,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.2.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.3.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

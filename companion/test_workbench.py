@@ -1,5 +1,6 @@
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -7,6 +8,29 @@ import workbench_mcp
 
 
 class Workbench(unittest.TestCase):
+    def test_copy_scope_reaches_cli_and_is_bound_to_the_receipt(self):
+        request={"session":"s","boardId":"pcb","nets":["A"],"layer":1,
+                 "bounds":{"left":0,"bottom":0,"right":100,"top":100}}
+        apply={**request,"baselineId":"a"*64,"requestId":"r"}
+        paired={"copyScope":"board-with-schematic"}
+        reply='{"state":"completed","requestId":"r","sourceBoardId":"pcb","copyId":"copy"}'
+        with TemporaryDirectory() as folder, patch.object(workbench_mcp.write_receipts,"database_path",return_value=Path(folder)/"r.db"), \
+                patch.object(workbench_mcp.subprocess,"run",return_value=subprocess.CompletedProcess([],0,reply,'')) as run:
+            for difference in ({"copyScope":"invalid"},{**paired,"nets":["A","B"]}):
+                with self.assertRaises(ValueError):
+                    workbench_mcp.call_action("preview_routes",{**request,**difference})
+            with patch.object(workbench_mcp,"BINDING",{**request,"boards":{"pcb"}}), self.assertRaises(ValueError):
+                workbench_mcp.call_action("apply_route_copy",{**apply,**paired})
+            run.assert_not_called()
+            workbench_mcp.call_action("preview_routes",{**request,**paired})
+            self.assertEqual(run.call_args.args[0][-2:],["--copy-scope","board-with-schematic"])
+            workbench_mcp.call_action("apply_route_copy",apply)
+            self.assertNotIn("--copy-scope",run.call_args.args[0])
+            workbench_mcp.call_action("apply_route_copy",{**apply,"copyScope":"pcb-only"})
+            with self.assertRaisesRegex(ValueError,"already bound"):
+                workbench_mcp.call_action("apply_route_copy",{**apply,**paired})
+            self.assertEqual(run.call_count,2)
+
     def test_enclosure_reads_only_the_requested_board_and_two_distinct_nets(self):
         args = {"session":"test", "boardId":"pcb", "targetNet":"TX", "guardNet":"SHIELD"}
         with patch.object(workbench_mcp, "BINDING", {"session":"test", "boards":{"pcb"}}), \
