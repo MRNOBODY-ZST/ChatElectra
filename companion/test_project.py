@@ -2,11 +2,13 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
 import tomllib
 import unittest
+from contextlib import closing
 from unittest.mock import patch
 
 import project
@@ -88,12 +90,93 @@ class ProjectIntegration(unittest.TestCase):
             # Simulate termination after the first file is replaced with a committed undo journal.
             before, after = changes[project.CODEX]
             with db:
-                db.execute("INSERT INTO undo VALUES (?, ?, ?)", (project.CODEX, before, project.digest(after)))
+                db.execute("INSERT INTO undo (path, original, after_sha) VALUES (?, ?, ?)",
+                           (project.CODEX, before, project.digest(after)))
                 db.execute("INSERT INTO new_dirs VALUES (?)", (".codex",))
             project.replace(self.directory / project.CODEX, after)
         self.change()
         self.change(True)
         self.assertEqual(list(self.directory.iterdir()), [])
+
+    def test_remove_after_editor_converts_toml_to_crlf(self):
+        codex = self.directory / project.CODEX
+        codex.parent.mkdir()
+        original = b'# ours\n[mcp_servers.team]\ncommand = "my-tool"\n'
+        codex.write_bytes(original)
+        self.change()
+        added = b'# added in editor\r\n[mcp_servers.later]\r\ncommand = "new"\r\n'
+        codex.write_bytes(codex.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n') + added)
+
+        self.change(remove=True)
+        self.assertEqual(codex.read_bytes(), original.replace(b'\n', b'\r\n') + added)
+        self.assertEqual(self.change(remove=True), {})
+
+    def interrupt_before_state_write(self):
+        real_replace = project.replace
+        state = self.directory / project.STATE
+
+        def interrupt(path, data):
+            if path == state:
+                raise SystemExit("simulated process exit")
+            real_replace(path, data)
+
+        with project.transaction(self.directory) as db:
+            changes, dirs = project.plan(self.directory, False, sys.executable)
+            # A terminated process cannot execute apply's in-process recovery.
+            with patch.object(project, "replace", side_effect=interrupt), patch.object(project, "restore"):
+                with self.assertRaisesRegex(SystemExit, "simulated process exit"):
+                    project.apply(self.directory, changes, dirs, db)
+        self.assertFalse(state.exists())
+        codex = self.directory / project.CODEX
+        claude = self.directory / project.CLAUDE
+        self.assertEqual(set(tomllib.loads(codex.read_text(encoding="utf8"))["mcp_servers"]), project.SERVICES)
+        self.assertEqual(set(json.loads(claude.read_bytes())["mcpServers"]), project.SERVICES)
+        return codex, claude
+
+    def test_remove_interrupted_install_preserves_later_user_services(self):
+        codex, claude = self.interrupt_before_state_write()
+        new_table = b'[mcp_servers.extra]\ncommand = "ours"\n'
+        codex.write_bytes(codex.read_bytes() + new_table)
+        config = json.loads(claude.read_bytes())
+        new_service = {"command": "also-ours", "args": ["arg with spaces"]}
+        config["mcpServers"]["extra"] = new_service
+        claude.write_text(json.dumps(config, indent=2), encoding="utf8")
+
+        self.change(remove=True)
+        self.assertEqual(codex.read_bytes(), new_table)
+        self.assertEqual(json.loads(claude.read_bytes()), {"mcpServers": {"extra": new_service}})
+        self.assertEqual({p for p in self.directory.rglob("*") if p.is_file()}, {codex, claude})
+        after = (codex.read_bytes(), claude.read_bytes())
+        self.assertEqual(self.change(remove=True), {})
+        self.assertEqual((codex.read_bytes(), claude.read_bytes()), after)
+
+    def test_interrupted_service_conflict_is_retryable_after_user_restores_command(self):
+        codex, claude = self.interrupt_before_state_write()
+        new_table = b'[mcp_servers.extra]\ncommand = "ours"\n'
+        codex.write_bytes(codex.read_bytes() + new_table)
+        config = json.loads(claude.read_bytes())
+        managed = config["mcpServers"]["lceda"]
+        original_command = managed["command"]
+        managed["command"] = "user-edited-program"
+        new_service = {"command": "also-ours"}
+        config["mcpServers"]["extra"] = new_service
+        claude.write_text(json.dumps(config, indent=2), encoding="utf8")
+        edited = claude.read_bytes()
+        journal, = (Path(self.tmp.name) / "cache").rglob("chatelectra-project-*.sqlite")
+
+        for attempt in (1, 2):
+            with self.subTest(attempt=attempt), self.assertRaises(ValueError):
+                self.change(remove=True)
+            self.assertEqual(claude.read_bytes(), edited)
+            with closing(sqlite3.connect(journal.as_uri() + "?mode=ro", uri=True)) as db:
+                self.assertIsNotNone(db.execute("SELECT path FROM undo WHERE path=?", (project.CLAUDE,)).fetchone())
+
+        managed["command"] = original_command
+        claude.write_text(json.dumps(config, indent=2), encoding="utf8")
+        self.change(remove=True)
+        self.assertEqual(codex.read_bytes(), new_table)
+        self.assertEqual(json.loads(claude.read_bytes()), {"mcpServers": {"extra": new_service}})
+        self.assertEqual({p for p in self.directory.rglob("*") if p.is_file()}, {codex, claude})
 
     def test_external_stdio_scoped_query_and_workbench_tools(self):
         self.change()

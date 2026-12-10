@@ -29,7 +29,9 @@ claude
 python $integration remove $boardProject
 ```
 
-本地 `.chatelectra-harness.json` 记录接入器拥有的条目和 Skill 入口摘要，保留它以支持更新和卸载。卸载只移除接入器写入的内容及其创建的空目录。若安装进程中断，再运行 `install` 或 `remove` 可先从本机临时事务恢复。全局 Harness 配置、登录状态和 PCB 文件均由原工具管理。
+本地 `.chatelectra-harness.json` 记录接入器拥有的条目和 Skill 入口摘要，保留它以支持更新和卸载。卸载只移除接入器写入的内容及其创建的空目录。若安装进程中断，再运行 `install` 或 `remove` 可先从本机临时事务恢复。恢复会保留期间加入的其他服务和备注。如果冲突落在同一个受管理条目，先按错误中的文件名核对该条目，再重试。全局 Harness 配置、登录状态和 PCB 文件均由原工具管理。
+
+已安装两个客户端时，可运行 `python companion/check_project_harness.py` 在临时工程复验原生发现。它从 Codex 读取三组 MCP 启动参数和工程 Skill 列表，从 Claude Code 读取工程命令、实际连接的知识库与工作台工具。知识库的独立查询回归使用 `python -m unittest discover -s companion -p test_project.py`。两项检查都可以在关闭 EDA 时运行。
 
 ## 在 ChatElectra 仓库运行验收案例
 

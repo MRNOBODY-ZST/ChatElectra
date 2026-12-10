@@ -117,11 +117,15 @@ def plan_settings(kind, data, previous, services):
         check_entries(existing, old, kind)
         if old:
             block = previous["block"]
+            pattern = r"\r?\n".join(re.escape(line) for line in block.split("\n"))
+            matches = list(re.finditer(pattern, original))
             if (not block.lstrip("\r\n").startswith(START + "\n") or not block.endswith(END + "\n")
-                    or original.count(block) != 1 or tomllib.loads(block) != {"mcp_servers": old}):
+                    or len(matches) != 1 or tomllib.loads(block) != {"mcp_servers": old}):
                 raise ValueError(f"{kind} 中受管理的配置块有变化；请核对后重试")
-            left, _, right = original.partition(block)
-            separator = "\n" if left and right and not left.endswith("\n") and not right.startswith(("\r", "\n")) else ""
+            match = matches[0]
+            left, right = original[:match.start()], original[match.end():]
+            boundary = "\r\n" if match[0].startswith("\r\n") else "\n"
+            separator = boundary if left and right and not left.endswith("\n") and not right.startswith(("\r", "\n")) else ""
             stripped = left + separator + right
         existing = tomllib.loads(stripped).get("mcp_servers", {})
         desired = dict(services)
@@ -166,7 +170,8 @@ def plan_settings(kind, data, previous, services):
                     lines.append(f"{k} = {json.dumps(v, ensure_ascii=False)}")
         block = ("\n" if stripped else "") + "\n".join([*lines, END, ""])
         meta["block"] = block
-        stripped += block
+        first_newline = re.search(r"\r?\n", original)
+        stripped += block.replace("\n", first_newline[0]) if first_newline else block
         tomllib.loads(stripped)
     if kind == CLAUDE:
         meta["groupCreated"] = group_created
@@ -283,25 +288,75 @@ def transaction(project):
         db.execute("PRAGMA secure_delete=ON")
         db.execute("BEGIN EXCLUSIVE")
         db.execute("CREATE TABLE IF NOT EXISTS undo (path TEXT PRIMARY KEY, original BLOB, after_sha TEXT)")
+        if "installed" not in {r[1] for r in db.execute("PRAGMA table_info(undo)")}:
+            db.execute("ALTER TABLE undo ADD installed BLOB")
         db.execute("CREATE TABLE IF NOT EXISTS new_dirs (path TEXT PRIMARY KEY)")
         db.commit()
         restore(project, db)
         yield db
 
 
+def restore_settings(key, before, current, previous, installed):
+    # Only names owned by this transaction may change. The editor may have added unrelated
+    # servers/comments, or the process may have stopped before touching this file.
+    def entries(data):
+        if data is None:
+            return {}
+        text = data.decode("utf-8-sig")
+        return (tomllib.loads(text).get("mcp_servers", {}) if key == CODEX
+                else json.loads(text).get("mcpServers", {}))
+
+    old = previous.get("settings", {}).get(key, {})
+    new = installed.get("settings", {}).get(key, {})
+    names = old.get("entries", {}).keys() | new.get("entries", {}).keys()
+    if not names:
+        raise ValueError(f"恢复记录缺少 {key} 的服务归属")
+    baseline, observed = entries(before), entries(current)
+    if all(baseline.get(name) == observed.get(name) for name in names):
+        return current
+    old_services = {name: {k: v for k, v in entry.items() if k not in ("type", "tool_timeout_sec")}
+                    for name, entry in old.get("entries", {}).items() if name in baseline}
+    restored, _ = plan_settings(key, current, new, old_services)
+    return restored
+
+
 def restore(project, db):
-    rows = list(db.execute("SELECT path, original, after_sha FROM undo ORDER BY rowid DESC"))
-    conflicts = []
-    for key, before, after_sha in rows:
+    rows = list(db.execute("SELECT path, original, after_sha, installed FROM undo ORDER BY rowid DESC"))
+    previous, installed = {}, {}
+    for key, before, _, after in rows:
+        if key == STATE:
+            previous = json.loads(before) if before is not None else {}
+            installed = json.loads(after) if after is not None else {}
+            break
+    else:
+        if rows:
+            state = contents(project_path(project, STATE))
+            previous = installed = json.loads(state) if state is not None else {}
+    resolved = {}
+    for key, before, after_sha, _ in rows:
         if key not in (CODEX, CLAUDE, STATE) and not SKILL_FILE.fullmatch(key):
             raise ValueError("临时安装事务中的路径无效")
         path = project_path(project, key)
         current = contents(path)
+        if current != before and (digest(current) if current is not None else None) != after_sha:
+            if key not in (CODEX, CLAUDE):
+                raise ValueError(f"中断事务中 {key} 已另行修改，已保留恢复记录")
+            try:
+                before = restore_settings(key, before, current, previous, installed)
+            except (ValueError, KeyError, TypeError) as exc:
+                raise ValueError(f"中断事务中 {key} 出现冲突，已保留文件和恢复记录。{exc}") from exc
         if current != before:
-            if (digest(current) if current is not None else None) != after_sha:
-                conflicts.append(key)
-                continue
-            replace(path, before)
+            resolved[key] = (current, before)
+    # Remember the merged originals before replacing anything, so recovery itself is retryable.
+    with db:
+        db.executemany("UPDATE undo SET original=?, after_sha=? WHERE path=?",
+                       [(before, digest(current) if current is not None else None, key)
+                        for key, (current, before) in resolved.items()])
+    for key, (current, before) in resolved.items():
+        path = project_path(project, key)
+        if contents(path) != current:
+            raise ValueError(f"恢复期间 {key} 已变化，已保留恢复记录")
+        replace(path, before)
     for (key,) in db.execute("SELECT path FROM new_dirs ORDER BY length(path) DESC"):
         if not OWNED_DIR.fullmatch(key):
             raise ValueError("临时安装事务中的目录无效")
@@ -310,14 +365,12 @@ def restore(project, db):
     with db:
         db.execute("DELETE FROM undo")
         db.execute("DELETE FROM new_dirs")
-    if conflicts:
-        raise ValueError("中断事务已保留另行修改的文件，请核对 " + ", ".join(conflicts))
 
 
 def apply(project, changes, dirs, db):
     with db:
-        db.executemany("INSERT INTO undo VALUES (?, ?, ?)", [
-            (key, before, digest(after) if after is not None else None)
+        db.executemany("INSERT INTO undo (path, original, after_sha, installed) VALUES (?, ?, ?, ?)", [
+            (key, before, digest(after) if after is not None else None, after if key == STATE else None)
             for key, (before, after) in changes.items()
         ])
         db.executemany("INSERT INTO new_dirs VALUES (?)",
