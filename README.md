@@ -2,6 +2,17 @@
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 
+**#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [发布包及校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.4.0) · [赛事立项与提交](docs/contest-entry.md)
+
+| 在嘉立创专业版重开的工程 | 实际结果 |
+|---|---|
+| [A · 两层 MCU 采集板](tests/cases/mcu-2l/README.md) | 25 个器件。Codex 根据第一轮真实间距错误调整八只串阻，16 个目标网全部连通。全板 DRC 33 → 0，导出双面 Gerber、钻孔、BOM 和贴片表。 |
+| [B · 四层接口板增量改版](tests/cases/eco-4l/bank/README.md) | 44 个器件、88 个引脚，两次从同一源板移动 J2、R1、R2，替换四条 UART 支线。两个最终副本各有 43 网零飞线、全板 DRC 零项，锁定参考线及地铜保持一致。视频采用同一机制的四器件夹具。 |
+| [C · 封闭通道与恢复](tests/cases/blocked-channel/README.md) | 两个可走层各有四段锁铜。模型依据对象和层选择停止，恢复后逐项核对设计、飞线及 DRC，新增目标铜为零。 |
+| [赛事 CLI 练习 · Type-C 充电 555 呼吸灯](tests/cases/555-breather/README.md) | 保存并重新打开 23 器件的原理图和 PCB。17 个网络、64 个引脚一致，ERC、DRC、飞线均为零。呼吸周期有 SPICE 仿真记录，充电和温升待实物测量。 |
+
+这些自制板覆盖指定布局和布线任务。第一轮另取六个公开板族做既有铜段修复，R0/R1/R2 各重复三次，按完整判据通过 **0/54**。其中暴露了板框覆盖、参数转发与原生路由的状态观测问题。每份回执和后续独立复测均可查阅。[跨板评测与原始数据](evaluation/README.md)
+
 ## 从一个具体任务开始
 
 | 工程师要做什么 | 入口 |
@@ -9,14 +20,16 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 查一个规则的出处、适用型号或工具行为 | [查阅 PCB 知识](.agents/skills/lookup-pcb-knowledge/SKILL.md) · [离线知识库及检索示例](knowledge/README.md) |
 | 看某根飞线为什么连不上、被哪个对象挡住 | [诊断飞线](.agents/skills/diagnose-ratline/SKILL.md) |
 | 为 1–3 条普通双焊盘信号规划候选，并在一个副本中应用 | [布线 Skill](.agents/skills/route-selected-nets/SKILL.md) · [多网共享通道实测](tests/cases/shared-corridor/README.md) |
+| 移动指定接口或串阻，比较位置与朝向 | [接口布局](.agents/skills/place-interface-group/SKILL.md) |
+| 改位后替换指定旧线，核对新增铜与受保护对象 | [ECO 支线替换](.agents/skills/replace-eco-traces/SKILL.md) |
 | 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
 | 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
 
-从仓库根目录启动 Harness。Codex 和 Claude Code 的项目配置都提供官方 LCEDA MCP、本地只读知识服务 `chatelectra_knowledge`，以及可直接执行工程动作的 `chatelectra_workbench`。后者提供预览、在副本应用和回读网络三个命名操作，底层继续经官方 stdio 访问指定编辑器。知识服务需要 Python 3.11+ 及 SQLite FTS5，可在 EDA 关闭时查询。用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对。在忽略项目信任配置的 Codex CLI 中，启动时可加 `-c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'` 显式加载。已安装 0.2.0 的用户可直接更新仓库使用知识服务与只读多网预览；向同一副本写入多网需要导入 0.3.0，更新后在 `bridgeInfo().tools` 中核对 `routePathsCopy`。
+从仓库根目录启动 Harness。Codex 和 Claude Code 的项目配置都提供官方 LCEDA MCP、本地只读知识服务 `chatelectra_knowledge`，以及可直接执行工程动作的 `chatelectra_workbench`。后者可以预览、应用副本、读取网络和查询跨进程写入回执，底层继续经官方 stdio 访问指定编辑器。知识服务需要 Python 3.11+ 及 SQLite FTS5，可在 EDA 关闭时查询。用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对。在忽略项目信任配置的 Codex CLI 中，启动时可加 `-c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'` 显式加载。知识库可在 EDA 关闭时查询厂商资料或冻结案例。SQLite 结合全文与稀疏词向量检索，保留型号、适用范围、出处和原文位置。安装 0.4.0 后用 `bridgeInfo().tools` 核对 `routePathsCopy`、`previewEcoRoute` 和 `applyEcoRouteCopy`。
 
 ## 从安装到第一次调用
 
-可直接下载已在 LCEDA Pro 4.1.128 验证的安装包；需要在 Harness 中使用布线或知识检索时，同时取得仓库源码及下述依赖。[下载 0.3.0 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.3.0/chatelectra-bridge-0.3.0.eext) · [版本与 SHA-256](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.3.0)
+可直接下载已在 LCEDA Pro 4.1.128 验证的安装包；需要在 Harness 中使用布线或知识检索时，同时取得仓库源码及下述依赖。[下载 0.4.0 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.4.0/chatelectra-bridge-0.4.0.eext) · [版本与 SHA-256](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.4.0)
 
 1. 在 Windows 安装并打开嘉立创 EDA 专业版。本版本针对 **4.1.128** 开发，终端应能找到 `lceda-pro`。用 `lceda-pro doctor | Out-String` 检查客户端连接。
 2. 用 Node.js 22 或更新版本构建插件。在仓库根目录运行以下命令。
@@ -26,7 +39,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
    npm --prefix extension run build
    ```
 
-3. 在桌面客户端的**扩展管理器**里选择**导入**，打开 `extension/build/chatelectra-bridge-0.3.0.eext` 并启用。不同编辑器版本的管理器入口有差别，官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后可用菜单 **ChatElectra → 桥接状态** 激活并检查接口。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
+3. 在桌面客户端的**扩展管理器**里选择**导入**，打开 `extension/build/chatelectra-bridge-0.4.0.eext` 并启用。不同编辑器版本的管理器入口有差别，官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后可用菜单 **ChatElectra → 桥接状态** 激活并检查接口。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
 4. 在本仓库启动 Harness。**Codex** 对可信项目加载 `.codex/config.toml`，可用 `codex mcp get lceda --json` 核对。**Claude Code** 加载 `.mcp.json`，按客户端提示允许项目 MCP 后，用 `claude mcp get lceda` 核对连接。两个配置都启动 `lceda-pro --mcp stdio`。在已有会话里新增配置时，重新打开项目会话以加载。[Codex MCP](https://developers.openai.com/codex/mcp) · [Claude Code MCP](https://code.claude.com/docs/en/mcp)
 5. 在 EDA 打开要操作的 PCB 标签页。用 `lceda-pro session list | Out-String` 找到**与该工程匹配**的 session。多个编辑器间的 session 和 PCB UUID 各自独立。
 
@@ -80,6 +93,8 @@ codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--
 | `captureBoard` | `boardId, region?`。抓取当前真实渲染视口，指定与 bbox 同格式的 region 会改变编辑器视口。返回 PNG/JPEG 的 MIME、字节数与 Base64。 |
 | `previewPlacement` | `boardId, moves:[{id,x,y,rotation?}]`。按图元 ID 预览未锁定器件的新位姿。坐标为绝对 mil，角度为度，省略旋转则保留原角度。返回变化和本会话的 `previewId`。 |
 | `applyPlacementCopy` | `boardId, previewId, requestId`。核验预览后在副本上移动/旋转，回读、保存并返回 `copyBoardId`、状态和已确认器件 ID。 |
+| `previewEcoRoute` | `boardId, paths`。为 1–8 个普通双端网列出每条旧铜的 removeIds、目标宽度、层和新路径，返回绑定基线的 previewId。 |
+| `applyEcoRouteCopy` | `boardId, previewId, requestId`。在副本替换该次预览中的旧铜，回读几何和保护记录并保存。 |
 | `locateObject` | `boardId, id`。将目标标签页的视口缩放到图元，保留已有选区。 |
 | `runDrc` | `boardId, limit?`。运行完整详细检查，返回 `state, failedItems, totalCount, checkedAt` 和明细。续页传 `boardId, expectedCheckedAt, offset, limit` 读取同一次报告。 |
 | `routeCopy` | `boardId, nets, requestId`。会在当前工程树**新增独立 PCB 副本**，将其设为活动页，在副本上向常规原生路由器提交明确指定的网络。要求网络清单非空且无重复。可选 `layers` 限定未锁定的信号层，`cornerDegrees` 为 45 或 90，`priority` 为 `completion` 或 `speed`。 |
@@ -107,7 +122,7 @@ node extension/scripts/capture-board.mjs --session <session-id> --board <pcb-uui
 
 ### 让 Codex 或 Claude Code 为普通信号规划走线
 
-已有 v0.2.0 插件的用户可以继续使用当前安装。将仓库更新到包含本 Skill 的版本，运行 `npm --prefix extension ci`，在仓库根目录打开 Harness。Codex 从 `.agents/skills` 发现 Skill，Claude Code 从 `.claude/skills` 加载同一份工作说明。[布线 Skill](.agents/skills/route-selected-nets/SKILL.md)
+同层单网预览和落铜从 0.2.0 起可用，多网同副本写入从 0.3.0 起可用，指定旧铜的 ECO 替换从 0.4.0 起可用。将仓库更新到包含本 Skill 的版本，运行 `npm --prefix extension ci`，在仓库根目录打开 Harness。Codex 从 `.agents/skills` 发现 Skill，Claude Code 从 `.claude/skills` 加载同一份工作说明。[布线 Skill](.agents/skills/route-selected-nets/SKILL.md)
 
 要试用自制样板，在仓库根目录运行以下命令。打开输出路径中的 `.eprj3`，双击工程树中的 PCB，再把该工程的 session 和输出的 pcbId 填入指令。目标目录须为新目录。
 

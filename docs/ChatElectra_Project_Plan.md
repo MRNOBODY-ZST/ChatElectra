@@ -33,6 +33,18 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 
 两层 MCU 样板 A、四层增量改版 B、制造文件、跨板对照、独立用户复现及赛事交付继续按第 10、11、13 章的整板判据推进。普通网微例和知识检索的开发集成绩各自单列。
 
+### 2026-12-11 实施记录 · 三项工程验收与公开留出集
+
+| 项目计划中的判据 | 当前可重放的证据 |
+|---|---|
+| G1 工程保真 | A 核对八只串阻的位姿、锁定支持铜及制造清单。B 在 44 件四层板上将原理图与 PCB 按器件 UID、封装、88 个引脚逐项对应，两次改位后重开；C 从副本停止后恢复并核对原生设计摘要和每条 DRC。[A](../tests/cases/mcu-2l/README.md) · [B](../tests/cases/eco-4l/bank/README.md) · [C](../tests/cases/blocked-channel/README.md) |
+| G2 连通和 DRC | A 的 16 个目标网铜连通，23 网整板零飞线、零 DRC。B 的两个最终副本各有 43 网零飞线、零 DRC，含 L2 地和固定参考对。C 维持一条有连续几何隔断证据的未连网。A/B 没有实物电气测试记录。[A 板完整报告](../tests/cases/mcu-2l/run.json) · [B 板完整报告](../tests/cases/eco-4l/bank/bank-report.json) · [C 的模型与回读](evidence/blocked-channel-model.json) |
+| G3 工程意图 | A 在真实间距冲突后更换八只串阻的位置；B 仅改 J2、R1、R2 及其四条 UART 支线，两个位置各写八段新顶层铜，参考对、地铜及固定接口逐项受保护。C 模型根据本次目标网及八个锁定图元停止。差分阻抗、时序、热及供电实测需相应工艺参数与实物。[A 的模型轨迹](../tests/cases/mcu-2l/model-run.json) · [B 的允许改动范围](../tests/cases/eco-4l/bank/contract.json) |
+| G4 质量比较 | 同一 A 板的原生与固定布局对照、共享通道的两种网序均有实测。六个独立公开板族的第一轮 54 个槽位全部封存，完整通过 0 次。修复或扩大支持范围后的回测另列批次。专业观感盲评仍需独立工程师。[A 对照](../tests/cases/mcu-2l/baselines.json) · [共享通道](../tests/cases/shared-corridor/README.md) · [留出集的分母、失败和复测](../evaluation/README.md) |
+| G5 性能 | A 的 641 对象索引抽取 120 次，覆盖 109 个不同原生 ID，热查询 p95 为身份 0.0119 ms、区域 0.5154 ms。A 的一次真实模型运行从候选选择到回验和导出约 68.7 秒。首次有效进度、冷启动及多次端到端分位数仍须按同一计时边界采集。[索引取样](evidence/mcu-index-latency.json) · [模型用时](../tests/cases/mcu-2l/model-run.json) |
+| Skill 与知识 | 两种 Harness 可发现 6 个项目 Skill。知识库 27 张卡、15 个来源、38 处引文，支持独立作用域、SQLite 全文和稀疏向量检索。6 道另行封存的真实模型问答中，3 题给出正确数值、单位与对应引文，3 题在缺证据时保留未知。Claude Code 已验证 MCP 连接。[知识库](../knowledge/README.md) · [问答实测](../knowledge/audit-result-v1.json) |
+| 安装、开发与竞赛材料 | GitHub 仓库公开并保留历史。0.4.0 通过干净检出编译及 127 项插件测试，发布包、中文视频及字幕已匿名下载并核对散列。前置 555 练习含真实原理图、PCB、ERC/DRC、SPICE 及重开记录。独立用户复验、本人报名及作品提交、硬件量测各自保留待办。[版本与校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.4.0) · [4 分 42 秒演示](demo/README.md) · [555 练习](../tests/cases/555-breather/README.md) · [本人提交材料](contest-entry.md) |
+
 ## 01 · 立项决策与产品边界
 
 **建议以「ChatElectra PCB助手」报名。** 项目副标题为“可验证的 PCB 布局布线与增量改版助手”。 工程师打开已有工程，选中一个功能块，提出“连接器位置固定，把传感接口移到右侧，重新布受影响的普通信号”。助手应找出受影响的焊盘、网络和锁定铜，给出可比较的候选，说明哪一条约束决定了结果，经确认写入工程副本。用户重开板、跑检查、查看前后差异，能继续手工编辑。走不通时，工具要能指出卡在哪一层、哪两个障碍物之间，以及已经尝试的修改。这个任务同时检验了工程理解、算法、交互、局部改版和验证。
