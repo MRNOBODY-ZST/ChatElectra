@@ -52,9 +52,12 @@ def eagle_import_rules(raw, target):
 
 
 def result_record(path, data):
+    candidates = data.get("candidates", 1)
+    if data.get("diagnostic", {}).get("kind") == "read-only-planner-region-observation":
+        candidates = int(data["diagnostic"]["plan"]["status"] == "planned")
     return {**{key:data[key] for key in ("board","mode","trial","status","wallSeconds","maskedSha256")},
             "evidenceFile":path.name,"evidenceSha256":digest(path.read_bytes()),
-            "candidates":data.get("candidates",1),"replans":data.get("replans",0)}
+            "candidates":candidates,"replans":data.get("replans",0)}
 
 
 def run(board, preflight, tools, cache, output, repeat, inspect_region_only=False):
