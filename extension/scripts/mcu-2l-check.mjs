@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import JSZip from 'jszip';
-import { captureEvidence, edgeClearance, focus, newlyIntroduced, violations, withFixtureSession } from './routing-benchmark.mjs';
+import { captureEvidence, designHash, edgeClearance, focus, newlyIntroduced, violations, withFixtureSession } from './routing-benchmark.mjs';
 import { componentList, readDesign, spec, targetNets } from './mcu-2l-design.mjs';
 import { verifyDesign } from './mcu-2l.mjs';
 import { captureRegionSnapshot } from './board-snapshot.mjs';
@@ -140,7 +140,7 @@ export async function routeAndReopen(call,native,boardId,requestId,progress=()=>
   return job;
 }
 
-async function evaluate(input,folder,model) {
+export async function evaluate(input,folder,model,allowed=[0,45,-45,80,-80]) {
   const start=performance.now(),events=[];
   const progress=(stage,detail={})=>{
     const event={stage,atMs:Math.round(performance.now()-start),...detail};
@@ -168,7 +168,7 @@ async function evaluate(input,folder,model) {
     // Detailed DRC updates editor bookkeeping. Freeze that actual canvas before asking the host to copy it.
     assert.equal(await native('return await eda.pcb_Document.save();'),true);
     await focus(native,input.pcbId,true);
-    const candidates=[], decisions=[], allowed=[0,45,-45,80,-80];
+    const candidates=[], decisions=[];
     let placement;
     const began=performance.now();
     while (candidates.length < allowed.length) {
@@ -218,7 +218,7 @@ async function evaluate(input,folder,model) {
     assert.equal(unexpectedPlacement.length,0,JSON.stringify(unexpectedPlacement));
     assert.equal(await native('return await eda.pcb_Document.save();'),true);
     await focus(native,placement.copyBoardId,true);
-    const job=await routeAndReopen(call,native,placement.copyBoardId,'route-'+input.pcbId,progress);
+    const job=await routeAndReopen(call,native,placement.copyBoardId,'route-'+placement.copyBoardId,progress);
     const result=await read(job.copyId);verifyDesign(result,true,offset);
     assert.equal(protectedRouteHash(result.raw),protectedHash,'protected native records');
     const targetCopper=verifyTargetCopper(result);
@@ -237,7 +237,8 @@ async function evaluate(input,folder,model) {
     await focus(native,input.pcbId);
     const sourceAfter=await read(input.pcbId);
     assert.deepEqual(sourceAfter.ratlines.sort(),original.ratlines);
-    assert.equal(protectedRouteHash(sourceAfter.raw),protectedRouteHash(original.raw));
+    const sourceDesignHash=designHash(original.raw);
+    assert.equal(designHash(sourceAfter.raw),sourceDesignHash);
     const finished=progress('exports-and-source-checked',{sourceBoardId:input.pcbId});
     return {fixture:'mcu-2l',bridge,sourceBoardId:input.pcbId,layoutBoardId:placement.copyBoardId,routedBoardId:job.copyId,
       timing:{clock:'performance.now',environment:{platform:process.platform,release:os.release(),cpu:os.cpus()[0]?.model,
@@ -245,7 +246,7 @@ async function evaluate(input,folder,model) {
         coldSessionStartupMs:ready,readyToFirstBoardSummaryMs:first-ready,readyToReopenAndDrcMs:verified-ready,
         totalIncludingStartupAndExportsMs:finished,userWaitMs:0,events},
       verifiedRefs:parts.length,sourceRatlines:original.ratlines,remainingRatlines:result.ratlines,protectedHash,targetCopper,
-      sourceUnchanged:true,candidates,modelDecisions:model ? decisions : undefined,elapsedMs:Math.round(performance.now()-began),
+      sourceUnchanged:true,sourceDesignHash,candidates,modelDecisions:model ? decisions : undefined,elapsedMs:Math.round(performance.now()-began),
       moved:parts.filter(p=>p.desired).map(p=>({ref:p.ref,from:p.at,to:[p.desired[0]+offset,p.desired[1],p.desired[2]]})),
       drcBefore:drcBefore.map(JSON.parse),drcAfter:drcAfter.map(JSON.parse),introducedViolations:newlyIntroduced(drcBefore,drcAfter).map(JSON.parse),
       beforeImage,afterImage,exports,manufacturingReview,engineeringDrcPassed:!result.ratlines.length && !drcAfter.length};
