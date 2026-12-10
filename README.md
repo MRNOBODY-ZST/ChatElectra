@@ -2,6 +2,18 @@
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 
+## 从一个具体任务开始
+
+| 工程师要做什么 | 入口 |
+|---|---|
+| 查一个规则的出处、适用型号或工具行为 | [查阅 PCB 知识](.agents/skills/lookup-pcb-knowledge/SKILL.md) · [离线知识库及检索示例](knowledge/README.md) |
+| 看某根飞线为什么连不上、被哪个对象挡住 | [诊断飞线](.agents/skills/diagnose-ratline/SKILL.md) |
+| 为 1–3 条普通双焊盘信号规划候选，并在一个副本中应用 | [布线 Skill](.agents/skills/route-selected-nets/SKILL.md) · [多网共享通道实测](tests/cases/shared-corridor/README.md) |
+| 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
+| 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
+
+从仓库根目录启动 Harness。两个项目配置分别提供官方 LCEDA MCP 和本地只读 `chatelectra_knowledge` 服务。知识服务需要 Python 3.11+ 及 SQLite FTS5，可在 EDA 关闭时查询。用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对。在忽略项目信任配置的 Codex CLI 中，启动时可加 `-c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'` 显式加载。已安装 0.2.0 的用户可直接更新仓库使用知识服务与只读多网预览；向同一副本写入多网需要导入 0.3.0，更新后在 `bridgeInfo().tools` 中核对 `routePathsCopy`。
+
 ## 从安装到第一次调用
 
 1. 在 Windows 安装并打开嘉立创 EDA 专业版。本版本针对 **4.1.128** 开发，终端应能找到 `lceda-pro`。用 `lceda-pro doctor | Out-String` 检查客户端连接。
@@ -12,7 +24,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
    npm --prefix extension run build
    ```
 
-3. 在桌面客户端的**扩展管理器**里选择**导入**，打开 `extension/build/chatelectra-bridge-0.2.0.eext` 并启用。不同编辑器版本的管理器入口有差别，官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后可用菜单 **ChatElectra → 桥接状态** 激活并检查接口。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
+3. 在桌面客户端的**扩展管理器**里选择**导入**，打开 `extension/build/chatelectra-bridge-0.3.0.eext` 并启用。不同编辑器版本的管理器入口有差别，官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后可用菜单 **ChatElectra → 桥接状态** 激活并检查接口。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
 4. 在本仓库启动 Harness。**Codex** 对可信项目加载 `.codex/config.toml`，可用 `codex mcp get lceda --json` 核对。**Claude Code** 加载 `.mcp.json`，按客户端提示允许项目 MCP 后，用 `claude mcp get lceda` 核对连接。两个配置都启动 `lceda-pro --mcp stdio`。在已有会话里新增配置时，重新打开项目会话以加载。[Codex MCP](https://developers.openai.com/codex/mcp) · [Claude Code MCP](https://code.claude.com/docs/en/mcp)
 5. 在 EDA 打开要操作的 PCB 标签页。用 `lceda-pro session list | Out-String` 找到**与该工程匹配**的 session。多个编辑器间的 session 和 PCB UUID 各自独立。
 
@@ -70,6 +82,7 @@ codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--
 | `runDrc` | `boardId, limit?`。运行完整详细检查，返回 `state, failedItems, totalCount, checkedAt` 和明细。续页传 `boardId, expectedCheckedAt, offset, limit` 读取同一次报告。 |
 | `routeCopy` | `boardId, nets, requestId`。会在当前工程树**新增独立 PCB 副本**，将其设为活动页，在副本上向常规原生路由器提交明确指定的网络。要求网络清单非空且无重复。可选 `layers` 限定未锁定的信号层，`cornerDegrees` 为 45 或 90，`priority` 为 `completion` 或 `speed`。 |
 | `routePathCopy` | `boardId, requestId, net, layer, widthMil, points:[{x,y},…]`。在新副本对指定网按顺序写 1 至 128 段同层铜线。重新读取网络、层、线宽、实际线段覆盖，允许宿主拆分或合并共线铜。成功后保存副本。 |
+| `routePathsCopy` | `boardId, requestId, paths`。2–3 个不同网各给出 `{net,layer,widthMil,points}`。在同一副本上写入全部路径、回读铜、核验保护对象、保存一次。中途失败的回执列出已确认线段及副本 ID。 |
 | `routeStatus` | `jobId`。读取本会话创建的作业进度、错误与副本 ID。 |
 | `saveRouteCopy` | `jobId`。在原生路由作业完成后，保存仍处于活动状态的该作业副本，核对 `saved:true`。 |
 | `cancelRoute` | `jobId`。在目标副本上请求取消作业，返回宿主确认状态，保留副本供检查。 |

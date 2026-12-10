@@ -2,3 +2,7 @@
 command = "lceda-pro"
 args = ["--mcp", "stdio"]
 tool_timeout_sec = 120
+
+[mcp_servers.chatelectra_knowledge]
+command = "python"
+args = ["knowledge/mcp_server.py"]
