@@ -14,8 +14,7 @@ from probe_poured import copy_native_project, directory_digest
 from run_native import eagle_import_rules
 
 
-def workbench(output, arguments):
-    tool="review_pour_clearance"
+def workbench(output, arguments, tool="review_pour_clearance"):
     calls=[{"method":"initialize","params":{"protocolVersion":"2025-06-18"}},
            {"method":"tools/list"},{"method":"tools/call","params":{"name":tool,"arguments":arguments}}]
     messages="".join(json.dumps({"jsonrpc":"2.0","id":i,**call})+"\n" for i,call in enumerate(calls,1))

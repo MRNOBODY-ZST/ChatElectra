@@ -50,17 +50,19 @@ def harness_reply(result):
         compact["pourNetCount"] = len(result["pourNets"])
         compact["netScope"] = "union-of-requested-pour-nets"
         compact["netEvidence"] = "native.json#/frames"
-    for key in ("pourNets", "pourNet", "captureDir", "boardId", "trace", "designSha256", "gerberSha256", "upperWitness"):
+    for key in ("boardId", "designSha256", "net", "startId", "endId", "projectedCandidate", "pourNets",
+                "pourNet", "captureDir", "trace", "gerberSha256", "upperWitness"):
         if key in result and size({**compact, key: result[key]}) <= MAX_REPLY_BYTES:
             compact[key] = result[key]
     return compact
 
 
-def run(args):
+def run(args, *, gap=False):
     live = "session" in args
     if live == ("captureId" in args):
         raise ValueError("Supply exactly one of session (capture) or captureId (offline replay)")
-    for field in ("boardId", "traceId", "traceNet", "pourNet", "session" if live else "captureId"):
+    fields = ("net","startId","endId") if gap else ("traceId","traceNet")
+    for field in ("boardId", *fields, "pourNet", "session" if live else "captureId"):
         value = args[field]
         if not isinstance(value, str) or not value or value != value.strip() or "\0" in value:
             raise ValueError("Expected nonempty, unpadded text for " + field)
@@ -69,8 +71,13 @@ def run(args):
             isinstance(net, str) and net and net == net.strip() and "\0" not in net for net in extra_nets):
         raise ValueError("additionalPourNets must be a list of exact nonempty net names")
     net_names = [args["pourNet"], *extra_nets]
-    if len(net_names) != len(set(net_names)) or args["traceNet"] in net_names:
-        raise ValueError("Reference pour nets and traceNet must all be distinct")
+    if len(net_names) != len(set(net_names)) or args["net" if gap else "traceNet"] in net_names:
+        raise ValueError("Target net and reference pour nets must all be distinct")
+    if gap:
+        if args["startId"] == args["endId"]:
+            raise ValueError("The gap must bind two different anchor IDs")
+        if (not live or "designSha256" in args) and not re.fullmatch("[0-9a-f]{64}", str(args.get("designSha256",""))):
+            raise ValueError("Expected the source PCB designSha256")
     capture_id = uuid4().hex if live else args["captureId"]
     if not re.fullmatch(r"[0-9a-f]{32}", capture_id):
         raise ValueError("Expected a 32-character lowercase hexadecimal captureId")
@@ -82,12 +89,21 @@ def run(args):
         raise FileExistsError("Capture ID already exists")
     if not live and not published(directory):
         return {"status": "unknown", "reason": "capture-not-found-or-incomplete"}
-    script = "capture_pour_clearance.py" if live else "review_pour_distance.py"
-    command = [sys.executable, str(EVALUATION / script), str(directory),
-               "--trace-id=" + args["traceId"], "--trace-net=" + args["traceNet"], "--pour-net=" + args["pourNet"]]
+    if gap:
+        command = [sys.executable, str(EVALUATION / "preview_gap_pour.py"), str(directory), "--board-id="+args["boardId"],
+                   "--net="+args["net"], "--start-id="+args["startId"], "--end-id="+args["endId"]]
+        if "designSha256" in args:
+            command.append("--design-sha256="+args["designSha256"])
+    else:
+        script = "capture_pour_clearance.py" if live else "review_pour_distance.py"
+        command = [sys.executable, str(EVALUATION / script), str(directory),
+                   "--trace-id=" + args["traceId"], "--trace-net=" + args["traceNet"]]
+        if live:
+            command.append("--board-id=" + args["boardId"])
+    command.append("--pour-net=" + args["pourNet"])
     command.extend("--additional-pour-net=" + net for net in extra_nets)
     if live:
-        command += ["--session=" + args["session"], "--board-id=" + args["boardId"]]
+        command.append("--session=" + args["session"])
     try:
         expected_status = "bounded"
         try:
@@ -102,12 +118,17 @@ def run(args):
         if result.get("status") != expected_status:
             raise ValueError("Copper measurement status contradicts the worker exit")
         if expected_status == "bounded":
-            trace = result["trace"]
-            scope_matches = (result.get("pourNets") == net_names and "pourNet" not in result if extra_nets
-                             else result.get("pourNet") == args["pourNet"] and "pourNets" not in result)
-            if (result["boardId"] != args["boardId"] or (live and result["sessionId"] != args["session"])
-                    or (trace["id"], trace["net"], trace["layer"]) != (args["traceId"], args["traceNet"], 2)
-                    or not scope_matches):
+            if gap:
+                bound = (result.get("kind") == "unrouted-bottom-gap/v1" and result.get("pourNets") == net_names
+                         and result.get("layer") == 2 and all(result.get(k) == args[k] for k in fields)
+                         and re.fullmatch("[0-9a-f]{64}",str(result.get("designSha256","")))
+                         and ("designSha256" not in args or result["designSha256"] == args["designSha256"]))
+            else:
+                trace = result["trace"]
+                bound = ((trace["id"], trace["net"], trace["layer"]) == (args["traceId"], args["traceNet"], 2) and
+                         (result.get("pourNets") == net_names and "pourNet" not in result if extra_nets
+                          else result.get("pourNet") == args["pourNet"] and "pourNets" not in result))
+            if result["boardId"] != args["boardId"] or (live and result["sessionId"] != args["session"]) or not bound:
                 return {"status": "unknown", "reason": "measurement-identity-mismatch"}
         else:
             reason = result.get("reason")

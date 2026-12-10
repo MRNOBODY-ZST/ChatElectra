@@ -42,6 +42,12 @@ TOOLS = [
                {"boardId":TEXT,"traceId":TEXT,"traceNet":TEXT,"pourNet":TEXT,"session":TEXT,
                 "additionalPourNets":{"type":"array","uniqueItems":True,"items":TEXT},
                 "captureId":{"type":"string","pattern":"^[0-9a-f]{32}$"}},("session","captureId","additionalPourNets"),False),
+    descriptor("preview_gap_pour_clearance","预览尚未布线的底层断口到当前异网铺铜的净距。给出一条实时飞线的两个等宽直线锚点 ID 以及全部底层铺铜网。session 模式从源 PCB 只读导出两份制造图并保存到本地；captureId 模式须传首次取得的 designSha256 复算。输出拟布直线到现状铺铜的净距区间。",
+               {"boardId":TEXT,"net":TEXT,"startId":TEXT,"endId":TEXT,"pourNet":TEXT,"session":TEXT,
+                "designSha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+                "additionalPourNets":{"type":"array","uniqueItems":True,"items":TEXT},
+                "captureId":{"type":"string","pattern":"^[0-9a-f]{32}$"}},
+               ("session","captureId","designSha256","additionalPourNets"),False),
     descriptor("inspect_placement_group","从指定活动 PCB 读取所选位号的原始 ID、绝对位姿及实际焊盘网名和位置。",
                {"session":TEXT,"boardId":TEXT,"refs":{"type":"array","items":TEXT,"uniqueItems":True,"minItems":1,"maxItems":32}}),
     descriptor("route_copy_receipt","按源板 ID 和 requestId 查询本机已持久化的写入回执，编辑器关闭时也能查看。",
@@ -67,6 +73,8 @@ def call_action(name, args):
         return write_receipts.status(args["boardId"],args["requestId"])
     if name=="review_pour_clearance":
         return workbench_pour.run(args)
+    if name=="preview_gap_pour_clearance":
+        return workbench_pour.run(args,gap=True)
     if name=="inspect_placement_group":
         refs=args["refs"]
         if not isinstance(refs,list) or not 1<=len(refs)<=32 or not all(isinstance(r,str) and r.strip() for r in refs) or len(set(refs))!=len(refs):
