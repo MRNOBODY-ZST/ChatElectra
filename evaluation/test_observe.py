@@ -39,9 +39,12 @@ class FrozenObserver(unittest.TestCase):
             cfg=root/"args.json"
             cfg.write_text(json.dumps({"mode":"R0-native","directory":str(root)}))
             runner=src/"run_native.py"
-            runner.write_text("import subprocess\nfrom pathlib import Path\n"
+            runner.write_text("import json, subprocess, sys\nfrom pathlib import Path\n"
                 f"w=Path({str(root/'setup')!r})\nif not w.exists():\n w.touch()\n raise RuntimeError('setup timeout')\n"
-                f"subprocess.run(['node',{str(mock)!r},{str(cfg)!r}],capture_output=True,text=True,check=True)\n",encoding="utf8")
+                f"subprocess.run(['node',{str(mock)!r},{str(cfg)!r}],capture_output=True,text=True,check=True)\n"
+                "if w.with_suffix('.close').exists():\n out=Path(sys.argv[sys.argv.index('--out')+1])\n"
+                " (out/'mock-R0-native-1.json').write_text(json.dumps(dict(board='mock',mode='R0-native',trial=1)))\n"
+                " raise PermissionError('directory cleanup failed')\n",encoding="utf8")
             for options in (["init","-q"],["add","evaluation/run_native.py"],
                             ["-c","user.email=fixture@example.invalid","-c","user.name=fixture","commit","-qm","fixture"]):
                 subprocess.run(["git",*options],cwd=root,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -54,6 +57,13 @@ class FrozenObserver(unittest.TestCase):
             self.assertEqual(side["nativeStatus"],"timeout")
             raw=output/"stages/mock-R0-native-1.raw"
             self.assertEqual(json.loads(raw.read_bytes()),{"status":"timeout","reason":"native-attempt-error"})
+            (root/"setup.close").touch()
+            second=root/"second"
+            with self.assertRaises(PermissionError):
+                run_frozen(root,["--board","mock","--mode","R0-native","--out",str(second),"--trials","1","--resume"])
+            trace=json.loads((second/"stages/mock-R0-native-1.json").read_bytes())
+            self.assertEqual(trace["afterReceiptError"]["type"],"PermissionError")
+            self.assertFalse(list((second/"stages").glob("setup-*.json")))
 
     def test_ledger_verifies_existing_receipts_before_adding_more(self):
         boards=json.loads((ROOT/"holdout-preflight.json").read_bytes())["boards"]

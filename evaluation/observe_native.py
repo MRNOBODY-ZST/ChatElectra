@@ -54,8 +54,9 @@ def run_frozen(checkout, args):
     frozen=subprocess.check_output(["git","show","HEAD:evaluation/run_native.py"],cwd=checkout)
     stages=opts.out/"stages"
     launched=False
+    launched_trace=None
     def invoke(command,*pos,**kw):
-        nonlocal launched
+        nonlocal launched, launched_trace
         if not (isinstance(command,list) and len(command)>2 and command[0]=="node"
                 and Path(command[1]).name=="native_baseline.mjs"):
             return actual_run(command,*pos,**kw)
@@ -68,6 +69,7 @@ def run_frozen(checkout, args):
              "phases":[]}
         stages.mkdir(parents=True,exist_ok=True)
         path=stages/f"{opts.board}-{mode}-{trial}.json"
+        launched_trace=path
         launched=True
         with path.open("x",encoding="utf8",newline="\n") as pending:
             pending.write(json.dumps({**log,"classification":"native-child-launch-pending"})+"\n")
@@ -128,8 +130,17 @@ def run_frozen(checkout, args):
                 if (opts.out/(raw.stem+".json")).is_file():
                     raw.unlink()
             return
-        except (RuntimeError,subprocess.SubprocessError,OSError) as error:
+        except (RuntimeError,subprocess.SubprocessError,OSError,json.JSONDecodeError) as error:
             if launched:
+                # On Windows a process can release the temporary working directory
+                # after the complete scored receipt has already been written.
+                receipt=opts.out/launched_trace.name
+                if receipt.is_file():
+                    final=json.loads(receipt.read_bytes())
+                    trace=json.loads(launched_trace.read_bytes())
+                    if all(final.get(k)==trace.get(k) for k in ("board","mode","trial")):
+                        trace["afterReceiptError"]={"type":type(error).__name__,"winerror":getattr(error,"winerror",None)}
+                        launched_trace.write_text(json.dumps(trace,indent=2)+"\n",encoding="utf8",newline="\n")
                 raise
             stages.mkdir(parents=True,exist_ok=True)
             kind="timeout" if "timeout" in str(error).lower() else type(error).__name__
