@@ -1038,8 +1038,8 @@
     "id": "holdout.bmp-cs-rebuild-controls",
     "scope": "holdout-v2",
     "title": "BMP280 CS 遮盖线与完整板的独立覆铜重建对照",
-    "summary": "独立研究将同一 BMP280 完整板和 CS 遮盖板分别重建覆铜并保存重开。两臂重开后全板飞线为零，完整 DRC 各剩 2 项，目标线外各新增顶部与底部 POURED。遮盖板在重建前先创建一条 CS 线，因此这组对照证明了阶段性连通与填充读回，不证明 CS 到地铜的最小距离，也不属于六板正式评分。",
-    "requires": "仅适用于固定 BMP280 源版本、遮盖 SHA、宿主版本和提交中记录的独立研究。只能分别绑定完整板臂或遮盖板臂的源目录、PCB UUID 和重开回执。不得把这组额外 POURED 或旧回执的重复键处理当作当前规划器的写入保护。",
+    "summary": "独立研究将同一 BMP280 完整板和 CS 遮盖板分别重建覆铜并保存重开。两臂重开后全板飞线为零，完整 DRC 各剩 2 项，目标线外各新增顶部与底部 POURED。遮盖板在重建前先创建一条 CS 线，因此这组对照证明了阶段性连通与填充读回，不证明 CS 到地铜的最小距离，也不属于六板正式评分。 第二次独立运行逐条比对关联接口与全局列表的填充子区域 ID、填充标志、宽度和完整路径，两个新会话的顶层 24、底层 5 个子区域均核对通过，11 个重读字段一致。",
+    "requires": "固定 BMP280 源版本、遮盖 SHA、宿主 4.1.128。区分第一组 0.5.0 与第二组 0.5.1 的独立回执；后者在遇到重复规范化记录时停止并对完整填充清单作双向核对。报告数值时绑定完整板臂或遮盖板臂的源目录、PCB UUID、保存阶段和重开会话。",
     "keywords": [
       "BMP280",
       "CS",
@@ -1053,13 +1053,20 @@
       "遮盖板",
       "重开",
       "zero rats",
-      "最小距离"
+      "最小距离",
+      "fillInventoryCheck",
+      "完整路径",
+      "双向核对",
+      "11 个字段"
     ],
     "evidence": [
       "holdout.bmp-rebuild-summary",
       "holdout.bmp-rebuild-original",
       "holdout.bmp-rebuild-masked",
-      "holdout.bmp-rebuild-reopen"
+      "holdout.bmp-rebuild-reopen",
+      "holdout.bmp-rebuild-v2-protocol",
+      "holdout.bmp-rebuild-v2-result",
+      "holdout.bmp-rebuild-v2-masked-fills"
     ]
   },
   {

@@ -283,6 +283,24 @@
       "sha256": "d555697ba2abb838f5c7f780b09c82007cb7e311303c47cba5a0a49b5eb8ff40",
       "retrieved": "2026-12-10",
       "path": "evaluation/rule-regression/bmp280-region-051/bmp280-R1-deterministic-1.json"
+    },
+    "bmp-control-v2-summary": {
+      "title": "BMP280 第二组独立覆铜重建与填充清单复核",
+      "publisher": "ChatElectra（板源自 Adafruit，CC BY-SA 3.0）",
+      "revision": "03c6b2d3d2386325a7a7ddbb77b8a5ad0f19f610",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/03c6b2d3d2386325a7a7ddbb77b8a5ad0f19f610/evaluation/rule-regression/bmp280-region/README.md",
+      "sha256": "192c63aff7b70db84d3ffd1cc8300025023ce334b761ad632a76016a3cdb3ec4",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/bmp280-region/README.md"
+    },
+    "bmp-control-v2-json": {
+      "title": "BMP280 第二组两臂重建后的原生读回",
+      "publisher": "ChatElectra（板源自 Adafruit，CC BY-SA 3.0）",
+      "revision": "03c6b2d3d2386325a7a7ddbb77b8a5ad0f19f610",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/03c6b2d3d2386325a7a7ddbb77b8a5ad0f19f610/evaluation/rule-regression/bmp280-region/rebuild-control-2.json",
+      "sha256": "9ae42a2ad0cff920db6cc36b1cb7868d2378c4b412c02ebe45057310533c6d0c",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/bmp280-region/rebuild-control-2.json"
     }
   },
   "passages": {
@@ -923,6 +941,30 @@
         6541
       ],
       "excerpt": "          \"priority\": 1,\n          \"fillMethod\": \"solid\",\n          \"preserveSilos\": false,\n          \"linkedRegion\": null"
+    },
+    "holdout.bmp-rebuild-v2-protocol": {
+      "source": "bmp-control-v2-summary",
+      "lines": [
+        50,
+        50
+      ],
+      "excerpt": "第二组重新从公开源导入两份工程，使用 `f119383` 中的观测器和 0.5.1 扩展包。观测器遇到重复的规范化原生 header 即中止；对每个 `getCopperRegion()` 对照全局 `pcb_PrimitivePoured.getAll()`，按子区域 ID、填充标志、宽度和完整路径的多重集双向核对，检测遗漏或孤立的全局 Poured。两个试验副本均通过，且新隐藏会话要求的 11 个字段全部与已保存的文档重开读回一致（`freshReadVerified=true`）。"
+    },
+    "holdout.bmp-rebuild-v2-result": {
+      "source": "bmp-control-v2-summary",
+      "lines": [
+        52,
+        52
+      ],
+      "excerpt": "完整板的规范化记录数从 781 到 783。遮盖板从 780 到 781（补线）再到 783（重建）；两者都只多出顶、底层的两个 POURED，遮盖板另加预期的底层 CS LINE。两臂没有删减或改写已有规范化设计记录，适配后的规则哈希相同。两臂保存后的飞线和 DRC 结果与第一组相同，残留 2 项 DRC，新增 0 项。两个新会话对顶层 24 个、底层 5 个 fill 的完整清单均核对通过，两臂同层落盘后路径几何签名逐层相同。读回不包含额外的 CS 至 GND 实铜间距测量，六板验收中的完整原生保真度和仅准许一条 LINE 两项仍不能标为通过。[第二组完整回执](rebuild-control-2.json) · [规范化记录规则](../../native-records.mjs) · [铺铜多重集审计与逐阶段读回](../../bmp280-fill-control.mjs)"
+    },
+    "holdout.bmp-rebuild-v2-masked-fills": {
+      "source": "bmp-control-v2-json",
+      "lines": [
+        4350,
+        4367
+      ],
+      "excerpt": "          {\n            \"id\": \"ie0\",\n            \"parent\": \"ie0\",\n            \"layer\": 1,\n            \"fills\": 24,\n            \"fillMultisetSha256\": \"198a04724a460426dd0e614d4fffb596c5865d94e57802fcaf49143a47317117\"\n          },\n          {\n            \"id\": \"ie1\",\n            \"parent\": \"ie1\",\n            \"layer\": 2,\n            \"fills\": 5,\n            \"fillMultisetSha256\": \"27d055b767398c96f95bbfa135efa62f7fae3e41891ed807d631bd71f6eeb9ac\"\n          }\n        ],\n        \"ruleSha256\": \"5fa2188479d2eb7c1abfa23ed26a205c099d968fde18f6706ec970211a2c4876\",\n        \"fillInventoryCheck\": \"matched-bidirectional-identity-and-fill-path-multisets\",\n        \"targetRatlines\": 0,"
     }
   }
 }

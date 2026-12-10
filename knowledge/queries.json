@@ -288,5 +288,10 @@
     "scope": "holdout-v2",
     "query": "ChatElectra 0.5.1 遇到 BMP280 底层 GND Pour ie1 且 linkedRegion 为空时，能不能生成布线副本？",
     "expected": "holdout.bmp-region-state-051"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "BMP280 第二组重建控制如何核对全局填充列表？顶、底层各有多少实际子区域？",
+    "expected": "holdout.bmp-cs-rebuild-controls"
   }
 ]
