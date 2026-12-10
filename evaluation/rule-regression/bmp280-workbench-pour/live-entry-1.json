@@ -1,0 +1,134 @@
+{
+  "runnerRevision": "27efe54278c1980d63ccc207b80206b60b1b48c5",
+  "phase": "completed",
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "sourceDirectorySha256": "15baa7f9d71a079ac0890371e0e913b6755ce2698f2f1e1b2e35744ff3a09737",
+  "boardId": "52caa9452ee66dee",
+  "traceId": "4c8d768e28c46956",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.1",
+    "host": "4.1.128"
+  },
+  "sessionId": "bcb2e62f-b68c-4275-8978-0f8606d95f75",
+  "sessionClosed": true,
+  "freshMatchesDocumentReadback": {
+    "boardId": true,
+    "allRatlines": true,
+    "byNet": true,
+    "pours": true,
+    "pouredInventory": true,
+    "ruleSha256": true,
+    "targetRatlines": true,
+    "drc": true,
+    "normalizedRecordCount": true,
+    "normalizedRecordSha256": true,
+    "fillInventoryCheck": true
+  },
+  "unexpectedFreshFields": [],
+  "freshReadVerified": true,
+  "savedDesignSha256": "cdc5465e8e08cd50528c3ffeed578de8d720cc2de13bb9b78823d43c3b38f25c",
+  "liveMcp": {
+    "serverInfo": {
+      "name": "chatelectra-workbench",
+      "version": "1.1.0"
+    },
+    "tool": "review_pour_clearance",
+    "protocol": "2025-06-18",
+    "arguments": {
+      "session": "bcb2e62f-b68c-4275-8978-0f8606d95f75",
+      "boardId": "52caa9452ee66dee",
+      "traceId": "4c8d768e28c46956",
+      "traceNet": "CS",
+      "pourNet": "GND"
+    }
+  },
+  "captureExitCode": 0,
+  "live": {
+    "status": "bounded",
+    "boardId": "52caa9452ee66dee",
+    "sessionId": "bcb2e62f-b68c-4275-8978-0f8606d95f75",
+    "designSha256": "cdc5465e8e08cd50528c3ffeed578de8d720cc2de13bb9b78823d43c3b38f25c",
+    "fillInventorySha256": "1a484e9bc938963aeec7e1fa4fbf5c6527626fd96b9241fde9eb691655b830d8",
+    "trace": {
+      "id": "4c8d768e28c46956",
+      "net": "CS",
+      "layer": 2,
+      "a": [
+        900,
+        225
+      ],
+      "b": [
+        900,
+        465
+      ],
+      "widthMil": 10
+    },
+    "pourNet": "GND",
+    "pourFrames": [
+      {
+        "parent": "ie1",
+        "pouredId": "ie1",
+        "fillCount": 5
+      }
+    ],
+    "plottedTrace": {
+      "line": 884,
+      "startNm": [
+        22860000,
+        5715000
+      ],
+      "endNm": [
+        22860000,
+        11811000
+      ],
+      "diameterNm": 254000
+    },
+    "registrationTolerancePerCoordinateAndDiameterNm": 5,
+    "sourceUnit": "mm",
+    "coordinateGridNm": 10,
+    "nativeSha256": "9fec7135b7ba415feb47245c2ce9d42337e794e2c41b828c4035a95b918f392b",
+    "gerberSha256": {
+      "bottom-full.gbl": "ae206dffcffea9477f56b1a41b69e875eef0e116c95617b8317d0621ef063f01",
+      "bottom-copperfilled.gbl": "80f856a9af86a781af36e95aa51e7b2bc0a15c80356c622ef520c888c03ea1ac"
+    },
+    "objectCounts": {
+      "region": 1,
+      "round-line": 43,
+      "round-arc": 61
+    },
+    "lowerNm": 205720.0,
+    "upperNm": 205740.0,
+    "lowerMil": 8.099212598425197,
+    "upperMil": 8.1,
+    "upperWitness": {
+      "objectIndex": 67,
+      "primitive": "round-line",
+      "sourceLine": 745,
+      "witness": "nearest-point"
+    },
+    "arcBoxesChecked": 35062,
+    "requestedArcToleranceNm": 20,
+    "captureId": "8b6fe90d06d34c2a9d56a61b33f34045",
+    "captureDir": "captures/8b6fe90d06d34c2a9d56a61b33f34045"
+  },
+  "offlineMcp": {
+    "serverInfo": {
+      "name": "chatelectra-workbench",
+      "version": "1.1.0"
+    },
+    "tool": "review_pour_clearance",
+    "protocol": "2025-06-18",
+    "arguments": {
+      "captureId": "8b6fe90d06d34c2a9d56a61b33f34045",
+      "boardId": "52caa9452ee66dee",
+      "traceId": "4c8d768e28c46956",
+      "traceNet": "CS",
+      "pourNet": "GND"
+    }
+  },
+  "offlineExitCode": 0,
+  "offlineReportMatches": true,
+  "captureMatchesReopenedDesign": true,
+  "sourceDirectoryAfterSha256": "15baa7f9d71a079ac0890371e0e913b6755ce2698f2f1e1b2e35744ff3a09737"
+}
