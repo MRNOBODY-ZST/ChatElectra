@@ -23,9 +23,19 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 移动指定接口或串阻，比较位置与朝向 | [接口布局](.agents/skills/place-interface-group/SKILL.md) |
 | 改位后替换指定旧线，核对新增铜与受保护对象 | [ECO 支线替换](.agents/skills/replace-eco-traces/SKILL.md) |
 | 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
+| 拿到 BOM、贴片表和钻孔文件后，核对实板位号、装配面、旋转与孔位 | [制造输出核查](.agents/skills/review-manufacturing-outputs/SKILL.md) |
+| 审查 ESP32-S3 原生 USB、外置晶振和支持电路的布局条件 | [ESP32-S3 布局审查](.agents/skills/review-esp32s3-layout/SKILL.md) |
 | 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
 
-从仓库根目录启动 Harness。Codex 和 Claude Code 的项目配置都提供官方 LCEDA MCP、本地只读知识服务 `chatelectra_knowledge`，以及可直接执行工程动作的 `chatelectra_workbench`。后者可以预览、应用副本、读取网络和查询跨进程写入回执，底层继续经官方 stdio 访问指定编辑器。知识服务需要 Python 3.11+ 及 SQLite FTS5，可在 EDA 关闭时查询。用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对。在忽略项目信任配置的 Codex CLI 中，启动时可加 `-c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'` 显式加载。知识库可在 EDA 关闭时查询厂商资料或冻结案例。SQLite 结合全文与稀疏词向量检索，保留型号、适用范围、出处和原文位置。安装 0.4.0 后用 `bridgeInfo().tools` 核对 `routePathsCopy`、`previewEcoRoute` 和 `applyEcoRouteCopy`。
+从仓库根目录启动 Codex 或 Claude Code。工程配置提供三个 MCP 服务。
+
+| 服务 | 作用 |
+|---|---|
+| 官方 LCEDA stdio MCP | 绑定目标会话，调用插件公开的板级接口。用 `external.chatElectra.bridgeInfo()` 查看已安装扩展的版本和方法。 |
+| `chatelectra_workbench` | 五个命名动作负责布线预览、应用副本、单网检查、查询写入回执和器件组检查。宿主操作走官方 stdio，回执可在进程重启后查询。[工作台与案例](companion/README.md) |
+| `chatelectra_knowledge` | 离线检索厂商原文、工程案例或显式导入的项目笔记。每段笔记可按文档 ID、修订哈希和行号回读。在 EDA 关闭时也可查询。需要 Python 3.11+ 和 SQLite FTS5。[范围、导入与查询示例](knowledge/README.md) |
+
+用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对知识服务。需要单次显式加载时，可在仓库根目录运行 `codex -c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'`。
 
 ## 从安装到第一次调用
 
@@ -39,7 +49,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
    npm --prefix extension run build
    ```
 
-3. 在桌面客户端的**扩展管理器**里选择**导入**，打开 `extension/build/chatelectra-bridge-0.4.0.eext` 并启用。不同编辑器版本的管理器入口有差别，官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后可用菜单 **ChatElectra → 桥接状态** 激活并检查接口。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
+3. 在桌面客户端的**扩展管理器**里选择**导入**，打开下载的 `.eext` 或上一步构建命令最后打印的同版本文件，并启用。官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后用 **ChatElectra → 桥接状态** 核对实际加载的版本。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html) · [完整 Windows 安装与三例重放](docs/windows-reproduction.md)
 4. 在本仓库启动 Harness。**Codex** 对可信项目加载 `.codex/config.toml`，可用 `codex mcp get lceda --json` 核对。**Claude Code** 加载 `.mcp.json`，按客户端提示允许项目 MCP 后，用 `claude mcp get lceda` 核对连接。两个配置都启动 `lceda-pro --mcp stdio`。在已有会话里新增配置时，重新打开项目会话以加载。[Codex MCP](https://developers.openai.com/codex/mcp) · [Claude Code MCP](https://code.claude.com/docs/en/mcp)
 5. 在 EDA 打开要操作的 PCB 标签页。用 `lceda-pro session list | Out-String` 找到**与该工程匹配**的 session。多个编辑器间的 session 和 PCB UUID 各自独立。
 
@@ -152,7 +162,7 @@ $requestId = [guid]::NewGuid().ToString()
 node extension/scripts/plan-selected-net.mjs @routeArgs --apply --baseline '<预览的 baselineId>' --request-id $requestId
 ```
 
-这一版面向矩形板框、明确的普通双焊盘信号、单根飞线和一个获准信号层。通过已支持障碍物的包围盒保守估计净距；网格与搜索预算可以调整。窗口被隔断返回 `blocked` 并附具体原因，预算耗尽返回 `budget-exhausted`。多端网、已有本网络走线、已登记的差分或等长约束，以及无法解析的区域或规则，返回 `unsupported`。网名本身无法证明电气角色，Harness 需从工程意图判断时钟、受控阻抗等专项要求。
+当前规划器处理指定层上的一根普通双焊盘信号飞线，可识别矩形、单一闭合直边轮廓（含凹口）和符合限制的 90° 圆角。圆角及斜边按保守包围盒避让。已有铜形成同层、同宽的明确断口时，可按实际线宽接续。网格、搜索窗口和预算均可调整。区域被隔断返回 `blocked` 并附原因，预算耗尽返回 `budget-exhausted`。多端网、已登记差分或等长约束、无法建模的覆铜或局部规则会使候选返回 `unsupported`。时钟及受控阻抗网的电气角色须由工程资料确认。[六种实板轮廓与断口回读](evaluation/outline-regression/README.md)
 
 **实机复验。** 在 LCEDA Pro 4.1.128 的隔离工程中，宽窗口内生成了三段顶层铜，保存重开后飞线由 1 降至 0。收窄同一窗口后，锁线把两焊盘隔开，工程树新增 PCB 数为 0。要独立重跑，先构建插件，然后执行 `node extension/scripts/routing-benchmark.mjs`；可选 `--report ./run.json --images ./run-images` 保存该次运行。隐藏会话使用的插件来源记录在 `bridge.source`。[夹具与判据](tests/cases/locked-guard/README.md) · [实机报告](docs/evidence/route-selected-nets.json) · [源板画布](docs/evidence/locked-guard/before.png) · [保存后的副本](docs/evidence/locked-guard/after.png)
 
