@@ -61,6 +61,7 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 
 | 工具 | 输入与返回 |
 |---|---|
+| `inspect_placement_group` | `session, boardId, refs`。一次从活动 PCB 读取最多 32 个不同位号的原生 ID、位姿、锁定状态、各焊盘的实际网名与中心。坐标单位为 mil，X 向右增大，Y 向上增大。 |
 | `preview_routes` | `session, boardId, nets, layer, bounds, gridMil?, maxStates?`。nets 为 1–3 条普通网，bounds 为 mil 矩形；完整候选含 baselineId。 |
 | `apply_route_copy` | 相同的规划参数，加 `baselineId, requestId`。在工程树内新建副本并回读。保存阶段看 `state, copyId, saved`，超时或部分完成时先核对已有副本。 |
 | `inspect_route_net` | `session, boardId, net, cursor?, ratlineCursor?`。返回活动 PCB 上该网的几何、飞线、原始线段/过孔数和分页信息。 |

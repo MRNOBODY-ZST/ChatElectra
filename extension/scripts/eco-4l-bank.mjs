@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -12,11 +14,53 @@ import { readInterface } from './eco-4l-board.mjs';
 import { verifyMove, verifyReplacement, copperGraph } from './eco-4l-verify.mjs';
 import { captureSnapshot, compareSnapshots } from '../../.agents/skills/review-route-copy/scripts/drc-snapshot.mjs';
 
-const {values}=parseArgs({options:{export:{type:'string'},source:{type:'boolean'},help:{type:'boolean',short:'h'}}});
+async function askEco(session,boardId,alternate,feedback) {
+  const script=fileURLToPath(new URL('./eco-4l-bank-model.py',import.meta.url));
+  return new Promise((resolve,reject)=>{
+    execFile('python',[script,session,boardId,alternate.name,feedback],{
+      windowsHide:true,timeout:260000,encoding:'utf8',
+      env:{...process.env,PYTHONIOENCODING:'utf8'}
+    },(err,stdout)=>{
+      if(err){reject(err);return;}
+      try{resolve(JSON.parse(stdout));}catch(e){reject(e);}
+    });
+  });
+}
+
+function checkAnswer(answer,boardId,source,alternate) {
+  assert.equal(answer.boardId,boardId);
+  assert.deepEqual(answer.nets.toSorted(),contract.targetNets.toSorted());
+  assert.deepEqual(answer.moves.map(m=>m.ref).sort(),contract.allowedComponents.toSorted());
+  for(const move of answer.moves){
+    const c=source.components.find(c=>c.ref===move.ref);
+    assert.deepEqual([move.id,move.x,move.y,move.rotation],[c.id,c.x+alternate.dx,c.y+alternate.dy,c.angle],move.ref);
+  }
+}
+
+async function chooseEco(session,boardId,alternate,source,persist) {
+  let feedback='';
+  const rejected=[];
+  for (let i=1;i<=2;i++) {
+    const decision=await askEco(session,boardId,alternate,feedback);
+    try {
+      checkAnswer(decision.answer,boardId,source,alternate);
+      return {...decision,rejected};
+    } catch (error) {
+      const detail=String(error.message).slice(0,600);
+      feedback='所选板、网络清单或绝对位姿与本轮指令不符，请按原始坐标和本轮位移核对。';
+      rejected.push({attempt:i,detail,decision});
+      await persist('rejected-'+alternate.name+'-'+i,rejected.at(-1));
+      if(i===2)throw error;
+    }
+  }
+}
+
+const {values}=parseArgs({options:{export:{type:'string'},source:{type:'boolean'},model:{type:'boolean'},help:{type:'boolean',short:'h'}}});
 if(values.help || !values.export){
-  console.log('node extension/scripts/eco-4l-bank.mjs --export NEW_DIRECTORY [--source]');
+  console.log('node extension/scripts/eco-4l-bank.mjs --export NEW_DIRECTORY [--source | --model]');
   if(!values.help)process.exitCode=1;
 } else {
+  if(values.source && values.model)throw Error('--model needs an ECO write run');
   const dir=path.resolve(values.export);
   await mkdir(dir);
   const project=await createFixtureProject(dir,[],bank.board);
@@ -96,7 +140,12 @@ if(values.help || !values.export){
       const ctx={call,native,session,onBoard};
       for(const alternate of bank.alternates){
         await focus(native,project.pcbId);
-        const moves=parts.filter(p=>contract.allowedComponents.includes(p.ref)).map(p=>({id:identities[p.ref],x:p.x+alternate.dx,y:p.y+alternate.dy,rotation:p.angle}));
+        const started=performance.now();
+        const modelDecision=values.model ? await chooseEco(session,project.pcbId,alternate,source,persist) : undefined;
+        if (modelDecision) await persist('model-'+alternate.name, modelDecision);
+        const chosen=modelDecision?.answer;
+        const chosenContract=chosen?{...contract,targetNets:chosen.nets}:contract;
+        const moves=chosen?chosen.moves.map(({id,x,y,rotation})=>({id,x,y,rotation})):parts.filter(p=>contract.allowedComponents.includes(p.ref)).map(p=>({id:identities[p.ref],x:p.x+alternate.dx,y:p.y+alternate.dy,rotation:p.angle}));
         const preview=await call('previewPlacement',{boardId:project.pcbId,moves});
         const placement=await call('applyPlacementCopy',{boardId:project.pcbId,previewId:preview.previewId,requestId:project.pcbId+'-'+alternate.name});
         assert.equal(placement.state,'completed',JSON.stringify(placement));
@@ -106,12 +155,17 @@ if(values.help || !values.export){
         verifyMove(source,placed,alternate,contract);
         const placedDrc=await captureSnapshot(call,session,pid);
         assert.ok(contract.targetNets.some(net=>placed.ratlines[net]>0));
-        const replacement=await verifyReplacement(ctx,pid,placed,baseline,source,contract);
+        const replacement=await verifyReplacement(ctx,pid,placed,baseline,source,chosenContract);
         await focus(native,replacement.copyId);assert.deepEqual(await pcbNetlist(),sch);
         assert.deepEqual(await viaState(),vias);
         await capturePcb(replacement.copyId,alternate.name,uartWindow);
         await focus(native,project.pcbId);assert.deepEqual(await onBoard(readInterface,project.pcbId),source);
-        variants.push({alternate,placementBoardId:pid,placedDrc:compareSnapshots(baseline,placedDrc),replacement});
+        const copperCoordinates=[...source.lines.filter(l=>contract.targetNets.includes(l.net)).map(l=>l.xy),
+          ...replacement.paths.flatMap(p=>p.points.map(point=>[point.x,point.y]))].flat();
+        const xs=copperCoordinates.filter((_,i)=>i%2===0),ys=copperCoordinates.filter((_,i)=>i%2===1);
+        variants.push({alternate,decision:chosen?'codex':'fixture-input',modelDecision,moves,elapsedMs:Math.round(performance.now()-started),
+          newVias:0,changedCopperCenterlineBoundsMil:{left:Math.min(...xs),right:Math.max(...xs),bottom:Math.min(...ys),top:Math.max(...ys)},
+          placementBoardId:pid,placedDrc:compareSnapshots(baseline,placedDrc),replacement});
       }
     }
     return { ...sourceReport,variants };
