@@ -2,7 +2,7 @@
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 
-**#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [0.5.1 插件及校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.1) · [赛事立项与提交](docs/contest-entry.md)
+**#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [0.6.0 插件、校验和与工程回执](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) · [赛事立项与提交](docs/contest-entry.md)
 
 | 在嘉立创专业版重开的工程 | 实际结果 |
 |---|---|
@@ -11,7 +11,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | [C · 封闭通道与恢复](tests/cases/blocked-channel/README.md) | 两个可走层各有四段锁铜。模型依据对象和层选择停止，恢复后逐项核对设计、飞线及 DRC，新增目标铜为零。 |
 | [赛事 CLI 练习 · Type-C 充电 555 呼吸灯](tests/cases/555-breather/README.md) | 保存并重新打开 23 器件的原理图和 PCB。17 个网络、64 个引脚一致，ERC、DRC、飞线均为零。呼吸周期有 SPICE 仿真记录，充电和温升待实物测量。 |
 
-0.5.0 从冻结提交 `f813bc2` 构建，并分别生成 A、B、C 三个新工程，由真实 Codex 参与决策。含建板、模型、重开及输出的墙钟时间分别为 159.760 秒、296.515 秒和 59.094 秒。[复验清单](docs/evidence/qualification-v050.json) · [可下载的逐板报告与截图](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.5.0/ChatElectra-0.5.0-native-evidence.zip)
+0.6.0 从冻结提交 `300d016` 构建。Codex 参与了 A、B、C 的工程决策，含建板、模型、保存和重开的墙钟时间分别为 127.175、296.492、60.635 秒。五次宿主加载均记录同一安装包 SHA-256。A 的源板含一项网表导入提示，最终副本为单独复制的 PCB；可归因于布线的是 16 个目标网恢复连通。[0.6.0 复验清单](docs/evidence/qualification-v060.json) · [0.5.0 历史回执](docs/evidence/qualification-v050.json)
 
 六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。例如 Qwiic 原生副本有一次把目标飞线从 1 降至 0，同时改变了保护范围内的旧铜。BMP280 的独立复验已修复底层线宽缺行，随后停在未建模区域。[底层规则实测](evaluation/rule-regression/README.md) · [首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
 
@@ -48,7 +48,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 ## 从安装到第一次调用
 
-当前安装包为 **0.5.1**，在 LCEDA Pro 4.1.128 验证。升级扩展后同步更新仓库源码，Codex 和 Claude Code 的规划脚本便能同时报告覆铜框、关联填充状态、目标窗口和受影响的原生对象。展开发布页中的 `SHA256SUMS.txt` 可核对下载。三案例的整板发布验收对应上文的 0.5.0。[下载 0.5.1 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.5.1/chatelectra-bridge-0.5.1.eext) · [SHA-256 和实机回执](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.1) · [BMP280 的实际预览](evaluation/rule-regression/bmp280-region-051/README.md)
+当前安装包为 **0.6.0**，在 LCEDA Pro 4.1.128 验证。需保留原理图关联时，在单网预览和写入都传 `copyScope: "board-with-schematic"`。这会在当前工程新增一个 Board，包含独立的 PCB、原理图和图页。普通多网与省略该参数的单网写入使用单独的 PCB 副本。升级扩展后同步更新仓库源码，按发布页的 `SHA256SUMS.txt` 核对文件。[下载 0.6.0 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.6.0/chatelectra-bridge-0.6.0.eext) · [校验和与实机证据](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) · [配对工作台实测](tests/cases/locked-guard/README.md)
 
 1. 在 Windows 安装并打开嘉立创 EDA 专业版。本版本针对 **4.1.128** 开发，终端应能找到 `lceda-pro`。用 `lceda-pro doctor | Out-String` 检查客户端连接。
 2. 用 Node.js 22 或更新版本构建插件。在仓库根目录运行以下命令。
@@ -117,7 +117,7 @@ codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--
 | `locateObject` | `boardId, id`。将目标标签页的视口缩放到图元，保留已有选区。 |
 | `runDrc` | `boardId, limit?`。运行完整详细检查，返回 `state, failedItems, totalCount, checkedAt` 和明细。续页传 `boardId, expectedCheckedAt, offset, limit` 读取同一次报告。 |
 | `routeCopy` | `boardId, nets, requestId`。会在当前工程树**新增独立 PCB 副本**，将其设为活动页，在副本上向常规原生路由器提交明确指定的网络。要求网络清单非空且无重复。可选 `layers` 限定未锁定的信号层，`cornerDegrees` 为 45 或 90，`priority` 为 `completion` 或 `speed`。 |
-| `routePathCopy` | `boardId, requestId, net, layer, widthMil, points:[{x,y},…]`。在新副本对指定网按顺序写 1 至 128 段同层铜线。重新读取网络、层、线宽、实际线段覆盖，允许宿主拆分或合并共线铜。成功后保存副本。 |
+| `routePathCopy` | `boardId, requestId, net, layer, widthMil, points:[{x,y},…], copyScope?`。在副本对指定网写 1 至 128 段同层铜线，回读铜和保护对象后保存。`board-with-schematic` 要求 `bridgeInfo().capabilities.schematicBoardCopy`，回执包含源和副本各自的 `sourcePair, copyPair`。 |
 | `routePathsCopy` | `boardId, requestId, paths`。2–3 个不同网各给出 `{net,layer,widthMil,points}`。在同一副本上写入全部路径、回读铜、核验保护对象、保存一次。中途失败的回执列出已确认线段及副本 ID。 |
 | `routeStatus` | `jobId`。读取本会话创建的作业进度、错误与副本 ID。 |
 | `saveRouteCopy` | `jobId`。在原生路由作业完成后，保存仍处于活动状态的该作业副本，核对 `saved:true`。 |

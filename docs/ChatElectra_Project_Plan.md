@@ -402,7 +402,7 @@ python companion/chatelectra.py verify <上一步返回的运行ID>
 
 ## 16 · 当前交付顺序与首轮验证记录
 
-截至 2026 年 12 月 11 日，可安装 0.5.1，安装包、校验和与原生诊断回执均已匿名下载核验。0.5.0 保留三项整板的冻结复验。新版本对缺失关联填充的覆铜框可报告具体板、层、网、窗口和对象 ID。[下载 0.5.1](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.1)
+截至 2026 年 12 月 11 日，0.6.0 冻结于 `300d016`。同一安装包在 LCEDA Pro 4.1.128 上跑完三个 Codex 整例，A、B、C 分别用时 127.175、296.492、60.635 秒。A 的 16 个目标网全部连通，B 的两个 44 件副本各有 43 网零飞线零 DRC，C 识别两层闭环并恢复。五次加载都记录了实际安装包的 SHA-256。Key-Gle 的配对写入与标准工作台的单网预览、保存、重开、重试各有额外实机回执。六板两次冻结评测、独立用户复现与实物量测各按各自判据计分。[下载 0.6.0](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) · [冻结三案例](evidence/qualification-v060.json) · [工作台实机入口](../tests/cases/locked-guard/README.md)
 
 | 下一步 | 责任方 | 何时算完成 |
 |---|---|---|

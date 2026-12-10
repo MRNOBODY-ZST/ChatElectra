@@ -116,10 +116,10 @@ lceda-pro open --path $entry.FullName | Out-String
 
 ```powershell
 $result = Join-Path $env:TEMP ('ChatElectra-check-' + [guid]::NewGuid().ToString('N'))
-python companion/check_checkout.py $result --revision 7301901 --sha256 b8ec0caf506ce5d4703fb2d6d59edb3d40d636d8d8486ea45cd0877bec90ea43
+python companion/check_checkout.py $result --revision 300d016 --sha256 2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d
 ```
 
-该提交的扩展在 Windows 11、Node 24.14.0、Python 3.13.11 上重建，与 0.5.1 发布包 SHA-256 一致。输出目录包含构建得到的 `.eext`、每阶段原始日志及 `report.json`。切换自有提交时换成相应的 `--revision`，需要和指定发布包逐字节对照时再提供该包的 `--sha256`。实机 A、B、C 的新板号、落铜和重开结果由前面的宿主步骤独立产生。[构建包的实机版本与摘要](../evaluation/rule-regression/bmp280-region-051/README.md)
+该提交的扩展在 Windows 11、Node 24.14.0、Python 3.13.11 上重建，与 0.6.0 发布包逐字节一致。输出目录包含 `.eext`、每阶段原始日志、Skill 测试及 `report.json`。冻结代码的 264 项扩展测试通过。三个模型案例的五处实际宿主加载各自记录了同一 SHA-256。切换自有提交时换成相应的 `--revision`。如需取得属于自己的工程及运行 ID，按前文实机步骤执行。[本版实机验收](evidence/qualification-v060.json) · [正式安装包与校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0)
 
 ## 记录一次独立复现
 
