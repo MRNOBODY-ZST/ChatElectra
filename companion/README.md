@@ -19,3 +19,19 @@ python companion/chatelectra.py verify <运行ID>
 - Windows 默认把记录保存在当前用户的 `%LOCALAPPDATA%\ChatElectra\runs`。可在子命令前加 `--runs <目录>` 切换存储位置。强制结束进程后，可能保留 `running` 记录；按日志和宿主状态核对那一次运行。未完成的记录会保留用于排查。
 
 [双层不可达案例](../tests/cases/blocked-channel/README.md) · [共享通道实机记录](../tests/cases/shared-corridor/run.json) · [单网实机记录](../docs/evidence/route-selected-nets.json)
+
+## 按 PCB 版本查询局部几何
+
+先从指定的编辑器会话导出观察窗口，然后写入本地 SQLite。每份快照绑定工程、PCB、原生配置与几何的 revision，以及观察区域。导出前后 revision 不一致时丢弃结果。文件里包含该窗口的网名、对象身份和几何，应保存在选定的工程资料目录。
+
+```powershell
+node extension/scripts/board-snapshot.mjs --session <session> --board <pcb-uuid> --bounds 100,300,900,700 --out before.json
+python companion/eir.py --db ./board.sqlite3 ingest ./before.json
+python companion/eir.py --db ./board.sqlite3 query <snapshot> --box 480,410,520,590
+python companion/eir.py --db ./board.sqlite3 query <snapshot> --id <图元ID>
+python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照ID>
+```
+
+几何索引用 SQLite 整数 R-tree：原生 mil 包围盒四舍六入、遇半至偶，换算成整数纳米，返回保留原始 mil 字段的记录。对象 ID、网名、锁定属性、层、原生焊盘号和坐标保留，底层对象沿用宿主的板坐标。面积查询返回包围盒相交候选。铜区等只有摘要的对象按摘要保存，实际回填与电气连通需回到宿主验证。差异只比较同工程、同一观察区域内对象，列出新增、消失、内容变化及受影响的原锁定对象。因移动而出窗口的对象亦会列为消失。
+
+可用 `node extension/scripts/test-live-snapshot.mjs ./new-eir-case` 从隔离实板重放。0.3.0 在锁线夹具上从源板读出 4 个区域对象，落铜副本保存重开后读出 7 个。离线索引比较得到新增 3 段目标铜，其余对象与层映射保持一致。
