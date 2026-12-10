@@ -5,6 +5,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
+import stat
 import subprocess
 import tempfile
 import time
@@ -12,6 +14,36 @@ from xml.etree import ElementTree
 
 from holdout import MANIFEST, ROOT, digest, get_board, inspect_eagle
 from import_live import cli, hidden, import_project
+
+
+def directory_digest(root):
+    entries = []
+    for item in sorted(root.rglob("*")):
+        info = item.lstat()
+        if item.is_symlink() or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("The disposable native project contains an external filesystem link")
+        name = item.relative_to(root).as_posix()
+        if item.is_dir():
+            entries.append([name, "directory"])
+        elif item.is_file():
+            entries.append([name, digest(item.read_bytes())])
+        else:
+            raise ValueError("Unexpected special file in native project")
+    if not entries:
+        raise ValueError("Empty native project")
+    return digest(json.dumps(entries, separators=(",", ":")).encode()), len(entries)
+
+
+def copy_native_project(source_root, source_descriptor, destination):
+    source_root = source_root.resolve(strict=True)
+    descriptor = source_descriptor.resolve(strict=True).relative_to(source_root)
+    if source_root.parent != destination.resolve().parent or destination.exists():
+        raise ValueError("Expected a new sibling of the disposable import directory")
+    fingerprint, count = directory_digest(source_root)
+    shutil.copytree(source_root, destination)
+    if directory_digest(destination) != (fingerprint, count) or source_descriptor.samefile(destination / descriptor):
+        raise ValueError("Independent whole-project copy verification failed")
+    return destination / descriptor, fingerprint
 
 
 FOCUS = """
@@ -46,7 +78,7 @@ for (const p of pours) {
     const region = cell ? {
         id: cell.getState_PrimitiveId(), parent: cell.getState_PourPrimitiveId(), layer: cell.getState_Layer(),
         fills: cell.getState_PourFills().map(f => ({
-            id: f.id, width: f.lineWidth, fill: f.fill, paths: f.path.getSourceStrictComplex()
+            id: f.id, width: f.lineWidth, fill: f.fill, paths: f.path?.getSourceStrictComplex?.() ?? null
         }))
     } : null;
     rows.push({id, layer: p.getState_Layer(), net: p.getState_Net(), method: p.getState_PourFillMethod(),
@@ -64,6 +96,9 @@ def summarize(observation):
             continue
         for fill in region["fills"]:
             paths = fill.pop("paths")
+            if not isinstance(paths, list):
+                fill["pathError"] = "complex-polygon-source-unavailable"
+                continue
             packed = json.dumps(paths, separators=(",", ":")).encode()
             fill.update(pathCount=len(paths), pathSha256=hashlib.sha256(packed).hexdigest(),
                         commandCounts=dict(collections.Counter(v for path in paths for v in path if isinstance(v, str))))
@@ -76,8 +111,66 @@ def invoke(directory, session, source):
     return cli("invoke", "--session", session, "--code-file", str(script), "--timeout", "24000")
 
 
-def probe(directory, session, observed, try_copy):
-    observed["phase"] = "locate-source"
+ANCHORS = """
+const lineNet = 'ENCODER_A';
+const active = await eda.pcb_Document.getCalculatingRatlineStatus();
+const lines = await eda.pcb_PrimitiveLine.getAll(lineNet, 1);
+const rats = await eda.pcb_Document.getRatlines({net: lineNet, limit: 100});
+const ground = await eda.pcb_Document.getRatlines({net: 'GND', limit: 100});
+if (active !== 'active' || rats.hasMore || ground.hasMore || rats.items.length !== 1)
+    throw Error('incomplete native connectivity observation');
+const rat = rats.items[0];
+const anchors = lines.filter(line => [rat.startId, rat.endId].includes(line.getState_PrimitiveId())).map(line => ({
+    id: line.getState_PrimitiveId(), net: line.getState_Net(), layer: line.getState_Layer(),
+    a: [line.getState_StartX(), line.getState_StartY()], b: [line.getState_EndX(), line.getState_EndY()],
+    widthMil: line.getState_LineWidth()
+}));
+if (anchors.length !== 2) throw Error('expected two actual copper endpoint stubs');
+const groundPins = [];
+for (const component of await eda.pcb_PrimitiveComponent.getAll()) {
+    for (const pin of await component.getAllPins()) {
+        if (pin.getState_Net() === 'GND') groundPins.push({ref: component.getState_Designator(),
+            pin: pin.getState_PadNumber(), id: pin.getState_PrimitiveId(), layer: pin.getState_Layer()});
+    }
+}
+return {rat, anchors, groundRatlines: ground.items.length, groundPins};
+"""
+
+
+def inspect_copied_board(directory, session, board_id):
+    from pour_contours import measure_trace_clearances
+    guard = "if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==" + json.dumps(board_id) + ") throw Error('wrong PCB');"
+    read = invoke(directory, session, guard + READ)
+    area = invoke(directory, session, guard + ANCHORS)
+    top = [p for p in read["pours"] if p["net"] == "GND" and p["layer"] == 1]
+    region = top[0]["region"] if len(top) == 1 else None
+    if region and region["parent"] == top[0]["id"] and region["layer"] == top[0]["layer"]:
+        matches = [p for p in read["all"] if p["parent"] == region["parent"] and p["layer"] == region["layer"]]
+        if len(matches) == 1 and matches[0]["id"] == region["id"] and matches[0]["fillCount"] == len(region["fills"]):
+            clearance = measure_trace_clearances(region["fills"], area["anchors"])
+        else:
+            clearance = {"status": "unknown", "reason": "native-fill-inventory-disagrees-with-linked-region"}
+    else:
+        clearance = {"status": "unknown", "reason": "missing-linked-top-ground-fill"}
+    return {**summarize(read), "target": area, "topGroundToExistingTraces": clearance}
+
+
+def top_ground_signature(observation):
+    groups = [p for p in observation["pours"] if p["net"] == "GND" and p["layer"] == 1]
+    if len(groups) != 1 or not groups[0]["region"]:
+        return None
+    region = groups[0]["region"]
+    if region["parent"] != groups[0]["id"] or region["layer"] != 1 or not region["fills"]:
+        return None
+    entries = []
+    for fill in region["fills"]:
+        if not fill.get("pathCount") or not fill.get("pathSha256"):
+            return None
+        entries.append([fill["fill"], fill["width"], fill["pathSha256"]])
+    return digest(json.dumps(sorted(entries), separators=(",", ":")).encode())
+
+
+def focus_import(directory, session):
     for _ in range(15):
         boards = invoke(directory, session, "return (await eda.dmt_Pcb.getAllPcbsInfo()) || [];")
         if boards:
@@ -86,9 +179,15 @@ def probe(directory, session, observed, try_copy):
     if len(boards) != 1:
         raise RuntimeError("Expected one PCB in the imported scratch project")
     source = json.dumps(boards[0]["uuid"])
-    ids = invoke(directory, session, FOCUS + "const doc = await focusProbeBoard(" + source + """);
+    return invoke(directory, session, FOCUS + "const doc = await focusProbeBoard(" + source + """);
     return {source: doc.uuid, project: doc.parentProjectUuid, hostVersion: eda.sys_Environment.getEditorCurrentVersion()};
     """)
+
+
+def probe(directory, session, observed, try_copy):
+    observed["phase"] = "locate-source"
+    ids = focus_import(directory, session)
+    source = json.dumps(ids["source"])
     observed.update(ids)
     source_guard = "if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==" + source + ") throw Error('wrong source');"
     observed["phase"] = "read-source"
@@ -139,11 +238,74 @@ def probe(directory, session, observed, try_copy):
     observed["phase"] = "completed"
 
 
+def inspect_filesystem_copy(work, project, observed):
+    source_root = work / "mask"
+    destination = work / "isolated-rebuild"
+    observed["phase"] = "duplicate-closed-project"
+    clone, fingerprint = copy_native_project(source_root, project, destination)
+    observed.update(mode="whole-directory-copy", sourceDirectorySha256=fingerprint,
+                    sourceDirectoryChecks=[], copyDescriptor=clone.relative_to(work).as_posix())
+
+    def confirm_source(stage):
+        actual, count = directory_digest(source_root)
+        observed["sourceDirectoryChecks"].append({"stage": stage, "sha256": actual, "entries": count})
+        if actual != fingerprint:
+            raise ValueError("Disposable source directory diverged from its initial byte hash")
+
+    try:
+        confirm_source("after-copy")
+        observed["phase"] = "open-independent-project"
+        with hidden(clone) as session:
+            identity = focus_import(work, session)
+            observed.update(identity)
+            board = identity["source"]
+            guard = "if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==" + json.dumps(board) + ") throw Error('wrong scratch PCB');"
+            observed["phase"] = "read-independent-project"
+            observed["copyBefore"] = inspect_copied_board(work, session, board)
+            confirm_source("before-rebuild")
+            observed["phase"] = "rebuild-independent-project"
+            try:
+                observed["rebuildResult"] = invoke(work, session, guard + """
+                const poured = await eda.pcb_PrimitivePour.rebuildAllCopperRegions();
+                return poured.map(p => ({id: p.getState_PrimitiveId(), parent: p.getState_PourPrimitiveId(),
+                    layer: p.getState_Layer(), fills: p.getState_PourFills().length}));
+                """)
+            except RuntimeError as err:
+                if "REQUEST_TIMEOUT" in str(err):
+                    raise
+                observed["rebuildResult"] = {"hostError": str(err)}
+            confirm_source("after-rebuild")
+            observed["phase"] = "read-rebuilt-project"
+            observed["copyAfter"] = inspect_copied_board(work, session, board)
+            observed["phase"] = "save-independent-project"
+            observed["saved"] = invoke(work, session, guard + "return await eda.pcb_Document.save();")
+            if observed["saved"] is not True:
+                raise RuntimeError("Native save failed")
+        confirm_source("after-save-and-close")
+        observed["copyDirectoryAfterSaveSha256"] = directory_digest(destination)[0]
+        observed["phase"] = "reopen-independent-project"
+        with hidden(clone) as reopened:
+            reopened_ids = focus_import(work, reopened)
+            if reopened_ids != identity:
+                raise RuntimeError("Reopened project identity changed")
+            observed["copyReopened"] = inspect_copied_board(work, reopened, board)
+        signatures = {key: top_ground_signature(observed[key]) for key in ["copyBefore", "copyAfter", "copyReopened"]}
+        observed["topGroundGeometrySha256"] = signatures
+        observed["reopenedSameTopGroundGeometry"] = (
+            signatures["copyReopened"] == signatures["copyAfter"] if all(signatures[k] for k in ["copyAfter", "copyReopened"]) else None)
+        observed["phase"] = "completed"
+    finally:
+        confirm_source("final")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
-    parser.add_argument("--try-native-copy", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--try-native-copy", action="store_true",
                         help="Try the native copy API; only on an identified independent copy attempt a fill rebuild")
+    mode.add_argument("--whole-project-copy", action="store_true",
+                      help="Copy the closed disposable project directory, verify its fingerprint, rebuild and reopen the copy")
     args = parser.parse_args()
     if args.report.exists():
         raise FileExistsError(args.report)
@@ -158,12 +320,15 @@ if __name__ == "__main__":
                                                    "--export", str(work / "seed")], encoding="utf8"))
         with hidden(Path(seed["projectPath"])) as converter:
             project = import_project(work, converter, work / "mask", payload, ".brd")
-            with hidden(project) as session:
-                observed = {}
-                try:
+        observed = {}
+        try:
+            if args.whole_project_copy:
+                inspect_filesystem_copy(work, project, observed)
+            else:
+                with hidden(project) as session:
                     probe(work, session, observed, args.try_native_copy)
-                except (ValueError, RuntimeError) as error:
-                    observed["hostError"] = str(error)
+        except (ValueError, RuntimeError) as error:
+            observed["hostError"] = str(error)
     with args.report.open("x", encoding="utf8", newline="\n") as out:
         polygons = [{"net": signal.get("name"), **polygon.attrib, "vertices": len(polygon.findall("vertex"))}
                     for signal in ElementTree.fromstring(payload).findall("./drawing/board/signals/signal")

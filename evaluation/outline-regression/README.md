@@ -49,3 +49,5 @@ Autodesk 的 POLYGON 命令参考将 `Isolate` 定义为覆铜到异网络、Dim
 ```powershell
 python evaluation/probe_poured.py ./new-qwiic-pour-observation.json
 ```
+
+整工程副本试验使用 `python evaluation/probe_poured.py ./new-qwiic-rebuilt.json --whole-project-copy`。转换会话结束后逐文件复制导入目录，核对路径与内容的整体 SHA-256，随后只打开副本的 `.eprj3`。重建之前、之后以及副本关闭后都会回查源目录。回执的 `copyBefore`、`copyAfter`、`copyReopened` 分别是导入、重建、保存后新开会话的观测。比对关联的覆铜填充记录与全板填充清单，从原生飞线取得现有两段铜的端点与宽度。遇到可复核的闭合折线，按完整子路径的绕组计算与圆端线段的铜边距离；复合弧、开放路径、带轮廓线宽或关联不完整时保留 `unknown`。GND 飞线和引脚清单用作连通性观测，单个焊盘的热辐条仍需从实际几何验证。[覆铜轮廓计算](../pour_contours.py)
