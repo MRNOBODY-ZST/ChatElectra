@@ -8,7 +8,7 @@ from unittest.mock import patch
 import sys
 
 sys.dont_write_bytecode = True
-from chatelectra import ROOT, digest, journal, main
+from chatelectra import ROOT, bank_file_hashes, digest, journal, main, verify_bank, verify_bank_reports
 
 
 class ReplayTests(unittest.TestCase):
@@ -44,6 +44,42 @@ class ReplayTests(unittest.TestCase):
         (self.work/"fixture.json").write_bytes(b"{}")
         with self.assertRaisesRegex(ValueError,"fixture digest"):
             self.verify()
+
+
+class BankReplayTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.work = Path(temp.name)
+        archive = ROOT / "tests/cases/eco-4l/bank"
+        self.contract = json.loads((archive / "contract.json").read_bytes())
+        for folder, files in (("output", ("bank-report.json", "schematic-readback.json")),
+                              ("reopened", ("reopen-report.json",))):
+            (self.work / folder).mkdir()
+            for name in files:
+                shutil.copyfile(archive / name, self.work / folder / name)
+
+    def test_real_bank_reports(self):
+        verify_bank_reports(self.work, self.contract, False)
+        with self.assertRaisesRegex(ValueError, "decision source"):
+            verify_bank_reports(self.work, self.contract, True)
+
+    def test_reject_swapped_finished_boards(self):
+        path = self.work / "reopened/reopen-report.json"
+        report = json.loads(path.read_bytes())
+        north, south = report["boards"][1:]
+        north["boardId"], south["boardId"] = south["boardId"], north["boardId"]
+        path.write_text(json.dumps(report), encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "positions differ"):
+            verify_bank_reports(self.work, self.contract, False)
+
+    def test_detect_deleted_files_and_reports_without_project(self):
+        receipt = {"model": False, "files": bank_file_hashes(self.work)}
+        with self.assertRaisesRegex(ValueError, "incomplete saved ECO project"):
+            verify_bank(self.work, self.contract, receipt, False)
+        (self.work / "output/bank-report.json").unlink()
+        with self.assertRaisesRegex(ValueError, "digest differs"):
+            verify_bank(self.work, self.contract, receipt, False)
 
 
 if __name__ == "__main__":

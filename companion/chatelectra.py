@@ -18,6 +18,7 @@ CASES = {
     "blocked-channel": ("blocked-channel.mjs", "tests/cases/blocked-channel/board.json", False),
     "mcu-2l": ("mcu-2l-check.mjs", "tests/cases/mcu-2l/board.json", True),
     "eco-4l": ("eco-4l.mjs", "tests/cases/eco-4l/contract.json", False),
+    "eco-4l-bank": ("eco-4l-bank.mjs", "tests/cases/eco-4l/bank/contract.json", False),
 }
 
 
@@ -47,6 +48,101 @@ def ensure(condition, message):
         raise ValueError(message)
 
 
+def bank_file_hashes(work):
+    # Enumerate generated files independently of the archived list of paths.
+    return {path.relative_to(work).as_posix(): digest(path.read_bytes())
+            for folder in ("output", "reopened") for path in sorted((work / folder).rglob("*"))
+            if path.is_file()}
+
+
+def verify_bank_decision(work, variant, source_id, targets):
+    decision = variant["modelDecision"]
+    saved = json.loads((work / "output" / ("model-" + variant["alternate"]["name"] + ".json")).read_bytes())
+    ensure(decision == saved and decision["seconds"] > 0 and decision["cli"], "ECO model evidence differs")
+    reads = decision["reads"]
+    ensure(reads and all(r["tool"] == "inspect_placement_group" and r["observation"]["boardId"] == source_id
+                         and r["observation"]["unit"] == "mil" for r in reads), "ECO model inspection was not bound to source")
+    components = {c["ref"]: c for read in reads for c in read["observation"]["components"]}
+    ensure(set(components) == {"J1", "J2", "R1", "R2"}, "incomplete model inspection")
+    answer = decision["answer"]
+    ensure(answer["boardId"] == source_id and set(answer["nets"]) == targets
+           and set(answer["nets"]) == {p["net"] for p in variant["replacement"]["paths"]}, "model target nets differ")
+    moves = answer["moves"]
+    ensure({m["ref"] for m in moves} == {"J2", "R1", "R2"} and len(moves) == 3
+           and all(m["id"] == components[m["ref"]]["id"] for m in moves), "model target components differ")
+    ensure([{k: m[k] for k in ("id", "x", "y", "rotation")} for m in moves] == variant["moves"],
+           "executed coordinates differ from model output")
+
+
+def verify_bank(work, planned, receipt, model):
+    ensure(receipt["files"] == bank_file_hashes(work), "saved ECO project or evidence digest differs")
+    ensure(receipt["model"] is model, "ECO run mode differs")
+    for folder in (work / "output", work / "reopened"):
+        ensure(len(list(folder.glob("*.eprj3"))) == 1 and len(list((folder / "pcb").glob("*.epcb2"))) == 5
+               and len(list((folder / "sch").rglob("*.esch2"))) == 1, "incomplete saved ECO project")
+    verify_bank_reports(work, planned, model)
+
+
+def verify_bank_reports(work, planned, model):
+    host = json.loads((work / "output/bank-report.json").read_bytes())
+    reopened = json.loads((work / "reopened/reopen-report.json").read_bytes())
+    schematic = json.loads((work / "output/schematic-readback.json").read_bytes())
+    expected_counts = (44, 88, 43)
+    ensure(host["fixture"] == planned["title"] and (host["partCount"], host["terminalCount"], host["netCount"]) == expected_counts,
+           "four-layer bank inventory differs")
+    ensure(len(schematic["sch"]) == len({part["uid"] for part in schematic["sch"]}) == expected_counts[0]
+           and sum(len(part["pins"]) for part in schematic["sch"]) == expected_counts[1]
+           and not schematic["schDrc"] and not host["schematicDrc"] and not reopened["schematicDrc"],
+           "four-layer bank schematic inventory or ERC differs")
+    mapped = json.dumps(schematic["sch"], ensure_ascii=False, separators=(",", ":")).encode("utf8")
+    ensure(digest(mapped) == host["mappedEndpointDigest"], "archived schematic pin mapping differs")
+    nets = {pin[1] for part in schematic["sch"] for pin in part["pins"]}
+    ensure(len(nets) == expected_counts[2] and set(host["ratlines"]) == nets and not any(host["ratlines"].values()),
+           "source board nets differ from schematic")
+    ensure([layer["layerId"] for layer in host["layers"] if layer["kind"] == "copper"] == [1, 15, 16, 2]
+           and host["pcbDrc"]["state"] == "passed" and host["pcbDrc"]["totalCount"] == 0 and host["pcbDrc"]["failedItems"] == 0,
+           "source board stack or DRC failed")
+    pair = planned["referencePair"]
+    plane = planned["referencePlane"]
+    ensure(host["pair"] == [{"name": pair["name"], "positiveNet": pair["positive"], "negativeNet": pair["negative"]}]
+           and len(host["plane"]) == 1 and host["plane"][0]["net"] == plane["net"] and host["plane"][0]["layer"] == plane["layer"]
+           and host["plane"][0]["locked"] and len(host["groundVias"]) == 4
+           and all(v[1] == plane["net"] and v[-1] is True for v in host["groundVias"]), "protected copper differs")
+    source_id = host["sourceBoardId"]
+    ensure(reopened["sourceBoardId"] == source_id, "wrong reopened source board")
+    pcb_ids = {source_id}
+    deltas = {source_id: (0, 0)}
+    variants = host["variants"]
+    ensure([v["alternate"] for v in variants] == planned["alternates"], "missing or different ECO condition")
+    targets = {channel + "_" + side for channel in planned["groups"][0]["channels"] for side in ("DUT", "RACK")}
+    for v in variants:
+        change, saved = v["alternate"], v["replacement"]
+        ensure(v.get("decision", "fixture-input") == ("codex" if model else "fixture-input"), "ECO decision source differs")
+        if model:
+            verify_bank_decision(work, v, source_id, targets)
+        ensure(saved["placementSourceId"] == v["placementBoardId"] and saved["geometryVerified"] and saved["protectedRecordsVerified"]
+               and saved["boardDrcState"] == "passed" and not saved["remainingDrc"] and set(saved["ratlines"]) == nets
+               and not any(saved["ratlines"].values()), "ECO replacement failed or used another placement")
+        graphs = saved["copperGraphs"]
+        ensure(len(saved["removedLineIds"]) == len(targets) and {g["net"] for g in graphs} == targets
+               and all(g["status"] == "single-chain" for g in graphs) and sum(g["segments"] for g in graphs) == 8,
+               "ECO replacement copper differs")
+        pcb_ids.update((v["placementBoardId"], saved["copyId"]))
+        deltas[saved["copyId"]] = (change["dx"], change["dy"])
+    ensure(len(pcb_ids) == 5 and sorted(reopened["boardIds"]) == sorted(pcb_ids), "reopened PCB identities differ")
+    boards = {b["boardId"]: b for b in reopened["boards"]}
+    ensure(len(reopened["boards"]) == 3 and set(boards) == set(deltas), "missing reopened source or finished variant")
+    original = {ref: (x, y, angle) for ref, x, y, angle in boards[source_id]["positions"]}
+    ensure(set(original) == {"J2", "R1", "R2"}, "incorrect ECO component group")
+    for board_id, board in boards.items():
+        dx, dy = deltas[board_id]
+        ensure(sorted(board["positions"]) == sorted([ref, x + dx, y + dy, angle] for ref, (x, y, angle) in original.items()),
+               "reopened component positions differ")
+        ensure((board["comparedParts"], board["mappedPads"], board["zeroRatlineNets"]) == expected_counts
+               and board["connectedDoubleEndedNets"] == 42 and board["drc"] == "passed" and board["violations"] == 0,
+               "reopened PCB electrical verification failed")
+
+
 def verify(run_dir):
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf8"))
     name = manifest["fixture"]
@@ -55,8 +151,10 @@ def verify(run_dir):
     result = json.loads(report_bytes)
     frozen = (run_dir / "fixture.json").read_bytes().replace(b"\r\n", b"\n")
     ensure(digest(frozen) == manifest["fixtureSha256"], "fixture digest differs")
-    ensure(result["fixture"] == json.loads(frozen)["name"] and result.get("ok",True) is True, "host case rejected")
-    if name not in ("mcu-2l","eco-4l"):
+    planned = json.loads(frozen)
+    title = planned["title" if name == "eco-4l-bank" else "name"]
+    ensure(result["fixture"] == title and result.get("ok",True) is True, "host case rejected")
+    if name not in ("mcu-2l","eco-4l","eco-4l-bank"):
         ensure(result["fixtureSha256"] == manifest["fixtureSha256"], "host fixture digest differs")
     if name == "mcu-2l":
         ensure(result["engineeringDrcPassed"] and result["sourceUnchanged"] and not result["drcAfter"] and
@@ -71,6 +169,8 @@ def verify(run_dir):
             img=result[field]
             ensure(img["file"] in ("before.png","after.png") and
                    digest((run_dir/"output"/img["file"]).read_bytes())==img["sha256"],"MCU image differs")
+    elif name == "eco-4l-bank":
+        verify_bank(run_dir, planned, result, manifest["model"])
     elif name == "eco-4l":
         ensure(result["copperStack"]==[1,15,16,2] and len(result["variants"])==2,"incomplete ECO cases")
         for v in result["variants"]:
@@ -110,7 +210,8 @@ def verify(run_dir):
 def run_case(args):
     name, runs = args.case, args.runs.resolve()
     ensure(not args.native or name in ("shared-corridor","eco-4l"), "--native applies to shared-corridor or eco-4l")
-    ensure(not args.model or name in ("mcu-2l","blocked-channel"),"--model applies to mcu-2l or blocked-channel")
+    ensure(not args.model or name in ("mcu-2l","blocked-channel","eco-4l-bank"),
+           "--model applies to mcu-2l, blocked-channel or eco-4l-bank")
     runs.mkdir(parents=True, exist_ok=True)
     job = uuid.uuid4().hex
     work = runs / job
@@ -131,6 +232,13 @@ def run_case(args):
             commands[-1].append("--model")
     if name=="eco-4l":
         command.append("--replace")
+    if name == "eco-4l-bank":
+        scripts = ROOT / "extension/scripts"
+        commands = [["node", str(scripts / script), "--export", str(work / "output")],
+                    ["node", str(scripts / "eco-4l-bank-reopen.mjs"), "--from", str(work / "output"),
+                     "--to", str(work / "reopened")]]
+        if args.model:
+            commands[0].append("--model")
     if name=="blocked-channel" and args.model:
         command.append("--model")
     if args.native:
@@ -151,6 +259,9 @@ def run_case(args):
                     ensure(child.returncode == 0, f"host exit {child.returncode}, see stderr.log and report.json")
             if name=="mcu-2l":
                 (work/"report.json").write_bytes((work/"output/report.json").read_bytes())
+            if name == "eco-4l-bank":
+                receipt = {"fixture": json.loads(fixture)["title"], "model": args.model, "files": bank_file_hashes(work)}
+                (work/"report.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf8")
             evidence = verify(work)
         except (Exception, KeyboardInterrupt) as exc:
             status = "interrupted" if isinstance(exc,KeyboardInterrupt) else "failed"
@@ -168,8 +279,8 @@ def main():
     sub = parser.add_subparsers(dest="action",required=True)
     run = sub.add_parser("run",help="create an isolated real EDA project and validate the case")
     run.add_argument("case",choices=CASES)
-    run.add_argument("--native",action="store_true",help="also measure the native router in shared-corridor")
-    run.add_argument("--model",action="store_true",help="let Codex choose MCU placement candidates")
+    run.add_argument("--native",action="store_true",help="also measure the native router in shared-corridor or eco-4l")
+    run.add_argument("--model",action="store_true",help="use Codex in mcu-2l, blocked-channel or both eco-4l-bank variants")
     sub.add_parser("list",help="show the latest 30 runs")
     check = sub.add_parser("verify",help="recheck archived results and digest without launching EDA")
     check.add_argument("id")

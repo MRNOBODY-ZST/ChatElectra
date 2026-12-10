@@ -11,6 +11,7 @@ python companion/chatelectra.py run shared-corridor --native
 python companion/chatelectra.py run blocked-channel
 python companion/chatelectra.py run mcu-2l
 python companion/chatelectra.py run eco-4l
+python companion/chatelectra.py run eco-4l-bank
 python companion/chatelectra.py list
 python companion/chatelectra.py verify <运行ID>
 ```
@@ -21,6 +22,18 @@ python companion/chatelectra.py verify <运行ID>
 - Windows 默认把记录保存在当前用户的 `%LOCALAPPDATA%\ChatElectra\runs`。可在子命令前加 `--runs <目录>` 切换存储位置。强制结束进程后，可能保留 `running` 记录；按日志和宿主状态核对那一次运行。未完成的记录会保留用于排查。
 
 [双层不可达案例](../tests/cases/blocked-channel/README.md) · [共享通道实机记录](../tests/cases/shared-corridor/run.json) · [单网实机记录](../docs/evidence/route-selected-nets.json)
+
+## 四层 44 器件整板验收
+
+`eco-4l-bank` 生成四层低速控制接口板，对 UART 接口的东北、东南两种改位分别执行局部换线。源板、两份布局中间板和两份布线结果都保存在本次运行的 `output/`。随后辅助程序将原生工程复制到 `reopened/`，用新的宿主会话检查源板和两份布线结果的实际位姿、同一原理图的 44 个器件身份和 88 个焊盘、43 个网的飞线以及全板 DRC。原四器件局部夹具仍使用 `run eco-4l`。[四层整板的输入与验收范围](../tests/cases/eco-4l/bank/README.md)
+
+```powershell
+python companion/chatelectra.py run eco-4l-bank
+python companion/chatelectra.py run eco-4l-bank --model
+python companion/chatelectra.py verify <运行ID>
+```
+
+默认按冻结的两组位移运行。`--model` 需要本机可用的 Codex CLI、已配置的模型和访问权限，会把东北与东南指令分别交给模型。每次决策读取活动源板的器件及焊盘，将返回的器件 ID、坐标和网名绑定到实际写入。两份决策记录保存在 `output/model-north-east.json` 和 `output/model-south-east.json`。离线 `verify` 会检查工程文件、截图与报告的 SHA-256，再核对两组模型动作、两份局部换线记录和重开后的实测数据。运行 ID 和本机路径保存在 SQLite 中，复制 `output/` 到新目录后即可另行打开工程。
 
 ## 按 PCB 版本查询局部几何
 

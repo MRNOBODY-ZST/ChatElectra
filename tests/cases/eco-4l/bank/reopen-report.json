@@ -1,0 +1,105 @@
+{
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "38e414e3f58388af",
+  "boardIds": [
+    "18e857acd43ff14d",
+    "38e414e3f58388af",
+    "4b19690dec52ce25",
+    "7efb04e5db7b96af",
+    "82c6ee4672443221"
+  ],
+  "schematicDrc": [],
+  "boards": [
+    {
+      "boardId": "38e414e3f58388af",
+      "positions": [
+        [
+          "J2",
+          1160,
+          380,
+          90
+        ],
+        [
+          "R1",
+          690,
+          330,
+          0
+        ],
+        [
+          "R2",
+          690,
+          430,
+          0
+        ]
+      ],
+      "connectedDoubleEndedNets": 42,
+      "comparedParts": 44,
+      "mappedPads": 88,
+      "zeroRatlineNets": 43,
+      "drc": "passed",
+      "violations": 0
+    },
+    {
+      "boardId": "82c6ee4672443221",
+      "positions": [
+        [
+          "J2",
+          1200,
+          490,
+          90
+        ],
+        [
+          "R1",
+          730,
+          440,
+          0
+        ],
+        [
+          "R2",
+          730,
+          540,
+          0
+        ]
+      ],
+      "connectedDoubleEndedNets": 42,
+      "comparedParts": 44,
+      "mappedPads": 88,
+      "zeroRatlineNets": 43,
+      "drc": "passed",
+      "violations": 0
+    },
+    {
+      "boardId": "4b19690dec52ce25",
+      "positions": [
+        [
+          "J2",
+          1200,
+          270,
+          90
+        ],
+        [
+          "R1",
+          730,
+          220,
+          0
+        ],
+        [
+          "R2",
+          730,
+          320,
+          0
+        ]
+      ],
+      "connectedDoubleEndedNets": 42,
+      "comparedParts": 44,
+      "mappedPads": 88,
+      "zeroRatlineNets": 43,
+      "drc": "passed",
+      "violations": 0
+    }
+  ]
+}
