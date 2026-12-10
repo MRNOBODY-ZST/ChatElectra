@@ -12,6 +12,17 @@ from probe_poured import copy_native_project, directory_digest
 from run_native import eagle_import_rules
 
 
+FRESH_FIELDS = ("boardId", "allRatlines", "byNet", "pours", "pouredInventory", "ruleSha256",
+                "targetRatlines", "drc", "normalizedRecordCount", "normalizedRecordSha256", "fillInventoryCheck")
+
+
+def compare_fresh(previous, fresh):
+    matches = {key: key in fresh and key in previous and fresh[key] == previous[key] for key in FRESH_FIELDS}
+    unexpected = sorted(set(fresh).difference(FRESH_FIELDS))
+    return {"freshMatchesDocumentReadback": matches, "unexpectedFreshFields": unexpected,
+            "freshReadVerified": all(matches.values()) and not unexpected}
+
+
 def launch(work, project, config):
     with hidden(project) as session:
         config = {**config, "directory": str(work), "session": session}
@@ -52,12 +63,18 @@ def experiment(work, board, cache, report):
             row["phase"] = "reopen-project-in-new-hidden-session"
             fresh = row["fresh"] = launch(work, clone, {**settings, "controlReopen": first["sourceBoardId"]})["read"]
             previous = first["observed"]["reopened"]
-            row["freshMatchesDocumentReadback"] = {key: value == previous[key] for key, value in fresh.items()}
+            row.update(compare_fresh(previous, fresh))
+            if not row["freshReadVerified"]:
+                raise ValueError("Fresh project readback differs from the required saved-document fields")
             row["phase"] = "completed"
+        except (RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+            row.update(failedAt=row["phase"], phase="failed", error=str(exc))
         finally:
             row["sourceDirectoryAfterSha256"] = directory_digest(work / arm)[0]
             if row["sourceDirectoryAfterSha256"] != fingerprint:
                 raise ValueError("Source project changed during independent copy experiment")
+    if any(row["phase"] != "completed" for row in report["arms"].values()):
+        raise ValueError("One or more independent control arms failed")
 
 
 def main():
