@@ -45,3 +45,7 @@ node extension/scripts/mcu-2l-check.mjs --input ./mcu-input/case-input.json --ou
 运行 `python companion/chatelectra.py run mcu-2l --model` 时，验收程序在本次运行目录的 `output/progress.jsonl` 逐阶段落盘，也写入 stderr 日志。宿主就绪、首次确认板身份和统计数、源板检查、模型决策、每个布局副本的 DRC、路由和重开回验均带单调时钟时间。原生路由轮询预算 120 秒，到期若仍在求解会请求取消并保留回执。
 
 0.5.0 在 Windows、Ryzen 9 9950X 上的一次新工程实测中，启动独立会话、激活、重开源板用了 12.741 秒。会话准备好之后，首条包含板身份、25 件器件和 23 网的进度在 0.166 秒返回。从就绪至重开布通副本并完成 DRC 为 95.988 秒，其中原生路由派发到终态观察共 5.494 秒。含启动、制造导出和源板复核总计 113.593 秒。两次模型调用耗时和 token 分项可查，实际账户费用未从账单核对。数据为一次运行。[完整阶段记录](../../../docs/evidence/mcu-model-timing.json)
+
+### 制造导出逐位复核
+
+当前生成器会在最终布线 PCB 重开后额外输出 `assembly-board.json`。以生成工程的单件 BOM 作为独立预期，与宿主 BOM、贴片表逐位匹配料号、封装、原生参考坐标、角度和贴片面。两层公制铜层及板框 Gerber 检查格式和实际绘制记录，NPTH 圆孔与板上孔心、直径匹配。一次实机输出逐位匹配 25 个器件，4 个 2.5 mm 非金属化安装孔通过。该检查只核验制造文件的一致性；板厂工艺、贴片机角度校准和实物性能需外部验证。[制造回执](../../../docs/evidence/mcu-manufacturing.json) · [复核 Skill](../../../.agents/skills/review-manufacturing-outputs/SKILL.md)

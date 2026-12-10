@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "boardId": "6c3a8bf377d0e58a",
+  "designators": 25,
+  "files": {
+    "gerber.zip": "f52d3dc0a209566876d3103c6ed7e4e7d403a017121c49ae1928c79e0f8be65b",
+    "pick-and-place.csv": "51c6ed696813fb32f839a69fb170851501a248561df0411f36f11c0a081aca29",
+    "eda-bom.csv": "175a917772aac5e85e5254c9c82702f872563d8cceb81a07e16eddd678b4a853"
+  },
+  "layers": {
+    ".GTL": "Gerber_TopLayer.GTL",
+    ".GBL": "Gerber_BottomLayer.GBL",
+    ".GKO": "Gerber_BoardOutlineLayer.GKO"
+  },
+  "platedDrillRecords": 32,
+  "nonPlatedDrillRecords": 4,
+  "npthMm": [
+    [
+      2.54,
+      2.54,
+      2.5
+    ],
+    [
+      2.54,
+      38.1,
+      2.5
+    ],
+    [
+      43.18,
+      2.54,
+      2.5
+    ],
+    [
+      43.18,
+      38.1,
+      2.5
+    ]
+  ],
+  "sourceBoardId": "1088f64d5f900b21",
+  "host": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "remainingRatlines": [],
+  "drcAfter": []
+}

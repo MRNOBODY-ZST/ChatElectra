@@ -12,6 +12,7 @@ import { captureEvidence, edgeClearance, focus, newlyIntroduced, violations, wit
 import { componentList, readDesign, spec, targetNets } from './mcu-2l-design.mjs';
 import { verifyDesign } from './mcu-2l.mjs';
 import { captureRegionSnapshot } from './board-snapshot.mjs';
+import { assemblySnapshot } from './assembly-snapshot.mjs';
 
 const parts=componentList();
 const region={left:0,bottom:0,right:spec.outline.widthMil,top:spec.outline.heightMil};
@@ -225,6 +226,13 @@ async function evaluate(input,folder,model) {
     const verified=progress('routed-board-checked',{boardId:job.copyId,ratlines:result.ratlines.length,drc:drcAfter.length});
     const afterImage=await captureEvidence(invoke,job.copyId,path.join(folder,'after.png'),region);
     const exports=await exportFiles(native,job.copyId,folder);
+    const assembly=await assemblySnapshot(invoke,job.copyId);
+    const assemblyFile=path.join(folder,'assembly-board.json');
+    await writeFile(assemblyFile,JSON.stringify(assembly,null,2)+'\n',{flag:'wx'});
+    const review=spawnSync('python',[fileURLToPath(new URL('../../companion/manufacturing.py',import.meta.url)),
+      folder,'--bom',path.join(path.dirname(input.projectPath),'bom.csv'),'--board',assemblyFile],{encoding:'utf8',windowsHide:true});
+    assert.equal(review.status,0,review.error?.message || review.stdout || review.stderr);
+    const manufacturingReview=JSON.parse(review.stdout);
     assert.deepEqual(await ids(),[...initialIds,...candidates.map(c=>c.copyId),job.copyId].sort());
     await focus(native,input.pcbId);
     const sourceAfter=await read(input.pcbId);
@@ -240,7 +248,7 @@ async function evaluate(input,folder,model) {
       sourceUnchanged:true,candidates,modelDecisions:model ? decisions : undefined,elapsedMs:Math.round(performance.now()-began),
       moved:parts.filter(p=>p.desired).map(p=>({ref:p.ref,from:p.at,to:[p.desired[0]+offset,p.desired[1],p.desired[2]]})),
       drcBefore:drcBefore.map(JSON.parse),drcAfter:drcAfter.map(JSON.parse),introducedViolations:newlyIntroduced(drcBefore,drcAfter).map(JSON.parse),
-      beforeImage,afterImage,exports,engineeringDrcPassed:!result.ratlines.length && !drcAfter.length};
+      beforeImage,afterImage,exports,manufacturingReview,engineeringDrcPassed:!result.ratlines.length && !drcAfter.length};
   }); } catch (error) {
     progress('failed',{reason:error.message});
     throw error;
