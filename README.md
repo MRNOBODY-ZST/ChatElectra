@@ -106,6 +106,12 @@ codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--
 
 **一次副本布线。** 先检查源板并保存所需改动。用源板 UUID、真实网名和唯一 `requestId` 调用 `routeCopy`。宿主从已保存版本复制 PCB，插件在启动路由前还会比较源画布和副本的原生记录。若看到 `COPY_DIFFERS`，先核对源板是否有未保存改动，再核对返回的副本。结果为 `failed` 或 `unknown` 时检查 `error` 及已知 `copyId`，避免重复创建。收到作业号后用 `routeStatus` 查询。调用超时时，在**同一会话、同一扩展实例**内复用原 requestId。重启编辑器或重新加载插件会清空内存记录，此时应人工核对已有副本。作业结束后，在返回的副本上重新读取目标网、保护铜和 DRC。认可结果后，在该副本仍为活动页时调用 `saveRouteCopy({jobId})` 并核对 `saved:true`。`verified:false` 表示工程品质尚需验证。副本是同一工程内的另一个 PCB 文档。
 
+### 在 EDA 里对比原板和候选
+
+从源码构建的 0.5.0 增加了两个 PCB 菜单。打开原板，选择 **ChatElectra → 记录当前板为原图**。在同一工程切换到布线或改位副本，再选择 **与原图对比**。原生对话框显示新增、移除、修改的原生记录数，以及原本锁定的记录发生了几项变化。可以看变化列表、锁定列表、打开原板或候选，点选可定位的图元会缩放到相应画布。已移除的对象在原板定位。原图基线保留至本次扩展退出或另一次记录，画布在比较期间变化时需要刷新。
+
+Harness 也可用 `pinReviewSource({boardId})`、`compareReviewBoard({boardId,sourceBoardId})` 读取同一统计。该对比覆盖已导出的 PCB 原生记录，整板连通、规则与 DRC 仍分别检查。用 `node extension/scripts/test-live-review.mjs` 可在隔离工程重放：源板 153 条记录，目标副本新增 3 段，锁定记录变化 0。[实机记录](docs/evidence/host-review.json)
+
 ### 从一根飞线到可检查的改动
 
 1. 取得 `inspectBoard` 的板 ID 和信号层 ID，选定一个真实网名，用 `inspectNet` 读取焊盘、已有铜与飞线。对该网调用 `inspectNetRules`。例如测试板的配置以 mm 保存默认线宽 `0.254`，换算后是 `10 mil`；其他板取各自的配置值。规则表中的指定层、例外规则和实际对象对需要逐项核对。

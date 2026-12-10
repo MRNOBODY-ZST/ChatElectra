@@ -1,0 +1,9 @@
+{
+  "bridge": {"source":"packaged-entry","version":"0.5.0","host":"4.1.128"},
+  "sourceRecords":153,
+  "sourceBoardId":"dd20498faec49781",
+  "boardId":"2af657b662deae22",
+  "counts":{"added":3,"removed":0,"modified":0,"lockedChanges":0},
+  "lockedRecords":2,
+  "sourceUnchanged":true
+}

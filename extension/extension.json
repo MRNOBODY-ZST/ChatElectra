@@ -3,7 +3,7 @@
   "uuid": "fa11063fef3a46ff9bd994b4f716c57d",
   "displayName": "ChatElectra 工程桥接",
   "description": "供外部 AI Harness 查询真实 PCB 几何、规则和画布，在副本上布局布线并回验。",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "publisher": "ChatElectra",
   "engines": { "eda": ">=4.1.128 <5" },
   "repository": { "type": "github", "url": "https://github.com/MRNOBODY-ZST/ChatElectra" },
@@ -13,6 +13,10 @@
   "entry": "./dist/index",
   "headerMenus": {
     "home": [{ "id": "ceHome", "title": "ChatElectra", "menuItems": [{ "id": "ceHomeStatus", "title": "桥接状态", "registerFn": "showStatus" }] }],
-    "pcb": [{ "id": "cePcb", "title": "ChatElectra", "menuItems": [{ "id": "cePcbStatus", "title": "桥接状态", "registerFn": "showStatus" }] }]
+    "pcb": [{ "id": "cePcb", "title": "ChatElectra", "menuItems": [
+      { "id": "cePcbStatus", "title": "桥接状态", "registerFn": "showStatus" },
+      { "id": "ceReviewSource", "title": "记录当前板为原图", "registerFn": "pinReviewSource" },
+      { "id": "ceReviewCopy", "title": "与原图对比", "registerFn": "compareReviewBoard" }
+    ] }]
   }
 }

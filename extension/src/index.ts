@@ -10,6 +10,7 @@ import { createPlacement } from './placement';
 import { diagnoseConnection, inspectRegion } from './region';
 import { createPathWriter } from './route-path';
 import { createRouting } from './routing';
+import { createBoardReview } from './review';
 
 type Fields = Record<string, unknown>;
 type Parameter = [name: string, type: string, description: string, required?: boolean];
@@ -59,7 +60,7 @@ const paging: Parameter[] = [
 ];
 const job: Parameter[] = [['jobId', 'string', '本次扩展激活期间创建的作业 ID', true]];
 
-export function registerBridge(api: EDA) {
+export function registerBridge(api: EDA, review = createBoardReview(api)) {
   const host = createHost(api);
   const gate = createBoardWriteGate();
   const { routePathCopy, routePathsCopy } = createPathWriter(api, gate);
@@ -99,6 +100,11 @@ export function registerBridge(api: EDA) {
     register('inspectBoard', '读取当前活动 PCB 概况、铜层、一页器件与网络。后续分页传 boardId。',
       [['boardId', 'string', '续页时绑定先前读取的 PCB UUID'], ...paging], '{limit: 20}', fields =>
         host.inspectBoard({ expectedBoardId: optionalText(fields, 'boardId'), offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit') }));
+    register('pinReviewSource', '将当前板的原生记录留在本扩展内用于工程对比，返回源板和记录数。', [board],
+      '__CLI__.args', fields => review.pin(requiredText(fields,'boardId')));
+    register('compareReviewBoard', '在同一工程中与已记录的原图对比，统计新增、移除、修改和原锁定记录变化。', [board,
+      ['sourceBoardId','string','记录原图时的 PCB UUID',true]], '__CLI__.args',
+      fields => review.compare(requiredText(fields,'boardId'),requiredText(fields,'sourceBoardId')));
     register('inspectSelection', '读取目标板上人工选中的图元。', [board, ...paging], '__CLI__.args', fields =>
       host.inspectSelection(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit') }));
     register('inspectNet', '按网络读取图元和飞线，两种游标独立。飞线数不能证明连通或 DRC 通过。',
@@ -172,9 +178,13 @@ export function registerBridge(api: EDA) {
 }
 
 let installed: string[] | undefined;
+let reviewMenu: ReturnType<typeof createBoardReview> | undefined;
 export function activate() {
-  installed ??= registerBridge(eda);
+  reviewMenu ??= createBoardReview(eda);
+  installed ??= registerBridge(eda, reviewMenu);
 }
+export function pinReviewSource() { activate(); return reviewMenu!.pinMenu(); }
+export function compareReviewBoard() { activate(); return reviewMenu!.compareMenu(); }
 
 export function showStatus() {
   activate();
