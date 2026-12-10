@@ -197,16 +197,25 @@ async function attempt() {
   await focus(native,id,true);
   const bridge=await activateBridge(invoke,native);
   if(adapter.ruleTranslation.status==='translated'){
-    const ok=await native(`const config=(await eda.pcb_Drc.getCurrentRuleConfiguration()).config;
+    const readback=await native(`const config=(await eda.pcb_Drc.getCurrentRuleConfiguration()).config;
       const forms=__CLI__.args.expectedTrackForms;
-      const canonical=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)
-        ?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
-      if(forms&&canonical(forms)!==canonical(Object.fromEntries(Object.entries(config.Physics.Track).map(([k,r])=>[k,r.form]))))return false;
-      return __CLI__.args.changes.every(c=>{
+      const actual=Object.fromEntries(Object.entries(config.Physics.Track).map(([k,r])=>[k,r.form]));
+      const mismatches=[];
+      function compare(a,b,path){
+        if(a===b||typeof a==='number'&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8)return;
+        if(a&&b&&typeof a==='object'&&typeof b==='object'){
+          for(const key of new Set([...Object.keys(a),...Object.keys(b)]))compare(a[key],b[key],[...path,key]);
+        }else if(mismatches.length<12)mismatches.push({path,expected:a,observed:b});
+      }
+      if(forms)compare(forms,actual,[]);
+      const matched=__CLI__.args.changes.every(c=>{
         const n=c.path.reduce((obj,k)=>obj?.[k],config);
         return Number.isFinite(n)&&Math.abs(n-c.value)<1e-6&&config[c.path[0]][c.path[1]][c.path[2]].unit===c.unit;
-      });`,{changes:adapter.ruleTranslation.changes,expectedTrackForms:adapter.ruleTranslation.expectedTrackForms});
-    if(!ok)throw Error('reopened rules differ');
+      });
+      return {matched,mismatches,trackForms:forms?actual:undefined};`,
+      {changes:adapter.ruleTranslation.changes,expectedTrackForms:adapter.ruleTranslation.expectedTrackForms});
+    if(!readback.matched||readback.mismatches.length)throw Error('reopened rules differ '+JSON.stringify(readback.mismatches));
+    if(readback.trackForms)adapter.ruleTranslation.reopenedTrackForms=readback.trackForms;
     adapter.ruleTranslation.checkedAfterReopen=true;
   }
   await call('inspectBoard',{boardId:id,limit:1});
