@@ -1,0 +1,753 @@
+{
+  "status": "passed",
+  "requestedRevision": "300d016a33410268a6b4766cd622e00b9a9ec617",
+  "requestedEextSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d",
+  "attempts": [
+    {
+      "runId": "cc95a970fa3e4db48da73308dc5561db",
+      "fixture": "mcu-2l",
+      "journalStatus": "passed",
+      "started": "2026-12-10T23:17:13.270036+00:00",
+      "finished": "2026-12-10T23:19:20.444560+00:00",
+      "journalReason": null,
+      "fixtureSha256": "bbdb1bf6f1b16ce97134f9234b2cf08d56aaa3401be081084e1c8ef7e79f10a2",
+      "manifestSha256": "180b2c694b002db781a3fa2d6884baf8d7ae614342bd3f5e63b179d428489217",
+      "reportSha256": "c9b435f6b76f07369ead97558545b8422a5d6bd622bf4c2a80d0a66869913f7f",
+      "elapsedSecondsIncludingInput": 127.174524,
+      "packagedEntries": [
+        {
+          "file": "input/case-input.json",
+          "source": "packaged-entry",
+          "version": "0.6.0",
+          "host": "4.1.128",
+          "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+        },
+        {
+          "file": "report.json",
+          "source": "packaged-entry",
+          "version": "0.6.0",
+          "host": "4.1.128",
+          "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+        }
+      ],
+      "observations": {
+        "modelDecisions": [
+          {
+            "sourceBoardId": "3901ce14e305f9de",
+            "model": "gpt-6.2-astra",
+            "offeredOffsetsMil": [
+              0,
+              45,
+              -45,
+              80,
+              -80
+            ],
+            "selectedOffsetMil": 0,
+            "testedCopyId": "2850a16a6df10965",
+            "conflicts": 1,
+            "milliseconds": 25051
+          },
+          {
+            "sourceBoardId": "3901ce14e305f9de",
+            "model": "gpt-6.2-astra",
+            "offeredOffsetsMil": [
+              45,
+              -45,
+              80,
+              -80
+            ],
+            "selectedOffsetMil": -45,
+            "testedCopyId": "052044ed00630bee",
+            "conflicts": 0,
+            "milliseconds": 19686
+          }
+        ],
+        "ratlinesBefore": 16,
+        "ratlinesAfter": 0,
+        "movedComponents": 8,
+        "physicalTargetCopper": [
+          {
+            "net": "UART_TX_MCU",
+            "endpoints": [
+              "R1.1",
+              "U1.31"
+            ],
+            "segments": 8,
+            "vias": 0,
+            "lengthMil": 1264.6874329380576
+          },
+          {
+            "net": "UART_TX_IO",
+            "endpoints": [
+              "J1.1",
+              "R1.2"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 256.05003669729854
+          },
+          {
+            "net": "UART_RX_MCU",
+            "endpoints": [
+              "R2.1",
+              "U1.30"
+            ],
+            "segments": 3,
+            "vias": 0,
+            "lengthMil": 275.4040321160859
+          },
+          {
+            "net": "UART_RX_IO",
+            "endpoints": [
+              "J2.1",
+              "R2.2"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 256.0499659866557
+          },
+          {
+            "net": "SENSE3_MCU",
+            "endpoints": [
+              "R3.1",
+              "U1.26"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 262.35624632269725
+          },
+          {
+            "net": "SENSE3_IO",
+            "endpoints": [
+              "J3.1",
+              "R3.2"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 256.05003669729854
+          },
+          {
+            "net": "SENSE2_MCU",
+            "endpoints": [
+              "R4.1",
+              "U1.25"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 436.20440804549963
+          },
+          {
+            "net": "SENSE2_IO",
+            "endpoints": [
+              "J4.1",
+              "R4.2"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 256.04996598665565
+          },
+          {
+            "net": "GPIO_D5_MCU",
+            "endpoints": [
+              "R5.1",
+              "U1.9"
+            ],
+            "segments": 3,
+            "vias": 0,
+            "lengthMil": 424.48300325896605
+          },
+          {
+            "net": "GPIO_D5_IO",
+            "endpoints": [
+              "J5.1",
+              "R5.2"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 346.04976598665564
+          },
+          {
+            "net": "GPIO_D6_MCU",
+            "endpoints": [
+              "R6.1",
+              "U1.10"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 172.35644632269722
+          },
+          {
+            "net": "GPIO_D6_IO",
+            "endpoints": [
+              "J6.1",
+              "R6.2"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 346.0496952759421
+          },
+          {
+            "net": "GPIO_D7_MCU",
+            "endpoints": [
+              "R7.1",
+              "U1.11"
+            ],
+            "segments": 3,
+            "vias": 0,
+            "lengthMil": 281.9634032589661
+          },
+          {
+            "net": "GPIO_D7_IO",
+            "endpoints": [
+              "J7.1",
+              "R7.2"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 346.04976598665564
+          },
+          {
+            "net": "GPIO_B0_MCU",
+            "endpoints": [
+              "R8.1",
+              "U1.12"
+            ],
+            "segments": 4,
+            "vias": 0,
+            "lengthMil": 548.4107349985193
+          },
+          {
+            "net": "GPIO_B0_IO",
+            "endpoints": [
+              "J8.1",
+              "R8.2"
+            ],
+            "segments": 2,
+            "vias": 0,
+            "lengthMil": 346.04969527594204
+          }
+        ],
+        "targetNetCount": 16,
+        "sourceProtectedCopperCounts": {
+          "Line": 101,
+          "Via": 4
+        },
+        "verifiedDesignators": 25,
+        "totalTargetLengthMil": 6074.264635154593,
+        "targetVias": 0,
+        "protectedRecordsSha256": "6c4bb91c97b665819c5af1b16f21c528f7c99c4c92b36adc7a6c581c25d53c89",
+        "sourceUnchanged": true,
+        "manufacturing": {
+          "status": "passed",
+          "boardId": "df5e2876f35c4839",
+          "designators": 25,
+          "files": {
+            "gerber.zip": "7d5fe83f2a14a0a8fa3881c900117e171a868bca82103a49ce817ac96efc4fe5",
+            "pick-and-place.csv": "51c6ed696813fb32f839a69fb170851501a248561df0411f36f11c0a081aca29",
+            "eda-bom.csv": "175a917772aac5e85e5254c9c82702f872563d8cceb81a07e16eddd678b4a853"
+          },
+          "layers": {
+            ".GTL": "Gerber_TopLayer.GTL",
+            ".GBL": "Gerber_BottomLayer.GBL",
+            ".GKO": "Gerber_BoardOutlineLayer.GKO"
+          },
+          "platedDrillRecords": 32,
+          "nonPlatedDrillRecords": 4,
+          "npthMm": [
+            [
+              2.54,
+              2.54,
+              2.5
+            ],
+            [
+              2.54,
+              38.1,
+              2.5
+            ],
+            [
+              43.18,
+              2.54,
+              2.5
+            ],
+            [
+              43.18,
+              38.1,
+              2.5
+            ]
+          ]
+        },
+        "drc": {
+          "before": 33,
+          "after": 0,
+          "introduced": 0,
+          "importChangesNetlistError": {
+            "before": 1,
+            "after": 0,
+            "repairCredit": "not-established-by-PCB-DRC",
+            "savedProjectMembership": {
+              "source": {
+                "pcb": "3901ce14e305f9de",
+                "physicalBoard": "a024ecf2ea38a9c5",
+                "schematics": [
+                  "b6a8d14a7f5348d2"
+                ]
+              },
+              "routedCopy": {
+                "pcb": "df5e2876f35c4839",
+                "physicalBoard": null,
+                "schematics": []
+              }
+            }
+          }
+        }
+      },
+      "verification": "passed"
+    },
+    {
+      "runId": "0d5cf99524dc40e9a10817ef5096f764",
+      "fixture": "eco-4l-bank",
+      "journalStatus": "passed",
+      "started": "2026-12-10T23:19:34.737959+00:00",
+      "finished": "2026-12-10T23:24:31.229942+00:00",
+      "journalReason": null,
+      "fixtureSha256": "7ec3bce1001ce7b66495b07a9f21cada8a4c6f5d5901b1ebbe8b8a88480ed702",
+      "manifestSha256": "f8bb23026694bc162e9d8c1618c196cbc4b78185a42093558ca24d932ed5d721",
+      "reportSha256": "a09f3f58cae420fa2feaf4ec70fd6ced19b93f22ef6fa2a776f3643b7a94c760",
+      "elapsedSecondsIncludingInput": 296.491983,
+      "packagedEntries": [
+        {
+          "file": "output/bank-report.json",
+          "source": "packaged-entry",
+          "version": "0.6.0",
+          "host": "4.1.128",
+          "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+        },
+        {
+          "file": "reopened/reopen-report.json",
+          "source": "packaged-entry",
+          "version": "0.6.0",
+          "host": "4.1.128",
+          "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+        }
+      ],
+      "observations": {
+        "sourceBoardId": "daba3c92de0b361f",
+        "schematicId": "67113774a44aa47b",
+        "sheetId": "33d53ce340b1c4b2",
+        "mappedEndpointSha256": "8f05f37d3e8bf29c88aba35fdd5d6e91d2b9844428d1ea231af71e8c1121d3f1",
+        "netCount": 43,
+        "variants": [
+          {
+            "variant": {
+              "name": "north-east",
+              "dx": 40,
+              "dy": 110
+            },
+            "model": "gpt-6.2-astra",
+            "cli": "codex-cli 0.175.0",
+            "seconds": 26.537,
+            "observations": [
+              {
+                "tool": "inspect_placement_group",
+                "boardId": "daba3c92de0b361f",
+                "refs": [
+                  "J1",
+                  "J2",
+                  "R1",
+                  "R2"
+                ]
+              }
+            ],
+            "answer": {
+              "boardId": "daba3c92de0b361f",
+              "moves": [
+                {
+                  "ref": "J2",
+                  "id": "2dca8d362bc2f31e",
+                  "x": 1200,
+                  "y": 490,
+                  "rotation": 90
+                },
+                {
+                  "ref": "R1",
+                  "id": "bfdd6e7f20ca3cc1",
+                  "x": 730,
+                  "y": 440,
+                  "rotation": 0
+                },
+                {
+                  "ref": "R2",
+                  "id": "4a1b4c4894815506",
+                  "x": 730,
+                  "y": 540,
+                  "rotation": 0
+                }
+              ],
+              "nets": [
+                "UART_TX_DUT",
+                "UART_TX_RACK",
+                "UART_RX_DUT",
+                "UART_RX_RACK"
+              ]
+            },
+            "layoutId": "322057f75f1eb2c5",
+            "copyId": "b3cfb547b8fa000d",
+            "layoutViolations": 13,
+            "finalViolations": 0,
+            "removedLines": 4,
+            "replacementNets": [
+              "UART_TX_DUT",
+              "UART_TX_RACK",
+              "UART_RX_DUT",
+              "UART_RX_RACK"
+            ],
+            "replacementSegments": 8,
+            "addedVias": 0
+          },
+          {
+            "variant": {
+              "name": "south-east",
+              "dx": 40,
+              "dy": -110
+            },
+            "model": "gpt-6.2-astra",
+            "cli": "codex-cli 0.175.0",
+            "seconds": 26.814,
+            "observations": [
+              {
+                "tool": "inspect_placement_group",
+                "boardId": "daba3c92de0b361f",
+                "refs": [
+                  "J1",
+                  "J2",
+                  "R1",
+                  "R2"
+                ]
+              }
+            ],
+            "answer": {
+              "boardId": "daba3c92de0b361f",
+              "moves": [
+                {
+                  "ref": "J2",
+                  "id": "2dca8d362bc2f31e",
+                  "x": 1200,
+                  "y": 270,
+                  "rotation": 90
+                },
+                {
+                  "ref": "R1",
+                  "id": "bfdd6e7f20ca3cc1",
+                  "x": 730,
+                  "y": 220,
+                  "rotation": 0
+                },
+                {
+                  "ref": "R2",
+                  "id": "4a1b4c4894815506",
+                  "x": 730,
+                  "y": 320,
+                  "rotation": 0
+                }
+              ],
+              "nets": [
+                "UART_TX_DUT",
+                "UART_TX_RACK",
+                "UART_RX_DUT",
+                "UART_RX_RACK"
+              ]
+            },
+            "layoutId": "9fb91b0c3b3e575d",
+            "copyId": "51ef843de18259b2",
+            "layoutViolations": 12,
+            "finalViolations": 0,
+            "removedLines": 4,
+            "replacementNets": [
+              "UART_TX_DUT",
+              "UART_TX_RACK",
+              "UART_RX_DUT",
+              "UART_RX_RACK"
+            ],
+            "replacementSegments": 8,
+            "addedVias": 0
+          }
+        ],
+        "reopened": [
+          {
+            "boardId": "daba3c92de0b361f",
+            "positions": [
+              [
+                "J2",
+                1160,
+                380,
+                90
+              ],
+              [
+                "R1",
+                690,
+                330,
+                0
+              ],
+              [
+                "R2",
+                690,
+                430,
+                0
+              ]
+            ],
+            "connectedDoubleEndedNets": 42,
+            "comparedParts": 44,
+            "checkedGroundVias": 4,
+            "protectedTracks": 42,
+            "checkedPlane": 1,
+            "mappedPads": 88,
+            "zeroRatlineNets": 43,
+            "drc": "passed",
+            "violations": 0
+          },
+          {
+            "boardId": "b3cfb547b8fa000d",
+            "positions": [
+              [
+                "J2",
+                1200,
+                490,
+                90
+              ],
+              [
+                "R1",
+                730,
+                440,
+                0
+              ],
+              [
+                "R2",
+                730,
+                540,
+                0
+              ]
+            ],
+            "connectedDoubleEndedNets": 42,
+            "comparedParts": 44,
+            "checkedGroundVias": 4,
+            "protectedTracks": 42,
+            "checkedPlane": 1,
+            "mappedPads": 88,
+            "zeroRatlineNets": 43,
+            "drc": "passed",
+            "violations": 0
+          },
+          {
+            "boardId": "51ef843de18259b2",
+            "positions": [
+              [
+                "J2",
+                1200,
+                270,
+                90
+              ],
+              [
+                "R1",
+                730,
+                220,
+                0
+              ],
+              [
+                "R2",
+                730,
+                320,
+                0
+              ]
+            ],
+            "connectedDoubleEndedNets": 42,
+            "comparedParts": 44,
+            "checkedGroundVias": 4,
+            "protectedTracks": 42,
+            "checkedPlane": 1,
+            "mappedPads": 88,
+            "zeroRatlineNets": 43,
+            "drc": "passed",
+            "violations": 0
+          }
+        ],
+        "schematicDrc": [],
+        "savedPhysicalBoardsByPcb": {
+          "daba3c92de0b361f": "ae24a3c3076d391d",
+          "b3cfb547b8fa000d": null,
+          "51ef843de18259b2": null
+        },
+        "evidenceSha256": {
+          "output/bank-report.json": "1801bdacd6ba2920f86b08966cb96d2b9049f10dc3e904026b84eaa7ff851516",
+          "output/schematic-readback.json": "092bcc29087e6441ecb2d5b564551b6de33f8fde72d26baf1dcc63b59e30650a",
+          "reopened/reopen-report.json": "ce2c3b4d491fa56123f3fe582e8a2bad9b0c63640f34f85eb88d8ca692d9ae35"
+        }
+      },
+      "verification": "passed"
+    },
+    {
+      "runId": "5aa252b044b64e9a8ddc69048b289823",
+      "fixture": "blocked-channel",
+      "journalStatus": "passed",
+      "started": "2026-12-10T23:24:41.155324+00:00",
+      "finished": "2026-12-10T23:25:41.790218+00:00",
+      "journalReason": null,
+      "fixtureSha256": "a8c148d94bc1d323a1258a01425e3d07a4d7f1c06b0231e97480c9a28d6d5582",
+      "manifestSha256": "f2d8dcb3fae5011947eb595e33e42cf664705b17fefd73443d868989655505c5",
+      "reportSha256": "c79bed6b838a3727168a4342230df62100b1f7fe642d03b154e29b98fda8e47a",
+      "elapsedSecondsIncludingInput": 60.634894,
+      "packagedEntries": [
+        {
+          "file": "report.json",
+          "source": "packaged-entry",
+          "version": "0.6.0",
+          "host": "4.1.128",
+          "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+        }
+      ],
+      "observations": {
+        "sourceBoardId": "4854b261ef162397",
+        "copyBoardId": "fe8907333c738ef3",
+        "net": "KEY_IN",
+        "layers": [
+          1,
+          2
+        ],
+        "provider": "codex",
+        "configuredModel": "gpt-6.2-astra",
+        "reportedModel": null,
+        "modelDecision": {
+          "action": "stop-and-restore",
+          "boardId": "fe8907333c738ef3",
+          "layers": [
+            1,
+            2
+          ],
+          "blockerIds": [
+            "200558975c2adcdb",
+            "9d76d5e0397e890c",
+            "2ac47dee16563f72",
+            "53c1f208410db289",
+            "777bc3ad8558b58b",
+            "d09b5327a1d134d7",
+            "872a8228aa87cf72",
+            "c19431f38b8709ff"
+          ],
+          "basis": "\u7aef\u70b9 d7553731da67e13c \u5728\u77e9\u5f62 [300, 350, 600, 650] \u5185\uff0c\u7aef\u70b9 dcb13f3980b3b412 \u5728\u5176\u5916\u3002\u7b2c 1\u30012 \u5c42\u5404\u6709\u56db\u6761\u5b8c\u6574\u7684\u9501\u5b9a\u5f02\u7f51\u8fb9\uff0c\u6cbf\u540c\u4e00\u77e9\u5f62\u5f62\u6210\u95ed\u5408\u8fb9\u754c\u3002\u5782\u76f4\u8fc7\u5b54\u4fdd\u6301 XY \u5750\u6807\uff0c\u6362\u5c42\u540e\u4ecd\u5728\u8fb9\u754c\u7684\u540c\u4e00\u4fa7\u3002\u56e0\u6b64\uff0c\u4efb\u4f55\u8fde\u63a5\u4e24\u7aef\u7684 KEY_IN \u8def\u5f84\u90fd\u5fc5\u987b\u5728\u67d0\u4e00\u5c42\u63a5\u89e6\u6216\u7a7f\u8d8a\u9501\u5b9a\u5f02\u7f51\u94dc\u3002\u5728\u7ed9\u5b9a\u7ea6\u675f\u4e0b\u5df2\u53ef\u8bc1\u660e\u65e0\u89e3\uff0c\u5e94\u505c\u6b62\u5e03\u7ebf\u5e76\u6062\u590d\u539f\u677f\u3002"
+        },
+        "milliseconds": 36639,
+        "evidenceMode": "controller-supplied-geometry",
+        "certificate": {
+          "status": "unreachable",
+          "reason": "closed-rectangular-barrier-on-every-layer",
+          "rectangle": [
+            300,
+            350,
+            600,
+            650
+          ],
+          "polygon": [
+            [
+              300,
+              350
+            ],
+            [
+              300,
+              650
+            ],
+            [
+              600,
+              650
+            ],
+            [
+              600,
+              350
+            ]
+          ],
+          "terminals": [
+            {
+              "id": "d7553731da67e13c",
+              "side": "inside"
+            },
+            {
+              "id": "dcb13f3980b3b412",
+              "side": "outside"
+            }
+          ],
+          "witnesses": [
+            {
+              "layer": 1,
+              "blockerIds": [
+                "200558975c2adcdb",
+                "2ac47dee16563f72",
+                "53c1f208410db289",
+                "9d76d5e0397e890c"
+              ],
+              "orderedBlockerIds": [
+                "200558975c2adcdb",
+                "9d76d5e0397e890c",
+                "2ac47dee16563f72",
+                "53c1f208410db289"
+              ]
+            },
+            {
+              "layer": 2,
+              "blockerIds": [
+                "777bc3ad8558b58b",
+                "872a8228aa87cf72",
+                "c19431f38b8709ff",
+                "d09b5327a1d134d7"
+              ],
+              "orderedBlockerIds": [
+                "777bc3ad8558b58b",
+                "d09b5327a1d134d7",
+                "872a8228aa87cf72",
+                "c19431f38b8709ff"
+              ]
+            }
+          ],
+          "transitionModel": "vertical vias preserve XY"
+        },
+        "search": {
+          "layer": 1,
+          "status": "blocked",
+          "reason": "no-grid-path",
+          "expandedStates": 1201,
+          "budget": 20000
+        },
+        "beforeRatlines": 1,
+        "afterRatlines": 1,
+        "targetNewCopper": 0,
+        "lockedTracks": 8,
+        "baselineDrc": 4,
+        "copyDrcMatches": true,
+        "restoredDrcMatches": true,
+        "sourceDesignSha256": "f2c3722eee9f10a61ef615bf9d889d10c25ac77d2b183e63ddb63a5077d7a1f6",
+        "restoredDesignSha256": "f2c3722eee9f10a61ef615bf9d889d10c25ac77d2b183e63ddb63a5077d7a1f6",
+        "restored": true
+      },
+      "verification": "passed"
+    }
+  ],
+  "release": {
+    "revision": "300d016a33410268a6b4766cd622e00b9a9ec617",
+    "name": "chatelectra-bridge",
+    "version": "0.6.0",
+    "eextSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d",
+    "runtimeDigestRequired": true
+  },
+  "verifiedCounts": {
+    "mcu-2l": 1,
+    "eco-4l-bank": 1,
+    "blocked-channel": 1
+  },
+  "journalCounts": {
+    "passed": 3
+  },
+  "hostVersions": [
+    "4.1.128"
+  ],
+  "runtimePackageDigest": {
+    "observedEntries": 5,
+    "totalVerifiedEntries": 5
+  }
+}
