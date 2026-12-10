@@ -30,8 +30,9 @@ try {
     pcbs=await native('return (await eda.dmt_Pcb.getAllPcbsInfo()) || [];');
     if(!pcbs.length)await new Promise(r=>setTimeout(r,250));
   }
-  if(pcbs.length!==1)throw Error('expected one converted PCB; got '+pcbs.length);
-  const id=pcbs[0].uuid;
+  const selected=cfg.wantedBoardId?pcbs.find(p=>p.uuid===cfg.wantedBoardId):pcbs.length===1?pcbs[0]:null;
+  if(!selected)throw Error('cannot identify intended converted PCB; got '+pcbs.length);
+  const id=selected.uuid;
   await focus(native,id);
   const bridge=await activateBridge(invoke,native);
   const board=await call('inspectBoard',{boardId:id,limit:100});
@@ -78,6 +79,6 @@ try {
   for(const net of cfg.nets) netRules[net]=await call('inspectNetRules',{boardId:id,net});
   const drc=(await violations(invoke,id)).map(JSON.parse);
   const ruleHash=sha(live.ruleData);
-  console.log(JSON.stringify({bridge,boardId:id,boardTitle:pcbs[0].name??pcbs[0].title,board,
+  console.log(JSON.stringify({bridge,boardId:id,boardTitle:selected.name??selected.title,board,
     normalizedRecordCount:records.size,byType,recordHashes,ruleHash,netRules,drc,...live}));
 } finally {await client.close();}

@@ -69,11 +69,11 @@ def convert(work, payload):
         return import_project(work,converter,work/"converted",payload,".epro",file_type="EasyEDA Pro")
 
 
-def snapshot(work, project, nets):
+def snapshot(work, project, nets, wanted=None, timeout=180):
     with hidden(project) as session:
         cfg=work/"read-config.json"
-        cfg.write_text(json.dumps({"work":str(work),"session":session,"nets":nets}),encoding="utf8")
-        proc=subprocess.run(["node",str(ROOT/"keygle-snapshot.mjs"),str(cfg)],capture_output=True,encoding="utf8",errors="replace",timeout=180)
+        cfg.write_text(json.dumps({"work":str(work),"session":session,"nets":nets,"wantedBoardId":wanted}),encoding="utf8")
+        proc=subprocess.run(["node",str(ROOT/"keygle-snapshot.mjs"),str(cfg)],capture_output=True,encoding="utf8",errors="replace",timeout=timeout)
         if proc.returncode:
             raise RuntimeError(proc.stderr.replace(str(work),"<isolated-project>")[-1400:])
         return json.loads(proc.stdout)
