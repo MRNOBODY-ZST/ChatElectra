@@ -14,7 +14,7 @@ import unicodedata
 
 
 DATA_DIR = Path(__file__).resolve().parent
-FORMAT = "chatelectra-kb-2"
+FORMAT = "chatelectra-kb-3"
 SCOPES = {
     "esp32s3-crystal": "ESP32-S3 芯片外置主晶振的放置、铺铜和时钟走线。",
     "esp32s3-uart": "ESP32-S3 芯片侧 UART0 发送串阻、接收线及附近地铜。",
@@ -30,7 +30,7 @@ WORDS = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*[+-]?|[\u3400-\u9fff]+|[ωΩ]",
 
 
 def terms(text):
-    normalized = unicodedata.normalize("NFKC", text).casefold()
+    normalized = unicodedata.normalize("NFKC", text).casefold().translate({0x2212:"-", 0x2010:"-"})
     tokens = []
     for word in WORDS.findall(normalized):
         if "\u3400" <= word[0] <= "\u9fff":
@@ -46,8 +46,8 @@ def terms(text):
 
 
 def read_catalog():
-    cards_bytes = (DATA_DIR / "cards.json").read_bytes()
-    evidence_bytes = (DATA_DIR / "evidence.json").read_bytes()
+    cards_bytes = (DATA_DIR / "cards.json").read_bytes().replace(b"\r\n", b"\n")
+    evidence_bytes = (DATA_DIR / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
     digest = hashlib.sha256(FORMAT.encode() + b"\0" + cards_bytes + b"\0" + evidence_bytes).hexdigest()
     return json.loads(cards_bytes), json.loads(evidence_bytes), digest
 

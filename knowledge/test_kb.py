@@ -51,6 +51,8 @@ class Retrieval(unittest.TestCase):
         self.assertGreaterEqual(results["hybrid"]["hitAt5"], results["lexical"]["hitAt5"])
 
     def test_punctuation_and_fts_input(self):
+        self.assertEqual(kb.terms("D−"), kb.terms("D-"))
+        self.assertEqual(kb.terms("ESP32‑S3"), kb.terms("ESP32-S3"))
         self.assertNotEqual(kb.terms("D+"), kb.terms("D-"))
         self.assertEqual(kb.search(self.db, '\" OR - **')["status"], "no_evidence")
         with self.assertRaises(ValueError):
