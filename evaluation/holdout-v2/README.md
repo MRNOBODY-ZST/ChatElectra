@@ -29,8 +29,11 @@ R0 使用 `31527b6`，R1 和 R2 使用 `5269daf`，均从单独的 Git 工作树
 ```powershell
 python evaluation/finish_series.py --r0 <31527b6工作树> --planners <5269daf工作树> --pause-file "$env:TEMP/ce-six-board-host.pause"
 python evaluation/holdout.py --results evaluation/holdout-v2/runs.json
+python evaluation/trial_phases.py --summary
 ```
 
 协调器先重新计算旧回执的 SHA-256，核对板、版本、模式和试次，再串行填补未执行槽位，每次完成后原子替换总索引。在临时暂停文件存在期间等待下一槽，正在执行的槽继续到结束。准备工程在派发原生子进程前失败可重新准备，最多三次；有派发记录但未产出完整回执时保留原始输出以供人工核对，同时继续其他组。协议中的 120 秒预算、原生启动方式和打分代码均来自冻结版本。
 
 `stages/` 旁路记录只观察临时命令标记与模型绑定文件，可帮助区分首次读取 PCB 树、已交给模型、已拿到原生 jobId 等阶段。采样间隔为 250 ms，短调用可能未被捕捉。早期已完成而未采样的槽位保留阶段未知。`runs.json` 只纳入正式原生回执，准备异常、恢复用的临时 `.raw` 和阶段观察均单列。
+
+`trial_phases.py` 先验证正式回执，再按每槽能证明的最远阶段分类。若回执本身保留了模型工具调用、规划器决定、宿主作业号或重开的副本，直接按该证据分类。仅有笼统超时且无旁路采样时归入 `stage-unknown`。省略 `--summary` 可逐次查看原因、耗时和阶段日志路径。

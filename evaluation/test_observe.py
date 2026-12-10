@@ -7,6 +7,7 @@ import unittest
 from finish_series import PINS, ledger
 from holdout import ROOT
 from observe_native import describe, run_frozen
+from trial_phases import furthest
 
 
 class FrozenObserver(unittest.TestCase):
@@ -15,6 +16,13 @@ class FrozenObserver(unittest.TestCase):
         self.assertEqual(describe({"reason":"native-attempt-error"},tree),"initial-board-tree-request-ended-with-error")
         self.assertEqual(describe({"job":{"jobId":"j"}},tree),"native-job-acknowledged")
         self.assertEqual(describe({"reason":"model-call-timeout"},tree),"harness-process-timeout")
+        error={"status":"timeout","reason":"native-attempt-error"}
+        self.assertEqual(furthest(error,None),"stage-unknown")
+        self.assertEqual(furthest(error,{"classification":"initial-board-tree-request-ended-with-error"}),
+                         "initial-board-tree-request-ended-with-error")
+        self.assertEqual(furthest({"reopenedRats":0,"copyBoardId":"copy","job":{"jobId":"j"}},None),
+                         "saved-copy-reopened")
+        self.assertEqual(furthest({"plannerStatus":"unsupported"},None),"planner-returned")
 
     def test_unchanged_child_and_recorded_setup_retry_offline(self):
         with TemporaryDirectory() as t:
