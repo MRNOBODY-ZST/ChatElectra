@@ -1,9 +1,17 @@
 ---
 name: review-pour-clearance
-description: 在嘉立创 EDA Pro 中只读测量一整段底层直铜与指定异网铺铜的边到边间距。适用于已有铜线与填充的制造图核查、与工程间距阈值比较，或复算此前采集的两份底层 Gerber。
+description: 在嘉立创 EDA Pro 中测量底层直铜与异网铺铜的制造图净距，也可在落铜前预览一条等宽直线锚点之间的飞线。适用于源板间距验证或离线复算两份底层 Gerber。
 ---
 
 # 复核底层直铜到铺铜的间距
+
+## 预览尚未落铜的直线
+
+用 `inspect_route_net` 或官方桥 `inspectNet` 确认目标网只有一条活动飞线，读取 `startId`、`endId`。当两个 ID 是底层直线的不同图元，且端点等宽时，可在 `chatelectra_workbench` 调用 `preview_gap_pour_clearance`。传 `{session,boardId,net,startId,endId,pourNet}`。多参考网加 `additionalPourNets` 并列全实际底层填充网。并集的标称阈值需要逐网核对。若要绑定先前已知的同版原生设计摘要，再传 `designSha256`。
+
+记录 `captureId`、`designSha256`、`projectedCandidate`、各轴配准余差和净距区间。离线重放时把 `session` 换成 `captureId`，其余身份相同并传入刚才取得的 `designSha256`。当前源板的两份光绘通过已有锚线配准。若锚线缺失、共线使二维配准无法确定、铺铜范围不全或设计变化，向用户给出 `unknown` 的原因。`bounded` 回答本次拟布直线在现有制造图中到指定铺铜并集的边距，重新铺铜、其他障碍和连接结果各需另外验收。[Key-Gle 遮盖源板的现场回执与复现命令](../../../evaluation/native-holdout/gap-pour-2/README.md)
+
+## 测量已有铜线
 
 现场采集时，在官方 LCEDA MCP 确认目标 session，调用 `external.chatElectra.bridgeInfo()` 和 `inspectBoard`，记录活动 PCB UUID。对于画布选中的一段，从 `inspectSelection.items[]` 取 `id`、`layer` 和 `type`。也可用精确网名调用 `inspectNet`，按 `geometry` 游标取页，从 `geometry.items[]` 取 `primitiveId`、`layerId` 和 `type`。核对目标为物理层 2 的单个直线图元（SDK 类型 `Line`，原生记录 `LINE`），记下该 ID、精确网名及参考铺铜网名。沿同一路径的多段直线各有独立 ID。
 

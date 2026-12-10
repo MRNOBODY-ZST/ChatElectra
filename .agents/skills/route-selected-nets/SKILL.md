@@ -38,6 +38,8 @@ node extension/scripts/plan-selected-net.mjs @routeArgs
 
 对 `Pour`，`frameBboxRelation` 给出边框包围盒与查询框的关系，`pour.link.state` 给出本次关联填充的读取结果。旧版本或 `pour-detail-unavailable` 按[飞线诊断](../diagnose-ratline/SKILL.md)补查。边框覆盖窗口时，沿 `requiredEvidence` 核对当前填充铜轮廓与适用间距。当前规划器遇到查询窗内同层覆铜框仍会返回 `unsupported`。可以另行报告已有证据能量出的净距；写入需要支持该几何的规划实现在当前副本上产生 `planned` 和有效 `baselineId`。
 
+对于底层等宽直线锚点之间的飞线，可先在当前源板用 `preview_gap_pour_clearance` 检查拟布直线到全部异网铺铜并集的净距。报告只对应这条候选和当前铺铜状态。详见[铺铜净距 Skill](../review-pour-clearance/SKILL.md)。
+
 若当前任务在副本上重建了覆铜，保存并重开该副本后再绑定其 UUID，重查目标铜、飞线和填充，然后以重开状态重新预览。分别标明源板、重建后与重开后实际取证的状态。Qwiic 和 BMP280 的历史读数可在 `holdout-v2` 范围[查原始出处](../lookup-pcb-knowledge/SKILL.md)；当前设计仍使用自己的板级与局部规则。
 
 以上退出均保留已有铜。放宽窗口、换层、移动器件或拆除锁线会改变任务范围，根据工程师指定的新范围重新规划。
