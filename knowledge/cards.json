@@ -360,6 +360,17 @@
   },
   {
     "id": "esp32s3.usb-impedance",
+    "rule": {
+      "id": "esp32s3.usb-impedance",
+      "version": 1,
+      "quantity": "differential-impedance",
+      "unit": "ohm",
+      "nominal": 90,
+      "relativeTolerance": 0.1,
+      "inclusiveMin": 81,
+      "inclusiveMax": 99,
+      "sourcePassage": "s3-impedance"
+    },
     "scope": "esp32s3-native-usb",
     "title": "ESP32-S3 原生 USB 差分阻抗与等长并行",
     "summary": "乐鑫要求差分线等长并行，目标差分阻抗为 90 Ω、容差 ±10%（81–99 Ω）。先核对原生 USB 端点与参考面，再根据实板叠层和几何估算阻抗；原段落未给出固定线宽或数值化偏斜限值。",

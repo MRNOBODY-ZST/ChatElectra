@@ -1,0 +1,96 @@
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import kb
+from evaluate import evaluate
+from verify_sources import inspect
+
+
+class Retrieval(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = sqlite3.connect(":memory:")
+        kb.ensure_index(cls.db)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.db.close()
+
+    def test_scope_is_exact(self):
+        for scope in ("cp2102n-usb", "unknown"):
+            self.assertEqual(kb.search(self.db, "差分阻抗", scope)["status"], "no_evidence")
+        default_hits = kb.search(self.db, "USB 板上规则 90 欧姆")["hits"]
+        self.assertTrue(all(card["scope"] == "lceda-pro" for card in default_hits))
+        scoped = kb.search(self.db, "铜边距", "locked-guard", 1)["hits"]
+        self.assertEqual(scoped[0]["id"], "locked-guard.clearance")
+
+    def test_source_provenance(self):
+        card = kb.show(self.db, "esp32s3.usb-impedance")
+        ref = card["citations"][0]
+        self.assertIn("90 Ω", ref["excerpt"])
+        self.assertIn("±10%", ref["excerpt"])
+        self.assertIn(ref["revision"], ref["url"])
+        self.assertTrue(ref["url"].endswith("#L402"))
+        self.assertEqual(ref["license"], "CC BY-SA 4.0")
+        self.assertEqual(kb.show(self.db, "missing")["status"], "no_evidence")
+        subjects = inspect()
+        self.assertTrue(all(r["status"] == "verified" for r in subjects if r["source"] != "espressif"))
+
+    def test_development_questions(self):
+        results = evaluate(self.db)["modes"]
+        self.assertEqual(results["hybrid"]["hitAt5"], results["hybrid"]["positive"])
+        self.assertEqual(results["hybrid"]["correctEmpty"], results["hybrid"]["negative"])
+        self.assertGreaterEqual(results["hybrid"]["hitAt5"], results["lexical"]["hitAt5"])
+
+    def test_punctuation_and_fts_input(self):
+        self.assertNotEqual(kb.terms("D+"), kb.terms("D-"))
+        self.assertEqual(kb.search(self.db, '\" OR - **')["status"], "no_evidence")
+        with self.assertRaises(ValueError):
+            kb.search(self.db, " " * 600)
+
+    def test_cli_cold_concurrency_and_stale_refresh(self):
+        with tempfile.TemporaryDirectory() as directory:
+            command = [sys.executable, str(kb.DATA_DIR / "kb.py"), "--cache-dir", directory, "index"]
+            def run(_):
+                return json.loads(subprocess.check_output(command, timeout=15))["catalogHash"]
+            with ThreadPoolExecutor(4) as pool:
+                digests = list(pool.map(run, range(4)))
+            self.assertEqual(len(set(digests)), 1)
+            with closing(sqlite3.connect(kb.cache_path(Path(directory)))) as db:
+                db.execute("UPDATE metadata SET digest='stale'")
+                db.commit()
+                self.assertEqual(kb.ensure_index(db), digests[0])
+                cards, evidence, _ = kb.read_catalog()
+                with patch.object(kb, "read_catalog", return_value=(cards + [cards[0]], evidence, "invalid")):
+                    with self.assertRaises(ValueError):
+                        kb.ensure_index(db)
+                self.assertEqual(kb.indexed_digest(db), digests[0])
+
+    def test_scoped_vendor_comparison(self):
+        # Synthetic model input exercises boundary handling only.
+        obs = {"device":"ESP32-S3","interface":"native-usb","pairConfirmed":True,"pairNets":["DP","DM"],
+               "boardRevision":"synthetic","referenceLayer":"GND-L2","dielectricHeightMm":0.12,"dielectricDk":4,
+               "copperThicknessUm":35,"traceWidthMm":0.15,"pairGapMm":0.15,"solverReport":"synthetic-example"}
+        for value, status in [(81, "within_predicted_range"), (99, "within_predicted_range"),
+                              (80.999, "outside_predicted_range"), (99.001, "outside_predicted_range")]:
+            self.assertEqual(kb.check_impedance(self.db, {**obs, "predictedOhm":value})["status"], status)
+        for field in ("device","interface","boardRevision","referenceLayer","solverReport","pairNets",
+                      "dielectricDk","predictedOhm","pairConfirmed"):
+            incomplete = {**obs, "predictedOhm":90}
+            incomplete.pop(field)
+            self.assertIn(field, kb.check_impedance(self.db, incomplete)["missing"])
+        self.assertEqual(kb.check_impedance(self.db, {**obs, "interface":"bridge"})["status"], "inapplicable")
+        self.assertEqual(kb.check_impedance(self.db, {**obs, "device":"ESP32-C3"})["status"], "inapplicable")
+        self.assertIn("predictedOhm", kb.check_impedance(self.db, {**obs, "predictedOhm":True})["missing"])
+
+
+if __name__ == "__main__":
+    unittest.main()

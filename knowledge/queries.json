@@ -1,0 +1,107 @@
+[
+  {
+    "query": "电路板换了页签以后还能用刚才读到的 PCB 编号吗？",
+    "scope": "lceda-pro",
+    "expected": "lceda.board-identity"
+  },
+  {
+    "query": "网络类设定的铜线宽度从哪个宿主工具读取？",
+    "scope": "lceda-pro",
+    "expected": "lceda.net-rules"
+  },
+  {
+    "query": "从毫米换算成 mil 应该用哪个换算系数？",
+    "scope": "lceda-pro",
+    "expected": "lceda.units"
+  },
+  {
+    "query": "怎么看哪个图元挡住了两只焊盘的直线候选？",
+    "scope": "lceda-pro",
+    "expected": "lceda.direct-probe"
+  },
+  {
+    "query": "DRC_REPORT_CHANGED 怎么继续查看第二页的违规？",
+    "scope": "lceda-pro",
+    "expected": "lceda.drc-pages"
+  },
+  {
+    "query": "Retrying after timeout: how to avoid a duplicate PCB?",
+    "scope": "lceda-pro",
+    "expected": "lceda.retry"
+  },
+  {
+    "query": "收到 COPY_DIFFERS 后需要先检查什么？",
+    "scope": "lceda-pro",
+    "expected": "lceda.copy-differs"
+  },
+  {
+    "query": "原生路由已经完成；怎样确认路由结果能在重开时出现？",
+    "scope": "lceda-pro",
+    "expected": "lceda.route-save"
+  },
+  {
+    "query": "中止原生布线后要看哪种作业回执？",
+    "scope": "lceda-pro",
+    "expected": "lceda.route-cancel"
+  },
+  {
+    "query": "布完后如何确认非目标铜没有变动？",
+    "scope": "lceda-pro",
+    "expected": "lceda.protected-copper"
+  },
+  {
+    "query": "想给连接器换位置和角度，该怎么预览？",
+    "scope": "lceda-pro",
+    "expected": "lceda.placement"
+  },
+  {
+    "query": "搜索用光预算是否能证明物理上走不通？",
+    "scope": "lceda-pro",
+    "expected": "lceda.search-outcomes"
+  },
+  {
+    "query": "LED_SIG 绕开保护线的实测铜到铜距离是多少？",
+    "scope": "locked-guard",
+    "expected": "locked-guard.clearance"
+  },
+  {
+    "query": "锁线样板上保存重开以后还剩多少飞线？",
+    "scope": "locked-guard",
+    "expected": "locked-guard.connectivity"
+  },
+  {
+    "query": "只把允许窗口变窄，是否会写一个新 PCB？",
+    "scope": "locked-guard",
+    "expected": "locked-guard.sealed"
+  },
+  {
+    "query": "D+ D- 的目标阻抗是多少，偏差是多少？",
+    "scope": "esp32s3-native-usb",
+    "expected": "esp32s3.usb-impedance"
+  },
+  {
+    "query": "差分线穿过信号层时地回流过孔放在哪里？",
+    "scope": "esp32s3-native-usb",
+    "expected": "esp32s3.usb-transitions"
+  },
+  {
+    "query": "差分对经过接地层上方的缝隙时检查什么？",
+    "scope": "esp32s3-native-usb",
+    "expected": "esp32s3.usb-reference"
+  },
+  {
+    "query": "CP2102N 的 USB 差分线宽配多少？",
+    "scope": "cp2102n-usb",
+    "expected": null
+  },
+  {
+    "query": "DDR5 时序怎么选择？",
+    "scope": "ddr5",
+    "expected": null
+  },
+  {
+    "query": "antidisestablishmentarianism",
+    "scope": "lceda-pro",
+    "expected": null
+  }
+]

@@ -1,0 +1,52 @@
+# ChatElectra 本地 PCB 知识库
+
+这个目录收录 18 张工程知识卡。11 份 ChatElectra 冻结源码或实机记录与一份乐鑫硬件指南，共提供 28 处带行号的证据。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+
+```powershell
+python knowledge/kb.py scopes
+python knowledge/kb.py search "飞线为什么过不去？怎么查挡住它的对象？" --limit 2
+python knowledge/kb.py search "规则间距和实际铜边距各是多少？" --scope locked-guard
+python knowledge/kb.py search "差分对跨层时如何安排地回流？" --scope esp32s3-native-usb --limit 1
+python knowledge/kb.py show lceda.net-rules
+```
+
+默认只查 `lceda-pro`，覆盖工程身份、网络类和单位、直连诊断、布局预览、写入副本、取消/重试、锁线保护、完整 DRC、搜索预算。样板测量和厂商数值须显式指定相应范围。确认端点属于 ESP32-S3 原生 USB 时才选 `esp32s3-native-usb`。CP2102N 等桥接器需要其自身的资料。无证据返回 `no_evidence`；命中也需核对 `requires`。一张包含相似关键词的卡只提供查阅线索。每项 `citations` 含固定 Git 修订、原文、页段或行号、来源链接、抓取日期和完整文档的 SHA-256（UTF-8、统一 LF）。
+
+### 如何检索
+
+第一次查询会在当前用户缓存目录创建 SQLite 索引，Git 工作树只保存可审核的数据和程序。Windows 缓存在 `%LOCALAPPDATA%/ChatElectra`；Linux 和 macOS 使用 `$XDG_CACHE_HOME/ChatElectra`，或 `~/.cache/ChatElectra`。不同仓库位置使用独立子目录，可通过 `python knowledge/kb.py --cache-dir <目录> index` 更换缓存位置。卡片、证据或检索器版本变动会触发事务内重建。查询不访问网络，也不读取当前 EDA 工程。
+
+FTS5 使用 BM25 对标题、别名、摘要加权。中文按连续双字切分；英语料号、D+/D−、方法名和带下划线的网名保留为可精确匹配的词项。第二路把中英词项、双字片段及简单英文词形存成归一化的稀疏 TF-IDF 向量，查询时按余弦相似度排序。默认 `--mode hybrid` 用倒数排名融合两路；可选 `lexical` 或 `vector` 独立查询。当前小语料使用精确向量扫描，不需下载模型。增补同义表达可修改知识卡的 `keywords`。
+
+### 有适用条件的阻抗检查
+
+通过 `python knowledge/kb.py check esp32s3.usb-impedance --input observation.json` 可把已有场求解报告给出的差分阻抗与厂商区间对照。输入中的几何和介质参数用于记录计算条件；此程序本身不求解电磁场。`solverReport` 填报告标识或路径，保留原报告复核。以下输入仅作字段演示。
+
+```json
+{
+  "device": "ESP32-S3", "interface": "native-usb", "pairConfirmed": true,
+  "pairNets": ["USB_DP", "USB_DM"], "boardRevision": "example",
+  "referenceLayer": "L2-GND", "dielectricHeightMm": 0.12, "dielectricDk": 4,
+  "copperThicknessUm": 35, "traceWidthMm": 0.15, "pairGapMm": 0.15,
+  "solverReport": "synthetic-example", "predictedOhm": 92
+}
+```
+
+程序输出 `within_predicted_range`、`outside_predicted_range`、`unknown`（含所缺字段）或 `inapplicable`（器件或接口不符），同时给出规则版本与原文。模型预测范围与 81、99 Ω 边界的比较有正反测试。回流过孔和参考面卡仅供审查。
+
+### 维护与复验
+
+```powershell
+python knowledge/verify_sources.py --worktree
+python knowledge/verify_sources.py --fetch
+python knowledge/evaluate.py
+python -m unittest discover -s knowledge
+```
+
+增加条目时，在 [证据清单](evidence.json) 登记来源修订、版权归属、定位与少量必要原文；在 [知识卡](cards.json) 说明适用范围、限制和引用 ID。新增设备范围须在 `SCOPES` 注册，并为该范围添加正例及型号不匹配反例。第一条核验命令检查本地固定修订及工作树漂移，列出受影响卡片。第二条命令还会访问清单中固定修订的乐鑫源码，核对全文哈希与每段引文。浅克隆没有历史对象时，以工作树文件与固定哈希核对。
+
+当前的 [开发问题集](queries.json) 含 18 个正例与 3 个无证据问题，每道正例指定一张应召回的卡。相同输入下，BM25 的前 1/前 5 命中为 14/18、17/18；向量路为 15/18、18/18；融合为 14/18、18/18。三路均正确返回 3 个空结果。词形改动来自这些问题中英文 timeout/retrying 的漏检；独立留出板与真实新问法还需另测。评测脚本打印该机的内存索引热查询 p95，不含进程启动、首次建库、模型或 EDA 耗时。
+
+### 厂商资料归属
+
+ESP32-S3 原生 USB 三张卡摘引并改写了 Espressif Systems 的《ESP Hardware Design Guidelines》。英文引文保留原文，中文摘要缩小适用对象，并增加工程核查所需字段。上述引用和三张改编卡依 CC BY-SA 4.0 提供。[固定版本原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L392-L405) · [源项目许可说明](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/README.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

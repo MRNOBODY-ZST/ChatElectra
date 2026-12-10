@@ -14,7 +14,7 @@ import unicodedata
 
 
 DATA_DIR = Path(__file__).resolve().parent
-FORMAT = "chatelectra-kb-1"
+FORMAT = "chatelectra-kb-2"
 SCOPES = {
     "lceda-pro": "ChatElectra PCB 工作流，已测宿主 4.1.128。具体数值从目标板读取。",
     "locked-guard": "仅限 locked-guard rev1 自制样板，LCEDA Pro 4.1.128 的实机记录。",
@@ -45,6 +45,19 @@ def read_catalog():
     evidence_bytes = (DATA_DIR / "evidence.json").read_bytes()
     digest = hashlib.sha256(FORMAT.encode() + b"\0" + cards_bytes + b"\0" + evidence_bytes).hexdigest()
     return json.loads(cards_bytes), json.loads(evidence_bytes), digest
+
+
+def vector_terms(tokens):
+    # Light English inflection handling alongside Chinese bigrams. Keep the
+    # original token and reserve derived stems for the cosine index only.
+    result = list(tokens)
+    for term in tokens:
+        if re.fullmatch("[a-z]+", term):
+            for suffix in ("ing", "ed", "s"):
+                if len(term) >= len(suffix) + 3 and term.endswith(suffix):
+                    result.append(term[:-len(suffix)])
+                    break
+    return result
 
 
 def materialize(cards, evidence):
@@ -82,7 +95,7 @@ def populate(db, cards, evidence, digest):
         title = terms(card["title"] + " " + card["id"])
         aliases = terms(" ".join(card["keywords"]))
         summary = terms(card["summary"] + " " + card["requires"])
-        weights = Counter(title * 3 + aliases * 2 + summary)
+        weights = Counter(vector_terms(title * 3 + aliases * 2 + summary))
         frequencies.update(weights.keys())
         documents.append((card, title, aliases, summary, weights))
     idf = {term: 1 + math.log((1 + len(rows)) / (1 + df)) for term, df in frequencies.items()}
@@ -138,10 +151,10 @@ def search(db, query, scope="lceda-pro", limit=5, mode="hybrid"):
         return empty
     records = {row[0]: row[1:] for row in db.execute("SELECT id,data,vector FROM cards WHERE scope=?", (scope,))}
     idf = json.loads(db.execute("SELECT idf FROM metadata").fetchone()[0])
-    vector = sparse_vector(Counter(query_terms), idf)
+    vector = sparse_vector(Counter(vector_terms(query_terms)), idf)
     if not vector:
         return empty
-    expression = " OR ".join('"' + t + '"' for t in vector)
+    expression = " OR ".join('"' + t + '"' for t in dict.fromkeys(query_terms))
     lexical = [row[0] for row in db.execute("""SELECT id FROM passages_fts
         WHERE passages_fts MATCH ? AND id IN (SELECT id FROM cards WHERE scope=?)
         ORDER BY bm25(passages_fts,0,3,2,1),id""", (expression, scope))]
@@ -164,6 +177,44 @@ def search(db, query, scope="lceda-pro", limit=5, mode="hybrid"):
     return {**empty, "status": "found" if hits else "no_evidence", "hits": hits}
 
 
+def show(db, card_id):
+    row = db.execute("SELECT data FROM cards WHERE id=?", (card_id,)).fetchone()
+    return json.loads(row[0]) if row else {"status": "no_evidence", "id": card_id}
+
+
+def check_impedance(db, obs):
+    if not isinstance(obs, dict):
+        raise ValueError("observation 需要一个 JSON 对象。")
+    card = show(db, "esp32s3.usb-impedance")
+    rule = card["rule"]
+    result = {"rule": rule, "scope": card["scope"], "citations": card["citations"]}
+    def known(value):
+        return isinstance(value, str) and value.strip().casefold() not in ("", "unknown")
+    def positive(value):
+        return type(value) in (int, float) and math.isfinite(value) and value > 0
+    device, interface = obs.get("device"), obs.get("interface")
+    if known(device) and device.strip().upper().replace("-", "") != "ESP32S3":
+        return {**result, "status": "inapplicable", "reason": "different-device"}
+    if known(interface) and interface.strip().casefold() != "native-usb":
+        return {**result, "status": "inapplicable", "reason": "different-interface"}
+    missing = [key for key in ("device","interface","boardRevision","referenceLayer","solverReport")
+               if not known(obs.get(key))]
+    if obs.get("pairConfirmed") is not True:
+        missing.append("pairConfirmed")
+    nets = obs.get("pairNets")
+    if not isinstance(nets, list) or len(nets) != 2 or not all(known(n) for n in nets) or nets[0].strip() == nets[1].strip():
+        missing.append("pairNets")
+    for field in ("dielectricHeightMm","dielectricDk","copperThicknessUm","traceWidthMm","pairGapMm","predictedOhm"):
+        if not positive(obs.get(field)):
+            missing.append(field)
+    if missing:
+        return {**result, "status":"unknown", "missing":missing}
+    ohms = obs["predictedOhm"]
+    status = "within_predicted_range" if rule["inclusiveMin"] <= ohms <= rule["inclusiveMax"] else "outside_predicted_range"
+    return {**result, "status": status, "predictedOhm": ohms, "boardRevision": obs["boardRevision"],
+            "solverReport":obs["solverReport"], "pairNets":nets}
+
+
 def main():
     parser = argparse.ArgumentParser(description="ChatElectra 离线工程证据检索")
     parser.add_argument("--cache-dir", type=Path, help="SQLite 索引缓存目录")
@@ -176,6 +227,9 @@ def main():
     actions.add_parser("show").add_argument("id")
     actions.add_parser("scopes")
     actions.add_parser("index")
+    check = actions.add_parser("check")
+    check.add_argument("rule", choices=["esp32s3.usb-impedance"])
+    check.add_argument("--input", required=True, help="观测 JSON 文件路径，或 - 从 stdin 读取")
     args = parser.parse_args()
     if args.action == "scopes":
         return {"defaultScope": "lceda-pro", "scopes": SCOPES}
@@ -187,8 +241,10 @@ def main():
                 return {"status":"ready", "format": FORMAT, "catalogHash": digest,
                         "cards": db.execute("SELECT count(*) FROM cards").fetchone()[0]}
             if args.action == "show":
-                row = db.execute("SELECT data FROM cards WHERE id=?", (args.id,)).fetchone()
-                return json.loads(row[0]) if row else {"status":"no_evidence","id":args.id}
+                return show(db, args.id)
+            if args.action == "check":
+                obs = json.load(sys.stdin) if args.input == "-" else json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
+                return check_impedance(db, obs)
             return search(db, args.query, args.scope, args.limit, args.mode)
 
 
