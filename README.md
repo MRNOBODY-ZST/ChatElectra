@@ -2,7 +2,7 @@
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 
-**#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [发布包及校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.4.0) · [赛事立项与提交](docs/contest-entry.md)
+**#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [发布包及校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0) · [赛事立项与提交](docs/contest-entry.md)
 
 | 在嘉立创专业版重开的工程 | 实际结果 |
 |---|---|
@@ -10,6 +10,8 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | [B · 四层接口板增量改版](tests/cases/eco-4l/bank/README.md) | 44 个器件、88 个引脚，两次从同一源板移动 J2、R1、R2，替换四条 UART 支线。两个最终副本各有 43 网零飞线、全板 DRC 零项，锁定参考线及地铜保持一致。视频采用同一机制的四器件夹具。 |
 | [C · 封闭通道与恢复](tests/cases/blocked-channel/README.md) | 两个可走层各有四段锁铜。模型依据对象和层选择停止，恢复后逐项核对设计、飞线及 DRC，新增目标铜为零。 |
 | [赛事 CLI 练习 · Type-C 充电 555 呼吸灯](tests/cases/555-breather/README.md) | 保存并重新打开 23 器件的原理图和 PCB。17 个网络、64 个引脚一致，ERC、DRC、飞线均为零。呼吸周期有 SPICE 仿真记录，充电和温升待实物测量。 |
+
+0.5.0 从冻结提交 `f813bc2` 构建，并分别生成 A、B、C 三个新工程，由真实 Codex 参与决策。含建板、模型、重开及输出的墙钟时间分别为 159.760 秒、296.515 秒和 59.094 秒。[复验清单](docs/evidence/qualification-v050.json) · [可下载的逐板报告与截图](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.5.0/ChatElectra-0.5.0-native-evidence.zip)
 
 这些自制板覆盖指定布局和布线任务。第一轮另取六个公开板族做既有铜段修复，R0/R1/R2 各重复三次，按完整判据通过 **0/54**。其中暴露了板框覆盖、参数转发与原生路由的状态观测问题。每份回执和后续独立复测均可查阅。[跨板评测与原始数据](evaluation/README.md)
 
@@ -25,6 +27,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
 | 拿到 BOM、贴片表和钻孔文件后，核对实板位号、装配面、旋转与孔位 | [制造输出核查](.agents/skills/review-manufacturing-outputs/SKILL.md) |
 | 审查 ESP32-S3 原生 USB、外置晶振和支持电路的布局条件 | [ESP32-S3 布局审查](.agents/skills/review-esp32s3-layout/SKILL.md) |
+| 核对 TI 指定处理器 DDR4 同一 byte 的 DQS–DQ 归一化 PCB 偏斜 | [按原厂 DRS37 审读时延报告](.agents/skills/review-ddr4-byte-skew/SKILL.md) |
 | 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
 
 从仓库根目录启动 Codex 或 Claude Code。工程配置提供三个 MCP 服务。
@@ -39,7 +42,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 ## 从安装到第一次调用
 
-可直接下载已在 LCEDA Pro 4.1.128 验证的安装包；需要在 Harness 中使用布线或知识检索时，同时取得仓库源码及下述依赖。[下载 0.4.0 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.4.0/chatelectra-bridge-0.4.0.eext) · [版本与 SHA-256](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.4.0)
+可直接下载已在 LCEDA Pro 4.1.128 验证的安装包；需要在 Harness 中使用布线或知识检索时，同时取得仓库源码及下述依赖。[下载 0.5.0 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.5.0/chatelectra-bridge-0.5.0.eext) · [版本与 SHA-256](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0)
 
 1. 在 Windows 安装并打开嘉立创 EDA 专业版。本版本针对 **4.1.128** 开发，终端应能找到 `lceda-pro`。用 `lceda-pro doctor | Out-String` 检查客户端连接。
 2. 用 Node.js 22 或更新版本构建插件。在仓库根目录运行以下命令。
@@ -118,7 +121,7 @@ codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--
 
 ### 在 EDA 里对比原板和候选
 
-从源码构建的 0.5.0 增加了两个 PCB 菜单。打开原板，选择 **ChatElectra → 记录当前板为原图**。在同一工程切换到布线或改位副本，再选择 **与原图对比**。原生对话框显示新增、移除、修改的原生记录数，以及原本锁定的记录发生了几项变化。可以看变化列表、锁定列表、打开原板或候选，点选可定位的图元会缩放到相应画布。已移除的对象在原板定位。原图基线保留至本次扩展退出或另一次记录，画布在比较期间变化时需要刷新。
+0.5.0 增加了两个 PCB 菜单。打开原板，选择 **ChatElectra → 记录当前板为原图**。在同一工程切换到布线或改位副本，再选择 **与原图对比**。原生对话框显示新增、移除、修改的原生记录数，以及原本锁定的记录发生了几项变化。可以看变化列表、锁定列表、打开原板或候选，点选可定位的图元会缩放到相应画布。已移除的对象在原板定位。原图基线保留至本次扩展退出或另一次记录，画布在比较期间变化时需要刷新。
 
 Harness 也可用 `pinReviewSource({boardId})`、`compareReviewBoard({boardId,sourceBoardId})` 读取同一统计。该对比覆盖已导出的 PCB 原生记录，整板连通、规则与 DRC 仍分别检查。用 `node extension/scripts/test-live-review.mjs` 可在隔离工程重放：源板 153 条记录，目标副本新增 3 段，锁定记录变化 0。[实机记录](docs/evidence/host-review.json)
 

@@ -1,0 +1,84 @@
+{
+  "release": "v0.5.0",
+  "sourceCommit": "f813bc2b0752d91f0ee4d64fccd3d5c9cb795e4a",
+  "bridgeSha256": "c0cc3b62cf070ec0ff0f4db7992ac4fa12c074497b7cfae29c76f7a11fad508c",
+  "host": "4.1.128",
+  "verification": "node 24.14.0, npm ci, TypeScript build, 157/157 vitest; companion verify on all successful frozen case runs",
+  "cases": [
+    {
+      "runId": "22cf6e06ad2748de94ae2960743ef36a",
+      "fixture": "mcu-2l",
+      "status": "passed",
+      "inputSha256": "bbdb1bf6f1b16ce97134f9234b2cf08d56aaa3401be081084e1c8ef7e79f10a2",
+      "elapsedSecondsIncludingInput": 159.76,
+      "verified": true,
+      "reportSha256": "4e59f2130598ffb9045f15df6445afbd8619b18f14f851310ee9b5c30479a89f"
+    },
+    {
+      "runId": "ea7970509a334321a6376f2e5b09cce7",
+      "fixture": "eco-4l-bank",
+      "status": "passed",
+      "inputSha256": "7ec3bce1001ce7b66495b07a9f21cada8a4c6f5d5901b1ebbe8b8a88480ed702",
+      "elapsedSecondsIncludingInput": 296.515,
+      "verified": true,
+      "reportSha256": "88faf61cfb5c620c03ad59f66c1ab709972a37c18c0b152724fd3749985c99c4"
+    },
+    {
+      "runId": "2b596b0f5dfe4eafac064548fd5b1cf4",
+      "fixture": "blocked-channel",
+      "status": "passed",
+      "inputSha256": "a8c148d94bc1d323a1258a01425e3d07a4d7f1c06b0231e97480c9a28d6d5582",
+      "elapsedSecondsIncludingInput": 59.094,
+      "verified": true,
+      "reportSha256": "a8fdab927e84ff84a5638ca3790d4d4419106cddfcea4e4deb330897127fbb43"
+    }
+  ],
+  "earlierInitializationFailures": [
+    {
+      "sourceCommit": "35ec91ea8f1fc7d576c4c6657904839a32148e0e",
+      "fixture": "mcu-2l",
+      "runId": "02b937d782ee48db85a6237ef3c4a09e",
+      "failure": "REQUEST_TIMEOUT during initial PCB tree read",
+      "inputSha256": "bbdb1bf6f1b16ce97134f9234b2cf08d56aaa3401be081084e1c8ef7e79f10a2"
+    },
+    {
+      "sourceCommit": "35ec91ea8f1fc7d576c4c6657904839a32148e0e",
+      "fixture": "mcu-2l",
+      "runId": "24ad2a1fc6364c2281e88b5664900ac6",
+      "failure": "REQUEST_TIMEOUT during initial PCB tree read",
+      "inputSha256": "bbdb1bf6f1b16ce97134f9234b2cf08d56aaa3401be081084e1c8ef7e79f10a2"
+    },
+    {
+      "sourceCommit": "35ec91ea8f1fc7d576c4c6657904839a32148e0e",
+      "fixture": "mcu-2l",
+      "runId": "ebed50f60e424a0c85dac15e59677182",
+      "failure": "REQUEST_TIMEOUT during initial PCB tree read",
+      "inputSha256": "bbdb1bf6f1b16ce97134f9234b2cf08d56aaa3401be081084e1c8ef7e79f10a2"
+    }
+  ],
+  "archiveFilesSha256": {
+    "blocked-channel/2b596b0f5dfe4eafac064548fd5b1cf4/fixture.json": "a5a4a355c0f710652f9f8dddf03becd9306eb8587b82b0c7fc30746134cfa740",
+    "blocked-channel/2b596b0f5dfe4eafac064548fd5b1cf4/manifest.json": "d6a57ed71876219adcf500c4c5e403b13375e763c975bb9faf19a6d7cfaa9cd0",
+    "blocked-channel/2b596b0f5dfe4eafac064548fd5b1cf4/report.json": "a8fdab927e84ff84a5638ca3790d4d4419106cddfcea4e4deb330897127fbb43",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/fixture.json": "439e5c505455196e70d82ea7529634eaa3eba024cb9654c7e94ac28fa64a93d5",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/manifest.json": "9ca5dbb0e458e43bf4bcda81efa7cf686929528e0c085c54525f2a2fc15daf73",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/output/bank-report.json": "98147c4104be5e915ebb7cec2e10439968b66654713368ccb5447b0fcdb98382",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/output/model-north-east.json": "81a5de27f8a7cbc6fbe7013a2b5d939bf38a588be38eba951253f9dfa4bca912",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/output/model-south-east.json": "0349c7e9741bb9191df3b2840890d8b29d6713b3f618368b6943fa8e88a3a640",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/output/north-east.png": "402000f97645e9dd49b520f197b875d0e7c42fc7636ad1a44df663211119aa53",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/output/schematic-readback.json": "092bcc29087e6441ecb2d5b564551b6de33f8fde72d26baf1dcc63b59e30650a",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/output/source-board.png": "96cffa4fccf6894325e77ed72a30546fd9c61b33ade30275f24fb15658d63bc9",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/output/south-east.png": "57cbe6a5da277a5df011273f5a44f16c7f01d5d8703b8e767ccb1e320bcd026c",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/reopened/reopen-report.json": "4306740dc59d81e19b009ede8b94bca5ec9a20accd3a6973bba72685c3717dda",
+    "eco-4l-bank/ea7970509a334321a6376f2e5b09cce7/report.json": "88faf61cfb5c620c03ad59f66c1ab709972a37c18c0b152724fd3749985c99c4",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/fixture.json": "6164b3768c57e704398812bc0c9b9e1701a1f9a44e92656164c1a23639cba62a",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/manifest.json": "eface6ccc4368264155eb9054d08d504389fd7b4b37ecfd35f4b0a24d96274b2",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/output/after.png": "09744aa6aec4d0fb9fbcdce2a30f3359e06f29b6a145e2a65e38cfd49be29e1b",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/output/before.png": "771228e200a71e18da39ead308454a9950cc8950fbe854a331889c395abca2e2",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/output/eda-bom.csv": "175a917772aac5e85e5254c9c82702f872563d8cceb81a07e16eddd678b4a853",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/output/gerber.zip": "aaed19bf10d682d473882699cf15877feedfc8b194f5ec1977fbc8a6c118b05a",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/output/pick-and-place.csv": "51c6ed696813fb32f839a69fb170851501a248561df0411f36f11c0a081aca29",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/output/progress.jsonl": "08585c2812b867443714c6107be6a4ff31fe6da44d8e01da021f24286e31421f",
+    "mcu-2l/22cf6e06ad2748de94ae2960743ef36a/report.json": "4e59f2130598ffb9045f15df6445afbd8619b18f14f851310ee9b5c30479a89f"
+  }
+}
