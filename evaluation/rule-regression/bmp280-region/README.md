@@ -25,4 +25,24 @@ python evaluation/run_native.py --board bmp280 --mode R1-deterministic --trials 
 
 [完整桥接读回与本机路径记录](bmp280-R1-deterministic-1.json) · [试次 SHA-256 清单](diagnostics.json) · [导入规则与掩码说明](../README.md)
 
+## 完整板和遮盖板的重建对照
+
+另取同一冻结版本的完整 EAGLE 板与遮盖板，分别导入，关闭并按目录复制。只在两份复制工程内运行。两臂均在试验前从同一份遮盖板导出适配规则，保存并重开。完整板直接重建所有铺铜，遮盖板先用当时的一根 CS 飞线和两条等宽锚线创建单段底层铜，再重建。创建线段时没有向宿主传入被遮盖的原段。以下是第一组实测，执行版本为 `f975579`，宿主 4.1.128，扩展 0.5.0。
+
+| 读回阶段 | CS / GND / 全板飞线 | 完整 DRC | 对各自基线的图元记录差异 |
+| --- | --- | ---: | --- |
+| 完整板基线 | 0 / 14 / 14 | 18 | — |
+| 完整板重建、保存、重开 | 0 / 0 / 0 | 2 | 增加顶部和底部各 1 条 POURED |
+| 遮盖板基线 | 1 / 14 / 15 | 20 | — |
+| 仅补 CS，尚未重建 | 0 / 14 / 14 | 18 | 仅 1 条新 CS LINE |
+| 补线后重建、保存、重开 | 0 / 0 / 0 | 2 | 1 条 CS LINE，外加顶部和底部各 1 条 POURED |
+
+两个独立源目录的前后文件清单哈希一致。两臂重开后的残留项均为 `otherClearance / Other Spacing`（器件到通孔焊盘，规则 1 mil，实测 0）和 `Import Changes / Netlist Error`（原理图网表）；相对各自基线的新增 DRC 均为 0。保存后的两个 PCB 又各用一个全新隐藏会话打开，十项快照字段与先前文档重开结果逐项相同，其中包含所有飞线、DRC、规则签名和设计记录签名。两臂各自产生了实际 GND 填充，顶层 24 个 fill、底层 5 个，同一读回阶段同一层的路径序列哈希在两臂间一致；重建即刻与落盘重开之间的序列哈希不同。另有两个空网名的器件关联 Pour 始终没有返回链接填充。
+
+第一组记录有两处取证边界。旧评测器使用去除 ticket 的 header 当作 Map 键，遇到重复键可能覆盖。旧版铺铜清单对账核对父子 ID、层与 fill 数量，尚未核对全局和链接接口返回的每个 fill 的完整路径。表中「图元记录差异」对应这一版本读到的规范化记录。这里也没有单独量测新增 CS 铜到实铜边缘的最小距离。按冻结任务只允许补一条 CS LINE 的门槛，两个新增 POURED 属于额外改动。这组研究对照没有更改正式 R1 的能力或六板成绩。[第一组完整回执](rebuild-control-1.json) · [隔离对照程序](../../probe_bmp280_rebuild.py)
+
+```powershell
+python evaluation/probe_bmp280_rebuild.py "$env:TEMP/bmp280-rebuild-control.json"
+```
+
 板形与图元片段来自 Adafruit 的 Adafruit BMP280 STEMMA QT PCB，固定版本 `1ba329baf692f9e681e0deb891c98ce6579a5c26`。此处发布的是该版本经遮盖、导入和查询得到的局部衍生数据，按照上游 CC BY-SA 3.0 发布。[上游设计](https://github.com/adafruit/Adafruit-BMP280-Breakout-PCB/tree/1ba329baf692f9e681e0deb891c98ce6579a5c26) · [上游许可](https://github.com/adafruit/Adafruit-BMP280-Breakout-PCB/blob/1ba329baf692f9e681e0deb891c98ce6579a5c26/license.txt)
