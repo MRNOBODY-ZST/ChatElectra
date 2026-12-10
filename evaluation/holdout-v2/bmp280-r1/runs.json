@@ -1,0 +1,38 @@
+[
+  {
+    "board": "bmp280",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 21.591,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R1-deterministic-1.json",
+    "evidenceSha256": "e5c193e3c1dc2c4e384ea4d53af982c6a062b69a4023829c40383fe454dd6f26",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 21.987,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R1-deterministic-2.json",
+    "evidenceSha256": "dca5ebbf8e5b8eab86a671e5c4dad30b48c6f29f993e9cbb4553dae70ff7b57d",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 22.41,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R1-deterministic-3.json",
+    "evidenceSha256": "a5ef82dcc9bea326ef505fd0900d183ae4e303b01a3d34e4ee5541df0799fef6",
+    "candidates": 1,
+    "replans": 0
+  }
+]

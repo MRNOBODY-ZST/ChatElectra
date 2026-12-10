@@ -1,0 +1,38 @@
+[
+  {
+    "board": "bmp280",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 52.68,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R2-harness-1.json",
+    "evidenceSha256": "85e72123f4c5295f8f41f286f9f4cc10228f6d614299e313e17570705ef1a4d6",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 56.783,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R2-harness-2.json",
+    "evidenceSha256": "da5df3bda13921bdca3699f1896714041d7ffd227960a1373b38ebef37235f5f",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 61.378,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R2-harness-3.json",
+    "evidenceSha256": "9ebe6b7d92db70d83730e9c3f9bdd05dc7c63449fc815192e4ae7c0d290aada4",
+    "candidates": 1,
+    "replans": 0
+  }
+]

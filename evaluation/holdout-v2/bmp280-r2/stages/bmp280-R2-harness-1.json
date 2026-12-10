@@ -1,0 +1,55 @@
+{
+  "board": "bmp280",
+  "mode": "R2-harness",
+  "trial": 1,
+  "runnerSha256": "4837c2febedee48eff9b3f02379d449e58ab0bc48156b672c3805de58a9a97a8",
+  "phases": [
+    {
+      "phase": "first-board-tree-read",
+      "seconds": 0.75
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 3.51
+    },
+    {
+      "phase": "import-board-association",
+      "seconds": 7.52
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 13.78
+    },
+    {
+      "phase": "import-rule-translation",
+      "seconds": 14.53
+    },
+    {
+      "phase": "import-board-save",
+      "seconds": 15.03
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 16.54
+    },
+    {
+      "phase": "other-native-command",
+      "seconds": 19.83
+    },
+    {
+      "phase": "reopened-rule-readback",
+      "seconds": 20.33
+    },
+    {
+      "phase": "native-copper-readback",
+      "seconds": 21.34
+    },
+    {
+      "phase": "model-binding-created",
+      "seconds": 22.84
+    }
+  ],
+  "childWallSeconds": 52.854,
+  "classification": "model-tool-call-returned",
+  "nativeStatus": "unsupported"
+}

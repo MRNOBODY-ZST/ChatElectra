@@ -1,0 +1,51 @@
+{
+  "board": "bmp280",
+  "mode": "R1-deterministic",
+  "trial": 2,
+  "runnerSha256": "4837c2febedee48eff9b3f02379d449e58ab0bc48156b672c3805de58a9a97a8",
+  "phases": [
+    {
+      "phase": "first-board-tree-read",
+      "seconds": 0.75
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 3.51
+    },
+    {
+      "phase": "import-board-association",
+      "seconds": 7.27
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 13.28
+    },
+    {
+      "phase": "import-rule-translation",
+      "seconds": 13.78
+    },
+    {
+      "phase": "import-board-save",
+      "seconds": 14.53
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 15.79
+    },
+    {
+      "phase": "other-native-command",
+      "seconds": 18.83
+    },
+    {
+      "phase": "reopened-rule-readback",
+      "seconds": 19.33
+    },
+    {
+      "phase": "native-copper-readback",
+      "seconds": 20.33
+    }
+  ],
+  "childWallSeconds": 22.165,
+  "classification": "see-last-observed-phase",
+  "nativeStatus": "unsupported"
+}

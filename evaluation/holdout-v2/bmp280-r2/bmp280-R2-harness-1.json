@@ -1,0 +1,259 @@
+{
+  "mode": "R2-harness",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3937
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.8001
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.4826
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 0.889
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.4826
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 0.889
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.2032
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.254
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.2032,
+        "maxMm": 0.508,
+        "minWidthMm": 0.2032,
+        "minDrillMm": 0.3937,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.254,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.254
+            ]
+          },
+          "highpower": {
+            "classWidthMm": 0.3048,
+            "classDrillMm": 0.4826,
+            "nominalCandidateMm": 0.4064,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          },
+          "lowpower": {
+            "classWidthMm": 0.3048,
+            "classDrillMm": 0.4826,
+            "nominalCandidateMm": 0.3048,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "8mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "8mil",
+          "msDrill": "15.5mil"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 20,
+  "reason": "ambiguous-width-or-spacing",
+  "answer": {
+    "status": "unsupported",
+    "reason": "ambiguous-width-or-spacing",
+    "copyId": null
+  },
+  "toolCalls": [
+    {
+      "tool": "preview_routes",
+      "state": "completed",
+      "isError": false,
+      "status": "unsupported",
+      "reason": "ambiguous-width-or-spacing",
+      "copyId": null,
+      "sourceBoardId": null,
+      "saved": null,
+      "args": {
+        "session": "a1bea595-e283-4096-9fc4-18489573bd61",
+        "boardId": "52caa9452ee66dee",
+        "layer": 2,
+        "nets": [
+          "CS"
+        ],
+        "bounds": {
+          "left": 850,
+          "right": 950,
+          "bottom": 175,
+          "top": 515
+        }
+      }
+    }
+  ],
+  "configuredModel": "gpt-6.2-astra",
+  "cli": "codex-cli 0.175.0",
+  "wallSeconds": 52.68,
+  "board": "bmp280",
+  "trial": 1,
+  "runnerRevision": "5269daf2dbbfc44cbb923d5656f0bab736a95989",
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "unsupported"
+}
