@@ -5,9 +5,23 @@ import unittest
 
 from holdout import MANIFEST, digest, inspect_eagle, inspect_kicad, run_matrix
 from model_holdout import classify
+from run_native import eagle_import_rules
 
 
 class Holdout(unittest.TestCase):
+    def test_eagle_minimum_and_nominal_remain_separate(self):
+        raw=b'''<eagle><drawing><board><designrules>
+        <param name="msWidth" value="6mil"/><param name="msDrill" value="0.3mm"/>
+        <param name="rvViaOuter" value="0.25"/><param name="rlMinViaOuter" value="0.1mm"/>
+        <param name="rlMaxViaOuter" value="20mil"/></designrules>
+        <classes><class number="0" name="default" width="0" drill="0"/></classes>
+        <signals><signal name="X"><wire width="0.23" layer="1"/><wire width="0.23" layer="16"/></signal></signals>
+        </board></drawing></eagle>'''
+        info=eagle_import_rules(raw,"X")
+        self.assertAlmostEqual(info["minWidthMm"],0.1524)
+        self.assertEqual(info["classes"]["default"]["nominalCandidateMm"],0.23)
+        self.assertEqual(info["classes"]["default"]["widthPolicy"],"uniform-remaining-target-copper")
+
     def test_model_requires_confirmed_write_before_native_readback(self):
         preview={"tool":"preview_routes","isError":False,"status":"planned"}
         write={"tool":"apply_route_copy","isError":False,"status":"completed","sourceBoardId":"source",

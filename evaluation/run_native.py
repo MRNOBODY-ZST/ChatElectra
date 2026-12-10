@@ -6,9 +6,46 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import re
+from collections import Counter
+from xml.etree import ElementTree as ET
 
 from holdout import MANIFEST, ROOT, digest, get_board, inspect_eagle, inspect_kicad
 from import_live import hidden, import_project
+
+
+def eagle_import_rules(raw, target):
+    board = ET.fromstring(raw).find("./drawing/board")
+    rules = board.find("designrules")
+    if rules is None:
+        return None
+    fields = {e.get("name"):e.get("value") for e in rules.findall("param")}
+    def millimeters(name):
+        match = re.fullmatch(r"(\d+(?:\.\d+)?)(mil|mm)", fields.get(name,""))
+        return float(match[1])*(0.0254 if match[2]=="mil" else 1) if match else None
+    fraction = fields.get("rvViaOuter","")
+    low, high = millimeters("rlMinViaOuter"), millimeters("rlMaxViaOuter")
+    if (not re.fullmatch(r"\d+(?:\.\d+)?",fraction) or low is None or high is None
+            or not 0 < low <= high or not 0 <= float(fraction) <= 1):
+        return None
+    classes = {}
+    for cls in board.findall("classes/class"):
+        key = cls.attrib["number"]
+        signals = [s for s in board.findall("signals/signal") if s.get("class","0")==key]
+        # Derive a policy for the missing *nominal* from remaining copper.
+        # The original segment and its width never enter this calculation.
+        widths = Counter(float(w.attrib["width"]) for s in signals for w in s.findall("wire")
+                         if w.get("layer") in ("1","16") and float(w.attrib["width"])>0)
+        same_net = {float(w.attrib["width"]) for s in signals if s.get("name")==target for w in s.findall("wire")
+                    if w.get("layer") in ("1","16") and float(w.attrib["width"])>0}
+        nominal = next(iter(same_net)) if len(same_net)==1 else min(widths,key=lambda v:(-widths[v],v)) if widths else None
+        classes["default" if key=="0" else cls.attrib["name"]] = {
+            "classWidthMm":float(cls.attrib["width"]), "classDrillMm":float(cls.attrib["drill"]),
+            "nominalCandidateMm":nominal, "widthPolicy":"uniform-remaining-target-copper" if len(same_net)==1
+            else "most-frequent-class-copper", "remainingTargetWidthsMm":sorted(same_net)}
+    return {"fraction":float(fraction),"minMm":low,"maxMm":high,"minWidthMm":millimeters("msWidth"),
+            "minDrillMm":millimeters("msDrill"),"classes":classes,
+            "sourceParameters":{k:fields[k] for k in ("rvViaOuter","rlMinViaOuter","rlMaxViaOuter","msWidth","msDrill")}}
 
 
 def result_record(path, data):
@@ -18,6 +55,7 @@ def result_record(path, data):
 
 
 def run(board, preflight, tools, cache, output, repeat):
+    revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     original = get_board(board, cache, False)
     ext = Path(board["path"]).suffix
     _, _, masked = (inspect_eagle if ext == ".brd" else inspect_kicad)(original,board["targetNet"])
@@ -30,6 +68,7 @@ def run(board, preflight, tools, cache, output, repeat):
         raise ValueError("Cannot identify one masked source segment")
     reference = preflight["targetCopperDiff"]["removedGeometryMil"][0]
     source_checks = {f"{v}.{k}": val for v in ("original","masked") for k,val in preflight[v]["checks"].items()}
+    source_annulus = eagle_import_rules(payload,board["targetNet"]) if ext==".brd" else None
     results=[]
     with tempfile.TemporaryDirectory(prefix="ce-holdout-native-") as temp:
         work=Path(temp)
@@ -43,7 +82,7 @@ def run(board, preflight, tools, cache, output, repeat):
                     if path.exists():
                         data=json.loads(path.read_text(encoding="utf8"))
                         identity=(data.get("board"),data.get("mode"),data.get("trial"),data.get("maskedSha256"))
-                        if identity!=(board["id"],mode,trial,preflight["maskedSha256"]):
+                        if identity!=(board["id"],mode,trial,preflight["maskedSha256"]) or data.get("runnerRevision")!=revision:
                             raise ValueError(f"Existing report does not match its slot: {path}")
                         results.append(result_record(path,data))
                         continue
@@ -51,14 +90,15 @@ def run(board, preflight, tools, cache, output, repeat):
                     with hidden(project) as session:
                         cfg=work/"args.json"
                         cfg.write_text(json.dumps({"directory":temp,"session":session,"mode":mode,
-                                                   "layer":reference[0],"net":board["targetNet"]}),encoding="utf8")
+                                                   "layer":reference[0],"net":board["targetNet"],
+                                                   "sourceAnnulus":source_annulus}),encoding="utf8")
                         proc=subprocess.run(["node",str(ROOT/"native_baseline.mjs"),str(cfg)],capture_output=True,
                                             encoding="utf8",errors="replace",timeout=150)
                     if proc.returncode:
                         raise RuntimeError(proc.stderr[-2000:])
                     data=json.loads(proc.stdout)
                     status=data.pop("status")
-                    data.update({"board":board["id"],"trial":trial,"maskedSha256":digest(payload),
+                    data.update({"board":board["id"],"trial":trial,"runnerRevision":revision,"maskedSha256":digest(payload),
                                  "sourceImportChecks":source_checks})
                     # Via counts, pins, names and silk coverage are useful but do not
                     # prove an entire stackup/rule set has been faithfully transported.

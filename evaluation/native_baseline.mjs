@@ -67,6 +67,79 @@ function connects(lines,rat) {
   while(stack.length){for(const n of graph.get(stack.pop())??[])if(!seen.has(n)){seen.add(n);stack.push(n);}}
   return seen.has(end);
 }
+
+async function routingLog() {
+  return native(`return (await eda.sys_Log.sort()).map(entry=>({
+    type:entry.type,message:String(entry.message).replace(/<[^>]*>/g,'').slice(0,350)
+  })).slice(-30);`);
+}
+
+// Repair invalid imported rule fields in the disposable project. Apply the
+// same translation before all three modes and verify every edit after reopen.
+async function restoreImportedRules(id) {
+  if(!config.sourceAnnulus)return {status:'not-applicable'};
+  return native(`const {id,source}=__CLI__.args;
+    if((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==id)throw Error('unexpected board for rule translation');
+    const config=(await eda.pcb_Drc.getCurrentRuleConfiguration()).config;
+    const changes=[];
+    function update(section,key,rule,entry,path,field,value){
+      if(!Number.isFinite(value)||value<=0)throw Error('invalid imported rule candidate');
+      if(Math.abs(entry[field]-value)<1e-9)return;
+      changes.push({path:['Physics',section,key,'form',...path,field],unit:rule.unit,previous:entry[field],value});
+      entry[field]=value;
+    }
+    for(const section of ['Via Size','Track']){
+      for(const [key,rule] of Object.entries(config.Physics[section])){
+        const cls=source.classes[rule.isSetDefault?'default':key];
+        const factor=rule.unit==='mm'?1:rule.unit==='mil'?0.0254:NaN;
+        if(!cls||!Number.isFinite(factor))throw Error('unmapped class or rule unit: '+key);
+        const f=rule.form;
+        if(section==='Track'){
+          for(const [layer,row] of Object.entries(f.data)){
+            if(row.defaultValue>0&&row.minValue>0)continue;
+            const min=Math.max(source.minWidthMm,cls.classWidthMm)/factor;
+            const nominal=cls.nominalCandidateMm/factor;
+            if(!(min>0&&nominal>=min-1e-9&&nominal<=row.maxValue+1e-9))throw Error('no source-compatible track candidate: '+key);
+            if(!row.minValue)update(section,key,rule,row,['data',layer],'minValue',min);
+            if(!row.defaultValue)update(section,key,rule,row,['data',layer],'defaultValue',nominal);
+          }
+        }else{
+          for(const kind of ['Min','Default']){
+            const outer='viaOuterdiameter'+kind,inner='viaInnerdiameter'+kind;
+            if(f[outer]>f[inner]&&f[inner]>0)continue;
+            if(f[outer]!==0 && Math.abs(f[outer]*factor-cls.classDrillMm)>1e-7)throw Error('unmapped invalid via size');
+            const min=Math.max(source.minDrillMm,cls.classDrillMm);
+            const drill=kind==='Min'?min:Math.max(min,f[inner]*factor);
+            const ring=Math.min(source.maxMm,Math.max(source.minMm,source.fraction*drill));
+            const diameter=(drill+2*ring)/factor;
+            if(diameter>f.viaOuterdiameterMax||drill/factor>f.viaInnerdiameterMax)throw Error('via exceeds imported maximum');
+            update(section,key,rule,f,[],inner,drill/factor);
+            update(section,key,rule,f,[],outer,diameter);
+          }
+        }
+      }
+    }
+    if(changes.length&&!await eda.pcb_Drc.overwriteCurrentRuleConfiguration(config))throw Error('source rule translation rejected');
+    return {status:changes.length?'translated':'unchanged',changes,source};`,{id,source:config.sourceAnnulus});
+}
+async function routingEvidence(job,prior) {
+  if(!job.copyId)return {};
+  const evidence=await native(`const {id,net,jobId}=__CLI__.args;
+    if((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==id)
+      return {activeCopy:false};
+    const rats=await eda.pcb_Document.getRatlines({net,limit:100});
+    const snapshot=jobId?await eda.pcb_Document.getAutoJobLog(jobId):null;
+    const pads=(await eda.pcb_PrimitivePad.getAll()).filter(p=>p.getState_Net()===net);
+    const lines=await eda.pcb_PrimitiveLine.getAll(net);
+    const rules=await eda.pcb_Drc.getCurrentRuleConfiguration();
+    return {activeCopy:true,ratlines:rats.items.length,hasMoreRatlines:rats.hasMore,
+      padCount:pads.length,lineCount:lines.length,ratlineStatus:await eda.pcb_Document.getCalculatingRatlineStatus(),
+      viaRules:rules.config?.Physics?.['Via Size'],
+      engineMessages:snapshot?.logs?.slice(-8).map(l=>({message:String(l.message).slice(0,500),level:l.level})),
+      engineProgress:snapshot?.progress};`,{id:job.copyId,net:config.net,jobId:job.jobId});
+  const seen=new Set(prior.map(canonical));
+  return {...evidence,newEditorMessages:(await routingLog()).filter(m=>!seen.has(canonical(m)))};
+}
 async function verifySavedCopy(result,before,rat,copyBoardId) {
   await focus(native,copyBoardId,true);
   const after=await observe(copyBoardId);
@@ -102,16 +175,29 @@ async function attempt() {
     if(!board)throw Error('cannot attach imported PCB to disposable Board hierarchy');
     return {board,createdEmptySchematic:!!sch,createdEmptyPage:!!page};`,{id});
   await focus(native,id);
+  adapter.ruleTranslation=await restoreImportedRules(id);
   if(!await native('return await eda.pcb_Document.save()'))throw Error('source save failed');
   await focus(native,id,true);
   const bridge=await activateBridge(invoke,native);
+  if(adapter.ruleTranslation.status==='translated'){
+    const ok=await native(`const config=(await eda.pcb_Drc.getCurrentRuleConfiguration()).config;
+      return __CLI__.args.changes.every(c=>{
+        const n=c.path.reduce((obj,k)=>obj?.[k],config);
+        return Number.isFinite(n)&&Math.abs(n-c.value)<1e-6&&config[c.path[0]][c.path[1]][c.path[2]].unit===c.unit;
+      });`,{changes:adapter.ruleTranslation.changes});
+    if(!ok)throw Error('reopened rules differ');
+    adapter.ruleTranslation.checkedAfterReopen=true;
+  }
   await call('inspectBoard',{boardId:id,limit:1});
   const before=await observe(id), rat=before.ratlines[0];
   const result={mode:config.mode,bridge,adapter,sourceBoardId:id,beforeRatlines:before.rats,beforeDrc:before.drc.length};
   if(config.mode==='R1-deterministic'||config.mode==='R2-harness'){
     // Observed ratsnest supplies the endpoints. The hidden reference segment is
     // never handed to the planner. The scope is the target/source board area.
-    const span=rat?[rat.start,rat.end]:[{x:0,y:0},{x:1,y:1}];
+    const span=rat?[rat.start,rat.end]:[...before.records].flatMap(([header,row])=>
+      JSON.parse(header).type==='LINE'&&row.netName===config.net
+        ?[{x:row.startX,y:row.startY},{x:row.endX,y:row.endY}]:[]);
+    if(!span.length) return {...result,status:'unsupported',reason:'no-target-copper-or-ratline-bounds'};
     const xs=span.map(p=>p.x),ys=span.map(p=>p.y);
     const bounds={left:Math.min(...xs)-50,right:Math.max(...xs)+50,bottom:Math.min(...ys)-50,top:Math.max(...ys)+50};
     if(config.mode==='R2-harness'){
@@ -142,18 +228,19 @@ async function attempt() {
     return verifySavedCopy({...result,write},before,rat,write.copyId);
   }
   const opts={boardId:id,nets:[config.net],requestId:'holdout-'+id,layers:[config.layer],priority:'completion',cornerDegrees:45};
+  const logBefore=await routingLog();
   let job=await call('routeCopy',opts);
   while(job.jobId&&!['completed','failed','canceled','unknown'].includes(job.state)){
     if(performance.now()-clock>=120000){
       const cancellation=await call('cancelRoute',{jobId:job.jobId});
-      return {...result,status:'timeout',job,cancellation};
+      return {...result,status:'timeout',job,cancellation,copyObservation:await routingEvidence(job,logBefore)};
     }
     await new Promise(r=>setTimeout(r,300));job=await call('routeStatus',{jobId:job.jobId});
   }
-  if(job.state!=='completed')return {...result,status:'failed',job};
+  if(job.state!=='completed')return {...result,status:'failed',job,copyObservation:await routingEvidence(job,logBefore)};
   const save=await call('saveRouteCopy',{jobId:job.jobId});
   if(!save.saved)return {...result,status:'failed',reason:'copy-not-saved',job};
-  return verifySavedCopy(result,before,rat,job.copyId);
+  return verifySavedCopy({...result,job,save},before,rat,job.copyId);
 }
 try {
   let result;
