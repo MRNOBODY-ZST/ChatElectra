@@ -1,0 +1,94 @@
+[
+  {
+    "board": "qwiic-twist",
+    "net": "ENCODER_A",
+    "layer": "1",
+    "unit": "mm",
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "endpoints": [
+      [
+        21.336,
+        19.431
+      ],
+      [
+        19.304,
+        19.431
+      ]
+    ],
+    "status": "no-shared-smd-witness"
+  },
+  {
+    "board": "mosfet-translator",
+    "net": "TX_LV",
+    "layer": "1",
+    "unit": "mm",
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "endpoints": [
+      [
+        3.175,
+        3.81
+      ],
+      [
+        3.49,
+        4.125
+      ]
+    ],
+    "status": "connected-before-repair",
+    "witness": {
+      "type": "one-smd-pad",
+      "designator": "R3",
+      "pad": "2",
+      "center": [
+        3.39,
+        3.81
+      ],
+      "inscribedRadius": 0.5
+    }
+  },
+  {
+    "board": "bmp280",
+    "net": "CS",
+    "layer": "16",
+    "unit": "mm",
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "endpoints": [
+      [
+        22.86,
+        11.811
+      ],
+      [
+        22.86,
+        5.715
+      ]
+    ],
+    "status": "no-shared-smd-witness"
+  },
+  {
+    "board": "si5351",
+    "net": "SDA_5V",
+    "layer": "1",
+    "unit": "mm",
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "endpoints": [
+      [
+        23.622,
+        8.316
+      ],
+      [
+        23.556,
+        8.382
+      ]
+    ],
+    "status": "connected-before-repair",
+    "witness": {
+      "type": "one-smd-pad",
+      "designator": "R7",
+      "pad": "1",
+      "center": [
+        23.622,
+        8.315999999999999
+      ],
+      "inscribedRadius": 0.65
+    }
+  }
+]
