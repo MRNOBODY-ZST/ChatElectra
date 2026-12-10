@@ -135,7 +135,7 @@ def review_capture(capture_dir, *, trace_id, trace_net, pour_net):
         plotted = find_plotted_track(full,a,b,width,MATCH_TOLERANCE_NM,expected_net=trace_net)
         # Use the actual manufacturing line and diameter from the full Gerber for measurement.
         # The half-coordinate-grid identification allowance never shrinks the plotted copper.
-        bounds = measure(geometry,plotted["startNm"],plotted["endNm"],plotted["diameterNm"])
+        bounds = measure(geometry,plotted["startNm"],plotted["endNm"],plotted["diameterNm"],refine_arc_upper=True)
         return {"status":"bounded", "boardId":board, "sessionId":session, "designSha256":design,
                 "fillInventorySha256":inventory,
                 "trace":native["trace"], "pourNet":pour_net, "pourFrames":frames, "plottedTrace":plotted,

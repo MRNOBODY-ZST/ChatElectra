@@ -80,6 +80,27 @@ M02*
         self.assertEqual(result["plottedTrace"]["endNm"],(0,1000000))
         self.assertEqual(result["pourFrames"][0]["parent"],"frame")
 
+    def test_arc_interior_witness_via_engineering_entry(self):
+        old_copper = "G01X50000Y0D02*\nG01X50000Y100000D01*"
+        new_copper = "G01X100000Y0D02*\nG03X0Y100000I-100000J0D01*"
+        filtered = self.filtered.replace(old_copper, new_copper).replace("%ADD10C,0.100", "%ADD10C,0.020")
+        full = self.full.replace(old_copper, new_copper).replace("%ADD10C,0.100", "%ADD10C,0.020")
+        full = full.replace("%ADD11C,0.200", "%ADD11C,0.020").replace(
+            "G01X0Y0D02*\nG01X0Y100000D01*", "G01X66000Y88000D02*\nG01X66600Y88800D01*")
+        observation = copy.deepcopy(self.obs)
+        observation["trace"].update(a=[660_000/25_400, 880_000/25_400], b=[666_000/25_400, 888_000/25_400],
+                                    widthMil=20_000/25_400)
+        fill = observation["frames"][0]["linked"]["fills"][0]
+        radius = 1_000_000/254_000
+        fill.update(fill=False, width=20_000/254_000, paths=[[radius, 0, "ARC", 90, 0, radius]])
+        self.stamp(observation)
+        result = self.review(observation, filtered, full)
+        self.assertEqual(result["status"], "bounded", result)
+        self.assertLessEqual(result["lowerNm"], 80_000)
+        self.assertGreaterEqual(result["upperNm"], 80_000)
+        self.assertLessEqual(result["upperNm"] - result["lowerNm"], 21)
+        self.assertEqual(result["upperWitness"]["witness"], "bounded-point-on-arc")
+
     def test_reference_can_have_multiple_bound_frames_but_no_unlinked_or_foreign_region(self):
         more=copy.deepcopy(self.obs)
         extra=copy.deepcopy(more["frames"][0])

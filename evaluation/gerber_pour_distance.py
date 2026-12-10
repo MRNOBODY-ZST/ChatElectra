@@ -62,19 +62,26 @@ def arc_quadrants(obj):
     return list(zip(cycle,cycle[1:]))[:cycle.index(b,1)]
 
 
-def sector_box(c, u, v, radii2):
-    # Each sector lies inside one quadrant. For all its directions the two Cartesian
-    # components are monotone, so extrema occur at its two rays and annulus radii.
+def ray_box(c, ray, radii2):
+    # Outward-round the Cartesian range of the two limiting radii on this ray.
     axis_limits = []
+    denominator = ray[0]**2+ray[1]**2
     for axis in (0,1):
         values = []
-        for ray in (u,v):
-            denominator = ray[0]**2+ray[1]**2
-            for radius2 in radii2:
-                floor, ceil = sqrt_bounds((radius2*ray[axis]**2,denominator))
-                values.extend((floor,ceil) if ray[axis]>=0 else (-ceil,-floor))
+        for radius2 in radii2:
+            floor, ceil = sqrt_bounds((radius2*ray[axis]**2,denominator))
+            values.extend((floor,ceil) if ray[axis]>=0 else (-ceil,-floor))
         axis_limits.append((c[axis]+min(values),c[axis]+max(values)))
     return axis_limits[0][0],axis_limits[1][0],axis_limits[0][1],axis_limits[1][1]
+
+
+def enclosing_box(left, right):
+    return (min(left[0], right[0]), min(left[1], right[1]),
+            max(left[2], right[2]), max(left[3], right[3]))
+
+
+def sector_box(c, u, v, radii2):
+    return enclosing_box(ray_box(c, u, radii2), ray_box(c, v, radii2))
 
 
 def region_sq(a,b,outer,holes):
@@ -92,7 +99,37 @@ def region_sq(a,b,outer,holes):
     return (0,1) if inside else best
 
 
-def measure(geometry, a, b, diameter, tolerance_nm=20):
+def arc_ray_upper(box, a, b, combined, incumbent):
+    # A continuous directed Gerber arc crosses every interior ray of its sweep.
+    # At the selected angle its point lies in this rounded annular ray box.
+    # Point-to-segment distance is convex, so its maximum on the box occurs
+    # at a corner. Accounting for both radii gives an upper bound on the gap
+    # to a real swept disk, including when the two endpoint radii differ.
+    left, bottom, right, top = box
+    upper = 0
+    for x in (left, right):
+        for y in (bottom, top):
+            candidate = capsule_gap(point_distance2((x, y), a, b), combined)[1]
+            if candidate >= incumbent:
+                return incumbent
+            upper = max(upper, candidate)
+    return upper
+
+
+def annulus_gap_lower(obj, a, b, combined):
+    center = obj["centerNm"]
+    inner2, outer2 = obj["radiusSquaredRangeNm2"]
+    inner = isqrt(inner2)
+    outer = sqrt_bounds((outer2, 1))[1]
+    closest = sqrt_bounds(point_distance2(center, a, b))[0]
+    farthest2 = max((p[0]-center[0])**2 + (p[1]-center[1])**2 for p in (a, b))
+    farthest = sqrt_bounds((farthest2, 1))[1]
+    # The whole arc is in the annulus and every trace center is in this radial
+    # interval. Disjoint intervals certify a gap before any angular search.
+    return max(0, 2*max(closest-outer, inner-farthest)-combined)
+
+
+def measure(geometry, a, b, diameter, tolerance_nm=20, *, refine_arc_upper=False):
     """Return an outward-rounded interval in nm; any clear operation needs a separate Boolean evaluator."""
     check(geometry["status"]=="parsed" and a!=b and diameter>0,"missing-geometry-or-trace")
     lower = upper = None
@@ -104,7 +141,7 @@ def measure(geometry, a, b, diameter, tolerance_nm=20):
         shape = obj["shape"]
         combined = diameter+obj.get("diameterNm",0)
         if shape=="round-arc":
-            arcs.append((obj,combined))
+            arcs.append((i,obj,combined))
             distances = [point_distance2(obj[k],a,b) for k in ("startNm","endNm")]
         elif shape=="round-line":
             distances = [segment_distance2(a,b,obj["startNm"],obj["endNm"])]
@@ -122,14 +159,24 @@ def measure(geometry, a, b, diameter, tolerance_nm=20):
             if shape!="round-arc":
                 lower = lo if lower is None else min(lower,lo)
     check(upper is not None,"empty-layer")
-    for obj,combined in arcs:
-        work = [(u,v,0) for u,v in arc_quadrants(obj)]
+    for index,obj,combined in arcs:
+        quadrants = arc_quadrants(obj)
+        annulus_lo = annulus_gap_lower(obj, a, b, combined) if refine_arc_upper else 0
+        if refine_arc_upper and annulus_lo >= upper-2*tolerance_nm:
+            lower = annulus_lo if lower is None else min(lower, annulus_lo)
+            continue
+        roots = {ray: ray_box(obj["centerNm"], ray, obj["radiusSquaredRangeNm2"])
+                 for ray in {ray for pair in quadrants for ray in pair}}
+        work = [(u,v,roots[u],roots[v],0) for u,v in quadrants]
         while work:
-            u,v,depth = work.pop()
+            u,v,left,right,depth = work.pop()
             count += 1
             check(count <= 150_000,"arc-sector-budget-exhausted")
-            box = sector_box(obj["centerNm"],u,v,obj["radiusSquaredRangeNm2"])
+            # In one quadrant each direction component is monotone. Bounds
+            # from the end rays enclose the sector and are reused by children.
+            box = enclosing_box(left, right)
             lo,_ = capsule_gap(box_distance(a,b,box),combined)
+            lo = max(lo, annulus_lo)
             if lo >= upper-2*tolerance_nm or depth >= 22:
                 lower = lo if lower is None else min(lower,lo)
                 continue
@@ -137,7 +184,16 @@ def measure(geometry, a, b, diameter, tolerance_nm=20):
             nu,nv = abs(u[0])+abs(u[1]), abs(v[0])+abs(v[1])
             mid = primitive((u[0]*nv+v[0]*nu,u[1]*nv+v[1]*nu))
             check(mid not in (u,v),"unsplittable-arc-sector")
-            work.extend([(u,mid,depth+1),(mid,v,depth+1)])
+            middle = ray_box(obj["centerNm"], mid, obj["radiusSquaredRangeNm2"])
+            if refine_arc_upper:
+                hi = arc_ray_upper(middle, a, b, combined, upper)
+                if hi < upper:
+                    upper = hi
+                    upper_witness = {
+                        "objectIndex": index, "primitive": "round-arc", "sourceLine": obj["sourceLine"],
+                        "witness": "bounded-point-on-arc", "ray": mid, "centerlineRayBoxNm": middle,
+                    }
+            work.extend([(u,mid,left,middle,depth+1),(mid,v,middle,right,depth+1)])
     check(lower is not None and 0<=lower<=upper,"inconsistent-distance-interval")
     return {"lowerNm":lower/2,"upperNm":upper/2,"lowerMil":lower/50_800,"upperMil":upper/50_800,
             "upperWitness":upper_witness,"arcBoxesChecked":count,"requestedArcToleranceNm":tolerance_nm}
