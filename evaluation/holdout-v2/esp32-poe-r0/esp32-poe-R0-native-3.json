@@ -1,0 +1,150 @@
+{
+  "mode": "R0-native",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "not-applicable"
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 42,
+  "job": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "/ESP_EN"
+    ],
+    "options": {
+      "layers": [
+        2
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "running",
+    "saved": false,
+    "verified": false,
+    "copyId": "6e901783f6c1c75b",
+    "jobId": "autoroute-1",
+    "progress": 15
+  },
+  "cancellation": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "/ESP_EN"
+    ],
+    "options": {
+      "layers": [
+        2
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "canceled",
+    "saved": false,
+    "verified": false,
+    "copyId": "6e901783f6c1c75b",
+    "jobId": "autoroute-1",
+    "progress": 15,
+    "cancellation": "requested"
+  },
+  "copyObservation": {
+    "activeCopy": true,
+    "ratlines": 1,
+    "hasMoreRatlines": false,
+    "padCount": 5,
+    "lineCount": 28,
+    "ratlineStatus": "active",
+    "viaRules": {
+      "Default": {
+        "editName": "Default",
+        "unit": "mm",
+        "isSetDefault": true,
+        "form": {
+          "viaOuterdiameterMin": 0.7,
+          "viaOuterdiameterMax": 10.00252,
+          "viaOuterdiameterDefault": 0.7,
+          "viaInnerdiameterMin": 0.4,
+          "viaInnerdiameterMax": 5.999479999999999,
+          "viaInnerdiameterDefault": 0.4
+        }
+      }
+    },
+    "engineMessages": [
+      {
+        "message": "[2026-12-11 04:26:33] [info]: End of route.",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 04:26:33] [info]: Autoroute iteration 4/30 finished, completed: true, time: 19.600400 s.",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 04:26:33] [info]: Autoroute iteration 5/30 started.",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 04:26:33] [info]: Starting auto-routing...",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 04:26:33] [info]: Auto fan-out running...",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 04:26:33] [info]: Fan-out running time: 0.035900 s.",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 04:26:33] [info]: End of fan-out.",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 04:26:43] [info]: PCB Score: 953.823235",
+        "level": "info"
+      }
+    ],
+    "engineProgress": {
+      "progress": 0.15,
+      "routabitity": 0.6796875
+    },
+    "newEditorMessages": []
+  },
+  "wallSeconds": 121.779,
+  "board": "esp32-poe",
+  "trial": 3,
+  "runnerRevision": "31527b6bda0c62c8c4206d402279a6b2516602c4",
+  "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": false,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": false,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "timeout"
+}

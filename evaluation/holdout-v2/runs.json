@@ -120,6 +120,30 @@
     "replans": 0
   },
   {
+    "board": "esp32-poe",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "timeout",
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "wallSeconds": 121.917,
+    "evidenceFile": "esp32-poe-r0/esp32-poe-R0-native-2.json",
+    "evidenceSha256": "65333dcd3f86263d98768a95fa79158dcedb7495f8ea065417fc2d8e95623970",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "timeout",
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "wallSeconds": 121.779,
+    "evidenceFile": "esp32-poe-r0/esp32-poe-R0-native-3.json",
+    "evidenceSha256": "794fd7a408b58ed76f59efa9c46940bb561879d6b9fd3a3a62e6bc89cf124b1e",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
     "board": "mosfet-translator",
     "mode": "R0-native",
     "trial": 1,

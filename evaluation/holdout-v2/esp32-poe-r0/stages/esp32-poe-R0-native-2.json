@@ -1,0 +1,47 @@
+{
+  "board": "esp32-poe",
+  "mode": "R0-native",
+  "trial": 2,
+  "runnerSha256": "4837c2febedee48eff9b3f02379d449e58ab0bc48156b672c3805de58a9a97a8",
+  "phases": [
+    {
+      "phase": "first-board-tree-read",
+      "seconds": 0.75
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 4.52
+    },
+    {
+      "phase": "import-board-association",
+      "seconds": 8.78
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 15.04
+    },
+    {
+      "phase": "import-board-save",
+      "seconds": 15.79
+    },
+    {
+      "phase": "board-focus-or-reopen",
+      "seconds": 16.54
+    },
+    {
+      "phase": "other-native-command",
+      "seconds": 20.33
+    },
+    {
+      "phase": "native-copper-readback",
+      "seconds": 21.33
+    },
+    {
+      "phase": "other-native-command",
+      "seconds": 23.85
+    }
+  ],
+  "childWallSeconds": 122.087,
+  "classification": "native-job-acknowledged",
+  "nativeStatus": "timeout"
+}
