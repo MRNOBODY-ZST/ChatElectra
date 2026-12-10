@@ -1,6 +1,6 @@
 ---
 name: route-selected-nets
-description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障走线，包括两至三条普通网共享同一层与矩形通道时的网序比较。按用户意图在副本落铜并回验。适用于已确定网名、端点用途和范围的预览或布线请求。
+description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障走线，比较两至三网共享通道的网序，或在器件改位后按明确的旧线清单置换支线。适用于已确定网名、端点用途和范围的布线预览及副本写入。
 ---
 
 # 在指定区域规划普通信号
@@ -9,7 +9,7 @@ description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障�
 
 从用户指定窗口或工程确认 session。通过官方 LCEDA MCP 调用 `external.chatElectra.bridgeInfo()`、`inspectBoard`。后续操作同时绑定 session 和返回的 PCB UUID。命令从含有 `extension/scripts/plan-selected-net.mjs` 的 ChatElectra 仓库根目录运行，源码路径与 EDA 工程路径可以不同。
 
-确认精确网名、目标焊盘、允许写入的层和矩形。对于“选中的网”，先取 `inspectSelection` 并核对真实网名。用工程上下文、端点功能和 `inspectNetRules` 核对每条都是普通双表贴焊盘信号。遇多端、差分、时钟、受控阻抗或长度匹配时指出专项约束和所缺证据。需要查型号指导、规则来源或实测样例时，[检索本地知识库](../lookup-pcb-knowledge/SKILL.md)。仅询问为什么没连上时按[飞线诊断](../diagnose-ratline/SKILL.md)定位阻碍。
+确认精确网名、目标焊盘、允许写入的层和矩形。对于“选中的网”，先取 `inspectSelection` 并核对真实网名。用工程上下文、端点功能和 `inspectNetRules` 核对每条都是普通双焊盘信号。自动寻找新线要求两个受支持的表贴端点。遇多端、差分、时钟、受控阻抗或长度匹配时指出专项约束和所缺证据。需要查型号指导、规则来源或实测样例时，[检索本地知识库](../lookup-pcb-knowledge/SKILL.md)。仅询问为什么没连上时按[飞线诊断](../diagnose-ratline/SKILL.md)定位阻碍。
 
 ## 取得只读候选
 
@@ -50,3 +50,7 @@ node extension/scripts/plan-selected-net.mjs @routeArgs --apply --baseline '<bas
 如改变了网格、预算或其他规划输入，先取得新预览。基线漂移时回读源板。超时、部分执行或回执不明确时，先核对会话、副本 ID 和已有铜。同一插件激活期间重试，需要让源板重新成为活动页，再复用原基线、规划参数和 requestId。更换 session 或重新加载扩展后，先核对工程树中已有的副本。
 
 单网成功回执应有 `copyId`、`geometryVerified`、`protectedRecordsVerified` 和 `saved`。用[副本验收 Skill](../review-route-copy/SKILL.md)获取源板和保存重开的副本 DRC 快照，核对实际铜连通、飞线、已有违规与新增项、源板和锁定对象。报告源板和副本 UUID、网名以及仍待核验的工程约束。
+
+## 器件移位后的旧支线
+
+用布局副本的 UUID 读取移动后两端焊盘中心、本网络原铜 ID 和锁定状态。在工程师授权的支线范围内拟定新路径，检查异网铜、端子、层和规则。仅当本网络现有铜由指名的同层未锁直线构成时，才能使用 `previewEcoRoute({boardId,paths})`，每项含 `net,layer,widthMil,points,removeIds`。该预览支持 1 至 8 条普通双端网，核对的旧线 ID 必须与实际可置换集合一致。需要直接改线时，带这次预览的 `previewId` 和可重试的 `requestId` 调用 `applyEcoRouteCopy`；预览阶段已返回确定的移除数和新增段数。按 `copyId` 回读各网和保护铜，核对实际新增 DRC、平面和原有差分对。非直线本网络分支、多端网络或差分/等长约束需单独建模。[四层接口的两个实机变体](../../../tests/cases/eco-4l/README.md)
