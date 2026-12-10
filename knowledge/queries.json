@@ -163,5 +163,65 @@
     "query": "antidisestablishmentarianism",
     "scope": "lceda-pro",
     "expected": null
+  },
+  {
+    "query": "AM243x DDR4 同一字节的 DQ 到 DQS 偏斜上限是多少？",
+    "scope": "am64x-am243x-ddr4",
+    "expected": "ti.ddr4-byte-skew"
+  },
+  {
+    "query": "内外层混走时能直接拿几何线长给 DDR4 判定吗？",
+    "scope": "am64x-am243x-ddr4",
+    "expected": "ti.ddr4-layer-delay"
+  },
+  {
+    "query": "AVR 封装有多对供电引脚，一只去耦可以共用吗？",
+    "scope": "avr-decoupling",
+    "expected": "avr.supply-pairs"
+  },
+  {
+    "query": "AVR ADC 的 AREF 去耦电容在 AN2519 中列了什么典型值？",
+    "scope": "avr-decoupling",
+    "expected": "avr.analog-reference"
+  },
+  {
+    "query": "44 件四层板如何确认原理图和物理引脚对应？",
+    "scope": "eco-4l-bank",
+    "expected": "eco44.identity"
+  },
+  {
+    "query": "接口移到东北和东南后分别换了哪些铜？",
+    "scope": "eco-4l-bank",
+    "expected": "eco44.uart-replacement"
+  },
+  {
+    "query": "电池 3.7V 时 LED 的仿真电流范围和呼吸周期呢？",
+    "scope": "555-breather",
+    "expected": "555.breath-period"
+  },
+  {
+    "query": "呼吸灯板解压重开后有哪些逐项验证？",
+    "scope": "555-breather",
+    "expected": "555.persisted-board"
+  },
+  {
+    "query": "两层板贴片表和 NPTH 安装孔检查到了什么？",
+    "scope": "mcu-2l",
+    "expected": "mcu.fabrication-readback"
+  },
+  {
+    "query": "MCU 样板启动后多久第一次看到真实板信息？",
+    "scope": "mcu-2l",
+    "expected": "mcu.progress-timing"
+  },
+  {
+    "scope": "stm32-ddr4",
+    "query": "同一字节 DQS 对 DQ 的 2 ps 限值",
+    "expected": null
+  },
+  {
+    "scope": "other-adc",
+    "query": "AREF 典型值 100nF 吗",
+    "expected": null
   }
 ]

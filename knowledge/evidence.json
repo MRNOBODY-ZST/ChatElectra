@@ -137,6 +137,53 @@
       "sha256": "92ed67e0e66100bad8280e793af3b836ee3fe238e2e0dc9018fb579f5ceb4d69",
       "retrieved": "2026-12-10",
       "path": "tests/cases/blocked-channel/README.md"
+    },
+    "ti-spracu1a": {
+      "format": "pdf",
+      "title": "AM64x/AM243x DDR Board Design and Layout Guidelines",
+      "publisher": "Texas Instruments",
+      "revision": "SPRACU1A, revised June 2021",
+      "url": "https://www.ti.com/lit/an/spracu1a/spracu1a.pdf",
+      "upstream": "https://www.ti.com/lit/an/spracu1a/spracu1a.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "2e070dcb654ee57e5614a22ddad0ccb6873fd90c805308aa8ac39a77b4bf7bb0"
+    },
+    "microchip-an2519": {
+      "format": "pdf",
+      "title": "AVR Microcontroller Hardware Design Considerations",
+      "publisher": "Microchip Technology",
+      "revision": "DS00002519A, 2017",
+      "url": "https://ww1.microchip.com/downloads/en/Appnotes/00002519A.pdf",
+      "upstream": "https://ww1.microchip.com/downloads/en/Appnotes/00002519A.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "6cbc68c178d1dd656f166cc57e272bc99aacce0634f6463ac87253f9f77c736e"
+    },
+    "eco-interface-bank": {
+      "title": "44 件四层接口板工程验收",
+      "publisher": "ChatElectra",
+      "revision": "6ee91cf7e4e3ef063fe23f3eea52837b79690798",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/6ee91cf7e4e3ef063fe23f3eea52837b79690798/tests/cases/eco-4l/bank/README.md",
+      "path": "tests/cases/eco-4l/bank/README.md",
+      "retrieved": "2026-12-11",
+      "sha256": "319679f7dc62d7b5e10148741f36573fa85265beb8bbdf4f39f06c46d4bcaf1c"
+    },
+    "555-acceptance": {
+      "title": "Type-C 555 练习输入、波形与宿主验收",
+      "publisher": "ChatElectra",
+      "revision": "82f9e0d06b8a2c07e5eab64e50b5c50ab64f197f",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/82f9e0d06b8a2c07e5eab64e50b5c50ab64f197f/tests/cases/555-breather/README.md",
+      "path": "tests/cases/555-breather/README.md",
+      "retrieved": "2026-12-11",
+      "sha256": "afbfb86672b08352e2b1ea23d19cc28542a6e0af7bf26ca546d56892db6b2855"
+    },
+    "mcu-delivery": {
+      "title": "MCU 板制造核验与阶段计时",
+      "publisher": "ChatElectra",
+      "revision": "60bf7ce5204e2443dbaad3943f7ae6fc1878c616",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/60bf7ce5204e2443dbaad3943f7ae6fc1878c616/tests/cases/mcu-2l/README.md",
+      "path": "tests/cases/mcu-2l/README.md",
+      "retrieved": "2026-12-11",
+      "sha256": "502c916c0ae6b4adb018ca2c79411abe0f867600a96d93a242d12a3265ccf066"
     }
   },
   "passages": {
@@ -443,6 +490,84 @@
         330
       ],
       "excerpt": "The UART layout should meet the following guidelines:\n\n- The series resistor on the U0TXD trace needs to be placed close to the chip side and away from the crystal.\n- The U0TXD and U0RXD traces on the top layer should be as short as possible.\n- The UART trace should be surrounded by ground copper and ground vias stitching."
+    },
+    "ti.ddr4.drs37": {
+      "source": "ti-spracu1a",
+      "page": 20,
+      "section": "§2.16.2, table 2-7, DRS37",
+      "excerpt": "DRS37 DQSn to DQn skew (2) (3) 2 ps"
+    },
+    "ti.ddr4.dqs-byte": {
+      "source": "ti-spracu1a",
+      "page": 20,
+      "section": "table 2-7, note 3",
+      "excerpt": "Each DQS pair is length matched to its associated byte."
+    },
+    "ti.ddr4.normalized": {
+      "source": "ti-spracu1a",
+      "page": 20,
+      "section": "table 2-7, note 10",
+      "excerpt": "velocity compensation must be used for all segments routed as microstrip track."
+    },
+    "avr.power-pairs": {
+      "source": "microchip-an2519",
+      "page": 6,
+      "section": "§2.1, Power Supply, figure 2-2",
+      "excerpt": "a decoupling capacitor for every pair of pins."
+    },
+    "avr.analog-aref": {
+      "source": "microchip-an2519",
+      "page": 6,
+      "section": "§2.2, Analog Supply",
+      "excerpt": "AREF must also be decoupled. The typical value for the capacitor is 100nF."
+    },
+    "bank.pin-check": {
+      "source": "eco-interface-bank",
+      "lines": [
+        14,
+        14
+      ],
+      "excerpt": "- 导入后保存、关闭重新打开，比较两侧原生网表的 44 个器件 UID、位号、制造商料号、封装名以及 88 个脚号和网络。宿主 4.1.128 的 JLCEDA 网表将器件和引脚分别放在 `components[uniqueId]` 和 `pinInfoMap[pinNumber]`。打开多块板时接口可能返回多份网表，此样板验证这些表具有完全相同的器件与端点签名，同时从活动 PCB 的物理对象逐脚读回。"
+    },
+    "bank.two-variants": {
+      "source": "eco-interface-bank",
+      "lines": [
+        16,
+        16
+      ],
+      "excerpt": "- 两轮均从同一基线移动 J2、R1、R2，J1 固定。位移分别为 `(+40,+110)` 和 `(+40,−110)` mil。布局副本保存后出现断连和 DRC 错误，保留每条明细。每份最终副本仅替换 UART 的四条旧线，新建八个顶层线段。保存重开后核验四网单链、43 网零飞线、零 PCB DRC、保护记录精确不变，重新检查 88 个端点与源原理图一致。默认对照的候选路径由双通道接口的几何规则确定。"
+    },
+    "555.waveform": {
+      "source": "555-acceptance",
+      "lines": [
+        25,
+        25
+      ],
+      "excerpt": "ngspice-42 在 25 °C 的三个模型周期均约 3.393 s。3.0 V、3.7 V、4.2 V 下的模型 LED 电流分别为 0.93–3.41 mA、1.58–5.15 mA、2.06–6.13 mA。LED 全程保持微亮，实际亮暗和周期需用样机测量。 [SPICE 网表](breather.cir) · [三点实测仿真记录](spice-run.json)"
+    },
+    "555.reopen": {
+      "source": "555-acceptance",
+      "lines": [
+        42,
+        42
+      ],
+      "excerpt": "归档验收再次从完整工程压缩包解压到新目录，关闭原会话，重新用官方 CLI 打开。源原理图有 23 个器件、64 个编号引脚、17 个网，严格 ERC 为 0。布线副本 `08e76108ab2ee709` 有 195 段线、8 个过孔，零飞线，全板 DRC 为 0。独立核对了每个器件的 Unique ID 与焊盘网名。新生成的工程 UUID 各异，宿主重布可能得到不同段数和过孔数，重开检查对比本次自己的 run.json。[生成报告](run.json) · [解压重开结果](reopen.json) · [原理图画布](schematic.png) · [PCB 画布](pcb.png)"
+    },
+    "mcu.manufacturing": {
+      "source": "mcu-delivery",
+      "lines": [
+        51,
+        51
+      ],
+      "excerpt": "当前生成器会在最终布线 PCB 重开后额外输出 `assembly-board.json`。以生成工程的单件 BOM 作为独立预期，与宿主 BOM、贴片表逐位匹配料号、封装、原生参考坐标、角度和贴片面。两层公制铜层及板框 Gerber 检查格式和实际绘制记录，NPTH 圆孔与板上孔心、直径匹配。一次实机输出逐位匹配 25 个器件，4 个 2.5 mm 非金属化安装孔通过。该检查只核验制造文件的一致性；板厂工艺、贴片机角度校准和实物性能需外部验证。[制造回执](../../../docs/evidence/mcu-manufacturing.json) · [复核 Skill](../../../.agents/skills/review-manufacturing-outputs/SKILL.md)"
+    },
+    "mcu.latency": {
+      "source": "mcu-delivery",
+      "lines": [
+        47,
+        47
+      ],
+      "excerpt": "0.5.0 在 Windows、Ryzen 9 9950X 上的一次新工程实测中，启动独立会话、激活、重开源板用了 12.741 秒。会话准备好之后，首条包含板身份、25 件器件和 23 网的进度在 0.166 秒返回。从就绪至重开布通副本并完成 DRC 为 95.988 秒，其中原生路由派发到终态观察共 5.494 秒。含启动、制造导出和源板复核总计 113.593 秒。两次模型调用耗时和 token 分项可查，实际账户费用未从账单核对。数据为一次运行。[完整阶段记录](../../../docs/evidence/mcu-model-timing.json)"
     }
   }
 }

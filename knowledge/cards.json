@@ -627,5 +627,194 @@
     "evidence": [
       "s3-uart-routing"
     ]
+  },
+  {
+    "id": "ti.ddr4-byte-skew",
+    "scope": "am64x-am243x-ddr4",
+    "title": "同一 byte 的 DQ–DQS 偏斜",
+    "summary": "TI 表 2-7 的 DRS37 对所属同一 byte 的 DQSn 与 DQn 给出最大 2 ps。用原理图引脚确认 DQ 和 DQS 的 byte 对应，再按该指南与拓扑比较归一化延时。",
+    "requires": "确认 AM64x 或 AM243x 的 DDR4、芯片和 DRAM 引脚映射、匹配组及延时口径。跨 byte 或其他控制器另查原厂资料。",
+    "keywords": [
+      "DDR4",
+      "字节通道",
+      "DQS",
+      "DQ",
+      "DQSn",
+      "DQn",
+      "skew",
+      "偏斜",
+      "时延",
+      "2ps"
+    ],
+    "evidence": [
+      "ti.ddr4.drs37",
+      "ti.ddr4.dqs-byte"
+    ]
+  },
+  {
+    "id": "ti.ddr4-layer-delay",
+    "scope": "am64x-am243x-ddr4",
+    "title": "DDR4 内外层混走的长度补偿",
+    "summary": "该表按带状线等效长度描述；微带线传播更快，须先按文中层间传播差异补偿，再对照数据组约束。原始铜长差无法独立给出时序结论。",
+    "requires": "已知具体器件、DDR4 类型、实际各层段长、组内映射及 §1.5 的归一化条件。产品时序裕量需另有模型或测量。",
+    "keywords": [
+      "微带线",
+      "带状线",
+      "延迟",
+      "内层",
+      "外层",
+      "等长",
+      "microstrip",
+      "stripline"
+    ],
+    "evidence": [
+      "ti.ddr4.normalized"
+    ]
+  },
+  {
+    "id": "avr.supply-pairs",
+    "scope": "avr-decoupling",
+    "title": "AVR 的每一对电源与地引脚",
+    "summary": "有多对电源和地引脚的 AVR 需要逐对安排去耦。结合封装引脚表追踪从该电容到对应 VCC、GND 的实际闭合回路。",
+    "requires": "核实具体 AVR 芯片、封装和供电脚对。距离、容值和阻抗需结合具体数据手册和板上测量。",
+    "keywords": [
+      "去耦",
+      "电源对",
+      "VCC",
+      "GND",
+      "回流",
+      "AVR",
+      "decoupling"
+    ],
+    "evidence": [
+      "avr.power-pairs"
+    ]
+  },
+  {
+    "id": "avr.analog-reference",
+    "scope": "avr-decoupling",
+    "title": "AVR 模拟供电与 AREF 去耦",
+    "summary": "AN2519 §2.2 建议单独处理 AVCC 并为 AREF 去耦，文中列举 AREF 电容典型值 100 nF。结合具体部件的参考电压模式和引脚说明核对。",
+    "requires": "适用于有相应 AVCC 与 AREF 的 AVR ADC。其他架构、外部参考驱动和特定器件绝对要求应回到其数据手册。",
+    "keywords": [
+      "模拟",
+      "AVCC",
+      "AREF",
+      "ADC",
+      "参考电压",
+      "100nF"
+    ],
+    "evidence": [
+      "avr.analog-aref"
+    ]
+  },
+  {
+    "id": "eco44.identity",
+    "scope": "eco-4l-bank",
+    "title": "44件板的原理图与 PCB 引脚核对",
+    "summary": "按原生器件 UID、位号、料号、封装、88 个编号端点与网名，在重开的 PCB 逐脚核对。",
+    "requires": "44 件控制转接板，仅其冻结输入。",
+    "keywords": [
+      "原理图",
+      "封装",
+      "引脚",
+      "UID",
+      "88",
+      "43网"
+    ],
+    "evidence": [
+      "bank.pin-check"
+    ]
+  },
+  {
+    "id": "eco44.uart-replacement",
+    "scope": "eco-4l-bank",
+    "title": "接口两个位置的局部换线验收",
+    "summary": "固定 J1，从共同基线移动 J2 和 R1/R2，每个结果替换四条 UART 旧线、写八段顶层铜；重开并检查 43 网及全板 DRC。",
+    "requires": "44 件四层版，须核对输入合同和允许替换的旧线 ID。四器件接口夹具另查 eco-4l。",
+    "keywords": [
+      "局部",
+      "替换",
+      "UART",
+      "四层板",
+      "双候选",
+      "东南",
+      "东北"
+    ],
+    "evidence": [
+      "bank.two-variants"
+    ]
+  },
+  {
+    "id": "555.breath-period",
+    "scope": "555-breather",
+    "title": "555 呼吸灯在三档电压下的仿真",
+    "summary": "在 25 °C、3.0/3.7/4.2 V 的行为模型中周期约 3.393 秒。3.7 V 档 LED 电流约 1.58–5.15 mA。实物电容、LED 与温度会改变结果。",
+    "requires": "限定该电路的 RUN 档及冻结网表，充电电流和温升另行台架实测。",
+    "keywords": [
+      "呼吸",
+      "周期",
+      "锂电",
+      "电流",
+      "ngspice",
+      "波形"
+    ],
+    "evidence": [
+      "555.waveform"
+    ]
+  },
+  {
+    "id": "555.persisted-board",
+    "scope": "555-breather",
+    "title": "555 练习的原生工程重开检查",
+    "summary": "从新目录打开归档工程，核对 23 个器件、64 个编号引脚、17 个网。该次布通板 195 段铜和 8 个过孔，ERC、DRC 和飞线均为零。",
+    "requires": "该次原生归档和该板号；另一次路由的分段数量可以改变。",
+    "keywords": [
+      "重开",
+      "ERC",
+      "DRC",
+      "引脚网",
+      "原生工程",
+      "195段"
+    ],
+    "evidence": [
+      "555.reopen"
+    ]
+  },
+  {
+    "id": "mcu.fabrication-readback",
+    "scope": "mcu-2l",
+    "title": "贴片表逐位核对和四个安装孔",
+    "summary": "本次 A 板的 BOM、25 个位号的参考点与旋转、贴片面及封装通过核验；非金属化圆孔 4 个，直径 2.5 mm。",
+    "requires": "该两层 MCU 工程本次导出。贴片机角度、厂家工艺和实测需额外证据。",
+    "keywords": [
+      "贴片",
+      "钻孔",
+      "NPTH",
+      "安装孔",
+      "Gerber",
+      "钻带",
+      "BOM"
+    ],
+    "evidence": [
+      "mcu.manufacturing"
+    ]
+  },
+  {
+    "id": "mcu.progress-timing",
+    "scope": "mcu-2l",
+    "title": "真实模型整例首次进度和耗时",
+    "summary": "干净启动会话 12.741 秒；就绪至首次板概况 0.166 秒。在该机器单次运行中，就绪至重开和 DRC 95.988 秒，含启动和导出的全程 113.593 秒。",
+    "requires": "A 板 0.5.0、本次主机和模型；缓存与模型耗时按原始记录，不能推广为全板 p95。",
+    "keywords": [
+      "冷启动",
+      "进度",
+      "墙钟",
+      "计时",
+      "模型耗时"
+    ],
+    "evidence": [
+      "mcu.latency"
+    ]
   }
 ]

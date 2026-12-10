@@ -42,13 +42,23 @@ class Retrieval(unittest.TestCase):
         self.assertEqual(ref["license"], "CC BY-SA 4.0")
         self.assertEqual(kb.show(self.db, "missing")["status"], "no_evidence")
         subjects = inspect()
-        self.assertTrue(all(r["status"] == "verified" for r in subjects if r["source"] != "espressif"))
+        for r in subjects:
+            self.assertEqual(r["status"], "verified" if r.get("target") in {"checkout-file","pinned-git-object"} else "remote_not_checked")
 
     def test_development_questions(self):
         results = evaluate(self.db)["modes"]
         self.assertEqual(results["hybrid"]["hitAt5"], results["hybrid"]["positive"])
         self.assertEqual(results["hybrid"]["correctEmpty"], results["hybrid"]["negative"])
         self.assertGreaterEqual(results["hybrid"]["hitAt5"], results["lexical"]["hitAt5"])
+
+    def test_pdf_rule_preserves_device_scope_and_page(self):
+        card = kb.search(self.db,"同一 byte 的 DQ 到 DQS 偏斜上限","am64x-am243x-ddr4",1)["hits"][0]
+        self.assertEqual(card["id"],"ti.ddr4-byte-skew")
+        source = card["citations"][0]
+        self.assertEqual(source["revision"],"SPRACU1A, revised June 2021")
+        self.assertIn("DRS37",source["locator"])
+        self.assertTrue(source["url"].endswith("#page=20"))
+        self.assertFalse(kb.search(self.db,"DDR4 的偏斜","stm32-ddr4")["hits"])
 
     def test_punctuation_and_fts_input(self):
         self.assertEqual(kb.terms("D−"), kb.terms("D-"))

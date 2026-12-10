@@ -1,6 +1,6 @@
 # ChatElectra 本地 PCB 知识库
 
-这个目录收录 27 张工程知识卡。14 份 ChatElectra 冻结源码或实机记录与一份乐鑫硬件指南，共提供 38 处带行号的证据。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+这个目录收录 37 张工程知识卡。17 份 ChatElectra 冻结源码或实机记录与 3 份厂商指南，共提供 49 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
 
 ```powershell
 python knowledge/kb.py scopes
@@ -9,10 +9,12 @@ python knowledge/kb.py search "规则间距和实际铜边距各是多少？" --
 python knowledge/kb.py search "差分对跨层时如何安排地回流？" --scope esp32s3-native-usb --limit 1
 python knowledge/kb.py search "顶层地铜本来就少，晶振旁还要留隔离区吗？" --scope esp32s3-crystal --limit 1
 python knowledge/kb.py search "U0TXD 串阻放在哪里？" --scope esp32s3-uart --limit 1
+python knowledge/kb.py search "同一 byte 的 DQ 到 DQS 偏斜上限" --scope am64x-am243x-ddr4 --limit 1
+python knowledge/kb.py search "AVR AREF 去耦典型值" --scope avr-decoupling --limit 1
 python knowledge/kb.py show lceda.net-rules
 ```
 
-默认只查 `lceda-pro`，覆盖工程身份、网络类和单位、直连诊断、布局预览、写入副本、取消/重试、锁线保护、完整 DRC、搜索预算。样板测量和厂商数值须显式指定相应范围。确认端点属于 ESP32-S3 原生 USB 时才选 `esp32s3-native-usb`。CP2102N 等桥接器需要其自身的资料。无证据返回 `no_evidence`；命中也需核对 `requires`。一张包含相似关键词的卡只提供查阅线索。每项 `citations` 含固定 Git 修订、原文、页段或行号、来源链接、抓取日期和完整文档的 SHA-256（UTF-8、统一 LF）。
+默认只查 `lceda-pro`，覆盖工程身份、网络类和单位、直连诊断、布局预览、写入副本、取消/重试、锁线保护、完整 DRC、搜索预算。样板测量和厂商数值须显式指定相应范围。确认端点属于 ESP32-S3 原生 USB 时才选 `esp32s3-native-usb`。CP2102N 等桥接器需要其自身的资料。无证据返回 `no_evidence`；命中也需核对 `requires`。一张包含相似关键词的卡只提供查阅线索。每项 `citations` 含文档修订、原文、章节和页码或行号、来源链接、抓取日期及 SHA-256。文本来源用 UTF-8、统一 LF，PDF 按原始文件字节求散列。
 
 ### 让 Harness 直接查询
 
@@ -53,7 +55,7 @@ python -m unittest discover -s knowledge
 
 增加条目时，在 [证据清单](evidence.json) 登记来源修订、版权归属、定位与少量必要原文；在 [知识卡](cards.json) 说明适用范围、限制和引用 ID。新增设备范围须在 `SCOPES` 注册，并为该范围添加正例及型号不匹配反例。第一条核验命令检查本地固定修订及工作树漂移，列出受影响卡片。第二条命令还会访问清单中固定修订的乐鑫源码，核对全文哈希与每段引文。浅克隆没有历史对象时，以工作树文件与固定哈希核对。
 
-当前的 [开发问题集](queries.json) 含 27 个正例与 6 个无证据问题，每道正例指定一张应召回的卡。相同输入下，BM25 的前 1/前 5 命中为 23/27、26/27；向量路为 24/27、27/27；融合为 23/27、27/27。三路均正确返回 6 个空结果。词形改动来自这些问题中英文 timeout/retrying 的漏检；这组问题用于开发检索器。评测脚本打印该机的内存索引热查询 p95，不含进程启动、首次建库、模型或 EDA 耗时。
+当前的 [开发问题集](queries.json) 含 37 个正例与 8 个无证据问题，每道正例指定一张应召回的卡。相同输入下，BM25 的前 1/前 5 命中为 32/37、36/37；向量路为 33/37、37/37；融合为 32/37、37/37。三路均正确返回 8 个空结果。词形改动来自这些问题中英文 timeout/retrying 的漏检；这组问题用于开发检索器。评测脚本打印该机的内存索引热查询 p95，不含进程启动、首次建库、模型或 EDA 耗时。
 
 另有 6 道在运行前冻结的问答，测模型能否引用实测值、读对厂商型号条件以及在资料缺失时保留未知。一次真实 Codex CLI 0.175.0 会话中，配置模型 `gpt-6.2-astra` 对 5 个范围各查询一次，耗时 43.39 秒。3 道数值题的数值、单位和必要段落链接全部正确。另 3 题关于 UART 串阻阻值、顶层地铜面积阈值、其他收发器的 USB 容差，全部返回 unknown。提示中给出了范围并明确要求使用 MCP，两个晶振问题在同一上下文回答。该实验衡量给定条件下的工具使用，模型自主发现范围和开放式提问的误用率仍需单独评测。运行 `python knowledge/audit_model.py` 可开启一次新的模型评测。[冻结题目与判据](audit-questions-v1.json) · [真实查询及原始答案](audit-result-v1.json)
 
@@ -62,3 +64,7 @@ python -m unittest discover -s knowledge
 ESP32-S3 原生 USB、外置主晶振与 UART0 的七张卡摘引并改写了 Espressif Systems 的《ESP Hardware Design Guidelines》。英文引文保留原文，中文摘要缩小适用对象，并增加工程核查所需字段。上述引用和七张改编卡依 CC BY-SA 4.0 提供。[固定版本原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L392-L405) · [晶振布局原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L82-L135) · [UART 原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L326-L330) · [源项目许可说明](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/README.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 案例 A、四器件 ECO、案例 C 的新记录分别使用 `mcu-2l`、`eco-4l` 和 `blocked-channel` 作用域。例如运行 `python knowledge/kb.py search "垂直过孔能绕过两层闭环吗" --scope blocked-channel --limit 1`。
+
+TI SPRACU1A 与 Microchip AN2519 按文档编号、版次和官方 PDF 字节的 SHA-256 固定；库内仅收录可搜索的简短引文与中文适用条件。使用 `python knowledge/verify_sources.py --fetch` 可重新下载核对。该维护命令使用 Poppler 的 `pdftotext` 验证页内引文；日常离线查询不需要 PDF 解析器。DDR4 的 2 ps 对应指定控制器、同一 byte 的 DQSn 到 DQn 和表 2-7 的计量条件。AVR 的 100 nF 在 AN2519 模拟供电章节表述为典型值。[TI SPRACU1A，表 2-7](https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20) · [Microchip AN2519，第 6 页](https://ww1.microchip.com/downloads/en/Appnotes/00002519A.pdf#page=6)
+
+`eco-4l-bank` 可查 44 件四层板的引脚身份和两轮改位。`555-breather` 可查前置练习的 SPICE 波形与重开结果。`mcu-2l` 的制造交付及进度用时来自对应的独立真实运行。

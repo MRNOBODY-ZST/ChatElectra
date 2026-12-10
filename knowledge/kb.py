@@ -16,6 +16,10 @@ import unicodedata
 DATA_DIR = Path(__file__).resolve().parent
 FORMAT = "chatelectra-kb-3"
 SCOPES = {
+    "avr-decoupling": "Microchip AN2519 的 AVR 电源引脚对、ADC 模拟供电与 AREF 去耦。",
+    "am64x-am243x-ddr4": "TI SPRACU1A 的 AM64x / AM243x DDR4 同一 byte lane 走线审查。",
+    "eco-4l-bank": "44 件、43 网、原理图关联的四层控制接口板，含两种 UART 局部改版。",
+    "555-breather": "ChatElectra Type-C 充电呼吸灯练习，区分仿真、电气假设、工程检查与实测。",
     "esp32s3-crystal": "ESP32-S3 芯片外置主晶振的放置、铺铜和时钟走线。",
     "esp32s3-uart": "ESP32-S3 芯片侧 UART0 发送串阻、接收线及附近地铜。",
     "mcu-2l": "25 器件 ATmega328P-AU 两层测试采集板的冻结输入与实机结果。",
@@ -70,14 +74,22 @@ def materialize(cards, evidence):
     citations = {}
     for key, record in evidence["passages"].items():
         ref = sources[record["source"]]
-        first, last = record["lines"]
-        if not (1 <= first <= last and re.fullmatch("[0-9a-f]{64}", ref["sha256"])
-                and re.fullmatch("[0-9a-f]{40}", ref["revision"])
-                and record["excerpt"].strip() and len(record["excerpt"].splitlines()) == last - first + 1):
+        if not re.fullmatch("[0-9a-f]{64}", ref["sha256"]) or not record["excerpt"].strip():
             raise ValueError(f"Invalid source passage: {key}")
-        locator = f"L{first}-L{last}" if first != last else f"L{first}"
+        if ref.get("format") == "pdf":
+            page = record["page"]
+            if type(page) is not int or page < 1 or not record["section"].strip() or not ref["revision"].strip():
+                raise ValueError(f"Invalid PDF reference: {key}")
+            locator = f"p. {page}, {record['section']}"
+            fragment = f"page={page}"
+        else:
+            first, last = record["lines"]
+            if not (1 <= first <= last and re.fullmatch("[0-9a-f]{40}", ref["revision"])
+                    and len(record["excerpt"].splitlines()) == last - first + 1):
+                raise ValueError(f"Invalid line reference: {key}")
+            locator = fragment = f"L{first}-L{last}" if first != last else f"L{first}"
         citations[key] = {**ref, "source": record["source"], "id": key, "locator": locator,
-                          "url": ref["url"] + "#" + locator, "excerpt": record["excerpt"]}
+                          "url": ref["url"] + "#" + fragment, "excerpt": record["excerpt"]}
     ids = set()
     for card in cards:
         if card["id"] in ids or card["scope"] not in SCOPES or not card["evidence"] or not card["requires"].strip():
