@@ -1,0 +1,53 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+import unittest
+
+from holdout import MANIFEST, digest, inspect_eagle, inspect_kicad, run_matrix
+
+
+class Holdout(unittest.TestCase):
+    def test_mask_exact_eagle_wire(self):
+        segments = ['<wire x1="%d" y1="0" x2="%d" y2="0" width="0.1" layer="1"/>'%(a,b)
+                    for a,b in [(0,1),(1,3),(3,4)]]
+        template = '<eagle><drawing><board><designrules><param name="layerSetup" value="(1*16)"/></designrules><signals><signal name="T">%s</signal></signals></board></drawing></eagle>'
+        raw = (template % "".join(segments)).encode()
+        counts, edge, masked = inspect_eagle(raw, "T")
+        self.assertEqual(counts["targetTrackRecords"], 3)
+        self.assertEqual(edge["index"], 1)
+        self.assertEqual(masked.encode(), raw.replace(segments[1].encode(), b"", 1))
+
+    def test_mask_exact_kicad_edge_preserves_newlines(self):
+        pieces = [f'  (segment (start {a} 0) (end {b} 0) (width 0.2) (layer F.Cu) (net 1))'
+                  for a,b in [(0,1),(1,3),(3,4)]]
+        for newline in ("\r\n","\n"):
+            raw = newline.join(['(kicad_pcb', '  (net 0 "")','  (net 1 T)',*pieces,')']).encode()
+            _, edge, masked = inspect_kicad(raw, "T")
+            self.assertEqual(edge["index"], 1)
+            self.assertEqual(masked.encode(), raw.replace(pieces[1].encode(), b"", 1))
+
+    def test_missing_attempts_are_not_successes(self):
+        report = [{"id":b["id"],"maskedSha256":"mock"} for b in MANIFEST["boards"]]
+        summary = run_matrix([],report)
+        self.assertEqual(sum(s["notRun"] for s in summary),54)
+        base = {"board":report[0]["id"],"maskedSha256":"mock","mode":"R0-native","trial":1,"wallSeconds":120}
+        timedout = {**base, "status":"timeout"}
+        result = run_matrix([timedout], report)[0]
+        self.assertEqual((result["observed"], result["passed"], result["notRun"]), (1,0,17))
+        with self.assertRaises(ValueError):
+            run_matrix([timedout,timedout], report)
+        with self.assertRaises(ValueError):
+            run_matrix([{**timedout,"maskedSha256":"another-hash"}], report)
+        with self.assertRaises(ValueError):
+            run_matrix([{**base,"status":"passed"}],report)
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/"evidence.json"
+            evidence = {**base, "sourceBoardId":"s","copyBoardId":"c","nativeFidelity":True,"reopenedConnected":True,
+                        "noNewDrc":True,"protectedRecords":True}
+            path.write_bytes(json.dumps(evidence).encode())
+            passed = {**base,"status":"passed","evidenceFile":path.name,"evidenceSha256":digest(path.read_bytes()),
+                      "replans":1,"candidates":2}
+            self.assertEqual(run_matrix([passed], report, path.parent)[0]["threeOfThree"], 0)
+            path.write_text("{}")
+            with self.assertRaises(ValueError):
+                run_matrix([passed], report, path.parent)

@@ -1,0 +1,218 @@
+{
+  "protocol": 1,
+  "stage": "original-board-and-mask-verified",
+  "preparedBoards": 6,
+  "independentFamilies": 6,
+  "boards": [
+    {
+      "id": "qwiic-twist",
+      "family": "rotary-encoder",
+      "sourceSha256": "dfed45e9931decad58f1f23342074318c8881930a878545e39d298638c7c0551",
+      "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+      "sourceUrl": "https://github.com/sparkfun/Qwiic_Twist/blob/f9bbde3fad9b549a7cbdb31b192a003f8ffae182/Hardware/Qwiic%20Twist.brd",
+      "license": "CC-BY-SA-4.0",
+      "nativeSourceFormat": "EAGLE",
+      "targetNet": "ENCODER_A",
+      "sourceCounts": {
+        "copperLayers": 2,
+        "nets": 22,
+        "components": 61,
+        "signalTrackRecords": 241,
+        "targetTrackRecords": 8,
+        "targetPadContacts": 3
+      },
+      "layer": "1",
+      "widthMm": 0.1524,
+      "endpointsMm": [
+        [
+          19.304,
+          19.431
+        ],
+        [
+          21.336,
+          19.431
+        ]
+      ],
+      "referenceLengthMm": 2.032
+    },
+    {
+      "id": "mosfet-translator",
+      "family": "bidirectional-level-translator",
+      "sourceSha256": "b1f1860007a36ad4af9e40fb265c877ca4c937b895a24771db955d1c337a6eb1",
+      "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+      "sourceUrl": "https://github.com/sparkfun/Logic_Level_Converter/blob/ce154384212c1d125b75f1a50f894a8895a1d81e/Hardware/Logic_Level_Converter.brd",
+      "license": "CC-BY-SA-3.0",
+      "nativeSourceFormat": "EAGLE",
+      "targetNet": "TX_LV",
+      "sourceCounts": {
+        "copperLayers": 2,
+        "nets": 11,
+        "components": 18,
+        "signalTrackRecords": 66,
+        "targetTrackRecords": 5,
+        "targetPadContacts": 3
+      },
+      "layer": "1",
+      "widthMm": 0.3048,
+      "endpointsMm": [
+        [
+          3.175,
+          3.81
+        ],
+        [
+          3.49,
+          4.125
+        ]
+      ],
+      "referenceLengthMm": 0.4454772721475252
+    },
+    {
+      "id": "bmp280",
+      "family": "pressure-sensor",
+      "sourceSha256": "298fc9dc2b29183778cda4863d27a83792e84cfe282ea07e38645042f2c15427",
+      "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+      "sourceUrl": "https://github.com/adafruit/Adafruit-BMP280-Breakout-PCB/blob/1ba329baf692f9e681e0deb891c98ce6579a5c26/Adafruit%20BMP280%20STEMMA%20QT.brd",
+      "license": "CC-BY-SA-3.0",
+      "nativeSourceFormat": "EAGLE",
+      "targetNet": "CS",
+      "sourceCounts": {
+        "copperLayers": 2,
+        "nets": 11,
+        "components": 24,
+        "signalTrackRecords": 158,
+        "targetTrackRecords": 7,
+        "targetPadContacts": 2
+      },
+      "layer": "16",
+      "widthMm": 0.254,
+      "endpointsMm": [
+        [
+          22.86,
+          5.715
+        ],
+        [
+          22.86,
+          11.811
+        ]
+      ],
+      "referenceLengthMm": 6.096
+    },
+    {
+      "id": "si5351",
+      "family": "clock-generator",
+      "sourceSha256": "c624d6518c8b3818b3aa2e5ef5e106ff63ac8e2b2d7a13e3a0c6091a2edbda2f",
+      "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+      "sourceUrl": "https://github.com/adafruit/Adafruit-Si5351A-Clock-Generator-Breakout-PCB/blob/14a50ca2041bbcccc6a2b1378cb72424603f5d20/Adafruit%20Si5351A.brd",
+      "license": "CC-BY-SA-3.0",
+      "nativeSourceFormat": "EAGLE",
+      "targetNet": "SDA_5V",
+      "sourceCounts": {
+        "copperLayers": 2,
+        "nets": 12,
+        "components": 23,
+        "signalTrackRecords": 102,
+        "targetTrackRecords": 5,
+        "targetPadContacts": 3
+      },
+      "layer": "1",
+      "widthMm": 0.3048,
+      "endpointsMm": [
+        [
+          23.556,
+          8.382
+        ],
+        [
+          23.622,
+          8.316
+        ]
+      ],
+      "referenceLengthMm": 0.09333809511662279
+    },
+    {
+      "id": "tinyfpga-bx",
+      "family": "ice40-programmable-logic",
+      "sourceSha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+      "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+      "sourceUrl": "https://github.com/tinyfpga/TinyFPGA-BX/blob/27c97a36958cb65ee7529a5410650d07b9a1a3d2/board/TinyFPGA-BX.kicad_pcb",
+      "license": "CERN-OHL-1.2",
+      "nativeSourceFormat": "KiCad",
+      "targetNet": "LED",
+      "sourceCounts": {
+        "copperLayers": 4,
+        "nets": 70,
+        "components": 45,
+        "signalTrackRecords": 822,
+        "targetTrackRecords": 14
+      },
+      "layer": "F.Cu",
+      "widthMm": 0.1,
+      "endpointsMm": [
+        [
+          150.178366,
+          106.550251
+        ],
+        [
+          150.178366,
+          109.326283
+        ]
+      ],
+      "referenceLengthMm": 2.7760320000000007
+    },
+    {
+      "id": "esp32-poe",
+      "family": "ethernet-poe",
+      "sourceSha256": "d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6",
+      "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+      "sourceUrl": "https://github.com/OLIMEX/ESP32-POE/blob/deb38a377d50eadb04ddc7118a17a5ae58b1ee53/HARDWARE/ESP32-PoE-hardware-revision-D/ESP32-PoE_Rev_D.kicad_pcb",
+      "license": "Apache-2.0",
+      "nativeSourceFormat": "KiCad",
+      "targetNet": "/ESP_EN",
+      "sourceCounts": {
+        "copperLayers": 2,
+        "nets": 127,
+        "components": 128,
+        "signalTrackRecords": 2882,
+        "targetTrackRecords": 29
+      },
+      "layer": "B.Cu",
+      "widthMm": 0.1524,
+      "endpointsMm": [
+        [
+          92.557601,
+          122.224801
+        ],
+        [
+          92.557601,
+          128.803399
+        ]
+      ],
+      "referenceLengthMm": 6.578598000000014
+    }
+  ],
+  "nativeMatrix": [
+    {
+      "mode": "R0-native",
+      "planned": 18,
+      "observed": 0,
+      "passed": 0,
+      "threeOfThree": 0,
+      "notRun": 18
+    },
+    {
+      "mode": "R1-deterministic",
+      "planned": 18,
+      "observed": 0,
+      "passed": 0,
+      "threeOfThree": 0,
+      "notRun": 18
+    },
+    {
+      "mode": "R2-harness",
+      "planned": 18,
+      "observed": 0,
+      "passed": 0,
+      "threeOfThree": 0,
+      "notRun": 18
+    }
+  ]
+}
