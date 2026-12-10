@@ -72,7 +72,7 @@ def call_action(name, args):
             raise ValueError("unexpected layer or search budget")
         command=["node",str(CLI/("plan-selected-net.mjs" if len(nets)==1 else "multi-net.mjs")),
                  "--session",args["session"],"--board",args["boardId"],"--layer",str(args["layer"]),
-                 "--bounds",",".join(str(args["bounds"][k]) for k in ("left","bottom","right","top"))]
+                 "--bounds="+",".join(str(v) for v in (left,bottom,right,top))]
         for net in nets:
             command.extend(["--net",net])
         for field,flag in (("gridMil","--grid-mil"),("maxStates","--max-states")):
