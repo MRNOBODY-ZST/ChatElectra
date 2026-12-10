@@ -1,0 +1,38 @@
+[
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "timeout",
+    "wallSeconds": 49.992,
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "evidenceFile": "tinyfpga-bx-R0-native-1.json",
+    "evidenceSha256": "cf095213f2ec10cec31e864367c7fb5f45acbb457f999deb3b7b2de4222c37f8",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "timeout",
+    "wallSeconds": 49.349,
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "evidenceFile": "tinyfpga-bx-R0-native-2.json",
+    "evidenceSha256": "9313fae0cc1af393e3a3c02707d43800e92a73ba542eb24e72cab53faf9ce0d6",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "timeout",
+    "wallSeconds": 48.99,
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "evidenceFile": "tinyfpga-bx-R0-native-3.json",
+    "evidenceSha256": "56263170a1cae6f3f5519db34c726d219298a629727f4e37522e67d78c1267fb",
+    "candidates": 1,
+    "replans": 0
+  }
+]

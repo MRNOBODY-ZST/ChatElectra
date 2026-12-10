@@ -1,0 +1,33 @@
+{
+  "mode": "R0-native",
+  "reason": "native-attempt-error",
+  "error": "REQUEST_TIMEOUT: invoke timed out after 44750ms (budget 45000ms; gave up waiting; the code may still be running in the render, and its result will be discarded)",
+  "wallSeconds": 49.174,
+  "board": "bmp280",
+  "trial": 1,
+  "runnerRevision": "31527b6bda0c62c8c4206d402279a6b2516602c4",
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "timeout"
+}

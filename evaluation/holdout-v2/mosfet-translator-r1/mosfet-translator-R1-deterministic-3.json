@@ -1,0 +1,33 @@
+{
+  "mode": "R1-deterministic",
+  "reason": "native-attempt-error",
+  "error": "REQUEST_TIMEOUT: invoke timed out after 44750ms (budget 45000ms; gave up waiting; the code may still be running in the render, and its result will be discarded)",
+  "wallSeconds": 48.731,
+  "board": "mosfet-translator",
+  "trial": 3,
+  "runnerRevision": "5269daf2dbbfc44cbb923d5656f0bab736a95989",
+  "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "timeout"
+}

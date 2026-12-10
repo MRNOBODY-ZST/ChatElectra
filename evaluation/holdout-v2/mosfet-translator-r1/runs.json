@@ -1,0 +1,38 @@
+[
+  {
+    "board": "mosfet-translator",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "timeout",
+    "wallSeconds": 48.231,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R1-deterministic-1.json",
+    "evidenceSha256": "1125fbece428d7cc737817b86519f3067c17c61f42b9aa3755cb014dd73ade99",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "mosfet-translator",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "timeout",
+    "wallSeconds": 48.713,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R1-deterministic-2.json",
+    "evidenceSha256": "c4c94626eceb80d5539b4decdd06d14bc12d1ae90257d56813990c95688994ea",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "mosfet-translator",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "timeout",
+    "wallSeconds": 48.731,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R1-deterministic-3.json",
+    "evidenceSha256": "ad4e0df2e7a1773e175c7568db23aa34498b8ae2c7a2b56523ef6954c570a803",
+    "candidates": 1,
+    "replans": 0
+  }
+]

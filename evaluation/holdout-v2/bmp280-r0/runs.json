@@ -1,0 +1,38 @@
+[
+  {
+    "board": "bmp280",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "timeout",
+    "wallSeconds": 49.174,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R0-native-1.json",
+    "evidenceSha256": "8dae068b25bb257e30be8c24da17209fdb494002c9d91ebc040a631848cf1bbd",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "timeout",
+    "wallSeconds": 122.069,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R0-native-2.json",
+    "evidenceSha256": "0bea5143dd905f73b91d12f06ff620b82ecba1e10686099db468713c74a95a4e",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "timeout",
+    "wallSeconds": 122.316,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R0-native-3.json",
+    "evidenceSha256": "70535950ab3d36a0308aec7318c4a75deaebaad0dfebf1d8b7d0224e0cdc1f40",
+    "candidates": 1,
+    "replans": 0
+  }
+]

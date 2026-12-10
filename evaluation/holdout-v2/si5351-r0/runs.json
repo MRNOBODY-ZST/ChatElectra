@@ -1,0 +1,26 @@
+[
+  {
+    "board": "si5351",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "timeout",
+    "wallSeconds": 48.487,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R0-native-1.json",
+    "evidenceSha256": "97639247b50a0960106061a0b434488b4f07ba8d5c7659f3268958385686d2af",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "timeout",
+    "wallSeconds": 48.699,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R0-native-2.json",
+    "evidenceSha256": "bf76065b162f3b492d9850a4efd2cd948cd23129aa55af4e107939ceaf1e6cc2",
+    "candidates": 1,
+    "replans": 0
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "board": "mosfet-translator",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "failed",
+    "wallSeconds": 46.23,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R0-native-1.json",
+    "evidenceSha256": "dbca3b4d5b43071913820ddf7174e9b3f02d4ae0966002e88ed4d6a2704e69ef",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "mosfet-translator",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "timeout",
+    "wallSeconds": 48.098,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R0-native-2.json",
+    "evidenceSha256": "66c52bc934f0f1847a2b2dfc4ab38d0c33b88c2960766fd19099062a2b466ea1",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "mosfet-translator",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "timeout",
+    "wallSeconds": 48.842,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R0-native-3.json",
+    "evidenceSha256": "3d5afa4764282692a5b09f46ecb2ea24e8ecb3775cbbc4cf7159ddbe7f89d8b5",
+    "candidates": 1,
+    "replans": 0
+  }
+]

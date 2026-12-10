@@ -1,0 +1,26 @@
+[
+  {
+    "board": "mosfet-translator",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "timeout",
+    "wallSeconds": 48.682,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R2-harness-1.json",
+    "evidenceSha256": "ee9603dc678e73612a6f8373f4761ce1e3c19f554268cabafe32f375ee6deea5",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "mosfet-translator",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "timeout",
+    "wallSeconds": 48.794,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R2-harness-2.json",
+    "evidenceSha256": "623f647de72cd422ff576e1dba19d81e1cf27345214da1527a050cf3bfd5b651",
+    "candidates": 1,
+    "replans": 0
+  }
+]

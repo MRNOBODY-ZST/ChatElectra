@@ -1,0 +1,359 @@
+{
+  "mode": "R0-native",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3937
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.8001
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.4826
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 0.889
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "highpower",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.4826
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 0.889
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "lowpower",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0.4826,
+          "value": 1.016
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.2032
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.254
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.2032,
+        "maxMm": 0.508,
+        "minWidthMm": 0.2032,
+        "minDrillMm": 0.3937,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.254,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.254
+            ]
+          },
+          "highpower": {
+            "classWidthMm": 0.3048,
+            "classDrillMm": 0.4826,
+            "nominalCandidateMm": 0.4064,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          },
+          "lowpower": {
+            "classWidthMm": 0.3048,
+            "classDrillMm": 0.4826,
+            "nominalCandidateMm": 0.3048,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "8mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "8mil",
+          "msDrill": "15.5mil"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 20,
+  "job": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "CS"
+    ],
+    "options": {
+      "layers": [
+        2
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "running",
+    "saved": false,
+    "verified": false,
+    "copyId": "ee7952dc41e49cca",
+    "jobId": "autoroute-1",
+    "progress": 10
+  },
+  "cancellation": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "CS"
+    ],
+    "options": {
+      "layers": [
+        2
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "canceled",
+    "saved": false,
+    "verified": false,
+    "copyId": "ee7952dc41e49cca",
+    "jobId": "autoroute-1",
+    "progress": 10,
+    "cancellation": "requested"
+  },
+  "copyObservation": {
+    "activeCopy": true,
+    "ratlines": 1,
+    "hasMoreRatlines": false,
+    "padCount": 2,
+    "lineCount": 6,
+    "ratlineStatus": "active",
+    "viaRules": {
+      "highpower": {
+        "editName": "highpower",
+        "unit": "mm",
+        "isSetDefault": false,
+        "form": {
+          "viaOuterdiameterMin": 0.889,
+          "viaOuterdiameterMax": 2.00000108,
+          "viaOuterdiameterDefault": 1.016,
+          "viaInnerdiameterMin": 0.4826,
+          "viaInnerdiameterMax": 9.999979999999999,
+          "viaInnerdiameterDefault": 0.6095999999999999
+        }
+      },
+      "lowpower": {
+        "editName": "lowpower",
+        "unit": "mm",
+        "isSetDefault": false,
+        "form": {
+          "viaOuterdiameterMin": 0.889,
+          "viaOuterdiameterMax": 2.00000108,
+          "viaOuterdiameterDefault": 1.016,
+          "viaInnerdiameterMin": 0.4826,
+          "viaInnerdiameterMax": 9.999979999999999,
+          "viaInnerdiameterDefault": 0.6095999999999999
+        }
+      },
+      "viaSize": {
+        "editName": "viaSize",
+        "unit": "mm",
+        "isSetDefault": true,
+        "form": {
+          "viaOuterdiameterMin": 0.8000999999999999,
+          "viaOuterdiameterMax": 2.00000108,
+          "viaOuterdiameterDefault": 1.016,
+          "viaInnerdiameterMin": 0.3937,
+          "viaInnerdiameterMax": 9.999979999999999,
+          "viaInnerdiameterDefault": 0.6095999999999999
+        }
+      }
+    },
+    "engineMessages": [
+      {
+        "message": "[2026-12-11 03:45:37] [info]: PCB Score: 814.612855",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 03:45:39] [info]: PCB Score: 814.612855",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 03:45:41] [info]: PCB Score: 814.612855",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 03:45:44] [info]: PCB Score: 814.612855",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 03:45:44] [info]: Window best score: 814.612855; converged: yes",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 03:45:44] [info]: Signal width stage downgraded to 2 at pass 8",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 03:45:46] [info]: PCB Score: 814.612855",
+        "level": "info"
+      },
+      {
+        "message": "[2026-12-11 03:45:48] [info]: PCB Score: 814.612855",
+        "level": "info"
+      }
+    ],
+    "engineProgress": {
+      "progress": 0.09830403645833333,
+      "routabitity": 0.3333333432674408
+    },
+    "newEditorMessages": [
+      {
+        "type": "warn",
+        "message": "字体 [\"0805-NO\",\"Arial\",1.6,1,0,0,0,0]、[\"?\",\"Arial\",3.2,1,0,0,0,0]、[\"SOT23-5\",\"Arial\",1.6,1,0,0,0,0]、[\"0603-NO\",\"Arial\",1.6,1,0,0,0,0]、[\"RESPACK_4X0603\",\"Arial\",3.2,1,0,0,0,0]、[\"SOT363\",\"Arial\",1.6,1,0,0,0,0]、[\"\",\"Arial\",5,1,0,0,0,0]、[\"?\",\"Arial\",4,1,0,0,0,0]、[\"CHIPLED_0603_NOOUTLINE\",\"Arial\",1.6,1,0,0,0,0]、[\"SOD-323\",\"Arial\",1.6,1,0,0,0,0]、[\"SOLDERJ"
+      }
+    ]
+  },
+  "wallSeconds": 122.069,
+  "board": "bmp280",
+  "trial": 2,
+  "runnerRevision": "31527b6bda0c62c8c4206d402279a6b2516602c4",
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "timeout"
+}
