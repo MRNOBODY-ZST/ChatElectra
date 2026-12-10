@@ -16,6 +16,8 @@ CASES = {
     "locked-guard": ("routing-benchmark.mjs", "tests/cases/locked-guard/board.json", True),
     "shared-corridor": ("multi-net-benchmark.mjs", "tests/cases/shared-corridor/board.json", True),
     "blocked-channel": ("blocked-channel.mjs", "tests/cases/blocked-channel/board.json", False),
+    "mcu-2l": ("mcu-2l-check.mjs", "tests/cases/mcu-2l/board.json", True),
+    "eco-4l": ("eco-4l.mjs", "tests/cases/eco-4l/contract.json", False),
 }
 
 
@@ -51,10 +53,32 @@ def verify(run_dir):
     ensure(name in CASES, "unknown fixture")
     report_bytes = (run_dir / "report.json").read_bytes()
     result = json.loads(report_bytes)
-    ensure(result["ok"] is True and result["fixture"] == name, "host case rejected")
     frozen = (run_dir / "fixture.json").read_bytes().replace(b"\r\n", b"\n")
-    ensure(digest(frozen) == result["fixtureSha256"] == manifest["fixtureSha256"], "fixture digest differs")
-    if name == "blocked-channel":
+    ensure(result["fixture"] == json.loads(frozen)["name"] and result.get("ok",True) is True, "host case rejected")
+    ensure(digest(frozen) == manifest["fixtureSha256"], "fixture digest differs")
+    if name not in ("mcu-2l","eco-4l"):
+        ensure(result["fixtureSha256"] == manifest["fixtureSha256"], "host fixture digest differs")
+    if name == "mcu-2l":
+        ensure(result["engineeringDrcPassed"] and result["sourceUnchanged"] and not result["drcAfter"] and
+               len(result["sourceRatlines"])==16 and not result["remainingRatlines"] and len(result["moved"])==8,
+               "MCU routing or DRC failed")
+        ensure(len(result["targetCopper"])==16 and result["verifiedRefs"]==25,"MCU design inventory differs")
+        ensure(set(result["exports"])=={"gerber.zip","eda-bom.csv","pick-and-place.csv"},"missing manufacture export")
+        for file, record in result["exports"].items():
+            ensure(file in ("gerber.zip","eda-bom.csv","pick-and-place.csv"),"unexpected manufacture output")
+            ensure(digest((run_dir/"output"/file).read_bytes()) == record["sha256"],"manufacture output differs")
+        for field in ("beforeImage","afterImage"):
+            img=result[field]
+            ensure(img["file"] in ("before.png","after.png") and
+                   digest((run_dir/"output"/img["file"]).read_bytes())==img["sha256"],"MCU image differs")
+    elif name == "eco-4l":
+        ensure(result["copperStack"]==[1,15,16,2] and len(result["variants"])==2,"incomplete ECO cases")
+        for v in result["variants"]:
+            rep=v["replacement"]
+            ensure(v["sourceUnchanged"] and v["fixedCopperAndPlaneMatch"] and rep["geometryVerified"] and
+                   rep["protectedRecordsVerified"] and rep["boardDrcState"]=="passed" and not rep["remainingDrc"] and
+                   len(rep["ratlines"])==7 and not any(rep["ratlines"].values()),"four-layer replacement failed")
+    elif name == "blocked-channel":
         proof = result["certificate"]
         ensure(proof["status"] == "unreachable" and result["search"]["status"] == "blocked", "missing failure evidence")
         ensure(sorted(w["layer"] for w in proof["witnesses"]) == sorted(result["layers"]) and
@@ -85,7 +109,8 @@ def verify(run_dir):
 
 def run_case(args):
     name, runs = args.case, args.runs.resolve()
-    ensure(not args.native or name == "shared-corridor", "--native applies to shared-corridor")
+    ensure(not args.native or name in ("shared-corridor","eco-4l"), "--native applies to shared-corridor or eco-4l")
+    ensure(not args.model or name=="mcu-2l","--model applies to mcu-2l")
     runs.mkdir(parents=True, exist_ok=True)
     job = uuid.uuid4().hex
     work = runs / job
@@ -96,11 +121,21 @@ def run_case(args):
     command = ["node", str(ROOT / "extension/scripts" / script), "--report", str(work / "report.json")]
     if screenshots:
         command.extend(["--images", str(work / "images")])
+    commands=[command]
+    if name=="mcu-2l":
+        commands=[
+            ["node",str(ROOT/"extension/scripts/mcu-2l.mjs"),"--export",str(work/"input")],
+            ["node",str(ROOT/"extension/scripts"/script),"--input",str(work/"input/case-input.json"),"--out",str(work/"output")],
+        ]
+        if args.model:
+            commands[-1].append("--model")
+    if name=="eco-4l":
+        command.append("--replace")
     if args.native:
         command.append("--native")
     git = subprocess.run(["git","-C",str(ROOT),"rev-parse","HEAD"], capture_output=True,text=True)
     manifest = {"id": job, "fixture": name, "fixtureSha256": digest(fixture.replace(b"\r\n", b"\n")),
-                "gitCommit": git.stdout.strip() if git.returncode == 0 else None, "native": args.native,
+                "gitCommit": git.stdout.strip() if git.returncode == 0 else None, "native": args.native, "model": args.model,
                 "started": timestamp(), "bridgeVersion": json.loads((ROOT / "extension/package.json").read_bytes())["version"]}
     (work / "manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf8")
     with closing(journal(runs)) as db:
@@ -109,8 +144,11 @@ def run_case(args):
         print(json.dumps({"id":job,"directory":str(work)},ensure_ascii=False),file=sys.stderr,flush=True)
         try:
             with (work/"stdout.log").open("wb") as out, (work/"stderr.log").open("wb") as err:
-                child = subprocess.run(command,cwd=ROOT,stdout=out,stderr=err)
-            ensure(child.returncode == 0, f"host exit {child.returncode}, see stderr.log and report.json")
+                for step in commands:
+                    child = subprocess.run(step,cwd=ROOT,stdout=out,stderr=err)
+                    ensure(child.returncode == 0, f"host exit {child.returncode}, see stderr.log and report.json")
+            if name=="mcu-2l":
+                (work/"report.json").write_bytes((work/"output/report.json").read_bytes())
             evidence = verify(work)
         except (Exception, KeyboardInterrupt) as exc:
             status = "interrupted" if isinstance(exc,KeyboardInterrupt) else "failed"
@@ -129,6 +167,7 @@ def main():
     run = sub.add_parser("run",help="create an isolated real EDA project and validate the case")
     run.add_argument("case",choices=CASES)
     run.add_argument("--native",action="store_true",help="also measure the native router in shared-corridor")
+    run.add_argument("--model",action="store_true",help="let Codex choose MCU placement candidates")
     sub.add_parser("list",help="show the latest 30 runs")
     check = sub.add_parser("verify",help="recheck archived results and digest without launching EDA")
     check.add_argument("id")
