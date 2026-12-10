@@ -64,3 +64,5 @@ python evaluation/run_native.py --board qwiic-twist --mode R0-native --mode R1-d
 修复 Workbench 负坐标参数转发后，MOSFET 的独立 R2 复验一次到达真实规划器。模型收到 `unsupported-board-outline` 并返回空副本 ID。该次单列用于验证修复，首轮指标沿用原来的 54 个槽位。[修复后单次模型回执](negative-window-regression/mosfet-translator-R2-harness-1.json)
 
 原生轮询改用 120 秒预算后，对 TinyFPGA BX 单独重跑了一次 R0。到期时作业仍回报 `running`，进度为 9。向同一作业发送取消后，宿主回报 `canceled`、`saved: false`，共耗时 120.312 秒。首轮的六个轮询截止记录继续保持其当时的实际状态。[原生取消回执](native-poll-regression/tinyfpga-bx-R0-native-1.json)
+
+要区分导入时已证实的差异、尚未核验的物理量和某次未产生的修复，可按板和槽读取独立离线清单。文档同时说明新系列如何从原始工程资料核对完整语义、掩码恢复、重开连通性、保护对象与完整 DRC。[导入保真与修复复核](FIDELITY.md)
