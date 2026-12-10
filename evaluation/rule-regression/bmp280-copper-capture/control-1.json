@@ -1,0 +1,2468 @@
+{
+  "board": "bmp280",
+  "scope": "isolated research controls outside frozen scoring",
+  "runnerRevision": "17fe473de636d01ad30e8b468b2b4d92a3d9b15c",
+  "arms": {
+    "masked": {
+      "phase": "completed",
+      "sourceDirectorySha256": "60cf7b1ad6cd40a19d91401362f240b911c087dd7089aaeff082782760a3cf18",
+      "control": {
+        "mode": "R&D-manual-fill-control",
+        "bridge": {
+          "source": "packaged-entry",
+          "version": "0.5.1",
+          "host": "4.1.128"
+        },
+        "adapter": {
+          "board": "Board1",
+          "createdEmptySchematic": true,
+          "createdEmptyPage": true,
+          "ruleTranslation": {
+            "status": "translated",
+            "changes": [
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "viaSize",
+                  "form",
+                  "viaInnerdiameterMin"
+                ],
+                "unit": "mm",
+                "previous": 0.5003799999999999,
+                "value": 0.3937
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "viaSize",
+                  "form",
+                  "viaOuterdiameterMin"
+                ],
+                "unit": "mm",
+                "previous": 0,
+                "value": 0.8001
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "viaSize",
+                  "form",
+                  "viaOuterdiameterDefault"
+                ],
+                "unit": "mm",
+                "previous": 0,
+                "value": 1.016
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "highpower",
+                  "form",
+                  "viaInnerdiameterMin"
+                ],
+                "unit": "mm",
+                "previous": 0.5003799999999999,
+                "value": 0.4826
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "highpower",
+                  "form",
+                  "viaOuterdiameterMin"
+                ],
+                "unit": "mm",
+                "previous": 0.4826,
+                "value": 0.889
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "highpower",
+                  "form",
+                  "viaOuterdiameterDefault"
+                ],
+                "unit": "mm",
+                "previous": 0.4826,
+                "value": 1.016
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "lowpower",
+                  "form",
+                  "viaInnerdiameterMin"
+                ],
+                "unit": "mm",
+                "previous": 0.5003799999999999,
+                "value": 0.4826
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "lowpower",
+                  "form",
+                  "viaOuterdiameterMin"
+                ],
+                "unit": "mm",
+                "previous": 0.4826,
+                "value": 0.889
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Via Size",
+                  "lowpower",
+                  "form",
+                  "viaOuterdiameterDefault"
+                ],
+                "unit": "mm",
+                "previous": 0.4826,
+                "value": 1.016
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Track",
+                  "trackWidth",
+                  "form",
+                  "data",
+                  "1",
+                  "minValue"
+                ],
+                "unit": "mm",
+                "previous": 0,
+                "value": 0.2032
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Track",
+                  "trackWidth",
+                  "form",
+                  "data",
+                  "1",
+                  "defaultValue"
+                ],
+                "unit": "mm",
+                "previous": 0,
+                "value": 0.254
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Track",
+                  "trackWidth",
+                  "form",
+                  "data",
+                  "2",
+                  "minValue"
+                ],
+                "unit": "mm",
+                "previous": null,
+                "value": 0.2032
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Track",
+                  "trackWidth",
+                  "form",
+                  "data",
+                  "2",
+                  "defaultValue"
+                ],
+                "unit": "mm",
+                "previous": null,
+                "value": 0.254
+              },
+              {
+                "path": [
+                  "Physics",
+                  "Track",
+                  "trackWidth",
+                  "form",
+                  "data",
+                  "2",
+                  "maxValue"
+                ],
+                "unit": "mm",
+                "previous": null,
+                "value": 2.54
+              }
+            ],
+            "source": {
+              "fraction": 0.25,
+              "minMm": 0.2032,
+              "maxMm": 0.508,
+              "minWidthMm": 0.2032,
+              "outerLayersOnly": true,
+              "targetUsesDefaultClass": true,
+              "minDrillMm": 0.3937,
+              "classes": {
+                "default": {
+                  "classWidthMm": 0,
+                  "classDrillMm": 0,
+                  "nominalCandidateMm": 0.254,
+                  "widthPolicy": "uniform-remaining-target-copper",
+                  "remainingTargetWidthsMm": [
+                    0.254
+                  ]
+                },
+                "highpower": {
+                  "classWidthMm": 0.3048,
+                  "classDrillMm": 0.4826,
+                  "nominalCandidateMm": 0.4064,
+                  "widthPolicy": "most-frequent-class-copper",
+                  "remainingTargetWidthsMm": []
+                },
+                "lowpower": {
+                  "classWidthMm": 0.3048,
+                  "classDrillMm": 0.4826,
+                  "nominalCandidateMm": 0.3048,
+                  "widthPolicy": "most-frequent-class-copper",
+                  "remainingTargetWidthsMm": []
+                }
+              },
+              "sourceParameters": {
+                "rvViaOuter": "0.25",
+                "rlMinViaOuter": "8mil",
+                "rlMaxViaOuter": "20mil",
+                "msWidth": "8mil",
+                "msDrill": "15.5mil"
+              }
+            },
+            "bottomProjection": {
+              "key": "trackWidth",
+              "layer": 2,
+              "row": {
+                "minValue": 0.2032,
+                "defaultValue": 0.254,
+                "maxValue": 2.54
+              },
+              "sourceMinimumMm": 0.2032,
+              "sourceNominalMm": 0.254,
+              "maximumBasis": "existing-native-global-row",
+              "host": "4.1.128",
+              "activeLayers": [
+                1,
+                2
+              ],
+              "target": "CS",
+              "assignment": "direct-net-to-default",
+              "regionCount": 0,
+              "nativeFormStatus": 1
+            },
+            "expectedTrackForms": {
+              "trackWidth": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.2032,
+                    "defaultValue": 0.254,
+                    "maxValue": 2.54
+                  },
+                  "2": {
+                    "minValue": 0.2032,
+                    "defaultValue": 0.254,
+                    "maxValue": 2.54
+                  }
+                }
+              },
+              "highpower": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.3048,
+                    "defaultValue": 0.3048,
+                    "maxValue": 2.54
+                  }
+                }
+              },
+              "lowpower": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.3048,
+                    "defaultValue": 0.3048,
+                    "maxValue": 2.54
+                  }
+                }
+              }
+            },
+            "reopenedTrackForms": {
+              "highpower": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.30479999999999996,
+                    "defaultValue": 0.30479999999999996,
+                    "maxValue": 2.54
+                  }
+                }
+              },
+              "lowpower": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.30479999999999996,
+                    "defaultValue": 0.30479999999999996,
+                    "maxValue": 2.54
+                  }
+                }
+              },
+              "trackWidth": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.2032,
+                    "defaultValue": 0.254,
+                    "maxValue": 2.54
+                  },
+                  "2": {
+                    "minValue": 0.2032,
+                    "defaultValue": 0.254,
+                    "maxValue": 2.54
+                  }
+                }
+              }
+            },
+            "checkedAfterReopen": true
+          }
+        },
+        "sourceBoardId": "52caa9452ee66dee",
+        "beforeRatlines": 1,
+        "beforeDrc": 20,
+        "status": "diagnostic",
+        "arm": "masked",
+        "created": {
+          "id": "067769d497069d4a",
+          "a": {
+            "x": 900,
+            "y": 225
+          },
+          "b": {
+            "x": 900,
+            "y": 465
+          },
+          "anchorIds": [
+            "ie171",
+            "ie169"
+          ],
+          "widthMil": 10
+        },
+        "rebuilt": [
+          {
+            "id": "ie0",
+            "parent": "ie0",
+            "layer": 1,
+            "fills": 24
+          },
+          {
+            "id": "ie1",
+            "parent": "ie1",
+            "layer": 2,
+            "fills": 5
+          }
+        ],
+        "saved": true,
+        "observed": {
+          "before": {
+            "boardId": "52caa9452ee66dee",
+            "allRatlines": 15,
+            "byNet": {
+              "GND": 14,
+              "CS": 1
+            },
+            "pours": [
+              {
+                "id": "ie0",
+                "net": "GND",
+                "layer": 1,
+                "linked": null
+              },
+              {
+                "id": "ie1",
+                "net": "GND",
+                "layer": 2,
+                "linked": null
+              },
+              {
+                "id": "ie302ie12",
+                "net": "",
+                "layer": 2,
+                "linked": null
+              },
+              {
+                "id": "ie302ie13",
+                "net": "",
+                "layer": 2,
+                "linked": null
+              }
+            ],
+            "pouredInventory": [],
+            "ruleSha256": "5fa2188479d2eb7c1abfa23ed26a205c099d968fde18f6706ec970211a2c4876",
+            "fillInventoryCheck": "matched-bidirectional-identity-and-fill-path-multisets",
+            "targetRatlines": 1,
+            "drc": [
+              {
+                "clearance": 1,
+                "kind": "Other Spacing",
+                "layers": [
+                  2
+                ],
+                "minDistance": 0,
+                "objects": [
+                  [
+                    "Device",
+                    "ie265"
+                  ],
+                  [
+                    "TH Pad",
+                    "ie236ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 916.4733191559935,
+                  "y": 539.20002
+                },
+                "rule": "otherClearance"
+              },
+              {
+                "kind": "Netlist Error",
+                "layers": [],
+                "objects": [
+                  [
+                    "Schematic Netlist",
+                    ""
+                  ]
+                ],
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "rule": "Import Changes"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "TH Pad",
+                    "ie308ie5"
+                  ]
+                ],
+                "position": {
+                  "x": 400,
+                  "y": 100
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 115,
+                  "y": 445
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie5"
+                  ]
+                ],
+                "position": {
+                  "x": 355,
+                  "y": 540
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 780,
+                  "y": 240
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 565,
+                  "y": 420
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie8"
+                  ]
+                ],
+                "position": {
+                  "x": 410,
+                  "y": 260
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie200ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 342.40157,
+                  "y": 225
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie205ie10"
+                  ]
+                ],
+                "position": {
+                  "x": 310,
+                  "y": 298.81496000000004
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie210ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 357.40157,
+                  "y": 480
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie215ie10"
+                  ]
+                ],
+                "position": {
+                  "x": 400,
+                  "y": 317.5354299999999
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie240ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 801.0236199999999,
+                  "y": 290.9448800000001
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie245ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 198.97638,
+                  "y": 409.05512
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie273ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 110.47243999999999,
+                  "y": 495.0000000000001
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie313ie14"
+                  ]
+                ],
+                "position": {
+                  "x": 536.41732,
+                  "y": 388.38583000000006
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie313ie20"
+                  ]
+                ],
+                "position": {
+                  "x": 463.58268000000004,
+                  "y": 362.79528000000005
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  2
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie302ie11"
+                  ]
+                ],
+                "position": {
+                  "x": 550.0000000000001,
+                  "y": 215.00000000000003
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  2
+                ],
+                "objects": [
+                  [
+                    "Track",
+                    "ie169"
+                  ]
+                ],
+                "position": {
+                  "x": 860,
+                  "y": 505
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  2
+                ],
+                "objects": [
+                  [
+                    "Track",
+                    "ie171"
+                  ]
+                ],
+                "position": {
+                  "x": 850,
+                  "y": 175
+                },
+                "rule": "Common"
+              }
+            ],
+            "normalizedRecordCount": 780,
+            "normalizedRecordSha256": "510f84f65f819f868c78d5cc0994152396a1848af7a16bb1e81daa32c5d25161"
+          },
+          "afterCsLine": {
+            "boardId": "52caa9452ee66dee",
+            "allRatlines": 14,
+            "byNet": {
+              "GND": 14
+            },
+            "pours": [
+              {
+                "id": "ie0",
+                "net": "GND",
+                "layer": 1,
+                "linked": null
+              },
+              {
+                "id": "ie1",
+                "net": "GND",
+                "layer": 2,
+                "linked": null
+              },
+              {
+                "id": "ie302ie12",
+                "net": "",
+                "layer": 2,
+                "linked": null
+              },
+              {
+                "id": "ie302ie13",
+                "net": "",
+                "layer": 2,
+                "linked": null
+              }
+            ],
+            "pouredInventory": [],
+            "ruleSha256": "5fa2188479d2eb7c1abfa23ed26a205c099d968fde18f6706ec970211a2c4876",
+            "fillInventoryCheck": "matched-bidirectional-identity-and-fill-path-multisets",
+            "targetRatlines": 0,
+            "drc": [
+              {
+                "clearance": 1,
+                "kind": "Other Spacing",
+                "layers": [
+                  2
+                ],
+                "minDistance": 0,
+                "objects": [
+                  [
+                    "Device",
+                    "ie265"
+                  ],
+                  [
+                    "TH Pad",
+                    "ie236ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 916.4733191559935,
+                  "y": 539.20002
+                },
+                "rule": "otherClearance"
+              },
+              {
+                "kind": "Netlist Error",
+                "layers": [],
+                "objects": [
+                  [
+                    "Schematic Netlist",
+                    ""
+                  ]
+                ],
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "rule": "Import Changes"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "TH Pad",
+                    "ie308ie5"
+                  ]
+                ],
+                "position": {
+                  "x": 400,
+                  "y": 100
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 115,
+                  "y": 445
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie5"
+                  ]
+                ],
+                "position": {
+                  "x": 355,
+                  "y": 540
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 780,
+                  "y": 240
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 565,
+                  "y": 420
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie8"
+                  ]
+                ],
+                "position": {
+                  "x": 410,
+                  "y": 260
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie200ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 342.40157,
+                  "y": 225
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie205ie10"
+                  ]
+                ],
+                "position": {
+                  "x": 310,
+                  "y": 298.81496000000004
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie210ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 357.40157,
+                  "y": 480
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie215ie10"
+                  ]
+                ],
+                "position": {
+                  "x": 400,
+                  "y": 317.5354299999999
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie240ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 801.0236199999999,
+                  "y": 290.9448800000001
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie245ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 198.97638,
+                  "y": 409.05512
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie273ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 110.47243999999999,
+                  "y": 495.0000000000001
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie313ie14"
+                  ]
+                ],
+                "position": {
+                  "x": 536.41732,
+                  "y": 388.38583000000006
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie313ie20"
+                  ]
+                ],
+                "position": {
+                  "x": 463.58268000000004,
+                  "y": 362.79528000000005
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  2
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie302ie11"
+                  ]
+                ],
+                "position": {
+                  "x": 550.0000000000001,
+                  "y": 215.00000000000003
+                },
+                "rule": "Common"
+              }
+            ],
+            "normalizedRecordCount": 781,
+            "normalizedRecordSha256": "85eb6426f69c33725909c2dc33d85e5b09412ad14cc49d73cf3267008a4a9224",
+            "outsideTargetLine": {
+              "added": {},
+              "removed": {},
+              "changed": {}
+            },
+            "allowedRecords": [
+              {
+                "id": "067769d497069d4a",
+                "type": "LINE",
+                "data": {
+                  "partitionId": "",
+                  "groupId": 0,
+                  "netName": "CS",
+                  "layerId": 2,
+                  "startX": 900,
+                  "startY": 225,
+                  "endX": 900,
+                  "endY": 465,
+                  "width": 10,
+                  "locked": false,
+                  "zIndex": -1
+                }
+              }
+            ]
+          },
+          "rebuilt": {
+            "boardId": "52caa9452ee66dee",
+            "allRatlines": 0,
+            "byNet": {},
+            "pours": [
+              {
+                "id": "ie0",
+                "net": "GND",
+                "layer": 1,
+                "linked": {
+                  "id": "ie0",
+                  "parent": "ie0",
+                  "layer": 1,
+                  "fills": [
+                    {
+                      "id": "d4c3f0434db72eef",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "b7eb0635c0bf0d98273786da79bffe365ae2cc887062378f4bea77bb36f891a2"
+                    },
+                    {
+                      "id": "9a98857176eff3a8",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "576258dd08899f115eaeebec7b560b20c190da9af9aedc4bab8dc1b88d5bfb68"
+                    },
+                    {
+                      "id": "9061fb453ba87293",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "288e9277beaec59810948f982cf2f178e7310c4f94a07aad1e8474ab672910a8"
+                    },
+                    {
+                      "id": "22993e8e7b193cb3",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "f803749d7f816a679a80bcf872dd1ed558200706dbdd5468b324edb78223d31c"
+                    },
+                    {
+                      "id": "9c00f2cd692f434a",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "48ef52c4b26722845bb4ecc7500469d1e702227a220ea45bbc7ccf8c8014c7e5"
+                    },
+                    {
+                      "id": "a023001d7a395ddb",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "01fb16f5e8b556efa218be9691b9cc10d8d3c8dbc58355bf2e4979a12d7389e1"
+                    },
+                    {
+                      "id": "d4b86d8734e3143a",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "ad6bf90740f55a5bba9cd41b55d1a11ef5e83256e99bcdf52be7716ef9ff12ed"
+                    },
+                    {
+                      "id": "8e3dd0dc13f5fb80",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "d02d4803558c33790a657e6145d387628e4aec1b2b7abc70ccd2eb6b702774db"
+                    },
+                    {
+                      "id": "8e15536e47f43113",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "adebefee0547e9fd5f199444ab0b7263e24f203160a9ffd3a952350389d1a0bb"
+                    },
+                    {
+                      "id": "3007cabb583e6a52",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "f6199d5da70e58912cc3166765439426dcb4a14a80d05c7379d376d65d2e8aee"
+                    },
+                    {
+                      "id": "adcde74bcb5ce2db",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "1348471272451471ab2251e02dea66c3392b1b62689932ae4ee672808d42d7bc"
+                    },
+                    {
+                      "id": "88372b969a09cf1b",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "1dc465ce7f0a915210d8d7ffbab66fe306b34035cf984aa3e804a76474450682"
+                    },
+                    {
+                      "id": "6d3487c2ff180a94",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "a5d4630d5e050986db42844225b3760817b650c6079394fe6941609d9bd42827"
+                    },
+                    {
+                      "id": "8ed4c7a532e8d650",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "041593486d2e307f97c20a6e0b89b396b42243d7c6e5497cd0b24ea8c3a300b1"
+                    },
+                    {
+                      "id": "abc39031d9018702",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "684d540239edfb007a861c39fd5405a585f0a6a439d61f9ac1fed57d2926e341"
+                    },
+                    {
+                      "id": "a1c5e15551673f6a",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "0c0b72b07e48a1e777dcf1a3342d23edba7096944d88a5caa9d32c00cbb71a18"
+                    },
+                    {
+                      "id": "a2d1a84e00da5562",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "7fb28ed310b0f5c42eb8a5c96ed95e3e5a6642a2d568f322e7b05ca54ccb48a6"
+                    },
+                    {
+                      "id": "3715dd6954d16334",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "c3acc94c75fe61ca60551247b6b6b51d746d4289759ded067a95cace70fb37f3"
+                    },
+                    {
+                      "id": "05409265287e2b9a",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "f78b9eecaf4ab9f8766576658bdcf25eaab94ffbf1292eadb332c990c6c50ef5"
+                    },
+                    {
+                      "id": "9abacbec981474ed",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "2f48f694ff95f267d312b44f587d83a57eadbefd7b09b58c4df7a8517dffe60a"
+                    },
+                    {
+                      "id": "9f46cf52ce9a9782",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "56e85fd9044427a81eb864a2cc3582089af2915ac0a6a67b490da2aeb3c99c7b"
+                    },
+                    {
+                      "id": "22f14167e25e3781",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "9bf56b39ad515e581d816fce80b9b2a089267bd2ea6d990ae7cbdf606ee490e0"
+                    },
+                    {
+                      "id": "92ae2968adc27934",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "c16ca5aa0b9d191a077e75c4ae2dbb146c36955e526aecc18078d599476307c5"
+                    },
+                    {
+                      "id": "55473857e2164ad7",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "3604473aa2531a71fa5a89eb895f779fda9fd21485bad41be76d6bafdf244d66"
+                    }
+                  ],
+                  "matchesInventory": true,
+                  "fillMultisetSha256": "12b1688c4b530adb1a38b9b3c98f5ef086b82f545f4e9d31f7e090263922a879",
+                  "geometrySha256": "905c8649947bbf06c6fb5a16204088c6127da5742e69af3a4d9ae3a85f69d9bf"
+                }
+              },
+              {
+                "id": "ie1",
+                "net": "GND",
+                "layer": 2,
+                "linked": {
+                  "id": "ie1",
+                  "parent": "ie1",
+                  "layer": 2,
+                  "fills": [
+                    {
+                      "id": "3bf3d5743440fe0e",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 5,
+                      "pathsSha256": "6407364e9c3df793c8e2a3c32f31e81090dc700c25b3a24f77543f7d3a53837c"
+                    },
+                    {
+                      "id": "0fe0fdefdc6064b0",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "c16ca5aa0b9d191a077e75c4ae2dbb146c36955e526aecc18078d599476307c5"
+                    },
+                    {
+                      "id": "9223983ecab60b1d",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "ba74a3168656f26f82e05187c51a5e2ee42cb89e7363a10e70141fe2f3685eac"
+                    },
+                    {
+                      "id": "86c0977c70973c29",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "1d527e88164039f5e04030355b22cc25a4a82a319e5d1ecceb54225dee88f0c3"
+                    },
+                    {
+                      "id": "25b6c3d06489ab65",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "b1448cc7ee9a7f81a756b12b671dcac016cd18b77bf18db38928ec62a2ebe8d5"
+                    }
+                  ],
+                  "matchesInventory": true,
+                  "fillMultisetSha256": "c20f4fd07190a81583cc8f3f1a82b2e9c1a6cf1609ee41f7886fcbfea657b6d1",
+                  "geometrySha256": "2fc99340e0975e1bd690045dbc6609d6d022300b2bc98f1ec47364050b882324"
+                }
+              },
+              {
+                "id": "ie302ie12",
+                "net": "",
+                "layer": 2,
+                "linked": null
+              },
+              {
+                "id": "ie302ie13",
+                "net": "",
+                "layer": 2,
+                "linked": null
+              }
+            ],
+            "pouredInventory": [
+              {
+                "id": "ie0",
+                "parent": "ie0",
+                "layer": 1,
+                "fills": 24,
+                "fillMultisetSha256": "12b1688c4b530adb1a38b9b3c98f5ef086b82f545f4e9d31f7e090263922a879"
+              },
+              {
+                "id": "ie1",
+                "parent": "ie1",
+                "layer": 2,
+                "fills": 5,
+                "fillMultisetSha256": "c20f4fd07190a81583cc8f3f1a82b2e9c1a6cf1609ee41f7886fcbfea657b6d1"
+              }
+            ],
+            "ruleSha256": "5fa2188479d2eb7c1abfa23ed26a205c099d968fde18f6706ec970211a2c4876",
+            "fillInventoryCheck": "matched-bidirectional-identity-and-fill-path-multisets",
+            "targetRatlines": 0,
+            "drc": [
+              {
+                "clearance": 1,
+                "kind": "Other Spacing",
+                "layers": [
+                  2
+                ],
+                "minDistance": 0,
+                "objects": [
+                  [
+                    "Device",
+                    "ie265"
+                  ],
+                  [
+                    "TH Pad",
+                    "ie236ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 916.4733191559935,
+                  "y": 539.20002
+                },
+                "rule": "otherClearance"
+              },
+              {
+                "kind": "Netlist Error",
+                "layers": [],
+                "objects": [
+                  [
+                    "Schematic Netlist",
+                    ""
+                  ]
+                ],
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "rule": "Import Changes"
+              }
+            ],
+            "normalizedRecordCount": 783,
+            "normalizedRecordSha256": "04564599edf41a318cce031e865cb9ab57d12a90f9a09b4a63d62cfe4709b24d",
+            "outsideTargetLine": {
+              "added": {
+                "POURED": [
+                  "[\"POURED\",\"ie0\"]",
+                  "[\"POURED\",\"ie1\"]"
+                ]
+              },
+              "removed": {},
+              "changed": {}
+            },
+            "allowedRecords": [
+              {
+                "id": "067769d497069d4a",
+                "type": "LINE",
+                "data": {
+                  "partitionId": "",
+                  "groupId": 0,
+                  "netName": "CS",
+                  "layerId": 2,
+                  "startX": 900,
+                  "startY": 225,
+                  "endX": 900,
+                  "endY": 465,
+                  "width": 10,
+                  "locked": false,
+                  "zIndex": -1
+                }
+              }
+            ]
+          },
+          "reopened": {
+            "boardId": "52caa9452ee66dee",
+            "allRatlines": 0,
+            "byNet": {},
+            "pours": [
+              {
+                "id": "ie0",
+                "net": "GND",
+                "layer": 1,
+                "linked": {
+                  "id": "ie0",
+                  "parent": "ie0",
+                  "layer": 1,
+                  "fills": [
+                    {
+                      "id": "d4c3f0434db72eef",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "493d52094f3f12e446d37dad0df4af7ce371f95c1000582f3a039aa14d6ef49f"
+                    },
+                    {
+                      "id": "9a98857176eff3a8",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "00ece9d876aeda93ac1d2cf0e34ed4eb1f1a847b8005c993661af08dae2c1ccd"
+                    },
+                    {
+                      "id": "9061fb453ba87293",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "288e9277beaec59810948f982cf2f178e7310c4f94a07aad1e8474ab672910a8"
+                    },
+                    {
+                      "id": "22993e8e7b193cb3",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "f803749d7f816a679a80bcf872dd1ed558200706dbdd5468b324edb78223d31c"
+                    },
+                    {
+                      "id": "9c00f2cd692f434a",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "46319a65b8bc516f9a14649c64c7f2c2da0ac31581a0447647dfbe7da1f2eb84"
+                    },
+                    {
+                      "id": "a023001d7a395ddb",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "447836277eb9c6bbb076aa46e70e19306cd64d0ef1cc161da48487663acd181e"
+                    },
+                    {
+                      "id": "d4b86d8734e3143a",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 1,
+                      "pathsSha256": "f54e3e212ba6c33474039d00674ccd32384f706d18e9d85dc47afaee2c5f4461"
+                    },
+                    {
+                      "id": "8e3dd0dc13f5fb80",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "d02d4803558c33790a657e6145d387628e4aec1b2b7abc70ccd2eb6b702774db"
+                    },
+                    {
+                      "id": "8e15536e47f43113",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "adebefee0547e9fd5f199444ab0b7263e24f203160a9ffd3a952350389d1a0bb"
+                    },
+                    {
+                      "id": "3007cabb583e6a52",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "f6199d5da70e58912cc3166765439426dcb4a14a80d05c7379d376d65d2e8aee"
+                    },
+                    {
+                      "id": "adcde74bcb5ce2db",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "1348471272451471ab2251e02dea66c3392b1b62689932ae4ee672808d42d7bc"
+                    },
+                    {
+                      "id": "88372b969a09cf1b",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "1dc465ce7f0a915210d8d7ffbab66fe306b34035cf984aa3e804a76474450682"
+                    },
+                    {
+                      "id": "6d3487c2ff180a94",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "a5d4630d5e050986db42844225b3760817b650c6079394fe6941609d9bd42827"
+                    },
+                    {
+                      "id": "8ed4c7a532e8d650",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "041593486d2e307f97c20a6e0b89b396b42243d7c6e5497cd0b24ea8c3a300b1"
+                    },
+                    {
+                      "id": "abc39031d9018702",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "684d540239edfb007a861c39fd5405a585f0a6a439d61f9ac1fed57d2926e341"
+                    },
+                    {
+                      "id": "a1c5e15551673f6a",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "0c0b72b07e48a1e777dcf1a3342d23edba7096944d88a5caa9d32c00cbb71a18"
+                    },
+                    {
+                      "id": "a2d1a84e00da5562",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "7fb28ed310b0f5c42eb8a5c96ed95e3e5a6642a2d568f322e7b05ca54ccb48a6"
+                    },
+                    {
+                      "id": "3715dd6954d16334",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "c3acc94c75fe61ca60551247b6b6b51d746d4289759ded067a95cace70fb37f3"
+                    },
+                    {
+                      "id": "05409265287e2b9a",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "f78b9eecaf4ab9f8766576658bdcf25eaab94ffbf1292eadb332c990c6c50ef5"
+                    },
+                    {
+                      "id": "9abacbec981474ed",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "2f48f694ff95f267d312b44f587d83a57eadbefd7b09b58c4df7a8517dffe60a"
+                    },
+                    {
+                      "id": "9f46cf52ce9a9782",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "56e85fd9044427a81eb864a2cc3582089af2915ac0a6a67b490da2aeb3c99c7b"
+                    },
+                    {
+                      "id": "22f14167e25e3781",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "9bf56b39ad515e581d816fce80b9b2a089267bd2ea6d990ae7cbdf606ee490e0"
+                    },
+                    {
+                      "id": "92ae2968adc27934",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "c16ca5aa0b9d191a077e75c4ae2dbb146c36955e526aecc18078d599476307c5"
+                    },
+                    {
+                      "id": "55473857e2164ad7",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "3604473aa2531a71fa5a89eb895f779fda9fd21485bad41be76d6bafdf244d66"
+                    }
+                  ],
+                  "matchesInventory": true,
+                  "fillMultisetSha256": "f0649df635e08e6ccdcbe5c0cd45662ac166d9bc9e7ae9664fc9410cb37a61d5",
+                  "geometrySha256": "ac3ef8c781c3f7fd74770a6ab81fa3880a854462db084d5419ea53e8d0250ce6"
+                }
+              },
+              {
+                "id": "ie1",
+                "net": "GND",
+                "layer": 2,
+                "linked": {
+                  "id": "ie1",
+                  "parent": "ie1",
+                  "layer": 2,
+                  "fills": [
+                    {
+                      "id": "3bf3d5743440fe0e",
+                      "fill": true,
+                      "width": 0,
+                      "pathCount": 5,
+                      "pathsSha256": "e41c4512ba86a6d390024f16de73a745af3cd7f8eb3f0bafce54d101232b5816"
+                    },
+                    {
+                      "id": "0fe0fdefdc6064b0",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "c16ca5aa0b9d191a077e75c4ae2dbb146c36955e526aecc18078d599476307c5"
+                    },
+                    {
+                      "id": "9223983ecab60b1d",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "ba74a3168656f26f82e05187c51a5e2ee42cb89e7363a10e70141fe2f3685eac"
+                    },
+                    {
+                      "id": "86c0977c70973c29",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "1d527e88164039f5e04030355b22cc25a4a82a319e5d1ecceb54225dee88f0c3"
+                    },
+                    {
+                      "id": "25b6c3d06489ab65",
+                      "fill": false,
+                      "width": 1,
+                      "pathCount": 1,
+                      "pathsSha256": "b1448cc7ee9a7f81a756b12b671dcac016cd18b77bf18db38928ec62a2ebe8d5"
+                    }
+                  ],
+                  "matchesInventory": true,
+                  "fillMultisetSha256": "9db9dd5cd0bcec69117b2f4b0373f6344fee1dc42b80e8b37ffe75424aeb23a2",
+                  "geometrySha256": "92d4b89b1d454251be3d63308e99dfcdb63cc45f41fdecca9b563f82c80a4716"
+                }
+              },
+              {
+                "id": "ie302ie12",
+                "net": "",
+                "layer": 2,
+                "linked": null
+              },
+              {
+                "id": "ie302ie13",
+                "net": "",
+                "layer": 2,
+                "linked": null
+              }
+            ],
+            "pouredInventory": [
+              {
+                "id": "ie0",
+                "parent": "ie0",
+                "layer": 1,
+                "fills": 24,
+                "fillMultisetSha256": "f0649df635e08e6ccdcbe5c0cd45662ac166d9bc9e7ae9664fc9410cb37a61d5"
+              },
+              {
+                "id": "ie1",
+                "parent": "ie1",
+                "layer": 2,
+                "fills": 5,
+                "fillMultisetSha256": "9db9dd5cd0bcec69117b2f4b0373f6344fee1dc42b80e8b37ffe75424aeb23a2"
+              }
+            ],
+            "ruleSha256": "5fa2188479d2eb7c1abfa23ed26a205c099d968fde18f6706ec970211a2c4876",
+            "fillInventoryCheck": "matched-bidirectional-identity-and-fill-path-multisets",
+            "targetRatlines": 0,
+            "drc": [
+              {
+                "clearance": 1,
+                "kind": "Other Spacing",
+                "layers": [
+                  2
+                ],
+                "minDistance": 0,
+                "objects": [
+                  [
+                    "Device",
+                    "ie265"
+                  ],
+                  [
+                    "TH Pad",
+                    "ie236ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 916.4733191559935,
+                  "y": 539.20002
+                },
+                "rule": "otherClearance"
+              },
+              {
+                "kind": "Netlist Error",
+                "layers": [],
+                "objects": [
+                  [
+                    "Schematic Netlist",
+                    ""
+                  ]
+                ],
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "rule": "Import Changes"
+              }
+            ],
+            "normalizedRecordCount": 783,
+            "normalizedRecordSha256": "63dcae0f4f35aa331fc43f7f3d3a9aab9d7b76ad259848378fddef03c230c1d4",
+            "outsideTargetLine": {
+              "added": {
+                "POURED": [
+                  "[\"POURED\",\"ie0\"]",
+                  "[\"POURED\",\"ie1\"]"
+                ]
+              },
+              "removed": {},
+              "changed": {}
+            },
+            "allowedRecords": [
+              {
+                "id": "067769d497069d4a",
+                "type": "LINE",
+                "data": {
+                  "partitionId": "",
+                  "groupId": 0,
+                  "netName": "CS",
+                  "layerId": 2,
+                  "startX": 900,
+                  "startY": 225,
+                  "endX": 900,
+                  "endY": 465,
+                  "width": 10,
+                  "locked": false,
+                  "zIndex": -1
+                }
+              }
+            ],
+            "introducedDrc": [],
+            "resolvedDrc": [
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "TH Pad",
+                    "ie308ie5"
+                  ]
+                ],
+                "position": {
+                  "x": 400,
+                  "y": 100
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 115,
+                  "y": 445
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie5"
+                  ]
+                ],
+                "position": {
+                  "x": 355,
+                  "y": 540
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 780,
+                  "y": 240
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 565,
+                  "y": 420
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  12
+                ],
+                "objects": [
+                  [
+                    "Via",
+                    "ie8"
+                  ]
+                ],
+                "position": {
+                  "x": 410,
+                  "y": 260
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie200ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 342.40157,
+                  "y": 225
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie205ie10"
+                  ]
+                ],
+                "position": {
+                  "x": 310,
+                  "y": 298.81496000000004
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie210ie6"
+                  ]
+                ],
+                "position": {
+                  "x": 357.40157,
+                  "y": 480
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie215ie10"
+                  ]
+                ],
+                "position": {
+                  "x": 400,
+                  "y": 317.5354299999999
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie240ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 801.0236199999999,
+                  "y": 290.9448800000001
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie245ie4"
+                  ]
+                ],
+                "position": {
+                  "x": 198.97638,
+                  "y": 409.05512
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie273ie7"
+                  ]
+                ],
+                "position": {
+                  "x": 110.47243999999999,
+                  "y": 495.0000000000001
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie313ie14"
+                  ]
+                ],
+                "position": {
+                  "x": 536.41732,
+                  "y": 388.38583000000006
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  1
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie313ie20"
+                  ]
+                ],
+                "position": {
+                  "x": 463.58268000000004,
+                  "y": 362.79528000000005
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  2
+                ],
+                "objects": [
+                  [
+                    "SMD Pad",
+                    "ie302ie11"
+                  ]
+                ],
+                "position": {
+                  "x": 550.0000000000001,
+                  "y": 215.00000000000003
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  2
+                ],
+                "objects": [
+                  [
+                    "Track",
+                    "ie169"
+                  ]
+                ],
+                "position": {
+                  "x": 860,
+                  "y": 505
+                },
+                "rule": "Common"
+              },
+              {
+                "kind": "No Connection",
+                "layers": [
+                  2
+                ],
+                "objects": [
+                  [
+                    "Track",
+                    "ie171"
+                  ]
+                ],
+                "position": {
+                  "x": 850,
+                  "y": 175
+                },
+                "rule": "Common"
+              }
+            ]
+          }
+        },
+        "wallSeconds": 33.506
+      },
+      "fresh": {
+        "boardId": "52caa9452ee66dee",
+        "allRatlines": 0,
+        "byNet": {},
+        "pours": [
+          {
+            "id": "ie0",
+            "net": "GND",
+            "layer": 1,
+            "linked": {
+              "id": "ie0",
+              "parent": "ie0",
+              "layer": 1,
+              "fills": [
+                {
+                  "id": "d4c3f0434db72eef",
+                  "fill": true,
+                  "width": 0,
+                  "pathCount": 1,
+                  "pathsSha256": "493d52094f3f12e446d37dad0df4af7ce371f95c1000582f3a039aa14d6ef49f"
+                },
+                {
+                  "id": "9a98857176eff3a8",
+                  "fill": true,
+                  "width": 0,
+                  "pathCount": 1,
+                  "pathsSha256": "00ece9d876aeda93ac1d2cf0e34ed4eb1f1a847b8005c993661af08dae2c1ccd"
+                },
+                {
+                  "id": "9061fb453ba87293",
+                  "fill": true,
+                  "width": 0,
+                  "pathCount": 1,
+                  "pathsSha256": "288e9277beaec59810948f982cf2f178e7310c4f94a07aad1e8474ab672910a8"
+                },
+                {
+                  "id": "22993e8e7b193cb3",
+                  "fill": true,
+                  "width": 0,
+                  "pathCount": 1,
+                  "pathsSha256": "f803749d7f816a679a80bcf872dd1ed558200706dbdd5468b324edb78223d31c"
+                },
+                {
+                  "id": "9c00f2cd692f434a",
+                  "fill": true,
+                  "width": 0,
+                  "pathCount": 1,
+                  "pathsSha256": "46319a65b8bc516f9a14649c64c7f2c2da0ac31581a0447647dfbe7da1f2eb84"
+                },
+                {
+                  "id": "a023001d7a395ddb",
+                  "fill": true,
+                  "width": 0,
+                  "pathCount": 1,
+                  "pathsSha256": "447836277eb9c6bbb076aa46e70e19306cd64d0ef1cc161da48487663acd181e"
+                },
+                {
+                  "id": "d4b86d8734e3143a",
+                  "fill": true,
+                  "width": 0,
+                  "pathCount": 1,
+                  "pathsSha256": "f54e3e212ba6c33474039d00674ccd32384f706d18e9d85dc47afaee2c5f4461"
+                },
+                {
+                  "id": "8e3dd0dc13f5fb80",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "d02d4803558c33790a657e6145d387628e4aec1b2b7abc70ccd2eb6b702774db"
+                },
+                {
+                  "id": "8e15536e47f43113",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "adebefee0547e9fd5f199444ab0b7263e24f203160a9ffd3a952350389d1a0bb"
+                },
+                {
+                  "id": "3007cabb583e6a52",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "f6199d5da70e58912cc3166765439426dcb4a14a80d05c7379d376d65d2e8aee"
+                },
+                {
+                  "id": "adcde74bcb5ce2db",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "1348471272451471ab2251e02dea66c3392b1b62689932ae4ee672808d42d7bc"
+                },
+                {
+                  "id": "88372b969a09cf1b",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "1dc465ce7f0a915210d8d7ffbab66fe306b34035cf984aa3e804a76474450682"
+                },
+                {
+                  "id": "6d3487c2ff180a94",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "a5d4630d5e050986db42844225b3760817b650c6079394fe6941609d9bd42827"
+                },
+                {
+                  "id": "8ed4c7a532e8d650",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "041593486d2e307f97c20a6e0b89b396b42243d7c6e5497cd0b24ea8c3a300b1"
+                },
+                {
+                  "id": "abc39031d9018702",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "684d540239edfb007a861c39fd5405a585f0a6a439d61f9ac1fed57d2926e341"
+                },
+                {
+                  "id": "a1c5e15551673f6a",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "0c0b72b07e48a1e777dcf1a3342d23edba7096944d88a5caa9d32c00cbb71a18"
+                },
+                {
+                  "id": "a2d1a84e00da5562",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "7fb28ed310b0f5c42eb8a5c96ed95e3e5a6642a2d568f322e7b05ca54ccb48a6"
+                },
+                {
+                  "id": "3715dd6954d16334",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "c3acc94c75fe61ca60551247b6b6b51d746d4289759ded067a95cace70fb37f3"
+                },
+                {
+                  "id": "05409265287e2b9a",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "f78b9eecaf4ab9f8766576658bdcf25eaab94ffbf1292eadb332c990c6c50ef5"
+                },
+                {
+                  "id": "9abacbec981474ed",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "2f48f694ff95f267d312b44f587d83a57eadbefd7b09b58c4df7a8517dffe60a"
+                },
+                {
+                  "id": "9f46cf52ce9a9782",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "56e85fd9044427a81eb864a2cc3582089af2915ac0a6a67b490da2aeb3c99c7b"
+                },
+                {
+                  "id": "22f14167e25e3781",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "9bf56b39ad515e581d816fce80b9b2a089267bd2ea6d990ae7cbdf606ee490e0"
+                },
+                {
+                  "id": "92ae2968adc27934",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "c16ca5aa0b9d191a077e75c4ae2dbb146c36955e526aecc18078d599476307c5"
+                },
+                {
+                  "id": "55473857e2164ad7",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "3604473aa2531a71fa5a89eb895f779fda9fd21485bad41be76d6bafdf244d66"
+                }
+              ],
+              "matchesInventory": true,
+              "fillMultisetSha256": "f0649df635e08e6ccdcbe5c0cd45662ac166d9bc9e7ae9664fc9410cb37a61d5",
+              "geometrySha256": "ac3ef8c781c3f7fd74770a6ab81fa3880a854462db084d5419ea53e8d0250ce6"
+            }
+          },
+          {
+            "id": "ie1",
+            "net": "GND",
+            "layer": 2,
+            "linked": {
+              "id": "ie1",
+              "parent": "ie1",
+              "layer": 2,
+              "fills": [
+                {
+                  "id": "3bf3d5743440fe0e",
+                  "fill": true,
+                  "width": 0,
+                  "pathCount": 5,
+                  "pathsSha256": "e41c4512ba86a6d390024f16de73a745af3cd7f8eb3f0bafce54d101232b5816"
+                },
+                {
+                  "id": "0fe0fdefdc6064b0",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "c16ca5aa0b9d191a077e75c4ae2dbb146c36955e526aecc18078d599476307c5"
+                },
+                {
+                  "id": "9223983ecab60b1d",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "ba74a3168656f26f82e05187c51a5e2ee42cb89e7363a10e70141fe2f3685eac"
+                },
+                {
+                  "id": "86c0977c70973c29",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "1d527e88164039f5e04030355b22cc25a4a82a319e5d1ecceb54225dee88f0c3"
+                },
+                {
+                  "id": "25b6c3d06489ab65",
+                  "fill": false,
+                  "width": 1,
+                  "pathCount": 1,
+                  "pathsSha256": "b1448cc7ee9a7f81a756b12b671dcac016cd18b77bf18db38928ec62a2ebe8d5"
+                }
+              ],
+              "matchesInventory": true,
+              "fillMultisetSha256": "9db9dd5cd0bcec69117b2f4b0373f6344fee1dc42b80e8b37ffe75424aeb23a2",
+              "geometrySha256": "92d4b89b1d454251be3d63308e99dfcdb63cc45f41fdecca9b563f82c80a4716"
+            }
+          },
+          {
+            "id": "ie302ie12",
+            "net": "",
+            "layer": 2,
+            "linked": null
+          },
+          {
+            "id": "ie302ie13",
+            "net": "",
+            "layer": 2,
+            "linked": null
+          }
+        ],
+        "pouredInventory": [
+          {
+            "id": "ie0",
+            "parent": "ie0",
+            "layer": 1,
+            "fills": 24,
+            "fillMultisetSha256": "f0649df635e08e6ccdcbe5c0cd45662ac166d9bc9e7ae9664fc9410cb37a61d5"
+          },
+          {
+            "id": "ie1",
+            "parent": "ie1",
+            "layer": 2,
+            "fills": 5,
+            "fillMultisetSha256": "9db9dd5cd0bcec69117b2f4b0373f6344fee1dc42b80e8b37ffe75424aeb23a2"
+          }
+        ],
+        "ruleSha256": "5fa2188479d2eb7c1abfa23ed26a205c099d968fde18f6706ec970211a2c4876",
+        "fillInventoryCheck": "matched-bidirectional-identity-and-fill-path-multisets",
+        "targetRatlines": 0,
+        "drc": [
+          {
+            "clearance": 1,
+            "kind": "Other Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Device",
+                "ie265"
+              ],
+              [
+                "TH Pad",
+                "ie236ie7"
+              ]
+            ],
+            "position": {
+              "x": 916.4733191559935,
+              "y": 539.20002
+            },
+            "rule": "otherClearance"
+          },
+          {
+            "kind": "Netlist Error",
+            "layers": [],
+            "objects": [
+              [
+                "Schematic Netlist",
+                ""
+              ]
+            ],
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "rule": "Import Changes"
+          }
+        ],
+        "normalizedRecordCount": 783,
+        "normalizedRecordSha256": "63dcae0f4f35aa331fc43f7f3d3a9aab9d7b76ad259848378fddef03c230c1d4"
+      },
+      "freshMatchesDocumentReadback": {
+        "boardId": true,
+        "allRatlines": true,
+        "byNet": true,
+        "pours": true,
+        "pouredInventory": true,
+        "ruleSha256": true,
+        "targetRatlines": true,
+        "drc": true,
+        "normalizedRecordCount": true,
+        "normalizedRecordSha256": true,
+        "fillInventoryCheck": true
+      },
+      "unexpectedFreshFields": [],
+      "freshReadVerified": true,
+      "sourceDirectoryAfterSha256": "60cf7b1ad6cd40a19d91401362f240b911c087dd7089aaeff082782760a3cf18"
+    }
+  },
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "sourceSha256": "298fc9dc2b29183778cda4863d27a83792e84cfe282ea07e38645042f2c15427"
+}
