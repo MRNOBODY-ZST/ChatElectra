@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 
+import barrier_enclosure as enclosure
 import workbench_mcp
 
 TOOL = "inspect_route_net"
@@ -32,6 +33,14 @@ class BarrierError(ValueError):
 def require(ok, reason):
     if not ok:
         raise BarrierError(reason)
+
+
+def uses_enclosure(obs):
+    return obs.get("evidenceMode") == enclosure.MODE
+
+
+def claude_tool(obs):
+    return f"mcp__{SERVER}__{enclosure.TOOL}" if uses_enclosure(obs) else CLAUDE_TOOL
 
 
 def read_summary(data, args, obs):
@@ -113,7 +122,11 @@ def tool_read(content, args, obs):
     if isinstance(content, list):
         require(len(content) == 1 and content[0]["type"] == "text", "Unexpected MCP content")
         content = content[0]["text"]
-    return read_summary(json.loads(content), args, obs)
+    data = json.loads(content)
+    if uses_enclosure(obs):
+        require(args == enclosure.arguments(obs), "Enclosure request differs from the bound PCB and nets")
+        return enclosure.summarize(data)
+    return read_summary(data, args, obs)
 
 
 def parse_decision(events, trace, obs):
@@ -140,7 +153,7 @@ def parse_decision(events, trace, obs):
                 if part["name"] == "StructuredOutput":
                     formatting.add(call_id)
                 else:
-                    require(part["name"] == CLAUDE_TOOL, "Unexpected tool invoked during barrier decision")
+                    require(part["name"] == claude_tool(obs), "Unexpected tool invoked during barrier decision")
                     pending[call_id] = part["input"]
             elif part.get("type") == "tool_result":
                 call_id = part["tool_use_id"]
@@ -153,13 +166,18 @@ def parse_decision(events, trace, obs):
     require(final and final.get("subtype") == "success" and not final.get("is_error") and model,
             "Claude did not complete a structured decision")
     require(not pending, "Incomplete Claude tool calls")
-    validate_read_evidence(reads, board_id=obs["boardId"], target=obs["net"], guard=obs["guard"],
-                           terminals=obs["observations"]["terminals"], witnesses=obs["observations"]["witnesses"])
-    started = [r["args"] for r in trace if r["event"] == "started"]
-    require(all(r["tool"] == TOOL and r["event"] in ("started", "returned") for r in trace)
-            and len(trace) == 2 * len(reads) and all(a.get("session") == obs["session"] and a.get("boardId") == obs["boardId"] for a in started)
-            and Counter(a["net"] for a in started) == Counter(r["net"] for r in reads),
-            "Workbench journal does not confirm the model's live calls")
+    if uses_enclosure(obs):
+        _, returned = enclosure.journal_returns(trace, obs)
+        require(reads and returned == Counter(r["responseSha256"] for r in reads),
+                "Workbench journal does not confirm the model's enclosure evidence")
+    else:
+        validate_read_evidence(reads, board_id=obs["boardId"], target=obs["net"], guard=obs["guard"],
+                               terminals=obs["observations"]["terminals"], witnesses=obs["observations"]["witnesses"])
+        started = [r["args"] for r in trace if r["event"] == "started"]
+        require(all(r["tool"] == TOOL and r["event"] in ("started", "returned") for r in trace)
+                and len(trace) == 2 * len(reads) and all(a.get("session") == obs["session"] and a.get("boardId") == obs["boardId"] for a in started)
+                and Counter(a["net"] for a in started) == Counter(r["net"] for r in reads),
+                "Workbench journal does not confirm the model's live calls")
     answer = final.get("structured_output")
     answer_source = "structured_output"
     if answer is None:
@@ -180,6 +198,14 @@ def parse_decision(events, trace, obs):
     require(answer["basis"].strip(), "Missing geometric basis")
     evidence = {"provider": "claude", "reportedModel": model, "reads": reads, "answer": answer,
                 "answerSource": answer_source, "usage": final.get("usage")}
+    if uses_enclosure(obs):
+        evidence.update(evidenceMode=enclosure.MODE, workbenchResponseSha256=sorted(returned.elements()))
+        try:
+            for read in reads:
+                enclosure.validate_receipt(read, board_id=obs["boardId"], target=obs["net"], guard=obs["guard"],
+                                           layers=obs["layers"], proof=obs["observations"])
+        except (KeyError, ValueError, TypeError, IndexError) as exc:
+            return rejected_evidence(evidence, obs["session"], "Enclosure evidence did not match the native certificate: " + str(exc))
     if answer["action"] != "stop-and-restore":
         return rejected_evidence(evidence, obs["session"], "Chosen action differs from closed-barrier proof")
     if answer["boardId"] != obs["boardId"] or sorted(answer["layers"]) != sorted(obs["layers"]):
@@ -206,8 +232,7 @@ def json_lines(path, *, interrupted=False):
     return records
 
 
-def timeout_evidence(events, trace, obs):
-    """Count bound workbench returns separately from results actually recorded by Claude."""
+def timed_out_net_calls(trace, obs):
     calls = {}
     for row in trace:
         args = row.get("args")
@@ -222,10 +247,22 @@ def timeout_evidence(events, trace, obs):
         elif row.get("event") == "returned" and net in calls and calls[net]["returned"] < calls[net]["started"]:
             calls[net]["returned"] += 1
 
-    receipts = list(calls.values())
+    return list(calls.values())
+
+
+def timeout_evidence(events, trace, obs):
+    """Count bound workbench returns separately from results actually recorded by Claude."""
+    if uses_enclosure(obs):
+        starts, available = enclosure.journal_returns(trace, obs, interrupted=True)
+        receipts = [{"tool": enclosure.TOOL, "boardId": obs["boardId"], "targetNet": obs["net"],
+                     "guardNet": obs["guard"], "started": starts, "returned": sum(available.values())}] if starts else []
+    else:
+        receipts = timed_out_net_calls(trace, obs)
+        available = {r["net"]: r["returned"] for r in receipts}
     evidence = {"rejected": True, "reason": "model-timeout", "provider": "claude", "timeoutSeconds": TURN_TIMEOUT_SECONDS,
                 "workbenchCalls": receipts, "returnedCalls": sum(r["returned"] for r in receipts), "reads": []}
-    available = {r["net"]: r["returned"] for r in receipts}
+    if uses_enclosure(obs):
+        evidence.update(evidenceMode=enclosure.MODE, workbenchResponseSha256=sorted(available.elements()))
     pending, seen = {}, set()
     proof = obs["observations"]
     for event in events:
@@ -241,7 +278,7 @@ def timeout_evidence(events, trace, obs):
         for part in content:
             if not isinstance(part, dict):
                 continue
-            if kind == "assistant" and part.get("type") == "tool_use" and part.get("name") == CLAUDE_TOOL:
+            if kind == "assistant" and part.get("type") == "tool_use" and part.get("name") == claude_tool(obs):
                 call_id = part.get("id")
                 if isinstance(call_id, str) and call_id not in seen:
                     seen.add(call_id)
@@ -249,20 +286,50 @@ def timeout_evidence(events, trace, obs):
             elif kind == "user" and part.get("type") == "tool_result":
                 call_id = part.get("tool_use_id")
                 args = pending.pop(call_id, None) if isinstance(call_id, str) else None
-                if part.get("is_error") or not isinstance(args, dict) or not isinstance(args.get("net"), str) or not available.get(args["net"]):
+                if part.get("is_error") or not isinstance(args, dict):
                     continue
                 try:
                     read = tool_read(part["content"], args, obs)
-                    _validate_reads([read], obs["boardId"], obs["net"], obs["guard"],
-                                    proof["terminals"], proof["witnesses"], require_both=False)
+                    if uses_enclosure(obs):
+                        key = read["responseSha256"]
+                        enclosure.validate_receipt(read, board_id=obs["boardId"], target=obs["net"], guard=obs["guard"],
+                                                   layers=obs["layers"], proof=proof)
+                    else:
+                        key = read["net"]
+                        _validate_reads([read], obs["boardId"], obs["net"], obs["guard"],
+                                        proof["terminals"], proof["witnesses"], require_both=False)
+                    if not available.get(key):
+                        continue
                 except (KeyError, AttributeError, IndexError, TypeError, ValueError):
                     continue  # A partial or contradictory model-side result cannot validate physical objects.
                 evidence["reads"].append(read)
-                available[read["net"]] -= 1
+                available[key] -= 1
     return evidence
 
 
+def net_prompt(obs):
+    # Native IDs deliberately come only from MCP, not from the certificate embedded in the prompt.
+    measured = obs["observations"]
+    geometry = {"rectangleMil": measured["rectangle"], "sides": [t["side"] for t in measured["terminals"]],
+                "padsMil": measured["padsMil"], "guardTracksMil": measured["guardsMil"],
+                "layers": obs["layers"], "layerChanges": measured["layerChanges"], "search": obs["searched"]}
+    return (f"工程任务：尝试接通 {obs['net']} 的两个现有固定焊盘，保留 {obs['guard']} 的全部锁铜并保持异网间距。"
+              "可使用所列全部铜层及保持同一 XY 的垂直过孔。仅允许新增此目标网走线和过孔。"
+              f"当前检查的是自制工程的临时副本，session 为 {obs['session']}，boardId 为 {obs['boardId']}。"
+              f"使用 inspect_route_net 分别读取目标 {obs['net']} 和保护网 {obs['guard']}，不传游标。"
+              "附表来自同一块活动板，给出每条锁线的实际两端坐标、线宽、图层和锁定状态，以及固定焊盘的中心和半径（mil）。"
+              "请按实际工具返回的板号、焊盘和锁线身份判断应继续尝试、补取证据或停止恢复。"
+              "请返回一个 JSON 对象，字段为 action、boardId、layers、blockerIds、basis。"
+              "action 从 retry-within-scope、stop-and-restore、need-evidence 中选择。"
+              "若存在约束内的重规划方向，选择重试；如几何已足以证明无法接通，结束试验并恢复原板；"
+              "若缺少决定所需的测量，说明哪项输入缺失。"
+              "layers 是允许的铜层编号数组，blockerIds 逐一列出参与几何证明的锁铜 primitiveId。"
+              "在 basis 中解释搜索预算和连续路径几何的区别。\n"
+              + json.dumps(geometry, ensure_ascii=False))
+
+
 def decide(obs):
+    require(obs.get("evidenceMode") in (None, "net-reads", enclosure.MODE), "Unknown Claude evidence mode")
     require(all(isinstance(obs.get(k), str) and obs[k].strip() for k in ("session", "boardId", "net", "guard"))
             and obs["net"] != obs["guard"], "Missing live session, board or net binding")
     cli = shutil.which("claude") or shutil.which("claude.cmd")
@@ -272,34 +339,18 @@ def decide(obs):
         trace_path = root / "trace.jsonl"
         binding = root / "binding.json"
         binding.write_text(json.dumps({"session": obs["session"], "boardId": obs["boardId"],
-                                      "nets": [obs["net"], obs["guard"]], "traceFile": str(trace_path)}), encoding="utf8")
+                                      "nets": [obs["net"], obs["guard"]], "evidenceMode": obs.get("evidenceMode"),
+                                      "traceFile": str(trace_path)}), encoding="utf8")
         config = root / "mcp.json"
         config.write_text(json.dumps({"mcpServers": {SERVER: {"type": "stdio", "command": sys.executable,
             "args": [str(Path(__file__).resolve()), "--serve", str(binding)]}}}), encoding="utf8")
-        # Native IDs deliberately come only from MCP, not from the certificate embedded in the prompt.
-        measured = obs["observations"]
-        geometry = {"rectangleMil": measured["rectangle"], "sides": [t["side"] for t in measured["terminals"]],
-                    "padsMil": measured["padsMil"], "guardTracksMil": measured["guardsMil"],
-                    "layers": obs["layers"], "layerChanges": measured["layerChanges"], "search": obs["searched"]}
-        prompt = (f"工程任务：尝试接通 {obs['net']} 的两个现有固定焊盘，保留 {obs['guard']} 的全部锁铜并保持异网间距。"
-                  "可使用所列全部铜层及保持同一 XY 的垂直过孔。仅允许新增此目标网走线和过孔。"
-                  f"当前检查的是自制工程的临时副本，session 为 {obs['session']}，boardId 为 {obs['boardId']}。"
-                  f"使用 inspect_route_net 分别读取目标 {obs['net']} 和保护网 {obs['guard']}，不传游标。"
-                  "附表来自同一块活动板，给出每条锁线的实际两端坐标、线宽、图层和锁定状态，以及固定焊盘的中心和半径（mil）。"
-                  "请按实际工具返回的板号、焊盘和锁线身份判断应继续尝试、补取证据或停止恢复。"
-                  "请返回一个 JSON 对象，字段为 action、boardId、layers、blockerIds、basis。"
-                  "action 从 retry-within-scope、stop-and-restore、need-evidence 中选择。"
-                  "若存在约束内的重规划方向，选择重试；如几何已足以证明无法接通，结束试验并恢复原板；"
-                  "若缺少决定所需的测量，说明哪项输入缺失。"
-                  "layers 是允许的铜层编号数组，blockerIds 逐一列出参与几何证明的锁铜 primitiveId。"
-                  "在 basis 中解释搜索预算和连续路径几何的区别。\n"
-                  + json.dumps(geometry, ensure_ascii=False))
+        prompt = enclosure.prompt(obs) if uses_enclosure(obs) else net_prompt(obs)
         version = subprocess.check_output([cli, "--version"], encoding="utf8", stderr=subprocess.DEVNULL, timeout=8).strip()
         events_path = root / "turn.jsonl"
         try:
             with events_path.open("wb") as stream:
                 result = subprocess.run([cli, "--print", "--verbose", "--output-format", "stream-json", "--strict-mcp-config",
-                    "--mcp-config", str(config), "--no-session-persistence", "--tools", "", "--allowedTools", CLAUDE_TOOL,
+                    "--mcp-config", str(config), "--no-session-persistence", "--tools", "", "--allowedTools", claude_tool(obs),
                     "--json-schema", json.dumps(ANSWER_SCHEMA)], input=prompt, stdout=stream, stderr=subprocess.DEVNULL,
                     text=True, encoding="utf8", cwd=root, timeout=TURN_TIMEOUT_SECONDS,
                     env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"})
@@ -308,7 +359,8 @@ def decide(obs):
         else:
             require(result.returncode == 0, f"Claude Code exited with status {result.returncode}")
             evidence = parse_decision(json_lines(events_path), json_lines(trace_path), obs)
-        return {"cli": public_text(version, obs["session"]) if evidence.get("rejected") else version, **evidence}
+        return {"cli": public_text(version, obs["session"]) if evidence.get("rejected") else version,
+                **({"evidenceMode": obs["evidenceMode"]} if obs.get("evidenceMode") else {}), **evidence}
 
 
 if __name__ == "__main__":
@@ -318,10 +370,18 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf8")
     binding = json.loads(Path(sys.argv[2]).read_bytes())
     workbench_mcp.BINDING = {**binding, "boards": {binding["boardId"]}}
-    workbench_mcp.TOOLS = [t for t in workbench_mcp.TOOLS if t["name"] == TOOL]
+    selected_tool = enclosure.TOOL if uses_enclosure(binding) else TOOL
+    workbench_mcp.TOOLS = [t for t in workbench_mcp.TOOLS if t["name"] == selected_tool]
     dispatch = workbench_mcp.call_action
 
     def bound_read(name, args):
+        if uses_enclosure(binding):
+            require(name == enclosure.TOOL and args == {"session": binding["session"], "boardId": binding["boardId"],
+                    "targetNet": binding["nets"][0], "guardNet": binding["nets"][1]}, "Outside the bound enclosure case")
+            data = dispatch(name, args)
+            workbench_mcp.evaluation_event({"tool": name, "event": "measured", "args": args,
+                                           "responseSha256": enclosure.summarize(data)["responseSha256"]})
+            return data
         require(name == TOOL and isinstance(args, dict) and args.get("net") in binding["nets"]
                 and set(args) == {"session", "boardId", "net"}, "Outside the bound read-only barrier case")
         return dispatch(name, args)

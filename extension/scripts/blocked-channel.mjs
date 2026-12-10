@@ -21,7 +21,7 @@ async function makeProject(directory) {
   return createFixtureProject(directory,[...records,...bottom]);
 }
 
-async function evaluate(directory, harness) {
+async function evaluate(directory, harness, evidenceMode) {
   const project = await makeProject(directory), { pcbId } = project;
   return withFixtureSession(project, 'lceda-pro', 'chatelectra-blocked-channel', async ({session,native,invoke,bridge,ids}) => {
     const call = (name,args) => invoke('return await external.chatElectra.'+name+'(__CLI__.args);',args);
@@ -58,15 +58,15 @@ async function evaluate(directory, harness) {
       const started=performance.now();
       try {
         model=await runModel(directory,{bridge,boardId:copy,net:f.target,layers,
-          ...(harness==='claude' ? {session,guard:f.guard} : {}),
+          ...(harness==='claude' ? {session,guard:f.guard,evidenceMode} : {}),
           searched:{layer:1,status:attempt.status,reason:attempt.reason},
           observations:{rectangle:certificate.rectangle,terminals:certificate.terminals,witnesses:certificate.witnesses,
-            layerChanges:certificate.transitionModel,...(harness==='claude' ? {
+            layerChanges:certificate.transitionModel,...(evidenceMode === 'net-reads' ? {
               padsMil:padRecords.map(({center,radius,layer})=>({center,radius,layer})),
               guardsMil:before.lines.filter(l=>l.net===f.guard).map(({layer,a,b,width,locked})=>({layer,a,b,width,locked}))
             } : {})}},harness);
       } catch (error) {
-        modelFailure={harness,reason:error.message,milliseconds:Math.round(performance.now()-started),
+        modelFailure={harness,...(evidenceMode ? {evidenceMode} : {}),reason:error.message,milliseconds:Math.round(performance.now()-started),
           ...(error.evidence ? {evidence:error.evidence} : {})};
       }
     }
@@ -85,17 +85,21 @@ async function evaluate(directory, harness) {
     assert.deepEqual(await ids(),[pcbId,copy].sort());
     return {ok:!modelFailure,fixture:f.name,fixtureSha256:createHash('sha256').update(fixtureText).digest('hex'),bridge,
       sourceBoardId:pcbId,copyBoardId:copy,net:f.target,layers,sourceDesignHash:sourceHash,restoredDesignHash:designHash(restored.raw),
-      ...(model?{model}:{}),...(modelFailure?{modelFailure}:{}),
+      ...(evidenceMode ? {evidenceMode} : {}),...(model?{model}:{}),...(modelFailure?{modelFailure}:{}),
       certificate,search:{layer:1,status:attempt.status,reason:attempt.reason,expandedStates:attempt.expandedStates,budget:attempt.maxStates},
       beforeRatlines:original.ratlines,afterRatlines:restored.ratlines,targetNewCopper:0,lockedTracks:restored.lines.length,
       drc:baselineDrc.map(JSON.parse),copyDrcMatches:true,restoredDrcMatches:true,restored:true};
   });
 }
 async function main() {
-  const {values}=parseArgs({options:{report:{type:'string'},export:{type:'string'},model:{type:'boolean'},harness:{type:'string'},help:{type:'boolean',short:'h'}}});
-  if (values.help) return console.log('node extension/scripts/blocked-channel.mjs [--report FILE] [--model | --harness codex|claude] or --export NEW_DIRECTORY');
+  const {values}=parseArgs({options:{report:{type:'string'},export:{type:'string'},model:{type:'boolean'},harness:{type:'string'},'evidence-mode':{type:'string'},help:{type:'boolean',short:'h'}}});
+  if (values.help) return console.log('node extension/scripts/blocked-channel.mjs [--report FILE] [--model | --harness codex|claude] [--evidence-mode net-reads|verified-enclosure] or --export NEW_DIRECTORY');
   const harness=values.harness ?? (values.model ? 'codex' : undefined);
   if (harness!==undefined && !['codex','claude'].includes(harness)) throw Error('Choose codex or claude for --harness');
+  const evidenceMode = values['evidence-mode'] ?? (harness === 'claude' ? 'net-reads' : undefined);
+  if (evidenceMode !== undefined && (harness !== 'claude' || !['net-reads','verified-enclosure'].includes(evidenceMode))) {
+    throw Error('Choose net-reads or verified-enclosure with --harness claude');
+  }
   assert.ok(!(values.export && (values.report || harness)),'Choose export or evaluation');
   if (values.export) {
     const dir=path.resolve(values.export);
@@ -103,7 +107,7 @@ async function main() {
   }
   const dir=await mkdtemp(path.join(tmpdir(),'ce-blocked-channel-'));
   try {
-    const report=await evaluate(dir,harness);
+    const report=await evaluate(dir,harness,evidenceMode);
     const result=JSON.stringify(report,null,2);
     if(values.report) await writeFile(values.report,result+'\n',{flag:'wx'});
     console.log(result);

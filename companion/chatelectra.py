@@ -181,6 +181,10 @@ def verify(run_dir):
     elif name == "blocked-channel":
         proof = result["certificate"]
         ensure("modelFailure" not in result, "blocked-channel model evaluation failed")
+        mode = manifest.get("evidenceMode")
+        ensure(mode == result.get("evidenceMode") and (mode is None or
+               (manifest.get("model") and manifest.get("harness") == "claude" and mode in ("net-reads", "verified-enclosure"))),
+               "Claude barrier evidence mode differs")
         ensure(proof["status"] == "unreachable" and result["search"]["status"] == "blocked", "missing failure evidence")
         ensure(sorted(w["layer"] for w in proof["witnesses"]) == sorted(result["layers"]) and
                all(len(set(w["blockerIds"])) == 4 for w in proof["witnesses"]), "missing barrier witness")
@@ -199,10 +203,20 @@ def verify(run_dir):
                    isinstance(answer["basis"], str) and answer["basis"].strip() and model["milliseconds"] > 0,
                    "model decision differs from the restored PCB or its barrier")
             if provider == "claude":
-                from model_barrier_claude import validate_read_evidence
                 ensure(model.get("reportedModel") and model.get("cli"), "missing Claude model or CLI identity")
-                validate_read_evidence(model["reads"], board_id=result["copyBoardId"], target=planned["target"],
-                                       guard=planned["guard"], terminals=proof["terminals"], witnesses=proof["witnesses"])
+                ensure(model.get("evidenceMode") == mode, "Claude receipt evidence mode differs")
+                if mode == "verified-enclosure":
+                    from barrier_enclosure import validate_receipt
+                    reads = model["reads"]
+                    ensure(reads and sorted(r["responseSha256"] for r in reads) == model["workbenchResponseSha256"],
+                           "Unconfirmed model-side enclosure evidence")
+                    for read in reads:
+                        validate_receipt(read, board_id=result["copyBoardId"], target=planned["target"], guard=planned["guard"],
+                                         layers=result["layers"], proof=proof)
+                else:
+                    from model_barrier_claude import validate_read_evidence
+                    validate_read_evidence(model["reads"], board_id=result["copyBoardId"], target=planned["target"],
+                                           guard=planned["guard"], terminals=proof["terminals"], witnesses=proof["witnesses"])
     else:
         single = name == "locked-guard"
         receipt = result["detour"] if single else result
@@ -227,6 +241,9 @@ def verify(run_dir):
 def run_case(args):
     name, runs = args.case, args.runs.resolve()
     ensure(not args.harness or name == "blocked-channel", "--harness applies to blocked-channel")
+    ensure(not args.evidence_mode or (name == "blocked-channel" and args.harness == "claude"),
+           "--evidence-mode requires blocked-channel --harness claude")
+    evidence_mode = args.evidence_mode or ("net-reads" if args.harness == "claude" else None)
     use_model = bool(args.model or args.harness)
     ensure(not args.native or name in ("shared-corridor","eco-4l"), "--native applies to shared-corridor or eco-4l")
     ensure(not args.model or name in ("mcu-2l","blocked-channel","eco-4l-bank"),
@@ -260,6 +277,8 @@ def run_case(args):
             commands[0].append("--model")
     if name=="blocked-channel" and use_model:
         command.extend(["--harness", args.harness or "codex"])
+        if evidence_mode:
+            command.extend(["--evidence-mode", evidence_mode])
     if args.native:
         command.append("--native")
     git = subprocess.run(["git","-C",str(ROOT),"rev-parse","HEAD"], capture_output=True,text=True)
@@ -268,6 +287,8 @@ def run_case(args):
                 "started": timestamp(), "bridgeVersion": json.loads((ROOT / "extension/package.json").read_bytes())["version"]}
     if name == "blocked-channel" and use_model:
         manifest["harness"] = args.harness or "codex"
+        if evidence_mode:
+            manifest["evidenceMode"] = evidence_mode
     (work / "manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf8")
     with closing(journal(runs)) as db:
         with db:
@@ -303,6 +324,8 @@ def main():
     run.add_argument("--native",action="store_true",help="also measure the native router in shared-corridor or eco-4l")
     run.add_argument("--model",action="store_true",help="use Codex in mcu-2l, blocked-channel or both eco-4l-bank variants")
     run.add_argument("--harness",choices=("codex","claude"),help="run the blocked-channel model decision with this CLI")
+    run.add_argument("--evidence-mode", choices=("net-reads", "verified-enclosure"),
+                     help="Claude Case C evidence: inspect two nets (default) or call the engineering enclosure verifier")
     sub.add_parser("list",help="show the latest 30 runs")
     check = sub.add_parser("verify",help="recheck archived results and digest without launching EDA")
     check.add_argument("id")
