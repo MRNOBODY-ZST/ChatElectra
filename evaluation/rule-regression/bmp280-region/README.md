@@ -45,4 +45,10 @@ python evaluation/run_native.py --board bmp280 --mode R1-deterministic --trials 
 python evaluation/probe_bmp280_rebuild.py "$env:TEMP/bmp280-rebuild-control.json"
 ```
 
+### 加强记录身份与填充核对后的独立复测
+
+第二组重新从公开源导入两份工程，使用 `f119383` 中的观测器和 0.5.1 扩展包。观测器遇到重复的规范化原生 header 即中止；对每个 `getCopperRegion()` 对照全局 `pcb_PrimitivePoured.getAll()`，按子区域 ID、填充标志、宽度和完整路径的多重集双向核对，检测遗漏或孤立的全局 Poured。两个试验副本均通过，且新隐藏会话要求的 11 个字段全部与已保存的文档重开读回一致（`freshReadVerified=true`）。
+
+完整板的规范化记录数从 781 到 783。遮盖板从 780 到 781（补线）再到 783（重建）；两者都只多出顶、底层的两个 POURED，遮盖板另加预期的底层 CS LINE。两臂没有删减或改写已有规范化设计记录，适配后的规则哈希相同。两臂保存后的飞线和 DRC 结果与第一组相同，残留 2 项 DRC，新增 0 项。两个新会话对顶层 24 个、底层 5 个 fill 的完整清单均核对通过，两臂同层落盘后路径几何签名逐层相同。读回不包含额外的 CS 至 GND 实铜间距测量，六板验收中的完整原生保真度和仅准许一条 LINE 两项仍不能标为通过。[第二组完整回执](rebuild-control-2.json) · [规范化记录规则](../../native-records.mjs) · [铺铜多重集审计与逐阶段读回](../../bmp280-fill-control.mjs)
+
 板形与图元片段来自 Adafruit 的 Adafruit BMP280 STEMMA QT PCB，固定版本 `1ba329baf692f9e681e0deb891c98ce6579a5c26`。此处发布的是该版本经遮盖、导入和查询得到的局部衍生数据，按照上游 CC BY-SA 3.0 发布。[上游设计](https://github.com/adafruit/Adafruit-BMP280-Breakout-PCB/tree/1ba329baf692f9e681e0deb891c98ce6579a5c26) · [上游许可](https://github.com/adafruit/Adafruit-BMP280-Breakout-PCB/blob/1ba329baf692f9e681e0deb891c98ce6579a5c26/license.txt)
