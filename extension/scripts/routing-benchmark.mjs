@@ -57,14 +57,16 @@ export async function focus(native, boardId, reopen = false) {
 
 export async function activateBridge(invoke, native) {
   const query = () => invoke('return await external.chatElectra.bridgeInfo();');
-  let source = 'installed', info;
+  let source = 'installed', info, packageSha256;
   try { info = await query(); }
   catch (error) {
     if (!/未注册|未被注册|未加载|not registered|not a function/i.test(error.message)) throw error;
     // Hidden editor sessions may start without GUI extensions enabled. Load the
     // archive entry only into our own disposable session and record the source.
     const pkg = JSON.parse(await readFile(new URL('../package.json', here), 'utf8'));
-    const archive = await JSZip.loadAsync(await readFile(new URL('../build/' + pkg.name + '-' + pkg.version + '.eext', here)));
+    const bytes = await readFile(new URL('../build/' + pkg.name + '-' + pkg.version + '.eext', here));
+    const archive = await JSZip.loadAsync(bytes);
+    packageSha256 = sha256(bytes);
     const manifest = JSON.parse(await archive.file('extension.json').async('string'));
     const bundle = await archive.file(manifest.entry.replace(/^\.\//, '') + '.js').async('string');
     await native(bundle + '\nedaEsbuildExportName.activate(); return true;');
@@ -74,7 +76,7 @@ export async function activateBridge(invoke, native) {
   assert.equal(info.name, 'ChatElectra');
   assert.equal(info.protocolVersion, 1);
   assert.ok(info.tools.includes('routePathCopy'));
-  return { source, version: info.version, host: info.hostVersion };
+  return { source, version: info.version, host: info.hostVersion, ...(packageSha256 ? { packageSha256 } : {}) };
 }
 
 // Use the native SDK independently from the planning snapshot and write receipt.
