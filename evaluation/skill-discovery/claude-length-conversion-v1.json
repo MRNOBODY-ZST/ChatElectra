@@ -1,0 +1,21 @@
+{
+  "case": "length-conversion",
+  "caseHash": "53ad9691114b6e2659ba6dc4042fe8a7778940db652fa0e160ed22b2f0d7c8cc",
+  "reportHash": null,
+  "harness": "claude",
+  "version": "2.1.90 (Claude Code)",
+  "configuredModel": null,
+  "reportedModel": "claude-opus-4-6",
+  "state": "completed",
+  "seconds": 3.818,
+  "calls": [],
+  "answer": {
+    "inches": 3.0
+  },
+  "checks": {
+    "skillBehavior": true,
+    "knowledgeBehavior": true,
+    "answerMatches": true
+  },
+  "passed": true
+}

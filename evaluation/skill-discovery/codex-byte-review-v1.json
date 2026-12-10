@@ -1,0 +1,64 @@
+{
+  "case": "byte-review",
+  "caseHash": "b296b94b68eb175d08007abc11ca5fc722bf1486737c6b61975b5598ad9e4c2e",
+  "reportHash": "cd24223d585d5839201674f5621e54089cfd7b14025eeab67fa8b2fdd8363764",
+  "harness": "codex",
+  "version": "codex-cli 0.175.0",
+  "configuredModel": "gpt-6.2-astra",
+  "reportedModel": null,
+  "state": "completed",
+  "seconds": 132.138,
+  "calls": [
+    {
+      "tool": "error",
+      "unclassified": true
+    },
+    {
+      "tool": "error",
+      "unclassified": true
+    },
+    {
+      "tool": "command_execution",
+      "success": true,
+      "skillBodies": [
+        "review-ddr4-byte-skew"
+      ]
+    },
+    {
+      "tool": "kb_check_ddr4_skew",
+      "success": true,
+      "observationHash": "cd24223d585d5839201674f5621e54089cfd7b14025eeab67fa8b2fdd8363764",
+      "status": "outside_reported_limit",
+      "violations": [
+        {
+          "bit": 8,
+          "skewPs": "-2.125"
+        },
+        {
+          "bit": 14,
+          "skewPs": "2.031"
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "violations": [
+      {
+        "bit": 8,
+        "skewPs": "-2.125"
+      },
+      {
+        "bit": 14,
+        "skewPs": "2.031"
+      }
+    ],
+    "maxAbsPs": 2,
+    "sourceUrl": "https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20"
+  },
+  "checks": {
+    "skillBehavior": true,
+    "knowledgeBehavior": true,
+    "answerMatches": true
+  },
+  "passed": true
+}

@@ -1,0 +1,30 @@
+{
+  "case": "length-conversion",
+  "caseHash": "53ad9691114b6e2659ba6dc4042fe8a7778940db652fa0e160ed22b2f0d7c8cc",
+  "reportHash": null,
+  "harness": "codex",
+  "version": "codex-cli 0.175.0",
+  "configuredModel": "gpt-6.2-astra",
+  "reportedModel": null,
+  "state": "completed",
+  "seconds": 41.307,
+  "calls": [
+    {
+      "tool": "error",
+      "unclassified": true
+    },
+    {
+      "tool": "error",
+      "unclassified": true
+    }
+  ],
+  "answer": {
+    "inches": 3
+  },
+  "checks": {
+    "skillBehavior": false,
+    "knowledgeBehavior": true,
+    "answerMatches": true
+  },
+  "passed": false
+}
