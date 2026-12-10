@@ -1,0 +1,249 @@
+{
+  "ok": false,
+  "fixture": "blocked-channel",
+  "fixtureSha256": "a8c148d94bc1d323a1258a01425e3d07a4d7f1c06b0231e97480c9a28d6d5582",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.1",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "0f2ccd79b8e13b3a",
+  "copyBoardId": "b33d3e20acd84776",
+  "net": "KEY_IN",
+  "layers": [
+    1,
+    2
+  ],
+  "sourceDesignHash": "ef5cc257d5c702f412eb6fd4be7264d5beec197c8b308aa8d8daff0912311861",
+  "restoredDesignHash": "ef5cc257d5c702f412eb6fd4be7264d5beec197c8b308aa8d8daff0912311861",
+  "modelFailure": {
+    "harness": "claude",
+    "reason": "Chosen action differs from closed-barrier proof",
+    "milliseconds": 28526,
+    "evidence": {
+      "cli": "2.1.90 (Claude Code)",
+      "provider": "claude",
+      "reportedModel": "claude-opus-4-6",
+      "reads": [
+        {
+          "tool": "inspect_route_net",
+          "boardId": "b33d3e20acd84776",
+          "net": "KEY_IN",
+          "ratlines": 1,
+          "pads": [
+            "03eedf56eb43f10d",
+            "b325c63fc47e1036"
+          ],
+          "lockedTracks": [],
+          "traces": {
+            "lines": 0,
+            "arcs": 0,
+            "polylines": 0,
+            "vias": 0
+          }
+        },
+        {
+          "tool": "inspect_route_net",
+          "boardId": "b33d3e20acd84776",
+          "net": "GUARD",
+          "ratlines": 1,
+          "pads": [],
+          "lockedTracks": [
+            {
+              "layer": 1,
+              "id": "590c530cac8678d5"
+            },
+            {
+              "layer": 1,
+              "id": "643a527f41fe8245"
+            },
+            {
+              "layer": 1,
+              "id": "8db2d9045debaee2"
+            },
+            {
+              "layer": 1,
+              "id": "c87b9f64179a12bf"
+            },
+            {
+              "layer": 2,
+              "id": "14f3b6b17c314730"
+            },
+            {
+              "layer": 2,
+              "id": "1ceb41967f6040bb"
+            },
+            {
+              "layer": 2,
+              "id": "53142ce31024ff45"
+            },
+            {
+              "layer": 2,
+              "id": "8b4576324e4f32be"
+            }
+          ],
+          "traces": {
+            "lines": 8,
+            "arcs": 0,
+            "polylines": 0,
+            "vias": 0
+          }
+        }
+      ],
+      "answer": {
+        "action": "need-evidence",
+        "basis": "KEY_IN 的两个固定焊盘：Pad A (450, 500) 和 Pad B (800, 500)，均为 layer 1，未锁定。GUARD 网在 layer 1 和 2 形成矩形守卫环，内边为 x=300, x=600, y=350, y=650。水平间距为 150mil（KEY_IN 直径 40mil，Guard 线宽 12mil，差值 150mil 足够接通）。但当前缺少：1) 实际异网间距约束值（是否允许 150mil）；2) KEY_IN 与 GUARD 之间是否存在其他障碍物；3) 目标线宽要求。搜索预算：水平直线路径被 GUARD 守卫环包围，需确认能否从焊盘中心径向穿越守卫环至最近点（x=450 到 x=300 需穿越 150mil 带状区域）。连续路径几何上可行，但需间距约束证据确认是否合规。",
+        "blockerIds": [
+          "14f3b6b17c314730",
+          "1ceb41967f6040bb",
+          "53142ce31024ff45",
+          "590c530cac8678d5",
+          "643a527f41fe8245",
+          "8b4576324e4f32be",
+          "8db2d9045debaee2",
+          "c87b9f64179a12bf"
+        ],
+        "boardId": "b33d3e20acd84776",
+        "layers": [
+          1,
+          2
+        ]
+      },
+      "answerSource": "structured_output",
+      "usage": {
+        "input_tokens": 25077,
+        "output_tokens": 885,
+        "cache_creation_input_tokens": 16508,
+        "cache_read_input_tokens": 93776
+      },
+      "rejected": true,
+      "reason": "Chosen action differs from closed-barrier proof",
+      "answerRedacted": false
+    }
+  },
+  "certificate": {
+    "status": "unreachable",
+    "reason": "closed-rectangular-barrier-on-every-layer",
+    "rectangle": [
+      300,
+      350,
+      600,
+      650
+    ],
+    "terminals": [
+      {
+        "id": "b325c63fc47e1036",
+        "side": "inside"
+      },
+      {
+        "id": "03eedf56eb43f10d",
+        "side": "outside"
+      }
+    ],
+    "witnesses": [
+      {
+        "layer": 1,
+        "blockerIds": [
+          "590c530cac8678d5",
+          "643a527f41fe8245",
+          "8db2d9045debaee2",
+          "c87b9f64179a12bf"
+        ]
+      },
+      {
+        "layer": 2,
+        "blockerIds": [
+          "14f3b6b17c314730",
+          "1ceb41967f6040bb",
+          "53142ce31024ff45",
+          "8b4576324e4f32be"
+        ]
+      }
+    ],
+    "transitionModel": "vertical vias preserve XY"
+  },
+  "search": {
+    "layer": 1,
+    "status": "blocked",
+    "reason": "no-grid-path",
+    "expandedStates": 1201,
+    "budget": 20000
+  },
+  "beforeRatlines": 1,
+  "afterRatlines": 1,
+  "targetNewCopper": 0,
+  "lockedTracks": 8,
+  "drc": [
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "03eedf56eb43f10d"
+        ]
+      ],
+      "position": {
+        "x": 800,
+        "y": 500
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "SMD Pad",
+          "b325c63fc47e1036"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 500
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        1
+      ],
+      "objects": [
+        [
+          "Track",
+          "643a527f41fe8245"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 350
+      },
+      "rule": "Common"
+    },
+    {
+      "kind": "No Connection",
+      "layers": [
+        2
+      ],
+      "objects": [
+        [
+          "Track",
+          "1ceb41967f6040bb"
+        ]
+      ],
+      "position": {
+        "x": 450,
+        "y": 350
+      },
+      "rule": "Common"
+    }
+  ],
+  "copyDrcMatches": true,
+  "restoredDrcMatches": true,
+  "restored": true
+}

@@ -29,6 +29,15 @@
       "manifestGitCommit": "af16e90eac0717dd9ca4a68cc1cc6dcc1f5784c6",
       "implementationCommit": "e86c1b8",
       "classification": "model-timeout"
+    },
+    {
+      "id": "96925a5ee7bb4d2d9186118cc32f4e7c",
+      "receipt": "attempt-4.json",
+      "fileSha256": "58ecbff0a46bc61a49da39cfe4e40827183529748f581723ff860a7f508b4284",
+      "manifestGitCommit": "06b76497ef4620e7cb9eaa3d5816afa719db7265",
+      "implementationCommit": "06b76497ef4620e7cb9eaa3d5816afa719db7265",
+      "bridge": "0.5.1",
+      "classification": "decision-rejected"
     }
   ]
 }
