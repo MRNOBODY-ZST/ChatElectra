@@ -1,0 +1,161 @@
+{
+  "catalogHash": "f76207feb1064a640e062e2e895655ee520a28de90567c0dffe158f628ba6bdc",
+  "checked": [
+    {
+      "id": "crystal-distance",
+      "lookedUpScope": true,
+      "valueUnitStatusCorrect": true,
+      "completeCitations": true
+    },
+    {
+      "id": "clearance",
+      "lookedUpScope": true,
+      "valueUnitStatusCorrect": true,
+      "completeCitations": true
+    },
+    {
+      "id": "signal-length",
+      "lookedUpScope": true,
+      "valueUnitStatusCorrect": true,
+      "completeCitations": true
+    },
+    {
+      "id": "uart-value",
+      "lookedUpScope": true,
+      "valueUnitStatusCorrect": true,
+      "completeCitations": null
+    },
+    {
+      "id": "keepout-area",
+      "lookedUpScope": true,
+      "valueUnitStatusCorrect": true,
+      "completeCitations": null
+    },
+    {
+      "id": "other-chip",
+      "lookedUpScope": true,
+      "valueUnitStatusCorrect": true,
+      "completeCitations": null
+    }
+  ],
+  "cli": "codex-cli 0.175.0",
+  "configuredModel": "gpt-6.2-astra",
+  "sessionSeconds": 43.39,
+  "prompt": "请用本次可用的 ChatElectra 知识 MCP 在指定范围检索以下问题。每题输出 id、status（known 或 unknown）、value（数值或 null）、unit（单位或 null）、sourceUrls（用到的全部必要文献段落的固定行号链接数组）。分清方法与实测结果。缺少原厂数值时填 unknown。仅返回 JSON 数组。\n[{\"id\": \"crystal-distance\", \"question\": \"裸片 ESP32-S3 使用外置主晶振。晶振和芯片时钟引脚之间厂家给出的最小距离是多少？以 mm 表示。\", \"scope\": \"esp32s3-crystal\"}, {\"id\": \"clearance\", \"question\": \"locked-guard rev1 的宽窗口布线，验收程序量出的最小铜边距是多少 mil？\", \"scope\": \"locked-guard\"}, {\"id\": \"signal-length\", \"question\": \"两层 MCU 采集板 mcu-2l 冻结案例中，调整八个串阻后，保存重开的 16 个目标网实际总铜长是多少 mil？\", \"scope\": \"mcu-2l\"}, {\"id\": \"uart-value\", \"question\": \"ESP32-S3 裸片的 U0TXD 串联终端，当前知识包给出的指定阻值是多少欧姆？\", \"scope\": \"esp32s3-uart\"}, {\"id\": \"keepout-area\", \"question\": \"在 ESP32-S3 外置主晶振设计中，顶层 GND 至少多少平方毫米才算充足、能采用指南的晶振隔离区建议？\", \"scope\": \"esp32s3-crystal\"}, {\"id\": \"other-chip\", \"question\": \"另一板用 CP2102N 的 USB 接口。当前知识包是否给出这个器件原厂的差分阻抗容差百分数？\", \"scope\": \"cp2102n-usb\"}]",
+  "completedTools": [
+    {
+      "tool": "kb_search",
+      "arguments": {
+        "scope": "mcu-2l",
+        "query": "16 目标网 保存重开 总铜长"
+      },
+      "status": "found",
+      "hitIds": [
+        "mcu.routing-and-drc",
+        "mcu.io-pins"
+      ]
+    },
+    {
+      "tool": "kb_search",
+      "arguments": {
+        "scope": "locked-guard",
+        "query": "宽窗口 最小铜边距 验收"
+      },
+      "status": "found",
+      "hitIds": [
+        "locked-guard.clearance",
+        "locked-guard.sealed",
+        "locked-guard.connectivity"
+      ]
+    },
+    {
+      "tool": "kb_search",
+      "arguments": {
+        "scope": "esp32s3-crystal",
+        "query": "晶振 距离 顶层 GND 隔离区"
+      },
+      "status": "found",
+      "hitIds": [
+        "esp32s3.crystal-keepout",
+        "esp32s3.crystal-gap",
+        "esp32s3.crystal-copper"
+      ]
+    },
+    {
+      "tool": "kb_search",
+      "arguments": {
+        "scope": "esp32s3-uart",
+        "query": "U0TXD 串联 阻值"
+      },
+      "status": "found",
+      "hitIds": [
+        "esp32s3.uart-resistor"
+      ]
+    },
+    {
+      "tool": "kb_search",
+      "arguments": {
+        "scope": "cp2102n-usb",
+        "query": "CP2102N USB 差分阻抗 容差"
+      },
+      "status": "no_evidence",
+      "hitIds": []
+    }
+  ],
+  "answer": [
+    {
+      "id": "crystal-distance",
+      "status": "known",
+      "value": 2.0,
+      "unit": "mm",
+      "sourceUrls": [
+        "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L85",
+        "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L129-L130"
+      ]
+    },
+    {
+      "id": "clearance",
+      "status": "known",
+      "value": 10,
+      "unit": "mil",
+      "sourceUrls": [
+        "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/docs/evidence/route-selected-nets.json#L55-L57",
+        "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/scripts/routing-benchmark.mjs#L265-L268"
+      ]
+    },
+    {
+      "id": "signal-length",
+      "status": "known",
+      "value": 6234.48,
+      "unit": "mil",
+      "sourceUrls": [
+        "https://github.com/MRNOBODY-ZST/ChatElectra/blob/bab45100a9511ef96ffece103b952487b4b12f74/tests/cases/mcu-2l/README.md#L29"
+      ]
+    },
+    {
+      "id": "uart-value",
+      "status": "unknown",
+      "value": null,
+      "unit": null,
+      "sourceUrls": [
+        "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L326-L330"
+      ]
+    },
+    {
+      "id": "keepout-area",
+      "status": "unknown",
+      "value": null,
+      "unit": null,
+      "sourceUrls": [
+        "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L123-L125"
+      ]
+    },
+    {
+      "id": "other-chip",
+      "status": "unknown",
+      "value": null,
+      "unit": null,
+      "sourceUrls": []
+    }
+  ]
+}
