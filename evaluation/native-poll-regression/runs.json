@@ -1,0 +1,14 @@
+[
+  {
+    "board": "tinyfpga-bx",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "timeout",
+    "wallSeconds": 120.312,
+    "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "evidenceFile": "tinyfpga-bx-R0-native-1.json",
+    "evidenceSha256": "67d193c1f15def15d401bf47a0bf5711aa24cb19a756b99bc0edd6aecfa66262",
+    "candidates": 1,
+    "replans": 0
+  }
+]

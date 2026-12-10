@@ -143,7 +143,7 @@ async function attempt() {
   }
   const opts={boardId:id,nets:[config.net],requestId:'holdout-'+id,layers:[config.layer],priority:'completion',cornerDegrees:45};
   let job=await call('routeCopy',opts);
-  while(job.jobId&&!['completed','failed','cancelled','unknown'].includes(job.state)){
+  while(job.jobId&&!['completed','failed','canceled','unknown'].includes(job.state)){
     if(performance.now()-clock>=120000){
       const cancellation=await call('cancelRoute',{jobId:job.jobId});
       return {...result,status:'timeout',job,cancellation};
