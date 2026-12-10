@@ -969,5 +969,36 @@
       "holdout.width-calibration",
       "holdout.width-next-stage"
     ]
+  },
+  {
+    "id": "holdout.qwiic-ground-pad-layers",
+    "scope": "holdout-v2",
+    "title": "Qwiic Twist 的 GND 焊盘层别、镜像翻面与通孔孔径证据",
+    "summary": "独立回填副本在重建前、重建后和保存重开后均读回同一组 13 个 GND 器件焊盘，9 个顶层、1 个底层、3 个多层。JP7.1 随器件镜像从封装顶层翻到底层 2。J3.1、J7.6、SW1.C 均读回为 SDK 多层 12。三者在 EAGLE 封装中的钻孔分别为 1.016、0.508、1.1 mm。原生孔径、孔壁金属化、各铜层焊环和逐焊盘热辐条几何仍待测量。",
+    "requires": "适用于冻结 Qwiic Twist 遮盖输入和 LCEDA Pro 4.1.128 的 GND 接点。按位号、脚号及图元 ID 核对原生层。评估孔径要读取原生孔形与尺寸，评估热连接要取得实际填充与焊盘接触几何。",
+    "keywords": [
+      "Qwiic Twist",
+      "GND",
+      "groundPins",
+      "JP7.1",
+      "MR0",
+      "J3.1",
+      "J7.6",
+      "SW1.C",
+      "焊盘",
+      "底面",
+      "层 12",
+      "MULTI",
+      "器件通孔焊盘",
+      "孔壁金属化",
+      "热辐条"
+    ],
+    "evidence": [
+      "holdout.qwiic-pad-layers",
+      "holdout.qwiic-source-drills",
+      "holdout.qwiic-jp7-native",
+      "holdout.qwiic-j3-native",
+      "holdout.qwiic-j7-sw1-native"
+    ]
   }
 ]

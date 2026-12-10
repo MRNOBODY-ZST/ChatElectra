@@ -258,5 +258,15 @@
     "scope": "holdout-v3",
     "query": "第三轮独立新板的 54 次通过率",
     "expected": null
+  },
+  {
+    "query": "Qwiic 编码器板把 JP7 的 1 脚翻面后，全板地网接点在上下层各有几个？",
+    "scope": "holdout-v2",
+    "expected": "holdout.qwiic-ground-pad-layers"
+  },
+  {
+    "query": "J7.6 和 SW1.C 的层号是 12，能据此确认实机孔径和每个焊盘的热辐条吗？",
+    "scope": "holdout-v2",
+    "expected": "holdout.qwiic-ground-pad-layers"
   }
 ]
