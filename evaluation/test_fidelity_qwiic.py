@@ -65,12 +65,21 @@ class QwiicFidelity(unittest.TestCase):
         native = next(b for b in json.loads((ROOT / "holdout-native-import.json").read_text(encoding="utf8"))["boards"]
                       if b["id"] == board["id"])
         rows = {r["id"]: r for r in qwiic_checks(mask, native)}
-        self.assertEqual(len(rows), 9)
+        self.assertEqual(len(rows), 10)
         for name in ("provenance", "target-anchors", "target-width-translation", "ground-frame-fields", "ground-refill-records"):
             self.assertEqual(rows["qwiic-" + name]["status"], "verified")
         thermal = rows["qwiic-per-pad-thermal-connection"]["evidence"]
         self.assertEqual(thermal["nativeGroundRatlines"], [24, 0, 0])
         self.assertTrue(thermal["sourceAndNativeGroundPadsMatch"])
+        layer_result = rows["qwiic-ground-pad-layers"]
+        self.assertEqual(layer_result["status"], "verified")
+        counts = {"bottom": 1, "multilayer": 3, "top": 9}
+        self.assertEqual(layer_result["evidence"]["sourceLayerCounts"], counts)
+        stages = layer_result["evidence"]["stages"]
+        self.assertEqual(set(stages), {"copyBefore", "copyAfter", "copyReopened"})
+        for stage in stages.values():
+            self.assertEqual(len(stage["pins"]), 13)
+            self.assertEqual((stage["missing"], stage["extra"]), ([], []))
         native["masked"]["boardId"] = "wrong-board"
         self.assertEqual(qwiic_checks(mask, native)[0]["status"], "mismatch")
 

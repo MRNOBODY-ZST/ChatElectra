@@ -16,10 +16,13 @@ python evaluation/fidelity_audit.py --board tinyfpga-bx
 | 待连的是哪两段铜 | ENCODER_A，顶层 `ie178` 与 `ie181`；端点、剩余线宽以及源板图元归属可核对。 |
 | 普通规则和覆铜局部值是否相同 | 原生普通 Track ↔ Copper/Plane Zone 读数 6 mil，EAGLE 的 GND polygon 显式 isolate 为 10 mil。两值差 4 mil，分别记录为已知配置差异。 |
 | 导入后是否有实际回填 | 初始缺少关联填充。隔离副本重建并保存重开后，仍能读回顶层 38 条和底层 10 条记录，GND 飞线从 24 减为 0。 |
+| GND 焊盘在导入后分别属于哪一层 | 13 个 GND 接点在重建前、重建后及保存重开三个阶段逐项一致。9 个为顶层、1 个为底层、3 个为多层。镜像放置的 JP7.1 将封装层 1 映射为底层，原生回读为层 2。J3.1、J7.6、SW1.C 为通孔封装焊盘，原生回读均为多层 12。|
 | 是否达到 10 mil、每个热焊盘是否连通 | 当前尚未核定。实际填充含弧与描边，路径编码保存前后有差异。GND 飞线计数不能给出每个焊盘的辐条数或宽度。 |
 | 指定 R1 槽是否恢复遮盖线段 | 此槽在规划阶段退出，没有回开副本的新增铜。掩码恢复、保护集和完整 DRC 对照仍为未核验。 |
 
 Qwiic 专项检查对照冻结 EAGLE 源、原生间距表和两份实机回执，核对遮盖文件 SHA、板 UUID 与资料边界。原生回填实验独立于正式 R1/R2 计分。[专项实现](fidelity_qwiic.py) · [原生回填回执](outline-regression/copper-gap/rebuilt-project.json)
+
+运行上方 Qwiic 命令，在 `importObservations` 中查看 `qwiic-ground-pad-layers`。源端按 `contactref → element → library/package → smd/pad` 读取封装原语及放置镜像，原生端按实际位号、脚号、图元 ID 和 SDK 层枚举取证。每个阶段列出完整的 13 条读数及缺失、额外项。例中三个通孔的源孔径依次是 1.016、0.508、1.1 mm，原生回执只保存了它们的层类别，孔径、孔壁金属化与各铜层焊环仍待取证。[独立读取与比对](pad_layer_fidelity.py) · [原生采集](probe_poured.py) · [Autodesk 元件翻面](https://help.autodesk.com/cloudhelp/ENU/Fusion-ECAD/files/ECD-CLI-F.htm#flip) · [嘉立创 SDK 0.4.33 类型定义](https://unpkg.com/@jlceda/pro-api-types@0.4.33/index.d.ts)
 
 ## 历史门槛如何解读
 

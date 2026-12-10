@@ -6,6 +6,7 @@ from math import isclose
 from xml.etree import ElementTree
 
 from holdout import MANIFEST, ROOT, digest
+from pad_layer_fidelity import compare_net_pin_layers
 from probe_poured import top_ground_signature
 from verify_pour_spacing import track_to_pour
 
@@ -198,4 +199,11 @@ def compare_fields(board, spacing, rebuilt, r1):
                       sourceViaThermals=rules["slThermalsForVias"], sourceGroundViaCount=len(ground.findall("via")),
                       sourceAndNativeGroundPadsMatch=source_pins == native_pins, groundPinCount=len(native_pins),
                       nativeGroundRatlines=[s["target"]["groundRatlines"] for s in (before, after, reopened)]))
+    stages = ("copyBefore", "copyAfter", "copyReopened")
+    pins = compare_net_pin_layers(board, "GND", {k: rebuilt[k]["target"].get("groundPins") for k in stages})
+    report.append(row("ground-pad-layers", pins.pop("status"),
+                      "从 EAGLE 位号、封装和放置面推导各 GND 焊盘所属层，与三个阶段的原生引脚层逐个对照。",
+                      **pins, nativeLayerEnum={"1": "TOP", "2": "BOTTOM", "12": "MULTI"},
+                      unverifiedFields=["native drill diameter and plating", "pad shape and position",
+                                        "per-layer annulus and thermal connection"]))
     return report
