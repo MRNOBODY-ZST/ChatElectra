@@ -12,6 +12,12 @@ python knowledge/kb.py show lceda.net-rules
 
 默认只查 `lceda-pro`，覆盖工程身份、网络类和单位、直连诊断、布局预览、写入副本、取消/重试、锁线保护、完整 DRC、搜索预算。样板测量和厂商数值须显式指定相应范围。确认端点属于 ESP32-S3 原生 USB 时才选 `esp32s3-native-usb`。CP2102N 等桥接器需要其自身的资料。无证据返回 `no_evidence`；命中也需核对 `requires`。一张包含相似关键词的卡只提供查阅线索。每项 `citations` 含固定 Git 修订、原文、页段或行号、来源链接、抓取日期和完整文档的 SHA-256（UTF-8、统一 LF）。
 
+### 让 Harness 直接查询
+
+在项目根目录运行 `python knowledge/mcp_server.py` 可启动本地 stdio MCP。服务名建议取 `chatelectra_knowledge`，四个工具分别为 `kb_scopes({})`、`kb_search({query,scope?,limit?,mode?})`、`kb_show({id})`、`kb_check_impedance({observation})`。先确认适用范围，再把问题交给检索器。每次调用都会检查知识卡版本，知识包更新后当前会话可查询新的索引。服务使用与 CLI 相同的数据和排序，不读取用户 PCB。
+
+Codex CLI 0.175.0、配置模型 `gpt-6.2-astra` 的一次中文实测耗时 44.42 秒。测试在临时目录只启用本项目知识 MCP；模型先调用 `kb_scopes`，再分别查询 `cp2102n-usb` 和 `esp32s3-native-usb`。前者得到 `no_evidence`，后者首位命中 `esp32s3.usb-impedance`，模型准确返回 90 Ω、±10% 和乐鑫固定修订的 L402。要用自己的模型账号重跑，可运行 `python knowledge/check_model.py`；脚本从实际 JSONL 提取工具入参及返回结果，用固定的来源和数值断言核验。此次提示显式要求查知识库，未评估自动选择 Skill 的能力。
+
 ### 如何检索
 
 第一次查询会在当前用户缓存目录创建 SQLite 索引，Git 工作树只保存可审核的数据和程序。Windows 缓存在 `%LOCALAPPDATA%/ChatElectra`；Linux 和 macOS 使用 `$XDG_CACHE_HOME/ChatElectra`，或 `~/.cache/ChatElectra`。不同仓库位置使用独立子目录，可通过 `python knowledge/kb.py --cache-dir <目录> index` 更换缓存位置。卡片、证据或检索器版本变动会触发事务内重建。查询不访问网络，也不读取当前 EDA 工程。

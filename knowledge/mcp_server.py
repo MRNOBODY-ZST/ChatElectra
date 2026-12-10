@@ -1,0 +1,133 @@
+"""Expose the offline ChatElectra knowledge pack via MCP stdio."""
+from contextlib import closing
+import json
+import sqlite3
+import sys
+
+from kb import SCOPES, cache_path, check_impedance, ensure_index, search, show
+
+
+PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+
+
+def object_schema(properties, required=()):
+    return {"type":"object", "properties":properties, "required":list(required), "additionalProperties":False}
+
+
+def string(description):
+    return {"type":"string", "description":description}
+
+
+OBSERVATION_FIELDS = {
+    "device":string("已确认的控制器料号"), "interface":string("native-usb 表示该控制器的原生 USB"),
+    "pairConfirmed":{"type":"boolean"}, "pairNets":{"type":"array","items":{"type":"string"}},
+    "boardRevision":string("明确的输入板版本"), "referenceLayer":string("当前对参考的平面"),
+    "solverReport":string("已有场求解报告的标识"), **{key:{"type":"number"} for key in (
+        "dielectricHeightMm","dielectricDk","copperThicknessUm","traceWidthMm","pairGapMm","predictedOhm")},
+}
+TOOLS = {
+    "kb_search": ("离线检索工程知识。默认 lceda-pro，厂商/夹具数值需要先确认适用范围。", object_schema({
+        "query": {**string("中文、英文或精确标识符"),"minLength":1,"maxLength":512},
+        "scope":string("通过 kb_scopes 获取范围"), "limit":{"type":"integer","minimum":1,"maximum":20},
+        "mode":{"type":"string","enum":["lexical","vector","hybrid"]}}, ["query"])),
+    "kb_show": ("取出一张知识卡的完整适用条件、原文和引用。", object_schema({"id":string("知识卡 ID")}, ["id"])),
+    "kb_scopes": ("列出可查的设备、夹具和宿主范围。", object_schema({})),
+    "kb_check_impedance": ("比较用户给出的 ESP32-S3 原生 USB 阻抗预测与厂商范围，缺少输入时返回 unknown。",
+                           object_schema({"observation":object_schema(OBSERVATION_FIELDS)}, ["observation"])),
+}
+
+
+def tool_list():
+    return [{"name":name, "description":description, "inputSchema":schema,
+             "annotations":{"readOnlyHint":True, "destructiveHint":False, "openWorldHint":False}}
+            for name, (description, schema) in TOOLS.items()]
+
+
+def invoke(db, name, args):
+    schema = TOOLS[name][1]
+    if not isinstance(args, dict) or args.keys() - schema["properties"].keys() or not set(schema["required"]) <= args.keys():
+        raise ValueError("工具字段或必需字段不匹配。")
+    if name == "kb_scopes":
+        return {"defaultScope":"lceda-pro", "scopes":SCOPES}
+    if name == "kb_show":
+        if not isinstance(args["id"], str):
+            raise ValueError("id 需要字符串。")
+        return show(db, args["id"])
+    if name == "kb_check_impedance":
+        obs = args["observation"]
+        if not isinstance(obs, dict) or obs.keys() - OBSERVATION_FIELDS.keys():
+            raise ValueError("observation 需要已知的工程观测字段。")
+        return check_impedance(db, obs)
+    if any(not isinstance(value, str) for key, value in args.items() if key != "limit") or type(args.get("limit",5)) is not int:
+        raise ValueError("query、scope 与 mode 应是文本，limit 应是整数。")
+    return search(db, **args)
+
+
+def error(identifier, code, message):
+    return {"jsonrpc":"2.0", "id":identifier, "error":{"code":code,"message":message}}
+
+
+def dispatch(db, request):
+    if not isinstance(request, dict) or request.get("jsonrpc") != "2.0" or not isinstance(request.get("method"), str):
+        return error(None, -32600, "Invalid Request")
+    if "id" not in request:
+        return None
+    identifier, method = request["id"], request["method"]
+    if type(identifier) not in (int, str):
+        return error(None, -32600, "Invalid request id")
+    params = request.get("params", {})
+    if not isinstance(params, dict):
+        return error(identifier, -32602, "Expected object params")
+    if method == "initialize":
+        requested = params.get("protocolVersion")
+        result = {"protocolVersion":requested if requested in PROTOCOLS else PROTOCOLS[0],
+                  "capabilities":{"tools":{"listChanged":False}}, "serverInfo":{"name":"chatelectra-knowledge","version":"1.0.0"}}
+    elif method == "ping":
+        result = {}
+    elif method == "tools/list":
+        result = {"tools":tool_list()}
+    elif method == "tools/call":
+        name = params.get("name")
+        if not isinstance(name, str) or name not in TOOLS:
+            return error(identifier, -32602, "Unknown tool")
+        try:
+            ensure_index(db)
+            with db:
+                db.execute("BEGIN")
+                payload = invoke(db, name, params.get("arguments", {}))
+            result = {"content":[{"type":"text", "text":json.dumps(payload, ensure_ascii=False, separators=(",",":"))}]}
+        except (ValueError, OSError, KeyError, sqlite3.Error) as exc:
+            result = {"isError":True,"content":[{"type":"text","text":str(exc)}]}
+    else:
+        return error(identifier, -32601, "Method not found")
+    return {"jsonrpc":"2.0", "id":identifier, "result":result}
+
+
+def serve():
+    # The server reads only the distributed knowledge pack. The persistent
+    # derived index is the only write. A read-only host may use RAM instead.
+    try:
+        db = sqlite3.connect(cache_path(None), timeout=15)
+        try:
+            ensure_index(db)
+        except Exception:
+            db.close()
+            raise
+    except (PermissionError, sqlite3.OperationalError):
+        db = sqlite3.connect(":memory:")
+        ensure_index(db)
+    with closing(db):
+        for line in sys.stdin.buffer:
+            try:
+                request = json.loads(line)
+                response = dispatch(db, request)
+            except (UnicodeError, ValueError, RecursionError):
+                response = error(None, -32700, "Parse error")
+            if response is not None:
+                packet = json.dumps(response, ensure_ascii=False, separators=(",",":")) + "\n"
+                sys.stdout.buffer.write(packet.encode("utf-8"))
+                sys.stdout.buffer.flush()
+
+
+if __name__ == "__main__":
+    serve()
