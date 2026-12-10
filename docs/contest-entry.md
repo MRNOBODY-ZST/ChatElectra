@@ -31,7 +31,7 @@
 | GitHub 公开仓库地址 | 填写根地址 https://github.com/MRNOBODY-ZST/ChatElectra 。项目内保留真实开发历史、中文 README、目标验收表和至少三个可运行测试。 |
 | 项目演示视频 | 可在评审期间持续公开访问的作品视频 URL，平台不限。使用下方视频介绍页可预览或下载，并在实际发布话题或简介完整保留赛事话题。提交前从退出登录的浏览器检查播放。 |
 | 立项目标完成情况简述 | 对本人获批目标逐项填写通过、部分完成和待验部分，附相应板、冻结输入、实测记录、限制。活动说明在提交阶段核验核心目标与加权完成度是否达到 80%。 |
-| 已验证的模型厂商 | 填 OpenAI。仓库记录 Codex 的模型标识 gpt-6.2-astra、样例、运行方法及结果。其他厂商在同一版本同一组案例验证后再加入。 |
+| 已验证的模型厂商 | 按整板验收填 OpenAI。Codex 在同一 0.5.0 源码上的 A/B/C 结果可逐份复核。Claude Code 的知识问答已跑通，封闭通道 C 则为完整通过 0/3、源板恢复 3/3。[冻结三案例](evidence/qualification-v050.json) · [Claude 的工程记录](../tests/cases/blocked-channel/README.md) · [Claude 的知识问答](../knowledge/audit-result-claude-v1.json) |
 | 参赛话题确认 | 本人核对仓库根 README 与视频发布信息均完整包含 **#嘉立创EDA AI生态热身赛**，再在作品表单勾选确认。 |
 
 视频发布介绍、操作时间轴与字幕已放在仓库。直接下载地址可用来托管媒体；正式填写时选择评委能够打开、看到话题并播放的发布页。报名和作品提交均需在官方活动页面操作，按页面回执保存时间和审核状态。[视频发布介绍](demo/README.md) · [模型实测](../tests/cases/mcu-2l/model-run.json) · [作品提交入口](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
