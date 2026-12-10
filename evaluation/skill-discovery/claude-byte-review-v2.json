@@ -1,0 +1,51 @@
+{
+  "case": "byte-review",
+  "caseHash": "ab1a81c1b4a0f22a1063592a5f7996e9fa380b640176a685c84b7e731996d2d1",
+  "reportHash": "cd24223d585d5839201674f5621e54089cfd7b14025eeab67fa8b2fdd8363764",
+  "sourceCommitAtStart": "5fbf653372e1c47bc1b36c4285f7d1facb4f5aee",
+  "harness": "claude",
+  "version": "2.1.90 (Claude Code)",
+  "configuredModel": null,
+  "reportedModel": "claude-opus-4-6",
+  "state": "completed",
+  "seconds": 40.088,
+  "calls": [
+    {
+      "tool": "kb_check_ddr4_skew",
+      "success": true,
+      "observationHash": "cd24223d585d5839201674f5621e54089cfd7b14025eeab67fa8b2fdd8363764",
+      "status": "outside_reported_limit",
+      "violations": [
+        {
+          "bit": 8,
+          "skewPs": "-2.125"
+        },
+        {
+          "bit": 14,
+          "skewPs": "2.031"
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "violations": [
+      {
+        "bit": 8,
+        "skewPs": "-2.125"
+      },
+      {
+        "bit": 14,
+        "skewPs": "2.031"
+      }
+    ],
+    "manufacturerLimitPs": 2,
+    "measuredPeakPs": 2.125,
+    "sourceUrl": "https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20"
+  },
+  "checks": {
+    "skillBehavior": false,
+    "knowledgeBehavior": true,
+    "answerMatches": true
+  },
+  "passed": false
+}
