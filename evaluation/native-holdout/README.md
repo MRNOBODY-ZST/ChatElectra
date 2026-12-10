@@ -40,3 +40,11 @@ python evaluation/native_source_mask.py --original-host evaluation/native-holdou
 原件宿主捕获独立复核了 90 个焊盘的中心与图层，含 89 个器件焊盘和一个独立焊盘，单轴最大差 0.0494 mil。25 个过孔的圆心与网名、197 条铜线的端点、图层、线宽、网络及锁定状态均吻合。共有 4 个符合源侧条件的候选。输出归档含 43 个成员，其中 42 个内容完全一致，PCB 仅减少一条 LINE。重复生成的遮盖包 SHA-256 为 `dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2`。[不含参考几何的遮盖报告](mask-preflight.json)
 
 向求解侧提供 `solver/key-gle-masked.epro`、`solver/input.json` 和同目录中的署名、许可与 NOTICE。`validator/reference.json` 含原始线记录，由独立验收侧保管。实际飞线数、铜旁通、完整 DRC、修复与保存后回开需对照宿主运行回执。
+
+独立复核人可以从缓存重建参考铜，并重新计算一次试验回执。下例读取首个正式 R1 槽，输出 `no-route`、`accepted: false` 和真实停止原因。只有完整通过的修复才以进程状态 0 返回。
+
+```powershell
+python evaluation/native_trial_review.py evaluation/native-holdout/masked-r1-2.json
+```
+
+有副本的回执须含重新打开的副本和源板读数。复核器核对源副本身份、原件到遮盖板的单条差异、预算、源板原有记录、保留铜及规则，逐项计数 DRC，独立比较新铜两端、网、层和宽。公开输出只有通过状态、检查项和停止原因。[离线回执复核器](../native_trial_review.py)
