@@ -1,0 +1,154 @@
+import { readFile,writeFile } from 'node:fs/promises';
+import { performance } from 'node:perf_hooks';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { connect,initialize,invokeExternal } from '../extension/scripts/official-mcp.mjs';
+import { runCli } from '../extension/scripts/fixture-project.mjs';
+import { activateBridge,focus,violations,newlyIntroduced } from '../extension/scripts/routing-benchmark.mjs';
+import { planSelectedNet } from '../extension/scripts/plan-selected-net.mjs';
+
+const config=JSON.parse(await readFile(process.argv[2],'utf8'));
+// Only the imported project opened by the parent of this subprocess is in scope.
+const relative=path.relative(tmpdir(),config.directory);
+if(relative.startsWith('..')||path.isAbsolute(relative)||!relative.startsWith('ce-holdout-native-')) throw Error('unexpected fixture path');
+const client=connect('lceda-pro',45000);
+const native=async(code,args={})=>{
+  const f=path.join(config.directory,'readback.js');
+  await writeFile(f,code);
+  return runCli('lceda-pro','invoke','--session',config.session,'--code-file',f,'--args',JSON.stringify(args),'--timeout','45000');
+};
+const invoke=(code,args={})=>invokeExternal(client,config.session,45000,code,args);
+const call=(method,args)=>invoke('return await external.chatElectra.'+method+'(__CLI__.args);',args);
+const clock=performance.now();
+const canonical=o=>JSON.stringify(o,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+const sha=value=>createHash('sha256').update(canonical(value)).digest('hex');
+
+async function observe(id) {
+  const nets=await call('inspectNet',{boardId:id,net:config.net,limit:100});
+  if(nets.ratlines.hasMore||nets.ratlineCalculation!=='active')throw Error('incomplete ratsnest');
+  const raw=await native('return await eda.sys_FileManager.getDocumentSource()');
+  const records=new Map();
+  for(const l of raw.split(/\r?\n/).filter(Boolean)){
+    const ix=l.indexOf('||'),header=JSON.parse(l.slice(0,ix)),data=JSON.parse(l.slice(ix+2,l.endsWith('|')?-1:undefined));
+    if(header.type==='DOCHEAD'||header.type==='META')continue;
+    if(header.type==='PRIMITIVE'&&String(header.id).match(/0-(DRC|PROHIBITEDREGION|BOARDSHAPE|PARTITION)/))delete data.display;
+    delete header.ticket;
+    records.set(canonical(header),data);
+  }
+  const drc=await violations(invoke,id);
+  return {rats:nets.ratlines.items.length,ratlines:nets.ratlines.items.map(r=>({start:r.start,end:r.end})),drc,records};
+}
+function addedLines(a,b){
+  const changes=[],removed=[],added=[];
+  for(const key of new Set([...a.keys(),...b.keys()])){
+    if(canonical(a.get(key))===canonical(b.get(key)))continue;
+    if(!b.has(key))removed.push(JSON.parse(key).type);
+    else if(!a.has(key)&&JSON.parse(key).type==='LINE'&&b.get(key).netName===config.net)added.push(b.get(key));
+    else changes.push(JSON.parse(key).type);
+  }
+  return {changedRecords:changes,removedRecords:removed,addedTargetLines:added};
+}
+function connects(lines,rat) {
+  if(!rat||!lines.length)return false;
+  const point=(x,y)=>[x,y].map(v=>Math.round(v*1000)).join(',');
+  const root=point(rat.start.x,rat.start.y),end=point(rat.end.x,rat.end.y);
+  const graph=new Map();
+  for(const l of lines) {
+    const a=point(l.startX,l.startY),b=point(l.endX,l.endY);
+    (graph.get(a)??graph.set(a,[]).get(a)).push(b);
+    (graph.get(b)??graph.set(b,[]).get(b)).push(a);
+  }
+  const seen=new Set([root]),stack=[root];
+  while(stack.length){for(const n of graph.get(stack.pop())??[])if(!seen.has(n)){seen.add(n);stack.push(n);}}
+  return seen.has(end);
+}
+async function attempt() {
+  await initialize(client,'chatelectra-six-board-native-baseline');
+  let boards;
+  for(let i=0;i<50&&!boards?.length;i++){
+    boards=await native('return await eda.dmt_Pcb.getAllPcbsInfo()');
+    if(!boards?.length)await new Promise(resolve=>setTimeout(resolve,300));
+  }
+  if(boards?.length!==1)throw Error('expected one imported PCB');
+  const id=boards[0].uuid;
+  await focus(native,id);
+  // Board-only EAGLE/KiCad import creates a PCB with no Board/schematic parent.
+  // Attach it to an empty schematic only in this disposable local project,
+  // without importing schematic changes or regenerating any PCB primitives.
+  const adapter=await native(`const id=__CLI__.args.id;
+    const sch=await eda.dmt_Schematic.createSchematic();
+    const page=sch&&await eda.dmt_Schematic.createSchematicPage(sch);
+    const board=page&&await eda.dmt_Board.createBoard(sch,id);
+    if(!board)throw Error('cannot attach imported PCB to disposable Board hierarchy');
+    return {board,createdEmptySchematic:!!sch,createdEmptyPage:!!page};`,{id});
+  await focus(native,id);
+  if(!await native('return await eda.pcb_Document.save()'))throw Error('source save failed');
+  await focus(native,id,true);
+  const bridge=await activateBridge(invoke,native);
+  await call('inspectBoard',{boardId:id,limit:1});
+  const before=await observe(id), rat=before.ratlines[0];
+  const result={mode:config.mode,bridge,adapter,sourceBoardId:id,beforeRatlines:before.rats,beforeDrc:before.drc.length};
+  if(config.mode==='R1-deterministic'||config.mode==='R2-harness'){
+    // Observed ratsnest supplies the endpoints. The hidden reference segment is
+    // never handed to the planner. The scope is the target/source board area.
+    const span=rat?[rat.start,rat.end]:[{x:0,y:0},{x:1,y:1}];
+    const xs=span.map(p=>p.x),ys=span.map(p=>p.y);
+    const bounds={left:Math.min(...xs)-50,right:Math.max(...xs)+50,bottom:Math.min(...ys)-50,top:Math.max(...ys)+50};
+    if(config.mode==='R2-harness'){
+      const binding=path.join(config.directory,'bound.json');
+      await writeFile(binding,JSON.stringify({session:config.session,boardId:id,layer:config.layer,nets:[config.net],bounds}));
+      const script=fileURLToPath(new URL('./model_holdout.py',import.meta.url));
+      try {
+        const child=await promisify(execFile)('python',[script,binding],{cwd:config.directory,timeout:110000,windowsHide:true,maxBuffer:2*1024*1024});
+        return {...result,...JSON.parse(child.stdout)};
+      } catch (error) {
+        const timeout=error.killed || /TimeoutExpired/.test(error.stderr || '');
+        return {...result,status:timeout?'timeout':'failed',reason:timeout?'model-call-timeout':'model-process-error',
+          modelExitCode:error.code??null,modelSignal:error.signal??null};
+      }
+    }
+    const plan=await planSelectedNet({session:config.session,boardId:id,net:config.net,layer:config.layer,bounds,invoke});
+    return {...result,status:plan.status==='unsupported'?'unsupported':'failed',plannerStatus:plan.status,reason:plan.reason};
+  }
+  const opts={boardId:id,nets:[config.net],requestId:'holdout-'+id,layers:[config.layer],priority:'completion',cornerDegrees:45};
+  let job=await call('routeCopy',opts);
+  for(let i=0;i<150&&job.jobId&&!['completed','failed','cancelled','unknown'].includes(job.state);i++){
+    if(performance.now()-clock>=100000){
+      await call('cancelRoute',{jobId:job.jobId});
+      return {...result,status:'timeout',job};
+    }
+    await new Promise(r=>setTimeout(r,300));job=await call('routeStatus',{jobId:job.jobId});
+  }
+  if(job.state!=='completed')return {...result,status:'failed',job};
+  const save=await call('saveRouteCopy',{jobId:job.jobId});
+  if(!save.saved)return {...result,status:'failed',reason:'copy-not-saved',job};
+  await focus(native,job.copyId,true);
+  const after=await observe(job.copyId);
+  const diff=addedLines(before.records,after.records);
+  const introduced=newlyIntroduced(before.drc,after.drc);
+  // The ground truth geometry is consulted by the separate evaluator outside
+  // this process. Here verify independently that the hole is physically bridged.
+  return {...result,status:'observed',copyBoardId:job.copyId,reopenedRats:after.rats,afterDrc:after.drc.length,
+    introducedViolations:introduced,actualRatline:rat,actualCopper:diff.addedTargetLines,
+    changedOtherTypes:diff.changedRecords,removedTypes:diff.removedRecords,
+    reopenedConnected:after.rats===0 && connects(diff.addedTargetLines,rat),
+    protectedRecords:!diff.changedRecords.length&&!diff.removedRecords.length,
+    sourceDesignHash:sha([...before.records].sort()),postDesignHash:sha([...after.records].sort())};
+}
+try {
+  let result;
+  try {
+    result=await attempt();
+  } catch (error) {
+    const timeout=/timed? ?out|timeout/i.test(error.message);
+    result={mode:config.mode,status:timeout?'timeout':'failed',reason:'native-attempt-error',
+      error:error.message.replaceAll(config.directory,'<fixture>').slice(0,800)};
+  }
+  result.wallSeconds=+(Math.floor(performance.now()-clock)/1000).toFixed(3);
+  console.log(JSON.stringify(result));
+} finally { await client.close(); }

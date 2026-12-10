@@ -1,0 +1,2 @@
+# Run manifests check the exact bytes of each trial receipt.
+*-?.json text eol=lf

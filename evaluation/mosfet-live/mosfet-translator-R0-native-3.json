@@ -1,0 +1,65 @@
+{
+  "mode": "R0-native",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 0,
+  "beforeDrc": 2,
+  "job": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "TX_LV"
+    ],
+    "options": {
+      "layers": [
+        1
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "unknown",
+    "saved": false,
+    "verified": false,
+    "copyId": "14dfbf20484b4392",
+    "error": {
+      "code": "ROUTE_HOST_ERROR",
+      "message": "Error: 自动布线作业启动失败（引擎拒绝或画布未就绪，详见 PCB 画布控制台）"
+    }
+  },
+  "wallSeconds": 20.004,
+  "board": "mosfet-translator",
+  "trial": 3,
+  "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "failed"
+}

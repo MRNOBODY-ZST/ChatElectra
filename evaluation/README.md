@@ -39,3 +39,24 @@ python -m unittest discover -s evaluation
 每次用相同的板哈希、区域、网名和原始层，预算 120 秒、最多两个候选和一次重规划。查询 `python evaluation/holdout.py --results runs.json` 汇总观察到的运行。原生试验每完成一次，保存工具轨迹、源副本身份、真实飞线、许可写集和完整 DRC 对照，生成一份可回查的报告。结果数组的每项记录 `board`、`mode`、`trial`（1–3）、`maskedSha256`、`wallSeconds`、`status`（passed、failed、timeout 或 unsupported）。成功项还需 `candidates`、`replans`、`evidenceFile`（相对 runs.json）、`evidenceSha256`。证据文件须绑定相同的 board/mode/trial/maskedSha256，提供不同的 `sourceBoardId` 和 `copyBoardId`，并记录 `nativeFidelity`、`reopenedConnected`、`noNewDrc`、`protectedRecords` 四个已完成的原生检查结果。
 
 汇总器核对报告哈希、归属及预算，以计划、已观察、通过、三次全过和未跑分别记数。给定上游工程在某个引擎无法表达的任务使用 `unsupported` 并保留明细。对外评价原生通过率时，需另行审阅报告中的原生输出和验证过程，汇总器只核对记录的关联与完整性。按新合格模型或新算法重复试验应使用独立运行目录；已公布的六个家族不参与后续调参。
+
+### 2026-12-10 首轮 54 个槽位
+
+六个板族各测三次、三种模式，按冻结的完整判据 **0/54 通过**。18 个 R2 记录各含一次真实 Codex 工具调用。该轮使用 LCEDA Pro 4.1.128、ChatElectra 0.4.0、Codex CLI 0.175.0，模型配置为 `gpt-6.2-astra`。[逐槽位输入指纹、状态和原始回执索引](holdout-runs-v1.json)
+
+| 模式 | 实测 | 通过 | 宿主、调用或验收失败 | 不支持该输入 | 已封存用时范围 |
+|---|---:|---:|---:|---:|---:|
+| R0 原生 | 18 | 0 | 18 | 0 | 19.85–81.78 秒 |
+| R1 确定性 | 18 | 0 | 0 | 18 | 17.37–22.12 秒 |
+| R2 Harness | 18 | 0 | 6 | 12 | 48.48–60.35 秒 |
+
+R0 有 12 次作业状态为 `unknown`，其余 6 次到轮询次数上限仍为 `running`。这 6 次后续状态未知。R1 的 18 次与 R2 的 12 次在局部规划入口返回 `unsupported-board-outline`。另 6 次 R2 来自 MOSFET 和 Si5351，遮盖后目标网的宿主飞线数仍为零。评测器在没有飞线坐标时给定的窗口左界为负，Workbench 转发给 Node 时触发了参数解析错误。首轮没有一例取得满足条件的落铜、完整 DRC 与保护对象回读。六个输入均有未核对的制造层叠、局部规则优先级和原始图元细节，因此完整保真门槛仍未满足。此组结果限定在补接既有铜段任务。
+
+试验将每个遮盖文件导入独立的临时本地工程，为板级导入结果附加空原理图容器以运行桥接。导入器在不同临时工程复用了 PCB UUID。回查时使用遮盖文件哈希、板族、模式和试验号共同定位。计时为原生进程内的读板至最后观测耗时，源文件转换时间另计。三个板族的 R2 批次曾遇到子进程或打开画布超时，部分运行在写出回执前中断；续跑保留已有的回执，只重新执行未存档的槽位。表格中的“实测”以已封存的槽位为分母。
+
+```powershell
+python evaluation/holdout.py --results evaluation/holdout-runs-v1.json
+python evaluation/run_native.py --board qwiic-twist --mode R0-native --mode R1-deterministic --mode R2-harness --out ./holdout-qwiic-new
+```
+
+第一条命令重新校验 54 份回执的字节哈希、板指纹、模式、试验号、状态和时间。第二条在新目录重跑一个板族的 9 个槽位；中断后附加 `--resume` 可继续同一目录。

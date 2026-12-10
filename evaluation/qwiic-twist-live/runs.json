@@ -1,0 +1,110 @@
+[
+  {
+    "board": "qwiic-twist",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "failed",
+    "wallSeconds": 29.289,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R0-native-1.json",
+    "evidenceSha256": "9aaad5a8d058f9a8b05e10778a70cef930abadda76078ff9764c1c9cc03bc8fe",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "failed",
+    "wallSeconds": 23.068,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R0-native-2.json",
+    "evidenceSha256": "d926052d5e4a375ba8fd90091509999eb7692c7d9b355a1ac22059609d4293e0",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "failed",
+    "wallSeconds": 23.944,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R0-native-3.json",
+    "evidenceSha256": "a255903501ad9d6ee253d67153f4964fc09d9efac82e9e86970a9efaf0c40806",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 20.947,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R1-deterministic-1.json",
+    "evidenceSha256": "22c9efb3ac8c5fa4b75ebe44ea450a9261c0414c21ac6ccfef241ed0d83a3e0c",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 19.826,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R1-deterministic-2.json",
+    "evidenceSha256": "28f70a7c769a0a2073e02a06256710170c86e294968ba3118e70b5867653fd5b",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 20,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R1-deterministic-3.json",
+    "evidenceSha256": "079049bf568a17db17b6f577a56d243200f14edbb81ddb277f030f0d48180130",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 52.057,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R2-harness-1.json",
+    "evidenceSha256": "6fe9ba3319de976d0163140ae9c014a480dd1d1f373414045cd4d520447ec75b",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 49.774,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R2-harness-2.json",
+    "evidenceSha256": "554e1a6e74644a0b43f3762dfcdecfea70eeae949738d7089b45a1f5b5bc7441",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 57.123,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R2-harness-3.json",
+    "evidenceSha256": "038de3bfee01174937dc2061bcdf4baf2c5817ebb185cd487e1f26851329f6ef",
+    "candidates": 1,
+    "replans": 0
+  }
+]

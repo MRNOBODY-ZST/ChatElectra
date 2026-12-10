@@ -1,0 +1,110 @@
+[
+  {
+    "board": "bmp280",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "failed",
+    "wallSeconds": 26.515,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R0-native-1.json",
+    "evidenceSha256": "5f566f339e7dbab3da2ed3c5832e9882f8ada570bf646005d611731912881dba",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "failed",
+    "wallSeconds": 28.331,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R0-native-2.json",
+    "evidenceSha256": "e10f33ce565fc5275d1ed3f0fbf4851a16bbaa0e88a62c8f6dd7098a3bc29d38",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "failed",
+    "wallSeconds": 24.089,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R0-native-3.json",
+    "evidenceSha256": "a28cfe276149b20eefd7bc293e84648cc6c93e7c06a664e42463452703d4edaf",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 19.869,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R1-deterministic-1.json",
+    "evidenceSha256": "a0134380c8f5d2eee16eeab386efe75a1463e1c58ab75996361f0113aefcde2e",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 21.868,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R1-deterministic-2.json",
+    "evidenceSha256": "e07d26fbfb23246ebaef05a516a25c91bbe437d5a8a45a278bc9c6904da790c5",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 20.719,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R1-deterministic-3.json",
+    "evidenceSha256": "3989e8f82944a9188d9a662f431121629404b5a334b582cb889c2718ad26244c",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 56.927,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R2-harness-1.json",
+    "evidenceSha256": "7a1ed2a9d304db219315599a81cc71cbf46172aab4ab1a31aae4446386355b10",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 49.234,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R2-harness-2.json",
+    "evidenceSha256": "259e183fb878827aa2c23b4fa1f30ebad88a8ecd6366207f2df7d81d72134a73",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "bmp280",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 52.104,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R2-harness-3.json",
+    "evidenceSha256": "858cee180b6eeaeb8a5c84afb6ec4b85108f14e016270353e6a99dc38a9b066b",
+    "candidates": 1,
+    "replans": 0
+  }
+]

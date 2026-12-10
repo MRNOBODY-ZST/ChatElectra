@@ -1,0 +1,38 @@
+[
+  {
+    "board": "mosfet-translator",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "failed",
+    "wallSeconds": 60.347,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R2-harness-1.json",
+    "evidenceSha256": "4aefb58a53d4bea66d6da0032cef0b49f4c1546c376eeade0b95a33cf29e86f1",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "mosfet-translator",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "failed",
+    "wallSeconds": 57.702,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R2-harness-2.json",
+    "evidenceSha256": "43d2ba6298d5bee34f2a32f974ea82fb4854b12ed5e8815f0744288adc817445",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "mosfet-translator",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "failed",
+    "wallSeconds": 56.565,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R2-harness-3.json",
+    "evidenceSha256": "f35be5fe5585e24f6ea7a8f68e7ab552f42c330ec4ddfe9026242860837bed54",
+    "candidates": 1,
+    "replans": 0
+  }
+]

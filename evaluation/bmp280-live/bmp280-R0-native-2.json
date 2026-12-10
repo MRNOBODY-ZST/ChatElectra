@@ -1,0 +1,65 @@
+{
+  "mode": "R0-native",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 35,
+  "job": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "CS"
+    ],
+    "options": {
+      "layers": [
+        2
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "unknown",
+    "saved": false,
+    "verified": false,
+    "copyId": "0648efc5532a35dc",
+    "error": {
+      "code": "ROUTE_HOST_ERROR",
+      "message": "Error: 自动布线作业启动失败（引擎拒绝或画布未就绪，详见 PCB 画布控制台）"
+    }
+  },
+  "wallSeconds": 28.331,
+  "board": "bmp280",
+  "trial": 2,
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "failed"
+}

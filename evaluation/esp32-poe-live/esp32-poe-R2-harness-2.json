@@ -1,0 +1,75 @@
+{
+  "mode": "R2-harness",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 42,
+  "reason": "unsupported-board-outline",
+  "answer": {
+    "status": "unsupported",
+    "reason": "unsupported-board-outline",
+    "copyId": null
+  },
+  "toolCalls": [
+    {
+      "tool": "preview_routes",
+      "state": "completed",
+      "isError": false,
+      "status": "unsupported",
+      "reason": "unsupported-board-outline",
+      "copyId": null,
+      "args": {
+        "session": "fec15584-515d-45fa-8f07-b3eedad773bd",
+        "boardId": "52caa9452ee66dee",
+        "layer": 2,
+        "nets": [
+          "/ESP_EN"
+        ],
+        "bounds": {
+          "left": 3594.0000393700793,
+          "right": 3694.0000393700793,
+          "bottom": -5120.999960629922,
+          "top": -4762.000039370078
+        }
+      }
+    }
+  ],
+  "configuredModel": "gpt-6.2-astra",
+  "cli": "codex-cli 0.175.0",
+  "wallSeconds": 53.396,
+  "board": "esp32-poe",
+  "trial": 2,
+  "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": false,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": false,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "unsupported"
+}

@@ -165,6 +165,17 @@ def run_matrix(records, report, evidence_dir=None):
             raise ValueError("Invalid run status")
         if type(record.get("wallSeconds")) not in (int,float) or not math.isfinite(record["wallSeconds"]) or record["wallSeconds"]<0:
             raise ValueError("Invalid elapsed time")
+        evidence = None
+        if evidence_dir is not None:
+            path = (evidence_dir / record.get("evidenceFile","")).resolve()
+            if not path.is_relative_to(evidence_dir.resolve()) or not path.is_file():
+                raise ValueError("Missing evidence inside results directory")
+            payload = path.read_bytes()
+            evidence = json.loads(payload)
+            if (digest(payload) != record.get("evidenceSha256") or
+                    any(evidence.get(k) != record[k] for k in ("board","mode","trial","maskedSha256","wallSeconds")) or
+                    evidence.get("status", "passed" if status == "passed" else None) != status):
+                raise ValueError("Evidence hash, status or slot identity mismatch")
         if status == "passed":
             required = ("nativeFidelity","reopenedConnected","noNewDrc","protectedRecords")
             if (evidence_dir is None or not re.fullmatch("[0-9a-f]{64}", record.get("evidenceSha256","")) or
@@ -172,13 +183,7 @@ def run_matrix(records, report, evidence_dir=None):
                     type(record.get("candidates")) is not int or not 1 <= record["candidates"] <= MANIFEST["budget"]["maxCandidates"] or
                     type(record.get("replans")) is not int or not 0 <= record["replans"] <= MANIFEST["budget"]["maxReplans"]):
                 raise ValueError("Passing result lacks a valid report hash or execution budget")
-            path = (evidence_dir / record["evidenceFile"]).resolve()
-            if not path.is_relative_to(evidence_dir.resolve()):
-                raise ValueError("Evidence must reside in the results directory")
-            payload = path.read_bytes()
-            evidence = json.loads(payload)
-            if (digest(payload) != record["evidenceSha256"] or any(evidence.get(k) is not True for k in required)
-                    or any(evidence.get(k) != record[k] for k in ("board","mode","trial","maskedSha256"))
+            if (any(evidence.get(k) is not True for k in required)
                     or not evidence.get("sourceBoardId") or not evidence.get("copyBoardId")
                     or evidence["sourceBoardId"] == evidence["copyBoardId"]):
                 raise ValueError("Report hash, identity, or native evidence assertions do not match this run")
@@ -186,6 +191,7 @@ def run_matrix(records, report, evidence_dir=None):
     return [{"mode":mode,"planned":sum(k[1]==mode for k in slots),
              "observed":sum(k[1]==mode and v is not None for k,v in slots.items()),
              "passed":sum(k[1]==mode and v=="passed" for k,v in slots.items()),
+             **{state:sum(k[1]==mode and v==state for k,v in slots.items()) for state in ("failed","timeout","unsupported")},
              "threeOfThree":sum(all(slots[board,mode,i]=="passed" for i in range(1,4)) for board in board_map),
              "notRun":sum(k[1]==mode and v is None for k,v in slots.items())}
             for mode in MANIFEST["budget"]["modes"]]

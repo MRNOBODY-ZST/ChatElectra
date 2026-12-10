@@ -1,0 +1,62 @@
+"""Ask real Codex to act through the shipped workbench on one isolated holdout."""
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+
+
+def run(path):
+    path=Path(path).resolve()
+    binding=json.loads(path.read_text(encoding="utf-8"))
+    command=shutil.which("codex.cmd" if os.name=="nt" else "codex") or shutil.which("codex")
+    if not command:
+        raise ValueError("Codex CLI is unavailable")
+    config_file=Path(os.environ.get("CODEX_HOME",Path.home()/".codex"))/"config.toml"
+    config=tomllib.loads(config_file.read_text(encoding="utf-8-sig")) if config_file.exists() else {}
+    opts=[command,"-a","never","exec","--ephemeral","-s","read-only","--skip-git-repo-check","--json",
+          "--disable","shell_tool","--disable","unified_exec","--disable","apps","-c",'model_reasoning_effort="low"']
+    name="chatelectra_workbench"
+    for server in config.get("mcp_servers",{}):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+",server):
+            raise ValueError("Unsupported MCP name")
+        if server!=name:
+            opts+=["-c",f"mcp_servers.{server}.enabled=false"]
+    server=Path(__file__).resolve().parents[1]/"companion/workbench_mcp.py"
+    for key,v in {"command":sys.executable,"args":[str(server),"--bind-fixture",str(path)],"enabled":True,"tool_timeout_sec":60}.items():
+        opts+=["-c",f"mcp_servers.{name}.{key}={json.dumps(v)}"]
+    prompt=("在下面这份真实开源板的隔离测试副本上，尝试补接指定普通网中的缺失铜段。"
+            "请通过本次工程工具预览；若能规划，在指定层和窗口内写入新副本并复查；若入口报告不支持，"
+            "则保留现状，用 JSON 报告 status、reason（沿用工具原因）、copyId。本轮最多一个候选。"
+            +json.dumps(binding,ensure_ascii=False))
+    answer_path=path.with_suffix(".answer")
+    proc=subprocess.run([*opts,"-o",str(answer_path),"-"],input=prompt,cwd=path.parent,capture_output=True,
+                        encoding="utf8",errors="replace",timeout=100,check=True)
+    items=[e["item"] for e in map(json.loads,proc.stdout.splitlines()) if e["type"]=="item.completed"]
+    calls=[]
+    for item in items:
+        if item["type"] in ("command_execution","file_change"):
+            raise ValueError("Unexpected tool")
+        if item["type"]=="mcp_tool_call":
+            if item["server"]!=name:
+                raise ValueError("Unexpected server")
+            result=item.get("result") or {}
+            data=json.loads(result["content"][0]["text"]) if not result.get("isError") and result.get("content") else {}
+            calls.append({"tool":item["tool"],"state":item.get("status"),"isError":bool(item.get("error") or result.get("isError")),
+                          "status":data.get("status") or data.get("state"),"reason":data.get("reason"),
+                          "copyId":data.get("copyId"),"args":item["arguments"]})
+    answer=json.loads(answer_path.read_text(encoding="utf-8").strip().removeprefix("```json").removesuffix("```").strip())
+    previews=[c for c in calls if c["tool"]=="preview_routes" and not c["isError"]]
+    status="failed"
+    if (len(previews)==1 and previews[0]["status"]=="unsupported" and answer.get("status")=="unsupported"
+            and answer.get("reason")==previews[0]["reason"] and not any(c["tool"]=="apply_route_copy" for c in calls)):
+        status="unsupported"
+    return {"status":status,"reason":answer.get("reason"),"answer":answer,"toolCalls":calls,
+            "configuredModel":config.get("model"),"cli":subprocess.check_output([command,"--version"],text=True).strip()}
+
+
+if __name__=="__main__":
+    print(json.dumps(run(sys.argv[1]),ensure_ascii=True))

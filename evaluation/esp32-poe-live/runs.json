@@ -1,0 +1,110 @@
+[
+  {
+    "board": "esp32-poe",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "failed",
+    "wallSeconds": 81.784,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R0-native-1.json",
+    "evidenceSha256": "826fcabe500dba611df6cae4ec699f5093882218108786fc4abe5e05c89ae832",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "failed",
+    "wallSeconds": 77.059,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R0-native-2.json",
+    "evidenceSha256": "ebe752941e69041e32ab87188b53bc58c09a36f197a6a70622fb245a28d2632b",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "failed",
+    "wallSeconds": 74.081,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R0-native-3.json",
+    "evidenceSha256": "e4e64c1d30308b484a467c02d0bc73aea2fd2bc3f5f6b63516c7dfb2003ee4de",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 20.206,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R1-deterministic-1.json",
+    "evidenceSha256": "3d8a220179da44701dec767385c88407235387a3f0e9827fdebf9f6c41e76202",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 19.572,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R1-deterministic-2.json",
+    "evidenceSha256": "13e2d82566d89addbebc8a3185efa26e5918fcbfc390b324a239cb646695b828",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 19.176,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R1-deterministic-3.json",
+    "evidenceSha256": "9187e88364fd6cb9ec0995ae49ac33feb99b9276db296fbf99bc43932951fb8c",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 54.138,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R2-harness-1.json",
+    "evidenceSha256": "ceebcf47823005cbad6579ff46b6232f60faaac3b3e5a210a1bae37f70ab4119",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 53.396,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R2-harness-2.json",
+    "evidenceSha256": "cee85c665d9abd73dc9f9855695fa07df6a0db27a1f30ff05059dd785449ccee",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 56.652,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R2-harness-3.json",
+    "evidenceSha256": "53a4fdcaa7113357694e4ed283679e05c38d1f33415754e7e72aab426b034436",
+    "candidates": 1,
+    "replans": 0
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "board": "si5351",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "failed",
+    "wallSeconds": 28.713,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R0-native-1.json",
+    "evidenceSha256": "b363652f1ebc4280a4bcd50d6313b49942f58d8a9750a6d38db4d051d8c3bba4",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R0-native",
+    "trial": 2,
+    "status": "failed",
+    "wallSeconds": 22.438,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R0-native-2.json",
+    "evidenceSha256": "48337393f45a4ac7fe0921c0596624c6a7085adba754d4eff7431ffd845d2dd5",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R0-native",
+    "trial": 3,
+    "status": "failed",
+    "wallSeconds": 22.014,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R0-native-3.json",
+    "evidenceSha256": "d61d06c2d4fa6f759b7cde7d15c8325400188e84cda27f24e16ef1537ff526e6",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 21.725,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R1-deterministic-1.json",
+    "evidenceSha256": "1c7b026b8f8a79103f6ebd5a840b56d896c0174656d895c2e6020a28ce5eda69",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 19.56,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R1-deterministic-2.json",
+    "evidenceSha256": "515016386e75e663025ce97ba2a7038c2fa695cb97da104604498be1a9f1e99f",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 19.285,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R1-deterministic-3.json",
+    "evidenceSha256": "376dc9e4868e19a772da471aa7a33b2aa13492cefbc498465f0d61da1e9aaf48",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "failed",
+    "wallSeconds": 50.553,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R2-harness-1.json",
+    "evidenceSha256": "a14228553244afb489d351d6ad8d187fd5ef96d543be35158b36079c63469537",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "failed",
+    "wallSeconds": 50.154,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R2-harness-2.json",
+    "evidenceSha256": "0aafb201be0a24a54d6ad79d6e18adf0dd45f83e0de235e8fbac03092b743876",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "si5351",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "failed",
+    "wallSeconds": 48.544,
+    "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+    "evidenceFile": "si5351-R2-harness-3.json",
+    "evidenceSha256": "0d290297e1241b5187a572e80c5006e8606e9dece2d8cf01478d335dd3bb48a1",
+    "candidates": 1,
+    "replans": 0
+  }
+]

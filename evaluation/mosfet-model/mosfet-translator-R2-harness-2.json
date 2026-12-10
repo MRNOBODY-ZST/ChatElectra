@@ -1,0 +1,75 @@
+{
+  "mode": "R2-harness",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 0,
+  "beforeDrc": 2,
+  "reason": "Option '--bounds' argument is ambiguous.\nDid you forget to specify the option argument for '--bounds'?\nTo specify an option argument starting with a dash use '--bounds=-XYZ'.",
+  "answer": {
+    "status": "error",
+    "reason": "Option '--bounds' argument is ambiguous.\nDid you forget to specify the option argument for '--bounds'?\nTo specify an option argument starting with a dash use '--bounds=-XYZ'.",
+    "copyId": null
+  },
+  "toolCalls": [
+    {
+      "tool": "preview_routes",
+      "state": "failed",
+      "isError": false,
+      "status": "error",
+      "reason": "Option '--bounds' argument is ambiguous.\nDid you forget to specify the option argument for '--bounds'?\nTo specify an option argument starting with a dash use '--bounds=-XYZ'.",
+      "copyId": null,
+      "args": {
+        "session": "b667c9ab-55df-499f-a5fc-13c6da14f1d9",
+        "boardId": "52caa9452ee66dee",
+        "layer": 1,
+        "nets": [
+          "TX_LV"
+        ],
+        "bounds": {
+          "left": -50,
+          "right": 51,
+          "bottom": -50,
+          "top": 51
+        }
+      }
+    }
+  ],
+  "configuredModel": "gpt-6.2-astra",
+  "cli": "codex-cli 0.175.0",
+  "wallSeconds": 57.702,
+  "board": "mosfet-translator",
+  "trial": 2,
+  "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "failed"
+}
