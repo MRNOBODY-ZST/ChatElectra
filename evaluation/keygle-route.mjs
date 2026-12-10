@@ -34,7 +34,8 @@ try {
   const input={session:cfg.session,boardId:cfg.boardId,net:cfg.net,layer:cfg.layer,bounds,invoke};
   const plan=await planSelectedNet(input);
   const receipt={bridge,boardId:cfg.boardId,net:cfg.net,layer:cfg.layer,gap,bounds,plan,requestId:cfg.requestId};
-  if(cfg.mode==='R&D-direct-gap-copy'){
+  const paired=cfg.mode==='R&D-direct-gap-paired-board';
+  if(paired || cfg.mode==='R&D-direct-gap-copy'){
     // Evaluation only. Leave the shipping planner's refusal intact; the experiment
     // supplies exactly the one straight segment between two verified live anchors.
     receipt.modeling=plan;
@@ -51,7 +52,17 @@ try {
     const records=async id=>nativeRecords(await native(`if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.id) throw Error('wrong research PCB');
       return await eda.sys_FileManager.getDocumentSource();`,{id}),id);
     const before=await records(cfg.boardId);
-    receipt.write=await call('routePathCopy',{boardId:cfg.boardId,net:cfg.net,layer:cfg.layer,widthMil:plan.widthMil,points,requestId:cfg.requestId});
+    if(paired){
+      const info=await call('bridgeInfo',{});
+      if(info.version!=='0.6.0' || info.capabilities?.schematicBoardCopy!==true)throw Error('paired release not loaded');
+    }
+    const request={boardId:cfg.boardId,net:cfg.net,layer:cfg.layer,widthMil:plan.widthMil,points,requestId:cfg.requestId,
+      ...(paired?{copyScope:'board-with-schematic'}:{})};
+    receipt.write=await call('routePathCopy',request);
+    if(paired && receipt.write.saved){
+      const replay=await call('routePathCopy',request);
+      receipt.replayMatches=JSON.stringify(replay)===JSON.stringify(receipt.write);
+    }
     if(receipt.write.copyId && !receipt.write.saved){
       await focus(native,receipt.write.copyId);
       const after=await records(receipt.write.copyId);

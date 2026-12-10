@@ -11,6 +11,7 @@ from uuid import uuid4
 from holdout import ROOT, digest
 from import_live import hidden
 from probe_keygle import convert, snapshot, source_comparison
+from probe_whole_board_copy import owner, read_pages
 from probe_poured import copy_native_project, directory_digest
 from capture_pour_clearance import capture_and_review
 
@@ -80,6 +81,9 @@ def trial(work, raw, original, meta, net, layer, report, capture_dir=None):
     try:
         report["phase"]="qualify-masked-native-readback"
         masked=report["maskedHost"]=snapshot(work,clone,[net])
+        paired=report["mode"]=="R&D-direct-gap-paired-board"
+        if paired:
+            report["sourcePagesBefore"]=read_pages(work,clone,owner(masked["projectLinks"]))
         comparisons=report["maskToHost"]=source_comparison(meta,raw,masked)
         checks,diff,reference=qualify(original,masked,net,layer)
         checks["maskLineInventoryMatches"]=comparisons["sourceLineCount"]==comparisons["hostLineCount"]==comparisons["matchesByRawIdAndMilGeometry"]["preserveY"]
@@ -117,7 +121,7 @@ def trial(work, raw, original, meta, net, layer, report, capture_dir=None):
                    "sourceRecordsUnchanged":masked["recordHashes"]==source["recordHashes"],
                    "sourceDrcUnchanged":not drc_new(masked["drc"],source["drc"]) and not drc_new(source["drc"],masked["drc"])}
             fields=("boardId","recordHashes","ruleHash","drc","rats","ratlineCalculation","lines")
-            if capture_dir:fields+=("projectLinks","normalizedRecordSha256")
+            if capture_dir or paired:fields+=("projectLinks","normalizedRecordSha256")
             report.update(verification={"boardId":copy,"gates":gates,"copper":copper,"newDrc":new,"recordDelta":delta,
                           "copyHost":{key:read[key] for key in fields},"sourceHost":{key:source[key] for key in fields}},
                           status="passed" if all(gates.values()) else "failed-acceptance")
@@ -128,6 +132,27 @@ def trial(work, raw, original, meta, net, layer, report, capture_dir=None):
             report["wallSeconds"]=round(time.monotonic()-clock,3)
             if report["wallSeconds"]>TIME_LIMIT:report["status"]="timeout"
             report["phase"]="completed"
+        if paired and report.get("status")=="passed":
+            write=report["attempt"]["write"]
+            sb,cb=owner(source["projectLinks"]),owner(read["projectLinks"])
+            def receipt_pair(binding):
+                return {"projectId":binding["project"],"boardName":binding["boardName"],"pcbId":binding["pcb"],
+                        "schematicId":binding["schematic"],"pageIds":binding["pages"]}
+            source_pages=read_pages(work,clone,sb)
+            copy_pages=read_pages(work,clone,cb)
+            def electrical_pages(pages):
+                return sorted((p["name"],p["drawingSha256"],p["electrical"].get("canonicalNetlistSha256")) for p in pages)
+            specific={"sourceBoardUnchanged":owner(masked["projectLinks"])==sb,
+                      "receiptMatchesBothPairs":write.get("sourcePair")==receipt_pair(sb) and write.get("copyPair")==receipt_pair(cb),
+                      "independentDocuments":sb["project"]==cb["project"] and
+                          all(sb[k]!=cb[k] for k in ("boardName","pcb","schematic")) and not(set(sb["pages"])&set(cb["pages"])),
+                      "schematicPreserved":report["sourcePagesBefore"]==source_pages and
+                          all(p["electrical"]["status"]=="observed" for p in source_pages+copy_pages) and
+                          electrical_pages(source_pages)==electrical_pages(copy_pages),
+                      "sameDrcAsCompleteOriginal":not drc_new(original["drc"],read["drc"]) and not drc_new(read["drc"],original["drc"]),
+                      "scopedReplay":write.get("copyScope")=="board-with-schematic" and report["attempt"].get("replayMatches") is True}
+            report["pairedVerification"]={"checks":specific,"sourcePages":source_pages,"copyPages":copy_pages}
+            if not all(specific.values()):report["status"]="failed-paired-acceptance"
         if capture_dir and len(report.get("verification",{}).get("copper",[]))==1:
             copy=report["verification"]["boardId"]
             trace=report["verification"]["copper"][0]["id"]
@@ -161,6 +186,7 @@ def main():
     parser.add_argument("--layer",type=int,required=True)
     parser.add_argument("--report",type=Path,required=True)
     parser.add_argument("--direct-gap-capture",type=Path,metavar="NEW_DIRECTORY",help="Run a separate research-only straight bridge and export its reopened bottom copper")
+    parser.add_argument("--paired-direct-gap",action="store_true",help="Run the independent candidate on a copyBoard copy including its schematic")
     opts=parser.parse_args()
     if opts.report.exists():raise FileExistsError(opts.report)
     if opts.direct_gap_capture and opts.direct_gap_capture.exists():raise FileExistsError(opts.direct_gap_capture)
@@ -168,7 +194,7 @@ def main():
     if digest(raw)!=opts.sha256:raise ValueError("Mask does not match the independent verifier's SHA-256")
     original=json.loads((CASE/"original-host-1.json").read_bytes())
     meta=json.loads((CASE/"key-gle.json").read_bytes())
-    mode="R&D-direct-gap-copy" if opts.direct_gap_capture else "R1-deterministic"
+    mode="R&D-direct-gap-paired-board" if opts.paired_direct_gap else ("R&D-direct-gap-copy" if opts.direct_gap_capture else "R1-deterministic")
     report={"board":meta["id"],"mode":mode,"net":opts.net,"layer":opts.layer,"maskedSha256":digest(raw),
             "sourceSha256":original["sourceSha256"],"originalEvidenceSha256":digest((CASE/"original-host-1.json").read_bytes()),
             "runnerRevision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
