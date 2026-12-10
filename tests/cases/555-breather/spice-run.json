@@ -1,0 +1,28 @@
+{
+  "engine": "ngspice-42",
+  "temperatureC": 25,
+  "deckSha256LF": "c27137ca705fc9ee6b8bd1038325911d49067d919f1fc184df1c3243baf7fce3",
+  "model": "TLC555 threshold latch and discharge switch; ideal buffer; generic red LED and NPN. RUN only.",
+  "chargeCurrentNominalMa": 50,
+  "chargeModel": "1000/20 kOhm datasheet calculation; charge not simulated",
+  "rows": [
+    {
+      "vPack": 3.0,
+      "periodSeconds": 3.392956,
+      "ledModelMinMa": 0.92815,
+      "ledModelMaxMa": 3.41053
+    },
+    {
+      "vPack": 3.7,
+      "periodSeconds": 3.392923,
+      "ledModelMinMa": 1.58127,
+      "ledModelMaxMa": 5.14749
+    },
+    {
+      "vPack": 4.2,
+      "periodSeconds": 3.392923,
+      "ledModelMinMa": 2.05686,
+      "ledModelMaxMa": 6.1288
+    }
+  ]
+}

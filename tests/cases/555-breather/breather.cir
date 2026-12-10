@@ -1,0 +1,35 @@
+ChatElectra 1S 555 breather RUN position - behavioral timing and LED current
+* SYS is the protected pack, JP1 2-3. CHARGE position physically opens SYS.
+.param VPACK=3.7
+VBAT SYS 0 {VPACK}
+R4 SYS DISCH 10k
+R5 DISCH RAMP 47k
+C3 RAMP 0 47u IC=0
+* TLC555 normalized latch: TRIG=THRES=RAMP, RESET=SYS; 1/3, 2/3 thresholds.
+BSET 0 LATCH I=(V(RAMP)<V(SYS)/3 ? (1-V(LATCH))*0.001 : 0)
+BRESET LATCH 0 I=(V(RAMP)>2*V(SYS)/3 ? V(LATCH)*0.001 : 0)
+CL LATCH 0 5n IC=1
+BKEEP 0 LATCH I=((V(LATCH)>0.5 ? 1 : 0)-V(LATCH))*0.00001
+RL LATCH 0 1T
+BDRV DRIVE 0 V=1-V(LATCH)
+SDIS DISCH 0 DRIVE 0 SWDIS
+.model SWDIS SW(Ron=15 Roff=1e12 Vt=0.5 Vh=0.05)
+BCLOCK CLOCK 0 V=V(SYS)*V(LATCH)
+* TLV9001 voltage follower at ~0.3 Hz; ideal unity gain, no dynamics.
+EBUF BUF 0 RAMP 0 1
+R6 BUF BASE 1k
+Q1 LED_K BASE SINK_E QGEN
+R7 SINK_E 0 330
+* Generic low-current red diode and generic NPN model, not manufacturer models.
+.model QGEN NPN(Is=3e-15 BF=200 VAF=75)
+D1 SYS LED_K REDTEST
+.model REDTEST D(Is=1e-17 N=2 RS=5)
+.temp 25
+.tran 1m 22 uic
+.meas tran t_rise TRIG v(CLOCK) VAL=1.5 RISE=2 TARG v(CLOCK) VAL=1.5 RISE=3
+.meas tran i_min MIN i(VBAT) FROM=7 TO=14
+.meas tran i_max MAX i(VBAT) FROM=7 TO=14
+.meas tran led_low MIN @d1[id] FROM=7 TO=14
+.meas tran led_high MAX @d1[id] FROM=7 TO=14
+.save v(CLOCK) v(RAMP) v(BASE) v(SINK_E) v(LED_K) @d1[id] i(VBAT)
+.end
