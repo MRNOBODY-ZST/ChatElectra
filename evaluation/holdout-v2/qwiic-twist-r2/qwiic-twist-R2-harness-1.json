@@ -1,0 +1,216 @@
+{
+  "mode": "R2-harness",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.15239999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.1524
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.17779999999999999,
+        "maxMm": 0.508,
+        "minWidthMm": 0.15239999999999998,
+        "minDrillMm": 0.3,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.1524,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.1524
+            ]
+          },
+          "3.3V": {
+            "classWidthMm": 0.1524,
+            "classDrillMm": 0,
+            "nominalCandidateMm": null,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "7mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "6mil",
+          "msDrill": "0.3mm"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 43,
+  "reason": "unmodeled-region-geometry",
+  "answer": {
+    "status": "unsupported",
+    "reason": "unmodeled-region-geometry",
+    "copyId": null
+  },
+  "toolCalls": [
+    {
+      "tool": "preview_routes",
+      "state": "completed",
+      "isError": false,
+      "status": "unsupported",
+      "reason": "unmodeled-region-geometry",
+      "copyId": null,
+      "sourceBoardId": null,
+      "saved": null,
+      "args": {
+        "session": "1f249894-05e7-4f1f-9aa5-b3fd499fcf93",
+        "boardId": "52caa9452ee66dee",
+        "layer": 1,
+        "nets": [
+          "ENCODER_A"
+        ],
+        "bounds": {
+          "left": 710,
+          "right": 890,
+          "bottom": 715.0000000000001,
+          "top": 815.0000000000001
+        }
+      }
+    }
+  ],
+  "configuredModel": "gpt-6.2-astra",
+  "cli": "codex-cli 0.175.0",
+  "wallSeconds": 64.291,
+  "board": "qwiic-twist",
+  "trial": 1,
+  "runnerRevision": "5269daf2dbbfc44cbb923d5656f0bab736a95989",
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": null,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": null
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "unsupported"
+}

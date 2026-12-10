@@ -1,0 +1,346 @@
+{
+  "mode": "R0-native",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.15239999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.1524
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.17779999999999999,
+        "maxMm": 0.508,
+        "minWidthMm": 0.15239999999999998,
+        "minDrillMm": 0.3,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.1524,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.1524
+            ]
+          },
+          "3.3V": {
+            "classWidthMm": 0.1524,
+            "classDrillMm": 0,
+            "nominalCandidateMm": null,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "7mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "6mil",
+          "msDrill": "0.3mm"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 43,
+  "job": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "ENCODER_A"
+    ],
+    "options": {
+      "layers": [
+        1
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "completed",
+    "saved": false,
+    "verified": false,
+    "copyId": "5dd7367adcebe046",
+    "jobId": "autoroute-1",
+    "progress": 100
+  },
+  "save": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "ENCODER_A"
+    ],
+    "options": {
+      "layers": [
+        1
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "completed",
+    "saved": true,
+    "verified": false,
+    "copyId": "5dd7367adcebe046",
+    "jobId": "autoroute-1",
+    "progress": 100
+  },
+  "copyBoardId": "5dd7367adcebe046",
+  "reopenedRats": 0,
+  "afterDrc": 21,
+  "introducedViolations": [
+    "{\"kind\":\"No Connection\",\"layers\":[1],\"objects\":[[\"Track\",\"6987b9d33e97ec32\"]],\"position\":{\"x\":1078.29225,\"y\":685.6732499999999},\"rule\":\"Common\"}"
+  ],
+  "actualRatline": {
+    "start": {
+      "x": 760,
+      "y": 765.0000000000001
+    },
+    "end": {
+      "x": 840,
+      "y": 765.0000000000001
+    }
+  },
+  "actualCopper": [
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "ENCODER_A",
+      "layerId": 1,
+      "startX": 759.9981,
+      "startY": 764.9981,
+      "endX": 839.9979,
+      "endY": 764.9981,
+      "width": 5.98,
+      "locked": false,
+      "zIndex": -1
+    }
+  ],
+  "changedOtherTypes": [
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE"
+  ],
+  "removedTypes": [],
+  "reopenedConnected": false,
+  "protectedRecords": false,
+  "sourceDesignHash": "6a392843423c88f084d03e33aafe5c0805ada97462d75a71719a4ac44ddd7355",
+  "postDesignHash": "b658d87d28a4d4973592ba72fec74aea95d534a1afa91e9d12a1b1e6fb4af8b5",
+  "wallSeconds": 85.937,
+  "board": "qwiic-twist",
+  "trial": 2,
+  "runnerRevision": "31527b6bda0c62c8c4206d402279a6b2516602c4",
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": null,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": null
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "noNewDrc": false,
+  "maskRestored": false,
+  "status": "failed"
+}

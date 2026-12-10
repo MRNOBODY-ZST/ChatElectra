@@ -1,0 +1,38 @@
+[
+  {
+    "board": "qwiic-twist",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 64.291,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R2-harness-1.json",
+    "evidenceSha256": "e4007034b97f1a768b76844bcaf52244a5a44d68812f17a98ad83ac20ae1b729",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "timeout",
+    "wallSeconds": 48.012,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R2-harness-2.json",
+    "evidenceSha256": "ba299f9fc0beb9bc8de02aab82e4c66f864daed2baef37aa8ad3cd9311ca7c70",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "qwiic-twist",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "timeout",
+    "wallSeconds": 48.292,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R2-harness-3.json",
+    "evidenceSha256": "661c16d5132496dccb0a5aed6c85a072316b62b4ab207e757a6140a0da70f4ca",
+    "candidates": 1,
+    "replans": 0
+  }
+]
