@@ -22,5 +22,17 @@
     "evidenceSha256": "623f647de72cd422ff576e1dba19d81e1cf27345214da1527a050cf3bfd5b651",
     "candidates": 1,
     "replans": 0
+  },
+  {
+    "board": "mosfet-translator",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 55.815,
+    "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+    "evidenceFile": "mosfet-translator-R2-harness-3.json",
+    "evidenceSha256": "cb0a852791e03cfd0297186a566a441aa5e9364864965c62e3019dc21ea0e9c4",
+    "candidates": 1,
+    "replans": 0
   }
 ]

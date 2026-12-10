@@ -1,0 +1,38 @@
+[
+  {
+    "board": "esp32-poe",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 21.703,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R1-deterministic-1.json",
+    "evidenceSha256": "3a298b9f3ccb6819e8d0c55ceef7348a162c4b1c993ee8e7b9d475bd13bdd0b4",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R1-deterministic",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 20.866,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R1-deterministic-2.json",
+    "evidenceSha256": "48756e80d7e13a841b9b75e54e8c537339f2c9632e046e3168283f6f459ca116",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R1-deterministic",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 21.944,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R1-deterministic-3.json",
+    "evidenceSha256": "0cc81cb2266f98da11b882b3242feb27c50306029a8721e537f163acc4be38bb",
+    "candidates": 1,
+    "replans": 0
+  }
+]

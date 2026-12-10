@@ -1,0 +1,38 @@
+[
+  {
+    "board": "esp32-poe",
+    "mode": "R2-harness",
+    "trial": 1,
+    "status": "timeout",
+    "wallSeconds": 131.035,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R2-harness-1.json",
+    "evidenceSha256": "5f684404ce20d9f823e203d1ba5af86989a0a04cb4381d646fc73dae90eae75b",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R2-harness",
+    "trial": 2,
+    "status": "unsupported",
+    "wallSeconds": 55.981,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R2-harness-2.json",
+    "evidenceSha256": "e25f75062d38a5e41103bc5ecefd4a9fd5ed15249f7c3d9ca00ec68273028004",
+    "candidates": 1,
+    "replans": 0
+  },
+  {
+    "board": "esp32-poe",
+    "mode": "R2-harness",
+    "trial": 3,
+    "status": "unsupported",
+    "wallSeconds": 55.742,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R2-harness-3.json",
+    "evidenceSha256": "134ca8a4b0259fb1689e5c30905277a639c109276c2d9cdcdbb3883d96a452c2",
+    "candidates": 1,
+    "replans": 0
+  }
+]

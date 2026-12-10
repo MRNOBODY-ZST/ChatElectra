@@ -1,0 +1,173 @@
+{
+  "mode": "R2-harness",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.381
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.889
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 1.1176
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.17779999999999999
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.3048
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.254,
+        "maxMm": 0.508,
+        "minWidthMm": 0.17779999999999999,
+        "minDrillMm": 0.381,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.3048,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.3048
+            ]
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "10mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "7mil",
+          "msDrill": "15mil"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 0,
+  "beforeDrc": 2,
+  "reason": "requires-one-unrouted-two-pad-net",
+  "answer": {
+    "status": "unsupported",
+    "reason": "requires-one-unrouted-two-pad-net",
+    "copyId": null
+  },
+  "toolCalls": [
+    {
+      "tool": "preview_routes",
+      "state": "completed",
+      "isError": false,
+      "status": "unsupported",
+      "reason": "requires-one-unrouted-two-pad-net",
+      "copyId": null,
+      "sourceBoardId": null,
+      "saved": null,
+      "args": {
+        "session": "6e0712f2-7763-4a51-83b1-e6675132cbb1",
+        "boardId": "52caa9452ee66dee",
+        "layer": 1,
+        "nets": [
+          "TX_LV"
+        ],
+        "bounds": {
+          "left": 0,
+          "right": 187.4016,
+          "bottom": 0,
+          "top": 260.6299
+        }
+      }
+    }
+  ],
+  "configuredModel": "gpt-6.2-astra",
+  "cli": "codex-cli 0.175.0",
+  "wallSeconds": 55.815,
+  "board": "mosfet-translator",
+  "trial": 3,
+  "runnerRevision": "5269daf2dbbfc44cbb923d5656f0bab736a95989",
+  "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "unsupported"
+}
