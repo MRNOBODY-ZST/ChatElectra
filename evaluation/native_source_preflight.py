@@ -95,6 +95,8 @@ def inspect_package(raw, manifest):
         nets = {r[1] for r in pcb["NET"]}
         if len(components) != len(pcb["COMPONENT"]) or len(nets) != len(pcb["NET"]):
             raise ValueError("Duplicate component or network registration")
+        if len({(r[1], r[4]) for r in pcb["PAD_NET"]}) != len(pcb["PAD_NET"]):
+            raise ValueError("Duplicate component pad assignment")
         for r in pcb["PAD_NET"]:
             if r[1] not in components or r[3] not in nets:
                 raise ValueError("Unresolved component or net in PAD_NET")
@@ -109,7 +111,11 @@ def inspect_package(raw, manifest):
             raise ValueError("Unresolved copper LINE net")
         pads = Counter(r[3] for r in pcb["PAD_NET"])
         tracks = Counter(r[3] for r in copper)
-        labels = Counter(r[4] for r in sch["ATTR"] if r[3] == "NET")
+        wire_ids = {r[1] for r in sch["WIRE"]}
+        target_labels = [r for r in sch["ATTR"] if r[3] == "NET" and r[4] in manifest["lowSpeedNetsForFutureMask"]]
+        if any(r[2] not in wire_ids for r in target_labels):
+            raise ValueError("Unresolved schematic wire for low-speed NET label")
+        labels = Counter(r[4] for r in target_labels)
         candidates = {}
         for net in manifest["lowSpeedNetsForFutureMask"]:
             if pads[net] < 2 or not tracks[net] or not labels[net]:
