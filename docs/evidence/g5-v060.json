@@ -1,0 +1,61 @@
+{
+  "release": "0.6.0",
+  "revision": "300d016a33410268a6b4766cd622e00b9a9ec617",
+  "releaseZipSha256": "97f02c3d48ec09ca3c2261a0ae0bc01502cf40de93ce2cb0075b8c8acbba5bd7",
+  "wallSecondsIncludingInput": [
+    {
+      "fixture": "mcu-2l",
+      "runId": "cc95a970fa3e4db48da73308dc5561db",
+      "independentRuns": 1,
+      "seconds": 127.174524
+    },
+    {
+      "fixture": "eco-4l-bank",
+      "runId": "0d5cf99524dc40e9a10817ef5096f764",
+      "independentRuns": 1,
+      "seconds": 296.491983
+    },
+    {
+      "fixture": "blocked-channel",
+      "runId": "5aa252b044b64e9a8ddc69048b289823",
+      "independentRuns": 1,
+      "seconds": 60.634894
+    }
+  ],
+  "mcuPhases": {
+    "runId": "cc95a970fa3e4db48da73308dc5561db",
+    "reportSha256": "c9b435f6b76f07369ead97558545b8422a5d6bd622bf4c2a80d0a66869913f7f",
+    "independentRuns": 1,
+    "coldSessionStartupMs": 11056,
+    "readyToFirstBoardSummaryMs": 81,
+    "readyToReopenAndDrcMs": 77227,
+    "totalIncludingStartupAndExportsMs": 93039,
+    "coldStartToFirstBoardSummaryMs": 11137,
+    "routeCallToTerminalMs": 4768,
+    "userWaitMs": 0
+  },
+  "earlierWarmQueryProfile": {
+    "source": "docs/evidence/mcu-index-latency.json",
+    "pcbRevision": "154a7269011271dd0471106d07bdfc221114c97a2a753b5fb9848e81fa555387",
+    "boardCount": 1,
+    "timedBatches": 1,
+    "observedObjects": 641,
+    "seed": 609,
+    "uniqueSelectedIds": 109,
+    "storage": "warm in-memory SQLite",
+    "p50Method": "sample median",
+    "p95Method": "nearest rank (114th of 120 ordered timings)",
+    "identity": {
+      "samples": 120,
+      "p50Ms": 0.0065,
+      "p95Ms": 0.0119,
+      "maxMs": 0.0675
+    },
+    "bbox": {
+      "samples": 120,
+      "p50Ms": 0.31605,
+      "p95Ms": 0.5154,
+      "maxMs": 0.866
+    }
+  }
+}
