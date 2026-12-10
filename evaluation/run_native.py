@@ -29,6 +29,7 @@ def eagle_import_rules(raw, target):
             or not 0 < low <= high or not 0 <= float(fraction) <= 1):
         return None
     classes = {}
+    signals_for_target = [s for s in board.findall("signals/signal") if s.get("name") == target]
     for cls in board.findall("classes/class"):
         key = cls.attrib["number"]
         signals = [s for s in board.findall("signals/signal") if s.get("class","0")==key]
@@ -44,6 +45,8 @@ def eagle_import_rules(raw, target):
             "nominalCandidateMm":nominal, "widthPolicy":"uniform-remaining-target-copper" if len(same_net)==1
             else "most-frequent-class-copper", "remainingTargetWidthsMm":sorted(same_net)}
     return {"fraction":float(fraction),"minMm":low,"maxMm":high,"minWidthMm":millimeters("msWidth"),
+            "outerLayersOnly":fields.get("layerSetup") == "(1*16)",
+            "targetUsesDefaultClass":len(signals_for_target)==1 and signals_for_target[0].get("class","0")=="0",
             "minDrillMm":millimeters("msDrill"),"classes":classes,
             "sourceParameters":{k:fields[k] for k in ("rvViaOuter","rlMinViaOuter","rlMaxViaOuter","msWidth","msDrill")}}
 

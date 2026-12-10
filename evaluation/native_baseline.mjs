@@ -10,6 +10,7 @@ import { connect,initialize,invokeExternal } from '../extension/scripts/official
 import { runCli } from '../extension/scripts/fixture-project.mjs';
 import { activateBridge,focus,violations,newlyIntroduced } from '../extension/scripts/routing-benchmark.mjs';
 import { applySelectedNet,planSelectedNet } from '../extension/scripts/plan-selected-net.mjs';
+import { projectBottomTrackRow } from './eagle-track.mjs';
 
 const config=JSON.parse(await readFile(process.argv[2],'utf8'));
 // Only the imported project opened by the parent of this subprocess is in scope.
@@ -119,8 +120,24 @@ async function restoreImportedRules(id) {
         }
       }
     }
+    let bottomProjection, expectedTrackForms;
+    const {net,layer}=__CLI__.args;
+    if(layer===2&&source.outerLayersOnly&&source.targetUsesDefaultClass){
+      const [layers,regions,assignments]=await Promise.all([eda.pcb_Layer.getAllLayers(),eda.pcb_PrimitiveRegion.getAll(),eda.pcb_Drc.getNetRules()]);
+      bottomProjection=(${projectBottomTrackRow.toString()})({source,net,layer,layers,regions,assignments,
+        host:eda.sys_Environment.getEditorCurrentVersion(),tracks:config.Physics.Track});
+      if(bottomProjection){
+        const {key,row}=bottomProjection;
+        config.Physics.Track[key].form.data[String(layer)]=row;
+        for(const [field,value] of Object.entries(row)){
+          changes.push({path:['Physics','Track',key,'form','data',String(layer),field],unit:'mm',previous:null,value});
+        }
+        expectedTrackForms=Object.fromEntries(Object.entries(config.Physics.Track).map(([k,r])=>[k,r.form]));
+      }
+    }
     if(changes.length&&!await eda.pcb_Drc.overwriteCurrentRuleConfiguration(config))throw Error('source rule translation rejected');
-    return {status:changes.length?'translated':'unchanged',changes,source};`,{id,source:config.sourceAnnulus});
+    return {status:changes.length?'translated':'unchanged',changes,source,bottomProjection,expectedTrackForms};`,
+      {id,source:config.sourceAnnulus,net:config.net,layer:config.layer});
 }
 async function routingEvidence(job,prior) {
   if(!job.copyId)return {};
@@ -181,10 +198,14 @@ async function attempt() {
   const bridge=await activateBridge(invoke,native);
   if(adapter.ruleTranslation.status==='translated'){
     const ok=await native(`const config=(await eda.pcb_Drc.getCurrentRuleConfiguration()).config;
+      const forms=__CLI__.args.expectedTrackForms;
+      const canonical=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)
+        ?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+      if(forms&&canonical(forms)!==canonical(Object.fromEntries(Object.entries(config.Physics.Track).map(([k,r])=>[k,r.form]))))return false;
       return __CLI__.args.changes.every(c=>{
         const n=c.path.reduce((obj,k)=>obj?.[k],config);
         return Number.isFinite(n)&&Math.abs(n-c.value)<1e-6&&config[c.path[0]][c.path[1]][c.path[2]].unit===c.unit;
-      });`,{changes:adapter.ruleTranslation.changes});
+      });`,{changes:adapter.ruleTranslation.changes,expectedTrackForms:adapter.ruleTranslation.expectedTrackForms});
     if(!ok)throw Error('reopened rules differ');
     adapter.ruleTranslation.checkedAfterReopen=true;
   }

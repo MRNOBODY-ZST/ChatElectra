@@ -1,0 +1,377 @@
+{
+  "board": "bmp280",
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "unit": "mil for test minima, mm for native readback",
+  "host": "4.1.128",
+  "boardId": "52caa9452ee66dee",
+  "ruleBefore": {
+    "editName": "trackWidth",
+    "unit": "mm",
+    "isSetDefault": true,
+    "form": {
+      "status": 1,
+      "data": {
+        "1": {
+          "minValue": 0,
+          "defaultValue": 0,
+          "maxValue": 2.54
+        }
+      }
+    }
+  },
+  "otherClassRules": [
+    "highpower",
+    "lowpower"
+  ],
+  "copper": [
+    {
+      "id": 1,
+      "name": "Top Layer"
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer"
+    }
+  ],
+  "regionCount": 0,
+  "assignments": [
+    {
+      "type": "net",
+      "name": "CS",
+      "Safe Spacing": "default",
+      "Copper Safe Spacing": null,
+      "Plane Safe Spacing": null,
+      "Track": "default",
+      "Net Length Range": "default",
+      "Net Length Tolerance": null,
+      "Blind/Buried Via": "default",
+      "Via Size": "default",
+      "Plane Zone": "default",
+      "Copper Zone": "default",
+      "Solder Mask Expansion": "default",
+      "Paste Mask Expansion": "default",
+      "Creepage Distance": null,
+      "targetNet": null
+    }
+  ],
+  "lines": [
+    {
+      "id": "ie166",
+      "layer": 1,
+      "widthMil": 10
+    },
+    {
+      "id": "ie167",
+      "layer": 1,
+      "widthMil": 10
+    },
+    {
+      "id": "ie168",
+      "layer": 2,
+      "widthMil": 10
+    },
+    {
+      "id": "ie169",
+      "layer": 2,
+      "widthMil": 10
+    },
+    {
+      "id": "ie170",
+      "layer": 2,
+      "widthMil": 10
+    },
+    {
+      "id": "ie171",
+      "layer": 2,
+      "widthMil": 10
+    }
+  ],
+  "calibrations": [
+    {
+      "topMin": 8,
+      "bottomMin": null,
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.2032,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "failedItems": 0,
+      "violations": 34,
+      "target": [
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie171"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie169"
+        }
+      ]
+    },
+    {
+      "topMin": 12,
+      "bottomMin": null,
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.30479999999999996,
+            "defaultValue": 0.30479999999999996,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "failedItems": 0,
+      "violations": 115,
+      "target": [
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            1
+          ],
+          "obj1": "ie166"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            1
+          ],
+          "obj1": "ie167"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            2
+          ],
+          "obj1": "ie168"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            2
+          ],
+          "obj1": "ie169"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            2
+          ],
+          "obj1": "ie170"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            2
+          ],
+          "obj1": "ie171"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie171"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie169"
+        }
+      ]
+    },
+    {
+      "topMin": 8,
+      "bottomMin": 12,
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.2032,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.30479999999999996,
+            "defaultValue": 0.30479999999999996,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "failedItems": 0,
+      "violations": 59,
+      "target": [
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            2
+          ],
+          "obj1": "ie168"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            2
+          ],
+          "obj1": "ie169"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            2
+          ],
+          "obj1": "ie170"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            2
+          ],
+          "obj1": "ie171"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie171"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie169"
+        }
+      ]
+    },
+    {
+      "topMin": 12,
+      "bottomMin": 8,
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.30479999999999996,
+            "defaultValue": 0.30479999999999996,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.2032,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "failedItems": 0,
+      "violations": 90,
+      "target": [
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            1
+          ],
+          "obj1": "ie166"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "trackWidth",
+          "layers": [
+            1
+          ],
+          "obj1": "ie167"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie171"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie169"
+        }
+      ]
+    },
+    {
+      "topMin": 8,
+      "bottomMin": 8,
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.2032,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.2032,
+            "defaultValue": 0.254,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "failedItems": 0,
+      "violations": 34,
+      "target": [
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie171"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "layers": [
+            2
+          ],
+          "obj1": "ie169"
+        }
+      ]
+    }
+  ]
+}
