@@ -9,8 +9,11 @@ from math import gcd, isqrt
 from pathlib import Path
 import re
 
-from gerber_pour import parse_bottom_pour, check, MAX_BYTES, Unsupported
+from gerber_pour import parse_bottom_pour, check, MAX_BYTES, MAX_COMMANDS, MOTION, NET, SELECT, Unsupported
 from pour_contours import segment_distance2, point_distance2, winding
+
+
+FULL_APERTURE = re.compile(r"%ADD([1-9]\d{1,3})([A-Za-z_][A-Za-z0-9_.]*)(?:,([^*%]+))?\*%")
 
 
 def sqrt_bounds(squared):
@@ -142,57 +145,165 @@ def measure(geometry, a, b, diameter, tolerance_nm=20):
 
 def copper_block(lines):
     check(lines.count("G04 Copper Start*")==lines.count("G04 Copper End*")==1,"missing-unique-copper-block")
+    check(lines.index("G04 Copper Start*") < lines.index("G04 Copper End*"), "reversed-copper-block")
     return lines[lines.index("G04 Copper Start*")+1:lines.index("G04 Copper End*")]
 
 
-def track_registration(full, a, b, width):
-    """Match native CS endpoints and aperture to the full export's actual Track section."""
+def object_net_command(line):
+    if line.startswith("G04 #@!") and line.endswith("*"):
+        return line[7:-1].strip()
+    if line.startswith(("%TO.", "%TD")) and line.endswith("*%"):
+        return line[1:-2]
+    return None
+
+
+def find_plotted_track(full, a, b, width, tolerance_nm, expected_net=None):
+    """Identify one actual stroke. The tolerance applies to locating the plotted trace, never to its measured geometry."""
     check(full.count("G04 Track Start*")==full.count("G04 Track End*")==1,"missing-unique-track-block")
-    for header in ("G04 Layer: BottomLayer*", "G04 Scale: 100 percent, Rotated: No, Reflected: No*",
-                   "%MOMM*%", "%FSLAX45Y45*%"):
+    check(len(full) <= MAX_COMMANDS, "full-gerber-command-budget")
+    for header in ("G04 Layer: BottomLayer*", "G04 Scale: 100 percent, Rotated: No, Reflected: No*","G04 Layer Configs: 2*"):
+        prefix = header.split(": ",1)[0] + ": "
+        check([l for l in full if l.startswith(prefix)] == [header], "conflicting-full-gerber-header")
+    object_filters = [l for l in full if l.startswith("G04 Object Configs: ")]
+    check(len(object_filters) == 1 and {"Track","CopperFilled"} <=
+          set(object_filters[0].removeprefix("G04 Object Configs: ").removesuffix("*").split(",")),
+          "full-export-needs-track-and-pour")
+    for header in ("%MOMM*%", "%FSLAX45Y45*%"):
         check(full.count(header)==1, "ambiguous-full-gerber-geometry-frame")
     # Other pad/via aperture definitions may differ. Refuse any image/coordinate
     # transforms, negative polarity, step-repeat, or block apertures in this witness.
-    check(all(not l.startswith("%") or l.startswith(("%ADD","%AM")) or l in ("%MOMM*%","%FSLAX45Y45*%","%LPD*%")
-              for l in full), "unknown-full-gerber-graphics-state")
-    check(not any(l.startswith("G04 #@!") for l in full),"unmodeled-full-gerber-attributes")
-    prefix=full[:full.index("G04 Copper Start*")]
-    check(all(not l.strip() or l.startswith(("G04 ","%ADD","%AM")) or
-              l in ("%MOMM*%","%FSLAX45Y45*%","G75*","%LPD*%") for l in prefix),
+    region = ended = False
+    current_net = track_start_net = None
+    copper_start = full.index("G04 Copper Start*")
+    for line in full:
+        if not line.strip():
+            continue
+        check(not ended and len(line)<4096, "full-gerber-after-end-or-over-budget")
+        if line in ("G04 Track Start*", "G04 Track End*", "G04 Copper Start*", "G04 Copper End*"):
+            check(not region, "graphics-block-crosses-region")
+            if line == "G04 Track Start*":
+                track_start_net = current_net
+        attribute = object_net_command(line)
+        if attribute is not None:
+            check(not region, "full-object-attribute-inside-region")
+            if attribute.startswith("TO.N,") and NET.fullmatch(attribute[5:]):
+                current_net = attribute[5:]
+            elif attribute in ("TD", "TD.N"):
+                current_net = None
+            else:
+                raise Unsupported("unknown-full-object-attribute")
+            continue
+        if re.fullmatch(r"G04 (?!#@!)[^*]*\*",line):
+            continue
+        if (FULL_APERTURE.fullmatch(line)
+                or re.fullmatch(r"%AM[^%]+\*%",line) or line in ("%MOMM*%","%FSLAX45Y45*%","%LPD*%")):
+            check(not region,"full-graphics-state-in-region")
+        elif line == "G36*":
+            check(not region,"nested-full-gerber-region")
+            region = True
+        elif line == "G37*":
+            check(region,"unmatched-full-gerber-region-end")
+            region = False
+        elif line == "M02*":
+            check(not region,"unclosed-full-gerber-region")
+            ended = True
+        elif not (line in ("G01*","G02*","G03*","G75*") or SELECT.fullmatch(line) or MOTION.fullmatch(line)):
+            raise Unsupported("unknown-full-gerber-graphics-state")
+    check(ended,"missing-full-gerber-M02")
+    prefix=full[:copper_start]
+    check(all(l in prefix for l in ("%MOMM*%","%FSLAX45Y45*%","G75*")) and
+          all(not l.startswith(("%ADD","%AM")) for l in full[copper_start:]) and
+          all(object_net_command(l) is None and (not l.strip() or l.startswith(("G04 ","%ADD","%AM")) or
+              l in ("%MOMM*%","%FSLAX45Y45*%","G75*","%LPD*%")) for l in prefix),
           "unknown-full-gerber-initial-state")
-    apertures = {m[1]: Fraction(m[2])*1_000_000 for l in full
-                 if (m:=re.fullmatch(r"%ADD(\d+)C,([\d.]+)\*%",l))}
+    apertures = {}
+    for line in full:
+        if m := FULL_APERTURE.fullmatch(line):
+            check(m[1] not in apertures, "duplicate-full-aperture-definition")
+            apertures[m[1]] = Fraction(m[3])*1_000_000 if m[2] == "C" and re.fullmatch(r"\d+(?:\.\d+)?", m[3] or "") else None
+    def close(p,q):
+        return all(abs(x-y) <= tolerance_nm for x,y in zip(p,q))
     pos = tool = None
     hits=[]
     start=full.index("G04 Track Start*")+1
+    check(start <= full.index("G04 Track End*"), "reversed-track-block")
     for i,l in enumerate(full[start:full.index("G04 Track End*")],start+1):
-        if m:=re.fullmatch(r"G54D(\d+)\*",l):
+        attribute = object_net_command(l)
+        if attribute is not None:
+            track_start_net = attribute[5:] if attribute.startswith("TO.N,") else None
+        elif m:=re.fullmatch(r"G54D(\d+)\*",l):
             tool=m[1]
         elif m:=re.fullmatch(r"G01X(-?\d+)Y(-?\d+)D(01|02)\*",l):
             end=(int(m[1])*10,int(m[2])*10)
-            if m[3]=="01" and apertures.get(tool)==width and {pos,end}=={a,b}:
-                hits.append(i)
+            plotted_width = apertures.get(tool)
+            check(m[3] != "01" or (pos is not None and tool in apertures), "unregistered-track-start-or-aperture")
+            if (m[3]=="01" and pos is not None and plotted_width is not None and abs(plotted_width-width)<=tolerance_nm
+                    and ((close(pos,a) and close(end,b)) or (close(pos,b) and close(end,a)))):
+                check(expected_net is None or track_start_net in (None, expected_net), "track-net-attribute-disagrees-with-capture")
+                check(plotted_width.denominator==1 and plotted_width>0 and pos!=end, "invalid-plotted-capsule")
+                hits.append({"line":i, "startNm":pos, "endNm":end, "diameterNm":int(plotted_width)})
             pos=end
+        elif m:=re.fullmatch(r"G0[23]X(-?\d+)Y(-?\d+)I-?\d+J-?\d+D01\*",l):
+            # An explicitly curved track cannot be the requested single LINE.
+            check(pos is not None and tool in apertures, "unregistered-track-start-or-aperture")
+            pos = (int(m[1])*10, int(m[2])*10)
         elif l.strip():
             raise Unsupported("unmodeled-track-registration-command")
     check(len(hits)==1,"cannot-uniquely-register-native-capsule-in-full-gerber")
     return hits[0]
 
 
-def audit(directory):
-    native_bytes=(directory/"native.json").read_bytes()
-    native=json.loads(native_bytes)
+def track_registration(full, a, b, width):
+    return find_plotted_track(full, a, b, width, tolerance_nm=0)["line"]
+
+
+def read_exports(directory, native):
     contents={}
     for name in ("bottom-full.gbl","bottom-copperfilled.gbl"):
         receipt=native["gerber"][name]
-        raw=(directory/name).read_bytes()
+        with (directory/name).open("rb") as stream:
+            raw=stream.read(MAX_BYTES+1)
         options=receipt["options"]
         check(len(raw)<=MAX_BYTES and len(raw)==receipt["bytes"] and sha256(raw).hexdigest()==receipt["sha256"],
               "gerber-capture-hash-or-length-mismatch")
-        check(options["layers"]==[{"layerId":2,"isMirror":False}] and options["unit"]=="mm"
+        check(options["layers"]==[{"layerId":2,"isMirror":False}] and options["layers"][0]["isMirror"] is False
+              and type(options["layers"][0]["layerId"]) is int and options["unit"]=="mm"
               and options["digitalFormat"]=={"integerNumber":4,"decimalNumber":5} and
               options["objects"]==(None if name=="bottom-full.gbl" else ["CopperFilled"]), "export-options-mismatch")
         contents[name]=raw
+    return contents
+
+
+def pour_geometry(contents):
+    raw = contents["bottom-copperfilled.gbl"]
+    geometry = parse_bottom_pour(raw)
+    check(geometry["status"]=="parsed","pour-parse: "+str(geometry.get("reason")))
+    full=contents["bottom-full.gbl"].decode("ascii").splitlines()
+    filtered=raw.decode("ascii").splitlines()
+    block=copper_block(filtered)
+    check(copper_block(full)==block,"full-vs-filtered-copper-block-differs")
+    begin, end = filtered.index("G04 Copper Start*"), filtered.index("G04 Copper End*")
+    # sourceLine is one-based. Check drawing and state as well: an outside polarity,
+    # move or tool selection could change an otherwise byte-identical copper block.
+    check(all(begin + 1 < o["sourceLine"] < end + 1 for o in geometry["objects"]),
+          "filtered-geometry-outside-copper-block")
+    check(all(not l.strip() or l.startswith(("G04 ", "%ADD")) or l in ("%MOMM*%", "%FSLAX45Y45*%", "G75*", "%LPD*%")
+              for l in filtered[:begin]) and
+          all(not l.strip() or l.startswith("G04 ") or l == "M02*" for l in filtered[end+1:]),
+          "filtered-graphics-state-outside-copper-block")
+    tools = {m[1] for line in block if (m := SELECT.fullmatch(line))}
+    def selected_definitions(lines):
+        return Counter(line for line in lines if (m := re.match(r"%ADD(\d+)\D", line)) and m[1] in tools)
+    check(selected_definitions(full) == selected_definitions(filtered)
+          and all(line in full for line in ("%MOMM*%","%FSLAX45Y45*%","G75*")),
+          "full-vs-filtered-aperture-or-coordinate-format-differs")
+    return geometry, full
+
+
+def audit(directory):
+    native_bytes=(directory/"native.json").read_bytes()
+    native=json.loads(native_bytes)
+    contents=read_exports(directory,native)
     frames=native["frames"]
     linked=[p for p in frames if p["linked"] is not None]
     actual=native["globalBottomPoured"]
@@ -208,18 +319,7 @@ def audit(directory):
         return int(value)
     a,b=[tuple(nm(x) for x in trace[k]) for k in ("a","b")]
     width=nm(trace["widthMil"])
-    raw=contents["bottom-copperfilled.gbl"]
-    geometry=parse_bottom_pour(raw)
-    check(geometry["status"]=="parsed","pour-parse: "+str(geometry.get("reason")))
-    full=contents["bottom-full.gbl"].decode("ascii").splitlines()
-    filtered=raw.decode("ascii").splitlines()
-    block=copper_block(filtered)
-    check(copper_block(full)==block,"full-vs-filtered-copper-block-differs")
-    tools={m[1] for line in block if (m:=re.fullmatch(r"(?:G54)?D(\d+)\*",line))}
-    check(all([s for s in full if re.match(r"%ADD"+tool+r"\D",s)] ==
-              [s for s in filtered if re.match(r"%ADD"+tool+r"\D",s)] for tool in tools)
-          and all(line in full for line in ("%MOMM*%","%FSLAX45Y45*%","G75*")),
-          "full-vs-filtered-aperture-or-coordinate-format-differs")
+    geometry,full=pour_geometry(contents)
     registration=track_registration(full,a,b,width)
     counts=Counter(obj["shape"] for obj in geometry["objects"])
     return {"status":"bounded","boardId":native["boardId"],"trace":trace,"nativeSha256":sha256(native_bytes).hexdigest(),
