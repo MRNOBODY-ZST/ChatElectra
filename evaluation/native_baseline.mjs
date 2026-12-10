@@ -182,6 +182,13 @@ async function attempt() {
   if(boards?.length!==1)throw Error('expected one imported PCB');
   const id=boards[0].uuid;
   await focus(native,id);
+  if (config.controlReopen) {
+    if (config.controlReopen !== id) throw Error('unexpected PCB on fresh-process readback');
+    const bridge = await activateBridge(invoke,native);
+    await call('inspectBoard',{boardId:id,limit:1});
+    const {stage} = await import('./bmp280-fill-control.mjs');
+    return {status:'diagnostic',bridge,read:await stage(native,id,await observe(id))};
+  }
   // Board-only EAGLE/KiCad import creates a PCB with no Board/schematic parent.
   // Attach it to an empty schematic only in this disposable local project,
   // without importing schematic changes or regenerating any PCB primitives.
@@ -221,6 +228,10 @@ async function attempt() {
   await call('inspectBoard',{boardId:id,limit:1});
   const before=await observe(id), rat=before.ratlines[0];
   const result={mode:config.mode,bridge,adapter,sourceBoardId:id,beforeRatlines:before.rats,beforeDrc:before.drc.length};
+  if (config.controlArm) {
+    const {runControl} = await import('./bmp280-fill-control.mjs');
+    return {...result,...await runControl({native,id,observe,before,arm:config.controlArm})};
+  }
   if(config.mode==='R1-deterministic'||config.mode==='R2-harness'){
     // Observed ratsnest supplies the endpoints. The hidden reference segment is
     // never handed to the planner. The scope is the target/source board area.
