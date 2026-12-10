@@ -17,8 +17,11 @@ function host(edit = () => {}) {
     if (code.includes('inspectBoard')) return {boardId:'source',projectId:'project'};
     let action, answer;
     if (code.includes('inspectNet')) {
+      assert(!code.includes('inspectNet(__CLI__.args)'), 'bridge schema rejects internal focus-binding arguments');
       action='rat';
       answer={boardId:'source',unit:'mil',net:'KEY',ratlineCalculation:'active',ratlines:{hasMore:false,items:[rat]}};
+    } else if (code.includes('getCurrentRuleConfiguration')) {
+      action='rules'; answer={assignments:[],rules:{config:{}},pairs:{}};
     } else if (code.includes('const anchors = []')) {
       action='anchors'; answer=[left,right];
     } else if (code.includes('getDocumentSource')) {
@@ -45,7 +48,7 @@ test('capture binds a unique live straight gap, stable anchors and bottom copper
   assert.equal(result.observedFillInventorySha256,copperInventorySha256(frames,result.gap));
   assert.deepEqual(result.gap.anchors,[left,right]);
   assert.equal('trace' in result,false);
-  assert.deepEqual(calls,['source','rat','anchors','copper','bottom-full','bottom-copperfilled','copper','rat','anchors','source']);
+  assert.deepEqual(calls,['source','rat','anchors','rules','copper','bottom-full','bottom-copperfilled','copper','rat','anchors','rules','source']);
 });
 
 for (const [label, mutate, change, reason] of [
@@ -59,5 +62,6 @@ for (const [label, mutate, change, reason] of [
   ['anchor no longer at tip',(k,o)=>{if(k==='rat')o.ratlines.items[0].start.y=1;},{},/end-of-a-bottom/],
   ['anchor project changes',(k,o,c)=>{if(k==='source' && c.includes('copper'))o.projectId='other';},{},/project-or-tab/],
   ['new ratline identity',(k,o,c)=>{if(k==='rat' && c.includes('copper'))o.ratlines.items[0].primitiveId='new';},{},/ratline-or-anchor/],
+  ['changed spacing rules',(k,o,c)=>{if(k==='rules' && c.includes('copper'))o.pairs.changed=true;},{},/inventory-changed/],
   ['source edited during export',(k,o,c)=>{if(k==='source' && c.includes('copper'))o.source=o.source.replace('"width":5','"width":6');},{},/revision-project/],
 ]) test(label, async () => assert.rejects(readGapCopper(host(mutate).invoke,{...query,...change}),reason));

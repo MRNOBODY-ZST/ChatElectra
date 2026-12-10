@@ -4,14 +4,15 @@ import { pathToFileURL } from 'node:url';
 import { connect, initialize, invokeExternal } from '../extension/scripts/official-mcp.mjs';
 import { checkpoint } from './capture-pour-clearance.mjs';
 import { captureCopper } from './bmp280-export-copper.mjs';
-import { copperInventorySha256, stable } from './copper-inventory.mjs';
+import { copperInventorySha256, stable, sha } from './copper-inventory.mjs';
 
 const text = value => typeof value === 'string' && value.trim() === value && !!value;
 const point = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite);
 const equalPoint = (a,b) => a[0] === b[0] && a[1] === b[1];
 
 async function observeGap(invoke, {boardId, net, startId, endId}, records) {
-  const target = await invoke('return await external.chatElectra.inspectNet(__CLI__.args);', {boardId, net, limit:2});
+  const target = await invoke('const {boardId,net,limit}=__CLI__.args; return await external.chatElectra.inspectNet({boardId,net,limit});',
+    {boardId, net, limit:2});
   if (target.boardId !== boardId || target.unit !== 'mil' || target.net !== net ||
       target.ratlineCalculation !== 'active' || target.ratlines?.hasMore !== false ||
       target.ratlines?.items?.length !== 1) throw Error('expected-one-current-ratline-on-target-net');
@@ -81,10 +82,16 @@ export async function readGapCopper(invoke, request) {
     await verifyBoundTab(); const result = await (async () => {${code}})(); await verifyBoundTab(); return result;`,
     {...args,__bound:{boardId,tabId:before.tabId,projectId:before.projectId}});
   const observed = await observeGap(boundInvoke,request,before.records);
+  const readRuleSnapshot = () => boundInvoke(`
+    const [rules,assignments,pairs] = await Promise.all([eda.pcb_Drc.getCurrentRuleConfiguration(),
+      eda.pcb_Drc.getNetRules(),eda.pcb_Drc.getNetByNetRules()]);
+    return {rules,assignments,pairs};`);
+  const ruleSnapshot = await readRuleSnapshot();
   const result = await captureCopper({native:boundInvoke,id:boardId,lineId:startId,traceNet:net,pourNet,additionalPourNets,
     records:before.records,read:{normalizedRecordSha256:before.identity.designSha256},verifyInventoryWindow:true,returnEndFrames:true});
   if (stable(result.trace) !== stable(observed.gap.anchors[0])) throw Error('anchor-changed-before-export');
   const confirmed = await observeGap(boundInvoke,request,before.records);
+  const ruleEndSha256 = sha(await readRuleSnapshot());
   const after = await checkpoint(invoke,boardId);
   if (stable(observed) !== stable(confirmed)) throw Error('ratline-or-anchor-changed-during-export');
   if (after.identity.designSha256 !== before.identity.designSha256 || before.projectId !== after.projectId ||
@@ -92,13 +99,14 @@ export async function readGapCopper(invoke, request) {
   const {gap,ratlineId} = observed;
   const fillInventorySha256 = copperInventorySha256(result.frames,gap);
   const captureStart = {...before.identity, projectId:before.projectId, tabId:before.tabId,sessionId:session,
-    ratlineId:observed.ratlineId,fillInventorySha256};
-  const captureEnd = {...after.identity, projectId:after.projectId, tabId:after.tabId,sessionId:session,ratlineId:confirmed.ratlineId,
+    ratlineId:observed.ratlineId,ruleSha256:sha(ruleSnapshot),fillInventorySha256};
+  const captureEnd = {...after.identity, projectId:after.projectId, tabId:after.tabId,sessionId:session,ratlineId:confirmed.ratlineId,ruleSha256:ruleEndSha256,
     fillInventorySha256:copperInventorySha256(result.endFrames,confirmed.gap)};
   if (stable(captureStart) !== stable(captureEnd)) throw Error('gap-or-bottom-fill-inventory-changed');
   return {kind:'unrouted-bottom-gap/v1', ...before.identity, normalizedRecordSha256:before.identity.designSha256,
     projectId:board.projectId, sessionId:session, unit:'mil', bridge:{version:bridge.version,host:bridge.hostVersion},
-    gap, ratlineId, ratlineCalculation:'active', ratlineCount:1, pourNet, additionalPourNets,
+    gap, ratlineId, ratlineCalculation:'active', ratlineCount:1, pourNet, additionalPourNets,ruleSnapshot,
+    nativeRecordTypes:[...new Set([...before.records.keys()].map(key=>JSON.parse(key).type))].sort(),
     observedFillInventorySha256:fillInventorySha256, captureStart, captureEnd,
     frames:result.frames,globalBottomPoured:result.globalBottomPoured,plots:result.plots};
 }
