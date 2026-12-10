@@ -1,0 +1,135 @@
+{
+  "case": "self-authored-native-trace-gap",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.5.0",
+    "host": "4.1.128"
+  },
+  "source": "db3886abeed88254",
+  "copy": "43348fd8ae26f85e",
+  "preview": {
+    "status": "planned",
+    "reason": "direct-trace-gap",
+    "gridMil": 10,
+    "expandedStates": 0,
+    "obstacleChecks": 0,
+    "blockerIds": [],
+    "points": [
+      {
+        "x": 300,
+        "y": 500
+      },
+      {
+        "x": 700,
+        "y": 500
+      }
+    ],
+    "lengthMil": 400,
+    "bendCount": 0,
+    "boardId": "db3886abeed88254",
+    "net": "TEST_IO",
+    "layer": 1,
+    "bounds": {
+      "left": 260,
+      "bottom": 450,
+      "right": 740,
+      "top": 550
+    },
+    "usableBounds": {
+      "left": 260,
+      "right": 740,
+      "bottom": 450,
+      "top": 550
+    },
+    "widthMil": 8,
+    "clearanceMil": 6,
+    "maxStates": 20000,
+    "sourceRevision": "551d58fff727251a907057d1341f48b525ecbc05addcfc5fad16c1c642b8c924",
+    "ruleSources": {
+      "width": {
+        "field": "Track",
+        "reference": "default",
+        "ruleKey": "trackWidth",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Physics",
+          "Track",
+          "trackWidth"
+        ]
+      },
+      "widthRangeMil": [
+        5,
+        100
+      ],
+      "spacing": {
+        "field": "Safe Spacing",
+        "reference": "default",
+        "ruleKey": "safeClearance",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Spacing",
+          "Safe Spacing",
+          "safeClearance"
+        ]
+      },
+      "table": "1",
+      "foreignSpacing": []
+    },
+    "endpointIds": [
+      "7115d3b5a4c6f0b8",
+      "272a69bde1fff43e"
+    ],
+    "obstacleCount": 0,
+    "connectionMode": "trace-end-gap",
+    "widthSelection": "matching-existing-traces-within-layer-limits",
+    "boardOutline": {
+      "kind": "rectangle",
+      "records": 1,
+      "edgeClearanceMil": 11.8,
+      "edgeBoxes": 0
+    },
+    "directProbe": {
+      "verdict": "no-conflict-in-checked-primitives",
+      "conflictIds": [],
+      "hasMore": false
+    },
+    "baselineId": "322ce6434c7743875da7b0d90691416a32826178dd6cdb52654f765bdef6f915"
+  },
+  "saved": true,
+  "reopened": true,
+  "ratlines": [
+    1,
+    0
+  ],
+  "drc": [
+    3,
+    1
+  ],
+  "introducedViolations": [],
+  "retainedCopperIds": [
+    "272a69bde1fff43e",
+    "7115d3b5a4c6f0b8",
+    "edb1d0e50762a06e"
+  ],
+  "added": [
+    {
+      "id": "4697220c932d4809",
+      "net": "TEST_IO",
+      "layer": 1,
+      "width": 8,
+      "locked": false,
+      "a": [
+        300,
+        500
+      ],
+      "b": [
+        700,
+        500
+      ]
+    }
+  ],
+  "sourceHash": "b07b189e2f0ce59c4aca3d954bde64d513c4687c9e2ce88c4bdeff6d94a98a55",
+  "sourceUnchanged": true
+}

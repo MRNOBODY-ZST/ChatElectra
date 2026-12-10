@@ -21,3 +21,13 @@
 python evaluation/run_native.py --board qwiic-twist --mode R1-deterministic --trials 1 --out ./qwiic-outline-replay
 npm --prefix extension test -- src/board-outline.test.mjs src/plan-selected-net.test.mjs scripts/multi-net.test.mjs
 ```
+
+## 自建实板格式夹具的断口回验
+
+在两个焊盘各拉出一段 8 mil 的顶层线，旁边保留一段已锁定的异网铜。规划器 `fb13c76` 从宿主唯一飞线的两个导线端点读取 8 mil 线宽，核对当前层的 5–100 mil 原生规则后，在副本内增加一段 400 mil 长的直线。保存并重新打开副本后，飞线由 1 变为 0，完整 DRC 明细由 3 项变为 1 项，新增违规为 0。原有三段铜的 ID、网络、几何、宽度和锁定状态逐项相等；回开源板仍有 1 根飞线，原生设计摘要相同。剩余 1 项既有 DRC 明细计入结果。此为自建夹具的一次 LCEDA 4.1.128 实机结果。六块留出板另按冻结标准统计。[独立回执](trace-gap-native.json) · [生成与回验脚本](../trace-gap-regression.mjs)
+
+```powershell
+node evaluation/trace-gap-regression.mjs ./trace-gap-replay.json
+```
+
+**留出板后续复验。** Qwiic Twist 的 EAGLE 默认网络类宽度为 0，源板 `msWidth` 为 6 mil。原生导入时该层的 `minValue` 与 `defaultValue` 同为 0。评测器在临时工程以源板下限恢复最小线宽，并从剩余的目标网络铜读取唯一线宽，保存、重开后进入规划。R1 使用宿主飞线与已有两端铜，已通过板框、宽度、间距和端点检查。在 34.641 秒时因 `unmodeled-region-geometry` 退出，源板有 1 根飞线、43 项已有 DRC。独立查得两端线宽均为 6 mil，直连走廊与顶层 GND 覆铜边框 `ie53` 相交。仅凭覆铜边框不能推导导线到实际填充边的距离。本次未生成副本或新铜，也未取得留出任务的通过回执。[复验与规则转换明细](copper-gap/qwiic-twist-R1-deterministic-1.json) · [同一遮盖输入的区域回读](copper-gap/corridor-observation.json)

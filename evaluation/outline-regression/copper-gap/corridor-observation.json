@@ -1,0 +1,212 @@
+{
+  "source": "Independent read-only inspectRegion on freshly imported masked Qwiic Twist before adapter translations",
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "nativeRatline": {
+    "primitiveId": "ratie178ie181",
+    "net": "ENCODER_A",
+    "startId": "ie178",
+    "endId": "ie181",
+    "start": {
+      "x": 760,
+      "y": 765.0000000000001
+    },
+    "end": {
+      "x": 840,
+      "y": 765.0000000000001
+    },
+    "length": 80,
+    "locked": false
+  },
+  "actualQueryBbox": {
+    "left": 695,
+    "right": 905,
+    "bottom": 700.0000000000001,
+    "top": 830.0000000000001
+  },
+  "actualQueryCount": 50,
+  "filteredBbox": {
+    "left": 751,
+    "right": 849,
+    "bottom": 756.0000000000001,
+    "top": 774.0000000000001
+  },
+  "filter": "inclusive bbox overlap",
+  "haloMil": 9,
+  "items": [
+    {
+      "id": "ie178",
+      "type": "Line",
+      "net": "ENCODER_A",
+      "layer": 1,
+      "locked": false,
+      "bbox": {
+        "left": 747,
+        "right": 763,
+        "top": 768.0000000000001,
+        "bottom": 752
+      },
+      "detail": {
+        "kind": "line",
+        "start": {
+          "x": 760,
+          "y": 765.0000000000001
+        },
+        "end": {
+          "x": 750,
+          "y": 755
+        },
+        "widthMil": 6.000000000000001
+      }
+    },
+    {
+      "id": "ie181",
+      "type": "Line",
+      "net": "ENCODER_A",
+      "layer": 1,
+      "locked": false,
+      "bbox": {
+        "left": 837,
+        "right": 858,
+        "top": 768.0000000000001,
+        "bottom": 747
+      },
+      "detail": {
+        "kind": "line",
+        "start": {
+          "x": 855,
+          "y": 750
+        },
+        "end": {
+          "x": 840,
+          "y": 765.0000000000001
+        },
+        "widthMil": 6.000000000000001
+      }
+    },
+    {
+      "id": "ie182",
+      "type": "Line",
+      "net": "ENCODER_A",
+      "layer": 1,
+      "locked": false,
+      "bbox": {
+        "left": 747,
+        "right": 753,
+        "top": 758,
+        "bottom": 697.0000000000002
+      },
+      "detail": {
+        "kind": "line",
+        "start": {
+          "x": 750,
+          "y": 755
+        },
+        "end": {
+          "x": 750,
+          "y": 700.0000000000001
+        },
+        "widthMil": 6.000000000000001
+      }
+    },
+    {
+      "id": "ie375",
+      "type": "Attribute",
+      "net": "",
+      "layer": 3,
+      "locked": false,
+      "bbox": {
+        "left": 719.309090909091,
+        "right": 780.6909090909091,
+        "top": 781.8363636363637,
+        "bottom": 755
+      },
+      "componentId": "ie370",
+      "designator": "C2",
+      "detail": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "ie465",
+      "type": "Component",
+      "net": "",
+      "layer": 2,
+      "locked": false,
+      "bbox": {
+        "left": 286.90786999999995,
+        "right": 932.77717,
+        "top": 779.6275600000001,
+        "bottom": 220.37243999999993
+      },
+      "detail": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "ie52",
+      "type": "Pour",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "bbox": {
+        "left": -0.1,
+        "right": 1200.1000000000001,
+        "top": 1000.1,
+        "bottom": -0.1
+      },
+      "detail": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "ie53",
+      "type": "Pour",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "bbox": {
+        "left": -0.1,
+        "right": 1200.1000000000001,
+        "top": 1000.1,
+        "bottom": -0.1
+      },
+      "detail": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "ie541",
+      "type": "Component",
+      "net": "",
+      "layer": 2,
+      "locked": false,
+      "bbox": {
+        "left": 388.83701,
+        "right": 817.77717,
+        "top": 974.4307100000001,
+        "bottom": 773.83701
+      },
+      "detail": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "ie541ie4",
+      "type": "Fill",
+      "net": "",
+      "layer": 4,
+      "locked": false,
+      "bbox": {
+        "left": 703.4039399999999,
+        "right": 759.9031500000001,
+        "top": 864.19449,
+        "bottom": 773.8370099999999
+      },
+      "componentId": "ie541",
+      "designator": "LOGO2",
+      "detail": {
+        "kind": "summary"
+      }
+    }
+  ]
+}
