@@ -3,7 +3,11 @@ import math
 import unittest
 from unittest.mock import patch
 
-from pour_contours import measure_trace_clearances
+from pour_contours import measure_trace_clearances as measure_registered
+
+
+def measure_trace_clearances(fills, traces):
+    return measure_registered(fills, traces, source_frame="registered-svg-mil")
 
 
 def polygon(points):
@@ -27,6 +31,9 @@ def line(a, b, width=2, name="track"):
 
 
 class PourContours(unittest.TestCase):
+    def test_unregistered_source_has_no_distance(self):
+        result = measure_registered([fill(rectangle(0, 0, 10, 10))], [line([12, 3], [12, 7])])
+        self.assertEqual(result, {"status":"unknown","reason":"unregistered-contour-coordinate-frame","traces":[]})
     def test_actual_svg_y_is_inverted_and_distance_includes_radius(self):
         # Place the polygon strictly above Y=0 in PCB space. Mixing the two
         # frames would report a clearance of 219 mil rather than 9 mil.

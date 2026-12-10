@@ -147,7 +147,9 @@ def inspect_copied_board(directory, session, board_id):
     if region and region["parent"] == top[0]["id"] and region["layer"] == top[0]["layer"]:
         matches = [p for p in read["all"] if p["parent"] == region["parent"] and p["layer"] == region["layer"]]
         if len(matches) == 1 and matches[0]["id"] == region["id"] and matches[0]["fillCount"] == len(region["fills"]):
-            clearance = measure_trace_clearances(region["fills"], area["anchors"])
+            # This probe has no matching manufacturing plot for the Qwiic
+            # readback. SDK contour coordinates need independent registration.
+            clearance = measure_trace_clearances(region["fills"], area["anchors"], source_frame=None)
         else:
             clearance = {"status": "unknown", "reason": "native-fill-inventory-disagrees-with-linked-region"}
     else:

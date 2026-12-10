@@ -1,7 +1,7 @@
 """Measure round-ended PCB traces against filled, straight-edged SDK contours.
 
 Caller selects the same native copper layer and supplies the complete set of
-relevant fills. SVG contour Y is negated once into PCB mil. This diagnostic
+relevant fills already registered in SVG mil. Their Y is negated once into PCB mil. This diagnostic
 does not establish fill freshness, connectivity, or clearance to other objects.
 """
 from fractions import Fraction
@@ -224,13 +224,15 @@ def measure_trace(trace, groups, edge_count, budget):
             "centerlineTouchesContour": best[0] == 0, "startHasNonzeroWinding": in_copper}
 
 
-def measure_trace_clearances(fills, traces):
+def measure_trace_clearances(fills, traces, *, source_frame=None):
     """Return same-layer trace-to-fill set distances in mil, or an explicit unknown.
 
     Fills are independent solids. Winding combines subpaths only within the same
     fill. Edge clearance is zero both at contact and inside the filled copper.
     The integer lower bound can be compared directly to a threshold in micro-mil.
     """
+    if source_frame != "registered-svg-mil":
+        return {"status":"unknown","reason":"unregistered-contour-coordinate-frame","traces":[]}
     try:
         budget = Budget()
         groups, ring_count, edge_count = read_fills(fills, budget)
