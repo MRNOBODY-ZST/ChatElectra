@@ -8,6 +8,12 @@
 
 汇总时保留两份原始 JSON。按 `packet` 和评阅表对应的 K、M、T 解码，再逐图逐维并列两人的分数和定位理由。单人回传注明人数，同分保留并列，`null` 表示资料不足并单列。两份 ECO 的移动目标不同，比较结果描述这一工程在两个真实位置的可读性。当前材料无法区分不同布线算法的优劣。[冻结工程与意图](../../tests/cases/eco-4l/bank/contract.json) · [已保存板的原生验证](../../tests/cases/eco-4l/bank/reopen-report.json)
 
+收到任意份数的真实回传后，可由组织者离线核对。省略回传路径时列出待收表单；仅收到一份时按实际人数并列各维数值与理由。程序验证 HTML 哈希及整套盲码、评分范围、低分或“资料不足”的理由，并拒绝重复表单或重复评阅人代号。输出记录原件 SHA-256 与事先看过图的申报。
+
+```powershell
+python evaluation/blind-review/collect.py evaluation/blind-review/forms/organizer-key.json ./review-one.json ./review-two.json
+```
+
 要给新一组评阅人生成不同盲码，在项目根目录运行以下命令。生成器需要 Python 3.11+ 和 Pillow，输入来自仓库内三张宿主 PNG。它用相同的像素矩形无插值裁切，剥离原文件名及图片元数据。输出目录须为新目录。
 
 ```powershell
