@@ -95,7 +95,8 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
   try {
     register('bridgeInfo', '查询版本、坐标单位与可用工具；无需打开工程。', [], '', () => ({
       name: 'ChatElectra', version: manifest.version, protocolVersion: 1, namespace: 'chatElectra',
-      hostVersion: api.sys_Environment.getEditorCurrentVersion(), unit: 'mil', tools: [...names]
+      hostVersion: api.sys_Environment.getEditorCurrentVersion(), unit: 'mil', tools: [...names],
+      capabilities: { regionPourState: true }
     }));
     register('inspectBoard', '读取当前活动 PCB 概况、铜层、一页器件与网络。后续分页传 boardId。',
       [['boardId', 'string', '续页时绑定先前读取的 PCB UUID'], ...paging], '{limit: 20}', fields =>
@@ -116,8 +117,9 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
       }));
     register('inspectRegion', '读取区域内一页原生图元与几何。用返回的游标和相同查询翻页。',
       [board, ['bbox', 'object', 'mil 坐标 {left,bottom,right,top}', true], ['layers', 'number[]', '图层 ID'],
-        paging[1], ['cursor', 'string', '上一页的 nextCursor']], '__CLI__.args', fields => inspectRegion(api, {
-        boardId: requiredText(fields, 'boardId'), bbox: fields.bbox, layers: fields.layers,
+        paging[1], ['cursor', 'string', '上一页的 nextCursor'], ['includePourState', 'boolean', '读取覆铜边框及关联填充状态']],
+      '__CLI__.args', fields => inspectRegion(api, {
+        boardId: requiredText(fields, 'boardId'), bbox: fields.bbox, layers: fields.layers, includePourState: fields.includePourState,
         limit: numberField(fields, 'limit'), cursor: optionalText(fields, 'cursor')
       }));
     register('inspectNetRules', '读取目标网络及网络类的规则引用、布线宽度、过孔尺寸、标称间距表及差分对。',

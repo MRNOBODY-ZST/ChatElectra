@@ -77,11 +77,11 @@ function rulesForLayer(rules, layer, anchorWidth) {
       spacing: rules.spacing.source, table: tables[0].tableKey } };
 }
 
-async function regionItems(call, boardId, bbox) {
+async function regionItems(call, boardId, bbox, includePourState = false) {
   const all = [], seen = new Set(), ids = new Set();
   let cursor;
   for (let page = 0; page < 40; page++) {
-    const result = await call('inspectRegion', { boardId, bbox, limit: 50, cursor });
+    const result = await call('inspectRegion', { boardId, bbox, limit: 50, cursor, ...(includePourState ? {includePourState:true} : {}) });
     if (result.boardId !== boardId || result.unit !== 'mil' || !Array.isArray(result.items)) throw Error('[INVALID_REGION] 局部几何不完整。');
     for (const item of result.items) {
       if (!item.id || ids.has(item.id)) throw Error('[INVALID_PAGE] 区域查询返回重复或缺失的图元 ID。');
@@ -100,10 +100,27 @@ function samePoint(a, b) {
     Math.hypot(a.x - b.x, a.y - b.y) <= eps;
 }
 
+function unmodeledObject(item, roi) {
+  const {id, type, layer, net, bbox, detail} = item;
+  const object = { id, type, layer, net, bbox };
+  if (type === 'Pour') {
+    // findPrimitives reports the stroked frame's bounding box. A search box
+    // inside it says nothing about the presence, freshness or shape of copper.
+    const contains = bbox.left <= roi.left && bbox.right >= roi.right && bbox.bottom <= roi.bottom && bbox.top >= roi.top;
+    const frameBboxRelation = contains ? 'contains-query-bbox' : 'overlaps-query-bbox';
+    const pour = detail?.kind === 'pour' ? detail : undefined;
+    return { ...object, frameBboxRelation, cause: pour?.link?.state ?? 'pour-detail-unavailable', pour,
+      requiredEvidence: 'current-linked-fill-contours-and-applicable-track-to-pour-spacing' };
+  }
+  if (type === 'Region') return { ...object, cause:'regional-rules-unresolved', ruleTypes:detail?.ruleTypes };
+  if (type === 'Fill' || type === 'Hole') return { ...object, cause:'geometry-and-applicable-spacing-unresolved' };
+  return { ...object, cause:'unsupported-primitive-type' };
+}
+
 function compileGeometry(items, rat, outline, layer, roi, net, board, gap) {
   const ignoredLayers = new Set([3,4,5,6,7,8,9,10]);
   const endpoints = [rat.startId,rat.endId];
-  const obstacles = [], unsupportedIds = [];
+  const obstacles = [], unmodeled = [];
   const boardLayers = board.copperLayers.map(l => l.id);
   for (const item of items) {
     if (outline.ids.has(item.id)) continue;
@@ -115,7 +132,7 @@ function compileGeometry(items, rat, outline, layer, roi, net, board, gap) {
     if (endpoints.includes(item.id)) continue;
     if (item.type === 'Region' || item.type === 'Hole' || (item.layer === layer && ['Fill','Pour'].includes(item.type))) {
       // Their local rules / clearance matrix cells are not resolved by inspectNetRules.
-      unsupportedIds.push(item.id);
+      unmodeled.push(unmodeledObject(item, roi));
     } else if (item.type === 'Via' || (item.layer === 12 && ['Pad','ComponentPad'].includes(item.type))) {
       obstacles.push({ id: item.id, bbox: item.bbox });
     } else if (item.type === 'Component') {
@@ -126,10 +143,14 @@ function compileGeometry(items, rat, outline, layer, roi, net, board, gap) {
     } else if (item.layer === layer && ['Line','Arc','Polyline','Pad','ComponentPad'].includes(item.type)) {
       obstacles.push({ id: item.id, bbox: item.bbox });
     } else {
-      unsupportedIds.push(item.id);
+      unmodeled.push(unmodeledObject(item, roi));
     }
   }
-  if (unsupportedIds.length) return unsupported('unmodeled-region-geometry', { objectIds: unsupportedIds.slice(0, 12) });
+  if (unmodeled.length) {
+    const objects = unmodeled.slice(0, 12);
+    return unsupported('unmodeled-region-geometry', { objectIds: objects.map(item => item.id), objectCount: unmodeled.length,
+      objects, queryBbox: roi, connectionMode: gap ? 'trace-end-gap' : 'two-pads' });
+  }
   if (gap) {
     if (!endpoints.every(id => items.some(item => item.id === id))) return unsupported('missing-trace-gap-anchors');
     return { obstacles: obstacles.sort((a,b) => a.id.localeCompare(b.id)) };
@@ -269,10 +290,11 @@ export async function loadRoutingProblem(options) {
   const halo = clearanceMil + widthMil / 2;
   const roi = gap ? span(rat.start,rat.end,halo) :
     { left: area.left - halo, right: area.right + halo, top: area.top + halo, bottom: area.bottom - halo };
-  const items = await regionItems(call, boardId, roi);
+  const items = await regionItems(call, boardId, roi, bridge.capabilities?.regionPourState === true);
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
   const geometry = compileGeometry(items, rat, outline, layer, roi, net, board,gap);
-  if (geometry.status) return geometry;
+  if (geometry.status) return { ...geometry, boardId, net, layer, unit:'mil', widthMil, clearanceMil,
+    endpoints:[{id:rat.startId,...rat.start}, {id:rat.endId,...rat.end}] };
   const boundary = edgeObstacles(outline,edgeMil,clearanceMil);
   const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil,
     obstacles: [...geometry.obstacles,...boundary], directOnly:gap, gridMil, maxStates };

@@ -103,7 +103,7 @@ codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--
 | `inspectBoard` | 首次请求可传 `{limit:20}`，返回 `boardId`、铜层、器件/网/线段/过孔统计和一页对象。续页带 `boardId, offset, limit`。坐标单位 mil。 |
 | `inspectSelection` | `boardId, offset?, limit?`。批量读取工程师在目标 PCB 选中的对象，包括网络和锁定属性。 |
 | `inspectNet` | `boardId, net, limit?, cursor?, ratlineCursor?`。返回指定网络的几何、锁定状态、直线/弧线/折线/过孔统计、飞线和计算状态。两个分页游标分别来自 geometry 和 ratlines。 |
-| `inspectRegion` | `boardId, bbox, layers?, limit?, cursor?`。按区域分页，返回图元 ID、网络、层、锁定状态、包围盒和支持类型的原生几何。坐标均用 mil，`bbox` 格式为 `{left,bottom,right,top}`。 |
+| `inspectRegion` | `boardId, bbox, layers?, limit?, cursor?, includePourState?`。按区域分页，返回图元 ID、网络、层、锁定状态、包围盒和支持类型的原生几何。坐标均用 mil，`bbox` 格式为 `{left,bottom,right,top}`。`bridgeInfo.capabilities.regionPourState` 为 true 时可传 `includePourState:true`，查看每个覆铜边框的填充方式、优先级和关联填充状态。 |
 | `inspectNetRules` | `boardId, net`。按命名或默认规则查询网络/网络类、各表项的线宽、过孔外径和孔径、Track 与铜线/焊盘/过孔/板框的标称间距、所属差分对。保留配置来源与原始单位，返回尺寸统一为 mil。规则缺失时查看 `state` 和 `reason`。 |
 | `diagnoseConnection` | `boardId, net, layer?, widthMil?, clearanceMil?, marginMil?, limit?, cursor?, ratlineCursor?`。每次分析一根飞线两端的单层直线候选，给出当前页的相交或间距不足对象、实际边间距和差额。结果附未建模对象、几何与飞线的独立游标。 |
 | `captureBoard` | `boardId, region?`。抓取当前真实渲染视口，指定与 bbox 同格式的 region 会改变编辑器视口。返回 PNG/JPEG 的 MIME、字节数与 Base64。 |

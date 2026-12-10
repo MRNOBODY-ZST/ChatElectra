@@ -163,6 +163,39 @@ describe('one observed gap between existing traces', () => {
     f.items.push({id:'foreign',layer:1,type:'Line',net:'OTHER',bbox:{left:240,right:260,bottom:195,top:205}});
     expect(await planSelectedNet(f.input)).toMatchObject({status:'blocked',reason:'trace-gap-obstructed',blockerIds:['foreign']});
   });
+  it.each([
+    ['no-linked-region', true], ['linked-empty', true], ['linked-fills-observed', true], ['pour-detail-unavailable', false]
+  ])('locates the pour relative to the scanned gap and retains its native state: %s', async (cause, enabled) => {
+    const f = gapFixture();
+    const bounds = { left: -0.1, bottom: -0.1, right: 1000.1, top: 700.1 };
+    if (enabled) f.call.bridgeInfo.mockReturnValue({namespace:'chatElectra',protocolVersion:1,unit:'mil',
+      tools:Object.keys(f.call),capabilities:{regionPourState:true}});
+    const link = cause === 'no-linked-region' ? {state:cause} :
+      {state:cause,id:'fill',layer:1,parent:'zone',fillCount:cause === 'linked-empty' ? 0 : 6};
+    f.items.push({id:'zone',net:'GND',type:'Pour',layer:1,bbox:bounds,detail:enabled ?
+      {kind:'pour',method:'solid',priority:1,preserveSilos:false,frameWidthMil:0.2,link} : {kind:'summary'}});
+    const plan = await planSelectedNet(f.input);
+    expect(plan).toMatchObject({status:'unsupported',reason:'unmodeled-region-geometry', net:'BUTTON',layer:1,unit:'mil',
+      objectCount:1,objectIds:['zone'], connectionMode:'trace-end-gap',widthMil:8,clearanceMil:6,
+      endpoints:[{id:'a',x:100,y:200},{id:'b',x:400,y:200}],queryBbox:{left:90,right:410,bottom:190,top:210},
+      objects:[{id:'zone',type:'Pour',net:'GND',layer:1,bbox:bounds,cause,frameBboxRelation:'contains-query-bbox',
+        requiredEvidence:'current-linked-fill-contours-and-applicable-track-to-pour-spacing'}]});
+    if (enabled) expect(plan.objects[0].pour.link).toEqual(link);
+    const query = f.call.inspectRegion.mock.calls.at(-1)[0];
+    expect(query.includePourState).toBe(enabled ? true : undefined);
+    expect(f.call.inspectRegion.mock.calls[0][0]).not.toHaveProperty('includePourState');
+    expect(f.write).not.toHaveBeenCalled();
+  });
+  it('reports overlapping frames and bounds the unknown-object inventory without losing the total', async () => {
+    const f = gapFixture();
+    f.items.push({id:'zone',type:'Pour',net:'GND',layer:1,bbox:{left:200,right:300,bottom:185,top:240}});
+    for (let i = 0; i < 16; i++) f.items.push({id:'unknown'+i,type:'Image',net:'',layer:1,bbox:f.input.bounds});
+    const plan = await planSelectedNet(f.input);
+    expect(plan.objects).toHaveLength(12);
+    expect(plan.objectCount).toBe(17);
+    expect(plan.objects[0].frameBboxRelation).toBe('overlaps-query-bbox');
+    expect(plan.objects[1]).toMatchObject({id:'unknown0',type:'Image',layer:1,cause:'unsupported-primitive-type'});
+  });
   it('identifies the layer width and actual copper when a trace-gap preview is outside the rule',async()=>{
     const f=gapFixture();
     f.rules.track.rows[0].maxMil=7;

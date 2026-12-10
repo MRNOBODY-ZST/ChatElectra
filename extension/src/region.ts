@@ -2,18 +2,24 @@ import { activeBoard, BoardAccessError, boardBounds, verifyFocus } from './board
 
 type Point = { x: number; y: number };
 type Segment = { start: Point; end: Point };
+type PourLink = { state: 'no-linked-region' | 'lookup-unavailable' }
+  | { state: 'identity-mismatch'; id: string; parent?: string; layer: number }
+  | { state: 'linked-empty' | 'linked-fills-observed'; id: string; parent: string; layer: number; fillCount: number };
 type Detail =
   | ({ kind: 'line'; widthMil: number } & Segment)
   | ({ kind: 'arc'; widthMil: number; angleDegrees: number } & Segment)
   | { kind: 'via'; center: Point; diameterMil: number; holeDiameterMil: number; viaType: number }
   | { kind: 'pad'; center: Point; padNumber: string; rotation: number; shape: unknown; hole: TPCB_PrimitivePadHole | null }
   | { kind: 'region'; name?: string; ruleTypes: number[] }
+  | { kind: 'pour'; frameWidthMil: number; method: string | null; priority: number;
+      preserveSilos: boolean; link: PourLink }
   | { kind: 'summary' | 'unavailable' };
 
 interface RegionQuery {
   boardId: string;
   bbox: unknown;
   layers?: unknown;
+  includePourState?: unknown;
   limit?: number;
   cursor?: string;
 }
@@ -66,15 +72,48 @@ function lineGeometry(line: IPCB_PrimitiveLine | IPCB_PrimitiveArc) {
     end: { x: line.getState_EndX(), y: line.getState_EndY() }, widthMil: line.getState_LineWidth() };
 }
 
+async function linkedCopper(frame: IPCB_PrimitivePour): Promise<PourLink> {
+  try {
+    const region = await frame.getCopperRegion();
+    if (region === undefined || region === null) return { state: 'no-linked-region' };
+    const id = region.getState_PrimitiveId(), parent = region.getState_PourPrimitiveId(), layer = region.getState_Layer();
+    if (!id || !parent || parent !== frame.getState_PrimitiveId() || layer !== frame.getState_Layer()) {
+      return { state: 'identity-mismatch', id, parent, layer };
+    }
+    const fills = region.getState_PourFills();
+    if (Array.isArray(fills)) return { state: fills.length ? 'linked-fills-observed' : 'linked-empty', id, parent, layer, fillCount: fills.length };
+  } catch { /* An unavailable SDK read says nothing about the presence of copper. */ }
+  return { state: 'lookup-unavailable' };
+}
+
 // Use the type-specific batch getters. The generic primitive ID lookup in
 // Pro 4.1 can miss live tracks. Preserve the native page order and cursor.
-async function regionPage(api: EDA, bbox: IPCB_BBox, limit: number, cursor?: string, layers?: number[]) {
+async function regionPage(api: EDA, bbox: IPCB_BBox, limit: number, cursor?: string, layers?: number[], includePourState = false) {
   const page = await api.pcb_Primitive.findPrimitives({ bbox, limit, cursor, layers });
   if (page.hasMore && (!page.nextCursor || page.nextCursor === cursor)) {
     throw new BoardAccessError('INVALID_PAGE', '宿主未返回可用的下一页图元游标。');
   }
   const ids = (type: string) => page.items.filter(item => item.type === type).map(item => item.primitiveId);
   const details = new Map<string, Detail>();
+  async function readPours() {
+    const requested = page.items.filter(item => item.type === 'Pour');
+    if (!includePourState || !requested.length) return;
+    for (const item of requested) details.set(item.primitiveId, { kind: 'unavailable' });
+    if (typeof api.pcb_PrimitivePour?.get !== 'function') return;
+    // A frame and its generated copper are separate SDK primitives. Never
+    // transfer the full-board fill paths for a local diagnosis.
+    let frames: IPCB_PrimitivePour[];
+    try { frames = await api.pcb_PrimitivePour.get(requested.map(item => item.primitiveId)); }
+    catch { return; }
+    await Promise.all(frames.map(async frame => {
+      const id = frame.getState_PrimitiveId();
+      const layer = frame.getState_Layer();
+      if (!requested.some(item => item.primitiveId === id && item.layerId === layer && item.net === frame.getState_Net())) return;
+      const method = frame.getState_PourFillMethod();
+      details.set(id, { kind: 'pour', frameWidthMil: frame.getState_LineWidth(), method: typeof method === 'string' ? method : null,
+        priority: frame.getState_PourPriority(), preserveSilos: frame.getState_PreserveSilos(), link: await linkedCopper(frame) });
+    }));
+  }
   async function batch<T extends IPCB_Primitive>(matching: string[], get: (ids: string[]) => Promise<T[]>,
                                                  summarize: (item: T) => Detail) {
     if (matching.length) {
@@ -93,6 +132,7 @@ async function regionPage(api: EDA, bbox: IPCB_BBox, limit: number, cursor?: str
     parents.set(item.componentId, group);
   }
   await Promise.all([
+    readPours(),
     batch(ids('Line'), list => api.pcb_PrimitiveLine.get(list),
       item => ({ kind: 'line', ...lineGeometry(item) })),
     batch(ids('Arc'), list => api.pcb_PrimitiveArc.get(list),
@@ -123,9 +163,10 @@ export async function inspectRegion(api: EDA, query: RegionQuery) {
   if (query.cursor !== undefined) requireText(query.cursor, 'cursor');
   const bbox = boardBounds(query.bbox, 'bbox');
   const layers = validateLayers(query.layers);
+  if (query.includePourState !== undefined && typeof query.includePourState !== 'boolean') invalid('includePourState 须为布尔值。');
   const limit = pageLimit(query.limit);
   const doc = await activeBoard(api, query.boardId);
-  const page = await regionPage(api, bbox, limit, query.cursor, layers);
+  const page = await regionPage(api, bbox, limit, query.cursor, layers, query.includePourState === true);
   await verifyFocus(api, doc);
   return { boardId: doc.uuid, unit: 'mil', bbox, layers, ...page };
 }

@@ -63,11 +63,41 @@ describe('local PCB geometry', () => {
     expect(result.items[0].detail).toMatchObject({ kind: 'pad', padNumber: 'A1', shape: ['POLYGON'], hole: null });
   });
 
+  it('reads the requested pour frames in one batch and distinguishes absent, empty, mismatched and observed copper', async () => {
+    const ids = ['missing', 'empty', 'wrong-parent', 'wrong-layer', 'present', 'unreadable', 'absent-frame'];
+    const { api } = fixture(ids.map(id => summary(id, 'Pour', 2, 'GND')));
+    const frames = ids.slice(0, -1).map(id => ({
+      getState_PrimitiveId: () => id, getState_Net: () => 'GND', getState_Layer: () => 2,
+      getState_LineWidth: () => 0.2, getState_PourFillMethod: () => 'solid',
+      getState_PourPriority: () => 1, getState_PreserveSilos: () => false,
+      getCopperRegion: vi.fn(async () => {
+        if (id === 'missing') return undefined;
+        if (id === 'unreadable') throw Error('read failed');
+        return { getState_PrimitiveId: () => 'fill', getState_PourPrimitiveId: () => id === 'wrong-parent' ? 'other' : id,
+          getState_Layer: () => id === 'wrong-layer' ? 1 : 2, getState_PourFills: () => id === 'empty' ? [] : [
+            { get path() { throw Error('unexpected contour transfer'); } }] };
+      })
+    }));
+    const get = vi.fn(async () => frames);
+    Object.assign(api, { pcb_PrimitivePour: { get } });
+    await inspectRegion(api, { boardId:'pcb', bbox });
+    expect(get).not.toHaveBeenCalled();
+    const result = await inspectRegion(api, { boardId:'pcb', bbox, includePourState:true });
+    expect(get).toHaveBeenCalledExactlyOnceWith(ids);
+    expect(result.items.map(item => item.detail)).toMatchObject([
+      { kind:'pour', frameWidthMil:0.2, method:'solid', priority:1, preserveSilos:false, link:{state:'no-linked-region'} },
+      { link:{state:'linked-empty', fillCount:0} }, { link:{state:'identity-mismatch', parent:'other'} },
+      { link:{state:'identity-mismatch', layer:1} },
+      { link:{state:'linked-fills-observed', parent:'present', layer:2, id:'fill', fillCount:1} },
+      { link:{state:'lookup-unavailable'} }, { kind:'unavailable' }
+    ]);
+  });
+
   it('validates spatial windows, bounded pages, cursors and document identity', async () => {
     const { api, current, geometry, doc } = fixture();
     for (const invalid of [{ bbox: { ...bbox, top: -100 } }, { bbox: { ...bbox, extra: 0 } },
       { bbox: { ...bbox, left: NaN } }, { limit: 101 }, { layers: [] }, { layers: [1, 1] },
-      { cursor: '' }, { boardId: '' }]) {
+      { cursor: '' }, { boardId: '' }, {includePourState:'true'}]) {
       await expect(inspectRegion(api, { boardId: 'pcb', bbox, ...invalid })).rejects.toMatchObject({ code: 'INVALID_INPUT' });
     }
     expect(geometry).not.toHaveBeenCalled();
