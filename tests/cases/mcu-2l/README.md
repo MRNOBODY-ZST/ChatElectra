@@ -29,3 +29,7 @@ node extension/scripts/mcu-2l-check.mjs --input ./mcu-input/case-input.json --ou
 2026-12-10 在 LCEDA Pro 4.1.128 实机运行时，固定串阻列的横向偏移 0、+45、−45 mil 分别出现 1、2、0 项布局阶段的间距冲突。最终移动并旋转 8 个串阻。重开后的两层 PCB 飞线 16 → 0，全板详细 DRC 33 → 0。独立读取 16 个目标网的实际焊盘、同层铜线宽和跨层过孔，按铜表面接触建图，每个网两端与该网所有铜均在同一连通分量。目标铜共 47 段，6234.48 mil，新增过孔为 0。非目标铜、孔位、固定器件及源板核验通过。[实机报告](run.json) · [布局前](before.png) · [保存重开后](after.png)
 
 本地结果目录还含原生导出的 `gerber.zip`、`pick-and-place.csv` 和 `eda-bom.csv`。本次归档记录了文件大小、SHA-256 与 Gerber 的 15 个成员，包含上下铜、板框、金属化通孔和非金属化通孔钻孔文件。宿主 BOM 与贴片表分别核对全部 25 个位号。交付给板厂前仍须按所选工艺复核叠层、用料和装配面。
+
+### 同一输入上的基线
+
+运行 `node extension/scripts/mcu-2l-baselines.mjs --input ./mcu-input/case-input.json --report ./mcu-baselines.json`。两次运行均另建 PCB 副本。原布局直接交给原生引擎，16 网连通、零 DRC、目标线长 6789.24 mil，8 个串阻仍在原位。另一对照按固定目标列移动 8 个串阻，出现 1 项焊盘与保护铜间距违规，遂停在布局副本。上面的有界搜索经过两个失败位置后，找到符合约束的第三个位置。这三种运行给出这一个自制设计上的结果；候选决策由本地代码完成。[原生与固定列对照](baselines.json)

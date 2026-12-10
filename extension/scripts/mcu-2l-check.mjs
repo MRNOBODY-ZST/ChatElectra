@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import JSZip from 'jszip';
 import { captureEvidence, edgeClearance, focus, newlyIntroduced, violations, withFixtureSession } from './routing-benchmark.mjs';
@@ -16,7 +17,7 @@ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 // Compare original coordinates, IDs and rule records while omitting editor
 // identity / presentation records and only the explicitly allowed target copper.
-function protectedRouteHash(text) {
+export function protectedRouteHash(text) {
   const rows=[];
   for (const line of text.trim().split(/\r?\n/)) {
     const i=line.indexOf('||'), header=JSON.parse(line.slice(0,i)), data=JSON.parse(line.slice(i+2,line.endsWith('|')?-1:undefined));
@@ -29,7 +30,7 @@ function protectedRouteHash(text) {
   return hash(rows.sort().join('\n'));
 }
 
-function verifyTargetCopper(design) {
+export function verifyTargetCopper(design) {
   const byNet = new Map(targetNets.map(net=>[net,[]]));
   for (const line of design.raw.trim().split(/\r?\n/)) {
     const i=line.indexOf('||'), h=JSON.parse(line.slice(0,i)), d=JSON.parse(line.slice(i+2,line.endsWith('|')?-1:undefined));
@@ -112,6 +113,20 @@ async function exportFiles(native,boardId,folder) {
   return exports;
 }
 
+export async function routeAndReopen(call,native,boardId,requestId) {
+  let job=await call('routeCopy',{boardId,nets:targetNets,layers:[1,2],requestId});
+  assert.ok(job.copyId && job.jobId,JSON.stringify(job));
+  const deadline=Date.now()+180000;
+  while(['queued','running','submitted'].includes(job.state) && Date.now()<deadline) {
+    await pause(400);job=await call('routeStatus',{jobId:job.jobId});
+  }
+  assert.equal(job.state,'completed',JSON.stringify(job));
+  const receipt=await call('saveRouteCopy',{jobId:job.jobId});
+  assert.ok(receipt.saved);
+  await focus(native,job.copyId,true);
+  return job;
+}
+
 async function evaluate(input,folder) {
   return withFixtureSession(input,'lceda-pro','chatelectra-mcu-eco',async({invoke,native,bridge,ids})=>{
     const read=boardId=>native('return await ('+readDesign.toString()+')(__CLI__.args.boardId);',{boardId});
@@ -160,16 +175,7 @@ async function evaluate(input,folder) {
     assert.equal(unexpectedPlacement.length,0,JSON.stringify(unexpectedPlacement));
     assert.equal(await native('return await eda.pcb_Document.save();'),true);
     await focus(native,placement.copyBoardId,true);
-    let job=await call('routeCopy',{boardId:placement.copyBoardId,nets:targetNets,layers:[1,2],requestId:'route-'+input.pcbId});
-    assert.ok(job.copyId && job.jobId,JSON.stringify(job));
-    const deadline=Date.now()+180000;
-    while(['queued','running','submitted'].includes(job.state) && Date.now()<deadline) {
-      await pause(400);job=await call('routeStatus',{jobId:job.jobId});
-    }
-    assert.equal(job.state,'completed',JSON.stringify(job));
-    const receipt=await call('saveRouteCopy',{jobId:job.jobId});
-    assert.ok(receipt.saved);
-    await focus(native,job.copyId,true);
+    const job=await routeAndReopen(call,native,placement.copyBoardId,'route-'+input.pcbId);
     const result=await read(job.copyId);verifyDesign(result,true,offset);
     assert.equal(protectedRouteHash(result.raw),protectedHash,'protected native records');
     const targetCopper=verifyTargetCopper(result);
@@ -189,9 +195,9 @@ async function evaluate(input,folder) {
   });
 }
 
-const {values}=parseArgs({options:{input:{type:'string'},out:{type:'string'},help:{type:'boolean',short:'h'}}});
-if (values.help) console.log('node extension/scripts/mcu-2l-check.mjs --input <generated case-input.json> --out <new directory>');
-else {
+async function main() {
+  const {values}=parseArgs({options:{input:{type:'string'},out:{type:'string'},help:{type:'boolean',short:'h'}}});
+  if (values.help) return console.log('node extension/scripts/mcu-2l-check.mjs --input <generated case-input.json> --out <new directory>');
   if (!values.input || !values.out) throw Error('需要生成的 --input 和结果 --out 目录');
   const input=JSON.parse(await readFile(values.input,'utf8')), folder=path.resolve(values.out);
   await mkdir(folder);
@@ -200,4 +206,8 @@ else {
   console.log(JSON.stringify({fixture:json.fixture,source:json.sourceBoardId,copy:json.routedBoardId,ratlines:json.remainingRatlines,
     drc:json.drcAfter,report:path.join(folder,'report.json')},null,2));
   if (!json.engineeringDrcPassed) process.exitCode=2;
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
+  main().catch(error=>{console.error(error);process.exitCode=1;});
 }

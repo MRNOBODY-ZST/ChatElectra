@@ -1,0 +1,212 @@
+{
+  "case": "mcu-2l",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "6cf5912662b96a34",
+  "nativeDefault": {
+    "copyId": "f447d1c883cc67e9",
+    "elapsedMs": 8478,
+    "remainingRatlines": [],
+    "targetCopper": [
+      {
+        "net": "UART_TX_MCU",
+        "endpoints": [
+          "R1.1",
+          "U1.31"
+        ],
+        "segments": 8,
+        "vias": 0,
+        "lengthMil": 1291.2557669449611
+      },
+      {
+        "net": "UART_TX_IO",
+        "endpoints": [
+          "J1.1",
+          "R1.2"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 365.77710333442724
+      },
+      {
+        "net": "UART_RX_MCU",
+        "endpoints": [
+          "R2.1",
+          "U1.30"
+        ],
+        "segments": 3,
+        "vias": 0,
+        "lengthMil": 249.5678311562126
+      },
+      {
+        "net": "UART_RX_IO",
+        "endpoints": [
+          "J2.1",
+          "R2.2"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 365.777032623736
+      },
+      {
+        "net": "SENSE3_MCU",
+        "endpoints": [
+          "R3.1",
+          "U1.26"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 257.5123765718687
+      },
+      {
+        "net": "SENSE3_IO",
+        "endpoints": [
+          "J3.1",
+          "R3.2"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 365.77707404509226
+      },
+      {
+        "net": "SENSE2_MCU",
+        "endpoints": [
+          "R4.1",
+          "U1.25"
+        ],
+        "segments": 3,
+        "vias": 0,
+        "lengthMil": 480.7481756937172
+      },
+      {
+        "net": "SENSE2_IO",
+        "endpoints": [
+          "J4.1",
+          "R4.2"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 365.777032623736
+      },
+      {
+        "net": "GPIO_D5_MCU",
+        "endpoints": [
+          "R5.1",
+          "U1.9"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 404.51037199869694
+      },
+      {
+        "net": "GPIO_D5_IO",
+        "endpoints": [
+          "J5.1",
+          "R5.2"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 365.7771033344273
+      },
+      {
+        "net": "GPIO_D6_MCU",
+        "endpoints": [
+          "R6.1",
+          "U1.10"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 236.52004536281623
+      },
+      {
+        "net": "GPIO_D6_IO",
+        "endpoints": [
+          "J6.1",
+          "R6.2"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 365.777032623736
+      },
+      {
+        "net": "GPIO_D7_MCU",
+        "endpoints": [
+          "R7.1",
+          "U1.11"
+        ],
+        "segments": 3,
+        "vias": 0,
+        "lengthMil": 338.2284049830288
+      },
+      {
+        "net": "GPIO_D7_IO",
+        "endpoints": [
+          "J7.1",
+          "R7.2"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 365.77707404509226
+      },
+      {
+        "net": "GPIO_B0_MCU",
+        "endpoints": [
+          "R8.1",
+          "U1.12"
+        ],
+        "segments": 4,
+        "vias": 0,
+        "lengthMil": 604.6758074332703
+      },
+      {
+        "net": "GPIO_B0_IO",
+        "endpoints": [
+          "J8.1",
+          "R8.2"
+        ],
+        "segments": 2,
+        "vias": 0,
+        "lengthMil": 365.77700333442715
+      }
+    ],
+    "fullDrc": [],
+    "alignedSeries": [],
+    "sourceProtected": true,
+    "meetsTask": false
+  },
+  "fixedColumn": {
+    "copyId": "9769fb04dac77971",
+    "offsetMil": 0,
+    "conflicts": [
+      {
+        "clearance": 0.6,
+        "kind": "Safe Spacing",
+        "layers": [
+          1
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "SMD Pad",
+            "a0f95b1accc30c1ce8"
+          ],
+          [
+            "Track",
+            "1c4f235ab9c77023"
+          ]
+        ],
+        "position": {
+          "x": 555.5355000000001,
+          "y": 334.9260750613289
+        },
+        "rule": "safeClearance"
+      }
+    ],
+    "elapsedMs": 5196,
+    "status": "stopped-on-placement-drc"
+  },
+  "sourceUnchanged": true
+}
