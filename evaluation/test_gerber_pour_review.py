@@ -80,6 +80,23 @@ M02*
         self.assertEqual(result["plottedTrace"]["endNm"],(0,1000000))
         self.assertEqual(result["pourFrames"][0]["parent"],"frame")
 
+    def test_named_union_requires_exact_frame_and_global_net_associations(self):
+        state=copy.deepcopy(self.obs)
+        frame=copy.deepcopy(state["frames"][0])
+        frame.update(id="B",net="VUSB")
+        frame["linked"]["parent"]="B"
+        state["frames"].append(frame)
+        state["globalBottomPoured"].append({**state["globalBottomPoured"][0],"parent":"B","net":"VUSB"})
+        state["additionalPourNets"]=["VUSB"]
+        self.stamp(state)
+        result=self.review(state,additional_pour_nets=["VUSB"])
+        self.assertEqual(result["status"],"bounded",result)
+        self.assertEqual(result["pourNets"],["PWR_NEG","VUSB"])
+        self.assertNotIn("pourNet",result)
+        self.assertEqual(self.review(state)["status"],"unknown")
+        state["globalBottomPoured"][1]["net"]="PWR_NEG"
+        self.assertEqual(self.review(state,additional_pour_nets=["VUSB"])["status"],"unknown")
+
     def test_arc_interior_witness_via_engineering_entry(self):
         old_copper = "G01X50000Y0D02*\nG01X50000Y100000D01*"
         new_copper = "G01X100000Y0D02*\nG03X0Y100000I-100000J0D01*"

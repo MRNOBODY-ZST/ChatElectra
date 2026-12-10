@@ -72,6 +72,12 @@ test('registered read-only calls capture two same-net pours, both exports and th
   assert.equal(answer.trace.id, 'track');
 });
 
+test('union capture binds both explicitly named foreign nets to global bottom fills', async () => {
+  const answer=await readActiveCopper(fakeHost({mixed:true}).invoke,{...request,additionalPourNets:['different']});
+  assert.deepEqual(answer.globalBottomPoured.map(row=>row.net),['REF','different']);
+  assert.deepEqual(answer.additionalPourNets,['different']);
+});
+
 for (const [label,options,query,reason] of [
   ['wrong board', {}, {boardId:'other'}, /active board/],
   ['source header belongs elsewhere', {sourcePcb:'other'}, {}, /PCB mismatch/],
@@ -81,6 +87,8 @@ for (const [label,options,query,reason] of [
   ['same-net copper', {}, {traceNet:'REF'}, /distinct nets/],
   ['incomplete requested net', {missing:true}, {}, /incomplete or mixed/],
   ['mixed bottom copper', {mixed:true}, {}, /incomplete or mixed/],
+  ['unobserved additional pour', {}, {additionalPourNets:['extra']}, /incomplete or mixed/],
+  ['trace included in pour union', {}, {additionalPourNets:['SIG']}, /distinct nets/],
   ['orphaned linked region', {orphan:true}, {}, /Unmatched linked/],
   ['design changes during plots', {edited:true}, {}, /design changed/],
   ['derived fills change without design change', {rebuild:true}, {}, /fill inventory changed/],

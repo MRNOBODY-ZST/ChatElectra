@@ -57,14 +57,15 @@ def read_active(request):
     return json.loads(result.stdout)
 
 
-def capture_and_review(directory, *, session, board_id, trace_id, trace_net, pour_net):
+def capture_and_review(directory, *, session, board_id, trace_id, trace_net, pour_net, additional_pour_nets=()):
     from review_pour_distance import review_capture
 
     target = Path(directory).absolute()
     if target.exists() or target.is_symlink():
         raise FileExistsError(f"capture directory already exists: {target}")
+    extra=list(additional_pour_nets)
     capture = read_active({"session": session, "boardId": board_id, "traceId": trace_id,
-                           "traceNet": trace_net, "pourNet": pour_net})
+                           "traceNet": trace_net, "pourNet": pour_net, **({"additionalPourNets":extra} if extra else {})})
     start, end = capture["captureStart"], capture["captureEnd"]
     design, inventory = start["designSha256"], start["fillInventorySha256"]
     trace = capture["trace"]
@@ -72,7 +73,7 @@ def capture_and_review(directory, *, session, board_id, trace_id, trace_net, pou
             or inventory != capture["observedFillInventorySha256"]
             or not all(re.fullmatch("[0-9a-f]{64}", digest) for digest in (design, inventory)) or capture["boardId"] != board_id
             or capture["sessionId"] != session or (trace["id"], trace["net"], trace["layer"]) != (trace_id, trace_net, 2)
-            or capture["pourNet"] != pour_net):
+            or capture["pourNet"] != pour_net or capture.get("additionalPourNets",[])!=extra):
         raise ValueError("capture identity changed before publication")
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".ce-pour-", dir=target.parent) as work:
@@ -82,7 +83,7 @@ def capture_and_review(directory, *, session, board_id, trace_id, trace_net, pou
         if target.exists() or target.is_symlink():
             raise FileExistsError(f"capture directory already exists: {target}")
         stage.rename(target)
-    return {**review_capture(target, trace_id=trace_id, trace_net=trace_net, pour_net=pour_net),
+    return {**review_capture(target, trace_id=trace_id, trace_net=trace_net, pour_net=pour_net,additional_pour_nets=extra),
             "captureDir": str(target)}
 
 
@@ -94,10 +95,11 @@ def main():
     parser.add_argument("--trace-id", required=True)
     parser.add_argument("--trace-net", required=True)
     parser.add_argument("--pour-net", required=True)
+    parser.add_argument("--additional-pour-net", action="append",default=[],help="Measure against the union of this and the other explicitly named bottom pour nets")
     args = parser.parse_args()
     try:
         result = capture_and_review(args.capture_dir, session=args.session, board_id=args.board_id,
-                                    trace_id=args.trace_id, trace_net=args.trace_net, pour_net=args.pour_net)
+                                    trace_id=args.trace_id, trace_net=args.trace_net, pour_net=args.pour_net, additional_pour_nets=args.additional_pour_net)
     except (ValueError, OSError, KeyError, TypeError, RuntimeError, BadZipFile, subprocess.SubprocessError) as exc:
         result = {"status": "unknown", "reason": str(exc)}
     print(json.dumps(result, ensure_ascii=True, indent=2))

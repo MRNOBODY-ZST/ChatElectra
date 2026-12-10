@@ -3,7 +3,7 @@ import { auditFillInventory, copperInventorySha256 } from './copper-inventory.mj
 // Read the requested active trace and match all bottom links to the global
 // inventory before collecting the full-layer and CopperFilled-only exports.
 const guard="if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.id) throw Error('wrong export PCB');";
-async function readLinkedCopper(native, id, lineId, traceNet, pourNet) {
+async function readLinkedCopper(native, id, lineId, traceNet, pourNets) {
   const observed = await native(guard + `
     const source=r=>({id:r.getState_PrimitiveId(),parent:r.getState_PourPrimitiveId(),layer:r.getState_Layer(),
       fills:r.getState_PourFills().map(f=>({id:f.id,fill:f.fill,width:f.lineWidth,paths:f.path.getSourceStrictComplex()}))});
@@ -24,10 +24,10 @@ async function readLinkedCopper(native, id, lineId, traceNet, pourNet) {
     {id,lineId,traceNet});
   const {frames, global, trace} = observed;
   auditFillInventory(frames,global);
-  if (!frames.some(f=>f.net===pourNet) || frames.some(f=>f.net===pourNet ? !f.linked?.fills.length : f.linked)) {
+  if (!pourNets.every(net=>frames.some(f=>f.net===net)) || frames.some(f=>pourNets.includes(f.net) ? !f.linked?.fills.length : f.linked)) {
     throw Error('missing, incomplete or mixed bottom pour net');
   }
-  if (trace.net!==traceNet || trace.net===pourNet || trace.id!==lineId || trace.layer!==2 ||
+  if (trace.net!==traceNet || pourNets.includes(trace.net) || trace.id!==lineId || trace.layer!==2 ||
       ![...trace.a,...trace.b,trace.widthMil].every(Number.isFinite) || trace.widthMil<=0 ||
       (trace.a[0]===trace.b[0] && trace.a[1]===trace.b[1])) throw Error('invalid bottom trace geometry or identity');
   return {frames, trace, globalBottomPoured: global.map(({id,parent,layer,fills})=>({
@@ -35,8 +35,9 @@ async function readLinkedCopper(native, id, lineId, traceNet, pourNet) {
   }))};
 }
 
-export async function captureCopper({native, id, lineId, traceNet, pourNet, records, read, verifyInventoryWindow=false}) {
-  const {frames,trace,globalBottomPoured} = await readLinkedCopper(native,id,lineId,traceNet,pourNet);
+export async function captureCopper({native, id, lineId, traceNet, pourNet, additionalPourNets=[], records, read, verifyInventoryWindow=false}) {
+  const pourNets=[pourNet,...additionalPourNets];
+  const {frames,trace,globalBottomPoured} = await readLinkedCopper(native,id,lineId,traceNet,pourNets);
   const boardOutlineRecords = [...records].flatMap(([key,data])=>{
     const header=JSON.parse(key);
     return header.type!=='LAYER' && (data.layerId===11||data.polyType==='BOARD_OUTLINE')?[{header,data}]:[];
@@ -62,7 +63,7 @@ export async function captureCopper({native, id, lineId, traceNet, pourNet, reco
   const result = {boardId:id,normalizedRecordSha256:read.normalizedRecordSha256,trace,boardOutlineRecords,frames,
     bottomGroundFrameCount:frames.filter(f=>f.net==='GND').length,globalBottomPoured,plots};
   if (verifyInventoryWindow) {
-    const after = await readLinkedCopper(native,id,lineId,traceNet,pourNet);
+    const after = await readLinkedCopper(native,id,lineId,traceNet,pourNets);
     const start = copperInventorySha256(frames, trace), end = copperInventorySha256(after.frames, after.trace);
     if (start!==end) throw Error('trace or bottom fill inventory changed during capture');
     result.inventoryWindow = {start,end};

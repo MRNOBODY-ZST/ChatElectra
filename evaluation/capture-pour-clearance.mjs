@@ -19,8 +19,9 @@ async function checkpoint(invoke, boardId) {
   return {records, identity: {boardId: result.boardId, designSha256: normalizedRecordSha256(records)}};
 }
 
-export async function readActiveCopper(invoke, {session, boardId, traceId, traceNet, pourNet}) {
-  if (![session, boardId, traceId, traceNet, pourNet].every(v => typeof v === 'string' && v.trim()) || traceNet === pourNet) {
+export async function readActiveCopper(invoke, {session, boardId, traceId, traceNet, pourNet, additionalPourNets=[]}) {
+  if (!Array.isArray(additionalPourNets)||![session, boardId, traceId, traceNet, pourNet,...additionalPourNets].every(v => typeof v === 'string' && v.trim()===v && v) ||
+      new Set([traceNet,pourNet,...additionalPourNets]).size!==additionalPourNets.length+2) {
     throw Error('a session, board, trace ID and two distinct nets are required');
   }
   const bridge = await invoke('return await external.chatElectra.bridgeInfo();');
@@ -28,11 +29,11 @@ export async function readActiveCopper(invoke, {session, boardId, traceId, trace
   const board = await invoke('return await external.chatElectra.inspectBoard(__CLI__.args);', {boardId, limit: 1});
   if (board.boardId !== boardId || !board.projectId) throw Error('active board or project could not be identified');
   const before = await checkpoint(invoke, boardId);
-  const {inventoryWindow, ...capture} = await captureCopper({native: invoke, id: boardId, lineId: traceId, traceNet, pourNet,
+  const {inventoryWindow, ...capture} = await captureCopper({native: invoke, id: boardId, lineId: traceId, traceNet, pourNet, additionalPourNets,
     records: before.records, read: {normalizedRecordSha256: before.identity.designSha256}, verifyInventoryWindow: true});
   const after = await checkpoint(invoke, boardId);
   if (after.identity.designSha256 !== before.identity.designSha256) throw Error('design changed during capture');
-  return {...capture, unit: 'mil', sessionId: session, projectId: board.projectId, traceNet, pourNet,
+  return {...capture, unit: 'mil', sessionId: session, projectId: board.projectId, traceNet, pourNet,...(additionalPourNets.length?{additionalPourNets}:{}),
     observedFillInventorySha256: inventoryWindow.start,
     bridge: {version: bridge.version, host: bridge.hostVersion}, captureStart: {...before.identity, fillInventorySha256: inventoryWindow.start},
     captureEnd: {...after.identity, fillInventorySha256: inventoryWindow.end}};

@@ -57,7 +57,7 @@ def inventory_digest(frames, trace):
     return result.stdout.decode("ascii")
 
 
-def bound_frames(native, pour_net):
+def bound_frames(native, pour_nets):
     """Correlate every bottom Poured with its owning Pour; the capture API verifies full inventory in the editor."""
     frames, inventory = native["frames"], native["globalBottomPoured"]
     check(isinstance(frames,list) and isinstance(inventory,list) and inventory, "no-observed-bottom-fill")
@@ -70,9 +70,9 @@ def bound_frames(native, pour_net):
         seen.add(parent)
         linked = frame["linked"]
         if linked is None:
-            check(frame["net"] != pour_net, "reference-pour-without-linked-fill")
+            check(frame["net"] not in pour_nets, "reference-pour-without-linked-fill")
             continue
-        check(frame["net"] == pour_net, "multiple-or-unknown-bottom-fill-nets")
+        check(frame["net"] in pour_nets, "multiple-or-unknown-bottom-fill-nets")
         check(identifier(linked["id"]) and linked["parent"] == parent and linked["layer"] == 2,
               "linked-pour-parent-or-layer-mismatch")
         fills = linked["fills"]
@@ -84,16 +84,17 @@ def bound_frames(native, pour_net):
                   and 0 <= fill["width"] < float("inf") and isinstance(fill["paths"],list) and fill["paths"],
                   "incomplete-native-subregion")
         check(len(set(ids)) == len(ids), "duplicate-native-subregion-id")
-        expected[(parent,linked["id"])] = len(fills)
+        expected[(parent,linked["id"])] = (frame["net"],len(fills))
     actual = {}
     for record in inventory:
         key = (record["parent"],record["id"])
-        check(record["layer"] == 2 and record["net"] == pour_net and key not in actual
+        check(record["layer"] == 2 and record["net"] in pour_nets and key not in actual
               and type(record["fillCount"]) is int and record["fillCount"] > 0, "ambiguous-global-bottom-fill")
-        actual[key] = record["fillCount"]
+        actual[key] = (record["net"],record["fillCount"])
     check(actual == expected and actual, "global-fill-inventory-does-not-match-linked-frames")
-    return [{"parent": parent, "pouredId": derived, "fillCount": count}
-            for (parent,derived),count in sorted(actual.items())]
+    check({net for net,_ in actual.values()}==pour_nets,"requested-bottom-pour-net-missing")
+    return [{"parent": parent, "pouredId": derived, "fillCount": count, **({"net":net} if len(pour_nets)>1 else {})}
+            for (parent,derived),(net,count) in sorted(actual.items())]
 
 
 def native_trace(native, trace_id, trace_net):
@@ -113,24 +114,26 @@ def native_trace(native, trace_id, trace_net):
     return endpoints[0], endpoints[1], width
 
 
-def review_capture(capture_dir, *, trace_id, trace_net, pour_net):
+def review_capture(capture_dir, *, trace_id, trace_net, pour_net, additional_pour_nets=()):
     """Replay one capture. An unsupported or inconsistent input returns no distance."""
     try:
-        check(all(identifier(s) for s in (trace_id,trace_net,pour_net)), "missing-query-identity")
-        check(trace_net != pour_net, "trace-and-reference-net-must-differ")
+        names=[pour_net,*additional_pour_nets]
+        check(all(identifier(s) for s in (trace_id,trace_net,*names)), "missing-query-identity")
+        check(len(set(names))==len(names) and trace_net not in names, "trace-and-reference-net-must-differ")
         directory = Path(capture_dir)
         with (directory/"native.json").open("rb") as source:
             raw = source.read(MAX_NATIVE_BYTES+1)
         check(0 < len(raw) <= MAX_NATIVE_BYTES, "empty-or-oversized-native-capture")
         native = json.loads(raw)
         board, session, design, inventory = capture_identity(native)
-        check(native["pourNet"] == pour_net and native.get("traceNet",trace_net) == trace_net, "capture-net-scope-mismatch")
-        frames = bound_frames(native,pour_net)
+        check(native["pourNet"] == pour_net and native.get("traceNet",trace_net) == trace_net and
+              sorted(native.get("additionalPourNets",[]))==sorted(additional_pour_nets), "capture-net-scope-mismatch")
+        frames = bound_frames(native,set(names))
         a,b,width = native_trace(native,trace_id,trace_net)
         check(inventory_digest(native["frames"], native["trace"]) == inventory, "saved-trace-or-fill-inventory-differs")
         exports = read_exports(directory,native)
         geometry, full = pour_geometry(exports)
-        check(all(obj["net"] is None or obj["net"] == pour_net for obj in geometry["objects"]),
+        check(all(obj["net"] is None or obj["net"] in names for obj in geometry["objects"]),
               "plotted-net-attribute-disagrees-with-capture")
         plotted = find_plotted_track(full,a,b,width,MATCH_TOLERANCE_NM,expected_net=trace_net)
         # Use the actual manufacturing line and diameter from the full Gerber for measurement.
@@ -138,7 +141,7 @@ def review_capture(capture_dir, *, trace_id, trace_net, pour_net):
         bounds = measure(geometry,plotted["startNm"],plotted["endNm"],plotted["diameterNm"],refine_arc_upper=True)
         return {"status":"bounded", "boardId":board, "sessionId":session, "designSha256":design,
                 "fillInventorySha256":inventory,
-                "trace":native["trace"], "pourNet":pour_net, "pourFrames":frames, "plottedTrace":plotted,
+                "trace":native["trace"], **({"pourNets":names} if additional_pour_nets else {"pourNet":pour_net}), "pourFrames":frames, "plottedTrace":plotted,
                 "registrationTolerancePerCoordinateAndDiameterNm":MATCH_TOLERANCE_NM,
                 "sourceUnit":geometry["sourceUnit"], "coordinateGridNm":geometry["coordinateGridNm"],
                 "nativeSha256":sha256(raw).hexdigest(), "gerberSha256":{key:sha256(v).hexdigest() for key,v in exports.items()},
@@ -155,7 +158,8 @@ if __name__=="__main__":
     parser.add_argument("--trace-id",required=True)
     parser.add_argument("--trace-net",required=True)
     parser.add_argument("--pour-net",required=True)
+    parser.add_argument("--additional-pour-net",action="append",default=[],help="Include this named bottom pour net in the measured union")
     args=parser.parse_args()
-    result=review_capture(args.capture_dir,trace_id=args.trace_id,trace_net=args.trace_net,pour_net=args.pour_net)
+    result=review_capture(args.capture_dir,trace_id=args.trace_id,trace_net=args.trace_net,pour_net=args.pour_net,additional_pour_nets=args.additional_pour_net)
     print(json.dumps(result,ensure_ascii=True,indent=2))
     raise SystemExit(int(result["status"]!="bounded"))
