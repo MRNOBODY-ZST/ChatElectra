@@ -120,6 +120,8 @@ node extension/scripts/plan-selected-net.mjs @routeArgs --apply --baseline '<预
 
 **实机复验。** 在 LCEDA Pro 4.1.128 的隔离工程中，宽窗口内生成了三段顶层铜，保存重开后飞线由 1 降至 0。收窄同一窗口后，锁线把两焊盘隔开，工程树新增 PCB 数为 0。要独立重跑，先构建插件，然后执行 `node extension/scripts/routing-benchmark.mjs`；可选 `--report ./run.json --images ./run-images` 保存该次运行。隐藏会话使用的插件来源记录在 `bridge.source`。[夹具与判据](tests/cases/locked-guard/README.md) · [实机报告](docs/evidence/route-selected-nets.json) · [源板画布](docs/evidence/locked-guard/before.png) · [保存后的副本](docs/evidence/locked-guard/after.png)
 
+**模型实测。** 给 Codex CLI 0.175.0 提供中文任务、Skill 正文和绑定测试板的只读工具后，模型调用规划器并回报了与实板相符的四个坐标、线宽、线长和基线。该工具只在评测时使用。本机嵌套 Codex 进程尝试用普通只读 shell 启动规划命令时，Windows 沙箱运行服务不可用；从终端直接运行上述 Node 命令已通过实机验证。[模型实测与复现命令](docs/evidence/harness-routing-preview.md)
+
 ## 架构、性能与开发
 
 ```text
