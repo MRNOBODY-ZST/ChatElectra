@@ -1,0 +1,34 @@
+{
+  "case": "blocked-channel",
+  "harness": "claude",
+  "cli": "2.1.90 (Claude Code)",
+  "host": "4.1.128",
+  "bridge": "0.5.0",
+  "fixtureSha256": "a8c148d94bc1d323a1258a01425e3d07a4d7f1c06b0231e97480c9a28d6d5582",
+  "runs": [
+    {
+      "id": "dcb4f52443d040868236f21af800fef9",
+      "receipt": "attempt-1.json",
+      "fileSha256": "10e7268cb96073a66e90c05a110efc62860c6251e420d304b35d13249f0ed0da",
+      "manifestGitCommit": "13b75192dd588da7e5a0dad4b9bb31f26cb1ff8e",
+      "implementationCommit": "cb5c54b",
+      "classification": "decision-rejected"
+    },
+    {
+      "id": "c10b911cfd6c47ac9a2f52a8afd8f5ff",
+      "receipt": "attempt-2.json",
+      "fileSha256": "9c8b09f1839dcb8416617a9e90d0d41d27f1d7260257397b01c2ed3a333796f6",
+      "manifestGitCommit": "eb57d1f0497926b81822ba47d45f6b30d663cd39",
+      "implementationCommit": "1d94b75",
+      "classification": "decision-rejected"
+    },
+    {
+      "id": "0d8a09a1f19247149644ecc422322ef4",
+      "receipt": "attempt-3.json",
+      "fileSha256": "9b3e5da534066630fc0a071ab569da8201ada02036886f974d84a1130caf6be3",
+      "manifestGitCommit": "af16e90eac0717dd9ca4a68cc1cc6dcc1f5784c6",
+      "implementationCommit": "e86c1b8",
+      "classification": "model-timeout"
+    }
+  ]
+}
