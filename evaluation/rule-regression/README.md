@@ -17,3 +17,9 @@
 对这台宿主、两层普通信号和此规则形态，单设第 1 行时其下限在两层都生效。显式第 2 行优先。顶层和底层都为 8 mil 时，整板违规条数也与仅设 8 mil 第 1 行一致（34 项）。校准结果含实际规则、6 个目标铜 ID、完整检查总数及各条件下匹配的违规，可用 `python evaluation/probe_eagle_track_layers.py --out NEW.json` 重测。[五组原生校准结果](bmp280/layer-mode.json)
 
 评测导入器仅对 EAGLE 的 `layerSetup=(1*16)`、已知版本、两层均启用 SIGNAL、没有原生 Region、目标网直接使用默认类和默认线宽、且该规则只有符合上述格式的第 1 行时投影缺失的第 2 行。其最小值须与遮盖源板的 `msWidth` 和 class width 下限一致，名义值须与目标网唯一的实际余铜宽一致，最大值沿用宿主原有全层上限。这项适配只写临时工程。任何已有底层行、其他结构或规则指派均保留。落盘重开后逐字段核验改写值，并核对所有 Track 类的完整 form。[适配实现](../eagle-track.mjs) · [显式底层例外等离线测试](../eagle-track.test.mjs)
+
+## 单次回归与下一项限制
+
+初版 `b2ffc84` 将全部 Track form 按序列化后的精确数值比较，19.520 秒后在保存重开验证阶段退出，未进入规划。正式保留该次失败记录。后续 `3f922e5` 仍逐项检查完整字段结构，数值以绝对容差 1e−8 个规则单位比较。实机回读可见两个具名类 `highpower`、`lowpower` 的 0.3048 mm 在保存后成为 0.30479999999999996 mm。[初版回执](bmp280-after-projection/bmp280-R1-deterministic-1.json)
+
+用 `3f922e5` 在另一份全新 BMP280 遮盖导入工程运行一次 R1，耗时 23.552 秒。默认 `trackWidth` 底层 2 重开后的最小、名义、最大宽分别为 0.2032、0.254、2.54 mm（8、10、100 mil），所有 Track 类 form 的字段与数值检查通过。CS 有 1 根飞线，基线全板 20 项 DRC。规划越过原先的 `track.rows` 缺行拒绝后，因 `unmodeled-region-geometry` 停止。此次没有生成布线副本，区域中具体哪一种几何导致拒绝未在这份回执中记录。各次诊断分别封存，第二轮完整通过数仍为 0/54。[独立新版本回执](bmp280-field-readback/bmp280-R1-deterministic-1.json) · [冻结系列](../holdout-v2/README.md)

@@ -1,0 +1,14 @@
+[
+  {
+    "board": "bmp280",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "unsupported",
+    "wallSeconds": 23.552,
+    "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+    "evidenceFile": "bmp280-R1-deterministic-1.json",
+    "evidenceSha256": "0259962a713d1b58caebbe91db9f98ffc42e99869518d0bf279d8f0e713fcb67",
+    "candidates": 1,
+    "replans": 0
+  }
+]
