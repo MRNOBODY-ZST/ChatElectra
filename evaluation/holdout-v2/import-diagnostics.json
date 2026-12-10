@@ -1,0 +1,86 @@
+{
+  "traces": [
+    {
+      "stage": "unmodified-import",
+      "board": "qwiic-twist",
+      "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+      "sourceBoardId": "52caa9452ee66dee",
+      "copyBoardId": "08a2e88c689c79f5",
+      "activeCopy": true,
+      "targetRatlinesOnCopy": 1,
+      "jobState": "unknown",
+      "editorErrors": [
+        "Found incorrect via size of   Design Rule   , it must large than 0 mm, and via outside diameter must large than inside diameter, please modify"
+      ],
+      "adapterError": null
+    },
+    {
+      "stage": "via-repair-only",
+      "board": "qwiic-twist",
+      "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+      "sourceBoardId": "52caa9452ee66dee",
+      "copyBoardId": "1630aadda3777e93",
+      "activeCopy": true,
+      "targetRatlinesOnCopy": 1,
+      "jobState": "unknown",
+      "editorErrors": [
+        "Found incorrect track width of   Design Rule   , it must large than 0 mm, please modify"
+      ],
+      "adapterError": null
+    },
+    {
+      "stage": "unmodified-import",
+      "board": "mosfet-translator",
+      "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+      "sourceBoardId": "52caa9452ee66dee",
+      "copyBoardId": "106fffb37cf507b0",
+      "activeCopy": true,
+      "targetRatlinesOnCopy": 0,
+      "jobState": "unknown",
+      "editorErrors": [
+        "Found incorrect via size of   Design Rule   , it must large than 0 mm, and via outside diameter must large than inside diameter, please modify"
+      ],
+      "adapterError": null
+    },
+    {
+      "stage": "via-repair-only",
+      "board": "mosfet-translator",
+      "maskedSha256": "788da2dd91857358b8449280660c32121a2467b8719c995d70c41a0121c0face",
+      "sourceBoardId": "52caa9452ee66dee",
+      "copyBoardId": "837b1e5acc3d0b1b",
+      "activeCopy": true,
+      "targetRatlinesOnCopy": 0,
+      "jobState": "unknown",
+      "editorErrors": [
+        "Found incorrect track width of   Design Rule   , it must large than 0 mm, please modify"
+      ],
+      "adapterError": null
+    },
+    {
+      "stage": "via-repair-only",
+      "board": "si5351",
+      "maskedSha256": "1e271101f3513a8273755314398ad427f693c721d5b00cee889ee83a2da48aea",
+      "sourceBoardId": "52caa9452ee66dee",
+      "copyBoardId": "3ace93670a469c97",
+      "activeCopy": true,
+      "targetRatlinesOnCopy": 0,
+      "jobState": "unknown",
+      "editorErrors": [
+        "Found incorrect track width of   Design Rule   , it must large than 0 mm, please modify"
+      ],
+      "adapterError": null
+    },
+    {
+      "stage": "via-repair-only",
+      "board": "bmp280",
+      "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+      "sourceBoardId": null,
+      "copyBoardId": null,
+      "activeCopy": null,
+      "targetRatlinesOnCopy": null,
+      "jobState": null,
+      "editorErrors": [],
+      "adapterError": "EXECUTION_ERROR: unsupported imported via dimensions"
+    }
+  ]
+}
