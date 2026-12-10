@@ -42,6 +42,7 @@ def verify(directory, revision, expected_sha):
             test_env = {**os.environ, "PYTHONUTF8": "1", "LOCALAPPDATA": str(cache), "XDG_CACHE_HOME": str(cache),
                         "CHATELECTRA_KB_LIBRARY": str(cache / "library.sqlite3")}
             scripts = sorted(p.relative_to(checkout).as_posix() for p in (checkout / "evaluation").glob("*.test.mjs"))
+            skill_tests = sorted(p.relative_to(checkout).as_posix() for p in (checkout / ".agents/skills").rglob("*.test.mjs"))
             if not scripts:
                 raise ValueError("This revision has no supported evaluation test suite")
             suites = ("evaluation", "knowledge", "companion")
@@ -52,6 +53,8 @@ def verify(directory, revision, expected_sha):
                 ("evaluation-node", ["node", "--test", *scripts]),
                 ("geometry-microtasks", ["node", "evaluation/microtasks.mjs"]),
             ]
+            if skill_tests:
+                checks.append(("skill-scripts", ["node", "--test", *skill_tests]))
             checks.extend((name, [sys.executable, "-m", "unittest", "discover", "-s", name]) for name in suites)
             for name, command in checks:
                 log = directory / (name + ".log")
