@@ -23,7 +23,8 @@ export async function observeRegionPlan(input, native, records) {
   }
   const primitives = await native(`const {boardId, items} = __CLI__.args;
     if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('wrong PCB');
-    const apis = {Pour: eda.pcb_PrimitivePour, Region: eda.pcb_PrimitiveRegion, Fill: eda.pcb_PrimitiveFill};
+    const apis = {Pour: eda.pcb_PrimitivePour, Region: eda.pcb_PrimitiveRegion, Fill: eda.pcb_PrimitiveFill, Polyline:eda.pcb_PrimitivePolyline};
+    const layers=(await eda.pcb_Layer.getAllLayers()).map(l=>({id:l.id,name:l.name,type:l.type,layerStatus:l.layerStatus}));
     const [allPoured, regions, rules, pairRules] = await Promise.all([eda.pcb_PrimitivePoured.getAll(),
       eda.pcb_PrimitiveRegion.getAll(), eda.pcb_Drc.getCurrentRuleConfiguration(), eda.pcb_Drc.getNetByNetRules()]);
     const pourSpacing = Object.entries(rules.config.Spacing['Safe Spacing']).map(([key, value]) => {
@@ -38,7 +39,7 @@ export async function observeRegionPlan(input, native, records) {
       if (object) {
         if (object.getState_PrimitiveId() !== id) throw Error('mismatched primitive');
         Object.assign(row, {layer:object.getState_Layer(), net:object.getState_Net?.(), widthMil:object.getState_LineWidth(),
-          path: object.getState_ComplexPolygon()?.getSource?.() ?? null });
+          path: type === 'Polyline' ? object.getState_Polygon()?.getSource?.() ?? null : object.getState_ComplexPolygon()?.getSource?.() ?? null });
         if (type === 'Pour') {
           const region = await object.getCopperRegion();
           Object.assign(row, {priority:object.getState_PourPriority(), fillMethod:object.getState_PourFillMethod(),
@@ -53,7 +54,8 @@ export async function observeRegionPlan(input, native, records) {
       }
       observed.push(row);
     }
-    return {observed, pourSpacing, pairRules, regions:regions.map(r => ({id:r.getState_PrimitiveId(),
+    if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('wrong PCB after geometry readback');
+    return {observed,layers, pourSpacing, pairRules, regions:regions.map(r => ({id:r.getState_PrimitiveId(),
       layer:r.getState_Layer(), types:r.getState_RuleType()})), allPoured:allPoured.map(p => ({id:p.getState_PrimitiveId(),
       parent:p.getState_PourPrimitiveId(), layer:p.getState_Layer(), fillCount:p.getState_PourFills().length}))};`,
     { boardId: input.boardId, items: ids.map(id => {
