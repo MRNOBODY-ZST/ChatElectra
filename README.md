@@ -16,6 +16,8 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 ## 从安装到第一次调用
 
+可直接下载已在 LCEDA Pro 4.1.128 验证的安装包；需要在 Harness 中使用布线或知识检索时，同时取得仓库源码及下述依赖。[下载 0.3.0 插件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.3.0/chatelectra-bridge-0.3.0.eext) · [版本与 SHA-256](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.3.0)
+
 1. 在 Windows 安装并打开嘉立创 EDA 专业版。本版本针对 **4.1.128** 开发，终端应能找到 `lceda-pro`。用 `lceda-pro doctor | Out-String` 检查客户端连接。
 2. 用 Node.js 22 或更新版本构建插件。在仓库根目录运行以下命令。
 
