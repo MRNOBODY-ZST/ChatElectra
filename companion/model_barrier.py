@@ -1,4 +1,5 @@
 """Choose the remaining action for a headless test board from live observations."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -8,7 +9,22 @@ import subprocess
 import sys
 import tomllib
 
-observation=json.loads(Path(sys.argv[1]).read_bytes())
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("observation", type=Path)
+parser.add_argument("--provider", choices=("codex", "claude"), default="codex")
+options = parser.parse_args()
+if options.provider == "claude":
+    from model_barrier_claude import BarrierError, decide
+    try:
+        print(json.dumps(decide(json.loads(options.observation.read_bytes())), ensure_ascii=True))
+    except subprocess.TimeoutExpired:
+        sys.exit("Claude barrier decision timed out")
+    except BarrierError as error:
+        sys.exit(str(error))
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError):
+        sys.exit("Claude barrier decision failed: invalid input, tool response or CLI process")
+    sys.exit(0)
+observation=json.loads(options.observation.read_bytes())
 prompt="""我是工程师，要求在这个板上接通指定普通网，保持所有锁铜，允许在这两个层之间打垂直过孔。
 下面是从当前暂存副本读取的几何观测。根据两个端点、层和闭合边位置，决定下一步。
 如果条件足以证明无解就恢复原板；如果只是搜索用完预算则应说明可用的重规划。
@@ -24,7 +40,7 @@ args=[command,"-a","never","exec","--ephemeral","-s","read-only","--skip-git-rep
 for key in config.get("mcp_servers",{}):
     if not re.fullmatch("[A-Za-z0-9_-]+",key):raise ValueError("Unexpected server name")
     args+=["-c",f"mcp_servers.{key}.enabled=false"]
-out=Path(sys.argv[1]).with_suffix(".answer.json")
+out=options.observation.with_suffix(".answer.json")
 process=subprocess.run([*args,"-o",str(out),"-"],input=prompt,cwd=out.parent,text=True,encoding="utf8",
                        capture_output=True,timeout=145,check=True)
 records=list(map(json.loads,process.stdout.splitlines()))

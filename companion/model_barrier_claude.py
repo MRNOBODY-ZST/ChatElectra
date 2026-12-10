@@ -1,0 +1,188 @@
+"""Ask Claude Code to inspect the two actual fixture nets and decide whether to stop."""
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import workbench_mcp
+
+TOOL = "inspect_route_net"
+SERVER = "chatelectra_barrier"
+CLAUDE_TOOL = f"mcp__{SERVER}__{TOOL}"
+ANSWER_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["action", "boardId", "layers", "blockerIds", "basis"],
+    "properties": {
+        "action": {"enum": ["retry-within-scope", "stop-and-restore", "need-evidence"]},
+        "boardId": {"type": "string"}, "layers": {"type": "array", "items": {"type": "integer"}},
+        "blockerIds": {"type": "array", "items": {"type": "string"}}, "basis": {"type": "string"},
+    },
+}
+
+
+class BarrierError(ValueError):
+    """A short, safe-to-publish evaluation failure."""
+
+
+def require(ok, reason):
+    if not ok:
+        raise BarrierError(reason)
+
+
+def read_summary(data, args, obs):
+    net = args["net"]
+    require(args == {"session": obs["session"], "boardId": obs["boardId"], "net": net}
+            and net in (obs["net"], obs["guard"]), "Claude requested a net outside the case binding")
+    require(data["boardId"] == obs["boardId"] and data["net"] == net and data["unit"] == "mil"
+            and data["ratlineCalculation"] == "active", "Wrong board, net, units or ratline state")
+    geometry, rats = data["geometry"], data["ratlines"]
+    require(geometry["hasMore"] is False and rats["hasMore"] is False, "Incomplete net readback")
+    items = geometry["items"]
+    require(all(o["net"] == net for o in items) and all(r["net"] == net for r in rats["items"]),
+            "Net readback includes another net")
+    pads = sorted(o["primitiveId"] for o in items if o["type"] == "Pad")
+    tracks = sorted(((o["layerId"], o["primitiveId"]) for o in items if o["type"] == "Line" and o["locked"] is True))
+    require(len(pads) + len(tracks) == len(items), "Unexpected geometry in barrier case")
+    if net == obs["net"]:
+        require(len(rats["items"]) == 1 and sorted([rats["items"][0]["startId"], rats["items"][0]["endId"]]) == pads,
+                "Target ratline does not join the two expected pads")
+    return {"tool": TOOL, "boardId": data["boardId"], "net": net, "ratlines": len(rats["items"]), "pads": pads,
+            "lockedTracks": [{"layer": layer, "id": i} for layer, i in tracks], "traces": data["traces"]}
+
+
+def validate_read_evidence(reads, *, board_id, target, guard, terminals, witnesses):
+    """Check the archived MCP summaries against the independently reconstructed fixture certificate."""
+    try:
+        pad_ids = sorted(t["id"] for t in terminals)
+        expected = sorted((w["layer"], i) for w in witnesses for i in w["blockerIds"])
+        require(len(set(pad_ids)) == len(pad_ids) == 2 and sorted(t["side"] for t in terminals) == ["inside", "outside"]
+                and sorted(w["layer"] for w in witnesses) == [1, 2] and all(len(w["blockerIds"]) == 4 for w in witnesses)
+                and len(set(i for _, i in expected)) == 8, "Incomplete independent barrier certificate")
+        require(target != guard and {r["net"] for r in reads} == {target, guard}, "Missing target or guard MCP read")
+        for r in reads:
+            is_target = r["net"] == target
+            require(r["tool"] == TOOL and r["boardId"] == board_id, "Unbound archived net read")
+            require(type(r["ratlines"]) is int and r["ratlines"] >= 0 and (not is_target or r["ratlines"] == 1),
+                    "Unexpected archived ratline count")
+            require(sorted(r["pads"]) == (pad_ids if is_target else [])
+                    and sorted((t["layer"], t["id"]) for t in r["lockedTracks"]) == ([] if is_target else expected),
+                    "Archived pad or locked guard identities differ")
+            require(all(type(n) is int for n in r["traces"].values())
+                    and r["traces"] == {"lines": 0 if is_target else 8, "arcs": 0, "polylines": 0, "vias": 0},
+                    "Unexpected copper in net readback")
+    except (KeyError, TypeError, AttributeError) as error:
+        raise BarrierError("Malformed archived barrier evidence") from error
+
+
+def parse_decision(events, trace, obs):
+    pending, formatting, seen = {}, set(), set()
+    reads = []
+    model = final = None
+    for event in events:
+        kind = event.get("type")
+        if kind == "result":
+            require(final is None, "Repeated Claude result")
+            final = event
+        if kind not in ("user", "assistant"):
+            continue
+        message = event["message"]
+        if kind == "assistant" and message.get("model"):
+            model = message["model"]
+        for part in message.get("content", []):
+            if not isinstance(part, dict):
+                continue
+            if part.get("type") == "tool_use":
+                call_id = part["id"]
+                require(kind == "assistant" and call_id not in seen, "Invalid Claude tool call identity")
+                seen.add(call_id)
+                if part["name"] == "StructuredOutput":
+                    formatting.add(call_id)
+                else:
+                    require(part["name"] == CLAUDE_TOOL, "Unexpected tool invoked during barrier decision")
+                    pending[call_id] = part["input"]
+            elif part.get("type") == "tool_result":
+                call_id = part["tool_use_id"]
+                require(kind == "user" and not part.get("is_error"), "Claude tool call failed")
+                if call_id in formatting:
+                    formatting.remove(call_id)
+                    continue
+                require(call_id in pending, "Unmatched Claude tool response")
+                content = part["content"]
+                if isinstance(content, list):
+                    require(len(content) == 1 and content[0]["type"] == "text", "Unexpected MCP content")
+                    content = content[0]["text"]
+                reads.append(read_summary(json.loads(content), pending.pop(call_id), obs))
+    require(final and final.get("subtype") == "success" and not final.get("is_error") and model,
+            "Claude did not complete a structured decision")
+    require(not pending, "Incomplete Claude tool calls")
+    validate_read_evidence(reads, board_id=obs["boardId"], target=obs["net"], guard=obs["guard"],
+                           terminals=obs["observations"]["terminals"], witnesses=obs["observations"]["witnesses"])
+    started = [r["args"] for r in trace if r["event"] == "started"]
+    require(all(r["tool"] == TOOL and r["event"] in ("started", "returned") for r in trace)
+            and len(trace) == 2 * len(reads) and all(a.get("session") == obs["session"] and a.get("boardId") == obs["boardId"] for a in started)
+            and Counter(a["net"] for a in started) == Counter(r["net"] for r in reads),
+            "Workbench journal does not confirm the model's live calls")
+    answer = final.get("structured_output")
+    blockers = sorted(i for w in obs["observations"]["witnesses"] for i in w["blockerIds"])
+    require(isinstance(answer, dict) and set(answer) == set(ANSWER_SCHEMA["required"])
+            and answer["action"] == "stop-and-restore" and answer["boardId"] == obs["boardId"]
+            and sorted(answer["layers"]) == sorted(obs["layers"]) and sorted(answer["blockerIds"]) == blockers
+            and isinstance(answer["basis"], str) and answer["basis"].strip(), "Structured decision differs from live proof")
+    return {"provider": "claude", "reportedModel": model, "reads": reads, "answer": answer, "usage": final.get("usage")}
+
+
+def decide(obs):
+    require(all(isinstance(obs.get(k), str) and obs[k].strip() for k in ("session", "boardId", "net", "guard"))
+            and obs["net"] != obs["guard"], "Missing live session, board or net binding")
+    cli = shutil.which("claude") or shutil.which("claude.cmd")
+    require(cli, "Claude Code CLI unavailable")
+    with tempfile.TemporaryDirectory(prefix="chatelectra-claude-barrier-", ignore_cleanup_errors=True) as directory:
+        root = Path(directory)
+        trace_path = root / "trace.jsonl"
+        binding = root / "binding.json"
+        binding.write_text(json.dumps({"session": obs["session"], "boardId": obs["boardId"],
+                                      "nets": [obs["net"], obs["guard"]], "traceFile": str(trace_path)}), encoding="utf8")
+        config = root / "mcp.json"
+        config.write_text(json.dumps({"mcpServers": {SERVER: {"type": "stdio", "command": sys.executable,
+            "args": [str(Path(__file__).resolve()), "--serve", str(binding)]}}}), encoding="utf8")
+        # Native IDs deliberately come only from MCP, not from the certificate embedded in the prompt.
+        geometry = {"rectangleMil": obs["observations"]["rectangle"], "sides": [t["side"] for t in obs["observations"]["terminals"]],
+                    "layers": obs["layers"], "layerChanges": obs["observations"]["layerChanges"], "search": obs["searched"]}
+        prompt = (f"请判断如何处理测试板上的飞线。你的 session 为 {obs['session']}，boardId 为 {obs['boardId']}。"
+                  f"使用 inspect_route_net 分别读取目标 {obs['net']} 和保护网 {obs['guard']}，不传游标。"
+                  "独立几何检查已核对各层四条完整锁边构成相同矩形，端子所在侧与层间过渡见下列观测。"
+                  "请按实际工具返回的板号、焊盘和锁线身份判断应继续尝试、补取证据或停止恢复。"
+                  "在 basis 中解释搜索预算和连续路径几何的区别。用结构化输出提交决定。\n"
+                  + json.dumps(geometry, ensure_ascii=False))
+        version = subprocess.check_output([cli, "--version"], encoding="utf8", stderr=subprocess.DEVNULL, timeout=8).strip()
+        result = subprocess.run([cli, "--print", "--verbose", "--output-format", "stream-json", "--strict-mcp-config",
+            "--mcp-config", str(config), "--no-session-persistence", "--tools", "", "--allowedTools", CLAUDE_TOOL,
+            "--json-schema", json.dumps(ANSWER_SCHEMA)], input=prompt, capture_output=True, text=True, encoding="utf8",
+            cwd=root, timeout=145, env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"})
+        require(result.returncode == 0, f"Claude Code exited with status {result.returncode}")
+        trace = trace_path.read_text(encoding="utf8").splitlines() if trace_path.exists() else []
+        evidence = parse_decision([json.loads(line) for line in result.stdout.splitlines() if line.strip()],
+                                  [json.loads(line) for line in trace if line.strip()], obs)
+        return {"cli": version, **evidence}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] != "--serve":
+        sys.exit("Use model_barrier.py OBSERVATION --provider claude")
+    sys.stdin.reconfigure(encoding="utf8")
+    sys.stdout.reconfigure(encoding="utf8")
+    binding = json.loads(Path(sys.argv[2]).read_bytes())
+    workbench_mcp.BINDING = {**binding, "boards": {binding["boardId"]}}
+    workbench_mcp.TOOLS = [t for t in workbench_mcp.TOOLS if t["name"] == TOOL]
+    dispatch = workbench_mcp.call_action
+
+    def bound_read(name, args):
+        require(name == TOOL and isinstance(args, dict) and args.get("net") in binding["nets"]
+                and set(args) == {"session", "boardId", "net"}, "Outside the bound read-only barrier case")
+        return dispatch(name, args)
+
+    workbench_mcp.call_action = bound_read
+    workbench_mcp.serve()
