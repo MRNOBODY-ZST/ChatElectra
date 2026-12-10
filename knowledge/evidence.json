@@ -310,6 +310,24 @@
       "sha256": "bb5a63ea2e811c097dd2ada5894c77e6c02c42c815f253f666b305baa552d996",
       "retrieved": "2026-12-11",
       "path": "evaluation/rule-regression/bmp280-copper-capture/README.md"
+    },
+    "kicad-board-edge-audit": {
+      "title": "两张冻结 KiCad 板的中心线与板框线宽逐段复核",
+      "publisher": "ChatElectra",
+      "revision": "70f96467370014c27a0841a6a70ec4ca4f2470d0",
+      "path": "evaluation/FIDELITY.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/70f96467370014c27a0841a6a70ec4ca4f2470d0/evaluation/FIDELITY.md",
+      "retrieved": "2026-12-11",
+      "sha256": "947d6413fdc215fdf17206e97c6fc0cd3c23449645a7af3ffa7f09943496545f"
+    },
+    "keygle-mask-r1": {
+      "title": "Key-Gle 正式遮盖试次与圆角板框修复后首次同板复测",
+      "publisher": "ChatElectra",
+      "revision": "4c07aacdd782d74e284e21fe128a074eb7b46650",
+      "path": "evaluation/native-holdout/masked-r1.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/4c07aacdd782d74e284e21fe128a074eb7b46650/evaluation/native-holdout/masked-r1.md",
+      "retrieved": "2026-12-11",
+      "sha256": "a84d40ce9cf5838b22518442464604df3efd703edca46a665cee9207d68b45f6"
     }
   },
   "passages": {
@@ -998,6 +1016,46 @@
         23
       ],
       "excerpt": "独立数值对照用 Gerbonara 1.5.0 解析 GBL，用 Shapely 2.1.2 重建实心区并计算边距。在请求圆弧弦化误差 0.00001 mm 时得到近似值 **8.099903081770645 mil**，位于制造图的上下界内。需要复算此对照时，可在独立 Python 环境中安装这两个版本，然后运行 `python evaluation/crosscheck_bmp280_plot.py`。[第三方几何库对照回执](gerbonara-crosscheck.json) · [对照程序](../../crosscheck_bmp280_plot.py)"
+    },
+    "holdout.tiny-outline": {
+      "source": "kicad-board-edge-audit",
+      "lines": [
+        45,
+        45
+      ],
+      "excerpt": "| TinyFPGA BX，`ie1191` | 4/4 端点吻合 | 0.15 mm，折合约 5.90551 mil | 全部 5.90551 mil |"
+    },
+    "holdout.olimex-outline": {
+      "source": "kicad-board-edge-audit",
+      "lines": [
+        46,
+        46
+      ],
+      "excerpt": "| Olimex ESP32-PoE Rev D，`ie3787` | 8/8 端点吻合，含侧边凹口 | 0.254 mm，即 10 mil | 全部 5.90551 mil，每段比源文件窄 4.09449 mil |"
+    },
+    "holdout.outline-cam-limit": {
+      "source": "kicad-board-edge-audit",
+      "lines": [
+        48,
+        48
+      ],
+      "excerpt": "ESP32-PoE 的板边绘图线宽在导入后确有差异。铣刀轨迹、加工补偿、成品尺寸及独立钻孔仍需相应制造证据。整板保真继续按下文的七个维度复核。[板源、许可与修订](holdout-v1.json)"
+    },
+    "keygle.first-attempt": {
+      "source": "keygle-mask-r1",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "在固定的原生遮盖归档上，预登记的唯一正式 R1 试次耗时 8.230 秒，返回 `unsupported-board-outline`。所选信号为底层 KEY1，规划器读取到实际锚线 `e276`、`e271` 之间 73.9815 mil 的水平飞线，并由此取 [15,10] 至 [188.9815,110] mil 窗口。120 秒预算内返回零候选，未创建或保存布线副本。本试验单列为 0/1 完整通过。[正式试次与全量原生读回](masked-r1-2.json) · [独立遮盖证据](mask-preflight.json)"
+    },
+    "keygle.after-outline": {
+      "source": "keygle-mask-r1",
+      "lines": [
+        19,
+        19
+      ],
+      "excerpt": "`a0c406e` 识别无旋转、半径在物理边长所允许范围内的原生圆角矩形，把四角所在的整个矩形区域保守留空。在相同遮盖包的新导入工程上，9 项入组核对再次通过，宿主仍记录 1 条 KEY1 飞线和 14 项 DRC。8.696 秒后规划越过了板框检查，在 `ambiguous-width-or-spacing / track.rows` 停止。原生默认 `copperThickness1oz` 为 mm，`form.status=1`，只含键 `1` 的 5/10/100 mil 最小、名义、最大线宽，底层 2 的显式行数为 0。两个现有底层锚线均为 5 mil。这轮没有生成候选或副本，另一项设计上测得的全层投影没有被用于本四层工程。原先的首槽和本轮分别保留。[本次独立宿主回执](rounded-outline-r1-1.json) · [板框通用实现](../../extension/scripts/board-outline.mjs)"
     }
   }
 }

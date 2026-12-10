@@ -1122,5 +1122,50 @@
       "holdout.bmp-cam-renderer",
       "holdout.bmp-cam-crosscheck"
     ]
+  },
+  {
+    "id": "holdout.kicad-edge-strokes",
+    "scope": "holdout-v2",
+    "title": "KiCad 导入 LCEDA 后板框中心线与绘图宽度的差异",
+    "summary": "Olimex ESP32-PoE Rev D 的 8 条板边含侧凹口，源与原生中心线端点全部吻合。Edge.Cuts 源线宽为 0.254 mm（10 mil），原生 ie3787 的线宽为 5.90551 mil，每段减少 4.09449 mil。TinyFPGA BX 的 4 条中心线也吻合，源线宽 0.15 mm 与原生 ie1191 的 5.90551 mil 在本次量化精度内一致。",
+    "requires": "适用于冻结的两份 KiCad 源文件和指定宿主导入记录。核对源板摘要、遮盖版与原生图元身份。这些绘图属性不能给出实际铣边或成品板宽。",
+    "keywords": [
+      "KiCad",
+      "Edge.Cuts",
+      "ESP32-PoE",
+      "TinyFPGA BX",
+      "板框",
+      "铣刀",
+      "板边线宽",
+      "4.09449 mil",
+      "ie3787"
+    ],
+    "evidence": [
+      "holdout.tiny-outline",
+      "holdout.olimex-outline",
+      "holdout.outline-cam-limit"
+    ]
+  },
+  {
+    "id": "keygle.key1-r1",
+    "scope": "key-gle",
+    "title": "Key-Gle 的 KEY1 圆角板框和底层规则拒绝记录",
+    "summary": "首次正式 R1 遇到原生圆角板框，读到 KEY1 两条锚线之间 73.9815 mil 的真实断口，8.230 秒返回零候选。圆角识别修复后的同输入开发复测用时 8.696 秒，停在底层 Track 规则缺少可匹配行。两次均未产生落铜副本。",
+    "requires": "仅限指定 Key-Gle 遮盖包和这两个归档试次。该失败现场不能证明此连接在连续空间无解。正式试次和修复后复测分别统计。",
+    "keywords": [
+      "Key-Gle",
+      "KEY1",
+      "遮盖",
+      "圆角板框",
+      "ambiguous-width-or-spacing",
+      "track.rows",
+      "未布通",
+      "73.9815 mil",
+      "unsupported-board-outline"
+    ],
+    "evidence": [
+      "keygle.first-attempt",
+      "keygle.after-outline"
+    ]
   }
 ]

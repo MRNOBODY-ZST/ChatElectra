@@ -18,6 +18,7 @@ import ddr4_skew
 DATA_DIR = Path(__file__).resolve().parent
 FORMAT = "chatelectra-kb-4"
 SCOPES = {
+    "key-gle": "Key-Gle 三键键盘的预登记单段遮盖、真实 KEY1 断口及各版本的修复回执。",
     "holdout-v2": "六个冻结工程家族的 54 次第二轮遮盖铜段回归、宿主与模型阶段、独立诊断。",
     "avr-decoupling": "Microchip AN2519 的 AVR 电源引脚对、ADC 模拟供电与 AREF 去耦。",
     "am64x-am243x-ddr4": "TI SPRACU1A 的 AM64x / AM243x DDR4 同一 byte lane 走线审查。",

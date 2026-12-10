@@ -303,5 +303,25 @@
     "scope": "holdout-v2",
     "query": "为什么这个 BMP280 单算 SDK 填充比制造光绘多出约五密耳净距？",
     "expected": "holdout.bmp-gerber-clearance"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Olimex 的板框中心线对得上，为什么 ESP32-PoE 的 Edge.Cuts 宽度对不上？",
+    "expected": "holdout.kicad-edge-strokes"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA BX 导入后四条板边的线宽是多少？",
+    "expected": "holdout.kicad-edge-strokes"
+  },
+  {
+    "scope": "key-gle",
+    "query": "KEY1 的圆角板框支持前后两次拒绝的原因分别是什么？",
+    "expected": "keygle.key1-r1"
+  },
+  {
+    "scope": "key-gle",
+    "query": "ESP32-S3 芯片 USB 差分阻抗是多少？",
+    "expected": null
   }
 ]
