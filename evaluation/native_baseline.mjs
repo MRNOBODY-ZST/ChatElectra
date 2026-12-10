@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { connect,initialize,invokeExternal } from '../extension/scripts/official-mcp.mjs';
 import { runCli } from '../extension/scripts/fixture-project.mjs';
 import { activateBridge,focus,violations,newlyIntroduced } from '../extension/scripts/routing-benchmark.mjs';
-import { planSelectedNet } from '../extension/scripts/plan-selected-net.mjs';
+import { applySelectedNet,planSelectedNet } from '../extension/scripts/plan-selected-net.mjs';
 
 const config=JSON.parse(await readFile(process.argv[2],'utf8'));
 // Only the imported project opened by the parent of this subprocess is in scope.
@@ -67,6 +67,21 @@ function connects(lines,rat) {
   while(stack.length){for(const n of graph.get(stack.pop())??[])if(!seen.has(n)){seen.add(n);stack.push(n);}}
   return seen.has(end);
 }
+async function verifySavedCopy(result,before,rat,copyBoardId) {
+  await focus(native,copyBoardId,true);
+  const after=await observe(copyBoardId);
+  const diff=addedLines(before.records,after.records);
+  const introduced=newlyIntroduced(before.drc,after.drc);
+  // The ground truth geometry is consulted by the separate evaluator outside
+  // this process. Here verify independently that the hole is physically bridged.
+  return {...result,status:'observed',copyBoardId,reopenedRats:after.rats,afterDrc:after.drc.length,
+    introducedViolations:introduced,actualRatline:rat,actualCopper:diff.addedTargetLines,
+    changedOtherTypes:diff.changedRecords,removedTypes:diff.removedRecords,
+    reopenedConnected:after.rats===0 && connects(diff.addedTargetLines,rat),
+    protectedRecords:!diff.changedRecords.length&&!diff.removedRecords.length,
+    sourceDesignHash:sha([...before.records].sort()),postDesignHash:sha([...after.records].sort())};
+}
+
 async function attempt() {
   await initialize(client,'chatelectra-six-board-native-baseline');
   let boards;
@@ -105,40 +120,40 @@ async function attempt() {
       const script=fileURLToPath(new URL('./model_holdout.py',import.meta.url));
       try {
         const child=await promisify(execFile)('python',[script,binding],{cwd:config.directory,timeout:110000,windowsHide:true,maxBuffer:2*1024*1024});
-        return {...result,...JSON.parse(child.stdout)};
+        const model=JSON.parse(child.stdout);
+        const observation={...result,...model};
+        return model.status==='saved-copy'
+          ? await verifySavedCopy(observation,before,rat,model.copyBoardId) : observation;
       } catch (error) {
         const timeout=error.killed || /TimeoutExpired/.test(error.stderr || '');
         return {...result,status:timeout?'timeout':'failed',reason:timeout?'model-call-timeout':'model-process-error',
           modelExitCode:error.code??null,modelSignal:error.signal??null};
       }
     }
-    const plan=await planSelectedNet({session:config.session,boardId:id,net:config.net,layer:config.layer,bounds,invoke});
-    return {...result,status:plan.status==='unsupported'?'unsupported':'failed',plannerStatus:plan.status,reason:plan.reason};
+    const input={session:config.session,boardId:id,net:config.net,layer:config.layer,bounds,invoke};
+    const plan=await planSelectedNet(input);
+    if(plan.status!=='planned'){
+      return {...result,status:plan.status==='unsupported'?'unsupported':'failed',plannerStatus:plan.status,reason:plan.reason};
+    }
+    const write=await applySelectedNet({...input,baselineId:plan.baselineId,requestId:'holdout-'+config.session});
+    if(write.state!=='completed'||!write.saved||!write.copyId||write.copyId===id){
+      return {...result,status:'failed',reason:'copy-not-saved',write};
+    }
+    return verifySavedCopy({...result,write},before,rat,write.copyId);
   }
   const opts={boardId:id,nets:[config.net],requestId:'holdout-'+id,layers:[config.layer],priority:'completion',cornerDegrees:45};
   let job=await call('routeCopy',opts);
-  for(let i=0;i<150&&job.jobId&&!['completed','failed','cancelled','unknown'].includes(job.state);i++){
-    if(performance.now()-clock>=100000){
-      await call('cancelRoute',{jobId:job.jobId});
-      return {...result,status:'timeout',job};
+  while(job.jobId&&!['completed','failed','cancelled','unknown'].includes(job.state)){
+    if(performance.now()-clock>=120000){
+      const cancellation=await call('cancelRoute',{jobId:job.jobId});
+      return {...result,status:'timeout',job,cancellation};
     }
     await new Promise(r=>setTimeout(r,300));job=await call('routeStatus',{jobId:job.jobId});
   }
   if(job.state!=='completed')return {...result,status:'failed',job};
   const save=await call('saveRouteCopy',{jobId:job.jobId});
   if(!save.saved)return {...result,status:'failed',reason:'copy-not-saved',job};
-  await focus(native,job.copyId,true);
-  const after=await observe(job.copyId);
-  const diff=addedLines(before.records,after.records);
-  const introduced=newlyIntroduced(before.drc,after.drc);
-  // The ground truth geometry is consulted by the separate evaluator outside
-  // this process. Here verify independently that the hole is physically bridged.
-  return {...result,status:'observed',copyBoardId:job.copyId,reopenedRats:after.rats,afterDrc:after.drc.length,
-    introducedViolations:introduced,actualRatline:rat,actualCopper:diff.addedTargetLines,
-    changedOtherTypes:diff.changedRecords,removedTypes:diff.removedRecords,
-    reopenedConnected:after.rats===0 && connects(diff.addedTargetLines,rat),
-    protectedRecords:!diff.changedRecords.length&&!diff.removedRecords.length,
-    sourceDesignHash:sha([...before.records].sort()),postDesignHash:sha([...after.records].sort())};
+  return verifySavedCopy(result,before,rat,job.copyId);
 }
 try {
   let result;

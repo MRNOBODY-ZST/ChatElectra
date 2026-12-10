@@ -4,9 +4,20 @@ import json
 import unittest
 
 from holdout import MANIFEST, digest, inspect_eagle, inspect_kicad, run_matrix
+from model_holdout import classify
 
 
 class Holdout(unittest.TestCase):
+    def test_model_requires_confirmed_write_before_native_readback(self):
+        preview={"tool":"preview_routes","isError":False,"status":"planned"}
+        write={"tool":"apply_route_copy","isError":False,"status":"completed","sourceBoardId":"source",
+               "copyId":"copy","saved":True}
+        answer={"copyId":"copy"}
+        self.assertEqual(classify([preview,write],answer,"source"),{"status":"saved-copy","copyBoardId":"copy"})
+        for changes in ({"saved":False},{"sourceBoardId":"other"},{"copyId":"source"},{"isError":True}):
+            self.assertEqual(classify([preview,{**write,**changes}],answer,"source")["status"],"failed")
+        self.assertEqual(classify([preview],answer,"source")["status"],"failed")
+
     def test_mask_exact_eagle_wire(self):
         segments = ['<wire x1="%d" y1="0" x2="%d" y2="0" width="0.1" layer="1"/>'%(a,b)
                     for a,b in [(0,1),(1,3),(3,4)]]
