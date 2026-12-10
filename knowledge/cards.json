@@ -630,6 +630,12 @@
   },
   {
     "id": "ti.ddr4-byte-skew",
+    "rule": {
+      "id": "ti.ddr4-byte-skew",
+      "specification": "SPRACU1A DRS37",
+      "inclusiveMaxAbsPs": 2,
+      "basis": "ti-stripline-equivalent-pcb"
+    },
     "scope": "am64x-am243x-ddr4",
     "title": "同一 byte 的 DQ–DQS 偏斜",
     "summary": "TI 表 2-7 的 DRS37 对所属同一 byte 的 DQSn 与 DQn 给出最大 2 ps。用原理图引脚确认 DQ 和 DQS 的 byte 对应，再按该指南与拓扑比较归一化延时。",
@@ -648,7 +654,12 @@
     ],
     "evidence": [
       "ti.ddr4.drs37",
-      "ti.ddr4.dqs-byte"
+      "ti.ddr4.dqs-byte",
+      "ti.ddr4.topology",
+      "ti.ddr4.compatible-devices",
+      "ti.ddr4.point-to-point",
+      "ti.ddr4.compensated-length",
+      "ti.ddr4.normalized"
     ]
   },
   {

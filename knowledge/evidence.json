@@ -497,6 +497,30 @@
       "section": "§2.16.2, table 2-7, DRS37",
       "excerpt": "DRS37 DQSn to DQn skew (2) (3) 2 ps"
     },
+    "ti.ddr4.topology": {
+      "source": "ti-spracu1a",
+      "page": 7,
+      "section": "§2.3 and table 2-1 on the preceding page",
+      "excerpt": "This section discusses implementations (also called topologies) using single-rank x16 and x8 SDRAM devices."
+    },
+    "ti.ddr4.compatible-devices": {
+      "source": "ti-spracu1a",
+      "page": 6,
+      "section": "§2.2, table 2-1, device counts and SDRAM widths",
+      "excerpt": "The SDRAMs used in each combination must be identical: that is, they must have the same part number."
+    },
+    "ti.ddr4.point-to-point": {
+      "source": "ti-spracu1a",
+      "page": 16,
+      "section": "§2.14",
+      "excerpt": "Regardless of the number of DDR4 devices implemented, the data line topology is always point-to-point."
+    },
+    "ti.ddr4.compensated-length": {
+      "source": "ti-spracu1a",
+      "page": 5,
+      "section": "§1.5, velocity compensation",
+      "excerpt": "All microstrip segment lengths are to be divided by 1.1 before summation into the length matching equation."
+    },
     "ti.ddr4.dqs-byte": {
       "source": "ti-spracu1a",
       "page": 20,

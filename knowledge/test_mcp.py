@@ -33,7 +33,8 @@ class KnowledgeMcp(unittest.TestCase):
         self.assertEqual([r["id"] for r in replies], [None,1,3,4,5,6,7,8,9,10,11])
         self.assertEqual(replies[0]["error"]["code"], -32700)
         self.assertEqual(replies[1]["result"]["protocolVersion"], "2025-06-18")
-        self.assertEqual(len(replies[2]["result"]["tools"]), 4)
+        self.assertEqual({tool["name"] for tool in replies[2]["result"]["tools"]},
+                         {"kb_show", "kb_search", "kb_scopes", "kb_check_impedance", "kb_check_ddr4_skew"})
         def payload(index):
             return json.loads(replies[index]["result"]["content"][0]["text"])
         self.assertIn("esp32s3-native-usb", payload(3)["scopes"])

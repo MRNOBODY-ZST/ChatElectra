@@ -4,6 +4,7 @@ import json
 import sqlite3
 import sys
 import local_library
+import ddr4_skew
 
 from kb import SCOPES, cache_path, check_impedance, ensure_index, search, show
 
@@ -35,6 +36,8 @@ TOOLS = {
     "kb_scopes": ("列出可查的设备、夹具和宿主范围。", object_schema({})),
     "kb_check_impedance": ("比较用户给出的 ESP32-S3 原生 USB 阻抗预测与厂商范围，缺少输入时返回 unknown。",
                            object_schema({"observation":object_schema(OBSERVATION_FIELDS)}, ["observation"])),
+    "kb_check_ddr4_skew": ("按 TI SPRACU1A DRS37 对照一个已确认 DDR4 字节的八条报告偏斜，单位 ps；缺少位号引脚、板版或配对计时参考时返回 unknown。",
+                           object_schema({"observation": ddr4_skew.SCHEMA}, ["observation"])),
 }
 
 
@@ -59,6 +62,8 @@ def invoke(db, name, args):
         if not isinstance(obs, dict) or obs.keys() - OBSERVATION_FIELDS.keys():
             raise ValueError("observation 需要已知的工程观测字段。")
         return check_impedance(db, obs)
+    if name == "kb_check_ddr4_skew":
+        return ddr4_skew.evaluate(show(db, "ti.ddr4-byte-skew"), args["observation"])
     if any(not isinstance(value, str) for key, value in args.items() if key != "limit") or type(args.get("limit",5)) is not int:
         raise ValueError("query、scope 与 mode 应是文本，limit 应是整数。")
     return search(db, **args)

@@ -12,6 +12,7 @@ import sqlite3
 import sys
 import unicodedata
 import local_library
+import ddr4_skew
 
 
 DATA_DIR = Path(__file__).resolve().parent
@@ -273,7 +274,7 @@ def main():
     actions.add_parser("scopes")
     actions.add_parser("index")
     check = actions.add_parser("check")
-    check.add_argument("rule", choices=["esp32s3.usb-impedance"])
+    check.add_argument("rule", choices=["esp32s3.usb-impedance", "ti.ddr4-byte-skew"])
     check.add_argument("--input", required=True, help="观测 JSON 文件路径，或 - 从 stdin 读取")
     args = parser.parse_args()
     if args.action == "scopes":
@@ -289,6 +290,8 @@ def main():
                 return show(db, args.id)
             if args.action == "check":
                 obs = json.load(sys.stdin) if args.input == "-" else json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
+                if args.rule == "ti.ddr4-byte-skew":
+                    return ddr4_skew.evaluate(show(db, args.rule), obs)
                 return check_impedance(db, obs)
             return search(db, args.query, args.scope, args.limit, args.mode)
 

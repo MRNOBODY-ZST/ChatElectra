@@ -1,0 +1,171 @@
+{
+  "boardId": "SYNTHETIC-DDR4-IO",
+  "boardRevision": "demo-B",
+  "bomReport": "SYNTHETIC training fixture / illustrative component identities",
+  "pinMapReport": "SYNTHETIC training fixture / logical pins and illustrative ball names",
+  "controller": {
+    "ref": "U1",
+    "part": "AM6442",
+    "family": "AM64x"
+  },
+  "memory": {
+    "type": "DDR4",
+    "ranks": 1,
+    "devices": [
+      {
+        "ref": "U2",
+        "part": "DEMO-DRAM-X8",
+        "widthBits": 8
+      },
+      {
+        "ref": "U3",
+        "part": "DEMO-DRAM-X8",
+        "widthBits": 8
+      }
+    ]
+  },
+  "dataTopology": "point-to-point",
+  "byte": 1,
+  "dqs": {
+    "id": "U1.DQS1/U3.DQS",
+    "byte": 1,
+    "dramRef": "U3",
+    "plus": {
+      "net": "STB1_P",
+      "controllerBall": "B1",
+      "dramBall": "E1"
+    },
+    "minus": {
+      "net": "STB1_N",
+      "controllerBall": "B2",
+      "dramBall": "E2"
+    }
+  },
+  "dq": [
+    {
+      "bit": 8,
+      "net": "BYTE1_BIT0",
+      "controllerBall": "A1",
+      "dramRef": "U3",
+      "dramBall": "D1"
+    },
+    {
+      "bit": 9,
+      "net": "BYTE1_BIT1",
+      "controllerBall": "A2",
+      "dramRef": "U3",
+      "dramBall": "D2"
+    },
+    {
+      "bit": 10,
+      "net": "BYTE1_BIT2",
+      "controllerBall": "A3",
+      "dramRef": "U3",
+      "dramBall": "D3"
+    },
+    {
+      "bit": 11,
+      "net": "BYTE1_BIT3",
+      "controllerBall": "A4",
+      "dramRef": "U3",
+      "dramBall": "D4"
+    },
+    {
+      "bit": 12,
+      "net": "BYTE1_BIT4",
+      "controllerBall": "A5",
+      "dramRef": "U3",
+      "dramBall": "D5"
+    },
+    {
+      "bit": 13,
+      "net": "BYTE1_BIT5",
+      "controllerBall": "A6",
+      "dramRef": "U3",
+      "dramBall": "D6"
+    },
+    {
+      "bit": 14,
+      "net": "BYTE1_BIT6",
+      "controllerBall": "A7",
+      "dramRef": "U3",
+      "dramBall": "D7"
+    },
+    {
+      "bit": 15,
+      "net": "BYTE1_BIT7",
+      "controllerBall": "A8",
+      "dramRef": "U3",
+      "dramBall": "D8"
+    }
+  ],
+  "timing": {
+    "report": "SYNTHETIC training fixture / normalized routing report / sheet 3",
+    "boardId": "SYNTHETIC-DDR4-IO",
+    "boardRevision": "demo-B",
+    "basis": "ti-stripline-equivalent-pcb",
+    "unit": "ps",
+    "measurement": "reported-dq-to-differential-pair-skew",
+    "direction": "dq-minus-pair",
+    "referenceId": "demo-report/byte1-normalized-pcb",
+    "referenceDefinition": "Demo only: PCB ball-to-ball, stripline-equivalent; this report exports each DQ skew against the referenced differential strobe pair.",
+    "rows": [
+      {
+        "net": "BYTE1_BIT0",
+        "dqsPair": "U1.DQS1/U3.DQS",
+        "referenceId": "demo-report/byte1-normalized-pcb",
+        "sourceRow": "demo row 10",
+        "skewPs": "1.03"
+      },
+      {
+        "net": "BYTE1_BIT1",
+        "dqsPair": "U1.DQS1/U3.DQS",
+        "referenceId": "demo-report/byte1-normalized-pcb",
+        "sourceRow": "demo row 11",
+        "skewPs": "-0.875"
+      },
+      {
+        "net": "BYTE1_BIT2",
+        "dqsPair": "U1.DQS1/U3.DQS",
+        "referenceId": "demo-report/byte1-normalized-pcb",
+        "sourceRow": "demo row 12",
+        "skewPs": "2"
+      },
+      {
+        "net": "BYTE1_BIT3",
+        "dqsPair": "U1.DQS1/U3.DQS",
+        "referenceId": "demo-report/byte1-normalized-pcb",
+        "sourceRow": "demo row 13",
+        "skewPs": "-2"
+      },
+      {
+        "net": "BYTE1_BIT4",
+        "dqsPair": "U1.DQS1/U3.DQS",
+        "referenceId": "demo-report/byte1-normalized-pcb",
+        "sourceRow": "demo row 14",
+        "skewPs": "1.24"
+      },
+      {
+        "net": "BYTE1_BIT5",
+        "dqsPair": "U1.DQS1/U3.DQS",
+        "referenceId": "demo-report/byte1-normalized-pcb",
+        "sourceRow": "demo row 15",
+        "skewPs": "2.001"
+      },
+      {
+        "net": "BYTE1_BIT6",
+        "dqsPair": "U1.DQS1/U3.DQS",
+        "referenceId": "demo-report/byte1-normalized-pcb",
+        "sourceRow": "demo row 16",
+        "skewPs": "-0.9"
+      },
+      {
+        "net": "BYTE1_BIT7",
+        "dqsPair": "U1.DQS1/U3.DQS",
+        "referenceId": "demo-report/byte1-normalized-pcb",
+        "sourceRow": "demo row 17",
+        "skewPs": "1.89"
+      }
+    ]
+  }
+}
