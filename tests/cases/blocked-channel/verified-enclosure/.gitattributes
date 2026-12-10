@@ -1,0 +1,2 @@
+# The run verifier checks the exact submitted fixture, run manifest and report bytes.
+*.json -text whitespace=cr-at-eol

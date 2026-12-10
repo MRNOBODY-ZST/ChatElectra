@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "blocked-channel",
+  "units": "mil",
+  "target": "KEY_IN",
+  "guard": "GUARD",
+  "padLayer": 1,
+  "pads": [{"number":"IN","x":450,"y":500,"diameter":40}, {"number":"OUT","x":800,"y":500,"diameter":40}],
+  "guardWidth": 12,
+  "corners": [[300,350],[600,350],[600,650],[300,650]],
+  "allowedCopperLayers": [1,2],
+  "window": {"left":100,"bottom":150,"right":900,"top":850},
+  "viaModel": "vertical at a fixed XY position",
+  "expected": {"targetRatlines":1,"targetNewCopper":0,"sourceDesignChanges":0,"proof":"closed-rectangular-barrier-on-every-layer"}
+}

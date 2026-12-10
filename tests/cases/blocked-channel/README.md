@@ -54,3 +54,7 @@ python companion/chatelectra.py verify <本次运行ID>
 ```powershell
 python tests/cases/blocked-channel/claude/check_receipts.py
 ```
+
+## Claude 调用工作台闭环证明
+
+在新的 `verified-enclosure` 条件下，Claude 调用普通工程也可使用的只读工具，在一份新的独立副本上取得两端内外侧和各层锁铜见证，随后选择停止并恢复。首次结构化决策与源板恢复验收为 1/1。模型叙述开头对焊盘内外侧有一处措辞错误，原文、工具实读和离线复算命令已随报告保存。[新模式实机回执](verified-enclosure/README.md)

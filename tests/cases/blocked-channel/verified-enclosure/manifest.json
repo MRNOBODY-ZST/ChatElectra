@@ -1,0 +1,12 @@
+{
+  "id": "c193d5348463403897a70868afcd68f5",
+  "fixture": "blocked-channel",
+  "fixtureSha256": "a8c148d94bc1d323a1258a01425e3d07a4d7f1c06b0231e97480c9a28d6d5582",
+  "gitCommit": "dc6948a8562e5abb37c00dadeeadb3695211fba1",
+  "native": false,
+  "model": true,
+  "started": "2026-12-10T22:30:10.296694+00:00",
+  "bridgeVersion": "0.5.1",
+  "harness": "claude",
+  "evidenceMode": "verified-enclosure"
+}
