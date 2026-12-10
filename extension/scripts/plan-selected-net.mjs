@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { connect, initialize, invokeExternal } from './official-mcp.mjs';
 import { planTrace } from './route-planner.mjs';
 import { scanBoardNetRules } from './foreign-rule-scan.mjs';
+import { readCourtyardGraphics } from './footprint-courtyard.mjs';
 import { readRoutingRevision } from './routing-context.mjs';
 import { boardOutline, insideOutline, edgeObstacles } from './board-outline.mjs';
 
@@ -302,16 +303,19 @@ export async function loadRoutingProblem(options) {
     { left: area.left - halo, right: area.right + halo, top: area.top + halo, bottom: area.bottom - halo };
   const items = await regionItems(call, boardId, roi, bridge.capabilities?.regionPourState === true);
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
-  const geometry = compileGeometry(items, rat, outline, layer, roi, net, board,gap);
+  const courtyardGraphics = await readCourtyardGraphics(invoke,board,items);
+  const courtyardIds = new Set(courtyardGraphics.map(graphic=>graphic.id));
+  const geometry = compileGeometry(items.filter(item=>!courtyardIds.has(item.id)), rat, outline, layer, roi, net, board,gap);
+  const geometrySources = courtyardGraphics.length ? {courtyardGraphics} : {};
   if (geometry.status) return { ...geometry, boardId, net, layer, unit:'mil', widthMil, clearanceMil,
-    ruleSources,
+    ruleSources, ...geometrySources,
     endpoints:[{id:rat.startId,...rat.start}, {id:rat.endId,...rat.end}] };
   const boundary = edgeObstacles(outline,edgeMil,clearanceMil);
   const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil,
     obstacles: [...geometry.obstacles,...boundary], directOnly:gap, gridMil, maxStates };
   const metadata = { boardId, net, layer, bounds: input.bounds, usableBounds: area, widthMil, clearanceMil, gridMil, maxStates,
     ...(input.copyScope ? { copyScope: input.copyScope } : {}),
-    sourceRevision: state.revision, ruleSources, endpointIds: [rat.startId,rat.endId],
+    sourceRevision: state.revision, ruleSources, ...geometrySources, endpointIds: [rat.startId,rat.endId],
     obstacleCount: geometry.obstacles.length, connectionMode:gap ? 'trace-end-gap' : 'two-pads',
     widthSelection:gap ? 'matching-existing-traces-within-layer-limits' : 'layer-default',
     boardOutline:{ kind:outline.kind, records:outline.ids.size,
