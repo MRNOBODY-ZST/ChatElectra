@@ -1167,5 +1167,32 @@
       "keygle.first-attempt",
       "keygle.after-outline"
     ]
+  },
+  {
+    "id": "keygle.four-layer-track",
+    "scope": "key-gle",
+    "title": "四层普通续线的 Track 单行最小与最大值如何由 DRC 证实",
+    "summary": "Key-Gle 的 34 段已知宽度导线分布于层 1、2、15、16。唯一键 1 的默认行下限调到 12 mil，或上限降至 4 mil，四个物理层分别有 7、6、7、14 段触发线宽违规。恢复 5–100 mil 范围后没有触发。另加一行的三种配置与简单优先级预测不符。",
+    "requires": "仅限 LCEDA Pro 4.1.128、该工程全层单行 status=1 的规则形态及同宽断口的范围判断。交互式名义值、多行配置、局部覆盖和其他板的层规则要另取证。",
+    "keywords": [
+      "Key-Gle",
+      "track.rows",
+      "四层",
+      "线宽",
+      "DRC",
+      "单行继承",
+      "底层",
+      "上下限",
+      "nominal",
+      "全层",
+      "34 段",
+      "5 mil"
+    ],
+    "evidence": [
+      "keygle.width-measurement",
+      "keygle.single-row",
+      "keygle.incomplete-table",
+      "keygle.range-limit"
+    ]
   }
 ]

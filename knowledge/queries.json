@@ -323,5 +323,15 @@
     "scope": "key-gle",
     "query": "ESP32-S3 芯片 USB 差分阻抗是多少？",
     "expected": null
+  },
+  {
+    "scope": "key-gle",
+    "query": "四层单行上下限是用哪些层、多少根线做 DRC 校准的？",
+    "expected": "keygle.four-layer-track"
+  },
+  {
+    "scope": "key-gle",
+    "query": "把底层增加一条更严格的线宽规则就能假定该行优先吗？",
+    "expected": "keygle.four-layer-track"
   }
 ]
