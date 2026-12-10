@@ -1,0 +1,441 @@
+[
+  {
+    "id": "lceda.board-identity",
+    "scope": "lceda-pro",
+    "title": "选择活动板与切换编辑页",
+    "summary": "先绑定用户指定的会话和 PCB UUID。切换标签、父工程或 PCB 后重新读板，避免把旧页的对象 ID 用于当前工程。",
+    "requires": "已知目标工程、session 和 PCB 标签页",
+    "keywords": [
+      "BOARD_CHANGED",
+      "活动板",
+      "当前页",
+      "标签",
+      "焦点",
+      "会话",
+      "UUID",
+      "session",
+      "tab",
+      "工程身份"
+    ],
+    "evidence": [
+      "focus",
+      "identity"
+    ]
+  },
+  {
+    "id": "lceda.net-rules",
+    "scope": "lceda-pro",
+    "title": "核对网络类、线宽和板上标称间距",
+    "summary": "针对精确网名调用 inspectNetRules，读取目标层线宽、网络类和 Safe Spacing 的关联规则。原始单位、规则名称和配置路径应与数值一起记录。网络对及区域例外需要单独核实。",
+    "requires": "已知目标板 UUID、网名和层；可读板上规则配置",
+    "keywords": [
+      "inspectNetRules",
+      "线宽",
+      "线距",
+      "安全距离",
+      "net",
+      "class",
+      "spacing",
+      "clearance",
+      "width",
+      "标称规则",
+      "网络对",
+      "例外规则",
+      "区域覆写"
+    ],
+    "evidence": [
+      "net-rules",
+      "mil"
+    ]
+  },
+  {
+    "id": "lceda.units",
+    "scope": "lceda-pro",
+    "title": "把工程的 mm 和 mil 统一为 mil",
+    "summary": "规则以 mm 存储时，用原值除以 0.0254 换算为 mil。分别核对源单位、层和尺寸字段，保留原始值。过孔外径、孔径和走线宽度分别读取。",
+    "requires": "规则源已记录为 mm 或 mil；当前工具坐标使用 mil",
+    "keywords": [
+      "单位",
+      "换算",
+      "毫米",
+      "密尔",
+      "千分之一英寸",
+      "换成",
+      "mil",
+      "mm",
+      "过孔",
+      "外径",
+      "孔径",
+      "conversion",
+      "drill"
+    ],
+    "evidence": [
+      "mil",
+      "net-rules"
+    ]
+  },
+  {
+    "id": "lceda.direct-probe",
+    "scope": "lceda-pro",
+    "title": "查明两个焊盘之间的飞线为什么不能直连",
+    "summary": "用 diagnoseConnection 在指定层、线宽与间距下检查一根飞线。冲突记录提供对象 ID、已测铜边距和相对缺口。查看 hasMore、nextCursor 和 unmodeled，逐页核对可测对象与未建模对象。",
+    "requires": "已知 PCB、飞线、目标铜层和适用的线宽与间距",
+    "keywords": [
+      "飞线",
+      "鼠线",
+      "障碍",
+      "哪里挡住",
+      "为什么",
+      "过不去",
+      "直连",
+      "clearance",
+      "conflict",
+      "ratline",
+      "命中",
+      "短缺",
+      "分页",
+      "diagnoseConnection"
+    ],
+    "evidence": [
+      "probe",
+      "probe-page"
+    ]
+  },
+  {
+    "id": "lceda.drc-pages",
+    "scope": "lceda-pro",
+    "title": "读取同一次完整 DRC 的全部违规",
+    "summary": "首次调用 runDrc 取得 checkedAt。续页带源板 ID 和 expectedCheckedAt。报告已变化时从第一页重新读取；检查 failedItems、总数与可读明细是否一致。",
+    "requires": "同一板与同一次 DRC 报告；宿主已完成所有应运行项目",
+    "keywords": [
+      "DRC",
+      "复核",
+      "违规",
+      "全板检查",
+      "分页",
+      "报告过期",
+      "checkedAt",
+      "检查失败",
+      "未执行",
+      "设计规则检查"
+    ],
+    "evidence": [
+      "drc-time",
+      "drc-state"
+    ]
+  },
+  {
+    "id": "lceda.retry",
+    "scope": "lceda-pro",
+    "title": "布线超时后找回副本并复用请求",
+    "summary": "在同一次插件激活期间核对作业或副本 ID；同一意图使用相同 requestId、目标板和参数。重用 ID 却改变网序、网名、层或路径会触发请求冲突。",
+    "requires": "原插件实例与原会话仍存活；已记录原请求参数",
+    "keywords": [
+      "幂等",
+      "超时",
+      "重试",
+      "重复",
+      "创建",
+      "副本",
+      "requestId",
+      "REQUEST_CONFLICT",
+      "retry",
+      "idempotency"
+    ],
+    "evidence": [
+      "retry",
+      "path-retry"
+    ]
+  },
+  {
+    "id": "lceda.copy-differs",
+    "scope": "lceda-pro",
+    "title": "副本与当前源板不一致",
+    "summary": "出现 COPY_DIFFERS 时核对源画布、保存状态和已经创建的副本。核实当前源板设计是希望复制的版本，然后重新预览并发起新的写入。",
+    "requires": "已明确源板，能够查看源画布与同工程的现有副本",
+    "keywords": [
+      "副本不同",
+      "拷贝不一致",
+      "源板未保存",
+      "COPY_DIFFERS",
+      "复制失败",
+      "原生记录"
+    ],
+    "evidence": [
+      "copy-differs"
+    ]
+  },
+  {
+    "id": "lceda.route-save",
+    "scope": "lceda-pro",
+    "title": "保存已完成的原生路由作业",
+    "summary": "routeCopy 完成后核对作业副本并保持该副本活动。调用 saveRouteCopy，检查 saved，然后重开验证连通性和完整 DRC。",
+    "requires": "有当前实例的作业 ID；已完成；对应副本为活动页",
+    "keywords": [
+      "路由作业",
+      "已完成",
+      "保存",
+      "重开",
+      "持久化",
+      "saveRouteCopy",
+      "completed",
+      "saved",
+      "native",
+      "autorouter",
+      "路由结果不见"
+    ],
+    "evidence": [
+      "save",
+      "guard-verify"
+    ]
+  },
+  {
+    "id": "lceda.route-cancel",
+    "scope": "lceda-pro",
+    "title": "确认原生路由取消请求的状态",
+    "summary": "按 jobId 找到作业副本，读取取消回执并继续查询 routeStatus。记录 requested、declined 或 unconfirmed 和作业终态，保留当前副本用于对账。",
+    "requires": "知道本次作业及副本；作业所属会话可访问",
+    "keywords": [
+      "停止",
+      "撤销",
+      "作业",
+      "中断",
+      "取消",
+      "cancelRoute",
+      "routeStatus",
+      "unconfirmed",
+      "declined",
+      "requested"
+    ],
+    "evidence": [
+      "cancel"
+    ]
+  },
+  {
+    "id": "lceda.protected-copper",
+    "scope": "lceda-pro",
+    "title": "核对锁线和目标路径以外的对象",
+    "summary": "显式路径写入返回 geometryVerified、protectedRecordsVerified、saved 和执行状态。部分执行应核对已有副本。重开后独立核查两端焊盘、锁定铜和许可写集以外的设计记录。",
+    "requires": "有源板快照、允许写入的网与区域及副本 ID",
+    "keywords": [
+      "锁线",
+      "保护铜",
+      "越界",
+      "改坏",
+      "原线路",
+      "源板",
+      "保真",
+      "连接性",
+      "protected",
+      "partial",
+      "geometryVerified",
+      "保护对象",
+      "禁止修改"
+    ],
+    "evidence": [
+      "route-receipt",
+      "guard-verify"
+    ]
+  },
+  {
+    "id": "lceda.placement",
+    "scope": "lceda-pro",
+    "title": "在副本中验证器件移动和旋转",
+    "summary": "先读取原位置、角度和图元 ID，再由 previewPlacement 记录目标位姿。applyPlacementCopy 验证源板仍匹配预览，检查相应器件和其余原生记录。最终重新核对焊盘、供电连接、飞线与 DRC。",
+    "requires": "已明确待移动器件及其目标绝对位置、所在板和允许区域",
+    "keywords": [
+      "放置",
+      "元件",
+      "器件",
+      "移位",
+      "移动",
+      "旋转",
+      "坐标",
+      "布局",
+      "对齐",
+      "previewPlacement",
+      "applyPlacementCopy",
+      "STALE_PREVIEW"
+    ],
+    "evidence": [
+      "pose",
+      "pose-revision",
+      "protected-place"
+    ]
+  },
+  {
+    "id": "lceda.search-outcomes",
+    "scope": "lceda-pro",
+    "title": "区分通道封堵与搜索预算用尽",
+    "summary": "若膨胀后的单个障碍完全分隔窗口两侧焊盘，可报告阻断物。budget-exhausted 记录本次网格、状态或碰撞预算；若需要再求解，重新规划以保留新条件。no-grid-path 的结论限于当前网格与几何模型。",
+    "requires": "窗口、线宽、净距、障碍几何和本轮预算已知",
+    "keywords": [
+      "封路",
+      "通道封闭",
+      "搜不到",
+      "通道隔断",
+      "搜索超时",
+      "预算",
+      "粒度",
+      "网格",
+      "求解失败",
+      "blocked",
+      "budget-exhausted",
+      "no-grid-path"
+    ],
+    "evidence": [
+      "blocked",
+      "budget"
+    ]
+  },
+  {
+    "id": "locked-guard.clearance",
+    "scope": "locked-guard",
+    "title": "锁线样板中的标称间距与实际铜边距",
+    "summary": "该版夹具 LED_SIG 的规则线宽为 10 mil，要求间距 6 mil。副本保存重开后按线段与锁线的几何计算，得到最小边缘间距 10 mil。取其他板的数值时重新读取该板的规则。",
+    "requires": "仅 locked-guard rev1 宽窗口案例；LCEDA Pro 4.1.128，插件 0.2.0",
+    "keywords": [
+      "线宽",
+      "实测",
+      "铜边距",
+      "规则间距",
+      "锁线",
+      "LED_SIG",
+      "LOCKED_GUARD",
+      "spacing",
+      "margin",
+      "actual",
+      "measurement"
+    ],
+    "evidence": [
+      "guard-gap",
+      "guard-copper"
+    ]
+  },
+  {
+    "id": "locked-guard.connectivity",
+    "scope": "locked-guard",
+    "title": "双焊盘样板重开后的连通与残留违规",
+    "summary": "宽窗口走线在顶层形成三段连续铜。飞线从 1 降至 0，原生保护记录未变。报告中最终仍有原有的锁线未连接项，应比较违规明细及对象。",
+    "requires": "仅 locked-guard rev1 宽窗口案例；源板与保存重开副本都可复验",
+    "keywords": [
+      "飞线",
+      "连通",
+      "铜路",
+      "未连接",
+      "DRC",
+      "剩余",
+      "旧违规",
+      "节点",
+      "3",
+      "1",
+      "0",
+      "检查结果"
+    ],
+    "evidence": [
+      "guard-rats",
+      "guard-scope",
+      "guard-verify"
+    ]
+  },
+  {
+    "id": "locked-guard.sealed",
+    "scope": "locked-guard",
+    "title": "收窄写入窗口后锁线完全阻断",
+    "summary": "在相同输入板上把窗口收窄到 y 为 450 至 550 mil，锁线分隔两个焊盘。该次验收返回 obstacle-spans-writable-area，工程树新增副本数为 0。",
+    "requires": "仅 locked-guard rev1 封堵窗口，固定层与锁线，单位 mil",
+    "keywords": [
+      "封堵",
+      "窗口变窄",
+      "锁线",
+      "阻塞",
+      "不能通过",
+      "sealed",
+      "blocked",
+      "obstacle-spans-writable-area"
+    ],
+    "evidence": [
+      "guard-block"
+    ]
+  },
+  {
+    "id": "esp32s3.usb-impedance",
+    "scope": "esp32s3-native-usb",
+    "title": "ESP32-S3 原生 USB 差分阻抗与等长并行",
+    "summary": "乐鑫要求差分线等长并行，目标差分阻抗为 90 Ω、容差 ±10%（81–99 Ω）。先核对原生 USB 端点与参考面，再根据实板叠层和几何估算阻抗；原段落未给出固定线宽或数值化偏斜限值。",
+    "requires": "已确认两端属于 ESP32-S3 原生 USB 和对应对端；估算还需介质、铜厚、线宽、间距与参考层",
+    "keywords": [
+      "差分阻抗",
+      "特性阻抗",
+      "欧姆",
+      "等长",
+      "并行",
+      "误差",
+      "公差",
+      "容差",
+      "usb",
+      "pair",
+      "impedance",
+      "skew",
+      "90ohm",
+      "D+",
+      "D-"
+    ],
+    "evidence": [
+      "s3-impedance"
+    ]
+  },
+  {
+    "id": "esp32s3.usb-transitions",
+    "scope": "esp32s3-native-usb",
+    "title": "ESP32-S3 原生 USB 换层时的地回流过孔",
+    "summary": "尽量减少差分线的层间转换。确需使用过孔时，在每处换层点增设一对地回流过孔。记录每个换层点、附近地过孔及其接地关系；本段未给出地孔距的数值上限。",
+    "requires": "已核对 ESP32-S3 原生 USB 差分对与各换层点；理解地网和参考层",
+    "keywords": [
+      "换层",
+      "地孔",
+      "回流",
+      "接地",
+      "过孔",
+      "返回路径",
+      "stitching",
+      "via",
+      "ground",
+      "return",
+      "via",
+      "transitions",
+      "differential",
+      "usb"
+    ],
+    "evidence": [
+      "s3-via",
+      "s3-reference"
+    ]
+  },
+  {
+    "id": "esp32s3.usb-reference",
+    "scope": "esp32s3-native-usb",
+    "title": "ESP32-S3 原生 USB 下方的连续参考层",
+    "summary": "检查 USB 差分对下方的参考层是否连续。乐鑫推荐地层。核对实际铺铜、开槽与分割边界，单纯知道某层命名为 GND 无法判定参考路径连续。",
+    "requires": "已确认 ESP32-S3 原生 USB 端点；具备实际布线和参考层铜形资料",
+    "keywords": [
+      "参考平面",
+      "地平面",
+      "跨缝",
+      "分割",
+      "槽",
+      "地层",
+      "铺铜",
+      "回流",
+      "参考层",
+      "连续",
+      "reference",
+      "plane",
+      "split",
+      "ground"
+    ],
+    "evidence": [
+      "s3-reference"
+    ]
+  }
+]

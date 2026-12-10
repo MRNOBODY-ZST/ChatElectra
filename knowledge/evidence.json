@@ -1,0 +1,341 @@
+{
+  "sources": {
+    "board": {
+      "title": "绑定活动 PCB 与标签页",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/src/board-context.ts",
+      "sha256": "55d3faaf4ecc3accc4cfb320da4a0edaf4c97e4fdff22e3118ed9570cc34ad49",
+      "retrieved": "2026-12-10",
+      "path": "extension/src/board-context.ts"
+    },
+    "rules": {
+      "title": "网络类与规则解析",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/src/net-rules.ts",
+      "sha256": "9f037292a57077cf0630cae024b24a77e9e9cc6e578318f4232b7258f0074ed1",
+      "retrieved": "2026-12-10",
+      "path": "extension/src/net-rules.ts"
+    },
+    "region": {
+      "title": "飞线直连诊断",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/src/region.ts",
+      "sha256": "44f8e50271c1e7d17f8f491c4cbc25e0c1e7ff6469157c1efcc80c54a0752b05",
+      "retrieved": "2026-12-10",
+      "path": "extension/src/region.ts"
+    },
+    "copy": {
+      "title": "新副本与画布的保真检查",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/src/board-copy.ts",
+      "sha256": "fa255bd948dc4e9629ae58f50e03a9dfad41b21e29ec557e3c432947ce887823",
+      "retrieved": "2026-12-10",
+      "path": "extension/src/board-copy.ts"
+    },
+    "routing": {
+      "title": "原生路由作业的保存与重试",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/src/routing.ts",
+      "sha256": "bcd17d9ad66cf457d45294c01cf99b6c7081c674bde0f5b7e125a357db47a452",
+      "retrieved": "2026-12-10",
+      "path": "extension/src/routing.ts"
+    },
+    "path": {
+      "title": "显式写铜的回执与保护对象核验",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/src/route-path.ts",
+      "sha256": "c3c24b1446f9aa4d01bb32ab939e9c9e87018f127c11562e40b2280e46e51773",
+      "retrieved": "2026-12-10",
+      "path": "extension/src/route-path.ts"
+    },
+    "host": {
+      "title": "完整 DRC 和分页",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/src/host.ts",
+      "sha256": "37745b85707a630027c3dbd11b978f1cfe8565e419d20ca778fa102b98ec2e0d",
+      "retrieved": "2026-12-10",
+      "path": "extension/src/host.ts"
+    },
+    "place": {
+      "title": "器件布局预览与副本",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/src/placement.ts",
+      "sha256": "7f26d782173908a733b2235970fc56b73c7cf9c3ecab3be479d340c06edae863",
+      "retrieved": "2026-12-10",
+      "path": "extension/src/placement.ts"
+    },
+    "planner": {
+      "title": "八向候选和退出条件",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/scripts/route-planner.mjs",
+      "sha256": "83d2a74c63c3702f58e89dafc101ec9e574acf74e591d4c10b7f5a202681e5c8",
+      "retrieved": "2026-12-10",
+      "path": "extension/scripts/route-planner.mjs"
+    },
+    "report": {
+      "title": "锁线单网实机验收",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/docs/evidence/route-selected-nets.json",
+      "sha256": "cc10c8acc6de22c02cf8cb8e49dfac21c9c2e8cceb91e437dd5e8ad71ac8ac96",
+      "retrieved": "2026-12-10",
+      "path": "docs/evidence/route-selected-nets.json"
+    },
+    "bench": {
+      "title": "重开后独立检查铜、端点与违规",
+      "publisher": "ChatElectra",
+      "revision": "cdf9436e2e7a89402f1cda6c353441867b0517c9",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/cdf9436e2e7a89402f1cda6c353441867b0517c9/extension/scripts/routing-benchmark.mjs",
+      "sha256": "a02bd2931b6557025cd1774ff0ecb2fdc46abdbfb023a70f60ad349cede38971",
+      "retrieved": "2026-12-10",
+      "path": "extension/scripts/routing-benchmark.mjs"
+    },
+    "espressif": {
+      "title": "ESP Hardware Design Guidelines, PCB Layout Design / USB",
+      "publisher": "Espressif Systems",
+      "revision": "170d5a258999e94495d0f8eb1a2e41196adc8d5c",
+      "url": "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst",
+      "sha256": "97b0972dac243e2e691b4b7ca70ea910bbccbc14404ac3772985f45f82653be9",
+      "retrieved": "2026-12-10",
+      "upstream": "https://raw.githubusercontent.com/espressif/esp-hardware-design-guidelines/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "英文引文保持原文。适用范围收窄至 ESP32-S3 原生 USB，并增加中文摘要及本地核查前提。"
+    }
+  },
+  "passages": {
+    "focus": {
+      "source": "board",
+      "lines": [
+        26,
+        28
+      ],
+      "excerpt": "  if (expectedBoardId !== undefined && doc.uuid !== expectedBoardId) {\n    throw new BoardAccessError('BOARD_CHANGED', '当前 PCB 与请求的工程不一致，请重新读取目标板。');\n  }"
+    },
+    "identity": {
+      "source": "board",
+      "lines": [
+        32,
+        35
+      ],
+      "excerpt": "export async function verifyFocus(api: EDA, original: IDMT_EditorDocumentItem) {\n  const current = await activeBoard(api, original.uuid);\n  if (current.parentProjectUuid !== original.parentProjectUuid || current.tabId !== original.tabId) {\n    throw new BoardAccessError('BOARD_CHANGED', 'PCB 标签页或所属工程已变更，请重试。');"
+    },
+    "net-rules": {
+      "source": "rules",
+      "lines": [
+        165,
+        170
+      ],
+      "excerpt": "  return { boardId, net, unit: 'mil', configurationName: typeof current?.name === 'string' ? current.name : null,\n    assignments: matches, track: trackRule(resolveRule(config, 'Track', matches)),\n    via: viaRule(resolveRule(config, 'Via Size', matches)), spacing: spacingRule(resolveRule(config, 'Safe Spacing', matches)),\n    differentialPairs: differentialPairs(pairs, net),\n    applicability: { scope: 'nominal-configuration', netPairOverrides: 'not-evaluated',\n      regionalOverrides: 'not-evaluated', spacingTableLayerMapping: 'not-evaluated' } };"
+    },
+    "mil": {
+      "source": "rules",
+      "lines": [
+        65,
+        69
+      ],
+      "excerpt": "function toMil(value: unknown, unit: string | null, allowZero = false) {\n  if (unit !== 'mm' && unit !== 'mil') return null;\n  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || (!allowZero && value === 0)) return null;\n  const converted = unit === 'mm' ? value / 0.0254 : value;\n  return Number.isFinite(converted) ? Number(converted.toPrecision(15)) : null;"
+    },
+    "probe": {
+      "source": "region",
+      "lines": [
+        187,
+        193
+      ],
+      "excerpt": "    if (clearance < clearanceMil) {\n      conflicts.push({ id: item.id, type: item.type, net: item.net, locked: item.locked,\n        edgeClearanceMil: clearance, shortfallMil: clearanceMil - clearance });\n    }\n  }\n  return { verdict: conflicts.length ? 'clearance-conflict' : 'no-conflict-in-checked-primitives',\n    layer, widthMil, clearanceMil, ruleSource: 'caller', checked, conflicts, unmodeled };"
+    },
+    "probe-page": {
+      "source": "region",
+      "lines": [
+        239,
+        243
+      ],
+      "excerpt": "  const page = await regionPage(api, bbox, limit, query.cursor);\n  await verifyFocus(api, doc);\n  return { ...base, status: 'analyzed', probe: { ...probe,\n    ...evaluateCandidate(ratline, page.items, { layer, widthMil, clearanceMil, net: query.net }),\n    hasMore: page.hasMore, nextCursor: page.nextCursor, pageCount: page.items.length, total: page.total } };"
+    },
+    "copy-differs": {
+      "source": "copy",
+      "lines": [
+        101,
+        105
+      ],
+      "excerpt": "  const copied = await canvasRecords(api);\n  await verifyFocus(api, copy);\n  if (!sameCanvas(original, copied)) {\n    throw new BoardAccessError('COPY_DIFFERS', '副本内容与源画布不一致。请核对并保存源 PCB，再以新 requestId 尝试。');\n  }"
+    },
+    "retry": {
+      "source": "routing",
+      "lines": [
+        144,
+        151
+      ],
+      "excerpt": "      const { sourceBoardId, nets, options } = previous.result;\n      if (sourceBoardId !== input.boardId || JSON.stringify(nets) !== JSON.stringify(input.nets) ||\n          JSON.stringify(options) !== JSON.stringify(input.options)) {\n        throw new BoardAccessError('REQUEST_CONFLICT', '相同 requestId 已用于其他网络、源板或布线设置。');\n      }\n      await previous.start;\n      await refresh(previous);\n      return snapshot(previous);"
+    },
+    "save": {
+      "source": "routing",
+      "lines": [
+        179,
+        184
+      ],
+      "excerpt": "    try {\n      await verifyFocus(api, entry.copy);\n      if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '宿主未确认保存布线副本。');\n      await verifyFocus(api, entry.copy);\n      entry.result.saved = true;\n    } finally {"
+    },
+    "cancel": {
+      "source": "routing",
+      "lines": [
+        200,
+        205
+      ],
+      "excerpt": "    if (isTerminal(entry.result.state) || entry.result.cancellation) return;\n    await verifyFocus(api, entry.copy!);\n    entry.result.cancellation = 'unconfirmed';\n    const accepted = await api.pcb_Document.cancelAutoJob(entry.result.jobId!);\n    entry.result.cancellation = accepted ? 'requested' : 'declined';\n    await refresh(entry);"
+    },
+    "route-receipt": {
+      "source": "path",
+      "lines": [
+        146,
+        155
+      ],
+      "excerpt": "        throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '回读发现受保护记录变化、原有铜线缺失或出现指定路径以外的铜线。副本保留供核查。');\n      }\n      result.protectedRecordsVerified = true;\n      if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '铜线回读已通过，但副本保存未获确认。');\n      result.saved = true;\n      await verifyFocus(api, copy);\n      result.state = 'completed';\n    } catch (error) {\n      result.state = dispatched ? 'partial' : 'failed';\n      result.error = { code: error instanceof BoardAccessError ? error.code : 'PATH_HOST_ERROR',"
+    },
+    "path-retry": {
+      "source": "path",
+      "lines": [
+        164,
+        168
+      ],
+      "excerpt": "    const existing = requests.get(args.requestId);\n    if (existing) {\n      if (existing.signature !== signature) throw new BoardAccessError('REQUEST_CONFLICT', '同一 requestId 已用于不同的路径。');\n      return existing.result;\n    }"
+    },
+    "drc-time": {
+      "source": "host",
+      "lines": [
+        179,
+        185
+      ],
+      "excerpt": "    const result = page.expectedCheckedAt === undefined\n      ? await api.pcb_Drc.checkDetailed({ includeGroups: true })\n      : await api.pcb_Drc.getDrcResult();\n    await verifyFocus(api, doc);\n    if (page.expectedCheckedAt !== undefined && result?.checkedAt !== page.expectedCheckedAt) {\n      throw new BoardAccessError('DRC_REPORT_CHANGED', '指定的 DRC 结果已过期，请从第一页重读。');\n    }"
+    },
+    "drc-state": {
+      "source": "host",
+      "lines": [
+        190,
+        194
+      ],
+      "excerpt": "    let state: 'passed' | 'failed' | 'incomplete' = 'incomplete';\n    if (result.failedItems === 0 && result.totalCount === result.violations.length) {\n      if (result.state === 'passed' && result.totalCount === 0) state = 'passed';\n      if (result.state === 'failed' && result.totalCount > 0) state = 'failed';\n    }"
+    },
+    "pose": {
+      "source": "place",
+      "lines": [
+        111,
+        114
+      ],
+      "excerpt": "    const moves = targets.map(({ id, x, y, rotation }) => {\n      const from = getPose(byId.get(id), id);\n      return { id, from, to: { x, y, rotation: rotation ?? from.rotation } };\n    });"
+    },
+    "pose-revision": {
+      "source": "place",
+      "lines": [
+        126,
+        130
+      ],
+      "excerpt": "      await verifyFocus(api, source);\n      const current = await canvasRecords(api);\n      await verifyFocus(api, source);\n      if (!sameCanvas(records, current)) throw new BoardAccessError('STALE_PREVIEW', '源 PCB 在预览后已改变，请重新预览。');\n      const copy = await openVerifiedCopy(api, source, records, id => { result.copyBoardId = id; });"
+    },
+    "protected-place": {
+      "source": "place",
+      "lines": [
+        142,
+        147
+      ],
+      "excerpt": "      const [after, finalComponents] = await Promise.all([\n        canvasRecords(api), api.pcb_PrimitiveComponent.get(moves.map(move => move.id)),\n      ]);\n      await verifyFocus(api, copy);\n      if (!placementOnly(records, after, moves)) throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '副本存在未预期的原生记录变更。');\n      const finalById = new Map(finalComponents.map(component => [component.getState_PrimitiveId(), component]));"
+    },
+    "blocked": {
+      "source": "planner",
+      "lines": [
+        152,
+        156
+      ],
+      "excerpt": "    const separatesY = box.left <= inner.left && box.right >= inner.right &&\n      Math.min(start.y, end.y) < box.bottom && Math.max(start.y, end.y) > box.top;\n    if (separatesX || separatesY) {\n      blockers.add(box.id);\n      return result('blocked', 'obstacle-spans-writable-area');"
+    },
+    "budget": {
+      "source": "planner",
+      "lines": [
+        221,
+        223
+      ],
+      "excerpt": "  if (checks >= maxObstacleChecks) return result('budget-exhausted', 'collision-budget-exhausted');\n  if (frontier.entries.length && expandedStates >= maxStates) return result('budget-exhausted', 'state-budget-exhausted');\n  return result('blocked', 'no-grid-path');"
+    },
+    "guard-gap": {
+      "source": "report",
+      "lines": [
+        55,
+        57
+      ],
+      "excerpt": "    \"widthMil\": 10,\n    \"clearanceMil\": 6,\n    \"minGuardGapMil\": 10,"
+    },
+    "guard-rats": {
+      "source": "report",
+      "lines": [
+        93,
+        96
+      ],
+      "excerpt": "    \"lengthMil\": 682.842712474619,\n    \"segments\": 3,\n    \"ratlinesBefore\": 1,\n    \"ratlinesAfter\": 0,"
+    },
+    "guard-scope": {
+      "source": "report",
+      "lines": [
+        169,
+        172
+      ],
+      "excerpt": "    \"introducedViolations\": [],\n    \"protectedRecordsVerified\": true,\n    \"sourceUnchanged\": true,\n    \"additionalCopiesOnRetry\": 0"
+    },
+    "guard-block": {
+      "source": "report",
+      "lines": [
+        12,
+        21
+      ],
+      "excerpt": "  \"sealed\": {\n    \"status\": \"blocked\",\n    \"reason\": \"obstacle-spans-writable-area\",\n    \"bounds\": {\n      \"left\": 100,\n      \"right\": 900,\n      \"bottom\": 450,\n      \"top\": 550\n    },\n    \"additionalBoards\": 0,"
+    },
+    "guard-verify": {
+      "source": "bench",
+      "lines": [
+        257,
+        264
+      ],
+      "excerpt": "    await focus(native,receipt.copyId,true);\n    const saved = await snapshot(native,receipt.copyId), drcAfter = await violations(invoke,receipt.copyId);\n    const newDrc = newlyIntroduced(drcBefore,drcAfter);\n    assert.deepEqual(newDrc, [], 'new violations after reopen');\n    assert.equal(saved.ratlines,0);\n    assert.deepEqual(saved.pads,original.pads);\n    assert.deepEqual(saved.lines.filter(l=>l.net!==board.net),original.lines);\n    assert.equal(designHash(saved.raw,false),designHash(original.raw,false),'out-of-scope records changed');"
+    },
+    "guard-copper": {
+      "source": "bench",
+      "lines": [
+        265,
+        268
+      ],
+      "excerpt": "    const copper = saved.lines.filter(l=>l.net===board.net);\n    const lengthMil = verifyChain(copper, preview.widthMil, preview.lengthMil, query.bounds);\n    const minGuardGapMil = Math.min(...copper.map(l=>edgeClearance(l,original.lines[0])));\n    assert.ok(minGuardGapMil >= preview.clearanceMil-0.001,'persisted copper violates guard clearance');"
+    },
+    "s3-impedance": {
+      "source": "espressif",
+      "lines": [
+        402,
+        402
+      ],
+      "excerpt": "    - Use differential pairs and route them in parallel at equal lengths. Maintain a differential pair impedance of 90 Ω with a tolerance of ±10%."
+    },
+    "s3-via": {
+      "source": "espressif",
+      "lines": [
+        403,
+        403
+      ],
+      "excerpt": "    - USB differential traces should minimize via transitions as much as possible to ensure better impedance control and avoid signal reflections. If vias are necessary, add a pair of ground return vias at each transition point."
+    },
+    "s3-reference": {
+      "source": "espressif",
+      "lines": [
+        404,
+        404
+      ],
+      "excerpt": "    - Ensure there is a continuous reference layer (a ground layer is recommended) beneath the USB traces."
+    }
+  }
+}
