@@ -117,6 +117,7 @@ def trial(work, raw, original, meta, net, layer, report, capture_dir=None):
                    "sourceRecordsUnchanged":masked["recordHashes"]==source["recordHashes"],
                    "sourceDrcUnchanged":not drc_new(masked["drc"],source["drc"]) and not drc_new(source["drc"],masked["drc"])}
             fields=("boardId","recordHashes","ruleHash","drc","rats","ratlineCalculation","lines")
+            if capture_dir:fields+=("projectLinks","normalizedRecordSha256")
             report.update(verification={"boardId":copy,"gates":gates,"copper":copper,"newDrc":new,"recordDelta":delta,
                           "copyHost":{key:read[key] for key in fields},"sourceHost":{key:source[key] for key in fields}},
                           status="passed" if all(gates.values()) else "failed-acceptance")
@@ -140,8 +141,10 @@ def trial(work, raw, original, meta, net, layer, report, capture_dir=None):
                         or any(drc_new(fresh[key],before[key]) or drc_new(before[key],fresh[key]) for key in ("rats","drc","lines"))):
                     raise ValueError("Plot capture session diverges from independently reopened candidate")
                 try:
-                    measurement=capture_and_review(capture_dir,session=session,board_id=copy,trace_id=trace,trace_net=net,pour_net="GND")
+                    measurement=capture_and_review(capture_dir,session=session,board_id=copy,trace_id=trace,trace_net=net,pour_net="GND",additional_pour_nets=("VUSB",))
                     measurement["captureDir"]=capture_dir.name
+                    if measurement.get("designSha256",fresh["normalizedRecordSha256"])!=fresh["normalizedRecordSha256"]:
+                        raise ValueError("Gerber design signature differs from reopened project")
                 except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as exc:
                     measurement={"status":"unknown","reason":str(exc)}
                 report["manufacturingReview"]=measurement

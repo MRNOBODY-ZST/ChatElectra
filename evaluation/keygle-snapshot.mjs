@@ -4,6 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {normalizedRecordSha256} from './copper-inventory.mjs';
 import {nativeRecords} from './native-records.mjs';
 import {runCli} from '../extension/scripts/fixture-project.mjs';
 import {activateBridge,focus,violations} from '../extension/scripts/routing-benchmark.mjs';
@@ -69,7 +70,16 @@ try {
         b:[l.getState_EndX(),l.getState_EndY()],width:l.getState_LineWidth(),locked:l.getState_PrimitiveLock()})),
       vias:vias.map(v=>({id:v.getState_PrimitiveId(),net:v.getState_Net(),x:v.getState_X(),y:v.getState_Y()}))};`,{id});
   const raw=await native('return await eda.sys_FileManager.getDocumentSource();');
-  const records=nativeRecords(raw);
+  const records=nativeRecords(raw,id);
+  const projectLinks=await native(`
+    const info=await eda.dmt_Pcb.getPcbInfo(__CLI__.args.id);
+    if(info?.uuid!==__CLI__.args.id || !await eda.dmt_Project.waitForReady(info.parentProjectUuid))throw Error('project binding unavailable');
+    const boards=await eda.dmt_Board.getAllBoardsInfo();
+    const sch=await eda.dmt_Schematic.getAllSchematicsInfo();
+    return {pcb:info.uuid,project:info.parentProjectUuid,parentBoardName:info.parentBoardName??null,
+      boards:boards.map(b=>({name:b.name,project:b.parentProjectUuid,pcb:b.pcb?.uuid??null,schematic:b.schematic?.uuid??null})),
+      schematics:sch.map(s=>({uuid:s.uuid,project:s.parentProjectUuid,parentBoardName:s.parentBoardName??null,
+        pages:s.page.map(p=>({uuid:p.uuid,parentSchematicUuid:p.parentSchematicUuid}))}))};`,{id});
   const byType={},recordHashes={};
   for(const [k,data] of records){
     const type=JSON.parse(k).type;
@@ -80,5 +90,5 @@ try {
   const drc=(await violations(invoke,id)).map(JSON.parse);
   const ruleHash=sha(live.ruleData);
   console.log(JSON.stringify({bridge,boardId:id,boardTitle:selected.name??selected.title,board,
-    normalizedRecordCount:records.size,byType,recordHashes,ruleHash,netRules,drc,...live}));
+    normalizedRecordCount:records.size,normalizedRecordSha256:normalizedRecordSha256(records),projectLinks,byType,recordHashes,ruleHash,netRules,drc,...live}));
 } finally {await client.close();}
