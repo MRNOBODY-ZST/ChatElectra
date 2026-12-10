@@ -64,4 +64,3 @@ export async function createFixtureProject(dir, pcbRecords = []) {
   await writeFile(path.join(dir, 'pcb', pcbName + '.epcb2'), lines.join('\n') + '\n');
   return { projectPath, pcbId };
 }
-

@@ -1,0 +1,196 @@
+{
+  "ok": true,
+  "version": 1,
+  "fixture": "locked-guard",
+  "revision": 1,
+  "fixtureSha256": "c16aed32a82545f341fd7ea55abdc6d06865be4da9c700ece16d01c85f2d8ce2",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.2.0",
+    "host": "4.1.128"
+  },
+  "sealed": {
+    "status": "blocked",
+    "reason": "obstacle-spans-writable-area",
+    "bounds": {
+      "left": 100,
+      "right": 900,
+      "bottom": 450,
+      "top": 550
+    },
+    "additionalBoards": 0,
+    "sourceDesignHash": "8af040237d90a5401cb62ee138015956a7597a87f15710d1b03a5fc15b1f7829"
+  },
+  "detour": {
+    "status": "completed",
+    "sourceBoardId": "6aa575c8af4f17e9",
+    "copyBoardId": "2d63f8d533048a6a",
+    "bounds": {
+      "left": 100,
+      "right": 900,
+      "bottom": 300,
+      "top": 700
+    },
+    "baselineId": "2a6670d3f7629f624395000f0b3980db4befa7dff3b676a4805b3f14277fe980",
+    "sourceDesignHash": "8af040237d90a5401cb62ee138015956a7597a87f15710d1b03a5fc15b1f7829",
+    "points": [
+      {
+        "x": 200,
+        "y": 500
+      },
+      {
+        "x": 300,
+        "y": 600
+      },
+      {
+        "x": 700,
+        "y": 600
+      },
+      {
+        "x": 800,
+        "y": 500
+      }
+    ],
+    "layer": 1,
+    "widthMil": 10,
+    "clearanceMil": 6,
+    "minGuardGapMil": 10,
+    "directProbe": {
+      "verdict": "clearance-conflict",
+      "conflictIds": [
+        "7c3514749019140c"
+      ],
+      "hasMore": false
+    },
+    "ruleSources": {
+      "width": {
+        "field": "Track",
+        "reference": "default",
+        "ruleKey": "trackWidth",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Physics",
+          "Track",
+          "trackWidth"
+        ]
+      },
+      "spacing": {
+        "field": "Safe Spacing",
+        "reference": "default",
+        "ruleKey": "safeClearance",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Spacing",
+          "Safe Spacing",
+          "safeClearance"
+        ]
+      },
+      "table": "1",
+      "foreignSpacing": []
+    },
+    "lengthMil": 682.842712474619,
+    "segments": 3,
+    "ratlinesBefore": 1,
+    "ratlinesAfter": 0,
+    "drcBefore": [
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "e2d6512d4f496559"
+          ]
+        ],
+        "position": {
+          "x": 800,
+          "y": 500
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "f0cd6dd8bba44854"
+          ]
+        ],
+        "position": {
+          "x": 200,
+          "y": 500
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "Track",
+            "7c3514749019140c"
+          ]
+        ],
+        "position": {
+          "x": 500,
+          "y": 500
+        },
+        "rule": "Common"
+      }
+    ],
+    "drcAfter": [
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "Track",
+            "7c3514749019140c"
+          ]
+        ],
+        "position": {
+          "x": 500,
+          "y": 500
+        },
+        "rule": "Common"
+      }
+    ],
+    "introducedViolations": [],
+    "protectedRecordsVerified": true,
+    "sourceUnchanged": true,
+    "additionalCopiesOnRetry": 0
+  },
+  "images": {
+    "region": {
+      "left": 100,
+      "right": 900,
+      "bottom": 300,
+      "top": 700
+    },
+    "before": {
+      "file": "before.png",
+      "sha256": "47b0acdb6d3677b1965e9c94dc8032da9a7c75721d434d58426bc3a83f8572b5",
+      "width": 737,
+      "height": 608,
+      "bytes": 40638
+    },
+    "after": {
+      "file": "after.png",
+      "sha256": "53104c2280731a42e29aeab6a00f7b4d586ccff9efb07cfc4767de7c21a83670",
+      "width": 737,
+      "height": 608,
+      "bytes": 41261
+    }
+  }
+}

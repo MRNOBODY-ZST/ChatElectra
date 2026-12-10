@@ -1,0 +1,18 @@
+{
+  "name": "locked-guard",
+  "revision": 1,
+  "unit": "mil",
+  "layer": 1,
+  "net": "LED_SIG",
+  "category": "ordinary",
+  "pads": [
+    { "number": "P1", "x": 200, "y": 500, "diameter": 60 },
+    { "number": "P2", "x": 800, "y": 500, "diameter": 60 }
+  ],
+  "guard": { "net": "LOCKED_GUARD", "start": { "x": 500, "y": 420 }, "end": { "x": 500, "y": 580 }, "width": 10, "locked": true },
+  "cases": {
+    "detour": { "left": 100, "right": 900, "bottom": 300, "top": 700 },
+    "sealed": { "left": 100, "right": 900, "bottom": 450, "top": 550 }
+  },
+  "gridMil": 10
+}
