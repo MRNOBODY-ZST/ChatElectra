@@ -15,4 +15,6 @@ description: 按 TI SPRACU1A 表 2-7，只读复核 AM64x、AM243x DDR4 某一 b
 python knowledge/kb.py check ti.ddr4-byte-skew --input knowledge/examples/ddr4-drs37.synthetic.json
 ```
 
-交付所查板版、控制器、byte、DQS 对、每条 DQ 两端与报告值、超限位和出处。`within_reported_limit` 表示所给八条 DQ 的报告绝对值均不超过 2 ps，`outside_reported_limit` 列明超限线；`unknown` 回传缺项或相互冲突的记录，`inapplicable` 表示已识别的控制器或拓扑超出该表。DRS36 对正负腿的 0.4 ps、DM、位交换限制及完整读写时序均需单独检查。[TI 指南第 20 页，表 2-7 和脚注 2、3、10](https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20)
+交付所查板版、控制器、byte、DQS 对、每条 DQ 两端与报告值、超限位和出处。表格的“允许上限”取 `rule.inclusiveMaxAbsPs`，“本 byte 最大绝对偏斜”取 `reportedPeak.absoluteSkewPs`，带上 `reportedPeak.bits` 中的位号。每条超限位保留原报告的带符号数值。
+
+`within_reported_limit` 表示所给八条 DQ 的报告绝对值均不超过 2 ps。`outside_reported_limit` 列明超限线。`unknown` 回传缺项或相互冲突的记录，`inapplicable` 表示已识别的控制器或拓扑超出该表。DRS36 对正负腿的 0.4 ps、DM、位交换限制及完整读写时序均需单独检查。[TI 指南第 20 页，表 2-7 和脚注 2、3、10](https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20)

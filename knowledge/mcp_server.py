@@ -40,7 +40,7 @@ TOOLS = {
     "kb_scopes": ("列出可查的设备、夹具和宿主范围。", object_schema({})),
     "kb_check_impedance": ("比较用户给出的 ESP32-S3 原生 USB 阻抗预测与厂商范围，缺少输入时返回 unknown。",
                            object_schema({"observation":object_schema(OBSERVATION_FIELDS)}, ["observation"])),
-    "kb_check_ddr4_skew": ("按 TI SPRACU1A DRS37 对照一个已确认 DDR4 字节的八条报告偏斜，单位 ps；缺少位号引脚、板版或配对计时参考时返回 unknown。",
+    "kb_check_ddr4_skew": ("按 TI SPRACU1A DRS37 复核已确认 DDR4 字节的八条偏斜。rule.inclusiveMaxAbsPs 为原厂允许上限，reportedPeak 为本报告的实录峰值。缺少引脚、板版或配对参考时返回 unknown。",
                            object_schema({"observation": ddr4_skew.SCHEMA}, ["observation"])),
 }
 

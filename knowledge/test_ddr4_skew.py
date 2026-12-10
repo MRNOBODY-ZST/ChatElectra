@@ -26,6 +26,8 @@ class RoutingSkew(unittest.TestCase):
         self.assertNotIn("isError", packet)
         report = json.loads(packet["content"][0]["text"])
         self.assertEqual(report["status"], "outside_reported_limit")
+        self.assertEqual(report["reportedPeak"], {"absoluteSkewPs": "2.001", "bits": [13]})
+        self.assertEqual(report["rule"]["inclusiveMaxAbsPs"], 2)
         self.assertEqual([(p["bit"], p["skewPs"]) for p in report["rows"] if not p["withinLimit"]], [(13, "2.001")])
         self.assertEqual(report["rows"][0]["sourceRow"], "demo row 10")
         self.assertEqual({c["url"].split("#page=")[1] for c in report["citations"]}, {"5", "6", "7", "16", "20"})
@@ -38,6 +40,15 @@ class RoutingSkew(unittest.TestCase):
                               ("-2.00000000000000000000000000000000000001", "outside_reported_limit")]:
             sample["timing"]["rows"][5]["skewPs"] = delta
             self.assertEqual(evaluate(self.card, sample)["status"], status)
+
+    def test_reported_peak_retains_ties_and_does_not_appear_for_incomplete_reports(self):
+        sample = self.sample()
+        sample["timing"]["rows"][5]["skewPs"] = "-2.00"
+        report = evaluate(self.card, sample)
+        self.assertEqual(report["status"], "within_reported_limit")
+        self.assertEqual(report["reportedPeak"], {"absoluteSkewPs": "2", "bits": [10, 11, 13]})
+        sample["timing"]["rows"].pop()
+        self.assertNotIn("reportedPeak", evaluate(self.card, sample))
 
     def test_unsupported_memory_or_controller(self):
         for path, value in [(("memory", "type"), "LPDDR4"), (("controller", "family"), "AM62x"),

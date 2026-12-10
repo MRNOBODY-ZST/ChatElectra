@@ -164,7 +164,10 @@ def evaluate(card, obs):
         magnitude = Decimal(row["skewPs"]).copy_abs()
         results.append({**pin, "skewPs": row["skewPs"], "absoluteSkewPs": str(magnitude),
                         "dqsPair": pair["id"], "sourceRow": row["sourceRow"], "withinLimit": magnitude <= limit})
+    peak = max(Decimal(r["absoluteSkewPs"]) for r in results)
     return {**result, "status": "within_reported_limit" if all(r["withinLimit"] for r in results) else "outside_reported_limit",
+            "reportedPeak": {"absoluteSkewPs": str(peak),
+                             "bits": [r["bit"] for r in results if Decimal(r["absoluteSkewPs"]) == peak]},
             "boardId": obs["boardId"], "boardRevision": obs["boardRevision"], "controller": controller, "byte": lane,
             "memory": memory, "dqs": pair, "bomReport": obs["bomReport"], "pinMapReport": obs["pinMapReport"],
             "timingReport": timing["report"],
