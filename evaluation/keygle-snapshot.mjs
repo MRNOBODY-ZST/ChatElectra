@@ -9,6 +9,7 @@ import {nativeRecords} from './native-records.mjs';
 import {runCli} from '../extension/scripts/fixture-project.mjs';
 import {activateBridge,focus,violations} from '../extension/scripts/routing-benchmark.mjs';
 import {connect,initialize,invokeExternal} from '../extension/scripts/official-mcp.mjs';
+import {readProjectLinks} from '../extension/scripts/project-schematic-links.mjs';
 
 const cfg=JSON.parse(await readFile(process.argv[2],'utf8'));
 const root=path.relative(tmpdir(),cfg.work);
@@ -71,15 +72,7 @@ try {
       vias:vias.map(v=>({id:v.getState_PrimitiveId(),net:v.getState_Net(),x:v.getState_X(),y:v.getState_Y()}))};`,{id});
   const raw=await native('return await eda.sys_FileManager.getDocumentSource();');
   const records=nativeRecords(raw,id);
-  const projectLinks=await native(`
-    const info=await eda.dmt_Pcb.getPcbInfo(__CLI__.args.id);
-    if(info?.uuid!==__CLI__.args.id || !await eda.dmt_Project.waitForReady(info.parentProjectUuid))throw Error('project binding unavailable');
-    const boards=await eda.dmt_Board.getAllBoardsInfo();
-    const sch=await eda.dmt_Schematic.getAllSchematicsInfo();
-    return {pcb:info.uuid,project:info.parentProjectUuid,parentBoardName:info.parentBoardName??null,
-      boards:boards.map(b=>({name:b.name,project:b.parentProjectUuid,pcb:b.pcb?.uuid??null,schematic:b.schematic?.uuid??null})),
-      schematics:sch.map(s=>({uuid:s.uuid,project:s.parentProjectUuid,parentBoardName:s.parentBoardName??null,
-        pages:s.page.map(p=>({uuid:p.uuid,parentSchematicUuid:p.parentSchematicUuid}))}))};`,{id});
+  const projectLinks = await readProjectLinks(native, id, board.projectId);
   const byType={},recordHashes={};
   for(const [k,data] of records){
     const type=JSON.parse(k).type;

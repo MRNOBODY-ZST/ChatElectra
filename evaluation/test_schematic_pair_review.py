@@ -6,6 +6,7 @@ import sys
 import unittest
 
 from schematic_pair_review import CASE, review, review_links
+from drc_schematic_context import compare_context
 
 
 def host(pcb, schematic, sheet):
@@ -30,6 +31,24 @@ def fixture():
 
 
 class SchematicPairReview(unittest.TestCase):
+    def test_drc_context_keeps_detachment_separate_from_zero_new_violations(self):
+        report, _, _ = fixture()
+        source = deepcopy(report["maskedHost"])
+        copy = deepcopy(report["verification"]["copyHost"])
+        for snapshot in (source, copy):
+            snapshot["projectLinkWindow"] = {"before": snapshot["projectLinks"], "after": deepcopy(snapshot["projectLinks"])}
+            snapshot["projectId"] = snapshot["projectLinks"]["project"]
+        context = compare_context(source, copy)
+        self.assertEqual(context["comparison"], "different-schematics")
+        self.assertEqual(context["netlistConsistency"], "unverified")
+
+    def test_drc_context_refuses_relation_drift_during_the_drc_window(self):
+        report, _, _ = fixture()
+        source = deepcopy(report["maskedHost"])
+        source["projectLinkWindow"] = {"before": source["projectLinks"], "after": deepcopy(source["projectLinks"])}
+        source["projectId"] = source["projectLinks"]["project"]
+        source["projectLinkWindow"]["after"]["parentBoardName"] = None
+        self.assertEqual(compare_context(source, source)["comparison"], "unknown")
     def test_generic_project_without_archive_still_requires_mutual_ownership(self):
         snapshot = host("pcb-124", "sch-7", "drawing-3")
         paired = review_links(snapshot, "pcb-124", "project")
