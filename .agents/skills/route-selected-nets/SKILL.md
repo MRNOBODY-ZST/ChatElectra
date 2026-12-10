@@ -30,6 +30,14 @@ node extension/scripts/plan-selected-net.mjs @routeArgs
 
 宽度或间距歧义回执中的 `ruleIssue.field` 指向触发拒绝的字段。`track.anchorWidthMil` 需用 `observed` 中的实际线宽及该层允许范围比较；`spacing.tables` 给出表键、状态和缺少的对象间距；`assignments` 可见网络与网类的规则引用。报告网名、层、字段和已知数值。旧版本仅返回 `ambiguous-width-or-spacing` 时，要定位具体单元需再读取同一板的 `inspectNetRules`。
 
+遇到 `unsupported-board-outline`，核对原生板边能否构成受支持的单一闭合轮廓。成功预览的 `boardOutline` 中，`kind` 记录轮廓分类，`edgeClearanceMil` 记录板边间距规则，`edgeBoxes` 记录保守避让框的数量。报告边界问题时区分物理板边和同层 `Pour` 的覆铜边框。
+
+遇到 `unmodeled-region-geometry`，把回执的 `queryBbox`、端点、实际线宽和间距随对象 ID 一起记录。优先看 `objects` 的类型与 `cause`。当 `objectCount` 超过返回的对象数时，保持原规划所用的 `queryBbox`，对全层 `inspectRegion` 继续分页，按实际对象的层和类型核对。旧回执若只有 `objectIds`，从该次实际 `inspectRegion` 调用的参数还原窗口。缺少调用记录时，在同板同条件重取预览；分别记录用户指定窗口、直连诊断窗口与规划器读取窗口。
+
+对 `Pour`，`frameBboxRelation` 给出边框包围盒与查询框的关系，`pour.link.state` 给出本次关联填充的读取结果。旧版本或 `pour-detail-unavailable` 按[飞线诊断](../diagnose-ratline/SKILL.md)补查。边框覆盖窗口时，沿 `requiredEvidence` 核对当前填充铜轮廓与适用间距。当前规划器遇到查询窗内同层覆铜框仍会返回 `unsupported`。可以另行报告已有证据能量出的净距；写入需要支持该几何的规划实现在当前副本上产生 `planned` 和有效 `baselineId`。
+
+若当前任务在副本上重建了覆铜，保存并重开该副本后再绑定其 UUID，重查目标铜、飞线和填充，然后以重开状态重新预览。分别标明源板、重建后与重开后实际取证的状态。Qwiic 和 BMP280 的历史读数可在 `holdout-v2` 范围[查原始出处](../lookup-pcb-knowledge/SKILL.md)；当前设计仍使用自己的板级与局部规则。
+
 以上退出均保留已有铜。放宽窗口、换层、移动器件或拆除锁线会改变任务范围，根据工程师指定的新范围重新规划。
 
 ## 两至三条普通网共享通道

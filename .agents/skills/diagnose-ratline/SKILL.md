@@ -15,4 +15,16 @@ description: 在嘉立创 EDA 中只读诊断一根飞线为什么不能直连�
 - `no-conflict-in-checked-primitives` 只覆盖该页已测对象。将已测数量、未建模图元及仍未读取的页列出；单条直线碰撞并不能证明整个区域不可达。
 - 用户问到整个走廊时，可用[普通网只读预览](../route-selected-nets/SKILL.md)复核已授权层和窗口。返回 `obstacle-spans-writable-area` 时给出窗口和横断它的膨胀障碍；`no-grid-path` 只适用于本次网格和保守包围盒，`budget-exhausted` 则需说明预算和实际搜索量。
 
+## 遇到覆铜边框
+
+如果未建模对象为 `Pour`，先保留它的 ID、网、层和本次查询框。读 `bridgeInfo().capabilities.regionPourState`；为 `true` 时，在相同 session 和 PCB 上调用 `inspectRegion({boardId,bbox,layers:[layer],includePourState:true,limit:50})`，按返回的 `nextCursor` 翻到末页，保持查询框、层及选项不变。找到该 ID，只有 `detail.kind === 'pour'` 时解读 `detail.link`。遇到 `detail.kind === 'unavailable'` 或旧桥接只给边框摘要时，将关联实铜列为未知。
+
+| `detail.link.state` | 在诊断中记录 |
+|---|---|
+| `no-linked-region` / `linked-empty` | 前者本次未读到关联区域，后者读到关联区域但子填充列表为空。记录边框 ID 和当前阶段，铜边间距保持未知。 |
+| `lookup-unavailable` / `identity-mismatch` | 读取不可用或关联身份不符。核对会话、活动板、父 ID 和层，再查同一对象。 |
+| `linked-fills-observed` | 记下子区域 ID、父 ID、层与 `fillCount`。计算间距还需候选铜附近的实际填充轮廓、开窗、描边宽度及适用的 Track ↔ Copper/Plane Zone 间距；先核对网对、区域和源设计的局部例外。 |
+
+分别描述“覆铜边框包含走廊”和“已测得异网实铜侵入走廊”。只有后一项可给出该铜造成的间距缺口。仅要求诊断时停在此次读取；如果任务已包含对隔离副本的重建验证，分别留下重建前、重建后和保存关闭后重开同一副本时的读数，重查父 ID、层、填充及目标网连通，再报告实际能复核的距离。[原生分阶段记录](../../../evaluation/outline-regression/README.md)
+
 返回最小可复核证据。如果工程师还要求改线，再带着层、网、窗口与诊断结果进入规划流程。[接口与分页说明](../../../README.md)
