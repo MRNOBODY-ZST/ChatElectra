@@ -9,6 +9,20 @@ from run_native import eagle_import_rules
 
 
 class Holdout(unittest.TestCase):
+    def test_nonpassing_native_evidence_must_match_the_recorded_run(self):
+        boards=[{"id":b["id"],"maskedSha256":"abc"} for b in MANIFEST["boards"]]
+        with TemporaryDirectory() as directory:
+            output=Path(directory)
+            evidence={"board":boards[0]["id"],"mode":"R0-native","trial":1,
+                      "maskedSha256":"abc","status":"timeout","wallSeconds":120.4}
+            receipt=output/"trial.json"
+            receipt.write_bytes(json.dumps(evidence).encode())
+            record={**evidence,"evidenceFile":receipt.name,"evidenceSha256":digest(receipt.read_bytes())}
+            self.assertEqual(run_matrix([record],boards,output)[0]["timeout"],1)
+            for field,value in (("trial",2),("status","failed"),("wallSeconds",1),("evidenceSha256","0"*64)):
+                with self.subTest(field=field),self.assertRaises(ValueError):
+                    run_matrix([{**record,field:value}],boards,output)
+
     def test_eagle_minimum_and_nominal_remain_separate(self):
         raw=b'''<eagle><drawing><board><designrules>
         <param name="msWidth" value="6mil"/><param name="msDrill" value="0.3mm"/>
