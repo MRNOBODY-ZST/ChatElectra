@@ -333,5 +333,20 @@
     "scope": "key-gle",
     "query": "把底层增加一条更严格的线宽规则就能假定该行优先吗？",
     "expected": "keygle.four-layer-track"
+  },
+  {
+    "scope": "key-gle",
+    "query": "修好的 KEY1 到 GND 和 VUSB 并在一起的底层光绘铜边离多远？",
+    "expected": "keygle.direct-gap-review"
+  },
+  {
+    "scope": "key-gle",
+    "query": "Key-Gle 修复后少的第三项网表 DRC 能归功于走线吗？复制出来的 PCB 与原理图绑定了吗？",
+    "expected": "keygle.direct-gap-review"
+  },
+  {
+    "scope": "key-gle",
+    "query": "Gerbonara 的细弦化复算会给这块板怎样的点估值？",
+    "expected": "keygle.direct-gap-review"
   }
 ]

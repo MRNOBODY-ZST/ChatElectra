@@ -1194,5 +1194,36 @@
       "keygle.incomplete-table",
       "keygle.range-limit"
     ]
+  },
+  {
+    "id": "keygle.direct-gap-review",
+    "scope": "key-gle",
+    "title": "Key-Gle 两次独立 KEY1 直连修复的多网 Gerber 净距与副本原理图绑定",
+    "summary": "两次研究副本以 5 mil 底层铜恢复 73.9815 mil 的 KEY1 断口，各保留 659 条原记录，全板 0 飞线。第二次 KEY1 到 GND 与 VUSB 全部底层铺铜并集的光绘边距为 202519–202539 nm，高于两套生效间距表的 7.874 mil 标称值。独立细弦化的点估值 7.973877233 mil 在计算边界内。两项断连 DRC 随修复消失；副本缺少源 PCB 的原理图配对，另少的一项 Import Changes / Netlist Error 只可单列。",
+    "requires": "仅适用冻结的 Key-Gle 遮盖板、LCEDA 4.1.128、扩展 0.5.1 这两次 R&D-direct-gap-copy 研究与第二次制造图。正式 R1 仍单列。距离针对已导出的全底层两网铺铜并集，不能给出两个网各自的距离。弦化的两个点估值分别记录。",
+    "keywords": [
+      "R&D-direct-gap-copy",
+      "KEY1",
+      "GND",
+      "VUSB",
+      "Gerber",
+      "净距",
+      "多网铺铜",
+      "73.9815 mil",
+      "网表错误",
+      "原理图绑定",
+      "Netlist Error",
+      "铜线修复",
+      "Gerbonara",
+      "弦化"
+    ],
+    "evidence": [
+      "keygle.direct-first",
+      "keygle.direct-repeat",
+      "keygle.direct-gerber",
+      "keygle.direct-estimate",
+      "keygle.direct-rule",
+      "keygle.direct-schematic"
+    ]
   }
 ]

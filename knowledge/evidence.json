@@ -337,6 +337,15 @@
       "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/a8b92e29bb650838ee9ea0f9eac8ea29f08d80e9/evaluation/native-holdout/four-layer-track.md",
       "retrieved": "2026-12-11",
       "sha256": "d651774ffa48d45aa783098396951b42b26729417d330b22b8d22cb132076f53"
+    },
+    "keygle-direct-gap": {
+      "title": "Key-Gle 独立直连研究、底层制造间距与原理图配对",
+      "publisher": "ChatElectra",
+      "revision": "fdecba22a417de2ec30c586e0dcd9ad93047c308",
+      "path": "evaluation/native-holdout/direct-gap.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/fdecba22a417de2ec30c586e0dcd9ad93047c308/evaluation/native-holdout/direct-gap.md",
+      "retrieved": "2026-12-10",
+      "sha256": "06cb2ffa1d04bbf85f43bc9fd7710c1987f659dd65aecc48031edff0b04aade8"
     }
   },
   "passages": {
@@ -1097,6 +1106,54 @@
         19
       ],
       "excerpt": "九组设置全部按原生表值读回，`failedItems=0`，逐项对上 DRC 总数与明细。在唯一键 1、`status=1` 的三组，最小和最大范围在四层都生效。部分多行试验有三组与“显式行一律优先”的假设不符，因此总标记 `allObservedBoundsMatch=false`，CLI 返回 1 并保存所有数据。在该数据基础上，只可将**唯一全层行的上下限**用于四层同宽断口的实际锚线，名义宽度仍未按四层交互式布线独立校准。带局部规则、含部分其他显式层行、网类成员覆盖及未验证的宿主版本均不外推。[完整回执和违规图元 ID](four-layer-track-1.json) · [校准脚本](../probe_keygle_track.py)"
+    },
+    "keygle.direct-first": {
+      "source": "keygle-direct-gap",
+      "lines": [
+        8,
+        12
+      ],
+      "excerpt": "| 独立源 / 已保存副本 | `b1a12ccb16cd4299832d2f7785461795` / `50c00314ecdac6dd` |\n| 新会话核对 | 副本 0 条飞线，规则哈希相同，659 条原有规范化记录逐键不变，只多 1 条目标直线 |\n| 全板 DRC | 遮盖板 14 项，修复副本 11 项。与遮盖板逐项、多重集比较无新增；回读源板仍有原 14 项及 1 条飞线 |\n| 预算 | 1 个候选，0 次重规划，求解、写入及重新打开核对共 35.792 秒；转换与额外制造导出另计 |\n| 铺铜间距 | 此次单网 GND 查询因底层同时存在 GND 及 VUSB 铺铜，返回 `unknown`，没有输出距离 |"
+    },
+    "keygle.direct-repeat": {
+      "source": "keygle-direct-gap",
+      "lines": [
+        18,
+        18
+      ],
+      "excerpt": "重新导入同一冻结遮盖包，产生另一个临时工程。37.037 秒内在副本 `4da9a27cf3c618d5` 上补回唯一的底层 KEY1 直线 `bd944c15aa589c90`，全板 0 飞线，原 659 条规范化记录原样保留，源遮盖工程目录前后哈希相同。源 PCB 和已保存副本分别重开核对；再启动第三个独立会话，核对副本设计签名及绑定后，导出底层全对象及仅铺铜的两张制造图。[完整宿主回执](direct-gap-2.json) · [导出清单和走线配准](direct-gap-capture-2/native.json) · [全对象 GBL](direct-gap-capture-2/bottom-full.gbl) · [仅铺铜 GBL](direct-gap-capture-2/bottom-copperfilled.gbl)"
+    },
+    "keygle.direct-gerber": {
+      "source": "keygle-direct-gap",
+      "lines": [
+        20,
+        20
+      ],
+      "excerpt": "底层两个 GND 母区 `e29`、`e58` 分别关联 12、8 个填充，VUSB 母区 `e814` 关联 6 个填充。全局清单与每一母区的派生清单按 ID、所属网及轮廓对账。完整光绘的 KEY1 铜线直径为 127000 nm，中心线从 (1651000,1524000) 到 (3530130,1524000) nm。到实铺 GND 和 VUSB 图形并集的最近铜边距为 **202519 至 202539 nm，即 7.973188976 至 7.973976378 mil**。测量包括 4 个实心区域、68 个圆笔直线和 50 个圆弧，不支持从这个并集结果分别推断每个网的最近距离。[投影与数值边界](direct-gap-2.json)"
+    },
+    "keygle.direct-estimate": {
+      "source": "keygle-direct-gap",
+      "lines": [
+        22,
+        22
+      ],
+      "excerpt": "用 Gerbonara 1.5.0 和 Shapely 2.1.2/GEOS 3.13.1 对同一两份 GBL 做独立数值复算。请求圆弧弦化误差 0.0001 mm 时，近似值 7.973009295 mil 低于前述下界。将弦化误差收紧到 0.00001 mm，近似值 7.973877233 mil 落在上述上下界之间。两次弦化分别产生一个点估值，工艺阈值判断仍使用制造图算法给出的 202519 至 202539 nm 边界。在装有这两个依赖的 Python 环境中可以重算。[独立复算回执](direct-gap-gerbonara.json)"
+    },
+    "keygle.direct-rule": {
+      "source": "keygle-direct-gap",
+      "lines": [
+        24,
+        24
+      ],
+      "excerpt": "原生规则中，KEY1、GND、VUSB 的 `Copper Safe Spacing` 均绑定 `Copper_copperRegion`；普通 `Safe Spacing` 命中默认 `copperThickness1oz`。两套规则的表 `1` 均启用，`Copper/Plane Zone` 对 `Track` 的单元 [7,0] 同为 0.1999996 mm，约 7.874 mil，网对间距覆盖表为空。光绘边距的下界高出该标称值约 0.0992 mil。原生轮廓的包围盒与求解器的一般障碍间距都不能替代这次铜边测量。[规则与实际分配](direct-gap-2.json)"
+    },
+    "keygle.direct-schematic": {
+      "source": "keygle-direct-gap",
+      "lines": [
+        26,
+        26
+      ],
+      "excerpt": "原板 DRC 的 12 项包含一项 `Import Changes / Netlist Error`。遮盖板另外增加两项 `Common / No Connection`，共 14 项。副本恢复导通后实测 11 项。项目树表明源 PCB 的 `parentBoardName` 为 `Key Gle`，配对原理图为 `3d76f23d83d04c048bddee9c2be78cc7`；副本位于同一个工程且 `parentBoardName=null`，该工程唯一的板级关系仍指向源 PCB。这一变化限制了副本 DRC 与原板间的比较。两项断连的消失可与修复对应，第三项网表 DRC 的消失不计为布线收益。此样本的铜与制造图证据不能证明已得到配对的原理图＋PCB 工程副本。[板、原理图和图页对应关系](direct-gap-2.json)"
     }
   }
 }
