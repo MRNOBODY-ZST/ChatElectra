@@ -11,6 +11,19 @@ import { readRoutingRevision } from './routing-context.mjs';
 const hashLibrary = await readFile(new URL(import.meta.resolve('js-sha256/build/sha256.min.js')), 'utf8');
 const revisionCall = 'const sha256 = (() => { const module = {exports:{}}, process = undefined;\n' +
   hashLibrary + '\nreturn module.exports.sha256; })();\nconst revision = await (' + readRoutingRevision.toString() + ')(__CLI__.args.boardId, __CLI__.args.net, sha256);';
+export function readSourceRevision(invoke, boardId, net) {
+  return invoke(revisionCall + 'return revision;', { boardId, net });
+}
+
+// Recheck the source inside the same host invocation that dispatches the copy.
+// Mode is fixed by the caller; the board and write data are passed as structured arguments.
+export function writeRoutingCopy(invoke, boardId, net, expected, write, batch = false) {
+  const method = batch ? 'routePathsCopy' : 'routePathCopy';
+  return invoke(revisionCall +
+    "if (revision.revision !== __CLI__.args.expected) throw Error('[STALE_BASELINE] 源板已变化');" +
+    'return await external.chatElectra.' + method + '(__CLI__.args.write);',
+    { boardId, net, expected, write });
+}
 const unsupported = (reason, detail = {}) => ({ status: 'unsupported', reason, ...detail });
 const validBox = b => b && [b.left,b.right,b.bottom,b.top].every(Number.isFinite) && b.left < b.right && b.bottom < b.top;
 const overlaps = (a,b) => a.left <= b.right && a.right >= b.left && a.bottom <= b.top && a.top >= b.bottom;
@@ -114,7 +127,7 @@ function checkedInput({ session, boardId, net, layer, bounds, gridMil = 10, maxS
   return { session, boardId, net, layer, bounds: { left,bottom,right,top }, gridMil, maxStates };
 }
 
-export async function planSelectedNet(options) {
+export async function loadRoutingProblem(options) {
   const input = checkedInput(options), { invoke } = options;
   const { boardId, net, layer, bounds, gridMil, maxStates } = input;
   const call = (name, args) => invoke('return await external.chatElectra.' + name + '(__CLI__.args);', args);
@@ -125,7 +138,7 @@ export async function planSelectedNet(options) {
   const board = await call('inspectBoard', { boardId, limit: 1 });
   if (board.boardId !== boardId || board.unit !== 'mil') throw Error('[BOARD_CHANGED] 未能绑定预期 PCB。');
   if (!board.copperLayers.some(l => l.id === layer && l.type === 'SIGNAL' && !l.locked)) return unsupported('layer-unavailable');
-  const readState = () => invoke(revisionCall + 'return revision;', { boardId, net });
+  const readState = () => readSourceRevision(invoke, boardId, net);
   const state = await readState();
   const outline = rectangularOutline(state);
   if (!outline) return unsupported('unsupported-board-outline');
@@ -190,14 +203,25 @@ export async function planSelectedNet(options) {
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
   const geometry = compileGeometry(items, rat, outline, layer, roi, net, board);
   if (geometry.status) return geometry;
-  const route = planTrace({ start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil, obstacles: geometry.obstacles, gridMil, maxStates });
-  if ((await readState()).revision !== state.revision) throw Error('[STALE_BASELINE] 规划期间源工程或规则已变化。');
-  const result = { ...route, boardId, net, layer, bounds: input.bounds, usableBounds: area, widthMil, clearanceMil, gridMil, maxStates,
+  const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil, obstacles: geometry.obstacles, gridMil, maxStates };
+  const metadata = { boardId, net, layer, bounds: input.bounds, usableBounds: area, widthMil, clearanceMil, gridMil, maxStates,
     sourceRevision: state.revision, ruleSources: { ...settings.sources, foreignSpacing }, endpointIds: [rat.startId,rat.endId],
     obstacleCount: geometry.obstacles.length, directProbe: { verdict: diagnosis.probe.verdict,
       conflictIds: diagnosis.probe.conflicts.map(c => c.id), hasMore: diagnosis.probe.hasMore } };
+  return { input, trace, metadata };
+}
+
+export async function planSelectedNet(options) {
+  const problem = await loadRoutingProblem(options);
+  if (problem.status) return problem;
+  const { input, trace, metadata } = problem;
+  const route = planTrace(trace);
+  const current = await readSourceRevision(options.invoke, input.boardId, input.net);
+  if (current.revision !== metadata.sourceRevision) throw Error('[STALE_BASELINE] 规划期间源工程或规则已变化。');
+  const result = { ...route, ...metadata };
   if (route.status !== 'planned') return result;
-  const baselineId = createHash('sha256').update(JSON.stringify(['route-selected-nets/v1', input, state.revision, route.points, widthMil, clearanceMil])).digest('hex');
+  const baselineId = createHash('sha256').update(JSON.stringify(['route-selected-nets/v1', input, metadata.sourceRevision, route.points,
+    trace.widthMil, trace.clearanceMil])).digest('hex');
   return { ...result, baselineId };
 }
 
@@ -210,10 +234,8 @@ export async function applySelectedNet(options) {
     throw Error('[STALE_BASELINE] 当前源板、规则、请求范围或候选与先前预览不符，请重新规划。');
   }
   const { boardId, net, layer, widthMil, points } = plan;
-  return options.invoke(revisionCall +
-    "if (revision.revision !== __CLI__.args.expected) throw Error('[STALE_BASELINE] 源板已变化');" +
-    'return await external.chatElectra.routePathCopy(__CLI__.args.write);',
-    { boardId, net, expected: plan.sourceRevision, write: { boardId, net, layer, widthMil, points, requestId: options.requestId } });
+  return writeRoutingCopy(options.invoke, boardId, net, plan.sourceRevision,
+    { boardId, net, layer, widthMil, points, requestId: options.requestId });
 }
 
 async function main() {
