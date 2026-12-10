@@ -1,0 +1,66 @@
+{
+  "mode": "R1-deterministic",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "not-applicable"
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 21,
+  "plannerEvidence": {
+    "netScan": {
+      "nets": 70,
+      "pages": 2,
+      "checkedForeignNets": 69
+    },
+    "courtyardGraphics": [
+      {
+        "id": "ie20ie35",
+        "componentId": "ie20",
+        "designator": "J5",
+        "layer": 75,
+        "layerName": "B.CrtYd"
+      }
+    ]
+  },
+  "plannerStatus": "blocked",
+  "reason": "endpoint-obstructed",
+  "wallSeconds": 19.647,
+  "board": "tinyfpga-bx",
+  "trial": 1,
+  "runnerRevision": "fa0839fdc439e4296c6c75c4daf4c2c9a88a60a5",
+  "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": false,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": true,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": false,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": true
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "failed"
+}
