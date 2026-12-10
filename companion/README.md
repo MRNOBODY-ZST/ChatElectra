@@ -37,3 +37,5 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 可用 `node extension/scripts/test-live-snapshot.mjs ./new-eir-case` 从隔离实板重放。0.3.0 在锁线夹具上从源板读出 4 个区域对象，落铜副本保存重开后读出 7 个。离线索引比较得到新增 3 段目标铜，其余对象与层映射保持一致。
 
 要测已建索引的查询耗时，运行 `python companion/profile_index.py ./after.json --samples 120`。种子固定，抽取有效原生 ID，分别测精确查询与包围盒相交查询，返回有效样本数、实际不同 ID 数与 p50 / p95。七个对象的小窗口只代表热内存 SQLite 微基准，完整 A 板、首次读取、求解及 EDA 回读应分别测量。[本次小窗口数据](../docs/evidence/small-region-latency.json)
+
+同一基准在 25 器件的 MCU 样板区域索引中读取了 641 个对象。120 次抽样覆盖 109 个不同对象，身份查询 p95 为 0.0119 ms，空间查询 p95 为 0.5154 ms。此计时从内存中的 SQLite 查询开始，含行解码。[A 板索引基准](../docs/evidence/mcu-index-latency.json)
