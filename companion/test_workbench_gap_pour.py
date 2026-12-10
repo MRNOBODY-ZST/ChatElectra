@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 import workbench_mcp
+import workbench_pour
 
 
 class GapPreview(unittest.TestCase):
@@ -29,3 +30,13 @@ class GapPreview(unittest.TestCase):
         self.assertEqual(set(tool["inputSchema"]["required"]),set(self.args))
         self.assertFalse(tool["inputSchema"]["additionalProperties"])
         self.assertNotIn("points",tool["inputSchema"]["properties"])
+
+    def test_compact_response_keeps_native_bounds_and_matrix_scope(self):
+        import json
+        evidence = {"status":"bounded", "captureId":"f"*32, "gap":{"unused":"a"*10000},
+            "nominalRuleReview":{"status":"unknown","scope":"nominal","reason":"out-of-scope:"+"甲"*18000},
+            "nativeCandidateClearance":{"lowerNm":1,"upperNm":2},"lowerNm":1,"upperNm":2}
+        result = workbench_pour.harness_reply(evidence)
+        self.assertLessEqual(len(json.dumps(result, ensure_ascii=False).encode()),workbench_pour.MAX_REPLY_BYTES)
+        self.assertEqual(result["nominalRuleReview"]["status"],"unknown")
+        self.assertEqual(result["nativeCandidateClearance"],evidence["nativeCandidateClearance"])

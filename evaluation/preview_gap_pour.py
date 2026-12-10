@@ -1,6 +1,7 @@
 """Capture or replay a projected bottom-layer track across one current, equal-width trace gap."""
 import argparse
 from fractions import Fraction
+from hashlib import sha256
 import json
 from math import ceil, isqrt
 from pathlib import Path
@@ -8,7 +9,9 @@ import subprocess
 from zipfile import BadZipFile
 
 from capture_pour_clearance import publish_capture, read_active
+from gap_pour_rules import review_rule_matrices
 from review_gap_pour import KIND, review_gap_capture
+from review_pour_distance import MAX_NATIVE_BYTES
 
 
 def native_candidate_bounds(result):
@@ -62,7 +65,12 @@ def preview_gap(directory, *, session=None, board_id, net, start_id, end_id, pou
                                     start_id=start_id, end_id=end_id, pour_net=pour_net,
                                     additional_pour_nets=additional_pour_nets)
         if result["status"] == "bounded":
-            result["nativeCandidateClearance"] = native_candidate_bounds(result)
+            with (target/"native.json").open("rb") as stream:
+                raw = stream.read(MAX_NATIVE_BYTES+1)
+            if len(raw) > MAX_NATIVE_BYTES or sha256(raw).hexdigest() != result["nativeSha256"]:
+                raise ValueError("capture-changed-between-geometry-and-matrix-review")
+            clearance = result["nativeCandidateClearance"] = native_candidate_bounds(result)
+            result["nominalRuleReview"] = review_rule_matrices(json.loads(raw),clearance["lowerNm"],clearance["upperNm"])
         return result
     except (ValueError, OSError, KeyError, TypeError, RuntimeError, BadZipFile, subprocess.SubprocessError) as error:
         return {"status":"unknown", "reason":str(error)}

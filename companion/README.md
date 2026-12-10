@@ -100,6 +100,7 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 | `inspect_route_net` | `session, boardId, net, cursor?, ratlineCursor?`。返回活动 PCB 上该网的几何、飞线、原始线段/过孔数和分页信息。 |
 | `inspect_locked_enclosure` | `session, boardId, targetNet, guardNet`。在当前板核对两个目标焊盘和保护网锁铜。若全部可走层形成同投影的闭环，返回逐层图元 ID、端子内外位置和不可达证据。 |
 | `review_pour_clearance` | `boardId, traceId, traceNet, pourNet` 加上 `session` 或 `captureId` 两者之一。可用 `additionalPourNets` 指定其他参考铺铜网。返回该底层直线到所列铺铜并集的边距上下界（nm、mil）、最近处证据与两张 Gerber 的 SHA-256。 |
+| `preview_gap_pour_clearance` | `boardId, net, startId, endId, pourNet` 加上 `session` 或 `captureId` 两者之一。两个 ID 必须是当前一条底层飞线两端的既有等宽直线锚点。工具只读导出同一源 PCB 的两份 Gerber，返回投影候选到所列铺铜并集的净距区间、原生坐标与 Gerber 取整误差、规则矩阵状态和证据摘要。现场返回的 `designSha256` 绑定离线重放。 |
 | `route_copy_receipt` | 传源板 `boardId, requestId`。即使 EDA 已关闭，也可取回此工作台保存的宿主回执，包括部分完成的副本。|
 
 例如在 Harness 中提问「底层 CS 的这段铜离 GND 铺铜最近是多少？按 8 mil 比较，留存制造图」。先按所选 session 和活动板 UUID 读取选择集，或通过 `inspect_route_net` 分页取得所选直线的精确 ID。现场向 `review_pour_clearance` 传以下参数，将两个身份占位符及线段 ID 换成实读值。
@@ -113,6 +114,8 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 活动 PCB 全程只读。本机会新增独立证据目录，工具声明了这一副作用。结果中的 `captureDir` 含 `native.json`、底层全对象与仅铺铜两张 GBL；`captureId` 标识该次采集。关掉 EDA 后，在相同四个对象参数中用 `captureId` 替换 `session`，可对原始文件校验哈希并重新计算。Windows 默认根目录是 `%LOCALAPPDATA%\ChatElectra\pour-captures`，其他系统使用 `$XDG_STATE_HOME/ChatElectra/pour-captures` 或 `~/.local/state/ChatElectra/pour-captures`。可在工作台进程环境中设置 `CHATELECTRA_POUR_CAPTURES` 指定根目录。每次现场调用生成新 ID。
 
 `bounded` 给出这根铜线相对该网铺铜的区间，按 `lowerNm` 与 `upperNm` 比较工程阈值。多网实铜归属不清、实际填充缺失或宿主图形无法完整建模时返回 `unknown` 与具体原因。每次调用最多 210 秒；若在两张图已保存后的分析阶段超时，返回的 `captureId` 可用于离线重算。[操作步骤与适用范围](../.agents/skills/review-pour-clearance/SKILL.md) · [实板采集与离线对照](../evaluation/rule-regression/bmp280-user-pour-entry/README.md)
+
+未落铜预览的 `nominalRuleReview` 只对同一采集窗口返回的标称 `Track` 对 `Copper/Plane Zone` 矩阵给出 `meets-nominal-matrix`、`below-nominal-matrix` 或 `indeterminate`。它记录规则哈希和所声明的铺铜网集合，`regionalAndManufacturingApplicability` 仍标为 `not-certified`。该结果不代表候选已写入、副本已连通或重新铺铜后的 DRC。[Key-Gle 源板回执](../evaluation/native-holdout/gap-pour-2/README.md)
 
 工作台返回给 Harness 的测量文本限 8 KiB。底层有大量同网铺铜框时，`responseCompacted` 提示本次结果已缩短，`pourFrameCount` 给出参与测量的框数。可打开同一捕获的 `native.json`，从 `frames` 核对各框、网名、关联填充和路径，或用操作步骤中的离线 CLI 读取完整测量结果。
 

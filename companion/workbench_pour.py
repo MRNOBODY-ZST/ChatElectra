@@ -50,6 +50,14 @@ def harness_reply(result):
         compact["pourNetCount"] = len(result["pourNets"])
         compact["netScope"] = "union-of-requested-pour-nets"
         compact["netEvidence"] = "native.json#/frames"
+    if "nominalRuleReview" in result:
+        reviewed = result["nominalRuleReview"]
+        compact["nominalRuleReview"] = {k: reviewed[k] for k in ("status","scope","reason","thresholdNm","lowerMarginNm",
+            "upperMarginNm","regionalAndManufacturingApplicability","ruleSha256") if k in reviewed}
+        if "reason" in compact["nominalRuleReview"]:
+            compact["nominalRuleReview"]["reason"] = compact["nominalRuleReview"]["reason"][:300]
+        compact["matrixEvidence"] = "native.json#/ruleSnapshot"
+        compact["nativeCandidateClearance"] = result["nativeCandidateClearance"]
     for key in ("boardId", "designSha256", "net", "startId", "endId", "projectedCandidate", "pourNets",
                 "pourNet", "captureDir", "trace", "gerberSha256", "upperWitness"):
         if key in result and size({**compact, key: result[key]}) <= MAX_REPLY_BYTES:
