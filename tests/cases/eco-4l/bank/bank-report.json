@@ -1,0 +1,1297 @@
+{
+  "fixture": "Low-speed digital control harness breakout",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.4.0",
+    "host": "4.1.128"
+  },
+  "sourceBoardId": "38e414e3f58388af",
+  "sheetId": "59a9853049a7cca2",
+  "schematicId": "f065d7bc3c3c3c2e",
+  "partCount": 44,
+  "terminalCount": 88,
+  "netCount": 43,
+  "mappedEndpointDigest": "8f05f37d3e8bf29c88aba35fdd5d6e91d2b9844428d1ea231af71e8c1121d3f1",
+  "schematicDrc": [],
+  "groundVias": [
+    [
+      "073b882a3e0b585a",
+      "GND",
+      2887.5,
+      3480,
+      true
+    ],
+    [
+      "54bc781610fcbb2f",
+      "GND",
+      1947.5,
+      3480,
+      true
+    ],
+    [
+      "d49361c561c14c5e",
+      "GND",
+      2772.5,
+      3380,
+      true
+    ],
+    [
+      "f459149bbf246ca9",
+      "GND",
+      1832.5,
+      3380,
+      true
+    ]
+  ],
+  "pcbDrc": {
+    "format": "chatelectra-drc-v1",
+    "session": "3164f1c3-cc0b-4fc8-9f7d-484281b8784a",
+    "projectId": "1265d96f5643c5d1f89224246402a093abbd5965ed2aeda20329ddb4a2e9244e",
+    "boardId": "38e414e3f58388af",
+    "hostVersion": "4.1.128",
+    "bridgeVersion": "0.4.0",
+    "unit": "mil",
+    "checkedAt": 1796913460813,
+    "state": "passed",
+    "totalCount": 0,
+    "availableCount": 0,
+    "failedItems": 0,
+    "violations": []
+  },
+  "sourceGeometryDigest": "514bc2250dbf2f9495c9cd6de31569dc436171956d6d705f8d44540d8df05616",
+  "copperGraphs": [
+    {
+      "net": "UART_TX_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "UART_RX_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "UART_TX_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "UART_RX_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "RESET_N_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "BOOT_SEL_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "RESET_N_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "BOOT_SEL_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "PWM_A_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "PWM_B_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "PWM_A_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "PWM_B_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ENC_A_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ENC_B_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ENC_A_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ENC_B_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "LED_READY_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "LED_ERROR_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "LED_READY_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "LED_ERROR_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "KEY_START_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "KEY_STOP_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "KEY_START_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "KEY_STOP_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "DRV_EN_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "FAULT_N_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "DRV_EN_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "FAULT_N_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "LIMIT_LO_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "LIMIT_HI_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "LIMIT_LO_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "LIMIT_HI_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ADDR_0_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ADDR_1_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ADDR_0_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ADDR_1_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "TRIG_OUT_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ACK_IN_DUT",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "TRIG_OUT_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "ACK_IN_RACK",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "REF_P",
+      "status": "single-chain",
+      "segments": 1
+    },
+    {
+      "net": "REF_N",
+      "status": "single-chain",
+      "segments": 1
+    }
+  ],
+  "layers": [
+    {
+      "layerId": 1,
+      "layerName": "Top Layer",
+      "layerType": "TOP",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.3789524499999999,
+      "permittivity": null,
+      "lossTangent": null,
+      "isKeepIsland": 1,
+      "zIndex": 1000
+    },
+    {
+      "layerId": 15,
+      "layerName": "Inner1",
+      "layerType": "SIGNAL",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.37795,
+      "permittivity": 0,
+      "lossTangent": 0,
+      "isKeepIsland": true,
+      "zIndex": 1000
+    },
+    {
+      "layerId": 361,
+      "layerName": "Dielectric1",
+      "layerType": "SUBSTRATE",
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness": 0.46528272727272724,
+      "permittivity": 4.5,
+      "lossTangent": 0,
+      "isKeepIsland": true,
+      "zIndex": 1001
+    },
+    {
+      "layerId": 16,
+      "layerName": "Inner2",
+      "layerType": "SIGNAL",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.37795,
+      "permittivity": 0,
+      "lossTangent": 0,
+      "isKeepIsland": true,
+      "zIndex": 1002
+    },
+    {
+      "layerId": 362,
+      "layerName": "Dielectric2",
+      "layerType": "SUBSTRATE",
+      "kind": "dielectric",
+      "material": "PP",
+      "thickness": 0.46528272727272724,
+      "permittivity": 4.5,
+      "lossTangent": 0,
+      "isKeepIsland": true,
+      "zIndex": 1003
+    },
+    {
+      "layerId": 2,
+      "layerName": "Bottom Layer",
+      "layerType": "BOTTOM",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.37795245,
+      "permittivity": null,
+      "lossTangent": null,
+      "isKeepIsland": 1,
+      "zIndex": 9000
+    }
+  ],
+  "plane": [
+    {
+      "id": "89a8c9d29ae1780e",
+      "net": "GND",
+      "layer": 15,
+      "outline": [
+        "R",
+        30,
+        3870,
+        3140,
+        3840,
+        0,
+        0
+      ],
+      "locked": true
+    }
+  ],
+  "pair": [
+    {
+      "name": "BENCH_REF",
+      "positiveNet": "REF_P",
+      "negativeNet": "REF_N"
+    }
+  ],
+  "ratlines": {
+    "UART_TX_DUT": 0,
+    "UART_RX_DUT": 0,
+    "UART_TX_RACK": 0,
+    "UART_RX_RACK": 0,
+    "RESET_N_DUT": 0,
+    "BOOT_SEL_DUT": 0,
+    "RESET_N_RACK": 0,
+    "BOOT_SEL_RACK": 0,
+    "PWM_A_DUT": 0,
+    "PWM_B_DUT": 0,
+    "PWM_A_RACK": 0,
+    "PWM_B_RACK": 0,
+    "ENC_A_DUT": 0,
+    "ENC_B_DUT": 0,
+    "ENC_A_RACK": 0,
+    "ENC_B_RACK": 0,
+    "LED_READY_DUT": 0,
+    "LED_ERROR_DUT": 0,
+    "LED_READY_RACK": 0,
+    "LED_ERROR_RACK": 0,
+    "KEY_START_DUT": 0,
+    "KEY_STOP_DUT": 0,
+    "KEY_START_RACK": 0,
+    "KEY_STOP_RACK": 0,
+    "DRV_EN_DUT": 0,
+    "FAULT_N_DUT": 0,
+    "DRV_EN_RACK": 0,
+    "FAULT_N_RACK": 0,
+    "LIMIT_LO_DUT": 0,
+    "LIMIT_HI_DUT": 0,
+    "LIMIT_LO_RACK": 0,
+    "LIMIT_HI_RACK": 0,
+    "ADDR_0_DUT": 0,
+    "ADDR_1_DUT": 0,
+    "ADDR_0_RACK": 0,
+    "ADDR_1_RACK": 0,
+    "TRIG_OUT_DUT": 0,
+    "ACK_IN_DUT": 0,
+    "TRIG_OUT_RACK": 0,
+    "ACK_IN_RACK": 0,
+    "REF_P": 0,
+    "REF_N": 0,
+    "GND": 0
+  },
+  "variants": [
+    {
+      "alternate": {
+        "name": "north-east",
+        "dx": 40,
+        "dy": 110
+      },
+      "placementBoardId": "18e857acd43ff14d",
+      "placedDrc": {
+        "sourceBoardId": "38e414e3f58388af",
+        "copyBoardId": "18e857acd43ff14d",
+        "status": "new-drc",
+        "before": 0,
+        "remaining": 13,
+        "added": [
+          {
+            "rule": "safeClearance",
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "24ec50117a841fece8"
+              ],
+              [
+                "Track",
+                "28fe8ad56f28581e"
+              ]
+            ],
+            "position": {
+              "x": 717.9577499999999,
+              "y": 430
+            },
+            "clearance": 0.6,
+            "minDistance": 0,
+            "count": 1
+          },
+          {
+            "rule": "safeClearance",
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "24ec50117a841fece7"
+              ],
+              [
+                "Track",
+                "28fe8ad56f28581e"
+              ]
+            ],
+            "position": {
+              "x": 743.7845,
+              "y": 430
+            },
+            "clearance": 0.6,
+            "minDistance": 0,
+            "count": 1
+          },
+          {
+            "rule": "safeClearance",
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "fd6b4cd8eab6ae03ie4"
+              ],
+              [
+                "Track",
+                "28fe8ad56f28581e"
+              ]
+            ],
+            "position": {
+              "x": 1075,
+              "y": 430
+            },
+            "clearance": 0.6,
+            "minDistance": 0,
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "f934a5d8f3b3852d"
+              ]
+            ],
+            "position": {
+              "x": 468.9,
+              "y": 430
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "6b0a3e716c752087e8"
+              ]
+            ],
+            "position": {
+              "x": 700.34,
+              "y": 540
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "05832840298780c1"
+              ]
+            ],
+            "position": {
+              "x": 411.4,
+              "y": 330
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "24ec50117a841fece8"
+              ]
+            ],
+            "position": {
+              "x": 700.34,
+              "y": 440
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "28fe8ad56f28581e"
+              ]
+            ],
+            "position": {
+              "x": 968.6,
+              "y": 430
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "6b0a3e716c752087e7"
+              ]
+            ],
+            "position": {
+              "x": 759.66,
+              "y": 540
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "fd6b4cd8eab6ae03ie3"
+              ]
+            ],
+            "position": {
+              "x": 1257.48,
+              "y": 540
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "5ad1b8827ede4bb2"
+              ]
+            ],
+            "position": {
+              "x": 911.1,
+              "y": 330
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "24ec50117a841fece7"
+              ]
+            ],
+            "position": {
+              "x": 759.66,
+              "y": 440
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "fd6b4cd8eab6ae03ie4"
+              ]
+            ],
+            "position": {
+              "x": 1142.52,
+              "y": 440
+            },
+            "count": 1
+          }
+        ],
+        "removed": []
+      },
+      "replacement": {
+        "copyId": "82c6ee4672443221",
+        "placementSourceId": "18e857acd43ff14d",
+        "requestId": "ECO-18e857acd43ff14d",
+        "geometryVerified": true,
+        "protectedRecordsVerified": true,
+        "removedLineIds": [
+          "05832840298780c1",
+          "f934a5d8f3b3852d",
+          "5ad1b8827ede4bb2",
+          "28fe8ad56f28581e"
+        ],
+        "paths": [
+          {
+            "net": "UART_TX_DUT",
+            "layer": 1,
+            "widthMil": 10,
+            "removeIds": [
+              "05832840298780c1"
+            ],
+            "points": [
+              {
+                "x": 162.5,
+                "y": 330
+              },
+              {
+                "x": 357.5,
+                "y": 330
+              },
+              {
+                "x": 467.5,
+                "y": 440
+              },
+              {
+                "x": 700.3,
+                "y": 440
+              }
+            ]
+          },
+          {
+            "net": "UART_RX_DUT",
+            "layer": 1,
+            "widthMil": 10,
+            "removeIds": [
+              "f934a5d8f3b3852d"
+            ],
+            "points": [
+              {
+                "x": 277.5,
+                "y": 430
+              },
+              {
+                "x": 357.5,
+                "y": 430
+              },
+              {
+                "x": 467.5,
+                "y": 540
+              },
+              {
+                "x": 700.3,
+                "y": 540
+              }
+            ]
+          },
+          {
+            "net": "UART_TX_RACK",
+            "layer": 1,
+            "widthMil": 10,
+            "removeIds": [
+              "5ad1b8827ede4bb2"
+            ],
+            "points": [
+              {
+                "x": 759.7,
+                "y": 440
+              },
+              {
+                "x": 1142.5,
+                "y": 440
+              }
+            ]
+          },
+          {
+            "net": "UART_RX_RACK",
+            "layer": 1,
+            "widthMil": 10,
+            "removeIds": [
+              "28fe8ad56f28581e"
+            ],
+            "points": [
+              {
+                "x": 759.7,
+                "y": 540
+              },
+              {
+                "x": 1257.5,
+                "y": 540
+              }
+            ]
+          }
+        ],
+        "copperGraphs": [
+          {
+            "net": "UART_TX_DUT",
+            "status": "single-chain",
+            "segments": 3
+          },
+          {
+            "net": "UART_RX_DUT",
+            "status": "single-chain",
+            "segments": 3
+          },
+          {
+            "net": "UART_TX_RACK",
+            "status": "single-chain",
+            "segments": 1
+          },
+          {
+            "net": "UART_RX_RACK",
+            "status": "single-chain",
+            "segments": 1
+          }
+        ],
+        "ratlines": {
+          "UART_TX_DUT": 0,
+          "UART_RX_DUT": 0,
+          "UART_TX_RACK": 0,
+          "UART_RX_RACK": 0,
+          "RESET_N_DUT": 0,
+          "BOOT_SEL_DUT": 0,
+          "RESET_N_RACK": 0,
+          "BOOT_SEL_RACK": 0,
+          "PWM_A_DUT": 0,
+          "PWM_B_DUT": 0,
+          "PWM_A_RACK": 0,
+          "PWM_B_RACK": 0,
+          "ENC_A_DUT": 0,
+          "ENC_B_DUT": 0,
+          "ENC_A_RACK": 0,
+          "ENC_B_RACK": 0,
+          "LED_READY_DUT": 0,
+          "LED_ERROR_DUT": 0,
+          "LED_READY_RACK": 0,
+          "LED_ERROR_RACK": 0,
+          "KEY_START_DUT": 0,
+          "KEY_STOP_DUT": 0,
+          "KEY_START_RACK": 0,
+          "KEY_STOP_RACK": 0,
+          "DRV_EN_DUT": 0,
+          "FAULT_N_DUT": 0,
+          "DRV_EN_RACK": 0,
+          "FAULT_N_RACK": 0,
+          "LIMIT_LO_DUT": 0,
+          "LIMIT_HI_DUT": 0,
+          "LIMIT_LO_RACK": 0,
+          "LIMIT_HI_RACK": 0,
+          "ADDR_0_DUT": 0,
+          "ADDR_1_DUT": 0,
+          "ADDR_0_RACK": 0,
+          "ADDR_1_RACK": 0,
+          "TRIG_OUT_DUT": 0,
+          "ACK_IN_DUT": 0,
+          "TRIG_OUT_RACK": 0,
+          "ACK_IN_RACK": 0,
+          "REF_P": 0,
+          "REF_N": 0,
+          "GND": 0
+        },
+        "remainingDrc": [],
+        "drcDelta": {
+          "sourceBoardId": "38e414e3f58388af",
+          "copyBoardId": "82c6ee4672443221",
+          "status": "no-new-drc",
+          "before": 0,
+          "remaining": 0,
+          "added": [],
+          "removed": []
+        },
+        "boardDrcState": "passed"
+      }
+    },
+    {
+      "alternate": {
+        "name": "south-east",
+        "dx": 40,
+        "dy": -110
+      },
+      "placementBoardId": "7efb04e5db7b96af",
+      "placedDrc": {
+        "sourceBoardId": "38e414e3f58388af",
+        "copyBoardId": "7efb04e5db7b96af",
+        "status": "new-drc",
+        "before": 0,
+        "remaining": 12,
+        "added": [
+          {
+            "rule": "safeClearance",
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "6b0a3e716c752087e8"
+              ],
+              [
+                "Track",
+                "5ad1b8827ede4bb2"
+              ]
+            ],
+            "position": {
+              "x": 717.9577499999999,
+              "y": 330
+            },
+            "clearance": 0.6,
+            "minDistance": 0,
+            "count": 1
+          },
+          {
+            "rule": "safeClearance",
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "6b0a3e716c752087e7"
+              ],
+              [
+                "Track",
+                "5ad1b8827ede4bb2"
+              ]
+            ],
+            "position": {
+              "x": 743.7845,
+              "y": 330
+            },
+            "clearance": 0.6,
+            "minDistance": 0,
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "f934a5d8f3b3852d"
+              ]
+            ],
+            "position": {
+              "x": 468.9,
+              "y": 430
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "6b0a3e716c752087e8"
+              ]
+            ],
+            "position": {
+              "x": 700.34,
+              "y": 320
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "05832840298780c1"
+              ]
+            ],
+            "position": {
+              "x": 411.4,
+              "y": 330
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "24ec50117a841fece8"
+              ]
+            ],
+            "position": {
+              "x": 700.34,
+              "y": 220
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "28fe8ad56f28581e"
+              ]
+            ],
+            "position": {
+              "x": 968.6,
+              "y": 430
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "6b0a3e716c752087e7"
+              ]
+            ],
+            "position": {
+              "x": 759.66,
+              "y": 320
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "fd6b4cd8eab6ae03ie3"
+              ]
+            ],
+            "position": {
+              "x": 1257.48,
+              "y": 320
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "5ad1b8827ede4bb2"
+              ]
+            ],
+            "position": {
+              "x": 911.1,
+              "y": 330
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "24ec50117a841fece7"
+              ]
+            ],
+            "position": {
+              "x": 759.66,
+              "y": 220
+            },
+            "count": 1
+          },
+          {
+            "rule": "Common",
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "SMD Pad",
+                "fd6b4cd8eab6ae03ie4"
+              ]
+            ],
+            "position": {
+              "x": 1142.52,
+              "y": 220
+            },
+            "count": 1
+          }
+        ],
+        "removed": []
+      },
+      "replacement": {
+        "copyId": "4b19690dec52ce25",
+        "placementSourceId": "7efb04e5db7b96af",
+        "requestId": "ECO-7efb04e5db7b96af",
+        "geometryVerified": true,
+        "protectedRecordsVerified": true,
+        "removedLineIds": [
+          "05832840298780c1",
+          "f934a5d8f3b3852d",
+          "5ad1b8827ede4bb2",
+          "28fe8ad56f28581e"
+        ],
+        "paths": [
+          {
+            "net": "UART_TX_DUT",
+            "layer": 1,
+            "widthMil": 10,
+            "removeIds": [
+              "05832840298780c1"
+            ],
+            "points": [
+              {
+                "x": 162.5,
+                "y": 330
+              },
+              {
+                "x": 357.5,
+                "y": 330
+              },
+              {
+                "x": 467.5,
+                "y": 220
+              },
+              {
+                "x": 700.3,
+                "y": 220
+              }
+            ]
+          },
+          {
+            "net": "UART_RX_DUT",
+            "layer": 1,
+            "widthMil": 10,
+            "removeIds": [
+              "f934a5d8f3b3852d"
+            ],
+            "points": [
+              {
+                "x": 277.5,
+                "y": 430
+              },
+              {
+                "x": 357.5,
+                "y": 430
+              },
+              {
+                "x": 467.5,
+                "y": 320
+              },
+              {
+                "x": 700.3,
+                "y": 320
+              }
+            ]
+          },
+          {
+            "net": "UART_TX_RACK",
+            "layer": 1,
+            "widthMil": 10,
+            "removeIds": [
+              "5ad1b8827ede4bb2"
+            ],
+            "points": [
+              {
+                "x": 759.7,
+                "y": 220
+              },
+              {
+                "x": 1142.5,
+                "y": 220
+              }
+            ]
+          },
+          {
+            "net": "UART_RX_RACK",
+            "layer": 1,
+            "widthMil": 10,
+            "removeIds": [
+              "28fe8ad56f28581e"
+            ],
+            "points": [
+              {
+                "x": 759.7,
+                "y": 320
+              },
+              {
+                "x": 1257.5,
+                "y": 320
+              }
+            ]
+          }
+        ],
+        "copperGraphs": [
+          {
+            "net": "UART_TX_DUT",
+            "status": "single-chain",
+            "segments": 3
+          },
+          {
+            "net": "UART_RX_DUT",
+            "status": "single-chain",
+            "segments": 3
+          },
+          {
+            "net": "UART_TX_RACK",
+            "status": "single-chain",
+            "segments": 1
+          },
+          {
+            "net": "UART_RX_RACK",
+            "status": "single-chain",
+            "segments": 1
+          }
+        ],
+        "ratlines": {
+          "UART_TX_DUT": 0,
+          "UART_RX_DUT": 0,
+          "UART_TX_RACK": 0,
+          "UART_RX_RACK": 0,
+          "RESET_N_DUT": 0,
+          "BOOT_SEL_DUT": 0,
+          "RESET_N_RACK": 0,
+          "BOOT_SEL_RACK": 0,
+          "PWM_A_DUT": 0,
+          "PWM_B_DUT": 0,
+          "PWM_A_RACK": 0,
+          "PWM_B_RACK": 0,
+          "ENC_A_DUT": 0,
+          "ENC_B_DUT": 0,
+          "ENC_A_RACK": 0,
+          "ENC_B_RACK": 0,
+          "LED_READY_DUT": 0,
+          "LED_ERROR_DUT": 0,
+          "LED_READY_RACK": 0,
+          "LED_ERROR_RACK": 0,
+          "KEY_START_DUT": 0,
+          "KEY_STOP_DUT": 0,
+          "KEY_START_RACK": 0,
+          "KEY_STOP_RACK": 0,
+          "DRV_EN_DUT": 0,
+          "FAULT_N_DUT": 0,
+          "DRV_EN_RACK": 0,
+          "FAULT_N_RACK": 0,
+          "LIMIT_LO_DUT": 0,
+          "LIMIT_HI_DUT": 0,
+          "LIMIT_LO_RACK": 0,
+          "LIMIT_HI_RACK": 0,
+          "ADDR_0_DUT": 0,
+          "ADDR_1_DUT": 0,
+          "ADDR_0_RACK": 0,
+          "ADDR_1_RACK": 0,
+          "TRIG_OUT_DUT": 0,
+          "ACK_IN_DUT": 0,
+          "TRIG_OUT_RACK": 0,
+          "ACK_IN_RACK": 0,
+          "REF_P": 0,
+          "REF_N": 0,
+          "GND": 0
+        },
+        "remainingDrc": [],
+        "drcDelta": {
+          "sourceBoardId": "38e414e3f58388af",
+          "copyBoardId": "4b19690dec52ce25",
+          "status": "no-new-drc",
+          "before": 0,
+          "remaining": 0,
+          "added": [],
+          "removed": []
+        },
+        "boardDrcState": "passed"
+      }
+    }
+  ]
+}

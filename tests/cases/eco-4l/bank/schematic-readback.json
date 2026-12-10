@@ -1,0 +1,709 @@
+{
+  "sch": [
+    {
+      "uid": "gge1",
+      "ref": "J1",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "UART_TX_DUT"
+        ],
+        [
+          "2",
+          "UART_RX_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge18",
+      "ref": "J10",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "LED_READY_RACK"
+        ],
+        [
+          "2",
+          "LED_ERROR_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge21",
+      "ref": "J11",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "KEY_START_DUT"
+        ],
+        [
+          "2",
+          "KEY_STOP_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge22",
+      "ref": "J12",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "KEY_START_RACK"
+        ],
+        [
+          "2",
+          "KEY_STOP_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge25",
+      "ref": "J13",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "DRV_EN_DUT"
+        ],
+        [
+          "2",
+          "FAULT_N_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge26",
+      "ref": "J14",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "DRV_EN_RACK"
+        ],
+        [
+          "2",
+          "FAULT_N_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge29",
+      "ref": "J15",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "LIMIT_LO_DUT"
+        ],
+        [
+          "2",
+          "LIMIT_HI_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge30",
+      "ref": "J16",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "LIMIT_LO_RACK"
+        ],
+        [
+          "2",
+          "LIMIT_HI_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge33",
+      "ref": "J17",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "ADDR_0_DUT"
+        ],
+        [
+          "2",
+          "ADDR_1_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge34",
+      "ref": "J18",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "ADDR_0_RACK"
+        ],
+        [
+          "2",
+          "ADDR_1_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge37",
+      "ref": "J19",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "TRIG_OUT_DUT"
+        ],
+        [
+          "2",
+          "ACK_IN_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge2",
+      "ref": "J2",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "UART_TX_RACK"
+        ],
+        [
+          "2",
+          "UART_RX_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge38",
+      "ref": "J20",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "TRIG_OUT_RACK"
+        ],
+        [
+          "2",
+          "ACK_IN_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge41",
+      "ref": "J21",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "REF_P"
+        ],
+        [
+          "2",
+          "REF_N"
+        ]
+      ]
+    },
+    {
+      "uid": "gge42",
+      "ref": "J22",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "REF_P"
+        ],
+        [
+          "2",
+          "REF_N"
+        ]
+      ]
+    },
+    {
+      "uid": "gge43",
+      "ref": "J23",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "GND"
+        ],
+        [
+          "2",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "uid": "gge44",
+      "ref": "J24",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "GND"
+        ],
+        [
+          "2",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "uid": "gge5",
+      "ref": "J3",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "RESET_N_DUT"
+        ],
+        [
+          "2",
+          "BOOT_SEL_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge6",
+      "ref": "J4",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "RESET_N_RACK"
+        ],
+        [
+          "2",
+          "BOOT_SEL_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge9",
+      "ref": "J5",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "PWM_A_DUT"
+        ],
+        [
+          "2",
+          "PWM_B_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge10",
+      "ref": "J6",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "PWM_A_RACK"
+        ],
+        [
+          "2",
+          "PWM_B_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge13",
+      "ref": "J7",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "ENC_A_DUT"
+        ],
+        [
+          "2",
+          "ENC_B_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge14",
+      "ref": "J8",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "ENC_A_RACK"
+        ],
+        [
+          "2",
+          "ENC_B_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge17",
+      "ref": "J9",
+      "part": "TSM-102-01-L-SV",
+      "footprint": "CONN-SMD_TSM-102-01-L-SV",
+      "pins": [
+        [
+          "1",
+          "LED_READY_DUT"
+        ],
+        [
+          "2",
+          "LED_ERROR_DUT"
+        ]
+      ]
+    },
+    {
+      "uid": "gge3",
+      "ref": "R1",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "UART_TX_DUT"
+        ],
+        [
+          "2",
+          "UART_TX_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge20",
+      "ref": "R10",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "LED_ERROR_DUT"
+        ],
+        [
+          "2",
+          "LED_ERROR_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge23",
+      "ref": "R11",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "KEY_START_DUT"
+        ],
+        [
+          "2",
+          "KEY_START_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge24",
+      "ref": "R12",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "KEY_STOP_DUT"
+        ],
+        [
+          "2",
+          "KEY_STOP_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge27",
+      "ref": "R13",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "DRV_EN_DUT"
+        ],
+        [
+          "2",
+          "DRV_EN_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge28",
+      "ref": "R14",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "FAULT_N_DUT"
+        ],
+        [
+          "2",
+          "FAULT_N_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge31",
+      "ref": "R15",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "LIMIT_LO_DUT"
+        ],
+        [
+          "2",
+          "LIMIT_LO_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge32",
+      "ref": "R16",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "LIMIT_HI_DUT"
+        ],
+        [
+          "2",
+          "LIMIT_HI_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge35",
+      "ref": "R17",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "ADDR_0_DUT"
+        ],
+        [
+          "2",
+          "ADDR_0_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge36",
+      "ref": "R18",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "ADDR_1_DUT"
+        ],
+        [
+          "2",
+          "ADDR_1_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge39",
+      "ref": "R19",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "TRIG_OUT_DUT"
+        ],
+        [
+          "2",
+          "TRIG_OUT_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge4",
+      "ref": "R2",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "UART_RX_DUT"
+        ],
+        [
+          "2",
+          "UART_RX_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge40",
+      "ref": "R20",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "ACK_IN_DUT"
+        ],
+        [
+          "2",
+          "ACK_IN_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge7",
+      "ref": "R3",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "RESET_N_DUT"
+        ],
+        [
+          "2",
+          "RESET_N_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge8",
+      "ref": "R4",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "BOOT_SEL_DUT"
+        ],
+        [
+          "2",
+          "BOOT_SEL_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge11",
+      "ref": "R5",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "PWM_A_DUT"
+        ],
+        [
+          "2",
+          "PWM_A_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge12",
+      "ref": "R6",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "PWM_B_DUT"
+        ],
+        [
+          "2",
+          "PWM_B_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge15",
+      "ref": "R7",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "ENC_A_DUT"
+        ],
+        [
+          "2",
+          "ENC_A_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge16",
+      "ref": "R8",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "ENC_B_DUT"
+        ],
+        [
+          "2",
+          "ENC_B_RACK"
+        ]
+      ]
+    },
+    {
+      "uid": "gge19",
+      "ref": "R9",
+      "part": "0603WAF3300T5E",
+      "footprint": "R0603",
+      "pins": [
+        [
+          "1",
+          "LED_READY_DUT"
+        ],
+        [
+          "2",
+          "LED_READY_RACK"
+        ]
+      ]
+    }
+  ],
+  "schDrc": []
+}

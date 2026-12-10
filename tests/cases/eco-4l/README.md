@@ -31,3 +31,6 @@ node extension/scripts/eco-4l.mjs --replace --export ./four-layer-demo
 ```
 
 第二条命令保留源板、两份布局中间板及各自的最终布线板。打开输出路径的 `.eprj3`，按 `finishedBoards` 中的 UUID 区分两个最终方案；同目录的 `eco-report.json` 记录坐标、替换线和检查结果。
+## 完整接口板
+
+44 器件、88 端点的正式 B 样板由真实配套原理图经官方“导入变更”形成 PCB。提供原理图和整板 DRC、两次已布板改位、保护对象比较、可重建工程及前后截图。[四层低速数字控制转接板](bank/README.md)

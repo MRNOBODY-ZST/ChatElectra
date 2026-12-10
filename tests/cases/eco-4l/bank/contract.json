@@ -1,0 +1,21 @@
+{
+  "revision": 1,
+  "title": "Low-speed digital control harness breakout",
+  "unit": "mil",
+  "board": {"widthMil":3200,"heightMil":3900},
+  "groups": [
+    {"id":"UART","description":"Console serial data","channels":["UART_TX","UART_RX"]},
+    {"id":"BOOT","description":"Reset and boot-strap control","channels":["RESET_N","BOOT_SEL"]},
+    {"id":"PWM","description":"Two low-frequency PWM commands","channels":["PWM_A","PWM_B"]},
+    {"id":"ENC","description":"Hand-operated quadrature encoder","channels":["ENC_A","ENC_B"]},
+    {"id":"LED","description":"Indicator control outputs","channels":["LED_READY","LED_ERROR"]},
+    {"id":"KEY","description":"Operator switch inputs","channels":["KEY_START","KEY_STOP"]},
+    {"id":"SAFE","description":"Enable and fault monitor","channels":["DRV_EN","FAULT_N"]},
+    {"id":"LIMIT","description":"Limit-switch sense inputs","channels":["LIMIT_LO","LIMIT_HI"]},
+    {"id":"ADDR","description":"Static binary address straps","channels":["ADDR_0","ADDR_1"]},
+    {"id":"TRIG","description":"Bench trigger and status return","channels":["TRIG_OUT","ACK_IN"]}
+  ],
+  "referencePair":{"name":"BENCH_REF","positive":"REF_P","negative":"REF_N","layer":1,"widthMil":10},
+  "referencePlane":{"net":"GND","layer":15,"rect":[30,3870,3140,3840]},
+  "alternates":[{"name":"north-east","dx":40,"dy":110},{"name":"south-east","dx":40,"dy":-110}]
+}
