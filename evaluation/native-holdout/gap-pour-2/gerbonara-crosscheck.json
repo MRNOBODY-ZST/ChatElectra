@@ -1,0 +1,88 @@
+{
+  "method": "Gerbonara and GEOS numerical estimate for the projected unplotted capsule",
+  "gerbonara": "1.5.0",
+  "shapely": "2.1.2",
+  "geos": "3.13.1",
+  "boardId": "b1a12ccb16cd4299832d2f7785461795",
+  "designSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+  "ratlineId": "rate276e271",
+  "nativeSha256": "db25f891e716878aa6863c7677bcc3048f9a209b5e7bb1b596a395c66ea54ec6",
+  "gerberSha256": {
+    "bottom-full.gbl": "4fbf3790517db67776830a3a72ddcaa39a97ce5b5ea39b7048681f2545b65ba2",
+    "bottom-copperfilled.gbl": "5f96aa9424799221fba9b7f01656cb605cf87ea72b8c80b330ecbede43463873"
+  },
+  "identicalCopperBlocks": true,
+  "copperCommandBlockSha256": "85bc550915ca423a6e6c81cd288fd7fe6ce574af9c2d6258f72043558a004a8f",
+  "pourNets": [
+    "GND",
+    "VUSB"
+  ],
+  "targetNet": "KEY1",
+  "plottedDiameterMm": 0.127,
+  "anchorWitnesses": [
+    {
+      "id": "e276",
+      "fullPlotObjectIndex": 220,
+      "trackBlockObjectIndex": 11,
+      "orientedStartMm": [
+        1.651,
+        1.524
+      ],
+      "orientedEndMm": [
+        1.016,
+        2.159
+      ],
+      "gapTipMm": [
+        1.651,
+        1.524
+      ]
+    },
+    {
+      "id": "e271",
+      "fullPlotObjectIndex": 217,
+      "trackBlockObjectIndex": 8,
+      "orientedStartMm": [
+        3.54942,
+        1.54329
+      ],
+      "orientedEndMm": [
+        3.53013,
+        1.524
+      ],
+      "gapTipMm": [
+        3.53013,
+        1.524
+      ]
+    }
+  ],
+  "matchingExistingTrackStrokes": 0,
+  "objects": {
+    "Region": 4,
+    "Line": 68,
+    "Arc": 50
+  },
+  "estimates": [
+    {
+      "requestedArcToleranceMm": 0.0001,
+      "gapEstimateNm": 202514.43608377376,
+      "gapEstimateMil": 7.973009294636762,
+      "nearestFilteredObjectIndex": 44,
+      "nearestType": "Arc"
+    },
+    {
+      "requestedArcToleranceMm": 1e-05,
+      "gapEstimateNm": 202536.48171659163,
+      "gapEstimateMil": 7.973877232936679,
+      "nearestFilteredObjectIndex": 44,
+      "nearestType": "Arc"
+    },
+    {
+      "requestedArcToleranceMm": 1e-06,
+      "gapEstimateNm": 202538.70807056114,
+      "gapEstimateMil": 7.973964884667763,
+      "nearestFilteredObjectIndex": 44,
+      "nearestType": "Arc"
+    }
+  ],
+  "limitation": "Point estimates with chorded arcs and binary64 geometry; no certified interval or refilled-board result."
+}
