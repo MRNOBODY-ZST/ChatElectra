@@ -30,21 +30,30 @@ const validBox = b => b && [b.left,b.right,b.bottom,b.top].every(Number.isFinite
 const overlaps = (a,b) => a.left <= b.right && a.right >= b.left && a.bottom <= b.top && a.top >= b.bottom;
 const eps = 0.0001;
 
-function rulesForLayer(rules, layer) {
+function rulesForLayer(rules, layer, anchorWidth) {
   const widths = rules.track?.rows?.filter(row => row.layerId === layer);
   const tables = rules.spacing?.tables;
   // Multiple tables may have native per-layer activation/override semantics.
   // Only a single unambiguous nominal spacing matrix is supported here.
-  if (rules.track?.state !== 'resolved' || widths?.length !== 1 || rules.spacing?.state !== 'resolved' ||
+  if (widths?.length !== 1 || rules.spacing?.state !== 'resolved' ||
       tables?.length !== 1 || rules.assignments?.length !== 1 || rules.assignments[0].differences?.length) return;
-  const widthMil = widths[0].defaultMil;
+  const width = widths[0];
+  let widthMil = width.defaultMil;
+  if (anchorWidth !== undefined) {
+    // Bridging an existing trace takes its observed width, subject to known
+    // limits for this net/layer. Missing limits do not authorize any width.
+    if (!['partial','resolved'].includes(rules.track?.state) || !Number.isFinite(width.minMil) || width.minMil <= 0 || !Number.isFinite(width.maxMil) ||
+        width.maxMil < width.minMil || anchorWidth < width.minMil*(1-1e-12) || anchorWidth > width.maxMil*(1+1e-12)) return;
+    widthMil = anchorWidth;
+  } else if (rules.track?.state !== 'resolved') return;
   const lookup = name => tables[0].trackClearances.find(row => row.other === name)?.clearanceMil;
   const spacings = ['Track','SMD Pad','TH Pad','Via'].map(lookup);
   const edge = lookup('Board Outline');
   if (!Number.isFinite(widthMil) || widthMil <= 0 || ![...spacings,edge].every(n => Number.isFinite(n) && n >= 0)) return;
   // Across supported obstacle types use the most restrictive of the nominal gaps.
   return { widthMil, clearanceMil: Math.max(...spacings), edgeMil: edge,
-    sources: { width: rules.track.source, spacing: rules.spacing.source, table: tables[0].tableKey } };
+    sources: { width: rules.track.source, ...(anchorWidth === undefined ? {} : { widthRangeMil:[width.minMil,width.maxMil] }),
+      spacing: rules.spacing.source, table: tables[0].tableKey } };
 }
 
 async function regionItems(call, boardId, bbox) {
@@ -70,13 +79,16 @@ function samePoint(a, b) {
     Math.hypot(a.x - b.x, a.y - b.y) <= eps;
 }
 
-function compileGeometry(items, rat, outline, layer, roi, net, board) {
+function compileGeometry(items, rat, outline, layer, roi, net, board, gap) {
   const ignoredLayers = new Set([3,4,5,6,7,8,9,10]);
   const endpoints = [rat.startId,rat.endId];
   const obstacles = [], unsupportedIds = [];
   const boardLayers = board.copperLayers.map(l => l.id);
   for (const item of items) {
     if (outline.ids.has(item.id)) continue;
+    // Silkscreen labels can have a point bbox when their text is hidden.
+    // Keep region rules and holes subject to the checks below on every layer.
+    if (ignoredLayers.has(item.layer) && ['Attribute','String','Line','Arc','Polyline','Fill'].includes(item.type)) continue;
     if (!validBox(item.bbox)) return unsupported('unavailable-object-bounds', { objectId: item.id });
     if (!overlaps(item.bbox, roi)) continue;
     if (endpoints.includes(item.id)) continue;
@@ -97,6 +109,10 @@ function compileGeometry(items, rat, outline, layer, roi, net, board) {
     }
   }
   if (unsupportedIds.length) return unsupported('unmodeled-region-geometry', { objectIds: unsupportedIds.slice(0, 12) });
+  if (gap) {
+    if (!endpoints.every(id => items.some(item => item.id === id))) return unsupported('missing-trace-gap-anchors');
+    return { obstacles: obstacles.sort((a,b) => a.id.localeCompare(b.id)) };
+  }
   for (const [i, id] of endpoints.entries()) {
     const pad = items.find(item => item.id === id);
     if (!pad || !['Pad','ComponentPad'].includes(pad.type) || pad.net !== net || pad.layer !== layer ||
@@ -106,6 +122,35 @@ function compileGeometry(items, rat, outline, layer, roi, net, board) {
     }
   }
   return { obstacles: obstacles.sort((a,b) => a.id.localeCompare(b.id)) };
+}
+
+const span = (a,b,margin) => ({
+  left:Math.min(a.x,b.x)-margin, right:Math.max(a.x,b.x)+margin,
+  bottom:Math.min(a.y,b.y)-margin, top:Math.max(a.y,b.y)+margin,
+});
+
+async function readGapWidth(call, boardId, net, layer, rat) {
+  const {start,end}=rat;
+  if (![start?.x,start?.y,end?.x,end?.y].every(Number.isFinite) || samePoint(start,end)) return;
+  const items=await regionItems(call, boardId, span(start,end,eps));
+  if (!items) return;
+  const widths = [];
+  for (const [id,p,q] of [[rat.startId,start,end],[rat.endId,end,start]]) {
+    const line = items.find(item=>item.id===id);
+    if (line?.type !== 'Line' || line.net !== net || line.layer !== layer || line.detail?.kind !== 'line') return;
+    const d=line.detail;
+    if (!Number.isFinite(d.widthMil) || d.widthMil <= 0 ||
+        ![d.start?.x,d.start?.y,d.end?.x,d.end?.y].every(Number.isFinite)) return;
+    // Both terminals must be at genuine ends. The direct bridge must leave
+    // each existing segment without backtracking over its copper.
+    const atStart=samePoint(p,d.start), atEnd=samePoint(p,d.end);
+    if (atStart === atEnd) return;
+    const other=atStart ? d.end : d.start;
+    if ((other.x-p.x)*(q.x-p.x)+(other.y-p.y)*(q.y-p.y) > 0) return;
+    widths.push(d.widthMil);
+  }
+  if (Math.abs(widths[0]-widths[1]) > Number.EPSILON*16*Math.max(...widths)) return;
+  return widths[0];
 }
 
 function checkedInput({ session, boardId, net, layer, bounds, gridMil = 10, maxStates = 20000 }) {
@@ -138,7 +183,19 @@ export async function loadRoutingProblem(options) {
   const rules = await call('inspectNetRules', { boardId, net });
   if (rules.boardId !== boardId || rules.net !== net || rules.unit !== 'mil') throw Error('[INVALID_RULES] 宿主规则身份或单位不匹配。');
   if (rules.differentialPairs?.state !== 'resolved' || rules.differentialPairs.items.length) return unsupported('differential-pair-or-unknown-membership');
-  const settings = rulesForLayer(rules, layer);
+  const target = await call('inspectNet', { boardId, net, limit: 100 });
+  if (target.boardId !== boardId || target.net !== net || target.ratlineCalculation !== 'active') return unsupported('no-current-connectivity');
+  const networkItems = target.geometry?.items;
+  if (target.geometry?.hasMore !== false || !Array.isArray(networkItems) || target.ratlines?.hasMore !== false ||
+      target.ratlines.items.length !== 1) return unsupported('requires-one-unrouted-two-pad-net');
+  const targetRat = target.ratlines.items[0];
+  const gap = targetRat.startId !== targetRat.endId && [targetRat.startId,targetRat.endId].every(
+    id=>networkItems.some(p=>p.primitiveId === id && p.type === 'Line' && p.layerId === layer && p.net === net));
+  if (!gap && (networkItems.length !== 2 || !networkItems.every(p => ['Pad','ComponentPad'].includes(p.type)) ||
+      Object.values(target.traces).some(n => n !== 0))) return unsupported('requires-one-unrouted-two-pad-net');
+  const anchorWidth = gap ? await readGapWidth(call, boardId, net, layer, targetRat) : undefined;
+  if (gap && anchorWidth === undefined) return unsupported('unsupported-trace-gap-anchors');
+  const settings = rulesForLayer(rules, layer, anchorWidth);
   if (!settings) return unsupported('ambiguous-width-or-spacing');
   const { widthMil, edgeMil } = settings;
   let { clearanceMil } = settings;
@@ -146,13 +203,6 @@ export async function loadRoutingProblem(options) {
   const area = { left: Math.max(bounds.left, outline.left + inset), right: Math.min(bounds.right, outline.right - inset),
     bottom: Math.max(bounds.bottom, outline.bottom + inset), top: Math.min(bounds.top, outline.top - inset) };
   if (!validBox(area)) return unsupported('window-outside-usable-board');
-  const target = await call('inspectNet', { boardId, net, limit: 100 });
-  if (target.boardId !== boardId || target.net !== net || target.ratlineCalculation !== 'active') return unsupported('no-current-connectivity');
-  const pads = target.geometry?.items;
-  if (target.geometry?.hasMore !== false || pads?.length !== 2 || !pads.every(p => ['Pad','ComponentPad'].includes(p.type)) ||
-      target.ratlines?.hasMore !== false || target.ratlines.items.length !== 1 || Object.values(target.traces).some(n => n !== 0)) {
-    return unsupported('requires-one-unrouted-two-pad-net');
-  }
   // A foreign net can specify a larger clearance even when its copper is just
   // outside the window. Enumerate the board's net names before sizing the ROI.
   const netNames = new Set(board.nets);
@@ -181,8 +231,12 @@ export async function loadRoutingProblem(options) {
   const diagnosis = await call('diagnoseConnection', { boardId, net, layer, widthMil, clearanceMil, limit: 50 });
   let rat = diagnosis.ratline;
   if (diagnosis.status !== 'analyzed' || rat?.net !== net || rat.startId === rat.endId ||
-      ![rat.startId,rat.endId].every(id => pads.some(p => p.primitiveId === id)) ||
+      ![rat.startId,rat.endId].every(id => networkItems.some(p => p.primitiveId === id)) ||
       rat.primitiveId !== target.ratlines.items[0].primitiveId) return unsupported('inconsistent-ratline');
+  if (gap && !((rat.startId===targetRat.startId && rat.endId===targetRat.endId && samePoint(rat.start,targetRat.start) && samePoint(rat.end,targetRat.end)) ||
+    (rat.startId===targetRat.endId && rat.endId===targetRat.startId && samePoint(rat.start,targetRat.end) && samePoint(rat.end,targetRat.start)))) {
+    return unsupported('inconsistent-ratline');
+  }
   // The native ratsnest has no directional semantics. Make a reversed read
   // produce the same search, path and approval digest.
   if (rat.start.x > rat.end.x || (rat.start.x === rat.end.x && rat.start.y > rat.end.y)) {
@@ -192,17 +246,20 @@ export async function loadRoutingProblem(options) {
     return { status:'blocked', reason:'endpoint-outside-board-contour' };
   }
   const halo = clearanceMil + widthMil / 2;
-  const roi = { left: area.left - halo, right: area.right + halo, top: area.top + halo, bottom: area.bottom - halo };
+  const roi = gap ? span(rat.start,rat.end,halo) :
+    { left: area.left - halo, right: area.right + halo, top: area.top + halo, bottom: area.bottom - halo };
   const items = await regionItems(call, boardId, roi);
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
-  const geometry = compileGeometry(items, rat, outline, layer, roi, net, board);
+  const geometry = compileGeometry(items, rat, outline, layer, roi, net, board,gap);
   if (geometry.status) return geometry;
   const boundary = edgeObstacles(outline,edgeMil,clearanceMil);
   const trace = { start: rat.start, end: rat.end, bounds: area, widthMil, clearanceMil,
-    obstacles: [...geometry.obstacles,...boundary], gridMil, maxStates };
+    obstacles: [...geometry.obstacles,...boundary], directOnly:gap, gridMil, maxStates };
   const metadata = { boardId, net, layer, bounds: input.bounds, usableBounds: area, widthMil, clearanceMil, gridMil, maxStates,
     sourceRevision: state.revision, ruleSources: { ...settings.sources, foreignSpacing }, endpointIds: [rat.startId,rat.endId],
-    obstacleCount: geometry.obstacles.length, boardOutline:{ kind:outline.kind, records:outline.ids.size,
+    obstacleCount: geometry.obstacles.length, connectionMode:gap ? 'trace-end-gap' : 'two-pads',
+    widthSelection:gap ? 'matching-existing-traces-within-layer-limits' : 'layer-default',
+    boardOutline:{ kind:outline.kind, records:outline.ids.size,
       edgeClearanceMil:edgeMil, edgeBoxes:boundary.length }, directProbe: { verdict: diagnosis.probe.verdict,
       conflictIds: diagnosis.probe.conflicts.map(c => c.id), hasMore: diagnosis.probe.hasMore } };
   return { input, trace, metadata };

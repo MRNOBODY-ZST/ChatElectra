@@ -121,3 +121,46 @@ describe('Harness ordinary two-pad workflow', () => {
     expect(await planSelectedNet(f.input)).toMatchObject({ baselineId:preview.baselineId, points:preview.points });
   });
 });
+
+function gapFixture() {
+  const f=fixture();
+  f.items.pop();
+  const [{detail:{center:start}},{detail:{center:end}}]=f.items;
+  f.items.splice(0,2,...[start,end].map((p,i)=>({
+    id:i?'b':'a',net:f.input.net,layer:1,type:'Line',bbox:{left:p.x-12,right:p.x+12,bottom:p.y-12,top:p.y+12},
+    detail:{kind:'line',widthMil:8,start:p,end:{x:p.x+(i?10:-10),y:p.y-10}}
+  })));
+  const target=f.call.inspectNet();
+  target.geometry.items=f.items.map(p=>({type:p.type,primitiveId:p.id,net:p.net,layerId:p.layer}));
+  target.traces.lines=2;
+  f.call.inspectNet.mockReturnValue(target);
+  Object.assign(f.rules.track.rows[0],{minMil:6,maxMil:20});
+  return f;
+}
+
+describe('one observed gap between existing traces', () => {
+  it('uses matching native endpoint widths within the layer rules and only emits the direct link', async()=>{
+    const f=gapFixture();
+    const plan=await planSelectedNet(f.input);
+    expect(plan).toMatchObject({status:'planned',connectionMode:'trace-end-gap',widthMil:8,widthSelection:'matching-existing-traces-within-layer-limits',
+      points:[{x:100,y:200},{x:400,y:200}],reason:'direct-trace-gap'});
+    expect(f.call.inspectRegion.mock.calls.at(-1)[0].bbox).toEqual({left:90,right:410,bottom:190,top:210});
+    expect(f.write).not.toHaveBeenCalled();
+  });
+  it.each([
+    ['mismatched widths',f=>{f.items[0].detail.widthMil=7;},'unsupported-trace-gap-anchors'],
+    ['backtracking into existing copper',f=>{f.items[0].detail.end.x=140;},'unsupported-trace-gap-anchors'],
+    ['terminal on segment interior',f=>{f.items[0].detail.start.x=80;},'unsupported-trace-gap-anchors'],
+    ['unknown layer minimum',f=>{f.rules.track.rows[0].minMil=null;},'ambiguous-width-or-spacing'],
+    ['width exceeds maximum',f=>{f.rules.track.rows[0].maxMil=7;},'ambiguous-width-or-spacing'],
+    ['unmodeled pour',f=>{f.items.push({id:'pour',layer:1,type:'Pour',bbox:f.input.bounds});},'unmodeled-region-geometry'],
+  ])('rejects %s',async(_name,change,reason)=>{
+    const f=gapFixture();change(f);
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'unsupported',reason});
+  });
+  it('does not search for a detour through unscanned space when the gap is obstructed',async()=>{
+    const f=gapFixture();
+    f.items.push({id:'foreign',layer:1,type:'Line',net:'OTHER',bbox:{left:240,right:260,bottom:195,top:205}});
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'blocked',reason:'trace-gap-obstructed',blockerIds:['foreign']});
+  });
+});

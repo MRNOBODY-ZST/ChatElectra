@@ -168,6 +168,15 @@ export function planTrace(input) {
     }
     return true;
   }
+  // A local repair authorizes one straight connection between two existing
+  // trace ends. Its object scan covers that corridor only. Never launch A*
+  // or emit an alternate detour using that narrower scan.
+  if (input.directOnly) {
+    const dx=Math.abs(start.x-end.x), dy=Math.abs(start.y-end.y);
+    if (dx !== 0 && dy !== 0 && dx !== dy) return result('unsupported','trace-gap-not-octilinear');
+    if (!clear(start,end)) return result('blocked','trace-gap-obstructed');
+    return {...result('planned','direct-trace-gap'),points:[{...start},{...end}],lengthMil:Math.hypot(dx,dy),bendCount:0};
+  }
   // The combination of distance and bend penalty uses the incoming direction
   // in the state key. The octile-only heuristic is a lower bound on this cost.
   const bendPenalty = gridMil * 0.5;
