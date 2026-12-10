@@ -120,6 +120,36 @@
     "expected": null
   },
   {
+    "query": "晶振到时钟引脚的间隔要多远？",
+    "scope": "esp32s3-crystal",
+    "expected": "esp32s3.crystal-gap"
+  },
+  {
+    "query": "时钟走线有没有过孔，负载电容要放在哪里？",
+    "scope": "esp32s3-crystal",
+    "expected": "esp32s3.crystal-copper"
+  },
+  {
+    "query": "顶层地铜本来就很少，晶振周边还要不要挖空？",
+    "scope": "esp32s3-crystal",
+    "expected": "esp32s3.crystal-keepout"
+  },
+  {
+    "query": "U0TXD 串联终端电阻应当靠哪一边？",
+    "scope": "esp32s3-uart",
+    "expected": "esp32s3.uart-resistor"
+  },
+  {
+    "query": "晶振到时钟引脚的距离是多少？",
+    "scope": "esp32c6-crystal",
+    "expected": null
+  },
+  {
+    "query": "CP2102N UART0 串阻靠发射端还是接收端？",
+    "scope": "cp2102n-uart",
+    "expected": null
+  },
+  {
     "query": "CP2102N 的 USB 差分线宽配多少？",
     "scope": "cp2102n-usb",
     "expected": null

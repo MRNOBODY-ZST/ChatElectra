@@ -539,5 +539,93 @@
     "evidence": [
       "blocked.baseline"
     ]
+  },
+  {
+    "id": "esp32s3.crystal-gap",
+    "scope": "esp32s3-crystal",
+    "title": "ESP32-S3 外置晶振到时钟引脚的间隔",
+    "summary": "乐鑫在晶振章节建议晶振与芯片时钟引脚至少相距 2.0 mm，并确保晶振、芯片和射频部分下方有完整地平面。原文没有指定从封装中心还是本体边缘起量，验收时须说明测量基准。",
+    "requires": "先核实为 ESP32-S3 芯片外置主晶振及对应时钟引脚。模组内部晶振、外部有源时钟和独立 RTC 电路需查对应资料。",
+    "keywords": [
+      "晶体",
+      "振荡器",
+      "主晶振",
+      "间隔",
+      "距离",
+      "间距",
+      "2mm",
+      "XTAL",
+      "clock pin",
+      "clearance"
+    ],
+    "evidence": [
+      "s3-xtal-distance-param",
+      "s3-xtal-plane-gap"
+    ]
+  },
+  {
+    "id": "esp32s3.crystal-copper",
+    "scope": "esp32s3-crystal",
+    "title": "晶振输入输出线、负载电容和下方走线",
+    "summary": "检查两根时钟输入输出线是否有过孔。串联器件靠近芯片，外部匹配电容分列晶振两侧，优先靠近时钟走线末端，电容地焊盘靠近晶振地焊盘。晶振下方避免高频数字走线。",
+    "requires": "已识别 ESP32-S3 外置主晶振、XTAL 时钟网及电容地焊盘，且可取得各层走线与过孔。元件值需按晶体参数另算。",
+    "keywords": [
+      "过孔",
+      "换层",
+      "时钟线",
+      "负载电容",
+      "跨层",
+      "下方走线",
+      "matching capacitor",
+      "XTAL_P",
+      "XTAL_N"
+    ],
+    "evidence": [
+      "s3-xtal-vias-components"
+    ]
+  },
+  {
+    "id": "esp32s3.crystal-keepout",
+    "scope": "esp32s3-crystal",
+    "title": "晶振周边顶层地铜隔离的适用条件",
+    "summary": "指南按顶层地铜是否充足给出两个分支。地铜充足时建议在晶振周围留隔离区，地铜不足时保留地铜。需要从实板检查顶层铺铜及接地状况，参考段落没有规定地铜面积阈值。",
+    "requires": "确认芯片为 ESP32-S3，取得顶层实际铺铜图和接地情况；仅有未铺铜的板框或网络名时保留待审。",
+    "keywords": [
+      "晶振周边",
+      "禁布区",
+      "隔离",
+      "挖空",
+      "铺铜",
+      "顶层",
+      "地铜",
+      "keepout",
+      "keep-out",
+      "ground isolation"
+    ],
+    "evidence": [
+      "s3-xtal-keepout-condition"
+    ]
+  },
+  {
+    "id": "esp32s3.uart-resistor",
+    "scope": "esp32s3-uart",
+    "title": "UART0 发送串阻位置及顶层回路",
+    "summary": "U0TXD 串阻放在芯片一侧并远离晶振。U0TXD 与 U0RXD 的顶层走线尽量短，UART 线周围以地铜和缝合地孔包围。指南此处给出位置和走线建议，未给串阻阻值。",
+    "requires": "确认网对应 ESP32-S3 的 U0TXD/U0RXD 和发送端串阻。USB 差分对、第三方 USB 桥的输出及 RS-485 总线需查各自资料。",
+    "keywords": [
+      "串口",
+      "串联电阻",
+      "串阻靠哪一端",
+      "TX",
+      "RX",
+      "U0TXD",
+      "U0RXD",
+      "UART0",
+      "stitching",
+      "transmit"
+    ],
+    "evidence": [
+      "s3-uart-routing"
+    ]
   }
 ]

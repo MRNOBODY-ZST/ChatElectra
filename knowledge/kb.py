@@ -16,6 +16,8 @@ import unicodedata
 DATA_DIR = Path(__file__).resolve().parent
 FORMAT = "chatelectra-kb-2"
 SCOPES = {
+    "esp32s3-crystal": "ESP32-S3 芯片外置主晶振的放置、铺铜和时钟走线。",
+    "esp32s3-uart": "ESP32-S3 芯片侧 UART0 发送串阻、接收线及附近地铜。",
     "mcu-2l": "25 器件 ATmega328P-AU 两层测试采集板的冻结输入与实机结果。",
     "eco-4l": "四器件四层接口 ECO 夹具；核对已保存副本的铜与原理图关联。",
     "blocked-channel": "双层闭合铜环与垂直过孔的隔断反证、源工程恢复。",

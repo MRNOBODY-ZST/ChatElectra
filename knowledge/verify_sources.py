@@ -4,7 +4,7 @@ import hashlib
 import json
 import subprocess
 import sys
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from kb import DATA_DIR, read_catalog, materialize
 
@@ -39,7 +39,8 @@ def inspect(fetch=False, worktree=False):
                 result["worktreeChanged"] = not path.exists() or digest(normalized(path.read_bytes())) != source["sha256"]
         elif fetch:
             result["target"] = "pinned-upstream"
-            with urlopen(source["upstream"], timeout=15) as response:
+            request = Request(source["upstream"], headers={"Accept": "application/vnd.github.raw+json"})
+            with urlopen(request, timeout=15) as response:
                 data = response.read()
         else:
             results.append({**result, "status": "remote_not_checked"})

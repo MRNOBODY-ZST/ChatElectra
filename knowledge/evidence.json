@@ -100,16 +100,16 @@
       "path": "extension/scripts/routing-benchmark.mjs"
     },
     "espressif": {
-      "title": "ESP Hardware Design Guidelines, PCB Layout Design / USB",
+      "title": "ESP Hardware Design Guidelines, PCB Layout Design",
       "publisher": "Espressif Systems",
       "revision": "170d5a258999e94495d0f8eb1a2e41196adc8d5c",
       "url": "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst",
       "sha256": "97b0972dac243e2e691b4b7ca70ea910bbccbc14404ac3772985f45f82653be9",
       "retrieved": "2026-12-10",
-      "upstream": "https://raw.githubusercontent.com/espressif/esp-hardware-design-guidelines/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst",
+      "upstream": "https://api.github.com/repos/espressif/esp-hardware-design-guidelines/contents/docs/en/pcb-layout-design.rst?ref=170d5a258999e94495d0f8eb1a2e41196adc8d5c",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "英文引文保持原文。适用范围收窄至 ESP32-S3 原生 USB，并增加中文摘要及本地核查前提。"
+      "changes": "保留英文原文与版本，中文摘要解释 ESP32-S3 的 USB、外置晶振及 UART 适用条件与板上审查所需字段。"
     },
     "case-mcu-2l": {
       "title": "mcu-2l 冻结案例记录",
@@ -403,6 +403,46 @@
         21
       ],
       "excerpt": "两层共 8 根锁线，0 段新增目标铜，目标网保留 1 根飞线，初始的未连接 DRC 项逐条匹配。报告包含两次读回的设计摘要、两个焊盘 ID 和每层四个隔断对象 ID。[实机验收记录](../../../docs/evidence/blocked-channel.json)"
+    },
+    "s3-xtal-distance-param": {
+      "source": "espressif",
+      "lines": [
+        85,
+        85
+      ],
+      "excerpt": "{IDF_TARGET_CRYSTAL_GAP:default=\"to be defined\", esp32=\"2.7\", esp32s2=\"2.0\", esp32s3=\"2.0\", esp32c3=\"2.0\", esp32c6=\"2.4\", esp32h2=\"1.8\", esp32c2=\"2.0\", esp32s2=\"2.0\", esp32c5=\"2.4\", esp32c61=\"2.4\", esp32s31=\"1.7\"}"
+    },
+    "s3-xtal-plane-gap": {
+      "source": "espressif",
+      "lines": [
+        129,
+        130
+      ],
+      "excerpt": "- Ensure a complete GND plane for the RF, crystal, and chip.\n- The crystal should be placed far from the clock pin to avoid interference on the chip. The gap should be at least {IDF_TARGET_CRYSTAL_GAP} mm. It is good practice to add high-density ground vias stitching around the clock trace for better isolation."
+    },
+    "s3-xtal-vias-components": {
+      "source": "espressif",
+      "lines": [
+        131,
+        134
+      ],
+      "excerpt": "- There should be no vias for the clock input and output traces.\n- Components in series to the crystal trace should be placed close to the chip side.\n- The external matching capacitors should be placed on the two sides of the crystal, preferably at the end of the clock trace, but not connected directly to the series components. This is to make sure the ground pad of the capacitor is close to that of the crystal.\n- Do not route high-frequency digital signal traces under the crystal. It is best not to route any signal trace under the crystal. The vias on the power traces on both sides of the crystal clock trace should be placed as far away from the clock trace as possible, and the two sides of the clock trace should be surrounded by ground copper."
+    },
+    "s3-xtal-keepout-condition": {
+      "source": "espressif",
+      "lines": [
+        123,
+        125
+      ],
+      "excerpt": ".. only:: esp32s3 or esp32h2 or esp32c5 or esp32c61 or esp32c6 or esp32s31\n\n    If there is sufficient ground on the top layer, it is recommended to maintain a keep-out area around the crystal for ground isolation. This helps to reduce the value of parasitic capacitance and suppress temperature conduction, which can otherwise affect the frequency offset. If there is no sufficient ground, do not maintain any keep-out area."
+    },
+    "s3-uart-routing": {
+      "source": "espressif",
+      "lines": [
+        326,
+        330
+      ],
+      "excerpt": "The UART layout should meet the following guidelines:\n\n- The series resistor on the U0TXD trace needs to be placed close to the chip side and away from the crystal.\n- The U0TXD and U0RXD traces on the top layer should be as short as possible.\n- The UART trace should be surrounded by ground copper and ground vias stitching."
     }
   }
 }
