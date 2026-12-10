@@ -181,7 +181,15 @@ async function attempt() {
     const bridge = await activateBridge(invoke,native);
     await call('inspectBoard',{boardId:id,limit:1});
     const {stage} = await import('./bmp280-fill-control.mjs');
-    return {status:'diagnostic',bridge,read:await stage(native,id,await observe(id))};
+    const observed=await observe(id), read=await stage(native,id,observed);
+    if (config.captureLineId) {
+      const {captureCopper}=await import('./bmp280-export-copper.mjs');
+      const capture=await captureCopper({native,id,lineId:config.captureLineId,records:observed.records,read});
+      if(sha([...(await observe(id)).records].sort())!==read.normalizedRecordSha256)
+        throw Error('saved source changed while exporting copper evidence');
+      return {status:'diagnostic',bridge,read,capture};
+    }
+    return {status:'diagnostic',bridge,read};
   }
   // Board-only EAGLE/KiCad import creates a PCB with no Board/schematic parent.
   // Attach it to an empty schematic only in this disposable local project,

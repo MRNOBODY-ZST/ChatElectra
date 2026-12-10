@@ -1,10 +1,13 @@
 """Compare original-rebuild and masked-ratline-repair-rebuild on independent native project copies."""
 import argparse
+import base64
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import subprocess
 import tempfile
+from zipfile import ZipFile
 
 from holdout import ROOT, MANIFEST, digest, get_board, inspect_eagle
 from import_live import hidden, import_project
@@ -36,7 +39,32 @@ def launch(work, project, config):
         return result
 
 
-def experiment(work, board, cache, report):
+def save_capture(directory, capture, report):
+    plots = capture.pop("plots")
+    metadata = {}
+    for plot in plots:
+        archive = base64.b64decode(plot["archiveBase64"], validate=True)
+        with ZipFile(BytesIO(archive)) as zipped:
+            gbl = [i for i in zipped.infolist() if i.filename.lower().endswith(".gbl")]
+            if len(gbl) != 1:
+                raise ValueError("Expected one bottom copper Gerber in the exported archive")
+            data = zipped.read(gbl[0])
+            entry = gbl[0].filename
+        name = plot["name"] + ".gbl"
+        with (directory / name).open("xb") as out:
+            out.write(data)
+        metadata[name] = {"options":plot["options"], "archiveMember":entry, "archiveSha256":digest(archive),
+                          "bytes":len(data), "sha256":digest(data)}
+    if set(metadata) != {"bottom-full.gbl", "bottom-copperfilled.gbl"}:
+        raise ValueError("Both bottom-layer exports are required")
+    capture.update(board=report["board"], maskedSha256=report["maskedSha256"], runnerRevision=report["runnerRevision"],
+                   bridge=report["arms"]["masked"]["control"]["bridge"], unit="mil", gerber=metadata)
+    with (directory / "native.json").open("x", encoding="utf8", newline="\n") as out:
+        json.dump(capture, out, ensure_ascii=False, separators=(",", ":"))
+        out.write("\n")
+
+
+def experiment(work, board, cache, report, capture_dir=None):
     source = get_board(board, cache, False)
     masked = inspect_eagle(source, board["targetNet"])[2].encode()
     preflight = json.loads((ROOT / "holdout-native-import.json").read_text(encoding="utf8"))
@@ -51,7 +79,8 @@ def experiment(work, board, cache, report):
                                                "--export", str(work / "seed")], encoding="utf8"))
     projects = {}
     with hidden(Path(seed["projectPath"])) as converter:
-        for arm, payload in [("original", source), ("masked", masked)]:
+        inputs = [("masked", masked)] if capture_dir else [("original", source), ("masked", masked)]
+        for arm, payload in inputs:
             projects[arm] = import_project(work, converter, work / arm, payload, ".brd")
     for arm, project in projects.items():
         row = report["arms"][arm] = {"phase": "copy-closed-project"}
@@ -61,11 +90,18 @@ def experiment(work, board, cache, report):
             row["phase"] = "run-on-isolated-copy"
             first = row["control"] = launch(work, clone, {**settings, "controlArm": arm})
             row["phase"] = "reopen-project-in-new-hidden-session"
-            fresh = row["fresh"] = launch(work, clone, {**settings, "controlReopen": first["sourceBoardId"]})["read"]
+            options = {"captureLineId":first["created"]["id"]} if capture_dir else {}
+            result = launch(work, clone, {**settings, "controlReopen": first["sourceBoardId"], **options})
+            fresh = row["fresh"] = result["read"]
             previous = first["observed"]["reopened"]
             row.update(compare_fresh(previous, fresh))
             if not row["freshReadVerified"]:
                 raise ValueError("Fresh project readback differs from the required saved-document fields")
+            if capture_dir:
+                row["phase"] = "preserve-native-copper-and-gerber"
+                if result["capture"]["normalizedRecordSha256"] != fresh["normalizedRecordSha256"]:
+                    raise ValueError("Copper capture does not identify the reopened PCB records")
+                save_capture(capture_dir, result["capture"], report)
             row["phase"] = "completed"
         except (RuntimeError, ValueError, subprocess.SubprocessError) as exc:
             row.update(failedAt=row["phase"], phase="failed", error=str(exc))
@@ -80,16 +116,20 @@ def experiment(work, board, cache, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--capture-only-directory", type=Path,
+                        help="Only run the masked control. Export its fresh copper paths and bottom Gerbers to this new directory.")
     parser.add_argument("--cache-dir", type=Path, default=Path(os.environ.get("LOCALAPPDATA", Path.home()/".cache"))/"ChatElectra"/"holdout-v1")
     args = parser.parse_args()
     if args.report.exists():
         raise FileExistsError(args.report)
+    if args.capture_only_directory:
+        args.capture_only_directory.mkdir(parents=True, exist_ok=False)
     report = {"board": "bmp280", "scope": "isolated research controls outside frozen scoring",
               "runnerRevision": subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(), "arms": {}}
     board = next(b for b in MANIFEST["boards"] if b["id"] == report["board"])
     try:
         with tempfile.TemporaryDirectory(prefix="ce-holdout-native-") as temp:
-            experiment(Path(temp), board, args.cache_dir, report)
+            experiment(Path(temp), board, args.cache_dir, report, args.capture_only_directory)
     except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
         report["error"] = str(exc)
     with args.report.open("x", encoding="utf8", newline="\n") as output:
