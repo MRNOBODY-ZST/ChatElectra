@@ -15,6 +15,10 @@
 
 最大端点取整误差为 0.1 nm，光绘线宽与原生线宽一致。`lowerNm`、`upperNm` 是按这次光绘取整后的圆头候选到现状铺铜的净距。每个网的单独最近距离、重新铺铜后的铜形及整板布线验收，需要相应的独立证据。[原生数据](captures/f603685c2f7d4d979981b7043485e28d/native.json) · [完整底层](captures/f603685c2f7d4d979981b7043485e28d/bottom-full.gbl) · [仅铺铜图](captures/f603685c2f7d4d979981b7043485e28d/bottom-copperfilled.gbl)
 
+Gerbonara 1.5.0 与 Shapely 2.1.2 / GEOS 3.13.1 在上述文件中独立定位两条锚线。请求的弦化误差从 100 nm 收紧为 10 和 1 nm 时，最近对象始终是第 44 号圆弧，点估值分别为 202514.436、202536.482 和 202538.708 nm。最粗的一次落在区间外，后两次均位于认证区间内。[独立算法与依赖](../../crosscheck_gap_plot.py) · [数值回执](gerbonara-crosscheck.json)
+
+在另一次独立工程采集中，工作台同时返回精确 mil 候选的保守净距 **202518–202540 nm**。两端取整引起的最大位移向上取整为 1 nm，半径误差为 0 nm。源 PCB 的 KEY1、GND、VUSB 各自读取 `Safe Spacing` 和 `Copper Safe Spacing`，两组规则均在第 1 表的第 7 行第 0 列给出约 0.1999996 mm。保守下界高出相同标称门限约 **2518.4 nm**。现场及离线均返回 `meets-nominal-matrix`，局部规则和制造验收另行核对。源板重开仍有完整 659 项原记录、1 条飞线、14 项 DRC。[一体化工作台实机回执](../gap-pour-3/report.json) · [独立工程的原生数据与六组规则](../gap-pour-3/captures/2898928321aa49c4872df9766ebdf63b/native.json)
+
 ```powershell
 python evaluation/preview_gap_pour.py evaluation/native-holdout/gap-pour-2/captures/f603685c2f7d4d979981b7043485e28d `
   --board-id b1a12ccb16cd4299832d2f7785461795 `

@@ -1,0 +1,379 @@
+{
+  "status": "bounded",
+  "runnerRevision": "7f4e7c5a10bb00aaea7e2ee9ac73fcbe81ac9233",
+  "maskedSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+  "phase": "completed",
+  "sourceConvertedSha256": "2734ef689e8ed8631b78e4d55c7fd3675c90b3dd9db1a3b3fa069d3e14312ea2",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "sourcePcb": "b1a12ccb16cd4299832d2f7785461795",
+  "sourceDesignSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+  "sourceRat": {
+    "primitiveId": "rate276e271",
+    "net": "KEY1",
+    "startId": "e276",
+    "endId": "e271",
+    "start": {
+      "x": 65,
+      "y": 60
+    },
+    "end": {
+      "x": 138.9815,
+      "y": 60
+    },
+    "length": 73.98150000000001,
+    "locked": false
+  },
+  "sourcePcbRecordCount": 659,
+  "sourceDrc": 14,
+  "liveMcp": {
+    "serverInfo": {
+      "name": "chatelectra-workbench",
+      "version": "1.3.0"
+    },
+    "tool": "preview_gap_pour_clearance",
+    "protocol": "2025-06-18",
+    "arguments": {
+      "session": "df6113cd-9d40-4f7e-9cf9-fcacd3ba570a",
+      "boardId": "b1a12ccb16cd4299832d2f7785461795",
+      "designSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+      "net": "KEY1",
+      "startId": "e276",
+      "endId": "e271",
+      "pourNet": "GND",
+      "additionalPourNets": [
+        "VUSB"
+      ]
+    }
+  },
+  "live": {
+    "status": "bounded",
+    "kind": "unrouted-bottom-gap/v1",
+    "boardId": "b1a12ccb16cd4299832d2f7785461795",
+    "sessionId": "df6113cd-9d40-4f7e-9cf9-fcacd3ba570a",
+    "projectId": "a10922921156f38d16557690aa0862c77f84c7b499bcf1c126d4af1acd2bc7fb",
+    "designSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+    "fillInventorySha256": "5e1854c1a04edaafc73c46cca87bbd99a0b8816293762a896253a70ae35df0c8",
+    "net": "KEY1",
+    "layer": 2,
+    "ratlineId": "rate276e271",
+    "tabId": "b1a12ccb16cd4299832d2f7785461795@a10922921156f38d16557690aa0862c77f84c7b499bcf1c126d4af1acd2bc7fb",
+    "startId": "e276",
+    "endId": "e271",
+    "pourNets": [
+      "GND",
+      "VUSB"
+    ],
+    "pourFrames": [
+      {
+        "parent": "e29",
+        "pouredId": "e29",
+        "fillCount": 12,
+        "net": "GND"
+      },
+      {
+        "parent": "e58",
+        "pouredId": "e58",
+        "fillCount": 8,
+        "net": "GND"
+      },
+      {
+        "parent": "e814",
+        "pouredId": "e814",
+        "fillCount": 6,
+        "net": "VUSB"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "e276",
+        "line": 538,
+        "startNm": [
+          1651000,
+          1524000
+        ],
+        "endNm": [
+          1016000,
+          2159000
+        ],
+        "diameterNm": 127000
+      },
+      {
+        "id": "e271",
+        "line": 533,
+        "startNm": [
+          3549420,
+          1543290
+        ],
+        "endNm": [
+          3530130,
+          1524000
+        ],
+        "diameterNm": 127000
+      }
+    ],
+    "gap": {
+      "net": "KEY1",
+      "layer": 2,
+      "startId": "e276",
+      "endId": "e271",
+      "start": [
+        65,
+        60
+      ],
+      "end": [
+        138.9815,
+        60
+      ],
+      "widthMil": 5,
+      "anchors": [
+        {
+          "id": "e276",
+          "net": "KEY1",
+          "layer": 2,
+          "a": [
+            65,
+            60
+          ],
+          "b": [
+            40,
+            85
+          ],
+          "widthMil": 5
+        },
+        {
+          "id": "e271",
+          "net": "KEY1",
+          "layer": 2,
+          "a": [
+            139.7408,
+            60.7593
+          ],
+          "b": [
+            138.9815,
+            60
+          ],
+          "widthMil": 5
+        }
+      ]
+    },
+    "projectedCandidate": {
+      "startNm": [
+        1651000,
+        1524000
+      ],
+      "endNm": [
+        3530130,
+        1524000
+      ],
+      "diameterNm": 127000
+    },
+    "coordinateGridNm": 10,
+    "endpointAbsErrorPerAxisNm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "diameterAbsErrorNm": 0.0,
+    "registrationTolerancePerCoordinateAndDiameterNm": 5,
+    "identicalPlottedStraightStrokeCount": 0,
+    "nativeSha256": "4bf490e0386b3d1a5736707043fbfe6e8fbd4fe3f006ee59a2683529c00a6a85",
+    "gerberSha256": {
+      "bottom-full.gbl": "001e396c31dd7f5592ebe9a3c7e480ac39a522963d406ed979a5e875294a101b",
+      "bottom-copperfilled.gbl": "72da3105099f589bcab085d8ea402059975745f03e6b4a0d732b7c55915dd5ad"
+    },
+    "objectCounts": {
+      "region": 4,
+      "round-line": 68,
+      "round-arc": 50
+    },
+    "lowerNm": 202519.0,
+    "upperNm": 202539.0,
+    "lowerMil": 7.973188976377953,
+    "upperMil": 7.973976377952756,
+    "upperWitness": {
+      "objectIndex": 43,
+      "primitive": "round-line",
+      "sourceLine": 283,
+      "witness": "nearest-point"
+    },
+    "arcBoxesChecked": 14632,
+    "requestedArcToleranceNm": 20,
+    "nativeCandidateClearance": {
+      "source": "native-mil-endpoints-and-width-to-current-pour-plot",
+      "maxEndpointDisplacementUpperNm": 1,
+      "radiusDifferenceUpperNm": 0,
+      "lowerNm": 202518.0,
+      "upperNm": 202540.0
+    },
+    "nominalRuleReview": {
+      "status": "meets-nominal-matrix",
+      "scope": "nominal-track-to-bottom-pour-union",
+      "regionalAndManufacturingApplicability": "not-certified",
+      "ruleSha256": "8bdbbb150f04aa2d94ade81ce285653b9d9bf3b3077ded01d6604d8be6c133c1",
+      "matrices": [
+        {
+          "net": "KEY1",
+          "field": "Safe Spacing",
+          "reference": "default",
+          "key": "copperThickness1oz",
+          "ruleStatus": 0,
+          "table": "1",
+          "tableStatus": 1,
+          "nativeUnit": "mm",
+          "cells": [
+            {
+              "row": 7,
+              "column": 0,
+              "value": "0.19999959999999997"
+            }
+          ],
+          "clearanceMil": "7.873999999999998818897637795"
+        },
+        {
+          "net": "KEY1",
+          "field": "Copper Safe Spacing",
+          "reference": "Copper_copperRegion",
+          "key": "Copper_copperRegion",
+          "ruleStatus": 0,
+          "table": "1",
+          "tableStatus": 1,
+          "nativeUnit": "mm",
+          "cells": [
+            {
+              "row": 7,
+              "column": 0,
+              "value": "0.19999959999999997"
+            }
+          ],
+          "clearanceMil": "7.873999999999998818897637795"
+        },
+        {
+          "net": "GND",
+          "field": "Safe Spacing",
+          "reference": "default",
+          "key": "copperThickness1oz",
+          "ruleStatus": 0,
+          "table": "1",
+          "tableStatus": 1,
+          "nativeUnit": "mm",
+          "cells": [
+            {
+              "row": 7,
+              "column": 0,
+              "value": "0.19999959999999997"
+            }
+          ],
+          "clearanceMil": "7.873999999999998818897637795"
+        },
+        {
+          "net": "GND",
+          "field": "Copper Safe Spacing",
+          "reference": "Copper_copperRegion",
+          "key": "Copper_copperRegion",
+          "ruleStatus": 0,
+          "table": "1",
+          "tableStatus": 1,
+          "nativeUnit": "mm",
+          "cells": [
+            {
+              "row": 7,
+              "column": 0,
+              "value": "0.19999959999999997"
+            }
+          ],
+          "clearanceMil": "7.873999999999998818897637795"
+        },
+        {
+          "net": "VUSB",
+          "field": "Safe Spacing",
+          "reference": "default",
+          "key": "copperThickness1oz",
+          "ruleStatus": 0,
+          "table": "1",
+          "tableStatus": 1,
+          "nativeUnit": "mm",
+          "cells": [
+            {
+              "row": 7,
+              "column": 0,
+              "value": "0.19999959999999997"
+            }
+          ],
+          "clearanceMil": "7.873999999999998818897637795"
+        },
+        {
+          "net": "VUSB",
+          "field": "Copper Safe Spacing",
+          "reference": "Copper_copperRegion",
+          "key": "Copper_copperRegion",
+          "ruleStatus": 0,
+          "table": "1",
+          "tableStatus": 1,
+          "nativeUnit": "mm",
+          "cells": [
+            {
+              "row": 7,
+              "column": 0,
+              "value": "0.19999959999999997"
+            }
+          ],
+          "clearanceMil": "7.873999999999998818897637795"
+        }
+      ],
+      "targetNet": "KEY1",
+      "pourNets": [
+        "GND",
+        "VUSB"
+      ],
+      "layer": 2,
+      "thresholdNm": "199999.59999999997000000",
+      "thresholdMil": "7.873999999999998818897637795",
+      "lowerMarginNm": "2518.40000000003000000",
+      "upperMarginNm": "2540.40000000003000000"
+    },
+    "captureId": "2898928321aa49c4872df9766ebdf63b",
+    "captureDir": "captures/2898928321aa49c4872df9766ebdf63b"
+  },
+  "sessionClosed": true,
+  "sourceChecks": {
+    "sameBoardId": true,
+    "sameDesign": true,
+    "sameRecords": true,
+    "sameCopper": true,
+    "sameDrc": true,
+    "sameActiveRats": true
+  },
+  "offlineMcp": {
+    "serverInfo": {
+      "name": "chatelectra-workbench",
+      "version": "1.3.0"
+    },
+    "tool": "preview_gap_pour_clearance",
+    "protocol": "2025-06-18",
+    "arguments": {
+      "captureId": "2898928321aa49c4872df9766ebdf63b",
+      "boardId": "b1a12ccb16cd4299832d2f7785461795",
+      "designSha256": "764dad72dc83690d58fb292357396fbda45e7f4a72cd229f0a5f8b890b384e7f",
+      "net": "KEY1",
+      "startId": "e276",
+      "endId": "e271",
+      "pourNet": "GND",
+      "additionalPourNets": [
+        "VUSB"
+      ]
+    }
+  },
+  "identicalOfflineReplay": true,
+  "sourceConvertedAfterSha256": "2734ef689e8ed8631b78e4d55c7fd3675c90b3dd9db1a3b3fa069d3e14312ea2",
+  "archiveAfterSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2"
+}
