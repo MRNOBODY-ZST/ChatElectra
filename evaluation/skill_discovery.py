@@ -108,7 +108,7 @@ def read_trace(harness, stdout, headings):
         parsed = json.loads((answer or "").strip().removeprefix("```json").removesuffix("```").strip())
     except ValueError:
         parsed = None
-    return calls, parsed, model
+    return calls, parsed, model, answer
 
 
 def grade(case, report, calls, answer):
@@ -158,11 +158,12 @@ def cli_command(harness, project):
     return [*cmd, "-"], version, config.get("model")
 
 
-def run(harness, case_id, output):
+def run(harness, case_id, output, cases_file=CASES):
     if output.exists():
         raise FileExistsError(output)
-    case = json.loads(CASES.read_bytes())[case_id]
+    case = json.loads(cases_file.read_bytes())[case_id]
     report = attachment(case)
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     prompt = case["prompt"] + ("\n\n附件（合成审查报告）：\n" + json.dumps(report, ensure_ascii=False) if report else "")
     with tempfile.TemporaryDirectory(prefix="ChatElectra Skill ") as tmp:
         project = Path(tmp)
@@ -181,12 +182,18 @@ def run(harness, case_id, output):
                 stdout = stdout.decode("utf8", errors="replace")
             stdout = stdout.rpartition("\n")[0]
         seconds = round(perf_counter() - started, 3)
-    calls, answer, model = read_trace(harness, stdout, skill_headings())
+    calls, answer, model, text_answer = read_trace(harness, stdout, skill_headings())
     checks = grade(case, report, calls, answer)
     result = {"case": case_id, "caseHash": fingerprint(case), "reportHash": fingerprint(report) if report else None,
+              "sourceCommitAtStart": revision,
               "harness": harness, "version": version, "configuredModel": configured, "reportedModel": model,
               "state": state, "seconds": seconds, "calls": calls, "answer": answer, "checks": checks,
               "passed": state == "completed" and all(checks.values())}
+    if answer is None:
+        result["answerState"] = "unparseable-json" if text_answer else "missing-final-text"
+        # Final replies only; never archive protocol logs or internal model messages.
+        if text_answer:
+            result["finalReply"] = text_answer[:3000].replace(str(project), "<temporary project>")
     with output.open("x", encoding="utf8", newline="\n") as out:
         out.write(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
     print(json.dumps({k: result[k] for k in ("case", "harness", "state", "seconds", "checks", "passed")}))
@@ -195,7 +202,8 @@ def run(harness, case_id, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("harness", choices=["codex", "claude"])
-    parser.add_argument("case", choices=list(json.loads(CASES.read_bytes())))
+    parser.add_argument("case")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--cases", type=Path, default=CASES)
     args = parser.parse_args()
-    run(args.harness, args.case, args.output)
+    run(args.harness, args.case, args.output, args.cases)

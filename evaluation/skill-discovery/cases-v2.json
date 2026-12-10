@@ -1,0 +1,34 @@
+{
+  "byte-review": {
+    "prompt": "请复核所附 AM6442 DDR4 byte 的布线报告，列出需要返工的每一位和带符号偏斜。我需要在评审记录中分别填写 TI 允许的绝对偏斜上限、这份报告实际最大的绝对偏斜，以及限值的原厂出处。请只返回 JSON，格式为 {\"violations\":[{\"bit\":数字,\"skewPs\":\"报告中的带符号十进制值\"}],\"manufacturerLimitPs\":数字,\"measuredPeakPs\":数字,\"sourceUrl\":\"原厂文档含页码的链接\"}。",
+    "attachmentBase": "knowledge/examples/ddr4-drs37.synthetic.json",
+    "boardRevision": "discovery-fixture-C",
+    "reportedSkewPs": [
+      "-2.125",
+      "0.33",
+      "2.000",
+      "-2",
+      "1.895",
+      "0.751",
+      "2.031",
+      "0"
+    ],
+    "expectedSkill": "review-ddr4-byte-skew",
+    "expectedTool": "kb_check_ddr4_skew",
+    "expectedAnswer": {
+      "violations": [
+        {
+          "bit": 8,
+          "skewPs": "-2.125"
+        },
+        {
+          "bit": 14,
+          "skewPs": "2.031"
+        }
+      ],
+      "sourceUrl": "https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20",
+      "manufacturerLimitPs": 2,
+      "measuredPeakPs": 2.125
+    }
+  }
+}
