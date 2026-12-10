@@ -268,6 +268,12 @@ async function attempt() {
       return {...result,status:'diagnostic',diagnostic};
     }
     const plan=await planSelectedNet(input);
+    if (plan.ruleSources?.netScan || plan.courtyardGraphics) {
+      result.plannerEvidence={
+        ...(plan.ruleSources?.netScan ? {netScan:plan.ruleSources.netScan} : {}),
+        ...(plan.courtyardGraphics ? {courtyardGraphics:plan.courtyardGraphics} : {})
+      };
+    }
     if(plan.status!=='planned'){
       return {...result,status:plan.status==='unsupported'?'unsupported':'failed',plannerStatus:plan.status,reason:plan.reason,
         ...(plan.ruleIssue ? { ruleIssue:plan.ruleIssue } : {})};
