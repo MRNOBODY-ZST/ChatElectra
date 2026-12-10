@@ -14,6 +14,7 @@ import workbench_mcp
 TOOL = "inspect_route_net"
 SERVER = "chatelectra_barrier"
 CLAUDE_TOOL = f"mcp__{SERVER}__{TOOL}"
+TURN_TIMEOUT_SECONDS = 145
 ANSWER_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["action", "boardId", "layers", "blockerIds", "basis"],
     "properties": {
@@ -56,13 +57,19 @@ def read_summary(data, args, obs):
 
 def validate_read_evidence(reads, *, board_id, target, guard, terminals, witnesses):
     """Check the archived MCP summaries against the independently reconstructed fixture certificate."""
+    _validate_reads(reads, board_id, target, guard, terminals, witnesses, require_both=True)
+
+
+def _validate_reads(reads, board_id, target, guard, terminals, witnesses, *, require_both):
     try:
         pad_ids = sorted(t["id"] for t in terminals)
         expected = sorted((w["layer"], i) for w in witnesses for i in w["blockerIds"])
         require(len(set(pad_ids)) == len(pad_ids) == 2 and sorted(t["side"] for t in terminals) == ["inside", "outside"]
                 and sorted(w["layer"] for w in witnesses) == [1, 2] and all(len(w["blockerIds"]) == 4 for w in witnesses)
                 and len(set(i for _, i in expected)) == 8, "Incomplete independent barrier certificate")
-        require(target != guard and {r["net"] for r in reads} == {target, guard}, "Missing target or guard MCP read")
+        nets = {r["net"] for r in reads}
+        require(target != guard and nets <= {target, guard} and (not require_both or nets == {target, guard}),
+                "Missing target or guard MCP read")
         for r in reads:
             is_target = r["net"] == target
             require(r["tool"] == TOOL and r["boardId"] == board_id, "Unbound archived net read")
@@ -102,6 +109,13 @@ def rejected_evidence(evidence, session, reason):
             "reportedModel": public_text(evidence["reportedModel"], session), "answerRedacted": public != answer}
 
 
+def tool_read(content, args, obs):
+    if isinstance(content, list):
+        require(len(content) == 1 and content[0]["type"] == "text", "Unexpected MCP content")
+        content = content[0]["text"]
+    return read_summary(json.loads(content), args, obs)
+
+
 def parse_decision(events, trace, obs):
     pending, formatting, seen = {}, set(), set()
     reads = []
@@ -135,11 +149,7 @@ def parse_decision(events, trace, obs):
                     formatting.remove(call_id)
                     continue
                 require(call_id in pending, "Unmatched Claude tool response")
-                content = part["content"]
-                if isinstance(content, list):
-                    require(len(content) == 1 and content[0]["type"] == "text", "Unexpected MCP content")
-                    content = content[0]["text"]
-                reads.append(read_summary(json.loads(content), pending.pop(call_id), obs))
+                reads.append(tool_read(part["content"], pending.pop(call_id), obs))
     require(final and final.get("subtype") == "success" and not final.get("is_error") and model,
             "Claude did not complete a structured decision")
     require(not pending, "Incomplete Claude tool calls")
@@ -179,6 +189,79 @@ def parse_decision(events, trace, obs):
     return evidence
 
 
+def json_lines(path, *, interrupted=False):
+    records = []
+    if path.is_file():
+        with path.open("rb") as stream:
+            for line in stream:
+                if line.strip():
+                    try:
+                        record = json.loads(line)
+                        require(isinstance(record, dict), "Invalid journal event")
+                    except (UnicodeDecodeError, ValueError):
+                        if interrupted:
+                            break  # No evidence beyond a torn record.
+                        raise
+                    records.append(record)
+    return records
+
+
+def timeout_evidence(events, trace, obs):
+    """Count bound workbench returns separately from results actually recorded by Claude."""
+    calls = {}
+    for row in trace:
+        args = row.get("args")
+        if row.get("tool") != TOOL or not isinstance(args, dict) or args.get("net") not in (obs["net"], obs["guard"]):
+            continue
+        net = args["net"]
+        if args != {"session": obs["session"], "boardId": obs["boardId"], "net": net}:
+            continue
+        if row.get("event") == "started":
+            call = calls.setdefault(net, {"tool": TOOL, "boardId": obs["boardId"], "net": net, "started": 0, "returned": 0})
+            call["started"] += 1
+        elif row.get("event") == "returned" and net in calls and calls[net]["returned"] < calls[net]["started"]:
+            calls[net]["returned"] += 1
+
+    receipts = list(calls.values())
+    evidence = {"rejected": True, "reason": "model-timeout", "provider": "claude", "timeoutSeconds": TURN_TIMEOUT_SECONDS,
+                "workbenchCalls": receipts, "returnedCalls": sum(r["returned"] for r in receipts), "reads": []}
+    available = {r["net"]: r["returned"] for r in receipts}
+    pending, seen = {}, set()
+    proof = obs["observations"]
+    for event in events:
+        kind, message = event.get("type"), event.get("message")
+        if kind not in ("assistant", "user") or not isinstance(message, dict):
+            continue
+        model = message.get("model")
+        if kind == "assistant" and isinstance(model, str) and model.strip() and not model.startswith("<") and model.lower() != "unknown":
+            evidence["reportedModel"] = public_text(model, obs["session"])
+        content = message.get("content")
+        if not isinstance(content, list):
+            continue
+        for part in content:
+            if not isinstance(part, dict):
+                continue
+            if kind == "assistant" and part.get("type") == "tool_use" and part.get("name") == CLAUDE_TOOL:
+                call_id = part.get("id")
+                if isinstance(call_id, str) and call_id not in seen:
+                    seen.add(call_id)
+                    pending[call_id] = part.get("input")
+            elif kind == "user" and part.get("type") == "tool_result":
+                call_id = part.get("tool_use_id")
+                args = pending.pop(call_id, None) if isinstance(call_id, str) else None
+                if part.get("is_error") or not isinstance(args, dict) or not isinstance(args.get("net"), str) or not available.get(args["net"]):
+                    continue
+                try:
+                    read = tool_read(part["content"], args, obs)
+                    _validate_reads([read], obs["boardId"], obs["net"], obs["guard"],
+                                    proof["terminals"], proof["witnesses"], require_both=False)
+                except (KeyError, AttributeError, IndexError, TypeError, ValueError):
+                    continue  # A partial or contradictory model-side result cannot validate physical objects.
+                evidence["reads"].append(read)
+                available[read["net"]] -= 1
+    return evidence
+
+
 def decide(obs):
     require(all(isinstance(obs.get(k), str) and obs[k].strip() for k in ("session", "boardId", "net", "guard"))
             and obs["net"] != obs["guard"], "Missing live session, board or net binding")
@@ -212,14 +295,19 @@ def decide(obs):
                   "在 basis 中解释搜索预算和连续路径几何的区别。\n"
                   + json.dumps(geometry, ensure_ascii=False))
         version = subprocess.check_output([cli, "--version"], encoding="utf8", stderr=subprocess.DEVNULL, timeout=8).strip()
-        result = subprocess.run([cli, "--print", "--verbose", "--output-format", "stream-json", "--strict-mcp-config",
-            "--mcp-config", str(config), "--no-session-persistence", "--tools", "", "--allowedTools", CLAUDE_TOOL,
-            "--json-schema", json.dumps(ANSWER_SCHEMA)], input=prompt, capture_output=True, text=True, encoding="utf8",
-            cwd=root, timeout=145, env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"})
-        require(result.returncode == 0, f"Claude Code exited with status {result.returncode}")
-        trace = trace_path.read_text(encoding="utf8").splitlines() if trace_path.exists() else []
-        evidence = parse_decision([json.loads(line) for line in result.stdout.splitlines() if line.strip()],
-                                  [json.loads(line) for line in trace if line.strip()], obs)
+        events_path = root / "turn.jsonl"
+        try:
+            with events_path.open("wb") as stream:
+                result = subprocess.run([cli, "--print", "--verbose", "--output-format", "stream-json", "--strict-mcp-config",
+                    "--mcp-config", str(config), "--no-session-persistence", "--tools", "", "--allowedTools", CLAUDE_TOOL,
+                    "--json-schema", json.dumps(ANSWER_SCHEMA)], input=prompt, stdout=stream, stderr=subprocess.DEVNULL,
+                    text=True, encoding="utf8", cwd=root, timeout=TURN_TIMEOUT_SECONDS,
+                    env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"})
+        except subprocess.TimeoutExpired:
+            evidence = timeout_evidence(json_lines(events_path, interrupted=True), json_lines(trace_path, interrupted=True), obs)
+        else:
+            require(result.returncode == 0, f"Claude Code exited with status {result.returncode}")
+            evidence = parse_decision(json_lines(events_path), json_lines(trace_path), obs)
         return {"cli": public_text(version, obs["session"]) if evidence.get("rejected") else version, **evidence}
 
 

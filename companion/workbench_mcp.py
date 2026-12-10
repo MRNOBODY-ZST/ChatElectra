@@ -134,7 +134,8 @@ def serve():
             evaluation_event({"tool":params.get("name"),"event":"started","args":params.get("arguments")})
             try:
                 data=call_action(params["name"],params.get("arguments",{}))
-                evaluation_event({"tool":params.get("name"),"event":"returned","status":data.get("status") or data.get("state"),"reason":data.get("reason"),"copyId":data.get("copyId")})
+                evaluation_event({"tool":params.get("name"),"event":"returned","args":params.get("arguments"),
+                                  "status":data.get("status") or data.get("state"),"reason":data.get("reason"),"copyId":data.get("copyId")})
                 reply["result"]={"content":[{"type":"text","text":json.dumps(data,ensure_ascii=False)}]}
             except (KeyError,ValueError,TypeError,OSError,sqlite3.Error,subprocess.TimeoutExpired) as exc:
                 evaluation_event({"tool":params.get("name"),"event":"failed","reason":str(exc)[:500]})
