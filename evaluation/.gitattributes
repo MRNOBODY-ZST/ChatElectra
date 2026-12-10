@@ -2,5 +2,6 @@
 *-?.json text eol=lf
 # Clearance reports bind the original native capture bytes, including its trailing LF.
 rule-regression/**/native.json text eol=lf
+native-holdout/**/native.json text eol=lf
 # Preserve byte identities of the unzipped native manufacturing output.
 *.gbl -text whitespace=-blank-at-eof
