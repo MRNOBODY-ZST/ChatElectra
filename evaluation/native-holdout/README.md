@@ -27,3 +27,16 @@ Windows 默认缓存为 `%LOCALAPPDATA%\ChatElectra\native-holdout\key-gle\a84da
 2. 复制一份原生输入，只删除该段。保存完整与遮盖输入及清单，按原生记录多重集复核差异。在同一宿主版本分别回开完整、遮盖板，核对工程与 PCB 身份、铜层与规则、目标网、实际飞线端点、保护对象和完整分页 DRC。从遮盖板读回恰好一个同网同层断口才进入修复试验。求解器只收到遮盖板、目标网及预算，参考原始铜留给验收器。
 3. 若执行正式修复，预先采用 120 秒墙钟预算，最多 2 个路径候选、1 次重规划。独立副本中仅允许增加与原段同网、同层、同宽、同端点的一条直铜，几何比较容差 0.001 mil，允许两端调换。保存、关闭并新开会话读回，目标网须恢复连通，实际新增铜须跨接两个原端点，相较遮盖板不得新增 DRC、改变保护对象或其他设计记录。完整原生板作为参照；原始工程的哈希和回读状态须保持一致。缺读数、未重开、模型拒绝、求解超时和失败分别记录。
 4. 此组的一块板、一次证据不能合并进既有六板矩阵。后续正式运行另存宿主、扩展、Harness 和适配器版本、时限、请求、回开读数及副本回执。
+
+## 复现原生遮盖输入
+
+在完成源预检后，选一个新的本机目录执行以下命令。生成器不启动宿主。它从原始封装取得焊盘形状、原点和旋转，在底面安装时翻转局部 Y，然后按器件角度旋转并平移。直接接触包含线端的半圆铜端帽与同层或跨层焊盘、过孔外圈相接。线段须在两端各接另一条同层等宽的保留铜。按冻结顺序选定后，程序逐个解码两个归档的全部成员，并对 PCB 检查删除一行后的精确字节串。[旧格式 LINE](https://github.com/easyeda/easyeda-file-format-v2/blob/63f38c2758cbe2456e8b5c7e76469369430d94af/docs/en/pcb/primitives/line.md) · [PAD](https://github.com/easyeda/easyeda-file-format-v2/blob/63f38c2758cbe2456e8b5c7e76469369430d94af/docs/en/pcb/primitives/pad.md) · [VIA](https://github.com/easyeda/easyeda-file-format-v2/blob/63f38c2758cbe2456e8b5c7e76469369430d94af/docs/en/pcb/primitives/via.md)
+
+```powershell
+$trial = Join-Path $env:TEMP 'key-gle-native-trial'
+python evaluation/native_source_mask.py --original-host evaluation/native-holdout/original-host-1.json --export $trial
+```
+
+原件宿主捕获独立复核了 90 个焊盘的中心与图层，含 89 个器件焊盘和一个独立焊盘，单轴最大差 0.0494 mil。25 个过孔的圆心与网名、197 条铜线的端点、图层、线宽、网络及锁定状态均吻合。共有 4 个符合源侧条件的候选。输出归档含 43 个成员，其中 42 个内容完全一致，PCB 仅减少一条 LINE。重复生成的遮盖包 SHA-256 为 `dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2`。[不含参考几何的遮盖报告](mask-preflight.json)
+
+向求解侧提供 `solver/key-gle-masked.epro`、`solver/input.json` 和同目录中的署名、许可与 NOTICE。`validator/reference.json` 含原始线记录，由独立验收侧保管。实际飞线数、铜旁通、完整 DRC、修复与保存后回开需对照宿主运行回执。

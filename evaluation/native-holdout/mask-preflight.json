@@ -1,0 +1,30 @@
+{
+  "eligibleSegments": 4,
+  "checkedPhysicalPads": 90,
+  "checkedThroughVias": 25,
+  "sourceSha256": "e0ffee9159ad8fa213180fd1210adef12cdc40c676909b595b859bbcaba644ce",
+  "sourceToHost": {
+    "padCentersAndLayers": 90,
+    "maxPadAxisDifferenceMil": 0.0494,
+    "viaCentersAndNets": 25,
+    "lineGeometriesAndLocks": 197
+  },
+  "archiveMembersCompared": 43,
+  "unchangedMembers": 42,
+  "removedPcbRecords": 1,
+  "maskedPcbSha256": "fdc26a90a39996df874e800a334f29a1bc9c62f1d838b2ad5f6d63597118166b",
+  "sourcePcbSha256": "a1e69c3d2dbfc83e8ba62cd58ee8796ff30b1425e444ac568de3ee297549fcfb",
+  "status": "masked-source-verified",
+  "maskedSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+  "solverInput": {
+    "file": "key-gle-masked.epro",
+    "sha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+    "net": "KEY1",
+    "layer": 2,
+    "maxWallSeconds": 120,
+    "maxCandidates": 2,
+    "maxReplans": 1
+  },
+  "hostSourceEvidence": "original-host-1.json",
+  "hostMaskedConnectivity": "not-run-at-export"
+}
