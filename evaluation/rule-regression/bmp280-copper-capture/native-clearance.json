@@ -1,0 +1,161 @@
+{
+  "status": "bounded",
+  "trace": "067769d497069d4a",
+  "lowerMicroMil": 13099318,
+  "upperMicroMil": 13101364,
+  "upperWitness": {
+    "kind": "inside-fill",
+    "pathIndex": 2,
+    "point": [
+      914.4727150561499,
+      214.12802254502844
+    ],
+    "pointGridNumerators": [
+      "1105529676564471284296960175",
+      "258864895157708313879649754"
+    ],
+    "gridUnitsPerMil": "1208925819614629174706176",
+    "fillIndex": 0,
+    "fillId": "3bf3d5743440fe0e"
+  },
+  "chords": 11685,
+  "toleranceMicroMil": 1000,
+  "strokeCaps": "round",
+  "pathFrame": "pcb-y-up",
+  "positiveSweep": "cartesian-ccw",
+  "milPerPathUnit": 10,
+  "milPerWidthUnit": 10,
+  "boardId": "52caa9452ee66dee",
+  "normalizedRecordSha256": "63dcae0f4f35aa331fc43f7f3d3a9aab9d7b76ad259848378fddef03c230c1d4",
+  "scope": "native Poured fill interiors and native stroked subregions",
+  "traceGeometry": {
+    "id": "067769d497069d4a",
+    "net": "CS",
+    "layer": 2,
+    "a": [
+      900,
+      225
+    ],
+    "b": [
+      900,
+      465
+    ],
+    "widthMil": 10
+  },
+  "obstacleNet": "GND",
+  "selectedFillCount": 5,
+  "registration": {
+    "pathFrame": "pcb-y-up",
+    "positiveSweep": "cartesian-ccw",
+    "milPerPathUnit": 10,
+    "milPerWidthUnit": 10,
+    "solidBoundaryStrokeMil": 10.0,
+    "gerberSha256": "af0a87c5bd1343bd23a5da60b949138d072dc23de539c3932c7d8f4d7c60e712",
+    "nativeSemanticSha256": "8d5bfeab19db5f7c14a6f5986f3e7d0528979482dd7229b474480cc24a1b72e8",
+    "evidence": {
+      "anchors": [
+        {
+          "nativePathUnits": [
+            1.5100000000000031,
+            10.0
+          ],
+          "gerberNm": [
+            383540,
+            2540000
+          ]
+        },
+        {
+          "nativePathUnits": [
+            1.5099999999999962,
+            60.0
+          ],
+          "gerberNm": [
+            383540,
+            15240000
+          ]
+        },
+        {
+          "nativePathUnits": [
+            10.0,
+            68.49000000000001
+          ],
+          "gerberNm": [
+            2540000,
+            17396460
+          ]
+        }
+      ],
+      "arcExamples": {
+        "G02": {
+          "fillId": "3bf3d5743440fe0e",
+          "path": 0,
+          "segment": 1,
+          "nativeDegrees": -89.99999999999994,
+          "gerberDirectedDegrees": -90.0,
+          "centerNm": [
+            2540000,
+            15240000
+          ],
+          "startNm": [
+            383540,
+            15240000
+          ],
+          "endNm": [
+            2540000,
+            17396460
+          ]
+        },
+        "G03": {
+          "fillId": "3bf3d5743440fe0e",
+          "path": 2,
+          "segment": 0,
+          "nativeDegrees": 94.23951150344615,
+          "gerberDirectedDegrees": 94.2392400664112,
+          "centerNm": [
+            21844000,
+            10414000
+          ],
+          "startNm": [
+            21191180,
+            10923390
+          ],
+          "endNm": [
+            21384260,
+            9725310
+          ]
+        }
+      },
+      "strokeWidthExamples": [
+        {
+          "fillId": "0fe0fdefdc6064b0",
+          "path": 0,
+          "segment": 0,
+          "nativeWidth": 1.0,
+          "gerberDiameterNm": 254000
+        }
+      ],
+      "counts": {
+        "paths": 9,
+        "solidBoundarySegments": 100,
+        "lines": 42,
+        "G02": 4,
+        "G03": 57,
+        "nativeStrokeSegments": 4
+      },
+      "nativeArcExportedAsChord": [
+        {
+          "fillId": "3bf3d5743440fe0e",
+          "path": 2,
+          "segment": 49,
+          "nativeDegrees": 4.309090289780613,
+          "nativeSagittaNm": 25.400000000027504
+        }
+      ],
+      "maxEndpointAxisResidualNm": 4.963374632102386,
+      "maxCenterAxisResidualNm": 1.2500000009313226,
+      "maxSweepResidualDegrees": 0.0008517690889702223,
+      "regionFollowedBySolidOutlines": true
+    }
+  },
+  "captureSha256": "460af7498d290ec6519f328bd5300e8ab5e25f6f98cca0ab3f9df394d9f04786"
+}

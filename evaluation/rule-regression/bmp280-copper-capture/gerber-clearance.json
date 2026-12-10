@@ -1,0 +1,46 @@
+{
+  "status": "bounded",
+  "boardId": "52caa9452ee66dee",
+  "trace": {
+    "id": "067769d497069d4a",
+    "net": "CS",
+    "layer": 2,
+    "a": [
+      900,
+      225
+    ],
+    "b": [
+      900,
+      465
+    ],
+    "widthMil": 10
+  },
+  "nativeSha256": "460af7498d290ec6519f328bd5300e8ab5e25f6f98cca0ab3f9df394d9f04786",
+  "nativeDesignHash": "63dcae0f4f35aa331fc43f7f3d3a9aab9d7b76ad259848378fddef03c230c1d4",
+  "maskedSha256": "a3f257d8123cc6064e81be8f2bfd0eda0ce15c93e1ee7977ffec043862ac5ad2",
+  "rawGerberSha256": "af0a87c5bd1343bd23a5da60b949138d072dc23de539c3932c7d8f4d7c60e712",
+  "fullGerberSha256": "b52c9f8d6eeca9ccc0f9f329d437b75f2d027e9d6e2babdd94511e94d7717a3e",
+  "registeredFullTrackLine": 884,
+  "copperBlockIdentical": true,
+  "objectCounts": {
+    "region": 1,
+    "round-line": 43,
+    "round-arc": 61
+  },
+  "sourceGroundFrame": "ie1",
+  "nativeGroundFillCount": 5,
+  "measurement": "Full round-ended CS copper versus all dark bottom CopperFilled-Gerber copper, including round strokes.",
+  "arcModel": "Monotonic directed annular sectors between the two Gerber endpoint radii; Ucamco 2024.05 pp.79-80",
+  "lowerNm": 205720.0,
+  "upperNm": 205740.0,
+  "lowerMil": 8.099212598425197,
+  "upperMil": 8.1,
+  "upperWitness": {
+    "objectIndex": 67,
+    "primitive": "round-line",
+    "sourceLine": 745,
+    "witness": "nearest-point"
+  },
+  "arcBoxesChecked": 35161,
+  "requestedArcToleranceNm": 20
+}
