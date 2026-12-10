@@ -1,0 +1,170 @@
+{
+  "caseB": {
+    "bridge": {
+      "source": "packaged-entry",
+      "version": "0.4.0",
+      "host": "4.1.128"
+    },
+    "frames": [
+      {
+        "boardId": "dacba7fc1204e473",
+        "region": {
+          "left": 70,
+          "bottom": 175,
+          "right": 900,
+          "top": 855
+        },
+        "drcCount": 1,
+        "image": {
+          "file": "b-source.png",
+          "sha256": "f6efea41c83c1b9ebc8a6315ccf2b31c47b4dd6713b5dcbad22422c4f6337962",
+          "width": 737,
+          "height": 608,
+          "bytes": 56785
+        }
+      },
+      {
+        "boardId": "9a91c8b6a7c3e60f",
+        "region": {
+          "left": 70,
+          "bottom": 175,
+          "right": 900,
+          "top": 855
+        },
+        "drcCount": 13,
+        "image": {
+          "file": "b-north-open.png",
+          "sha256": "8c62355c607a4d3163724c52a8da8907d3a0d269f6bdbc5883d81725a6ace963",
+          "width": 737,
+          "height": 608,
+          "bytes": 56725
+        }
+      },
+      {
+        "boardId": "4fa6c07c2919cf95",
+        "region": {
+          "left": 70,
+          "bottom": 175,
+          "right": 900,
+          "top": 855
+        },
+        "drcCount": 0,
+        "image": {
+          "file": "b-north-finish.png",
+          "sha256": "35130969e75fbd51df3daafe9ec9ce42d31b633158e562486c23acf07b934d2a",
+          "width": 737,
+          "height": 608,
+          "bytes": 57741
+        }
+      },
+      {
+        "boardId": "9ad90030de14f049",
+        "region": {
+          "left": 70,
+          "bottom": 175,
+          "right": 900,
+          "top": 855
+        },
+        "drcCount": 0,
+        "image": {
+          "file": "b-south-finish.png",
+          "sha256": "878a97d1dbaa5e9dcbe01d865583ce0b5645d51ff95b981cab471d52b2bf5c61",
+          "width": 737,
+          "height": 608,
+          "bytes": 57626
+        }
+      }
+    ],
+    "backendDurationMs": 62942,
+    "sourceDrc": 1,
+    "variants": [
+      {
+        "input": {
+          "name": "north-east",
+          "dx": 40,
+          "dy": 110
+        },
+        "initialBoard": "9a91c8b6a7c3e60f",
+        "ratlines": {
+          "GPIO_A_IN": 1,
+          "GPIO_A_OUT": 2,
+          "GPIO_B_IN": 1,
+          "GPIO_B_OUT": 2,
+          "GND": 0,
+          "REF_P": 0,
+          "REF_N": 0
+        },
+        "finalBoard": "4fa6c07c2919cf95",
+        "finalRatlines": {
+          "GPIO_A_IN": 0,
+          "GPIO_A_OUT": 0,
+          "GPIO_B_IN": 0,
+          "GPIO_B_OUT": 0,
+          "GND": 0,
+          "REF_P": 0,
+          "REF_N": 0
+        },
+        "drc": "passed",
+        "geometryVerified": true,
+        "protectedRecordsVerified": true
+      },
+      {
+        "input": {
+          "name": "south-east",
+          "dx": 40,
+          "dy": -110
+        },
+        "initialBoard": "d7078a20d56d105e",
+        "ratlines": {
+          "GPIO_A_IN": 1,
+          "GPIO_A_OUT": 2,
+          "GPIO_B_IN": 1,
+          "GPIO_B_OUT": 2,
+          "GND": 0,
+          "REF_P": 0,
+          "REF_N": 0
+        },
+        "finalBoard": "9ad90030de14f049",
+        "finalRatlines": {
+          "GPIO_A_IN": 0,
+          "GPIO_A_OUT": 0,
+          "GPIO_B_IN": 0,
+          "GPIO_B_OUT": 0,
+          "GND": 0,
+          "REF_P": 0,
+          "REF_N": 0
+        },
+        "drc": "passed",
+        "geometryVerified": true,
+        "protectedRecordsVerified": true
+      }
+    ]
+  },
+  "caseC": {
+    "bridge": {
+      "source": "packaged-entry",
+      "version": "0.4.0",
+      "host": "4.1.128"
+    },
+    "boardId": "e01bcc166cfeed07",
+    "region": {
+      "left": 160,
+      "bottom": 210,
+      "right": 925,
+      "top": 760
+    },
+    "guards": 8,
+    "layers": [
+      1,
+      2
+    ],
+    "ratlines": 1,
+    "image": {
+      "file": "c-sealed.png",
+      "sha256": "9c50df316f782de12eb73604ce47e1b1adf5d1fbb26491ea9757449b4d760ae9",
+      "width": 737,
+      "height": 608,
+      "bytes": 39018
+    }
+  }
+}
