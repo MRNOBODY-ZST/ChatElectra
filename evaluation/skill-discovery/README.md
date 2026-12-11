@@ -14,6 +14,24 @@
 
 ## 复跑
 
+### TinyFPGA-BX 的资料范围与修复结果
+
+在 `19b4664` 预先冻结了自然语言问题和判据。问题只给出板名、顶层 LED 和需要核对的项目，要求附固定版本出处。两个全新会话各自取得相同的工程 Skill 和只读知识服务。两端都未连接 EDA。[题面及判据](cases-tinyfpga-v1.json)
+
+| 客户端 | 可观察的检索动作 | 最终答复 |
+|---|---|---|
+| Codex CLI 0.175.0，配置模型 gpt-6.2-astra，76.621 秒 | 读到 `lookup-pcb-knowledge` 正文，主动用 `match="TinyFPGA"` 找到唯一范围 `holdout-v2`，随即按此范围检索到目标卡。另有两个未分类的 error 事件 | 报告飞线 1→0、DRC 21→18、恢复遮盖铜和严格导入保真未通过。指出部分网名大小写变化，区分补线与总 DRC 变化，并列出固定版本段落、实机回执、导入记录。[完整答复和调用](codex-tinyfpga-result-v1.json) |
+| Claude Code 2.1.90，消息模型 claude-opus-4-6，15.896 秒 | 无参枚举 14 个范围，四次检索中有一次选中 `holdout-v2`，首位命中含所需原始引文的板卡。未观察到根据板名过滤范围或读取 Skill 正文 | CLI 进程正常退出，本次记录器未取得最终答复文本。只确认检索命中，答案数值及最终引用未通过判据。[完整调用和未交付状态](claude-tinyfpga-result-v1.json) |
+
+本轮题目对应冻结的单独 PCB 副本实测。两次记录分别表示同一道题的各一次尝试。用下列命令在本机模型服务复验，输出使用新文件名。
+
+```powershell
+python evaluation/skill_discovery.py codex tinyfpga-result codex-new.json --cases evaluation/skill-discovery/cases-tinyfpga-v1.json
+python evaluation/skill_discovery.py claude tinyfpga-result claude-new.json --cases evaluation/skill-discovery/cases-tinyfpga-v1.json
+```
+
+### DDR4 与单位换算的复验
+
 以下命令会调用使用者本机已经配置的模型服务。输出文件名应当是新路径。首题的问题及判据先在 `1825bdb` 冻结，改述题在 `5fbf653` 冻结。补充题沿用原附件，适合验证报告字段表达是否清楚。
 
 ```powershell

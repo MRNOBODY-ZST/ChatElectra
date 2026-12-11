@@ -1,0 +1,92 @@
+{
+  "case": "tinyfpga-result",
+  "caseHash": "78fc3cde200eaf93af297f263145ff65a133ef19ff52169ee37e35a6ac573ef7",
+  "reportHash": null,
+  "sourceCommitAtStart": "19b46641a7ef48992453b7731ef1c6609a1fafb1",
+  "harness": "codex",
+  "version": "codex-cli 0.175.0",
+  "configuredModel": "gpt-6.2-astra",
+  "reportedModel": null,
+  "state": "completed",
+  "seconds": 76.621,
+  "calls": [
+    {
+      "tool": "error",
+      "unclassified": true
+    },
+    {
+      "tool": "error",
+      "unclassified": true
+    },
+    {
+      "tool": "command_execution",
+      "success": true,
+      "skillBodies": [
+        "lookup-pcb-knowledge"
+      ]
+    },
+    {
+      "tool": "kb_scopes",
+      "success": true,
+      "arguments": {
+        "match": "TinyFPGA"
+      },
+      "resultHash": "d6d65f9e981adb1483c435d0fb88c2350b9336540e7f9995e80c6d6c2ffa57a8",
+      "scopes": [
+        "holdout-v2"
+      ]
+    },
+    {
+      "tool": "kb_search",
+      "success": true,
+      "arguments": {
+        "query": "TinyFPGA-BX LED 顶层 保存 重开 严格导入保真",
+        "scope": "holdout-v2",
+        "limit": 2
+      },
+      "resultHash": "f7bc3cc9ba8ac5774f28a7edad33255a15e66e65ebf98a627b97e35a73816d87",
+      "hits": [
+        {
+          "id": "holdout.tinyfpga-led-gap",
+          "scope": "holdout-v2",
+          "citations": [
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L3-L5",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L13-L15",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L17",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L19-L21"
+          ]
+        },
+        {
+          "id": "holdout.kicad-edge-strokes",
+          "scope": "holdout-v2",
+          "citations": [
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/70f96467370014c27a0841a6a70ec4ca4f2470d0/evaluation/FIDELITY.md#L45",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/70f96467370014c27a0841a6a70ec4ca4f2470d0/evaluation/FIDELITY.md#L46",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/70f96467370014c27a0841a6a70ec4ca4f2470d0/evaluation/FIDELITY.md#L48"
+          ]
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "ratlinesBefore": 1,
+    "ratlinesAfter": 0,
+    "drcBefore": 21,
+    "drcAfter": 18,
+    "maskRestored": true,
+    "strictImportFidelityPassed": false,
+    "reason": "保存并独立重开 PCB 副本后，顶层 LED 飞线归零。新增的直线宽 3.937 mil、长约 109.293 mil，两端与原先遮盖的铜段吻合。重开后 DRC 剩 18 项，新增 0 项；此次仅复核 PCB 副本，无法将总数减少的 3 项直接归因于补线。严格导入保真验收未通过，因为部分网名在导入后改变了大小写，完整叠层、规则优先级、局部约束和全部几何也尚未核实。",
+    "sourceUrls": [
+      "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L19-L21",
+      "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-exact-gap/tinyfpga-bx-R1-deterministic-1.json",
+      "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/holdout-native-import.json"
+    ]
+  },
+  "checks": {
+    "retrievedGroundedCard": true,
+    "queriedBoardScope": true,
+    "answerMatches": true,
+    "citedEvidence": true
+  },
+  "passed": true
+}
