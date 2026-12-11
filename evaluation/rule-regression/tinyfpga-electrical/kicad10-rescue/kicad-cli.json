@@ -1,0 +1,30 @@
+{
+  "package": "KiCad 10.0.8~ubuntu24.04.1 (amd64)",
+  "packageUrl": "https://ppa.launchpadcontent.net/kicad/kicad-10.0-releases/ubuntu/pool/main/k/kicad/kicad_10.0.8~ubuntu24.04.1_amd64.deb",
+  "packageSha256": "38721bf8c584e9191e4f2738a4a7204f0062e4cc2c47e17c7614384d55b87e48",
+  "version": {
+    "exit": 0,
+    "stdout": "10.0.8",
+    "stderr": ""
+  },
+  "sourceRevision": "27c97a36958cb65ee7529a5410650d07b9a1a3d2",
+  "legacySchSha256": "274b86a8f7ab0ebb189f8152376e3aacfad540a6abd654af13aa2344ff2d4a16",
+  "legacyCacheSha256": "e18aad87f8ec9fa743a736e4acd1eba0d15075b86d8489d77af7e424a5b7abab",
+  "legacyUpgrade": {
+    "exit": 2,
+    "stdout": "",
+    "stderr": "Error saving schematic file '<fixture>/TinyFPGA-BX.sch'.\nExpecting ''('' in '<fixture>/TinyFPGA-BX.sch', line 1, offset 1.",
+    "wroteModernSheet": false
+  },
+  "legacyExport": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "xml": {
+      "exportVersion": "E",
+      "components": 0,
+      "nets": 0,
+      "pins": 0
+    }
+  }
+}

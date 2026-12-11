@@ -1,0 +1,5 @@
+*.kicad_sch text eol=lf
+# Preserve the original license bytes, including its three trailing spaces.
+LICENSE.upstream -text -whitespace
+*.zip -text
+*.gz -text

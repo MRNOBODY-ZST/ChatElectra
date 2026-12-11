@@ -1,0 +1,13 @@
+{
+  "filename": "TinyFPGA-BX.zip",
+  "mime": "application/zip",
+  "type": "KiCad",
+  "bytes": 105928,
+  "sha256": "09f8d40a6923b11b404e9526ab03f64cebf79c93645e0e0512604a23e05b7617",
+  "sdk": {
+    "returned": null
+  },
+  "files": [],
+  "variant": "upgraded-zip",
+  "projects": []
+}
