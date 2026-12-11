@@ -8,7 +8,9 @@
 
 **技术选择。** 一个模型控制器按需选择 Skill，确定性引擎计算几何，独立验证器对重开后的工程判分。赛期积累真实的成败轨迹，优先试验哪些过孔、绕行和返工能通过换布局或网序减少，再投入学习型排序与强化学习。
 
-**当前交付。** 公开稳定版为 0.6.1，可见工程导航和定点缩放已发布 0.7.0 预览版。两版的实测宿主均为 LCEDA Pro 4.1.128。已验证从外部 Harness 重铺并保存有独立原理图的布线副本。下方日期记录保留各阶段的实验口径。工程师可从安装与读板开始，评委可按 G1–G5 对照原始回执。参赛者已确认尚未立项。[安装与首次读板](../README.md) · [参赛证据表](contest-evidence.md) · [首次填报草案](contest-entry.md)
+**当前交付。** 公开稳定版为 0.6.1，0.7.0 增加前台导航，0.8.0 预览版可在可见窗口新建工程和配对 Board。这些版本的实测宿主为 LCEDA Pro 4.1.128。已验证从外部 Harness 重铺并保存有独立原理图的布线副本。下方日期记录保留各阶段的实验口径。工程师可从安装与读板开始，评委可按 G1–G5 对照原始回执。参赛者已确认尚未立项。[安装与首次读板](../README.md) · [参赛证据表](contest-evidence.md) · [首次填报草案](contest-entry.md)
+
+**可见窗口的控制链路。** Codex 或 Claude Code 通过工作台和官方 stdio MCP 调用编辑器里的 ChatElectra 插件。0.8.0 在本地目录创建 EPRJ3 和首个配对 Board，官方 MCP 将工程打开到可见窗口，插件再新增第二个 Board。冷开后核对两块 PCB、原理图和图页的归属，并停留在第二块 PCB。此次加载的是发布包入口，开发机常规安装为 0.6.1。该机已安装的插件也实测向两种 Harness 返回相同的 PNG。Codex 读对 3/3 处文字，但产生两项未分类错误事件。Claude 读对 2/3。两次均未通过冻结的严格视觉验收。[建板回执](evidence/visible-project-creation-080.json) · [发布包](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.8.0) · [画面、题面与回执](../evaluation/visible-board-reading/README.md)
 
 **执行窗口。** 按个人约 180 小时规划，首周解决宿主往返与锁线保真。目标 2027 年 2 月 9 日提交，距活动页面公布的 2 月 12 日截止留三天缓冲。
 
@@ -44,7 +46,7 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 | G3 工程意图 | A 的模型读到真实间距冲突后调整八只串阻的位置。在 44 件 B 上，Codex 根据原生焊盘回读分别给出两个落位，执行器移动 J2、R1、R2 并替换四条 UART 支线。两个方向各有八段新增顶层铜，参考对、地铜和固定接口可在重开报告中核对。C 的 Codex 根据目标网与八个锁定图元停止。Claude Code 对同一场景的0.5.0 原始观测复测完整通过 0/3，源板恢复 3/3。[Claude 回执及版本差异](../tests/cases/blocked-channel/README.md)。[A 模型轨迹](../tests/cases/mcu-2l/model-run.json) · [B 两次模型决策](../tests/cases/eco-4l/bank/model/bank-report.json) · [B 持久化重开](../tests/cases/eco-4l/bank/model/reopen-report.json) |
 | G4 质量比较 | A 有原生及固定布局对照，共享通道有两种网序实测。六个独立板族的首轮为 0/54 完整通过。修复板框和导入线宽/孔径后，同板工程回归为 0/54，含 26 个不支持、24 个超时、4 个其他失败。冻结运行器将缺完整导入对照的保真门记为 false。总数需结合逐项读数解释。[保真审阅](../evaluation/FIDELITY.md)。两块板的遮盖端点实际落在同一同网焊盘，零飞线不足以证明指定铜段已恢复。A 的两份同源固定列候选均通过重开，目标铜各为 43 段，长度分别为 6074.26 和 6045.77 mil。A、B 的评阅表已备好，各待两位独立工程师回传。[冻结布局对照](../tests/cases/mcu-2l/layout-pair/pair.json) · [独立评阅材料](../evaluation/blind-review/README.md) · [A 对照](../tests/cases/mcu-2l/baselines.json) · [首轮与冻结判据](../evaluation/README.md) · [第二轮原始记录](../evaluation/holdout-v2/README.md) |
 | G5 性能 | 同版 0.6.0 的 A 板首次有效板信息耗时 11.137 s，其中宿主就绪后为 0.081 s。原生路由调用至终态 4.768 s，就绪至重开并完成 DRC 77.227 s。计入冷启动时超过 2 s 目标。每板仅一次完整模型运行，尚无端到端 p95。开发主线另在已打开的 A 板上五次启动工作台、握手并取得板信息，耗时 736.7–753.8 ms。641 对象的本机索引另测 120 次，按 ID 和区域的 p95 分别为 0.0119 ms、0.5154 ms。[工作台读板](evidence/active-board-workbench-1.json) · [同版分段耗时](evidence/g5-v060.json) · [索引取样](evidence/mcu-index-latency.json) |
-| Skill 与知识 | 开发主线为 Codex 和 Claude Code 提供 12 个任务 Skill，内置 72 张卡、62 份来源、192 处引文。0.6.1 标签保留 11 个 Skill、64 张卡、51 份来源、152 处引文。厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索在 102 道有证据题中首位命中 95/102、前五位命中 102/102；12/12 道无证据题正确返回空。另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown、文本和有文本层的 PDF 可导入 SQLite。按 SHA-256、行号或物理页码查询，PDF 原件可逐字节恢复。常驻 MCP 可立即读到新版本。其他可信 PCB 工程可用接入器共享本机索引。按板名、已导入文档的标题或 ID 查找范围后，可读到原件页码或行号。[跨工程接入](../companion/README.md)。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 检查器核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
+| Skill 与知识 | 开发主线为 Codex 和 Claude Code 提供 12 个任务 Skill，内置 74 张卡、64 份来源、200 处引文。0.6.1 标签保留 11 个 Skill、64 张卡、51 份来源、152 处引文。厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索在 107 道有证据题中首位命中 100/107、前五位命中 107/107；13/13 道无证据题正确返回空。另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown、文本和有文本层的 PDF 可导入 SQLite。按 SHA-256、行号或物理页码查询，PDF 原件可逐字节恢复。常驻 MCP 可立即读到新版本。其他可信 PCB 工程可用接入器共享本机索引。按板名、已导入文档的标题或 ID 查找范围后，可读到原件页码或行号。[跨工程接入](../companion/README.md)。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 检查器核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
 | 安装、制造与立项 | A 板把 25 件的 MPN、封装、面、中心和旋转逐位核对到 BOM 与贴片表，4 个直径 2.5 mm 非镀通孔与钻孔坐标相符。555 前置练习完成原理图、PCB、ERC/DRC、仿真及重开。0.5.0 标签通过 157 项插件测试。A/B/C 在该标签的三次模型整例实际用时分别为 159.760、296.515 和 59.094 s，含准备工程至最后复验。安装包、证据 ZIP、视频、字幕及校验和均已匿名下载核对。[冻结实机记录](evidence/qualification-v050.json) · [公开发布页](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0)。参赛者于 12 月 11 日确认尚未立项，已备好首次填报草案。独立用户复验及充电/温升等硬件量测仍待完成。[制造核查](evidence/mcu-manufacturing.json) · [Windows 独立复现](windows-reproduction.md) · [555 练习](../tests/cases/555-breather/README.md) · [本人填报草案](contest-entry.md) |
 
 ### 2026-12-11 · 0.5.1 与独立工程复核
@@ -126,6 +128,10 @@ TinyFPGA 在源图两个已有结点处分段，KiCad 导出的 224 个脚及其
 **已安装 0.6.1 的实际写入。** Codex 通过官方 stdio MCP 操作可见的 TinyFPGA-BX 工程，从顶层 LED 的两端直线取得锚点，在带原理图的 Board 副本上落铜并保存。重开副本 PCB 标签后，铜段 802 → 803、LED 飞线 1 → 0、全板 DRC 21 → 19；两条消除的提示分别对应原断口两端。副本新增一条 109.2926 mil 长、3.9370 mil 宽的铜，既有图元和锁定记录均无变化。两张 737 × 632 像素全板截图可用来查找位置，电气验收采用保存后的铜段、飞线和完整 DRC 回读。[可见窗口的改板回执与截图](evidence/visible-led/README.md)
 
 **0.7.0 的可见导航验证。** 在真实可见的锁线夹具窗口，测试程序通过私有命名空间加载打包的 0.7.0；该机常规安装的桥保持 0.6.1。工程 UUID 错配时，入口返回 `PROJECT_CHANGED`。选定正确工程和 PCB 后，按缩放比例 80 在 P1、LOCKED_GUARD、P1 三个位置依次采样。两次移动各改变 203,944 个像素，返回 P1 后与首帧相差 0 个像素。原选区及焦点得到保留，前后设计摘要相同。GitHub 已公开 0.7.0 导航预览版、EEXT 校验和和这次导航回执。[可见导航测试原始数据](evidence/visible-navigation-070.json) · [0.7.0 公开预览版](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.7.0)
+
+### 2026-12-11 · 公开设计的跨格式对照
+
+TinyFPGA-BX 的两条 `+3V3` 飞线可追到 U1.C6、C8、H8 的贯通扇出。源板第二内层保存了电源面的填充，新路径重开的旧版原生工程只保留第一内层的 GND 区。三处过孔和相应顶层铜在两份设计逐段对应。Qwiic Twist 的显式铜盘外径已核对 110/110 项，独立的阻焊审阅另发现 J7 六个编程触点背面每孔多开 0.586 mm²，四个支柱孔两面缺少原厂窗口。参照物包括 14 拼生产光绘与按 59 个实际孔注册的单板。整板制造保真和实物结果仍须逐项验收。[TinyFPGA 电源面路径](../evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/power-plane/README.md) · [Qwiic 阻焊对照](../evaluation/qwiic-twist-drills/mask-review/README.md)
 
 ## 01 · 立项决策与产品边界
 
