@@ -10,6 +10,20 @@ import workbench_mcp
 
 
 class Workbench(unittest.TestCase):
+    def test_project_creation_tools_forward_only_structured_arguments(self):
+        actions = {
+            "create_local_project":{"session":"s","folderPath":"D:/Projects","name":"新板","requestId":"r"},
+            "open_local_project":{"projectPath":"D:/Projects/新板/新板.eprj3"},
+            "create_project_board":{"session":"s","projectId":"p","requestId":"r"},
+        }
+        for name, args in actions.items():
+            with self.subTest(name=name), patch.object(workbench_mcp.subprocess,"run",
+                    return_value=subprocess.CompletedProcess([],0,'{"ok":true}','')) as run:
+                self.assertEqual(workbench_mcp.call_action(name,args),{"ok":True})
+                self.assertEqual(run.call_args.args[0][-1],name)
+                self.assertEqual(json.loads(run.call_args.kwargs["input"]),args)
+                with patch.object(workbench_mcp,"BINDING",{"session":"s","boards":{"pcb"}}), self.assertRaisesRegex(ValueError,"outside"):
+                    workbench_mcp.call_action(name,args)
     def test_board_view_tool_sends_binary_content_separately_from_json(self):
         action = "capture_board_view"
         request = {"id":7, "method":"tools/call", "params":{"name":action,"arguments":{"boardId":"a","session":"s"}}}

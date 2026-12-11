@@ -36,6 +36,12 @@ def descriptor(name, description, properties, optional=(), read_only=True, destr
 
 TOOLS = [
     descriptor("list_visible_eda_sessions","首次接入时列出当前存活的可见 EDA 窗口，返回 session、工程路径和标题。按用户指定的工程选择会话后，再调用 inspect_active_board。",{}),
+    descriptor("create_local_project","用 0.8.0+ 插件在本机已有父目录创建新的 EPRJ3 工程及首块空白 Board。按返回路径打开可见窗口。重试保留 requestId。",
+               {"session":TEXT,"folderPath":TEXT,"name":TEXT,"requestId":TEXT},read_only=False),
+    descriptor("open_local_project","通过官方 MCP 在可见窗口打开本地 EPRJ3 工程，已打开时返回其会话。用新 session 查询该窗口的插件。",
+               {"projectPath":TEXT},read_only=False),
+    descriptor("create_project_board","用 0.8.0+ 插件在已确认的工程中新建空白 Board，返回 PCB、原理图、图页身份。用 open_project_board 显示新板。",
+               {"session":TEXT,"projectId":TEXT,"requestId":TEXT},read_only=False),
     descriptor("list_project_boards","在选定的 0.7.0+ 插件会话中，从当前工程首页或画布枚举 Board、PCB、原理图及图页。可传 projectId 复核归属。",
                {"session":TEXT,"projectId":TEXT},("projectId",)),
     descriptor("open_project_board","用 0.7.0+ 插件按工程 UUID 和 PCB UUID 打开并激活目标标签，返回实际回读的文档。",
@@ -92,9 +98,9 @@ def call_action(name, args):
     schema=tool["inputSchema"]
     if set(args)-set(schema["properties"]) or set(schema["required"])-set(args):
         raise ValueError("missing or unexpected arguments")
-    if BINDING and name in ("list_visible_eda_sessions","list_project_boards"):
+    if BINDING and name in ("list_visible_eda_sessions","list_project_boards","create_local_project","create_project_board","open_local_project"):
         raise ValueError("desktop or project discovery is outside the bound test fixture")
-    for field in ("session","projectId","boardId","id","sourceBoardId","routeRequestId","baselineId","requestId","jobId","reviewId","net","cursor","ratlineCursor"):
+    for field in ("session","projectId","boardId","id","sourceBoardId","routeRequestId","baselineId","requestId","jobId","reviewId","net","cursor","ratlineCursor","folderPath","projectPath","name"):
         if field in args and not (isinstance(args[field],str) and args[field].strip()):
             raise ValueError("expected nonempty text for "+field)
     if BINDING and name=="inspect_active_board" and "boardId" not in args:
@@ -119,7 +125,7 @@ def call_action(name, args):
     if name=="list_visible_eda_sessions":
         command=["node",str(CLI/"list-visible-eda-sessions.mjs")]
         input_json=None
-    elif name in ("list_project_boards","open_project_board","capture_board_view","show_board_object"):
+    elif name in ("list_project_boards","open_project_board","capture_board_view","show_board_object","create_local_project","create_project_board","open_local_project"):
         if name=="show_board_object":
             scale=args["scaleRatio"]
             if type(scale) not in (int,float) or not 0<scale<=sys.float_info.max:
@@ -211,7 +217,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.9.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.10.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

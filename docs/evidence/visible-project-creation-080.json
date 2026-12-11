@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "mode": "visible",
+  "host": "4.1.128",
+  "plugin": "0.8.0",
+  "installed": "0.6.1",
+  "entryUsed": "packaged-private-namespace",
+  "packageSha256": "ffa6737a9d2dfffacff0a8173e8bd3491197f38f3781d289ae5cd34387c45fb1",
+  "importedProjectId": "8b647ff04b734052c046867706b47d183a97a61a1b996dbe92e2684bb6f7d4b6",
+  "openedProjectId": "8b647ff04b734052c046867706b47d183a97a61a1b996dbe92e2684bb6f7d4b6",
+  "initial": {
+    "name": "Board1",
+    "boardId": "9da49e65db000422",
+    "schematicId": "93d33a3d0a8f7941"
+  },
+  "firstCounts": {
+    "components": 0,
+    "nets": 0,
+    "copperLayers": 2,
+    "tracks": 0,
+    "vias": 0
+  },
+  "created": {
+    "projectId": "8b647ff04b734052c046867706b47d183a97a61a1b996dbe92e2684bb6f7d4b6",
+    "name": "Board2",
+    "boardId": "40bd98214b37ef9e",
+    "schematicId": "8b134b0a02742360",
+    "pageIds": [
+      "4ea2176e62ac7af9"
+    ]
+  },
+  "cold": {
+    "boards": [
+      {
+        "name": "Board1",
+        "boardId": "9da49e65db000422",
+        "schematicId": "93d33a3d0a8f7941"
+      },
+      {
+        "name": "Board2",
+        "boardId": "40bd98214b37ef9e",
+        "schematicId": "8b134b0a02742360"
+      }
+    ],
+    "schematics": [
+      {
+        "schematicId": "93d33a3d0a8f7941",
+        "name": "Schematic1",
+        "boardName": "Board1",
+        "pages": [
+          {
+            "pageId": "dbc084995a7aee18",
+            "name": "P1"
+          }
+        ]
+      },
+      {
+        "schematicId": "8b134b0a02742360",
+        "name": "Schematic2",
+        "boardName": "Board2",
+        "pages": [
+          {
+            "pageId": "4ea2176e62ac7af9",
+            "name": "P1"
+          }
+        ]
+      }
+    ],
+    "active": {
+      "projectId": "8b647ff04b734052c046867706b47d183a97a61a1b996dbe92e2684bb6f7d4b6",
+      "boardId": "40bd98214b37ef9e",
+      "tabId": "40bd98214b37ef9e@8b647ff04b734052c046867706b47d183a97a61a1b996dbe92e2684bb6f7d4b6",
+      "documentType": 3
+    },
+    "counts": {
+      "components": 0,
+      "nets": 0,
+      "copperLayers": 2,
+      "tracks": 0,
+      "vias": 0
+    }
+  },
+  "frame": {
+    "mimeType": "image/png",
+    "byteLength": 56269,
+    "sha256": "a282f722a8f9ddb885938d5ece2217c0f538c15c8e206307d5776afd08a679a9"
+  },
+  "duplicateRequestsReused": true,
+  "wrongProjectRejected": true,
+  "sourceTreeUnchanged": true
+}

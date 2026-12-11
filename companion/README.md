@@ -95,6 +95,16 @@ python companion/chatelectra.py verify $runId
 
 选板和定点缩放使用 0.7.0 起的插件接口。先用 `list_visible_eda_sessions` 找目标窗口，再读取该工程的目录或活动板。宿主返回的 `nativeViewportBounds` 使用原生坐标；布线和几何检查取图元回读的 mil 坐标。[0.7.0 可见窗口实测](../docs/evidence/visible-navigation-070.json)
 
+### 在可见窗口建工程和 Board
+
+工作台 1.10.0 配合插件 0.8.0 可执行「在 D 盘的 Projects 目录创建电源测试工程，增加一块 Board 并把新 PCB 打开」。本机 Windows 半离线或全离线客户端需要可写的现有父目录，以及嘉立创扩展的外部交互权限。新工程包含一块空白 Board、PCB、原理图和 P1 页。工程名是单个合法目录名，同名工程由宿主拒绝覆盖。
+
+1. 用 `list_visible_eda_sessions({})` 选定已加载新版扩展的窗口。在该 session 调用 `create_local_project({session,folderPath,name,requestId})`。插件在内存生成空白原生工程，通过宿主本地导入 API 创建 EPRJ3，返回工程路径和 UUID。
+2. 将返回的 `projectPath` 交给 `open_local_project({projectPath})`。这是窗口启动步骤，由官方 MCP 执行。向返回的新 session 调用 `list_project_boards({session,projectId})`，核对 Board1 的 PCB 和原理图。
+3. 在这个 session 调用 `create_project_board({session,projectId,requestId})`。插件调用 `eda.dmt_Board.createBoard()`，回读新 PCB、原理图和图页身份。以返回的 `boardId` 调用 `open_project_board({session,projectId,boardId})`，再用 `capture_board_view({session,boardId})` 看当前画布。
+
+每次新的创建意图使用新的 requestId。在同一次插件激活期间重试沿用原标识。插件或编辑器重启后先检查目标目录或 Board 清单。此次 EDA 4.1.128 实测在仅供该窗口使用的命名空间加载预览安装包入口，另行冷开确认两块 Board 的配对与第二块 PCB 的活动标签。[原始回执](../docs/evidence/visible-project-creation-080.json) · [复现脚本](../evaluation/probe-visible-project-creation.mjs)
+
 ## 按 PCB 版本查询局部几何
 
 先从指定的编辑器会话导出观察窗口，然后写入本地 SQLite。每份快照绑定工程、PCB、原生配置与几何的 revision，以及观察区域。导出前后 revision 不一致时丢弃结果。文件里包含该窗口的网名、对象身份和几何，应保存在选定的工程资料目录。示例窗口为 mil 坐标，运行时可改为目标区域。导出需要新的文件名。
