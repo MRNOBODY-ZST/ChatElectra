@@ -8,6 +8,7 @@ from probe_keygle_paired_workbench import verify
 
 
 ARCHIVE = Path(__file__).parent / "native-holdout" / "paired-workbench-refill-3"
+WORKBENCH = ARCHIVE.parent / "paired-workbench-refill-061"
 
 
 class RefillReplayTests(unittest.TestCase):
@@ -28,3 +29,17 @@ class RefillReplayTests(unittest.TestCase):
         result = verify(ARCHIVE, self.report)
         self.assertEqual(result["status"], "failed-acceptance")
         self.assertFalse(result["checks"]["protectedAfterRefill"])
+
+    def test_refill_ledger_must_match_the_saved_write(self):
+        report = json.loads((WORKBENCH / "report.json").read_bytes())
+        report["refillReceipt"]["saved"] = False
+        result = verify(WORKBENCH, report)
+        self.assertEqual(result["status"], "failed-acceptance")
+        self.assertFalse(result["checks"]["normalRefillReceipt"])
+
+    def test_paired_result_design_must_match_the_previous_saved_route(self):
+        report = json.loads((WORKBENCH / "report.json").read_bytes())
+        report["refillPreview"]["designSha256"] = "b" * 64
+        result = verify(WORKBENCH, report)
+        self.assertEqual(result["status"], "failed-acceptance")
+        self.assertFalse(result["checks"]["normalRefillScope"])
