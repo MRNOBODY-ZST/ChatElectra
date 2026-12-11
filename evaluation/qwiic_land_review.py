@@ -84,6 +84,20 @@ def check_layer(raw, side, source, drills, pairs):
             "matchingExplicitDiameters":sum(r["explicitDiameterMatches"] is True for r in rows), "lands":rows}
 
 
+def read_land_plots(cam, raw, check):
+    require(check["status"] == "matched", "Unregistered drill inventory")
+    pairs = {p["expectedId"]:p["observedId"] for p in check["matches"]}
+    source = extract_holes(raw)
+    drills = {}
+    for key in ("PTH","NPTH"):
+        name = f"Drill_{key}_Through.DRL"
+        for hit in read_drills(cam.read(name),name)["rows"]:
+            require("endMm" not in hit, "Slot drill in round-land inventory")
+            drills[hit["id"]] = hit
+    return {side:check_layer(cam.read(f"Gerber_{side}Layer.G{side[0]}L"),side,source,drills,pairs)
+            for side in ("Top","Bottom")}
+
+
 def review():
     audited = drill_review()
     result = {}
@@ -92,19 +106,8 @@ def review():
         for stage, snapshot in audited["stages"].items():
             raw = original if stage == "original" else inspect_eagle(original,"ENCODER_A")[2].encode()
             require(digest(raw) == snapshot["inputSha256"], "Wrong EAGLE input")
-            check = snapshot["checks"]["sourceToPrimary"]
-            require(check["status"] == "matched", "Unregistered drill inventory")
-            pairs = {p["expectedId"]:p["observedId"] for p in check["matches"]}
-            source = extract_holes(raw)
             with ZipFile(io.BytesIO(z.read(stage+"/gerber.zip"))) as cam:
-                drills = {}
-                for key in ("PTH","NPTH"):
-                    name = f"Drill_{key}_Through.DRL"
-                    for hit in read_drills(cam.read(name),name)["rows"]:
-                        require("endMm" not in hit, "Slot drill in round-land inventory")
-                        drills[hit["id"]] = hit
-                result[stage] = {side:check_layer(cam.read(f"Gerber_{side}Layer.G{side[0]}L"),side,source,drills,pairs)
-                                 for side in ("Top","Bottom")}
+                result[stage] = read_land_plots(cam, raw, snapshot["checks"]["sourceToPrimary"])
     return {"archiveSha256":audited["archiveSha256"], "gerbonara":version("gerbonara"), "stages":result}
 
 

@@ -7,6 +7,8 @@
 | J7.1–J7.6，6 个编程触点 | 0.508 | 0.8636 | 1.0160 | +0.0762 |
 | SW1.M1、M2，2 个编码器安装脚 | 2.100 | 3.1160 | 2.6080 | −0.2540 |
 
+后续在两份独立 LCEDA 冷开工程中仅显式写入八个源焊盘外径，再按同一方法验得 110/110。两面阻焊图也出现八处圆闪外径变化，详见[显式焊盘实验和离线复算](explicit-lands/README.md)。
+
 这八个圆焊盘在 EAGLE 封装中均没有显式外径。源板顶、底面的 `rvPad` 系数都是 0.25，最小、最大单边环宽为 7 mil、20 mil。对 J7 的 0.508 mm 孔，0.25 倍孔径为 0.127 mm，夹至 0.1778 mm。对 SW1 安装孔，0.525 mm 夹至 0.508 mm。两侧分别加一次环宽得到表中外径。33 个过孔按独立的 `ViaOuter` 参数读取。显式外径直接取源封装值。这个计算与 KiCad 的 EAGLE 导入实现有独立的逐脚制造图对照。[KiCad 的圆焊盘处理](https://github.com/KiCad/kicad-source-mirror/blob/286b0611feca00727bf70bfa184ec2c28a745dc3/pcbnew/pcb_io/eagle/pcb_io_eagle.cpp#L2030-L2046) · [过孔处理](https://github.com/KiCad/kicad-source-mirror/blob/286b0611feca00727bf70bfa184ec2c28a745dc3/pcbnew/pcb_io/eagle/pcb_io_eagle.cpp#L2815-L2841)
 
 使用 KiCad 10.0.8 的 `pcb import --format eagle` 实际生成单板，导入报告有 61 个封装、241 条走线、33 个过孔、2 个铜区，错误和警告数组均为空。第一次直接导出 Gerber 返回退出码 3，指出 `UNDEFINED` 层。为取得独立铜图，在另一个副本将 16 个封装显示圆弧、7 个尺寸对象及其 7 个文本字段、1 个板级文本的共 31 处未定义图层映射到现有非铜层 `Dwgs.User`。只替换这 31 处层名，源 PCB 与替换后副本分别绑定 SHA-256。两份 X2 层图用 `.AperFunction` 区分焊盘和过孔，并用 `.P` 逐项核对封装焊盘的位号及脚号。本对照只验圆形铜盘外径。显示层恢复、覆铜形状及成品加工属于其他验收项目。[KiCad 原生板、导入报告、制造文件和导出日志](kicad-cam.zip)
