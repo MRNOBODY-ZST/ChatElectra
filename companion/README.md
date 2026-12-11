@@ -130,10 +130,14 @@ python companion/eir.py --db ./board.sqlite3 diff $before.snapshot $after.snapsh
 | `preview_routes` | `session, boardId, nets, layer, bounds, gridMil?, maxStates?, copyScope?`。nets 为 1–3 条普通网，bounds 为 mil 矩形。单网需连同原理图复制时，两步均传 `board-with-schematic`。其余默认 `pcb-only`。完整候选含 baselineId。 |
 | `apply_route_copy` | 相同的规划参数，加 `baselineId, requestId`。在工程树内新建副本并回读。保存阶段看 `state, copyId, saved`，超时或部分完成时先核对已有副本。 |
 | `inspect_route_net` | `session, boardId, net, cursor?, ratlineCursor?`。返回活动 PCB 上该网的几何、飞线、原始线段/过孔数和分页信息。 |
+| `preview_route_copy_refill` | 在先前已保存的配对布线副本上传 `session, boardId, sourceBoardId, routeRequestId`。返回底层全部母区的 ID、所属网和重铺基线。此处 `boardId` 是副本 UUID。 |
+| `apply_route_copy_refill` | 沿用重铺预览输入，再传本次的 `requestId`、预览的 `baselineId` 及完整 `frameIds`。宿主在该副本重铺整个底层并保存。返回各母区的填充、受保护记录核对与实际保存状态。 |
 | `inspect_locked_enclosure` | `session, boardId, targetNet, guardNet`。在当前板核对两个目标焊盘和保护网锁铜。若全部可走层形成同投影的闭环，返回逐层图元 ID、端子内外位置和不可达证据。 |
 | `review_pour_clearance` | `boardId, traceId, traceNet, pourNet` 加上 `session` 或 `captureId` 两者之一。可用 `additionalPourNets` 指定其他参考铺铜网。返回该底层直线到所列铺铜并集的边距上下界（nm、mil）、最近处证据与两张 Gerber 的 SHA-256。 |
 | `preview_gap_pour_clearance` | `boardId, net, startId, endId, pourNet` 加上 `session` 或 `captureId` 两者之一。两个 ID 必须是当前一条底层飞线两端的既有等宽直线锚点。工具只读导出同一源 PCB 的两份 Gerber，返回投影候选到所列铺铜并集的净距区间、原生坐标与 Gerber 取整误差、规则矩阵状态和证据摘要。现场返回的 `designSha256` 绑定离线重放。 |
 | `route_copy_receipt` | 传源板 `boardId, requestId`。即使 EDA 已关闭，也可取回此工作台保存的宿主回执，包括部分完成的副本。|
+
+例如，先在 Harness 中说「打开刚才保存的 KEY1 配对副本，根据布线回执列出底层重铺会涉及的母区」。工作台会校验源板、当前副本与先前单网写入的对应关系。确认列出的区域均在本次工程修改范围后，再说「按这次预览重铺这些母区，并保存这个副本」。核对回复中的 `state`、`saved` 与实际填充。若要验证制造图，再重开同一路径的副本，查 KEY1 飞线和全板 DRC，执行 `review_pour_clearance`。关闭 EDA 后，用源 PCB UUID 和重铺请求 ID 仍可查询已落盘的操作回执。[操作 Skill](../.agents/skills/review-pour-clearance/SKILL.md)
 
 在已打开的 25 器件 MCU 样板上，五次各自启动工作台、握手、发现工具并调用 `inspect_active_board`，耗时 736.7–753.8 ms。首次未给板号，随后四次按首次返回的 UUID 核对；额外一次给错板号按预期被拒。计时包含子进程退出，不含启动 EDA 与模型推理。运行 `node evaluation/profile-active-board.mjs <新的报告路径>` 可在临时工程复验。[完整计时与板身份](../docs/evidence/active-board-workbench-1.json)
 
