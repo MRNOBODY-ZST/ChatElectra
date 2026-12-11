@@ -1,0 +1,2632 @@
+{
+  "panelMaskSource": "SparkFun f9bbde3fad9b549a7cbdb31b192a003f8ffae182, first drill-registered board in production panel",
+  "archives": {
+    "panel": "c8648c659818a3f192cf92016e0024fea2ead84b00d355eba3a214376bd5e74e",
+    "unmodified": "79fb7458dd9f51ee7245eec5723a08fd228c54b4cf9ab6374191c541b505bb49",
+    "explicit": "b26c5e46f65b22a985678a725d5a0fbfd46a0bf88f78edd54279d380a65f730f"
+  },
+  "panelOffsetMm": [
+    7.302500000000001,
+    7.302500000000001
+  ],
+  "panelHoles": 826,
+  "registeredDrills": 59,
+  "referenceCellMm": [
+    0,
+    0,
+    30.48,
+    25.4
+  ],
+  "arcSegmentsPerQuadrant": 128,
+  "panelCellPackagesMatched": 60,
+  "gerbonara": "1.5.0",
+  "shapely": "2.1.2",
+  "sides": {
+    "Top": {
+      "wholeBoard": {
+        "kicad": {
+          "referenceAreaMm2": 205.9248895,
+          "otherAreaMm2": 208.6569921,
+          "missingOpeningMm2": 0.7377725,
+          "excessOpeningMm2": 3.4698751
+        },
+        "unmodified": {
+          "referenceAreaMm2": 205.9248895,
+          "otherAreaMm2": 160.1612642,
+          "missingOpeningMm2": 45.8097772,
+          "excessOpeningMm2": 0.0461519
+        },
+        "explicit": {
+          "referenceAreaMm2": 205.9248895,
+          "otherAreaMm2": 158.9676498,
+          "missingOpeningMm2": 47.0033916,
+          "excessOpeningMm2": 0.0461519
+        },
+        "explicitVsUnmodified": {
+          "referenceAreaMm2": 160.1612642,
+          "otherAreaMm2": 158.9676498,
+          "missingOpeningMm2": 1.3498348,
+          "excessOpeningMm2": 0.1562205
+        }
+      },
+      "holes": [
+        {
+          "id": "JP3/hole/6",
+          "centerMm": [
+            2.54,
+            22.86
+          ],
+          "diameterMm": 3.302,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "radiusMm": 1.8,
+          "openingAreaMm2": {
+            "panel": 9.649495,
+            "kicad": 10.1785047,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 10.1785047,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5290097
+            },
+            "unmodified": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 1.0863536,
+            "kicad": 1.6153633,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "JP4/hole/6",
+          "centerMm": [
+            27.94,
+            22.86
+          ],
+          "diameterMm": 3.302,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "radiusMm": 1.8,
+          "openingAreaMm2": {
+            "panel": 9.649495,
+            "kicad": 10.1785047,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 10.1785047,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5290097
+            },
+            "unmodified": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 1.0863536,
+            "kicad": 1.6153633,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "J3/pad/1",
+          "centerMm": [
+            8.89,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J3/pad/2",
+          "centerMm": [
+            11.43,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J3/pad/3",
+          "centerMm": [
+            13.97,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J3/pad/4",
+          "centerMm": [
+            16.51,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J5/pad/1",
+          "centerMm": [
+            19.05,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J10/pad/1",
+          "centerMm": [
+            21.59,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J7/pad/1",
+          "centerMm": [
+            5.715000000000001,
+            24.13
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 1.1713194,
+            "kicad": 1.1714839,
+            "unmodified": 0.8222222,
+            "explicit": 0.5972497
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 1.1714839,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0001645
+            },
+            "unmodified": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.8222222,
+              "missingOpeningMm2": 0.3550284,
+              "excessOpeningMm2": 0.0059312
+            },
+            "explicit": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.5972497,
+              "missingOpeningMm2": 0.5800008,
+              "excessOpeningMm2": 0.0059312
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.9686415,
+            "kicad": 0.968806,
+            "unmodified": 0.6195443,
+            "explicit": 0.3945718
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "circle",
+              "sourceLayer": 29,
+              "centerlineRadiusMm": 0.61065625,
+              "strokeWidthMm": 0.0
+            }
+          ]
+        },
+        {
+          "id": "J7/pad/2",
+          "centerMm": [
+            8.255,
+            24.13
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 1.1713194,
+            "kicad": 1.1714839,
+            "unmodified": 0.8222222,
+            "explicit": 0.5972497
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 1.1714839,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0001645
+            },
+            "unmodified": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.8222222,
+              "missingOpeningMm2": 0.3550284,
+              "excessOpeningMm2": 0.0059312
+            },
+            "explicit": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.5972497,
+              "missingOpeningMm2": 0.5800008,
+              "excessOpeningMm2": 0.0059312
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.9686415,
+            "kicad": 0.968806,
+            "unmodified": 0.6195443,
+            "explicit": 0.3945718
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "circle",
+              "sourceLayer": 29,
+              "centerlineRadiusMm": 0.61065625,
+              "strokeWidthMm": 0.0
+            }
+          ]
+        },
+        {
+          "id": "J7/pad/3",
+          "centerMm": [
+            5.715,
+            21.59
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 1.1713194,
+            "kicad": 1.1714839,
+            "unmodified": 0.8222222,
+            "explicit": 0.5972497
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 1.1714839,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0001645
+            },
+            "unmodified": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.8222222,
+              "missingOpeningMm2": 0.3550284,
+              "excessOpeningMm2": 0.0059312
+            },
+            "explicit": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.5972497,
+              "missingOpeningMm2": 0.5800008,
+              "excessOpeningMm2": 0.0059312
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.9686415,
+            "kicad": 0.968806,
+            "unmodified": 0.6195443,
+            "explicit": 0.3945718
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "circle",
+              "sourceLayer": 29,
+              "centerlineRadiusMm": 0.61065625,
+              "strokeWidthMm": 0.0
+            }
+          ]
+        },
+        {
+          "id": "J7/pad/4",
+          "centerMm": [
+            8.255,
+            21.59
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 1.1713194,
+            "kicad": 1.1714839,
+            "unmodified": 0.8222222,
+            "explicit": 0.5972497
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 1.1714839,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0001645
+            },
+            "unmodified": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.8222222,
+              "missingOpeningMm2": 0.3550284,
+              "excessOpeningMm2": 0.0059312
+            },
+            "explicit": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.5972497,
+              "missingOpeningMm2": 0.5800008,
+              "excessOpeningMm2": 0.0059312
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.9686415,
+            "kicad": 0.968806,
+            "unmodified": 0.6195443,
+            "explicit": 0.3945718
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "circle",
+              "sourceLayer": 29,
+              "centerlineRadiusMm": 0.61065625,
+              "strokeWidthMm": 0.0
+            }
+          ]
+        },
+        {
+          "id": "J7/pad/5",
+          "centerMm": [
+            5.715,
+            19.05
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 1.1713194,
+            "kicad": 1.1714839,
+            "unmodified": 0.8222222,
+            "explicit": 0.5972497
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 1.1714839,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0001645
+            },
+            "unmodified": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.8222222,
+              "missingOpeningMm2": 0.3550284,
+              "excessOpeningMm2": 0.0059312
+            },
+            "explicit": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.5972497,
+              "missingOpeningMm2": 0.5800008,
+              "excessOpeningMm2": 0.0059312
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.9686415,
+            "kicad": 0.968806,
+            "unmodified": 0.6195443,
+            "explicit": 0.3945718
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "circle",
+              "sourceLayer": 29,
+              "centerlineRadiusMm": 0.61065625,
+              "strokeWidthMm": 0.0
+            }
+          ]
+        },
+        {
+          "id": "J7/pad/6",
+          "centerMm": [
+            8.254999999999999,
+            19.05
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 1.1713194,
+            "kicad": 1.1714839,
+            "unmodified": 0.8222222,
+            "explicit": 0.5972497
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 1.1714839,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0001645
+            },
+            "unmodified": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.8222222,
+              "missingOpeningMm2": 0.3550284,
+              "excessOpeningMm2": 0.0059312
+            },
+            "explicit": {
+              "referenceAreaMm2": 1.1713194,
+              "otherAreaMm2": 0.5972497,
+              "missingOpeningMm2": 0.5800008,
+              "excessOpeningMm2": 0.0059312
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.9686415,
+            "kicad": 0.968806,
+            "unmodified": 0.6195443,
+            "explicit": 0.3945718
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "circle",
+              "sourceLayer": 29,
+              "centerlineRadiusMm": 0.61065625,
+              "strokeWidthMm": 0.0
+            }
+          ]
+        },
+        {
+          "id": "JP11/hole/6",
+          "centerMm": [
+            2.54,
+            2.54
+          ],
+          "diameterMm": 3.302,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "radiusMm": 1.8,
+          "openingAreaMm2": {
+            "panel": 9.649495,
+            "kicad": 10.1785047,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 10.1785047,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5290097
+            },
+            "unmodified": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 1.0863536,
+            "kicad": 1.6153633,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "JP13/hole/6",
+          "centerMm": [
+            27.94,
+            2.54
+          ],
+          "diameterMm": 3.302,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "radiusMm": 1.8,
+          "openingAreaMm2": {
+            "panel": 9.649495,
+            "kicad": 10.1785047,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 10.1785047,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5290097
+            },
+            "unmodified": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 1.0863536,
+            "kicad": 1.6153633,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "SW1/pad/A",
+          "centerMm": [
+            22.74,
+            15.200000000000001
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/C",
+          "centerMm": [
+            22.740000000000002,
+            12.700000000000001
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/B",
+          "centerMm": [
+            22.740000000000002,
+            10.200000000000001
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/3",
+          "centerMm": [
+            8.24,
+            12.699999999999998
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/2",
+          "centerMm": [
+            8.24,
+            14.699999999999998
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/M1",
+          "centerMm": [
+            15.239999999999998,
+            18.25
+          ],
+          "diameterMm": 2.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 1.7,
+          "openingAreaMm2": {
+            "panel": 8.1471157,
+            "kicad": 8.1282768,
+            "unmodified": 7.5474869,
+            "explicit": 7.6255975
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 8.1471157,
+              "otherAreaMm2": 8.1282768,
+              "missingOpeningMm2": 0.0190559,
+              "excessOpeningMm2": 0.0002169
+            },
+            "unmodified": {
+              "referenceAreaMm2": 8.1471157,
+              "otherAreaMm2": 7.5474869,
+              "missingOpeningMm2": 0.5996288,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 8.1471157,
+              "otherAreaMm2": 7.6255975,
+              "missingOpeningMm2": 0.5215182,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 4.6835968,
+            "kicad": 4.6647578,
+            "unmodified": 4.0839679,
+            "explicit": 4.1620785
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "polygon",
+              "sourceLayer": 30,
+              "centerlineRadiusMm": 1.55,
+              "strokeWidthMm": 0.127
+            }
+          ]
+        },
+        {
+          "id": "SW1/pad/M2",
+          "centerMm": [
+            15.240000000000002,
+            7.1499999999999995
+          ],
+          "diameterMm": 2.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 1.7,
+          "openingAreaMm2": {
+            "panel": 8.1471096,
+            "kicad": 8.1282768,
+            "unmodified": 7.5474876,
+            "explicit": 7.6255975
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 8.1471096,
+              "otherAreaMm2": 8.1282768,
+              "missingOpeningMm2": 0.0190517,
+              "excessOpeningMm2": 0.0002189
+            },
+            "unmodified": {
+              "referenceAreaMm2": 8.1471096,
+              "otherAreaMm2": 7.5474876,
+              "missingOpeningMm2": 0.599622,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 8.1471096,
+              "otherAreaMm2": 7.6255975,
+              "missingOpeningMm2": 0.5215121,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 4.6835906,
+            "kicad": 4.6647578,
+            "unmodified": 4.0839687,
+            "explicit": 4.1620785
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "polygon",
+              "sourceLayer": 30,
+              "centerlineRadiusMm": 1.55,
+              "strokeWidthMm": 0.127
+            }
+          ]
+        },
+        {
+          "id": "SW1/pad/4",
+          "centerMm": [
+            8.24,
+            10.699999999999998
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/1",
+          "centerMm": [
+            8.239999999999998,
+            16.7
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/5",
+          "centerMm": [
+            8.240000000000002,
+            8.7
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "signal/3.3V/via/1",
+          "centerMm": [
+            19.05,
+            12.7
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/3.3V/via/2",
+          "centerMm": [
+            2.54,
+            12.7
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/3.3V/via/3",
+          "centerMm": [
+            9.906,
+            19.812
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/3.3V/via/4",
+          "centerMm": [
+            25.908,
+            8.89
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/1",
+          "centerMm": [
+            0.762,
+            6.35
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/2",
+          "centerMm": [
+            3.429,
+            14.224
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/3",
+          "centerMm": [
+            24.511,
+            9.652
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/4",
+          "centerMm": [
+            24.638,
+            3.683
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/5",
+          "centerMm": [
+            25.908,
+            18.669
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/6",
+          "centerMm": [
+            21.59,
+            20.32
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/7",
+          "centerMm": [
+            29.591,
+            17.78
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/8",
+          "centerMm": [
+            18.161,
+            19.685
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/9",
+          "centerMm": [
+            20.32,
+            10.16
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/10",
+          "centerMm": [
+            8.89,
+            6.35
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/11",
+          "centerMm": [
+            4.699,
+            19.812
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/12",
+          "centerMm": [
+            29.21,
+            11.43
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL/via/1",
+          "centerMm": [
+            6.35,
+            11.3792
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL/via/2",
+          "centerMm": [
+            27.178,
+            13.97
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL/via/3",
+          "centerMm": [
+            12.7,
+            13.4112
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL/via/4",
+          "centerMm": [
+            8.89,
+            20.701
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/1",
+          "centerMm": [
+            6.35,
+            12.192
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/2",
+          "centerMm": [
+            21.082,
+            14.5288
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/3",
+          "centerMm": [
+            11.43,
+            13.97
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/4",
+          "centerMm": [
+            6.223,
+            5.969
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/5",
+          "centerMm": [
+            2.54,
+            11.43
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL_PU1/via/1",
+          "centerMm": [
+            6.985,
+            1.524
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA_PU1/via/1",
+          "centerMm": [
+            5.715,
+            1.524
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/ADR/via/1",
+          "centerMm": [
+            17.272,
+            17.145
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/!RST/via/1",
+          "centerMm": [
+            12.192,
+            19.558
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/!RST/via/2",
+          "centerMm": [
+            15.24,
+            11.938
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/BLUE/via/1",
+          "centerMm": [
+            9.48736875,
+            11.39236875
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/BLUE/via/2",
+          "centerMm": [
+            8.001,
+            20.066
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/INT_R/via/1",
+          "centerMm": [
+            23.495,
+            3.81
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        }
+      ]
+    },
+    "Bottom": {
+      "wholeBoard": {
+        "kicad": {
+          "referenceAreaMm2": 85.53525,
+          "otherAreaMm2": 88.8128442,
+          "missingOpeningMm2": 0.1677128,
+          "excessOpeningMm2": 3.445307
+        },
+        "unmodified": {
+          "referenceAreaMm2": 85.53525,
+          "otherAreaMm2": 65.8249645,
+          "missingOpeningMm2": 38.7242806,
+          "excessOpeningMm2": 19.0139951
+        },
+        "explicit": {
+          "referenceAreaMm2": 85.53525,
+          "otherAreaMm2": 69.042564,
+          "missingOpeningMm2": 38.7242806,
+          "excessOpeningMm2": 22.2315946
+        },
+        "explicitVsUnmodified": {
+          "referenceAreaMm2": 65.8249645,
+          "otherAreaMm2": 69.042564,
+          "missingOpeningMm2": 1.3498348,
+          "excessOpeningMm2": 4.5674343
+        }
+      },
+      "holes": [
+        {
+          "id": "JP3/hole/6",
+          "centerMm": [
+            2.54,
+            22.86
+          ],
+          "diameterMm": 3.302,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "radiusMm": 1.8,
+          "openingAreaMm2": {
+            "panel": 9.649495,
+            "kicad": 10.1785047,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 10.1785047,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5290097
+            },
+            "unmodified": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 1.0863536,
+            "kicad": 1.6153633,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "JP4/hole/6",
+          "centerMm": [
+            27.94,
+            22.86
+          ],
+          "diameterMm": 3.302,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "radiusMm": 1.8,
+          "openingAreaMm2": {
+            "panel": 9.649495,
+            "kicad": 10.1785047,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 10.1785047,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5290097
+            },
+            "unmodified": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 1.0863536,
+            "kicad": 1.6153633,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "J3/pad/1",
+          "centerMm": [
+            8.89,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J3/pad/2",
+          "centerMm": [
+            11.43,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J3/pad/3",
+          "centerMm": [
+            13.97,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J3/pad/4",
+          "centerMm": [
+            16.51,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J5/pad/1",
+          "centerMm": [
+            19.05,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J10/pad/1",
+          "centerMm": [
+            21.59,
+            1.27
+          ],
+          "diameterMm": 1.016,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "J7/pad/1",
+          "centerMm": [
+            5.715000000000001,
+            24.13
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.8107116,
+            "explicit": 0.5857391
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0
+            },
+            "unmodified": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.8107116,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.8107116
+            },
+            "explicit": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.5857391,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5857391
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.6080337,
+            "explicit": 0.3830612
+          },
+          "stop": "no",
+          "sourceArtwork": []
+        },
+        {
+          "id": "J7/pad/2",
+          "centerMm": [
+            8.255,
+            24.13
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.8107116,
+            "explicit": 0.5857391
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0
+            },
+            "unmodified": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.8107116,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.8107116
+            },
+            "explicit": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.5857391,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5857391
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.6080337,
+            "explicit": 0.3830612
+          },
+          "stop": "no",
+          "sourceArtwork": []
+        },
+        {
+          "id": "J7/pad/3",
+          "centerMm": [
+            5.715,
+            21.59
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.8107116,
+            "explicit": 0.5857391
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0
+            },
+            "unmodified": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.8107116,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.8107116
+            },
+            "explicit": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.5857391,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5857391
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.6080337,
+            "explicit": 0.3830612
+          },
+          "stop": "no",
+          "sourceArtwork": []
+        },
+        {
+          "id": "J7/pad/4",
+          "centerMm": [
+            8.255,
+            21.59
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.8107116,
+            "explicit": 0.5857391
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0
+            },
+            "unmodified": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.8107116,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.8107116
+            },
+            "explicit": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.5857391,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5857391
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.6080337,
+            "explicit": 0.3830612
+          },
+          "stop": "no",
+          "sourceArtwork": []
+        },
+        {
+          "id": "J7/pad/5",
+          "centerMm": [
+            5.715,
+            19.05
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.8107116,
+            "explicit": 0.5857391
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0
+            },
+            "unmodified": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.8107116,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.8107116
+            },
+            "explicit": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.5857391,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5857391
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.6080337,
+            "explicit": 0.3830612
+          },
+          "stop": "no",
+          "sourceArtwork": []
+        },
+        {
+          "id": "J7/pad/6",
+          "centerMm": [
+            8.254999999999999,
+            19.05
+          ],
+          "diameterMm": 0.508,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 0.8,
+          "openingAreaMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.8107116,
+            "explicit": 0.5857391
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.0
+            },
+            "unmodified": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.8107116,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.8107116
+            },
+            "explicit": {
+              "referenceAreaMm2": 0.0,
+              "otherAreaMm2": 0.5857391,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5857391
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.6080337,
+            "explicit": 0.3830612
+          },
+          "stop": "no",
+          "sourceArtwork": []
+        },
+        {
+          "id": "JP11/hole/6",
+          "centerMm": [
+            2.54,
+            2.54
+          ],
+          "diameterMm": 3.302,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "radiusMm": 1.8,
+          "openingAreaMm2": {
+            "panel": 9.649495,
+            "kicad": 10.1785047,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 10.1785047,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5290097
+            },
+            "unmodified": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 1.0863536,
+            "kicad": 1.6153633,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "JP13/hole/6",
+          "centerMm": [
+            27.94,
+            2.54
+          ],
+          "diameterMm": 3.302,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "radiusMm": 1.8,
+          "openingAreaMm2": {
+            "panel": 9.649495,
+            "kicad": 10.1785047,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 10.1785047,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 0.5290097
+            },
+            "unmodified": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            },
+            "explicit": {
+              "referenceAreaMm2": 9.649495,
+              "otherAreaMm2": 0.0,
+              "missingOpeningMm2": 9.649495,
+              "excessOpeningMm2": 0.0
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 1.0863536,
+            "kicad": 1.6153633,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "SW1/pad/A",
+          "centerMm": [
+            22.74,
+            15.200000000000001
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/C",
+          "centerMm": [
+            22.740000000000002,
+            12.700000000000001
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/B",
+          "centerMm": [
+            22.740000000000002,
+            10.200000000000001
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/3",
+          "centerMm": [
+            8.24,
+            12.699999999999998
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/2",
+          "centerMm": [
+            8.24,
+            14.699999999999998
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/M1",
+          "centerMm": [
+            15.239999999999998,
+            18.25
+          ],
+          "diameterMm": 2.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 0.99904,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 1.7,
+          "openingAreaMm2": {
+            "panel": 3.537083,
+            "kicad": 3.517041,
+            "unmodified": 5.3418803,
+            "explicit": 7.6255975
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 3.537083,
+              "otherAreaMm2": 3.517041,
+              "missingOpeningMm2": 0.0231375,
+              "excessOpeningMm2": 0.0030955
+            },
+            "unmodified": {
+              "referenceAreaMm2": 3.537083,
+              "otherAreaMm2": 5.3418803,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 1.8047973
+            },
+            "explicit": {
+              "referenceAreaMm2": 3.537083,
+              "otherAreaMm2": 7.6255975,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 4.0885145
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.073564,
+            "kicad": 0.0568468,
+            "unmodified": 1.8783614,
+            "explicit": 4.1620785
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "polygon",
+              "sourceLayer": 29,
+              "centerlineRadiusMm": 1.0,
+              "strokeWidthMm": 0.127
+            }
+          ]
+        },
+        {
+          "id": "SW1/pad/M2",
+          "centerMm": [
+            15.240000000000002,
+            7.1499999999999995
+          ],
+          "diameterMm": 2.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 0.99904,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          },
+          "radiusMm": 1.7,
+          "openingAreaMm2": {
+            "panel": 3.5370831,
+            "kicad": 3.517041,
+            "unmodified": 5.3418803,
+            "explicit": 7.6255975
+          },
+          "localDifference": {
+            "kicad": {
+              "referenceAreaMm2": 3.5370831,
+              "otherAreaMm2": 3.517041,
+              "missingOpeningMm2": 0.0231373,
+              "excessOpeningMm2": 0.0030952
+            },
+            "unmodified": {
+              "referenceAreaMm2": 3.5370831,
+              "otherAreaMm2": 5.3418803,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 1.8047972
+            },
+            "explicit": {
+              "referenceAreaMm2": 3.5370831,
+              "otherAreaMm2": 7.6255975,
+              "missingOpeningMm2": 0.0,
+              "excessOpeningMm2": 4.0885144
+            }
+          },
+          "openOutsideDrillMm2": {
+            "panel": 0.0735641,
+            "kicad": 0.0568468,
+            "unmodified": 1.8783614,
+            "explicit": 4.1620785
+          },
+          "stop": "no",
+          "sourceArtwork": [
+            {
+              "shape": "polygon",
+              "sourceLayer": 29,
+              "centerlineRadiusMm": 1.0,
+              "strokeWidthMm": 0.127
+            }
+          ]
+        },
+        {
+          "id": "SW1/pad/4",
+          "centerMm": [
+            8.24,
+            10.699999999999998
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/1",
+          "centerMm": [
+            8.239999999999998,
+            16.7
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "SW1/pad/5",
+          "centerMm": [
+            8.240000000000002,
+            8.7
+          ],
+          "diameterMm": 1.1,
+          "drillDiskOpeningFraction": {
+            "panel": 1.0,
+            "kicad": 1.0,
+            "unmodified": 1.0,
+            "explicit": 1.0
+          }
+        },
+        {
+          "id": "signal/3.3V/via/1",
+          "centerMm": [
+            19.05,
+            12.7
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/3.3V/via/2",
+          "centerMm": [
+            2.54,
+            12.7
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/3.3V/via/3",
+          "centerMm": [
+            9.906,
+            19.812
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/3.3V/via/4",
+          "centerMm": [
+            25.908,
+            8.89
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/1",
+          "centerMm": [
+            0.762,
+            6.35
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/2",
+          "centerMm": [
+            3.429,
+            14.224
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/3",
+          "centerMm": [
+            24.511,
+            9.652
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/4",
+          "centerMm": [
+            24.638,
+            3.683
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/5",
+          "centerMm": [
+            25.908,
+            18.669
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/6",
+          "centerMm": [
+            21.59,
+            20.32
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/7",
+          "centerMm": [
+            29.591,
+            17.78
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/8",
+          "centerMm": [
+            18.161,
+            19.685
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/9",
+          "centerMm": [
+            20.32,
+            10.16
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/10",
+          "centerMm": [
+            8.89,
+            6.35
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/11",
+          "centerMm": [
+            4.699,
+            19.812
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/GND/via/12",
+          "centerMm": [
+            29.21,
+            11.43
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL/via/1",
+          "centerMm": [
+            6.35,
+            11.3792
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL/via/2",
+          "centerMm": [
+            27.178,
+            13.97
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL/via/3",
+          "centerMm": [
+            12.7,
+            13.4112
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL/via/4",
+          "centerMm": [
+            8.89,
+            20.701
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/1",
+          "centerMm": [
+            6.35,
+            12.192
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/2",
+          "centerMm": [
+            21.082,
+            14.5288
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/3",
+          "centerMm": [
+            11.43,
+            13.97
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/4",
+          "centerMm": [
+            6.223,
+            5.969
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA/via/5",
+          "centerMm": [
+            2.54,
+            11.43
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SCL_PU1/via/1",
+          "centerMm": [
+            6.985,
+            1.524
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/SDA_PU1/via/1",
+          "centerMm": [
+            5.715,
+            1.524
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/ADR/via/1",
+          "centerMm": [
+            17.272,
+            17.145
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/!RST/via/1",
+          "centerMm": [
+            12.192,
+            19.558
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/!RST/via/2",
+          "centerMm": [
+            15.24,
+            11.938
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/BLUE/via/1",
+          "centerMm": [
+            9.48736875,
+            11.39236875
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/BLUE/via/2",
+          "centerMm": [
+            8.001,
+            20.066
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        },
+        {
+          "id": "signal/INT_R/via/1",
+          "centerMm": [
+            23.495,
+            3.81
+          ],
+          "diameterMm": 0.3048,
+          "drillDiskOpeningFraction": {
+            "panel": 0.0,
+            "kicad": 0.0,
+            "unmodified": 0.0,
+            "explicit": 0.0
+          }
+        }
+      ]
+    }
+  }
+}
