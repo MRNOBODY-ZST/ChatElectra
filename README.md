@@ -15,7 +15,11 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。例如 Qwiic 原生副本有一次把目标飞线从 1 降至 0，同时改变了保护范围内的旧铜。BMP280 的独立复验已修复底层线宽缺行，随后停在未建模区域。[底层规则实测](evaluation/rule-regression/README.md) · [首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
 
+ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运行中的官方 stdio 进程退出后，第二个进程用相同请求标识继续同一原生作业，保存重开后 16 条目标网全通、全板 DRC 为零，编辑器与扩展实例没有重启。该证据不涵盖编辑器或插件重载恢复。详见[断线接管](docs/evidence/native-route-reconnect.md)。
+
 开源四层键盘 Key-Gle 的首次正式规划在圆角板框处停止。两次独立研究从遮盖板的实际飞线和两侧锚线生成 73.9815 mil 长、5 mil 宽的一段底层 KEY1 铜，分别用时 35.792、37.037 秒。两个副本重开均保留 659 项原有设计记录，飞线 1 → 0。第二个副本实测这条线到 GND 与 VUSB 铺铜并集的光绘净距为 **7.97319–7.97398 mil**，该板的线到铺铜标称间距约 7.874 mil。DRC 14 → 11 中可归因于补线的是两项断连。第二个 PCB 副本已脱离原理图，另一项网表提示的消失另列。正常自动规划入口在该板仍报告铺铜几何未建模。[公开板及原始试次](evaluation/native-holdout/masked-r1.md) · [两次研究与制造图复算](evaluation/native-holdout/direct-gap.md)
+
+开发主线可搭配 0.6.0 安装包使用。TinyFPGA-BX 在读取 70 个网的规则后，已在 28.786 秒内保存一条顶层 LED 补线。重开后 LED 飞线 1 → 0，原有记录保留，新增 DRC 为零。另用带模板原理图的 Board 副本，通过标准工作台补回同一段铜。全板 3 → 2 条飞线，21 → 19 项 DRC，与未遮盖对照逐项一致。KiCad 导入仍有网名大小写差异，严格保真验收仍未通过。Key-Gle 新增写入前的只读检查，可从尚有飞线的源板测出 KEY1 候选到 GND/VUSB 现状铺铜的保守间距 202,518–202,540 nm，并用同一工程的六组标称规则复核。[TinyFPGA 现场回放](evaluation/rule-regression/tinyfpga-net-rule-scan.md) · [配对副本](evaluation/rule-regression/tinyfpga-paired-workbench/README.md) · [Key-Gle 现场及离线证据](evaluation/native-holdout/gap-pour-2/README.md)
 
 ## 从一个具体任务开始
 
@@ -27,7 +31,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 移动指定接口或串阻，比较位置与朝向 | [接口布局](.agents/skills/place-interface-group/SKILL.md) |
 | 改位后替换指定旧线，核对新增铜与受保护对象 | [ECO 支线替换](.agents/skills/replace-eco-traces/SKILL.md) |
 | 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
-| 测量底层一整段直铜到指定异网铺铜的制造图间距 | [复核铺铜间距](.agents/skills/review-pour-clearance/SKILL.md) · [实测与两种轮廓的差异](evaluation/rule-regression/bmp280-copper-capture/README.md) |
+| 落铜前检查底层直线断口到异网铺铜的净距，或复核已保存直线的制造图间距 | [复核铺铜间距](.agents/skills/review-pour-clearance/SKILL.md) · [源板候选实测](evaluation/native-holdout/gap-pour-2/README.md) |
 | 拿到 BOM、贴片表和钻孔文件后，核对实板位号、装配面、旋转与孔位 | [制造输出核查](.agents/skills/review-manufacturing-outputs/SKILL.md) |
 | 审查 ESP32-S3 原生 USB、外置晶振和支持电路的布局条件 | [ESP32-S3 布局审查](.agents/skills/review-esp32s3-layout/SKILL.md) |
 | 沿实际铜段查 AVR 去耦电容到供电引脚及地返回引脚的路径 | [AVR 去耦支路](.agents/skills/review-avr-decoupling/SKILL.md) · [案例 A 实测](tests/cases/mcu-2l/decoupling/README.md) |
@@ -35,6 +39,8 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
 
 在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
+
+知识库含 55 张卡、41 份有版本的来源和 113 处引文。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
 工程配置提供三个 MCP 服务。
 
@@ -61,6 +67,8 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 3. 在桌面客户端的**扩展管理器**里选择**导入**，打开下载的 `.eext` 或上一步构建命令最后打印的同版本文件，并启用。官方指南列出了“高级”菜单和旧版本“设置 → 扩展”两条路径。导入后用 **ChatElectra → 桥接状态** 核对实际加载的版本。[嘉立创官方扩展指南](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html) · [完整 Windows 安装与三例重放](docs/windows-reproduction.md)
 4. 在本仓库启动 Harness。**Codex** 对可信项目加载 `.codex/config.toml`，可用 `codex mcp get lceda --json` 核对。**Claude Code** 加载 `.mcp.json`，按客户端提示允许项目 MCP 后，用 `claude mcp get lceda` 核对连接。两个配置都启动 `lceda-pro --mcp stdio`。在已有会话里新增配置时，重新打开项目会话以加载。[Codex MCP](https://developers.openai.com/codex/mcp) · [Claude Code MCP](https://code.claude.com/docs/en/mcp)
 5. 在 EDA 打开要操作的 PCB 标签页。用 `lceda-pro session list | Out-String` 找到**与该工程匹配**的 session。多个编辑器间的 session 和 PCB UUID 各自独立。
+
+使用当前主线工作台时，可以直接对 Harness 说「用我指定的 session 读一次当前板，告诉我板名、PCB UUID、铜层和器件数」。工具 `inspect_active_board` 在该会话内调用插件的 `bridgeInfo` 和 `inspectBoard`。后续预览与写入传回实读 PCB UUID。[工作台调用参数](companion/README.md)
 
 在项目根目录，可用下列命令检查从传输到板数据的不同环节。把尖括号占位符替换为本机实际的值。
 
@@ -219,4 +227,4 @@ npm --prefix extension run test:live
 npm --prefix extension run test:live -- --routing --placement
 ```
 
-开发新能力时，先冻结输入、目标板和成功断言，再实现一个可独立验证的工程动作，最后用自建板通过外部接口回读。长期产品范围与赛程见[项目计划书](docs/ChatElectra_Project_Plan.md)。该计划书中的内置 AI 面板方案已在本实现中调整为外部 Harness。
+开发新能力时，先冻结输入、目标板和成功断言，再实现一个可独立验证的工程动作，最后用自建板通过外部接口回读。产品范围、技术路线、赛程和逐项验收见[项目计划书](docs/ChatElectra_Project_Plan.md)。

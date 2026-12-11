@@ -5,7 +5,7 @@
 | 计划判据 | 已通过及覆盖范围 | 仍缺的证据 |
 |---|---|---|
 | G1 工程保真 | 三个自制案例的许可写集与恢复判据通过。A、B 可重开，C 恢复设计摘要。B 独立比对 44 个器件、88 个端点。A、B 的默认终板采用独立 PCB 文档；另在 Key-Gle 单网实证了 PCB、原理图、图页都独立配对的 Board 副本。[三例回执](evidence/qualification-v060.json) · [配对试验](../evaluation/native-holdout/whole-board.md) | 跨板与跨格式保真部分完成。六板导入仍有原始孔径、镀层、填充和板框线宽等逐字段差异或待测项。[逐板审阅](../evaluation/FIDELITY.md) |
-| G2 连通与完整 DRC | 冻结 A 的 16 个目标网逐网检查实际铜接触。B 的 43 个网络均为宿主零飞线，42 个非 GND 双端网逐一验证顶层铜链，GND 另验 4 个锁定过孔和 1 个 L2 铜区。C 恢复原来 4 条 DRC 与 1 根飞线。[机器读数](evidence/qualification-v060.json) · [B 的检查器](../extension/scripts/eco-4l-bank-reopen.mjs) | 任意浮铜、孤立过孔及多层电源地完整连通图仍待验证。A 的 33 项原始 DRC 中还含 1 项原理图网表错误，副本脱离原理图之后消失，不能计作改线收益。[A 的检查范围](evidence/qualification-v060.md) |
+| G2 连通与完整 DRC | 冻结 A 的 16 个目标网逐网检查实际铜接触。B 的 43 个网络均为宿主零飞线，42 个非 GND 双端网逐一验证顶层铜链，GND 另按原生封装、4 条锁定顶层支线、4 个锁定通孔和 1 个 L2 实心铜区逐脚复核。C 恢复原来 4 条 DRC 与 1 根飞线。[机器读数](evidence/qualification-v060.json) · [B 的 GND 复核](evidence/bank-ground-v060.json) | 任意板型的浮铜、孤立过孔及多层电源地完整连通图仍待验证。A 的 33 项原始 DRC 中还含 1 项原理图网表错误，副本脱离原理图之后消失，不能计作改线收益。[A 的检查范围](evidence/qualification-v060.md) |
 | G3 关键意图 | A 串阻朝向、B 的两个绝对改位与四网局部换线、B 的保护参考对及 C 的停止恢复通过。A 的 AVR 去耦有逐脚测量，其中 C2→U1.6 供电在同层方法内未确认，C3 未指定地返回脚。[去耦实测](../tests/cases/mcu-2l/decoupling/README.md) | 供电回路、高速时序、回流与实物性能仍分别需要相应输入和验证。现有 DDR4 专项针对厂商规定的同 byte 报告量，属于只读核查。[DDR4 检查](../.agents/skills/review-ddr4-byte-skew/SKILL.md) |
 | G4 质量与观感 | 同一块 A 板的两种合格固定布局均有 43 段目标铜、零新增过孔，线长为 6074.26 和 6045.77 mil。六个外部板族两轮按各自冻结口径均为 0/54 整例通过；已看过结果后的同板修复可评价工程进展。[固定布局对照](../tests/cases/mcu-2l/layout-pair/pair.json) · [公开板复验](../evaluation/holdout-v2/README.md) | 总体优于原生、跨板稳定性与观感均未证实。A、B 评阅表与回收工具已准备，需两位未参加开发的工程师分别评分。B 两张改位图服务不同的出线需求。[盲评说明与表单](../evaluation/blind-review/README.md) |
 | G5 产品性能 | A 实测从请求开始到首次有效板信息 11.137 s，超过 2 s 目标；其中宿主就绪后读板用时 0.081 s。原生路由调用至终态 4.768 s，就绪至重开 DRC 77.227 s。A/B/C 含建板墙钟分别 127.175、296.492、60.635 s。[同版阶段读数及统计口径](evidence/g5-v060.json) | 同版每个案例仅 1 次，没有端到端 p50/p95 或长期成功率。已有 120 次热查询是同一块板的本地 SQLite 计时，不能代替实际 GUI 或模型等待。账单成本、GUI 操作计时仍缺。[索引原件](evidence/mcu-index-latency.json) |
@@ -20,7 +20,7 @@
 | B | 两次通过 `inspect_placement_group` 读取 J1、J2、R1、R2，根据给定方向、位移给出绝对位姿和四个实际 UART 网 | 由该双通道板的几何生成待替换铜路，实际保存两块改版 PCB 并重开比对。[调度](../extension/scripts/eco-4l-bank.mjs) · [板级几何](../extension/scripts/eco-4l-verify.mjs) |
 | C | 根据控制器给出的实测两层铜环证书选择停止并恢复，答出板号、层与锁铜 ID | 建测试板和诊断副本，读几何求证书，重开并核对恢复结果。Claude Code 另有调用通用几何工具的独立试验。[Codex 控制器](../extension/scripts/blocked-channel.mjs) · [Claude 模式](../tests/cases/blocked-channel/verified-enclosure/README.md) |
 
-宿主菜单提供“桥接状态”“记录当前板为原图”“与原图对比”，支持切换板和定位可识别的变化对象。保存后的明细差分有原生回执。TinyFPGA 另有运行中收到取消后返回 `canceled` 的实机记录；工作台 SQLite 可在进程重启后查到此前保存的写入回执。原生作业映射保存在扩展实例内。运行中丢失连接、插件重载后接管旧作业，以及独立用户安装并从菜单完成流程仍待实机验证。[宿主差分](evidence/host-review.json) · [取消回执](../evaluation/native-poll-regression/tinyfpga-bx-R0-native-1.json) · [原生作业实现](../extension/src/routing.ts) · [独立复现指引](windows-reproduction.md)
+宿主菜单提供“桥接状态”“记录当前板为原图”“与原图对比”，支持切换板和定位可识别的变化对象。保存后的明细差分有原生回执。TinyFPGA 另有运行中收到取消后返回 `canceled` 的实机记录。两个 A 板隔离会话实际验证了运行中的官方 stdio 子进程退出后，由第二个官方 MCP 子进程用相同 `requestId` 接管同一 `jobId/copyId`，保存重开后 16 网全通、全板 DRC 0、源板和保护记录不变。[断线接管](evidence/native-route-reconnect.md) · [宿主差分](evidence/host-review.json) · [取消回执](../evaluation/native-poll-regression/tinyfpga-bx-R0-native-1.json) · [原生作业实现](../extension/src/routing.ts) · [独立复现指引](windows-reproduction.md)
 
 ## 申报用素材与授权来源
 
