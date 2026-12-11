@@ -1,0 +1,1695 @@
+{
+  "status": "measured",
+  "arms": {
+    "48": {
+      "mutation": {
+        "member": "FOOTPRINT/20aa89f125be4389a385cdf2ad8b83d7.efoo",
+        "removed": [
+          "POLY",
+          "e2",
+          0,
+          "",
+          48,
+          2,
+          [
+            -61.025,
+            -61.023,
+            "L",
+            -61.025,
+            61.024,
+            61.022,
+            61.024,
+            61.022,
+            -61.023,
+            -61.025,
+            -61.023
+          ],
+          0
+        ]
+      },
+      "archiveSha256": "734bb3768b258ccfe04a3946b921f6258cde457954fe99bd45f60165ebb2fdc5",
+      "observed": {
+        "bbox": {
+          "left": 56.5,
+          "right": 147.4815,
+          "bottom": 51.5,
+          "top": 68.5
+        },
+        "graphics": [
+          {
+            "primitiveId": "e2e28",
+            "type": "Fill",
+            "layerId": 49,
+            "net": "",
+            "bbox": {
+              "left": 84.92399999999998,
+              "right": 89.84799999999998,
+              "top": 59.157000000000004,
+              "bottom": 54.233000000000004
+            },
+            "locked": false,
+            "componentId": "e2",
+            "designator": "USB1"
+          },
+          {
+            "primitiveId": "e42e20",
+            "type": "Fill",
+            "layerId": 50,
+            "net": "",
+            "bbox": {
+              "left": 96.29350000000001,
+              "right": 112.2415,
+              "top": 80.7099,
+              "bottom": 60.8239
+            },
+            "locked": false,
+            "componentId": "e42",
+            "designator": "SW2"
+          }
+        ],
+        "layers": [
+          {
+            "id": 48,
+            "name": "Component Shape Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          },
+          {
+            "id": 49,
+            "name": "Component Marking Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          },
+          {
+            "id": 50,
+            "name": "Pin Soldering Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          }
+        ],
+        "bridge": {
+          "source": "packaged-entry",
+          "version": "0.6.0",
+          "host": "4.1.128",
+          "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+        },
+        "boardId": "b1a12ccb16cd4299832d2f7785461795",
+        "drc": [
+          {
+            "clearance": 0.7874,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0.6478502207251612,
+            "objects": [
+              [
+                "Copper Region(Filled)",
+                "e1167"
+              ],
+              [
+                "SMD Pad",
+                "e37e7"
+              ]
+            ],
+            "position": {
+              "x": 364.1405487044357,
+              "y": -42.518361291928414
+            },
+            "rule": "Copper_copperRegion"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "minDistance": 0.7030400000000014,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "TH Pad",
+                "e18"
+              ]
+            ],
+            "position": {
+              "x": -337.88530000000003,
+              "y": 0
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "minDistance": 1.141485003240035,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "Via",
+                "e807"
+              ]
+            ],
+            "position": {
+              "x": 421.16518701366726,
+              "y": 39.54766556278083
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e778e2"
+              ]
+            ],
+            "position": {
+              "x": 234.7459,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e779e2"
+              ]
+            ],
+            "position": {
+              "x": 256.3542,
+              "y": 102.5
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e780e2"
+              ]
+            ],
+            "position": {
+              "x": 316.4784,
+              "y": 102.5
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e781e2"
+              ]
+            ],
+            "position": {
+              "x": 289.7761,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e782e2"
+              ]
+            ],
+            "position": {
+              "x": 349.85929999999996,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e783e2"
+              ]
+            ],
+            "position": {
+              "x": 179.7157,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e784e2"
+              ]
+            ],
+            "position": {
+              "x": 428.5995,
+              "y": 23.759800000000002
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e785e2"
+              ]
+            ],
+            "position": {
+              "x": 428.5995,
+              "y": -25.452700000000004
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "kind": "Netlist Error",
+            "layers": [],
+            "objects": [
+              [
+                "Schematic Netlist",
+                ""
+              ]
+            ],
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "rule": "Import Changes"
+          },
+          {
+            "kind": "No Connection",
+            "layers": [
+              2
+            ],
+            "objects": [
+              [
+                "Track",
+                "e271"
+              ]
+            ],
+            "position": {
+              "x": 139.36115,
+              "y": 60.37965
+            },
+            "rule": "Common"
+          },
+          {
+            "kind": "No Connection",
+            "layers": [
+              2
+            ],
+            "objects": [
+              [
+                "Track",
+                "e276"
+              ]
+            ],
+            "position": {
+              "x": 52.5,
+              "y": 72.5
+            },
+            "rule": "Common"
+          }
+        ],
+        "rats": [
+          {
+            "primitiveId": "rate276e271",
+            "net": "KEY1",
+            "startId": "e276",
+            "endId": "e271",
+            "start": {
+              "x": 65,
+              "y": 60
+            },
+            "end": {
+              "x": 138.9815,
+              "y": 60
+            },
+            "length": 73.98150000000001,
+            "locked": false
+          }
+        ],
+        "ruleHash": "36d2a8b0c189849324e0522781cc60fb77960f3e7a76e63cc7507f40e9c6bf57",
+        "copperLines": 196,
+        "plotSha256": "155e727503488e682a4a6a524dca8f3546924cd777be56c518c861c332b13ddb",
+        "plotIgnoringTimestampSha256": "1fa18c9d4448418577cf9500648426d9c181c6a3aad6e57a639a0d07ce9f24df"
+      },
+      "absentIdsInsideWindow": [
+        "e42e2"
+      ],
+      "addedDrc": [],
+      "removedDrc": [],
+      "sameFullBottomPlot": false
+    },
+    "49": {
+      "mutation": {
+        "member": "FOOTPRINT/099d137bde9746588bfdf9f788024386.efoo",
+        "removed": [
+          "FILL",
+          "e28",
+          0,
+          "",
+          49,
+          0.2,
+          0,
+          [
+            [
+              "CIRCLE",
+              -162.386,
+              56.695,
+              2.362
+            ]
+          ],
+          0
+        ]
+      },
+      "archiveSha256": "a0aee7630a04f77dadb0337ae2b3c9eb0b1cbaa38c763d30c5f8407327de63c8",
+      "observed": {
+        "bbox": {
+          "left": 56.5,
+          "right": 147.4815,
+          "bottom": 51.5,
+          "top": 68.5
+        },
+        "graphics": [
+          {
+            "primitiveId": "e42e2",
+            "type": "Polyline",
+            "layerId": 48,
+            "net": "",
+            "bbox": {
+              "left": -1.063500000000003,
+              "right": 122.9835,
+              "top": 63.8929,
+              "bottom": -60.15409999999999
+            },
+            "locked": false,
+            "componentId": "e42",
+            "designator": "SW2"
+          },
+          {
+            "primitiveId": "e42e20",
+            "type": "Fill",
+            "layerId": 50,
+            "net": "",
+            "bbox": {
+              "left": 96.29350000000001,
+              "right": 112.2415,
+              "top": 80.7099,
+              "bottom": 60.8239
+            },
+            "locked": false,
+            "componentId": "e42",
+            "designator": "SW2"
+          }
+        ],
+        "layers": [
+          {
+            "id": 48,
+            "name": "Component Shape Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          },
+          {
+            "id": 49,
+            "name": "Component Marking Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          },
+          {
+            "id": 50,
+            "name": "Pin Soldering Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          }
+        ],
+        "bridge": {
+          "source": "packaged-entry",
+          "version": "0.6.0",
+          "host": "4.1.128",
+          "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+        },
+        "boardId": "b1a12ccb16cd4299832d2f7785461795",
+        "drc": [
+          {
+            "clearance": 0.7874,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0.6478502207251612,
+            "objects": [
+              [
+                "Copper Region(Filled)",
+                "e1167"
+              ],
+              [
+                "SMD Pad",
+                "e37e7"
+              ]
+            ],
+            "position": {
+              "x": 364.1405487044357,
+              "y": -42.518361291928414
+            },
+            "rule": "Copper_copperRegion"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "minDistance": 0.7030400000000014,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "TH Pad",
+                "e18"
+              ]
+            ],
+            "position": {
+              "x": -337.88530000000003,
+              "y": 0
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "minDistance": 1.141485003240035,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "Via",
+                "e807"
+              ]
+            ],
+            "position": {
+              "x": 421.16518701366726,
+              "y": 39.54766556278083
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e778e2"
+              ]
+            ],
+            "position": {
+              "x": 234.7459,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e779e2"
+              ]
+            ],
+            "position": {
+              "x": 256.3542,
+              "y": 102.5
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e780e2"
+              ]
+            ],
+            "position": {
+              "x": 316.4784,
+              "y": 102.5
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e781e2"
+              ]
+            ],
+            "position": {
+              "x": 289.7761,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e782e2"
+              ]
+            ],
+            "position": {
+              "x": 349.85929999999996,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e783e2"
+              ]
+            ],
+            "position": {
+              "x": 179.7157,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e784e2"
+              ]
+            ],
+            "position": {
+              "x": 428.5995,
+              "y": 23.759800000000002
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e785e2"
+              ]
+            ],
+            "position": {
+              "x": 428.5995,
+              "y": -25.452700000000004
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "kind": "Netlist Error",
+            "layers": [],
+            "objects": [
+              [
+                "Schematic Netlist",
+                ""
+              ]
+            ],
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "rule": "Import Changes"
+          },
+          {
+            "kind": "No Connection",
+            "layers": [
+              2
+            ],
+            "objects": [
+              [
+                "Track",
+                "e271"
+              ]
+            ],
+            "position": {
+              "x": 139.36115,
+              "y": 60.37965
+            },
+            "rule": "Common"
+          },
+          {
+            "kind": "No Connection",
+            "layers": [
+              2
+            ],
+            "objects": [
+              [
+                "Track",
+                "e276"
+              ]
+            ],
+            "position": {
+              "x": 52.5,
+              "y": 72.5
+            },
+            "rule": "Common"
+          }
+        ],
+        "rats": [
+          {
+            "primitiveId": "rate276e271",
+            "net": "KEY1",
+            "startId": "e276",
+            "endId": "e271",
+            "start": {
+              "x": 65,
+              "y": 60
+            },
+            "end": {
+              "x": 138.9815,
+              "y": 60
+            },
+            "length": 73.98150000000001,
+            "locked": false
+          }
+        ],
+        "ruleHash": "36d2a8b0c189849324e0522781cc60fb77960f3e7a76e63cc7507f40e9c6bf57",
+        "copperLines": 196,
+        "plotSha256": "028ecdbaf9df23c9f4f1d4ff2192c185af152419f3835c6b4e286f03a006d83e",
+        "plotIgnoringTimestampSha256": "67481f4ce1ebc38efe3b89333f93fdb8a99ed8cb8d6ab107b3e41159d3b0bf83"
+      },
+      "absentIdsInsideWindow": [
+        "e2e28"
+      ],
+      "addedDrc": [],
+      "removedDrc": [],
+      "sameFullBottomPlot": false
+    },
+    "50": {
+      "mutation": {
+        "member": "FOOTPRINT/20aa89f125be4389a385cdf2ad8b83d7.efoo",
+        "removed": [
+          "FILL",
+          "e20",
+          0,
+          "",
+          50,
+          0.2,
+          0,
+          [
+            [
+              78.739,
+              -35.433,
+              "L",
+              78.739,
+              -51.181,
+              59.053,
+              -51.181,
+              59.053,
+              -35.433,
+              78.739,
+              -35.433
+            ]
+          ],
+          0
+        ]
+      },
+      "archiveSha256": "9f9218011d568d1f4a139df09bbcb400435f5577c2d10f33f8586b89a61ad4bd",
+      "observed": {
+        "bbox": {
+          "left": 56.5,
+          "right": 147.4815,
+          "bottom": 51.5,
+          "top": 68.5
+        },
+        "graphics": [
+          {
+            "primitiveId": "e2e28",
+            "type": "Fill",
+            "layerId": 49,
+            "net": "",
+            "bbox": {
+              "left": 84.92399999999998,
+              "right": 89.84799999999998,
+              "top": 59.157000000000004,
+              "bottom": 54.233000000000004
+            },
+            "locked": false,
+            "componentId": "e2",
+            "designator": "USB1"
+          },
+          {
+            "primitiveId": "e42e2",
+            "type": "Polyline",
+            "layerId": 48,
+            "net": "",
+            "bbox": {
+              "left": -1.063500000000003,
+              "right": 122.9835,
+              "top": 63.8929,
+              "bottom": -60.15409999999999
+            },
+            "locked": false,
+            "componentId": "e42",
+            "designator": "SW2"
+          }
+        ],
+        "layers": [
+          {
+            "id": 48,
+            "name": "Component Shape Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          },
+          {
+            "id": 49,
+            "name": "Component Marking Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          },
+          {
+            "id": 50,
+            "name": "Pin Soldering Layer",
+            "type": "OTHER",
+            "layerStatus": 1
+          }
+        ],
+        "bridge": {
+          "source": "packaged-entry",
+          "version": "0.6.0",
+          "host": "4.1.128",
+          "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+        },
+        "boardId": "b1a12ccb16cd4299832d2f7785461795",
+        "drc": [
+          {
+            "clearance": 0.7874,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0.6478502207251612,
+            "objects": [
+              [
+                "Copper Region(Filled)",
+                "e1167"
+              ],
+              [
+                "SMD Pad",
+                "e37e7"
+              ]
+            ],
+            "position": {
+              "x": 364.1405487044357,
+              "y": -42.518361291928414
+            },
+            "rule": "Copper_copperRegion"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "minDistance": 0.7030400000000014,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "TH Pad",
+                "e18"
+              ]
+            ],
+            "position": {
+              "x": -337.88530000000003,
+              "y": 0
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              1
+            ],
+            "minDistance": 1.141485003240035,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "Via",
+                "e807"
+              ]
+            ],
+            "position": {
+              "x": 421.16518701366726,
+              "y": 39.54766556278083
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e778e2"
+              ]
+            ],
+            "position": {
+              "x": 234.7459,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e779e2"
+              ]
+            ],
+            "position": {
+              "x": 256.3542,
+              "y": 102.5
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e780e2"
+              ]
+            ],
+            "position": {
+              "x": 316.4784,
+              "y": 102.5
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e781e2"
+              ]
+            ],
+            "position": {
+              "x": 289.7761,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e782e2"
+              ]
+            ],
+            "position": {
+              "x": 349.85929999999996,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e783e2"
+              ]
+            ],
+            "position": {
+              "x": 179.7157,
+              "y": -104.19290000000001
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e784e2"
+              ]
+            ],
+            "position": {
+              "x": 428.5995,
+              "y": 23.759800000000002
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "clearance": 1.1811,
+            "kind": "Safe Spacing",
+            "layers": [
+              2
+            ],
+            "minDistance": 0,
+            "objects": [
+              [
+                "Board Outline",
+                "e9"
+              ],
+              [
+                "SMD Pad",
+                "e785e2"
+              ]
+            ],
+            "position": {
+              "x": 428.5995,
+              "y": -25.452700000000004
+            },
+            "rule": "copperThickness1oz"
+          },
+          {
+            "kind": "Netlist Error",
+            "layers": [],
+            "objects": [
+              [
+                "Schematic Netlist",
+                ""
+              ]
+            ],
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "rule": "Import Changes"
+          },
+          {
+            "kind": "No Connection",
+            "layers": [
+              2
+            ],
+            "objects": [
+              [
+                "Track",
+                "e271"
+              ]
+            ],
+            "position": {
+              "x": 139.36115,
+              "y": 60.37965
+            },
+            "rule": "Common"
+          },
+          {
+            "kind": "No Connection",
+            "layers": [
+              2
+            ],
+            "objects": [
+              [
+                "Track",
+                "e276"
+              ]
+            ],
+            "position": {
+              "x": 52.5,
+              "y": 72.5
+            },
+            "rule": "Common"
+          }
+        ],
+        "rats": [
+          {
+            "primitiveId": "rate276e271",
+            "net": "KEY1",
+            "startId": "e276",
+            "endId": "e271",
+            "start": {
+              "x": 65,
+              "y": 60
+            },
+            "end": {
+              "x": 138.9815,
+              "y": 60
+            },
+            "length": 73.98150000000001,
+            "locked": false
+          }
+        ],
+        "ruleHash": "36d2a8b0c189849324e0522781cc60fb77960f3e7a76e63cc7507f40e9c6bf57",
+        "copperLines": 196,
+        "plotSha256": "3eb68ed637181292fcf00aa17ba1fe52dd7e45bbbe9806e3e614dbda57a7b400",
+        "plotIgnoringTimestampSha256": "eea6ddd67544b5be5b0dca81a8019101d9bcdd95a02830110fe657d9ed50c5a8"
+      },
+      "absentIdsInsideWindow": [
+        "e42e20"
+      ],
+      "addedDrc": [],
+      "removedDrc": [],
+      "sameFullBottomPlot": false
+    }
+  },
+  "maskedSha256": "dcb4061aa1f0d654652d8a4c16e1badc311026fcdb2d55a55a9cd83963400ac2",
+  "baseline": {
+    "bbox": {
+      "left": 56.5,
+      "right": 147.4815,
+      "bottom": 51.5,
+      "top": 68.5
+    },
+    "graphics": [
+      {
+        "primitiveId": "e2e28",
+        "type": "Fill",
+        "layerId": 49,
+        "net": "",
+        "bbox": {
+          "left": 84.92399999999998,
+          "right": 89.84799999999998,
+          "top": 59.157000000000004,
+          "bottom": 54.233000000000004
+        },
+        "locked": false,
+        "componentId": "e2",
+        "designator": "USB1"
+      },
+      {
+        "primitiveId": "e42e2",
+        "type": "Polyline",
+        "layerId": 48,
+        "net": "",
+        "bbox": {
+          "left": -1.063500000000003,
+          "right": 122.9835,
+          "top": 63.8929,
+          "bottom": -60.15409999999999
+        },
+        "locked": false,
+        "componentId": "e42",
+        "designator": "SW2"
+      },
+      {
+        "primitiveId": "e42e20",
+        "type": "Fill",
+        "layerId": 50,
+        "net": "",
+        "bbox": {
+          "left": 96.29350000000001,
+          "right": 112.2415,
+          "top": 80.7099,
+          "bottom": 60.8239
+        },
+        "locked": false,
+        "componentId": "e42",
+        "designator": "SW2"
+      }
+    ],
+    "layers": [
+      {
+        "id": 48,
+        "name": "Component Shape Layer",
+        "type": "OTHER",
+        "layerStatus": 1
+      },
+      {
+        "id": 49,
+        "name": "Component Marking Layer",
+        "type": "OTHER",
+        "layerStatus": 1
+      },
+      {
+        "id": 50,
+        "name": "Pin Soldering Layer",
+        "type": "OTHER",
+        "layerStatus": 1
+      }
+    ],
+    "bridge": {
+      "source": "packaged-entry",
+      "version": "0.6.0",
+      "host": "4.1.128",
+      "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+    },
+    "boardId": "b1a12ccb16cd4299832d2f7785461795",
+    "drc": [
+      {
+        "clearance": 0.7874,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0.6478502207251612,
+        "objects": [
+          [
+            "Copper Region(Filled)",
+            "e1167"
+          ],
+          [
+            "SMD Pad",
+            "e37e7"
+          ]
+        ],
+        "position": {
+          "x": 364.1405487044357,
+          "y": -42.518361291928414
+        },
+        "rule": "Copper_copperRegion"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          1
+        ],
+        "minDistance": 0.7030400000000014,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "TH Pad",
+            "e18"
+          ]
+        ],
+        "position": {
+          "x": -337.88530000000003,
+          "y": 0
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          1
+        ],
+        "minDistance": 1.141485003240035,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "Via",
+            "e807"
+          ]
+        ],
+        "position": {
+          "x": 421.16518701366726,
+          "y": 39.54766556278083
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "SMD Pad",
+            "e778e2"
+          ]
+        ],
+        "position": {
+          "x": 234.7459,
+          "y": -104.19290000000001
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "SMD Pad",
+            "e779e2"
+          ]
+        ],
+        "position": {
+          "x": 256.3542,
+          "y": 102.5
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "SMD Pad",
+            "e780e2"
+          ]
+        ],
+        "position": {
+          "x": 316.4784,
+          "y": 102.5
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "SMD Pad",
+            "e781e2"
+          ]
+        ],
+        "position": {
+          "x": 289.7761,
+          "y": -104.19290000000001
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "SMD Pad",
+            "e782e2"
+          ]
+        ],
+        "position": {
+          "x": 349.85929999999996,
+          "y": -104.19290000000001
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "SMD Pad",
+            "e783e2"
+          ]
+        ],
+        "position": {
+          "x": 179.7157,
+          "y": -104.19290000000001
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "SMD Pad",
+            "e784e2"
+          ]
+        ],
+        "position": {
+          "x": 428.5995,
+          "y": 23.759800000000002
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "clearance": 1.1811,
+        "kind": "Safe Spacing",
+        "layers": [
+          2
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Board Outline",
+            "e9"
+          ],
+          [
+            "SMD Pad",
+            "e785e2"
+          ]
+        ],
+        "position": {
+          "x": 428.5995,
+          "y": -25.452700000000004
+        },
+        "rule": "copperThickness1oz"
+      },
+      {
+        "kind": "Netlist Error",
+        "layers": [],
+        "objects": [
+          [
+            "Schematic Netlist",
+            ""
+          ]
+        ],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "rule": "Import Changes"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          2
+        ],
+        "objects": [
+          [
+            "Track",
+            "e271"
+          ]
+        ],
+        "position": {
+          "x": 139.36115,
+          "y": 60.37965
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          2
+        ],
+        "objects": [
+          [
+            "Track",
+            "e276"
+          ]
+        ],
+        "position": {
+          "x": 52.5,
+          "y": 72.5
+        },
+        "rule": "Common"
+      }
+    ],
+    "rats": [
+      {
+        "primitiveId": "rate276e271",
+        "net": "KEY1",
+        "startId": "e276",
+        "endId": "e271",
+        "start": {
+          "x": 65,
+          "y": 60
+        },
+        "end": {
+          "x": 138.9815,
+          "y": 60
+        },
+        "length": 73.98150000000001,
+        "locked": false
+      }
+    ],
+    "ruleHash": "36d2a8b0c189849324e0522781cc60fb77960f3e7a76e63cc7507f40e9c6bf57",
+    "copperLines": 196,
+    "plotSha256": "58ea5081dadff555c86a946faee56c29d6195342d3371d09c7c887d44fddd4d0",
+    "plotIgnoringTimestampSha256": "645c4fd8801da9dd5246a8336aea2160f483562a9a4643caf0ea0d6c90790403"
+  },
+  "archiveStillMatches": true
+}
