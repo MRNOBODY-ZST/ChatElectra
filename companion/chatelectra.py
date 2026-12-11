@@ -30,6 +30,34 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def controller_sources(root):
+    """Raw checkout bytes in the directories used by the case and model controllers."""
+    patterns = ("companion/*.py", "extension/scripts/*.mjs", "extension/scripts/*.py",
+                ".agents/skills/*/scripts/*.mjs", ".agents/skills/*/scripts/*.py",
+                "extension/package.json", "extension/package-lock.json")
+    return {path.relative_to(root).as_posix(): digest(path.read_bytes())
+            for pattern in patterns for path in sorted(root.glob(pattern)) if path.is_file()}
+
+
+def checkout_at_launch(root):
+    try:
+        head = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "HEAD"],
+                              capture_output=True, check=True).stdout.decode("ascii").strip()
+        status = subprocess.run(["git", "-C", str(root), "status", "--porcelain=v1", "-z",
+                                 "--untracked-files=normal"], capture_output=True, check=True)
+        return head, not bool(status.stdout)
+    except (OSError, subprocess.CalledProcessError):
+        return None, None
+
+
+def compare_controller_sources(recorded, current):
+    ensure(isinstance(recorded, dict) and recorded, "This run did not record controller source hashes")
+    differences = sorted(path for path in recorded.keys() | current.keys()
+                         if recorded.get(path) != current.get(path))
+    ensure(not differences, "Controller source bytes differ: " + ", ".join(differences))
+    return len(recorded)
+
+
 def default_runs():
     data = os.environ.get("LOCALAPPDATA") if os.name == "nt" else os.environ.get("XDG_STATE_HOME")
     return Path(data or Path.home() / ".local/state") / "ChatElectra" / "runs"
@@ -320,6 +348,8 @@ def run_case(args):
     ensure(not args.native or name in ("shared-corridor","eco-4l"), "--native applies to shared-corridor or eco-4l")
     ensure(not args.model or name in ("mcu-2l","blocked-channel","eco-4l-bank"),
            "--model applies to mcu-2l, blocked-channel or eco-4l-bank")
+    head, clean = checkout_at_launch(ROOT)
+    sources = controller_sources(ROOT)
     runs.mkdir(parents=True, exist_ok=True)
     job = uuid.uuid4().hex
     work = runs / job
@@ -353,9 +383,9 @@ def run_case(args):
             command.extend(["--evidence-mode", evidence_mode])
     if args.native:
         command.append("--native")
-    git = subprocess.run(["git","-C",str(ROOT),"rev-parse","HEAD"], capture_output=True,text=True)
     manifest = {"id": job, "fixture": name, "fixtureSha256": digest(fixture.replace(b"\r\n", b"\n")),
-                "gitCommit": git.stdout.strip() if git.returncode == 0 else None, "native": args.native, "model": use_model,
+                "gitCommit": head, "gitWorktreeCleanAtLaunch": clean, "controllerSourcesSha256": sources,
+                "native": args.native, "model": use_model,
                 "started": timestamp(), "bridgeVersion": json.loads((ROOT / "extension/package.json").read_bytes())["version"]}
     if use_model and name in ("mcu-2l", "blocked-channel", "eco-4l-bank"):
         manifest["harness"] = args.harness or "codex"
@@ -402,6 +432,8 @@ def main():
     sub.add_parser("list",help="show the latest 30 runs")
     check = sub.add_parser("verify",help="recheck archived results and digest without launching EDA")
     check.add_argument("id")
+    check.add_argument("--compare-sources", action="store_true",
+                       help="also compare recorded controller source bytes with this checkout")
     sub.add_parser("doctor",help="check Python, Node, SQLite FTS5, the knowledge index and official MCP")
     args = parser.parse_args()
     if args.action == "doctor":
@@ -428,6 +460,10 @@ def main():
         ensure(row is not None, "unknown run ID")
         result=verify(args.runs / row["id"])
         ensure(row["status"]=="passed" and result["reportHash"]==row["report_hash"], "archived evidence differs from recorded completion")
+        if args.compare_sources:
+            manifest = json.loads((args.runs / row["id"] / "manifest.json").read_bytes())
+            result["controllerFilesMatched"] = compare_controller_sources(
+                manifest.get("controllerSourcesSha256"), controller_sources(ROOT))
         return {"id":row["id"],**result}
 
 

@@ -61,6 +61,7 @@ python companion/chatelectra.py verify <运行ID>
 - `doctor` 探测 Node、SQLite 知识索引与官方 MCP 传输。要核对正在打开的某块 PCB，使用工程 README 中带 session 和板 ID 的 smoke 命令。
 - `locked-guard` 验证单网绕开锁线与封堵窗口。 `shared-corridor` 在同一个副本上检查共享通道的两网，`--native` 额外建立一份原生路由对照副本。 `blocked-channel` 在双层 PCB 上验证锁定铜环的不可达证明与基线恢复。
 - `verify` 离线复核归档的验收字段、夹具摘要、报告以及已记录的截图哈希。重新测量实际 PCB 可以再次运行 `run`，每次都有独立工程和运行 ID。
+- 新运行的 `manifest.json` 在创建运行目录前记录 Git 修订、工作树是否干净，以及控制器目录中的 Python、JavaScript 和扩展 npm 清单的逐文件 SHA-256。用 `python companion/chatelectra.py verify <运行ID> --compare-sources` 核对本机这些文件的实际字节，包括行尾。根文档的改动会影响工作树状态，只有被列入哈希范围的文件才影响逐文件核对。运行中工程师改文件、操作系统、模型服务和已安装的宿主包另查相应回执。早期运行可继续用普通 `verify`。
 - Windows 默认把记录保存在当前用户的 `%LOCALAPPDATA%\ChatElectra\runs`。可在子命令前加 `--runs <目录>` 切换存储位置。强制结束进程后，可能保留 `running` 记录；按日志和宿主状态核对那一次运行。未完成的记录会保留用于排查。
 
 [双层不可达案例](../tests/cases/blocked-channel/README.md) · [共享通道实机记录](../tests/cases/shared-corridor/run.json) · [单网实机记录](../docs/evidence/route-selected-nets.json)
@@ -139,4 +140,4 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 
 单独的 `node extension/scripts/test-model-write.mjs ./model-report.json` 使用实际 Codex 帐户在新建并绑定的夹具上尝试“预览、写入、读网”。本机 Codex CLI 0.175.0 的非交互 exec 完成了预览，但在服务收到写请求前，客户端由于无法打开交互批准界面取消了该调用。模型返回 saved=false，独立核对新增副本数为零、源板与 DRC 未变。常规交互 Harness 的批准提示由客户端管理。另一个真实模型实验已在 A 板运行了 DRC 驱动的候选选择与控制器写入。[非交互调用记录](../docs/evidence/harness-write-approval.json) · [模型指导的 A 板运行](../tests/cases/mcu-2l/model-run.json)
 
-`mcu-2l` 在独立目录保留原生 MCU 工程及三个制造导出，可加 `--model` 使用本机已配置的 Codex，根据实际 DRC 选择串阻列位。 `eco-4l` 回放四器件接口的两个改位和旧铜替换，可加 `--native` 运行原生路由对照。两者的日志及报告同样可以用 `verify` 离线复核。
+`mcu-2l` 在独立目录保留原生 MCU 工程及三个制造导出，可加 `--harness codex` 或 `--harness claude`，根据实际 DRC 选择串阻列位。 `eco-4l` 回放四器件接口的两个改位和旧铜替换，可加 `--native` 运行原生路由对照。两者的日志及报告同样可以用 `verify` 离线复核。
