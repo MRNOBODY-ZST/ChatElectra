@@ -1,0 +1,339 @@
+{
+  "originalZipSha256": "c2966763dcde59e5761d68ef8eb726c54c06094b9b577a15272d2561b5c159b9",
+  "pcbSha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+  "maskedSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+  "splitSchematicSha256": "b053c61527a2f7e554d90b0853a8eb5ca0ba1b6e83a6165b7d25bc61d76a52c0",
+  "scope": "one frozen LED mask; real schematic",
+  "adapter": {
+    "host": "JLCEDA Pro 4.1.128.eafc08c8",
+    "revision": "27c97a36958cb65ee7529a5410650d07b9a1a3d2",
+    "schematicSha256": "b053c61527a2f7e554d90b0853a8eb5ca0ba1b6e83a6165b7d25bc61d76a52c0",
+    "pcbSha256": "28605b3290a933ecadd04c00f2d13f8bcc38d93c6f7271342bc9b741feb810b3",
+    "initial": {
+      "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "boards": [
+        {
+          "name": "TinyFPGA-BX",
+          "schematic": "240b9c508235f5e1"
+        }
+      ],
+      "pcbs": [],
+      "schematics": [
+        {
+          "uuid": "240b9c508235f5e1",
+          "name": "TinyFPGA-BX",
+          "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+          "pages": [
+            {
+              "uuid": "30968987fbc1647d",
+              "name": "TinyFPGA-BX",
+              "parent": "240b9c508235f5e1"
+            }
+          ]
+        }
+      ]
+    },
+    "existingProjectImport": {
+      "uuid": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "name": "TinyFPGA-BX"
+    },
+    "beforeAttach": {
+      "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "boards": [
+        {
+          "name": "TinyFPGA-BX",
+          "schematic": "240b9c508235f5e1"
+        }
+      ],
+      "pcbs": [
+        {
+          "uuid": "5140a5f15d6fcb95",
+          "name": "TinyFPGA-BX",
+          "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1"
+        }
+      ],
+      "schematics": [
+        {
+          "uuid": "240b9c508235f5e1",
+          "name": "TinyFPGA-BX",
+          "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+          "pages": [
+            {
+              "uuid": "30968987fbc1647d",
+              "name": "TinyFPGA-BX",
+              "parent": "240b9c508235f5e1"
+            }
+          ]
+        }
+      ]
+    },
+    "attached": {
+      "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "boards": [
+        {
+          "name": "TinyFPGA-BX_1",
+          "pcb": "5140a5f15d6fcb95",
+          "schematic": "240b9c508235f5e1"
+        }
+      ],
+      "pcbs": [
+        {
+          "uuid": "5140a5f15d6fcb95",
+          "name": "TinyFPGA-BX",
+          "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1"
+        }
+      ],
+      "schematics": [
+        {
+          "uuid": "240b9c508235f5e1",
+          "name": "TinyFPGA-BX",
+          "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+          "pages": [
+            {
+              "uuid": "30968987fbc1647d",
+              "name": "TinyFPGA-BX",
+              "parent": "240b9c508235f5e1"
+            }
+          ]
+        }
+      ]
+    },
+    "savedSession": "c234d4b5-58dd-4aed-9ae1-0db0f01f0c47"
+  },
+  "query": {
+    "session": "bf0c6372-9859-4668-96d7-be91ecf76b4a",
+    "boardId": "5140a5f15d6fcb95",
+    "nets": [
+      "LED"
+    ],
+    "layer": 1,
+    "bounds": {
+      "left": 5862.53409448819,
+      "bottom": -4354.18437007874,
+      "right": 5962.53409448819,
+      "top": -4144.891771653543
+    },
+    "copyScope": "board-with-schematic"
+  },
+  "preview": {
+    "status": "planned",
+    "reason": "direct-trace-gap",
+    "gridMil": 10,
+    "expandedStates": 0,
+    "obstacleChecks": 0,
+    "blockerIds": [],
+    "points": [
+      {
+        "x": 5912.53409448819,
+        "y": -4304.18437007874
+      },
+      {
+        "x": 5912.53409448819,
+        "y": -4194.891771653543
+      }
+    ],
+    "lengthMil": 109.29259842519696,
+    "bendCount": 0,
+    "boardId": "5140a5f15d6fcb95",
+    "net": "LED",
+    "layer": 1,
+    "bounds": {
+      "left": 5862.53409448819,
+      "bottom": -4354.18437007874,
+      "right": 5962.53409448819,
+      "top": -4144.891771653543
+    },
+    "usableBounds": {
+      "left": 5862.53409448819,
+      "right": 5962.53409448819,
+      "bottom": -4354.18437007874,
+      "top": -4144.891771653543
+    },
+    "widthMil": 3.937007874015748,
+    "clearanceMil": 3.93700787401575,
+    "maxStates": 20000,
+    "copyScope": "board-with-schematic",
+    "sourceRevision": "84dd9c552b7a48050ad29fd109a9c1d494960e06b950a8cb14273e204e3ebfb1",
+    "ruleSources": {
+      "width": {
+        "field": "Track",
+        "reference": "default",
+        "ruleKey": "Default",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Physics",
+          "Track",
+          "Default"
+        ]
+      },
+      "widthRangeMil": [
+        3.93700787401575,
+        100
+      ],
+      "spacing": {
+        "field": "Safe Spacing",
+        "reference": "default",
+        "ruleKey": "Default",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Spacing",
+          "Safe Spacing",
+          "Default"
+        ]
+      },
+      "table": "1",
+      "foreignSpacing": [],
+      "netScan": {
+        "nets": 70,
+        "pages": 2,
+        "checkedForeignNets": 69,
+        "strategy": "identical-direct-assignments",
+        "inspectedRepresentatives": 1
+      }
+    },
+    "courtyardGraphics": [
+      {
+        "id": "ie20ie35",
+        "componentId": "ie20",
+        "designator": "J5",
+        "layer": 75,
+        "layerName": "B.CrtYd"
+      }
+    ],
+    "connectedAnchorContinuations": [
+      "ie1064"
+    ],
+    "endpointIds": [
+      "ie1063",
+      "ie1067"
+    ],
+    "obstacleCount": 0,
+    "connectionMode": "trace-end-gap",
+    "widthSelection": "matching-existing-traces-within-layer-limits",
+    "boardOutline": {
+      "kind": "rectangle",
+      "records": 1,
+      "edgeClearanceMil": 3.93700787401575,
+      "edgeBoxes": 0
+    },
+    "directProbe": {
+      "verdict": "no-conflict-in-checked-primitives",
+      "conflictIds": [],
+      "hasMore": false
+    },
+    "baselineId": "4959f40e5272f4fbfa42e0fa1983f2857f64fab487bb50fa90ce776c53f28489"
+  },
+  "applyRequest": {
+    "session": "bf0c6372-9859-4668-96d7-be91ecf76b4a",
+    "boardId": "5140a5f15d6fcb95",
+    "nets": [
+      "LED"
+    ],
+    "layer": 1,
+    "bounds": {
+      "left": 5862.53409448819,
+      "bottom": -4354.18437007874,
+      "right": 5962.53409448819,
+      "top": -4144.891771653543
+    },
+    "copyScope": "board-with-schematic",
+    "requestId": "tinyfpga-real-led-a06894efd43640fbb6fa396b4c5dcb5e",
+    "baselineId": "4959f40e5272f4fbfa42e0fa1983f2857f64fab487bb50fa90ce776c53f28489"
+  },
+  "write": {
+    "sourceBoardId": "5140a5f15d6fcb95",
+    "requestId": "tinyfpga-real-led-a06894efd43640fbb6fa396b4c5dcb5e",
+    "copyScope": "board-with-schematic",
+    "state": "completed",
+    "geometryVerified": true,
+    "protectedRecordsVerified": true,
+    "saved": true,
+    "verified": false,
+    "sourcePair": {
+      "projectId": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "boardName": "TinyFPGA-BX_1",
+      "pcbId": "5140a5f15d6fcb95",
+      "schematicId": "240b9c508235f5e1",
+      "pageIds": [
+        "30968987fbc1647d"
+      ]
+    },
+    "copyBoardName": "TinyFPGA-BX_2",
+    "copyId": "4f161d9d48e2d720",
+    "copyPair": {
+      "projectId": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "boardName": "TinyFPGA-BX_2",
+      "pcbId": "4f161d9d48e2d720",
+      "schematicId": "c21d160920d4b2c3",
+      "pageIds": [
+        "612f3cabb9e67714"
+      ]
+    },
+    "savedDesignSha256": "36313b01693e11560a58e885bc5be65482747c507a693a06ed3883c20f3c12f6",
+    "net": "LED",
+    "layer": 1,
+    "widthMil": 3.937007874015748,
+    "segments": [
+      {
+        "id": "390ad73dd59452fb",
+        "start": {
+          "x": 5912.53409448819,
+          "y": -4304.18437007874
+        },
+        "end": {
+          "x": 5912.53409448819,
+          "y": -4194.891771653543
+        }
+      }
+    ]
+  },
+  "persistentReceipt": {
+    "sourceBoardId": "5140a5f15d6fcb95",
+    "requestId": "tinyfpga-real-led-a06894efd43640fbb6fa396b4c5dcb5e",
+    "copyScope": "board-with-schematic",
+    "state": "completed",
+    "geometryVerified": true,
+    "protectedRecordsVerified": true,
+    "saved": true,
+    "verified": false,
+    "sourcePair": {
+      "projectId": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "boardName": "TinyFPGA-BX_1",
+      "pcbId": "5140a5f15d6fcb95",
+      "schematicId": "240b9c508235f5e1",
+      "pageIds": [
+        "30968987fbc1647d"
+      ]
+    },
+    "copyBoardName": "TinyFPGA-BX_2",
+    "copyId": "4f161d9d48e2d720",
+    "copyPair": {
+      "projectId": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "boardName": "TinyFPGA-BX_2",
+      "pcbId": "4f161d9d48e2d720",
+      "schematicId": "c21d160920d4b2c3",
+      "pageIds": [
+        "612f3cabb9e67714"
+      ]
+    },
+    "savedDesignSha256": "36313b01693e11560a58e885bc5be65482747c507a693a06ed3883c20f3c12f6",
+    "net": "LED",
+    "layer": 1,
+    "widthMil": 3.937007874015748,
+    "segments": [
+      {
+        "id": "390ad73dd59452fb",
+        "start": {
+          "x": 5912.53409448819,
+          "y": -4304.18437007874
+        },
+        "end": {
+          "x": 5912.53409448819,
+          "y": -4194.891771653543
+        }
+      }
+    ]
+  }
+}

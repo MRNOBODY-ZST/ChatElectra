@@ -1,0 +1,466 @@
+{
+  "checks": {
+    "frozenInputs": true,
+    "savedReceipt": true,
+    "originalElectrical": true,
+    "beforeElectrical": true,
+    "sourceElectrical": true,
+    "copyElectrical": true,
+    "independentColdReads": true,
+    "boardCopy": true,
+    "drawingAndSchematicDrc": true,
+    "physicalContentsAfterCopy": true,
+    "netlistsAfterCopy": true,
+    "sourceKept": true,
+    "oneNewCopperRecord": true,
+    "unchangedOtherCopper": true,
+    "planFromMaskedAnchors": true,
+    "ratlines": true,
+    "drcDelta": true
+  },
+  "verified": true,
+  "binding": {
+    "original": {
+      "status": "paired",
+      "project": "92ec957f01ce5d3db2135540ee4b52e54afc0840a2442f744e0eceaae7c3bc6b",
+      "pcb": "9a1a58e3baa3917f",
+      "boardName": "TinyFPGA-BX_1",
+      "schematic": "240b9c508235f5e1",
+      "pages": [
+        "30968987fbc1647d"
+      ]
+    },
+    "before": {
+      "status": "paired",
+      "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "pcb": "5140a5f15d6fcb95",
+      "boardName": "TinyFPGA-BX_1",
+      "schematic": "240b9c508235f5e1",
+      "pages": [
+        "30968987fbc1647d"
+      ]
+    },
+    "source": {
+      "status": "paired",
+      "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "pcb": "5140a5f15d6fcb95",
+      "boardName": "TinyFPGA-BX_1",
+      "schematic": "240b9c508235f5e1",
+      "pages": [
+        "30968987fbc1647d"
+      ]
+    },
+    "copy": {
+      "status": "paired",
+      "project": "338a546d0b7a8ab465568c062d21e0c5d52d1e4a1034523cbe16a7f49e0d29c1",
+      "pcb": "4f161d9d48e2d720",
+      "boardName": "TinyFPGA-BX_2",
+      "schematic": "c21d160920d4b2c3",
+      "pages": [
+        "612f3cabb9e67714"
+      ]
+    }
+  },
+  "addedCopper": [
+    {
+      "a": [
+        5912.534100000001,
+        -4304.1844
+      ],
+      "b": [
+        5912.534100000001,
+        -4194.8918
+      ],
+      "id": "390ad73dd59452fb",
+      "layer": 1,
+      "locked": false,
+      "net": "LED",
+      "width": 3.937
+    }
+  ],
+  "originalLine": {
+    "a": [
+      5912.53409448819,
+      -4304.18437007874
+    ],
+    "b": [
+      5912.53409448819,
+      -4194.891771653543
+    ],
+    "id": "ie1066",
+    "layer": 1,
+    "locked": false,
+    "net": "LED",
+    "width": 3.937007874015748
+  },
+  "newCopperReadbackDifferences": {
+    "maxAxisMil": 2.9921259738330264e-05,
+    "absoluteWidthMil": 7.87401574831037e-06
+  },
+  "anchors": [
+    "ie1063",
+    "ie1067"
+  ],
+  "counts": {
+    "original": {
+      "nativeRecords": 1721,
+      "rats": 2,
+      "ledRats": 0,
+      "physicalPads": 231,
+      "commonUids": 44,
+      "schematicEndpoints": 224,
+      "pageDrawing": {
+        "docType": "SCH_PAGE",
+        "documentUuid": "30968987fbc1647d",
+        "drawingRecords": 1816,
+        "drawingKinds": {
+          "CANVAS": 1,
+          "COMPONENT": 191,
+          "ATTR": 1179,
+          "TEXT": 9,
+          "WIRE": 145,
+          "LINE": 291
+        },
+        "drawingSha256": "f37edcda1675a21632423b458a9165ac59dc7ca40942857b9da58967b20c57fa"
+      },
+      "schDrcRecords": {
+        "CHECKFLOATPIN": 1,
+        "MISSFOOTPRINT": 51,
+        "SHOWDANDLING": 6
+      },
+      "pcbDrc": {
+        "status": "observed",
+        "total": 19,
+        "kinds": {
+          "Netlist Error": 1,
+          "No Connection": 3,
+          "Other Spacing": 14,
+          "Safe Spacing": 1
+        },
+        "rules": [
+          {
+            "kind": "Netlist Error",
+            "rule": "Import Changes",
+            "count": 1
+          },
+          {
+            "kind": "No Connection",
+            "rule": "Common",
+            "count": 3
+          },
+          {
+            "kind": "Other Spacing",
+            "rule": "otherClearance",
+            "count": 14
+          },
+          {
+            "kind": "Safe Spacing",
+            "rule": "Default",
+            "count": 1
+          }
+        ],
+        "importChanges": 1
+      }
+    },
+    "before": {
+      "nativeRecords": 1720,
+      "rats": 3,
+      "ledRats": 1,
+      "physicalPads": 231,
+      "commonUids": 44,
+      "schematicEndpoints": 224,
+      "pageDrawing": {
+        "docType": "SCH_PAGE",
+        "documentUuid": "30968987fbc1647d",
+        "drawingRecords": 1816,
+        "drawingKinds": {
+          "CANVAS": 1,
+          "COMPONENT": 191,
+          "ATTR": 1179,
+          "TEXT": 9,
+          "WIRE": 145,
+          "LINE": 291
+        },
+        "drawingSha256": "f37edcda1675a21632423b458a9165ac59dc7ca40942857b9da58967b20c57fa"
+      },
+      "schDrcRecords": {
+        "CHECKFLOATPIN": 1,
+        "MISSFOOTPRINT": 51,
+        "SHOWDANDLING": 6
+      },
+      "pcbDrc": {
+        "status": "observed",
+        "total": 21,
+        "kinds": {
+          "Netlist Error": 1,
+          "No Connection": 5,
+          "Other Spacing": 14,
+          "Safe Spacing": 1
+        },
+        "rules": [
+          {
+            "kind": "Netlist Error",
+            "rule": "Import Changes",
+            "count": 1
+          },
+          {
+            "kind": "No Connection",
+            "rule": "Common",
+            "count": 5
+          },
+          {
+            "kind": "Other Spacing",
+            "rule": "otherClearance",
+            "count": 14
+          },
+          {
+            "kind": "Safe Spacing",
+            "rule": "Default",
+            "count": 1
+          }
+        ],
+        "importChanges": 1
+      }
+    },
+    "source": {
+      "nativeRecords": 1720,
+      "rats": 3,
+      "ledRats": 1,
+      "physicalPads": 231,
+      "commonUids": 44,
+      "schematicEndpoints": 224,
+      "pageDrawing": {
+        "docType": "SCH_PAGE",
+        "documentUuid": "30968987fbc1647d",
+        "drawingRecords": 1816,
+        "drawingKinds": {
+          "CANVAS": 1,
+          "COMPONENT": 191,
+          "ATTR": 1179,
+          "TEXT": 9,
+          "WIRE": 145,
+          "LINE": 291
+        },
+        "drawingSha256": "f37edcda1675a21632423b458a9165ac59dc7ca40942857b9da58967b20c57fa"
+      },
+      "schDrcRecords": {
+        "CHECKFLOATPIN": 1,
+        "MISSFOOTPRINT": 51,
+        "SHOWDANDLING": 6
+      },
+      "pcbDrc": {
+        "status": "observed",
+        "total": 21,
+        "kinds": {
+          "Netlist Error": 1,
+          "No Connection": 5,
+          "Other Spacing": 14,
+          "Safe Spacing": 1
+        },
+        "rules": [
+          {
+            "kind": "Netlist Error",
+            "rule": "Import Changes",
+            "count": 1
+          },
+          {
+            "kind": "No Connection",
+            "rule": "Common",
+            "count": 5
+          },
+          {
+            "kind": "Other Spacing",
+            "rule": "otherClearance",
+            "count": 14
+          },
+          {
+            "kind": "Safe Spacing",
+            "rule": "Default",
+            "count": 1
+          }
+        ],
+        "importChanges": 1
+      }
+    },
+    "copy": {
+      "nativeRecords": 1721,
+      "rats": 2,
+      "ledRats": 0,
+      "physicalPads": 231,
+      "commonUids": 44,
+      "schematicEndpoints": 224,
+      "pageDrawing": {
+        "docType": "SCH_PAGE",
+        "documentUuid": "612f3cabb9e67714",
+        "drawingRecords": 1816,
+        "drawingKinds": {
+          "CANVAS": 1,
+          "COMPONENT": 191,
+          "ATTR": 1179,
+          "TEXT": 9,
+          "WIRE": 145,
+          "LINE": 291
+        },
+        "drawingSha256": "f37edcda1675a21632423b458a9165ac59dc7ca40942857b9da58967b20c57fa"
+      },
+      "schDrcRecords": {
+        "CHECKFLOATPIN": 1,
+        "MISSFOOTPRINT": 51,
+        "SHOWDANDLING": 6
+      },
+      "pcbDrc": {
+        "status": "observed",
+        "total": 19,
+        "kinds": {
+          "Netlist Error": 1,
+          "No Connection": 3,
+          "Other Spacing": 14,
+          "Safe Spacing": 1
+        },
+        "rules": [
+          {
+            "kind": "Netlist Error",
+            "rule": "Import Changes",
+            "count": 1
+          },
+          {
+            "kind": "No Connection",
+            "rule": "Common",
+            "count": 3
+          },
+          {
+            "kind": "Other Spacing",
+            "rule": "otherClearance",
+            "count": 14
+          },
+          {
+            "kind": "Safe Spacing",
+            "rule": "Default",
+            "count": 1
+          }
+        ],
+        "importChanges": 1
+      }
+    }
+  },
+  "pcbDrcChanges": {
+    "originalToBefore": {
+      "status": "observed",
+      "removed": [],
+      "added": [
+        {
+          "count": 1,
+          "record": {
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "ie1063"
+              ]
+            ],
+            "position": {
+              "x": 5909.613503937007,
+              "y": -4307.104960629922
+            },
+            "rule": "Common"
+          }
+        },
+        {
+          "count": 1,
+          "record": {
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "ie1067"
+              ]
+            ],
+            "position": {
+              "x": 5895.983287401576,
+              "y": -4178.340964566929
+            },
+            "rule": "Common"
+          }
+        }
+      ],
+      "importChanges": {
+        "before": 1,
+        "after": 1
+      }
+    },
+    "beforeToSource": {
+      "status": "observed",
+      "removed": [],
+      "added": [],
+      "importChanges": {
+        "before": 1,
+        "after": 1
+      }
+    },
+    "sourceToCopy": {
+      "status": "observed",
+      "removed": [
+        {
+          "count": 1,
+          "record": {
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "ie1063"
+              ]
+            ],
+            "position": {
+              "x": 5909.613503937007,
+              "y": -4307.104960629922
+            },
+            "rule": "Common"
+          }
+        },
+        {
+          "count": 1,
+          "record": {
+            "kind": "No Connection",
+            "layers": [
+              1
+            ],
+            "objects": [
+              [
+                "Track",
+                "ie1067"
+              ]
+            ],
+            "position": {
+              "x": 5895.983287401576,
+              "y": -4178.340964566929
+            },
+            "rule": "Common"
+          }
+        }
+      ],
+      "added": [],
+      "importChanges": {
+        "before": 1,
+        "after": 1
+      }
+    },
+    "originalToCopy": {
+      "status": "observed",
+      "removed": [],
+      "added": [],
+      "importChanges": {
+        "before": 1,
+        "after": 1
+      }
+    }
+  }
+}

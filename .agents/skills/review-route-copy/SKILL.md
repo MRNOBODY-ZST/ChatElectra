@@ -57,3 +57,5 @@ node $audit compare --before './before.json' --after './after.json'
 使用 `copyScope=board-with-schematic` 后，对照回执与独立重开的工程树，逐页核对各自的父原理图、页 UUID、图形记录和网表。导入单个 PCB 时宿主可能生成有图框的模板页。若页网表的 `components` 为空，写明模板页归属、零电气器件和上游原理图的导入情况。未取得上游原理图时，将原理图电气保真度标为未知；DRC 中的 `Import Changes` 按实际增减单列。
 
 若另有上游原理图、符号库与 PCB，先固定同一修订。按端子集合比较源网表和焊盘归网，逐项保留同一逻辑脚映射的多个物理焊盘。回到宿主时，身份、脚号和归网分别取证。不同器件可能有完全相同的物理焊盘编号组合，此时单凭组合不能唯一确定位号。报出已定位和仍有歧义的数量，并注明原理图是否实际导入了当前工程。[TinyFPGA 同版源文件与宿主记录](../../../evaluation/rule-regression/tinyfpga-electrical/README.md)
+
+已有真实配对工程回执时，同时复核 PCB 与原理图两端的 JLCEDA 逐脚网表、原生焊盘与两侧 DRC。跨副本比较原理图 DRC 时，先核实每条诊断所属的真实页 UUID，再比较规则、引脚、图元与其他属性；复制后的页有新 UUID。对照冻结原版铜时，记录冷重开坐标/线宽精度与实测偏差。TinyFPGA 的 LED 夹具有 44 个共同 UID、224 个逻辑脚、231 个物理焊盘，可直接运行 `python -B evaluation/review_tinyfpga_electrical_route.py` 重放。[真实原理图随 Board 复制的 LED 断口](../../../evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/led-route/README.md)

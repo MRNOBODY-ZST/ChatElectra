@@ -139,12 +139,7 @@ def pack(project, destination):
     return {name: digest(data) for name, data in sorted(files.items())}
 
 
-def capture(work, output):
-    sheet, _ = split_wires((CASE / SCHEMATIC).read_bytes())
-    with ZipFile(CASE / "project-input.zip") as src:
-        pcb = src.read(PCB_NAME)
-    if digest(pcb) != HASHES[PCB_NAME]:
-        raise ValueError("Original KiCad PCB checksum mismatch")
+def prepare_pair(work, sheet, pcb):
     seed = json.loads(subprocess.check_output(["node", str(ROOT.parent / "extension/scripts/routing-benchmark.mjs"),
                                                "--export", str(work / "seed")]))
     with hidden(Path(seed["projectPath"])) as converter:
@@ -182,8 +177,18 @@ def capture(work, output):
             raise ValueError("Board membership not confirmed")
         first = analyze(snapshot(work, s, q, save=True))
         report["savedSession"] = s
+    return project, q, tree, first, report
+
+
+def capture(work, output):
+    sheet, _ = split_wires((CASE / SCHEMATIC).read_bytes())
+    with ZipFile(CASE / "project-input.zip") as src:
+        pcb = src.read(PCB_NAME)
+    if digest(pcb) != HASHES[PCB_NAME]:
+        raise ValueError("Original KiCad PCB checksum mismatch")
+    project, q, tree, first, report = prepare_pair(work, sheet, pcb)
     with hidden(project) as cold:
-        if cold == s or invoke(work, cold, INVENTORY) != tree:
+        if cold == report["savedSession"] or invoke(work, cold, INVENTORY) != tree:
             raise ValueError("Hierarchy changed after close/reopen")
         cold_read = snapshot(work, cold, q)
         if analyze(cold_read) != first:
