@@ -1,0 +1,30 @@
+{
+  "harness": "claude",
+  "version": "2.1.90 (Claude Code)",
+  "reportedModel": "claude-opus-4-6",
+  "seconds": 12.323,
+  "caseSha256": "5c20b28b074e41e4e2c5d3ea0d72f4b9826dd7270b130bce77bee780f2796f72",
+  "boardId": "79fcdcfd7cabd41a",
+  "processExit": 0,
+  "modelToolCalls": [
+    [
+      "chatelectra_workbench",
+      "capture_board_view"
+    ]
+  ],
+  "unexpectedEvents": [],
+  "capturedFrames": [
+    {
+      "boardId": "79fcdcfd7cabd41a",
+      "sha256": "123f4455ae6337458cf900ac5ecca99a3841246baa4dac7e7d1442eaa9fb8b4c",
+      "bytes": 112774
+    }
+  ],
+  "sameReferenceFrame": true,
+  "answer": {
+    "digits": "224",
+    "verticalNet": "GND",
+    "powerNet": "+3V3"
+  },
+  "passed": false
+}
