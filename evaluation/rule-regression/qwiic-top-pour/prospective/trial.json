@@ -1,0 +1,433 @@
+{
+  "rules": {
+    "boardId": "52caa9452ee66dee",
+    "net": "ENCODER_A",
+    "unit": "mil",
+    "configurationName": "",
+    "assignments": [
+      {
+        "scope": "net",
+        "name": "ENCODER_A",
+        "references": {
+          "Track": "default",
+          "Via Size": "default",
+          "Safe Spacing": "default"
+        }
+      }
+    ],
+    "track": {
+      "state": "resolved",
+      "source": {
+        "field": "Track",
+        "reference": "default",
+        "ruleKey": "trackWidth",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Physics",
+          "Track",
+          "trackWidth"
+        ]
+      },
+      "nativeStatus": 1,
+      "rows": [
+        {
+          "key": "1",
+          "layerId": 1,
+          "minMil": 6,
+          "defaultMil": 6,
+          "maxMil": 100
+        }
+      ]
+    },
+    "via": {
+      "state": "resolved",
+      "source": {
+        "field": "Via Size",
+        "reference": "default",
+        "ruleKey": "viaSize",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Physics",
+          "Via Size",
+          "viaSize"
+        ]
+      },
+      "outerDiameterMil": 38,
+      "holeDiameterMil": 24,
+      "outerMinMil": 25.811,
+      "outerMaxMil": 78.7402,
+      "holeMinMil": 11.811,
+      "holeMaxMil": 393.7
+    },
+    "spacing": {
+      "state": "resolved",
+      "source": {
+        "field": "Safe Spacing",
+        "reference": "default",
+        "ruleKey": "safeClearance",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Spacing",
+          "Safe Spacing",
+          "safeClearance"
+        ]
+      },
+      "tables": [
+        {
+          "tableKey": "1",
+          "nativeStatus": 1,
+          "trackClearances": [
+            {
+              "other": "Track",
+              "clearanceMil": 6,
+              "cells": [
+                {
+                  "row": 0,
+                  "column": 0,
+                  "clearanceMil": 6
+                }
+              ]
+            },
+            {
+              "other": "SMD Pad",
+              "clearanceMil": 6,
+              "cells": [
+                {
+                  "row": 1,
+                  "column": 0,
+                  "clearanceMil": 6
+                }
+              ]
+            },
+            {
+              "other": "TH Pad",
+              "clearanceMil": 6,
+              "cells": [
+                {
+                  "row": 2,
+                  "column": 0,
+                  "clearanceMil": 6
+                }
+              ]
+            },
+            {
+              "other": "Via",
+              "clearanceMil": 6,
+              "cells": [
+                {
+                  "row": 5,
+                  "column": 0,
+                  "clearanceMil": 6
+                }
+              ]
+            },
+            {
+              "other": "Board Outline",
+              "clearanceMil": 6,
+              "cells": [
+                {
+                  "row": 11,
+                  "column": 0,
+                  "clearanceMil": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "differentialPairs": {
+      "state": "resolved",
+      "items": []
+    },
+    "applicability": {
+      "scope": "nominal-configuration",
+      "netPairOverrides": "not-evaluated",
+      "regionalOverrides": "not-evaluated",
+      "spacingTableLayerMapping": "not-evaluated"
+    }
+  },
+  "region": {
+    "boardId": "52caa9452ee66dee",
+    "unit": "mil",
+    "bbox": {
+      "left": 740,
+      "right": 860,
+      "bottom": 745.0000000000001,
+      "top": 785.0000000000001
+    },
+    "layers": [
+      1
+    ],
+    "items": [
+      {
+        "id": "eb3268e016b6f10d",
+        "type": "Poured",
+        "net": "GND",
+        "layer": 1,
+        "locked": false,
+        "bbox": {
+          "left": 6.100000000000034,
+          "right": 1193.9,
+          "top": 993.9,
+          "bottom": 6.099999999999963
+        },
+        "detail": {
+          "kind": "summary"
+        }
+      },
+      {
+        "id": "ie178",
+        "type": "Line",
+        "net": "ENCODER_A",
+        "layer": 1,
+        "locked": false,
+        "bbox": {
+          "left": 747,
+          "right": 763,
+          "top": 768.0000000000001,
+          "bottom": 752
+        },
+        "detail": {
+          "kind": "line",
+          "start": {
+            "x": 760,
+            "y": 765.0000000000001
+          },
+          "end": {
+            "x": 750,
+            "y": 755
+          },
+          "widthMil": 6.000000000000001
+        }
+      },
+      {
+        "id": "ie180",
+        "type": "Line",
+        "net": "ENCODER_A",
+        "layer": 1,
+        "locked": false,
+        "bbox": {
+          "left": 852,
+          "right": 909.535433070866,
+          "top": 753,
+          "bottom": 747
+        },
+        "detail": {
+          "kind": "line",
+          "start": {
+            "x": 906.535433070866,
+            "y": 750
+          },
+          "end": {
+            "x": 855,
+            "y": 750
+          },
+          "widthMil": 6.000000000000001
+        }
+      },
+      {
+        "id": "ie181",
+        "type": "Line",
+        "net": "ENCODER_A",
+        "layer": 1,
+        "locked": false,
+        "bbox": {
+          "left": 837,
+          "right": 858,
+          "top": 768.0000000000001,
+          "bottom": 747
+        },
+        "detail": {
+          "kind": "line",
+          "start": {
+            "x": 855,
+            "y": 750
+          },
+          "end": {
+            "x": 840,
+            "y": 765.0000000000001
+          },
+          "widthMil": 6.000000000000001
+        }
+      },
+      {
+        "id": "ie182",
+        "type": "Line",
+        "net": "ENCODER_A",
+        "layer": 1,
+        "locked": false,
+        "bbox": {
+          "left": 747,
+          "right": 753,
+          "top": 758,
+          "bottom": 697.0000000000002
+        },
+        "detail": {
+          "kind": "line",
+          "start": {
+            "x": 750,
+            "y": 755
+          },
+          "end": {
+            "x": 750,
+            "y": 700.0000000000001
+          },
+          "widthMil": 6.000000000000001
+        }
+      },
+      {
+        "id": "ie370",
+        "type": "Component",
+        "net": "",
+        "layer": 1,
+        "locked": false,
+        "bbox": {
+          "left": 686.0078699999999,
+          "right": 813.9921300000001,
+          "top": 753.55906,
+          "bottom": 696.44094
+        },
+        "detail": {
+          "kind": "summary"
+        }
+      },
+      {
+        "id": "ie53",
+        "type": "Pour",
+        "net": "GND",
+        "layer": 1,
+        "locked": false,
+        "bbox": {
+          "left": -0.1,
+          "right": 1200.1000000000001,
+          "top": 1000.1,
+          "bottom": -0.1
+        },
+        "detail": {
+          "kind": "pour",
+          "frameWidthMil": 0.2,
+          "method": "solid",
+          "priority": 2,
+          "preserveSilos": false,
+          "link": {
+            "state": "linked-fills-observed",
+            "id": "ie53",
+            "parent": "ie53",
+            "layer": 1,
+            "fillCount": 38
+          }
+        }
+      }
+    ],
+    "hasMore": false,
+    "total": 7
+  },
+  "diagnosis": {
+    "boardId": "52caa9452ee66dee",
+    "unit": "mil",
+    "net": "ENCODER_A",
+    "ratlineCalculation": "active",
+    "ratline": {
+      "primitiveId": "ratie178ie181",
+      "net": "ENCODER_A",
+      "startId": "ie178",
+      "endId": "ie181",
+      "start": {
+        "x": 760,
+        "y": 765.0000000000001
+      },
+      "end": {
+        "x": 840,
+        "y": 765.0000000000001
+      },
+      "length": 80,
+      "locked": false
+    },
+    "ratlineTotal": 1,
+    "status": "analyzed",
+    "probe": {
+      "kind": "single-layer-straight-segment",
+      "bbox": {
+        "left": 740,
+        "right": 860,
+        "bottom": 745.0000000000001,
+        "top": 785.0000000000001
+      },
+      "marginMil": 20,
+      "verified": false,
+      "verdict": "no-conflict-in-checked-primitives",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "clearanceMil": 10,
+      "ruleSource": "caller",
+      "checked": 0,
+      "conflicts": [],
+      "unmodeled": [
+        {
+          "id": "eb3268e016b6f10d",
+          "type": "Poured"
+        },
+        {
+          "id": "ie53",
+          "type": "Pour"
+        }
+      ],
+      "hasMore": false,
+      "pageCount": 16,
+      "total": 16
+    }
+  },
+  "receipt": {
+    "sourceBoardId": "52caa9452ee66dee",
+    "requestId": "qwiic-refill-e8d0157eaada4b82b2bae73e0a729266",
+    "copyScope": "board-with-schematic",
+    "state": "completed",
+    "geometryVerified": true,
+    "protectedRecordsVerified": true,
+    "saved": true,
+    "verified": false,
+    "sourcePair": {
+      "projectId": "471ef39cb4c3cda20e71efcd30af34d961600822e13ee2528be07aef8690de06",
+      "boardName": "Board1",
+      "pcbId": "52caa9452ee66dee",
+      "schematicId": "bb8d0d1d38290dd6",
+      "pageIds": [
+        "0e27a41f81a47390",
+        "956883bbbf5740cc"
+      ]
+    },
+    "copyBoardName": "Board1_1",
+    "copyId": "a45ed57bcf5a51b8",
+    "copyPair": {
+      "projectId": "471ef39cb4c3cda20e71efcd30af34d961600822e13ee2528be07aef8690de06",
+      "boardName": "Board1_1",
+      "pcbId": "a45ed57bcf5a51b8",
+      "schematicId": "9d26e8a17e02c76b",
+      "pageIds": [
+        "859e62c96af08230",
+        "dd7ccbff18bca542"
+      ]
+    },
+    "savedDesignSha256": "ce5c615817ea17f0372dc9c12ba244dff478dd2b2ced48f8609f8568f8fac0d1",
+    "net": "ENCODER_A",
+    "layer": 1,
+    "widthMil": 6.000000000000001,
+    "segments": [
+      {
+        "id": "12c870c052474d95",
+        "start": {
+          "x": 760,
+          "y": 765.0000000000001
+        },
+        "end": {
+          "x": 840,
+          "y": 765.0000000000001
+        }
+      }
+    ]
+  }
+}

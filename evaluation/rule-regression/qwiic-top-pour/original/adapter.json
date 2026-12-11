@@ -1,0 +1,159 @@
+{
+  "mode": "R1-deterministic",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.1",
+    "host": "4.1.128",
+    "packageSha256": "03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.15239999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.1524
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.17779999999999999,
+        "maxMm": 0.508,
+        "minWidthMm": 0.15239999999999998,
+        "outerLayersOnly": true,
+        "targetUsesDefaultClass": true,
+        "minDrillMm": 0.3,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.1524,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.1524
+            ]
+          },
+          "3.3V": {
+            "classWidthMm": 0.1524,
+            "classDrillMm": 0,
+            "nominalCandidateMm": null,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "7mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "6mil",
+          "msDrill": "0.3mm"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 0,
+  "beforeDrc": 41,
+  "status": "prepared",
+  "wallSeconds": 24.832
+}

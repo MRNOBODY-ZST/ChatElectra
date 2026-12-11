@@ -1,0 +1,30 @@
+{
+  "board": {
+    "id": "qwiic-twist",
+    "family": "rotary-encoder",
+    "repository": "sparkfun/Qwiic_Twist",
+    "revision": "f9bbde3fad9b549a7cbdb31b192a003f8ffae182",
+    "path": "Hardware/Qwiic Twist.brd",
+    "sourceSha256": "dfed45e9931decad58f1f23342074318c8881930a878545e39d298638c7c0551",
+    "license": "CC-BY-SA-4.0",
+    "licensePath": "License.md",
+    "licenseSha256": "6532771f09b24eadc3e75b9c2ecb035c38ebea295542833e892fab9018c678da",
+    "copperLayers": 2,
+    "targetNet": "ENCODER_A"
+  },
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "topGroundRule": {
+    "sourceSha256": "dfed45e9931decad58f1f23342074318c8881930a878545e39d298638c7c0551",
+    "net": "GND",
+    "layer": 1,
+    "polygon": {
+      "width": "0.254",
+      "layer": "1",
+      "isolate": "0.254",
+      "rank": "2"
+    },
+    "unit": "mm",
+    "isolateNm": 254000,
+    "isolateMil": 10.0
+  }
+}
