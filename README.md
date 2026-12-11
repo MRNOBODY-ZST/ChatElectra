@@ -4,7 +4,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 已安装插件并打开 PCB 时，先选定对应的编辑器 session，在 Harness 中说「只读当前板，告诉我板名、PCB UUID、铜层和器件数」。有多块板时，用返回的 UUID 指定后续预览的目标。[首次读板](#从安装到第一次调用) · [接入自己的工程](companion/README.md#在自己的-pcb-工程使用-codex-或-claude-code) · [按任务选择 Skill](#从一个具体任务开始)
 
-**希望看着插件改板时**，可以对 Codex 或 Claude Code 说「列出我的可见 EDA 窗口，在 TinyFPGA-BX 工程的配对副本上补回 LED 断线，完成后把画布留在新线上」。工作台通过官方 MCP 找窗口，已安装的插件在该窗口创建副本、落铜、保存。一次可见实测把 LED 飞线从 1 降至 0，全板 DRC 从 21 降至 19，板上只新增一段顶层铜。开发版 0.7.0 进一步支持从工程首页发现 Board、打开指定 PCB 和定点缩放。[前后画面与工程回读](docs/evidence/visible-led/README.md) · [可见会话发现](companion/README.md)
+**希望看着插件改板时**，可以对 Codex 或 Claude Code 说「列出我的可见 EDA 窗口，在 TinyFPGA-BX 工程的配对副本上补回 LED 断线，完成后把画布留在新线上」。工作台通过官方 MCP 找窗口，已安装的插件在该窗口创建副本、落铜、保存。一次可见实测把 LED 飞线从 1 降至 0，全板 DRC 从 21 降至 19，板上只新增一段顶层铜。0.7.0 公开预览版支持从工程首页发现 Board、打开指定 PCB 和定点缩放。[0.7.0 预览安装包](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.7.0) · [前后画面与工程回读](docs/evidence/visible-led/README.md) · [可见会话发现](companion/README.md)
 
 **#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [0.6.1 插件、校验和与工程回执](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.1) · [赛事立项与提交](docs/contest-entry.md)
 
@@ -53,7 +53,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
 
-开发主线提供 12 个任务 Skill。知识库含 70 张卡、60 份有版本的来源和 181 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 98 道有证据开发题中首位命中 91 道、前五命中 98 道，另有 10 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
+开发主线提供 12 个任务 Skill。知识库含 72 张卡、62 份有版本的来源和 192 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 102 道有证据开发题中首位命中 95 道、前五命中 102 道，另有 12 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
 工程配置提供三个 MCP 服务。
 
