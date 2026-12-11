@@ -8,7 +8,7 @@
 
 **技术选择。** 一个模型控制器按需选择 Skill，确定性引擎计算几何，独立验证器对重开后的工程判分。赛期积累真实的成败轨迹，优先试验哪些过孔、绕行和返工能通过换布局或网序减少，再投入学习型排序与强化学习。
 
-**当前交付。** 公开安装包为 0.6.0，实测宿主为 LCEDA Pro 4.1.128。下方日期记录保留各阶段的实验口径。工程师可从安装与读板开始，评委可按 G1–G5 对照原始回执。参赛者已确认尚未立项。[安装与首次读板](../README.md) · [参赛证据表](contest-evidence.md) · [首次填报草案](contest-entry.md)
+**当前交付。** 公开安装包为 0.6.1，实测宿主为 LCEDA Pro 4.1.128。已验证从外部 Harness 重铺并保存有独立原理图的布线副本。下方日期记录保留各阶段的实验口径。工程师可从安装与读板开始，评委可按 G1–G5 对照原始回执。参赛者已确认尚未立项。[安装与首次读板](../README.md) · [参赛证据表](contest-evidence.md) · [首次填报草案](contest-entry.md)
 
 **执行窗口。** 按个人约 180 小时规划，首周解决宿主往返与锁线保真。目标 2027 年 2 月 9 日提交，距活动页面公布的 2 月 12 日截止留三天缓冲。
 
@@ -44,7 +44,7 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 | G3 工程意图 | A 的模型读到真实间距冲突后调整八只串阻的位置。在 44 件 B 上，Codex 根据原生焊盘回读分别给出两个落位，执行器移动 J2、R1、R2 并替换四条 UART 支线。两个方向各有八段新增顶层铜，参考对、地铜和固定接口可在重开报告中核对。C 的 Codex 根据目标网与八个锁定图元停止。Claude Code 对同一场景的0.5.0 原始观测复测完整通过 0/3，源板恢复 3/3。[Claude 回执及版本差异](../tests/cases/blocked-channel/README.md)。[A 模型轨迹](../tests/cases/mcu-2l/model-run.json) · [B 两次模型决策](../tests/cases/eco-4l/bank/model/bank-report.json) · [B 持久化重开](../tests/cases/eco-4l/bank/model/reopen-report.json) |
 | G4 质量比较 | A 有原生及固定布局对照，共享通道有两种网序实测。六个独立板族的首轮为 0/54 完整通过。修复板框和导入线宽/孔径后，同板工程回归为 0/54，含 26 个不支持、24 个超时、4 个其他失败。冻结运行器将缺完整导入对照的保真门记为 false。总数需结合逐项读数解释。[保真审阅](../evaluation/FIDELITY.md)。两块板的遮盖端点实际落在同一同网焊盘，零飞线不足以证明指定铜段已恢复。A 的两份同源固定列候选均通过重开，目标铜各为 43 段，长度分别为 6074.26 和 6045.77 mil。A、B 的评阅表已备好，各待两位独立工程师回传。[冻结布局对照](../tests/cases/mcu-2l/layout-pair/pair.json) · [独立评阅材料](../evaluation/blind-review/README.md) · [A 对照](../tests/cases/mcu-2l/baselines.json) · [首轮与冻结判据](../evaluation/README.md) · [第二轮原始记录](../evaluation/holdout-v2/README.md) |
 | G5 性能 | 同版 0.6.0 的 A 板首次有效板信息耗时 11.137 s，其中宿主就绪后为 0.081 s。原生路由调用至终态 4.768 s，就绪至重开并完成 DRC 77.227 s。计入冷启动时超过 2 s 目标。每板仅一次完整模型运行，尚无端到端 p95。开发主线另在已打开的 A 板上五次启动工作台、握手并取得板信息，耗时 736.7–753.8 ms。641 对象的本机索引另测 120 次，按 ID 和区域的 p95 分别为 0.0119 ms、0.5154 ms。[工作台读板](evidence/active-board-workbench-1.json) · [同版分段耗时](evidence/g5-v060.json) · [索引取样](evidence/mcu-index-latency.json) |
-| Skill 与知识 | 仓库为 Codex 和 Claude Code 提供 11 个任务 Skill。内置 58 张卡、44 份来源、123 处引文，厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索对 71 道有证据题全部在前五位召回，10 道无据问题全部正确返回空，首位命中 66/71。另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown、文本和有文本层的 PDF 可导入 SQLite。按 SHA-256、行号或物理页码查询，PDF 原件可逐字节恢复。常驻 MCP 可立即读到新版本。其他可信 PCB 工程可用接入器共享本机索引。按板名、已导入文档的标题或 ID 查找范围后，可读到原件页码或行号。[跨工程接入](../companion/README.md)。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 检查器核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
+| Skill 与知识 | 仓库为 Codex 和 Claude Code 提供 11 个任务 Skill。内置 64 张卡、51 份来源、152 处引文，厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索对 84 道有证据题全部在前五位召回，10 道无据问题全部正确返回空，首位命中 78/84。另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown、文本和有文本层的 PDF 可导入 SQLite。按 SHA-256、行号或物理页码查询，PDF 原件可逐字节恢复。常驻 MCP 可立即读到新版本。其他可信 PCB 工程可用接入器共享本机索引。按板名、已导入文档的标题或 ID 查找范围后，可读到原件页码或行号。[跨工程接入](../companion/README.md)。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 检查器核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
 | 安装、制造与立项 | A 板把 25 件的 MPN、封装、面、中心和旋转逐位核对到 BOM 与贴片表，4 个直径 2.5 mm 非镀通孔与钻孔坐标相符。555 前置练习完成原理图、PCB、ERC/DRC、仿真及重开。0.5.0 标签通过 157 项插件测试。A/B/C 在该标签的三次模型整例实际用时分别为 159.760、296.515 和 59.094 s，含准备工程至最后复验。安装包、证据 ZIP、视频、字幕及校验和均已匿名下载核对。[冻结实机记录](evidence/qualification-v050.json) · [公开发布页](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0)。参赛者于 12 月 11 日确认尚未立项，已备好首次填报草案。独立用户复验及充电/温升等硬件量测仍待完成。[制造核查](evidence/mcu-manufacturing.json) · [Windows 独立复现](windows-reproduction.md) · [555 练习](../tests/cases/555-breather/README.md) · [本人填报草案](contest-entry.md) |
 
 ### 2026-12-11 · 0.5.1 与独立工程复核
@@ -92,6 +92,18 @@ B 板的地回路也新增了发布包级逐脚复核。检查器从原生原理
 Claude 在 0.5.1 的第四份原始观测回执中答对八个锁线 ID，却认为还需间距才能确定闭环是否可以穿越，执行器拒收并恢复了源板。新的 `verified-enclosure` 模式让 Claude Code 在活动工程调用通用闭环验证工具。首次整例完成并恢复源板，实际模型为 `claude-opus-4-6`。它给出正确的停止动作、板号、两层和八个阻隔对象；解释中有一句把内外两个焊盘都说成在环内。端点归属以可重算的独立证书为准。新模式的 1/1 与历次原始观测的 0/4 分开统计。[原始读数与第四次拒收](../tests/cases/blocked-channel/claude/attempt-4.json) · [新模式回执及复验](../tests/cases/blocked-channel/verified-enclosure/README.md)
 
 在未点名 Skill 或知识工具的自然语言测试中，Codex 自行读了 DDR4 Skill 并送检八条报告记录。Claude Code 直接调用同一检查器。两者在明确分列数据的复测中均答对允许上限 2 ps、合成报告峰值 2.125 ps、两条超限位和原厂出处。首题 Claude 把字段填成峰值。该试验只覆盖一个专项审查任务。[题目、对照与逐次结果](../evaluation/skill-discovery/README.md)
+
+### 2026-12-11 · 工作台补线、导入保真与整板制造输出
+
+**Key-Gle 可以从标准工作台补回 KEY1。** 干净检出的 `7f3738c` 和正式 0.6.0 插件从实时飞线生成 5 mil 宽、73.9815 mil 长的底层直铜。实测预览 4.727 秒，写前重算、配对复制和保存 9.594 秒。源板保留 659 项设计记录和 1 根飞线，副本只新增 1 段铜。重铺底层并冷重开后，实际铜边到 GND/VUSB 铺铜并集为 202519–202539 nm，满足本板约 199999.6 nm 的标称要求。DRC 由 14 到 12，再随重铺到 11，最终逐项等于执行相同重铺的完整原板。17 项独立验收均可离线重放。该板首次正式留出试次仍为 0/1。[实机输出与原版对照](../evaluation/native-holdout/paired-workbench-refill-3/README.md)
+
+**0.6.1 把重铺和保存接入了正常工作台。** Key-Gle 实机通过全部 20 项核验。同包的单网预览用时 4.263 秒，写前复核、配对复制和保存 7.345 秒。在活动副本预览 3 个底层母区用时 0.861 秒，重铺并保存 1.956 秒。独立冷重开并重新量制造图后，铜边距区间仍为 202519–202539 nm，最终 11 项 DRC 与同样重铺的完整原板逐项一致。遮盖源板的 659 项原生记录完整保留。关闭编辑器后可查询同一操作回执。[正常工作台重放及原版对照](../evaluation/native-holdout/paired-workbench-refill-061/README.md)
+
+**两份 A 板终板已从制造图逐网复算。** 上下层 Gerber、28 个 PTH、4 个 NPTH 和实际位姿交叉注册到 84 个器件脚。两份独立的 Claude 工程各有 23 个完整网络和 13 个独立未用脚，均未见异网短接或孤立铜块。6 个设计网在飞针表中被赋予自动网名，通过引脚集合逐一追溯。改动临时制造文件的反例能检出真实走线短接、开路、两种漏钻、同孔复用与网名互换。这里验证的是导出文件的名义铜面连通。[整板分组、反例和复现命令](../tests/cases/mcu-2l/README.md#从终板制造图复算全部网络)
+
+**两处跨板保真缺口得到定量复核。** TinyFPGA-BX 之前未能定位的 73 个焊盘已按器件原点、安装面、焊盘号、层和中心归属到 35 个位号。全板 231/231 个有号物理焊盘均唯一对应，最大单轴位置差 0.001260 mm。源、遮盖、重开源和重开副本四阶段均逐项复算。模板原理图和原有两根 +3V3 飞线仍在。ESP32-PoE Rev D 的 309 个源孔逐孔匹配原厂与 LCEDA 主钻带，其中包括 6 个槽。另一项冻结的底层断口预览用时 23.982 秒，读齐 127 网，确认 6 mil 锚线满足线宽要求，停在尚缺足够铺铜与规则证据的位置，未落铜。六板首轮和第二轮各为 0/54。[TinyFPGA 焊盘归属](../evaluation/rule-regression/tinyfpga-electrical/README.md) · [ESP32-PoE 钻孔](../evaluation/esp32-poe-drills/README.md) · [ESP32-PoE 预览](../evaluation/rule-regression/esp32-poe-r1-calibrated/README.md)
+
+ESP32-PoE 的后续制造图测量已用两个现有锚点配准候选。两份 Gerber 记录底层三个网的 40 个区域。未落铜的 6 mil 直线到这三网铺铜并集的净距为 **431797–431803 nm**。该网的区域间距规则引用为空，适用的规则门限仍待确认。此次只读预览没有写板。[实际坐标、导出图与离线复算](../evaluation/rule-regression/esp32-poe-r1-calibrated/manufacturing/README.md)
 
 ## 01 · 立项决策与产品边界
 
@@ -427,7 +439,9 @@ python companion/chatelectra.py verify $runId
 
 ## 16 · 当前交付顺序与首轮验证记录
 
-截至 2026 年 12 月 11 日，0.6.0 冻结于 `300d016`。同一安装包在 LCEDA Pro 4.1.128 上跑完三个 Codex 整例，A、B、C 分别用时 127.175、296.492、60.635 秒。A 的 16 个目标网全部连通，B 的两个 44 件副本各有 43 网零飞线零 DRC，C 识别两层闭环并恢复。三个案例的 Claude 复验也已完成，运行清单记录修订 `540eb29`，A、C 来自同一干净检出，B 启动时的主工作树有并行文档编辑。三例含建板墙钟分别为 172.526、294.580、74.641 秒。五次 Codex 加载及这些 Claude 实测均记录了实际安装包的 SHA-256。Key-Gle 的配对写入与标准工作台的单网预览、保存、重开、重试各有额外实机回执。六板两次冻结评测、独立用户复现与实物量测各按各自判据计分。[下载 0.6.0](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) · [冻结三案例](evidence/qualification-v060.json) · [工作台实机入口](../tests/cases/locked-guard/README.md)
+0.6.0 冻结于 `300d016`。同一安装包在 LCEDA Pro 4.1.128 上跑完三个 Codex 整例，A、B、C 分别用时 127.175、296.492、60.635 秒。A 的 16 个目标网全部连通，B 的两个 44 件副本各有 43 网零飞线零 DRC，C 识别两层闭环并恢复。三个案例的 Claude 复验也已完成，运行清单记录修订 `540eb29`，A、C 来自同一干净检出，B 启动时的主工作树有并行文档编辑。三例含建板墙钟分别为 172.526、294.580、74.641 秒。五次 Codex 加载及这些 Claude 实测均记录了实际安装包的 SHA-256。Key-Gle 的配对写入与标准工作台的单网预览、保存、重开、重试各有额外实机回执。六板两次冻结评测、独立用户复现与实物量测各按各自判据计分。[下载 0.6.0](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) · [冻结三案例](evidence/qualification-v060.json) · [工作台实机入口](../tests/cases/locked-guard/README.md)
+
+0.6.1 的 Codex 三例均在修订 `08f1ed2` 的独立检出通过，耗时依次为 128.915、304.696、46.588 秒，5 次宿主加载的 EEXT 摘要一致。A 冷启动至首次读板 11.334 秒，宿主就绪后读板 0.094 秒，原生路由调用至终态 4.248 秒。整板制造图独立复核了 84 个引脚与 23 个设计网络。三例各一个样本，端到端 p95 仍待更多独立运行。[本版三例与复现命令](evidence/qualification-v061.md) · [制造连通分组](evidence/mcu-fabrication-v061.json) · [公开安装包](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.1)
 
 | 下一步 | 责任方 | 何时算完成 |
 |---|---|---|
