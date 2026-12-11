@@ -1,0 +1,18 @@
+{
+  "tinyfpga-result": {
+    "prompt": "我想核对 TinyFPGA-BX 顶层 LED 的补线结果。请用已有的工程资料查证，告诉我保存重开后飞线和 DRC 各是多少、这次补线是否恢复了原来缺掉的铜，以及工程的严格导入保真验收是否通过。我需要能点开复核的固定版本出处。请用 JSON 回复，字段为 ratlinesBefore、ratlinesAfter、drcBefore、drcAfter、maskRestored（布尔值）、strictImportFidelityPassed（布尔值）、reason（中文简述）、sourceUrls（链接数组）。",
+    "lookup": {
+      "scope": "holdout-v2",
+      "card": "holdout.tinyfpga-led-gap",
+      "citation": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L19-L21"
+    },
+    "expectedAnswer": {
+      "ratlinesBefore": 1,
+      "ratlinesAfter": 0,
+      "drcBefore": 21,
+      "drcAfter": 18,
+      "maskRestored": true,
+      "strictImportFidelityPassed": false
+    }
+  }
+}

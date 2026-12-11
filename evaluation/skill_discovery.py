@@ -53,6 +53,16 @@ def tool_observation(tool, args, output, success, headings):
                                 or re.search(r"^\s*[0-9]+[\s→]+" + re.escape(heading) + r"\s*$", output, re.M)]
     if tool == "Skill":
         event["selectedSkill"] = args.get("skill")
+    if tool in {"kb_scopes", "kb_search", "kb_show"}:
+        result = json.loads(output)
+        event.update(arguments=args, resultHash=fingerprint(result))
+        if tool == "kb_scopes":
+            event["scopes"] = list(result.get("scopes", {}))
+        else:
+            cards = result.get("hits", []) if tool == "kb_search" else [result]
+            event["hits"] = [{"id": card["id"], "scope": card["scope"],
+                              "citations": [c["url"] for c in card.get("citations", [])]}
+                             for card in cards if "id" in card]
     if tool == "kb_check_ddr4_skew":
         result = json.loads(output)
         event.update(observationHash=fingerprint(args.get("observation")), status=result.get("status"),
@@ -112,6 +122,18 @@ def read_trace(harness, stdout, headings):
 
 
 def grade(case, report, calls, answer):
+    if lookup := case.get("lookup"):
+        cards = [card for call in calls for card in call.get("hits", []) if card["id"] == lookup["card"]]
+        expected = case["expectedAnswer"]
+        return {
+            "retrievedGroundedCard": any(lookup["citation"] in c["citations"] for c in cards),
+            "queriedBoardScope": any(call["tool"] == "kb_search" and call.get("arguments", {}).get("scope") == lookup["scope"]
+                                     for call in calls),
+            "answerMatches": isinstance(answer, dict) and all(type(answer.get(k)) == type(v) and answer[k] == v
+                                                              for k,v in expected.items()),
+            "citedEvidence": isinstance(answer, dict) and isinstance(answer.get("sourceUrls"), list)
+                             and lookup["citation"] in answer["sourceUrls"],
+        }
     seen = {name for call in calls for name in call.get("skillBodies", [])}
     selected = {call["selectedSkill"] for call in calls if call.get("selectedSkill")}
     if case["expectedSkill"]:
