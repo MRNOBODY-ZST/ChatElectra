@@ -1,0 +1,156 @@
+{
+  "schema": "chatelectra.visible-navigation/1",
+  "status": "passed",
+  "at": "2026-12-11T06:33:50.537Z",
+  "scriptSha256": "8d3fb63a67254e57b212a685b23eb0d7c574c53c725d55809397e8175a76a349",
+  "mode": "visible",
+  "fixture": "locked-guard",
+  "sessionId": "bb935681-59dc-46ac-96a2-8f4f6486d6ac",
+  "projectPathMatched": true,
+  "closedOwnedWindow": true,
+  "pcbFileSha256": "d9917f82b0f9f40063b6d99c88d855536d46722af1ffd1ba5645bcf79b7713b9",
+  "pcbFileUnchanged": true,
+  "bridge": {
+    "source": "packaged-private-namespace",
+    "group": "chatElectraQa82c2740b1b0742d2a51519ef29efbc40",
+    "version": "0.7.0",
+    "installedVersion": "0.6.1",
+    "host": "4.1.128",
+    "localPackageSha256": "f4b49c90d5f130a2af5941761f42c45356b5f72d2ded75deb071791b13b41439",
+    "localEntrySha256": "9b7b769c7bb4a717c61d8cef50d65d9d6ce4247230688ec1660ce9b65a212ee5"
+  },
+  "home": null,
+  "inventory": {
+    "projectId": "3cdf67741acd1bc0e91b438ad1029bebdae1c3174412e97d4b8d8152da23122c",
+    "boards": [
+      {
+        "name": "Board1",
+        "boardId": "7543e1a41e8d7975",
+        "schematicId": "acf57bd7e2088e6a"
+      }
+    ],
+    "pcbs": [
+      {
+        "boardId": "7543e1a41e8d7975",
+        "name": "Probe-7543e1a41e8d7975",
+        "boardName": "Board1"
+      }
+    ],
+    "schematics": [
+      {
+        "schematicId": "acf57bd7e2088e6a",
+        "name": "Schematic-acf57bd7e2088e6a",
+        "boardName": "Board1",
+        "pages": [
+          {
+            "pageId": "f7b7282281ef47f1",
+            "name": "P1"
+          }
+        ]
+      }
+    ]
+  },
+  "rejectedWrongProject": "PROJECT_CHANGED",
+  "opened": {
+    "projectId": "3cdf67741acd1bc0e91b438ad1029bebdae1c3174412e97d4b8d8152da23122c",
+    "boardId": "7543e1a41e8d7975",
+    "tabId": "7543e1a41e8d7975@3cdf67741acd1bc0e91b438ad1029bebdae1c3174412e97d4b8d8152da23122c",
+    "documentType": 3
+  },
+  "counts": {
+    "components": 0,
+    "nets": 2,
+    "copperLayers": 2,
+    "tracks": 1,
+    "vias": 0
+  },
+  "samples": [
+    {
+      "id": "5d2aa22bdb5b8b06",
+      "ref": "P1",
+      "center": [
+        200,
+        500
+      ],
+      "scaleRatio": 80,
+      "nativeViewportBounds": {
+        "left": 11.393749999999999,
+        "right": 28.606250000000003,
+        "top": 55.75,
+        "bottom": 44.25
+      },
+      "selectionIds": [
+        "5d2aa22bdb5b8b06"
+      ],
+      "image": {
+        "width": 1377,
+        "height": 920,
+        "rgbaSha256": "6e67080799c82f62ca71dc3a5e8c0a6ca0679f7c599175211b402a355fe5fbb0",
+        "pngSha256": "10e156f26316839592f6644476486eebf8c49167a18dc9cb1ea42c0c4db664c2",
+        "bytes": 56841
+      }
+    },
+    {
+      "id": "f17621fbe3da2669",
+      "ref": "LOCKED_GUARD",
+      "center": [
+        500,
+        500
+      ],
+      "scaleRatio": 80,
+      "nativeViewportBounds": {
+        "left": 41.39375,
+        "right": 58.60625,
+        "top": 55.75,
+        "bottom": 44.25
+      },
+      "selectionIds": [
+        "5d2aa22bdb5b8b06"
+      ],
+      "image": {
+        "width": 1377,
+        "height": 920,
+        "rgbaSha256": "bd9b8c13ad9b46593a91e0d5ead9eda83c71e8c3919a751934a9396e961e12fd",
+        "pngSha256": "dea9b1d1d30d9d2a7b5fe54057cc4fc42c630c1513dab1071ebe8d2b7db1e6c5",
+        "bytes": 46942
+      }
+    },
+    {
+      "id": "5d2aa22bdb5b8b06",
+      "ref": "P1",
+      "center": [
+        200,
+        500
+      ],
+      "scaleRatio": 80,
+      "nativeViewportBounds": {
+        "left": 11.393749999999999,
+        "right": 28.606250000000003,
+        "top": 55.75,
+        "bottom": 44.25
+      },
+      "selectionIds": [
+        "5d2aa22bdb5b8b06"
+      ],
+      "image": {
+        "width": 1377,
+        "height": 920,
+        "rgbaSha256": "6e67080799c82f62ca71dc3a5e8c0a6ca0679f7c599175211b402a355fe5fbb0",
+        "pngSha256": "10e156f26316839592f6644476486eebf8c49167a18dc9cb1ea42c0c4db664c2",
+        "bytes": 56841
+      }
+    }
+  ],
+  "changedPixels": {
+    "firstToSecond": 203944,
+    "secondToReturn": 203944,
+    "firstToReturn": 0
+  },
+  "focusPreserved": true,
+  "existingBridgeUnchanged": true,
+  "design": {
+    "before": "9a9dedfa0b51757fbfc332c9eb89afbe68f191c2cbdaa8170e4b769ff185f0c2",
+    "after": "9a9dedfa0b51757fbfc332c9eb89afbe68f191c2cbdaa8170e4b769ff185f0c2",
+    "ratlines": 1
+  }
+}
