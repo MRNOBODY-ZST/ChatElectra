@@ -26,7 +26,7 @@ def question_for(direction, feedback=""):
         "PCB 工程坐标向右为 X 正方向，向上为 Y 正方向。固定 DUT 端，保留旋转、地铜及差分参考对。"
         "DUT 端为 J1，RACK 端为 J2，UART 串阻为 R1 和 R2。"
         "只调用 inspect_placement_group 一次查询这四个位号的实时位置、器件 ID 及其焊盘网，然后直接完成回答。"
-        "只输出 JSON 对象，包含 boardId、moves 数组（每项含 ref、id、x、y、rotation，使用绝对 mil 坐标）和 nets 数组。"
+        "请在最终回复中直接给出含 boardId、moves、nets 的完整 JSON 对象。moves 数组每项含 ref、id、x、y、rotation，使用绝对 mil 坐标。"
         "moves 只包含需要移动的 J2、R1、R2，nets 是受这次移动影响的四条普通 UART 支线。不要执行写入。"
     )
     if feedback:
@@ -95,6 +95,28 @@ def _validate_answer(answer, board_id):
     return answer
 
 
+def _extract_answer(final, board_id):
+    if final.get("structured_output") is not None:
+        return _validate_answer(final["structured_output"], board_id), "structured_output"
+    # Claude may precede or follow the JSON with an explanation. Accept exactly one
+    # complete move object; its numerical poses still go through the native preflight.
+    raw = final.get("result") or ""
+    decoder = json.JSONDecoder()
+    answers = []
+    for index, char in enumerate(raw):
+        if char != "{":
+            continue
+        try:
+            value, _ = decoder.raw_decode(raw[index:])
+        except ValueError:
+            continue
+        if isinstance(value, dict) and {"boardId", "moves", "nets"} <= value.keys():
+            answers.append(_validate_answer(value, board_id))
+    if len(answers) != 1:
+        raise ValueError("Claude returned no unique JSON placement decision")
+    return answers[0], "result"
+
+
 def _claude_answer(events, trace, session, board_id):
     pending, format_calls, seen = {}, set(), set()
     reads, model, final = [], None, None
@@ -145,18 +167,7 @@ def _claude_answer(events, trace, session, board_id):
         raise ValueError("Incomplete Claude tool calls")
     if len(reads) != 1:
         raise ValueError("Expected one live placement observation")
-    answer = final.get("structured_output")
-    answer_source = "structured_output"
-    if answer is None:
-        answer_source = "result"
-        raw = (final.get("result") or "").strip()
-        if raw.startswith("```json") and raw.endswith("```"):
-            raw = raw[7:-3].strip()
-        try:
-            answer = json.loads(raw)
-        except ValueError:
-            raise ValueError("Claude returned no structured placement decision") from None
-    _validate_answer(answer, board_id)
+    answer, answer_source = _extract_answer(final, board_id)
     if len(trace) != 2 or [row.get("event") for row in trace] != ["started", "returned"]:
         raise ValueError("Workbench journal does not confirm the live placement call")
     expected_args = {"session": session, "boardId": board_id, "refs": reads[0]["requestedRefs"]}
@@ -179,7 +190,9 @@ def _claude_decide(session, board_id, question, skill):
         config.write_text(json.dumps({"mcpServers": {NAME: {"type": "stdio", "command": sys.executable,
             "args": [str(Path(__file__).resolve()), "--serve-read", str(binding)]}}}), encoding="utf8")
         events_path = directory / "turn.jsonl"
-        prompt = f"布局参考\n{skill}\n本次工程指令\n{question}\nsession={session}\nboardId={board_id}"
+        prompt = (f"布局参考\n{skill}\n本次工程指令\n{question}\nsession={session}\nboardId={board_id}\n"
+                  '输出字段名严格使用 {"boardId":"…","moves":[{"ref":"…","id":"…","x":0,"y":0,"rotation":0}],'
+                  '"nets":["…"]}。请把示意中的值替换为全部真实结果并结束本轮。')
         version = subprocess.check_output([command, "--version"], encoding="utf8", stderr=subprocess.DEVNULL, timeout=8).strip()
         start = perf_counter()
         with events_path.open("wb") as stream:
@@ -301,4 +314,9 @@ if __name__ == "__main__":
         sys.exit(0)
     if len(sys.argv) not in (5, 6):
         raise SystemExit("usage: eco-4l-bank-model.py SESSION BOARD_ID DIRECTION FEEDBACK [codex|claude]")
-    print(json.dumps(decide(*sys.argv[1:5], provider=sys.argv[5] if len(sys.argv) == 6 else "codex"), ensure_ascii=True))
+    try:
+        print(json.dumps(decide(*sys.argv[1:5], provider=sys.argv[5] if len(sys.argv) == 6 else "codex"), ensure_ascii=True))
+    except ValueError as error:
+        # A concise diagnostic for the parent to include in this attempt's evidence.
+        print(json.dumps({"rejection": str(error)[:200]}))
+        sys.exit(1)

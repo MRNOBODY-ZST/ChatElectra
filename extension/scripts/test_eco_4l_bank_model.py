@@ -42,6 +42,14 @@ def events(board="board-1", *, answer=None, refs=None, error=False):
 
 
 class ClaudePlacementEvidenceTest(unittest.TestCase):
+    def test_extracts_one_valid_move_object_from_prose_and_rejects_ambiguity(self):
+        answer = events()[-1]["structured_output"]
+        body = json.dumps(answer)
+        self.assertEqual(model._extract_answer({"result": "已读四件。\n" + body + "\n使用 mil。"}, "board-1"),
+                         (answer, "result"))
+        with self.assertRaises(ValueError):
+            model._extract_answer({"result": body + "\n" + body}, "board-1")
+
     def test_placement_server_lists_one_tool_and_refuses_an_unlisted_write(self):
         with tempfile.TemporaryDirectory() as directory:
             binding = Path(directory) / "binding.json"

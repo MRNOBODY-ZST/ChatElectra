@@ -21,7 +21,10 @@ async function askEco(session,boardId,alternate,feedback,provider) {
       windowsHide:true,timeout:260000,encoding:'utf8',
       env:{...process.env,PYTHONIOENCODING:'utf8'}
     },(err,stdout)=>{
-      if(err){reject(err);return;}
+      if(err){
+        try { err.modelRejection=JSON.parse(stdout).rejection; } catch { /* Process ended before a decision. */ }
+        reject(err);return;
+      }
       try{resolve(JSON.parse(stdout));}catch(e){reject(e);}
     });
   });
@@ -47,7 +50,7 @@ async function chooseEco(session,boardId,alternate,source,{provider,persist}) {
       checkAnswer(decision.answer,boardId,source,alternate);
       return {...decision,rejected};
     } catch (error) {
-      const detail=decision ? String(error.message).slice(0,600) : 'Model CLI or MCP evidence check failed';
+      const detail=decision ? String(error.message).slice(0,600) : error.modelRejection || 'Model CLI or MCP evidence check failed';
       feedback='只调用一次给定位号的布局只读工具，然后以 JSON 给出四个网名和三个器件的绝对位姿。';
       rejected.push({attempt:i,detail,decision});
       await persist('rejected-'+alternate.name+'-'+i,rejected.at(-1));
