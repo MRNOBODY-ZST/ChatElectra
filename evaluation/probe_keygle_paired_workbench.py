@@ -182,9 +182,11 @@ def verify(output, report):
         and replay["trace"]==live["trace"] and replay["gerberSha256"]==live["gerberSha256"]
         and replay["lowerNm"]==live["lowerNm"] and replay["upperNm"]==live["upperNm"]
         and sorted(proof["pourNets"])==names and Decimal(str(replay["lowerNm"]))>=Decimal(proof["thresholdNm"]))
+    plot_observation = ([replay["lowerNm"],replay["upperNm"]] if replay["status"]=="bounded" else None)
     return {"status":"passed" if all(checks.values()) else "failed-acceptance","checks":checks,
             "refillDelta":refilled_delta,"afterRefillNewDrc":drc_new(rec["drc"],post["drc"]),
-            "afterRefillResolvedDrc":drc_new(post["drc"],rec["drc"]),"freshPlotNm":[replay["lowerNm"],replay["upperNm"]]}
+            "afterRefillResolvedDrc":drc_new(post["drc"],rec["drc"]),"freshPlotNm":plot_observation,
+            **({"freshPlotReason":replay.get("reason","unknown")} if plot_observation is None else {})}
 
 
 def run(work, output, raw, report):
