@@ -32,6 +32,8 @@ node extension/scripts/plan-selected-net.mjs @routeArgs
 
 宽度或间距歧义回执中的 `ruleIssue.field` 指向触发拒绝的字段。`track.anchorWidthMil` 需用 `observed` 中的实际线宽及该层允许范围比较；`spacing.tables` 给出表键、状态和缺少的对象间距；`assignments` 可见网络与网类的规则引用。报告网名、层、字段和已知数值。旧版本仅返回 `ambiguous-width-or-spacing` 时，要定位具体单元需再读取同一板的 `inspectNetRules`。
 
+遇 `track.rows`，在目标网的完整 `track.rows` 中逐项核对层号、min/default/max、`nativeStatus` 与有效铜层，并检查区域类型。ESP32-PoE Rev D 的底层断口曾实测为两条 6 mil 线端、默认 Track 只列层 1、整板有两个禁布线区域。将缺行、标称间距和局部禁布线分别记录，引用[实际回执](../../../evaluation/rule-regression/esp32-poe-r1-target/README.md)。
+
 在多网板上，查看 `ruleSources.netScan` 的总网数、页数和已覆盖异网数。全板有 32 至 256 网、每网恰有一项直接赋值、没有网对或区域例外时，工作台可合并完全相同的规则分配。回执 `strategy: identical-direct-assignments` 给出实际调用规则解析的代表数 `inspectedRepresentatives`。具有更严间距的异网仍逐名列出。遇网类、区域规则或未知分配结构会逐网查询。全板超过 256 网或本次扫描超过 45 秒会报告预算耗尽。缩小布线窗口无法减少需要核对的全板网名。
 
 直线断口遇到贴近端点的既有线时，`directGapClearedLines` 记录按中心线与两段实际宽度核过净距的图元数和最多 32 个 ID。用 `inspectRegion` 回查线段两端、线宽和同层归属。临界相切、SDK 线形与包围盒不一致、弧线或焊盘仍接受保守的障碍检查。`courtyardGraphics` 单独记录从当前板原生图层读回名称与类型、且确认归属封装的无网占位外框。其他板的同编号自定义层需要重新取证。[TinyFPGA-BX 的原始对象与图层](../../../evaluation/rule-regression/tinyfpga-net-rule-scan.md)
