@@ -48,6 +48,8 @@ TOOLS = [
                {"session":TEXT,"projectId":TEXT,"boardId":TEXT},read_only=False),
     descriptor("capture_board_view","用插件读取指定活动 PCB 当前渲染的图像。返回原生 MCP 图片和 PNG/JPEG 字节摘要，保持当前视口。",
                {"session":TEXT,"boardId":TEXT}),
+    descriptor("locate_board_object","在活动 PCB 中定位图元、保留选区，只返回定位确认。省略 scaleRatio 时按图元边界适配，支持 0.6.1。0.7.0+ 可按指定倍率定点缩放并返回原生视口边界。要看画面可用 show_board_object。",
+               {"session":TEXT,"boardId":TEXT,"id":TEXT,"scaleRatio":{"type":"number","exclusiveMinimum":0}},("scaleRatio",),read_only=False),
     descriptor("show_board_object","通过 0.7.0+ 插件把指定 PCB 的可见视口移到图元中心，保持选区，然后返回当前画布图像。scaleRatio 为宿主缩放值，可用 32 查看走线附近。",
                {"session":TEXT,"boardId":TEXT,"id":TEXT,"scaleRatio":{"type":"number","exclusiveMinimum":0}},read_only=False),
     descriptor("inspect_active_board","首次接入时用选定的 session 读取活动 PCB、工程 UUID、铜层、图元计数和桥接版本。已知板号时可传 boardId 核对当前活动板。",
@@ -125,8 +127,8 @@ def call_action(name, args):
     if name=="list_visible_eda_sessions":
         command=["node",str(CLI/"list-visible-eda-sessions.mjs")]
         input_json=None
-    elif name in ("list_project_boards","open_project_board","capture_board_view","show_board_object","create_local_project","create_project_board","open_local_project"):
-        if name=="show_board_object":
+    elif name in ("list_project_boards","open_project_board","capture_board_view","locate_board_object","show_board_object","create_local_project","create_project_board","open_local_project"):
+        if "scaleRatio" in args:
             scale=args["scaleRatio"]
             if type(scale) not in (int,float) or not 0<scale<=sys.float_info.max:
                 raise ValueError("scaleRatio must be a finite positive host zoom value")
@@ -217,7 +219,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.10.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.11.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

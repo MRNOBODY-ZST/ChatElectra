@@ -31,6 +31,36 @@ describe('MCP canvas images', () => {
     const evaluate=(code,args)=>new Function('external','__CLI__','return (async()=>{'+code+'})()')(external,{args});
     await expect(boardView(evaluate,'create_project_board',{projectId:'p',requestId:'r'})).rejects.toThrow(/0\.6\.1.*0\.8\.0/);
     await expect(boardView(evaluate,'show_board_object',{boardId:'b',id:'x',scaleRatio:32})).rejects.toThrow(/0\.6\.1.*0\.7\.0/);
+    await expect(boardView(evaluate,'locate_board_object',{boardId:'b',id:'x',scaleRatio:32})).rejects.toThrow(/0\.6\.1.*0\.7\.0/);
     expect(calls).toEqual([]);
+  });
+  it('fits legacy primitives without an optional argument and captures only when an image is requested',async()=>{
+    const calls=[];
+    const args={boardId:'copy',id:'line'};
+    const bounds={left:1,right:3,bottom:2,top:4};
+    const external={chatElectra:{
+      bridgeInfo:async()=>({version:'0.7.0',tools:['openProjectBoard','locateObject','captureBoard']}),
+      locateObject:async input=>{
+        calls.push(input);
+        return {...args,located:true,...('scaleRatio' in input ? {nativeViewportBounds:bounds} : {})};
+      },
+      captureBoard:async()=>{calls.push('capture'); return frame;},
+    }};
+    const evaluate=(code,input)=>new Function('external','__CLI__','return (async()=>{'+code+'})()')(external,{args:input});
+    expect(await boardView(evaluate,'locate_board_object',args)).toEqual({...args,located:true});
+    const scaled={...args,scaleRatio:32};
+    const confirmation={...args,located:true,nativeViewportBounds:bounds};
+    expect(await boardView(evaluate,'locate_board_object',scaled)).toEqual(confirmation);
+    const shown=await boardView(evaluate,'show_board_object',scaled);
+    expect(shown.location).toEqual(confirmation);
+    expect(shown.image.type).toBe('image');
+    expect(calls).toEqual([args,scaled,scaled,'capture']);
+    for (const change of [{id:'elsewhere'},{boardId:'other'},{located:false},{nativeViewportBounds:{}},
+      {nativeViewportBounds:{...bounds,right:bounds.left}}]) {
+      external.chatElectra.locateObject=async()=>({...confirmation,...change});
+      for (const action of ['locate_board_object','show_board_object'])
+        await expect(boardView(evaluate,action,scaled)).rejects.toThrow(/did not confirm/);
+    }
+    expect(calls.filter(item=>item==='capture')).toHaveLength(1);
   });
 });

@@ -91,9 +91,12 @@ python companion/chatelectra.py verify $runId
 |---|---|
 | 查看 EDA 当前画面 | `capture_board_view({session,boardId})`。绑定活动 PCB，直接读取当前渲染。0.6.1 插件也支持。 |
 | 从已打开工程的起始页选板 | `list_project_boards({session})`。用返回的 `projectId` 和 PCB 的 `boardId` 调用 `open_project_board({session,projectId,boardId})`，插件核对实际活动页。 |
+| 定位一个图元，只需工程回执 | 工作台 1.11.0 的 `locate_board_object({session,boardId,id})` 按图元边界适配视口，保留选区，返回板号、ID 和 `located`。在 0.7.0+ 可传 `scaleRatio:32` 指定倍率，并取得 `nativeViewportBounds`。 |
 | 放大并查看一个图元 | `show_board_object({session,boardId,id,scaleRatio:32})`。从写回执、选区或违规报告取得图元 ID。插件按对象中心移动视口，再捕获图像。 |
 
 选板和定点缩放使用 0.7.0 起的插件接口。先用 `list_visible_eda_sessions` 找目标窗口，再读取该工程的目录或活动板。宿主返回的 `nativeViewportBounds` 使用原生坐标；布线和几何检查取图元回读的 mil 坐标。[0.7.0 可见窗口实测](../docs/evidence/visible-navigation-070.json)
+
+在已安装的 0.6.1 插件上，省略倍率会请求宿主按图元包围框适配。`located:true` 表明宿主接受了指令，实际居中和画面变化需另行取图核对。在 0.6.1 传入倍率会先返回 `PLUGIN_FEATURE_UNAVAILABLE` 并标明所需版本。0.7.0 在一张已打开的 A2 板上用同一条官方连接定位 120 个图元，应答 p95 为 57.36 ms，首次收到匹配的画布截图 p95 为 1221.76 ms。此处计时从已握手的官方连接发送请求开始。[可见 A2 板的定位和截图基准](../docs/evidence/a-visible-locate-070/README.md)
 
 ### 在可见窗口建工程和 Board
 

@@ -41,14 +41,34 @@ class Workbench(unittest.TestCase):
         args = {"session":"s","boardId":"a","id":"line","scaleRatio":32}
         with patch.object(workbench_mcp,"BINDING",{"session":"s","boards":{"a"}}), \
                 patch.object(workbench_mcp.subprocess,"run") as run:
-            for scale in (0,-1,float("nan"),float("inf"),True,"32"):
-                with self.assertRaisesRegex(ValueError,"scaleRatio"):
-                    workbench_mcp.call_action(action,{**args,"scaleRatio":scale})
+            for name in (action,"locate_board_object"):
+                for scale in (0,-1,float("nan"),float("inf"),True,"32",None):
+                    with self.assertRaisesRegex(ValueError,"scaleRatio"):
+                        workbench_mcp.call_action(name,{**args,"scaleRatio":scale})
+                with self.assertRaisesRegex(ValueError,"outside"):
+                    workbench_mcp.call_action(name,{**args,"boardId":"b"})
             with self.assertRaisesRegex(ValueError,"outside"):
                 workbench_mcp.call_action("open_project_board",{"session":"s","projectId":"p","boardId":"b"})
             with self.assertRaisesRegex(ValueError,"outside"):
                 workbench_mcp.call_action("list_project_boards",{"session":"s"})
             run.assert_not_called()
+
+    def test_locate_object_is_a_text_only_action_with_optional_scale(self):
+        name="locate_board_object"
+        args={"session":"s","boardId":"a","id":"trace"}
+        spec=next(t for t in workbench_mcp.TOOLS if t["name"]==name)
+        self.assertEqual(set(spec["inputSchema"]["required"]),set(args))
+        self.assertFalse(spec["annotations"]["readOnlyHint"])
+        self.assertFalse(spec["annotations"]["destructiveHint"])
+        result={"boardId":"a","id":"trace","located":True}
+        for fields in (args,{**args,"scaleRatio":32}):
+            request={"id":1,"method":"tools/call","params":{"name":name,"arguments":fields}}
+            with patch.object(workbench_mcp.subprocess,"run",return_value=subprocess.CompletedProcess([],0,json.dumps(result),"")) as run, \
+                    patch("sys.stdin",io.StringIO(json.dumps(request)+"\n")), patch("sys.stdout",new_callable=io.StringIO) as out:
+                workbench_mcp.serve()
+            self.assertEqual(run.call_args.args[0][-1],name)
+            self.assertEqual(json.loads(run.call_args.kwargs["input"]),fields)
+            self.assertEqual(json.loads(out.getvalue())["result"]["content"],[{"type":"text","text":json.dumps(result)}])
 
     def test_visible_session_discovery_is_unbound_and_has_no_write_receipt(self):
         name="list_visible_eda_sessions"

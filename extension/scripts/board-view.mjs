@@ -6,16 +6,26 @@ import { pathToFileURL } from 'node:url';
 import { connect, initialize, invokeExternal, parseToolReply } from './official-mcp.mjs';
 
 // Statically named plugin calls. Only the structured arguments originate in the Harness.
+const locate = `const {boardId,id,scaleRatio} = __CLI__.args;
+    const scaled = scaleRatio !== undefined;
+    const reply = await external.chatElectra.locateObject(scaled ? {boardId,id,scaleRatio} : {boardId,id});
+    if (reply?.boardId !== boardId || reply?.id !== id || reply?.located !== true)
+      throw Error('The plugin did not confirm the requested PCB and object');
+    const location = {boardId,id,located:true};
+    if (scaled) {
+      const b = reply.nativeViewportBounds;
+      if (!b || ![b.left,b.right,b.top,b.bottom].every(Number.isFinite) || b.left>=b.right || b.bottom>=b.top)
+        throw Error('The plugin did not confirm point zoom on the requested PCB');
+      location.nativeViewportBounds = {left:b.left,right:b.right,top:b.top,bottom:b.bottom};
+    }`;
 const commands = new Map([
   ['create_local_project', 'return await external.chatElectra.createLocalProject(__CLI__.args);'],
   ['create_project_board', 'return await external.chatElectra.createProjectBoard(__CLI__.args);'],
   ['list_project_boards', 'return await external.chatElectra.listProjectBoards(__CLI__.args);'],
   ['open_project_board', 'return await external.chatElectra.openProjectBoard(__CLI__.args);'],
   ['capture_board_view', 'return await external.chatElectra.captureBoard(__CLI__.args);'],
-  ['show_board_object', `const {boardId, id, scaleRatio} = __CLI__.args;
-    const location = await external.chatElectra.locateObject({boardId, id, scaleRatio});
-    if (location.boardId !== boardId || location.id !== id || location.located !== true || !location.nativeViewportBounds)
-      throw Error('The plugin did not confirm point zoom on the requested PCB');
+  ['locate_board_object', locate+'\nreturn location;'],
+  ['show_board_object', locate+`
     const frame = await external.chatElectra.captureBoard({boardId});
     return {...frame,location};`],
 ]);
@@ -27,9 +37,6 @@ const features = new Map([
   ['create_project_board',['createProjectBoard','0.8.0']],
   ['list_project_boards',['listProjectBoards','0.7.0']],
   ['open_project_board',['openProjectBoard','0.7.0']],
-  // Older builds expose locateObject, but only navigation builds implement
-  // the scaleRatio argument required for a point zoom.
-  ['show_board_object',['openProjectBoard','0.7.0']],
 ]);
 
 export function decodeBoardImage(result, boardId) {
@@ -49,11 +56,17 @@ export function decodeBoardImage(result, boardId) {
 export async function boardView(invoke, action, args) {
   const code = commands.get(action);
   if (!code) throw Error('Unknown board view action');
-  const feature = features.get(action);
+  const scaled = action === 'show_board_object' || (action === 'locate_board_object' && args.scaleRatio !== undefined);
+  if (scaled && (!Number.isFinite(args.scaleRatio) || args.scaleRatio<=0))
+    throw Error('scaleRatio must be a finite positive host zoom value');
+  // The released 0.7.0 bridge introduced openProjectBoard and scaled locateObject together.
+  // Detect it before a legacy host can silently accept a point zoom as a region fit.
+  const feature = scaled ? ['openProjectBoard','0.7.0'] : features.get(action);
   const check = feature ? `const bridge = await external.chatElectra.bridgeInfo();
     if (!bridge.tools?.includes(${JSON.stringify(feature[0])})) throw Error('[PLUGIN_FEATURE_UNAVAILABLE] 当前窗口的 ChatElectra '+
       bridge.version+' 尚无此操作。请在扩展管理器导入并启用 ${feature[1]} 或更新版，再核对 bridgeInfo。');\n` : '';
   const result = await invoke(check+code, args);
+  if (action === 'locate_board_object') return result;
   if (action === 'create_local_project') {
     const expected = path.win32.join(args.folderPath,args.name,args.name+'.eprj3');
     if (!result.projectId || result.name !== args.name || typeof result.projectPath !== 'string' ||
