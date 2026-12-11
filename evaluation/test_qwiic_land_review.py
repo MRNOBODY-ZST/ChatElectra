@@ -8,10 +8,20 @@ from drill_excellon import read_drills
 from drill_source_eagle import extract_holes
 from qwiic_land_review import FIXTURE, check_layer, review, summary
 from qwiic_drill_review import review as drill_review
+from qwiic_land_crosscheck import display_copy, review as crosscheck
 
 
 @unittest.skipUnless(find_spec("gerbonara"), "install gerbonara==1.5.0 for CAM land verification")
 class QwiicAnnularRingTests(unittest.TestCase):
+    def test_independent_x2_reference_localizes_all_eight_pad_size_changes(self):
+        result = crosscheck()
+        self.assertEqual((result["checkedHoleSides"],result["kicadMatched"],result["bothLcedaMatched"]), (110,110,94))
+        failures = {(r["id"],r["side"]) for r in result["rows"] if not r["bothLcedaMatchSource"]}
+        pads = [f"J7/pad/{p}" for p in range(1,7)] + ["SW1/pad/M1","SW1/pad/M2"]
+        self.assertEqual(failures,{(p,side) for p in pads for side in ("Top","Bottom")})
+        with self.assertRaisesRegex(ValueError,"non-display"):
+            display_copy(b'(kicad_pcb (via (layer "UNDEFINED")))')
+
     def test_four_plots_and_every_explicit_source_diameter(self):
         result = summary(review())
         # Materialize tuples as JSON arrays just as in the saved report.
