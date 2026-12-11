@@ -1,4 +1,4 @@
-"""Decode a verified LCEDA 4.1.128 bottom CopperFilled-only Gerber into ordered metric primitives.
+"""Decode a verified LCEDA 4.1.128 outer-layer CopperFilled-only Gerber into ordered metric primitives.
 
 No polygons are rasterized and no net is inferred. Clear operations subtract from earlier dark
 operations. Gerber contours within one G36 are individually filled and unioned (Ucamco 2024.05
@@ -25,8 +25,7 @@ MOTION = re.compile(r"(?:G(01|02|03))?(?:X([+-]?\d{1,9}))?(?:Y([+-]?\d{1,9}))?"
 ADD = re.compile(r"%ADD([1-9]\d{1,3})C,(\d{1,4}(?:\.\d{1,6})?)\*%")
 SELECT = re.compile(r"(?:G54)?D([1-9]\d{1,3})\*")
 NET = re.compile(r"[a-zA-Z0-9_+./:\-]{1,128}")
-REQUIRED_HEADERS = {"Layer": "BottomLayer", "Object Configs": "CopperFilled",
-                    "Scale": "100 percent, Rotated: No, Reflected: No"}
+LAYER_NAMES = {1: "TopLayer", 2: "BottomLayer"}
 
 
 class Unsupported(ValueError):
@@ -115,7 +114,11 @@ def region_boundaries(points, budget):
 
 
 class Layer:
-    def __init__(self):
+    def __init__(self, layer_id):
+        check(type(layer_id) is int and layer_id in LAYER_NAMES, "unsupported-outer-layer")
+        self.layer_id = layer_id
+        self.required_headers = {"Layer": LAYER_NAMES[layer_id], "Object Configs": "CopperFilled",
+                                 "Scale": "100 percent, Rotated: No, Reflected: No"}
         self.headers = {}
         self.apertures = {}
         self.tool = self.pos = self.mode = self.region = self.net = None
@@ -128,14 +131,14 @@ class Layer:
 
     def header(self, name, value):
         check(not self.drawing and name not in self.headers, "duplicate-or-late-header")
-        check(name not in REQUIRED_HEADERS or value == REQUIRED_HEADERS[name], "bottom-pour-only-export-not-established")
+        check(name not in self.required_headers or value == self.required_headers[name], "pour-only-export-not-established")
         self.headers[name] = value
 
     def finish_header(self):
-        check(REQUIRED_HEADERS.keys() <= self.headers.keys(), "bottom-pour-only-export-not-established")
+        check(self.required_headers.keys() <= self.headers.keys(), "pour-only-export-not-established")
         selected = self.headers.get("Layer Configs")
         if selected is not None:
-            check(re.fullmatch(r"\d+(?:,\d+)*", selected) and "2" in selected.split(","), "conflicting-selected-layers")
+            check(re.fullmatch(r"\d+(?:,\d+)*", selected) and str(self.layer_id) in selected.split(","), "conflicting-selected-layers")
         check(self.fs and self.mm, "missing-coordinate-format-or-unit")
         self.drawing = True
 
@@ -153,7 +156,8 @@ class Layer:
         check(self.region is None, "attribute-inside-region")
         if command == "TF.FilePolarity,Positive":
             self.header("FilePolarity", "Positive")
-        elif re.fullmatch(r"TF\.FileFunction,Copper,L2,Bot(?:,(?:Signal|Plane|Mixed))?", command):
+        elif re.fullmatch(r"TF\.FileFunction,Copper," + ("L1,Top" if self.layer_id == 1 else "L2,Bot")
+                          + r"(?:,(?:Signal|Plane|Mixed))?", command):
             self.header("FileFunction", command.removeprefix("TF.FileFunction,"))
         elif command.startswith("TO.N,") and NET.fullmatch(command[5:]):
             self.net = command[5:]
@@ -260,9 +264,9 @@ class Layer:
             raise Unsupported("unsupported-command")
 
 
-def parse_bottom_pour(raw):
-    """Decode a single GBL; unknown or over-budget input never returns partial geometry."""
-    layer = Layer()
+def parse_outer_pour(raw, layer_id):
+    """Decode the selected physical side; unknown or over-budget input returns no partial geometry."""
+    layer = Layer(layer_id)
     try:
         check(isinstance(raw, bytes) and 0 < len(raw) <= MAX_BYTES, "invalid-input-or-size-budget")
         for layer.line, data in enumerate(raw.decode("ascii").splitlines(), 1):
@@ -273,12 +277,16 @@ def parse_bottom_pour(raw):
         check(layer.objects, "no-observed-pour-geometry")
     except (ValueError, UnicodeError) as err:
         return {"status": "unknown", "reason": str(err), "line": layer.line}
-    return {"status": "parsed", "sha256": sha256(raw).hexdigest(), "layer": "BottomLayer", "objectFilter": "CopperFilled",
+    return {"status": "parsed", "sha256": sha256(raw).hexdigest(), "layer": LAYER_NAMES[layer_id], "objectFilter": "CopperFilled",
             "sourceUnit": "mm", "sourceFormat": "absolute leading-zero-suppressed 4:5", "coordinateUnit": "nm",
             "coordinateGridNm": 10, "mirrored": False, "filePolarityAttribute": layer.headers.get("FilePolarity"),
             "coordinateRegistration": "Gerber file frame; board-to-file registration requires independent native features",
             "composition": "Start empty. In sequence, dark adds each object; clear subtracts it. Each region boundary is independently filled.",
             "objects": layer.objects}
+
+
+def parse_bottom_pour(raw):
+    return parse_outer_pour(raw, 2)
 
 
 if __name__ == "__main__":

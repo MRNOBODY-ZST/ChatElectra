@@ -9,7 +9,7 @@ from math import gcd, isqrt
 from pathlib import Path
 import re
 
-from gerber_pour import parse_bottom_pour, check, MAX_BYTES, MAX_COMMANDS, MOTION, NET, SELECT, Unsupported
+from gerber_pour import LAYER_NAMES, parse_outer_pour, check, MAX_BYTES, MAX_COMMANDS, MOTION, NET, SELECT, Unsupported
 from pour_contours import segment_distance2, point_distance2, winding
 
 
@@ -213,11 +213,13 @@ def object_net_command(line):
     return None
 
 
-def matching_plotted_tracks(full, a, b, width, tolerance_nm, expected_net=None):
+def matching_plotted_tracks(full, a, b, width, tolerance_nm, expected_net=None, *, layer_id=2):
     """Read every track command and return matching circular-aperture straight strokes."""
     check(full.count("G04 Track Start*")==full.count("G04 Track End*")==1,"missing-unique-track-block")
     check(len(full) <= MAX_COMMANDS, "full-gerber-command-budget")
-    for header in ("G04 Layer: BottomLayer*", "G04 Scale: 100 percent, Rotated: No, Reflected: No*","G04 Layer Configs: 2*"):
+    check(type(layer_id) is int and layer_id in LAYER_NAMES, "unsupported-outer-layer")
+    for header in (f"G04 Layer: {LAYER_NAMES[layer_id]}*", "G04 Scale: 100 percent, Rotated: No, Reflected: No*",
+                   f"G04 Layer Configs: {layer_id}*"):
         prefix = header.split(": ",1)[0] + ": "
         check([l for l in full if l.startswith(prefix)] == [header], "conflicting-full-gerber-header")
     object_filters = [l for l in full if l.startswith("G04 Object Configs: ")]
@@ -308,9 +310,9 @@ def matching_plotted_tracks(full, a, b, width, tolerance_nm, expected_net=None):
     return hits
 
 
-def find_plotted_track(full, a, b, width, tolerance_nm, expected_net=None):
+def find_plotted_track(full, a, b, width, tolerance_nm, expected_net=None, *, layer_id=2):
     """Identify one actual stroke. The tolerance applies to locating the plotted trace, never to its measured geometry."""
-    hits = matching_plotted_tracks(full, a, b, width, tolerance_nm, expected_net)
+    hits = matching_plotted_tracks(full, a, b, width, tolerance_nm, expected_net, layer_id=layer_id)
     check(len(hits)==1,"cannot-uniquely-register-native-capsule-in-full-gerber")
     return hits[0]
 
@@ -336,11 +338,12 @@ def read_exports(directory, native):
     return contents
 
 
-def pour_geometry(contents):
-    raw = contents["bottom-copperfilled.gbl"]
-    geometry = parse_bottom_pour(raw)
+def pour_geometry(contents, *, layer_id=2):
+    prefix, ext = ("top", "gtl") if layer_id == 1 else ("bottom", "gbl")
+    raw = contents[f"{prefix}-copperfilled.{ext}"]
+    geometry = parse_outer_pour(raw, layer_id)
     check(geometry["status"]=="parsed","pour-parse: "+str(geometry.get("reason")))
-    full=contents["bottom-full.gbl"].decode("ascii").splitlines()
+    full=contents[f"{prefix}-full.{ext}"].decode("ascii").splitlines()
     filtered=raw.decode("ascii").splitlines()
     block=copper_block(filtered)
     check(copper_block(full)==block,"full-vs-filtered-copper-block-differs")

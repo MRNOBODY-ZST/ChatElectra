@@ -97,9 +97,9 @@ def bound_frames(native, pour_nets):
             for (parent,derived),(net,count) in sorted(actual.items())]
 
 
-def native_trace(native, trace_id, trace_net):
+def native_trace(native, trace_id, trace_net, *, layer_id=2):
     trace = native["trace"]
-    check(native["unit"] == "mil" and trace.get("unit", "mil") == "mil" and trace["layer"] == 2
+    check(native["unit"] == "mil" and trace.get("unit", "mil") == "mil" and trace["layer"] == layer_id
           and trace["id"] == trace_id and trace["net"] == trace_net, "trace-identity-layer-or-unit-mismatch")
     def nm(value):
         check(type(value) in (int,float) and abs(value) <= 100_000_000, "invalid-native-trace-coordinate")

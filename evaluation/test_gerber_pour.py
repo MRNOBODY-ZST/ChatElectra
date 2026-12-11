@@ -1,7 +1,7 @@
 """Tests use LCEDA-style syntax; generated shapes are synthetic, never a BMP280 measurement."""
 import unittest
 
-from gerber_pour import parse_bottom_pour
+from gerber_pour import parse_bottom_pour, parse_outer_pour
 
 
 HEADER = """G04 Layer: BottomLayer*
@@ -27,6 +27,17 @@ def rect(a, b):
 
 
 class GerberPour(unittest.TestCase):
+    def test_top_requires_consistent_side_in_headers_selection_and_filefunction(self):
+        top = HEADER.replace("BottomLayer", "TopLayer").replace("Layer Configs: 2", "Layer Configs: 1")
+        end = "G01X2Y3D03*\nM02*\n"
+        attribute = "%TF.FileFunction,Copper,L1,Top,Signal*%\n"
+        self.assertEqual(parse_outer_pour((top + attribute + end).encode(), 1)["layer"], "TopLayer")
+        for contradictory in (top.replace("TopLayer", "BottomLayer") + end,
+                              top.replace("Layer Configs: 1", "Layer Configs: 2") + end,
+                              top + attribute.replace("L1,Top", "L2,Bot") + end):
+            self.assertEqual(parse_outer_pour(contradictory.encode(), 1)["status"], "unknown")
+        self.assertEqual(parse_bottom_pour((top + attribute + end).encode())["status"], "unknown")
+
     def test_grid_round_draw_full_circle_and_flash(self):
         cap = layer("G01X100000Y-50000D02*\nG01X200000D01*\n"
                     "G03X100000Y50000I-100000J0D01*\nG02I100000J0D01*\nG01X0Y0D03*")

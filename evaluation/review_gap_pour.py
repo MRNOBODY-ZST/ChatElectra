@@ -22,7 +22,7 @@ def mil_point(values):
     return tuple(Fraction(str(v)) * 25_400 for v in values)
 
 
-def projected_anchors(native, full):
+def projected_anchors(native, full, *, layer_id=2):
     gap = native["gap"]
     ids = (gap["startId"], gap["endId"])
     ends = tuple(mil_point(gap[k]) for k in ("start", "end"))
@@ -35,12 +35,12 @@ def projected_anchors(native, full):
     by_id = {a["id"]: a for a in anchors}
     for i, (uid, target) in enumerate(zip(ids, ends)):
         anchor = by_id[uid]
-        a,b,width = native_trace({"trace": anchor, "unit": native["unit"]}, uid, gap["net"])
+        a,b,width = native_trace({"trace": anchor, "unit": native["unit"]}, uid, gap["net"], layer_id=layer_id)
         check(width == Fraction(str(gap["widthMil"])) * 25_400 and target in (a, b), "gap-not-at-equal-width-anchor")
         far, opposite = (b if a == target else a), ends[1-i]
         check(sum((outside-tip)*(across-tip) for outside, tip, across in zip(far, target, opposite)) <= 0,
               "candidate-backtracks-over-anchor")
-        plotted = find_plotted_track(full, a, b, width, MATCH_TOLERANCE_NM, expected_net=gap["net"])
+        plotted = find_plotted_track(full, a, b, width, MATCH_TOLERANCE_NM, expected_net=gap["net"], layer_id=layer_id)
         p, q = plotted["startNm"], plotted["endNm"]
         orientations = [pair for pair in ((p, q), (q, p))
                         if all(abs(actual - expected) <= MATCH_TOLERANCE_NM
