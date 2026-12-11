@@ -29,6 +29,7 @@ const options = { date: new Date('2026-01-01T00:00:00Z'), createFolders: false }
 // Match the shipped Windows manifest byte-for-byte even in a Git LF checkout.
 archive.file('extension.json', manifestText.replace(/\r\n|\r|\n/g, '\r\n'), options);
 archive.file(manifest.entry.replace(/^\.\//, '') + '.js', compiled.outputFiles[0].contents, options);
+archive.file('notices/js-sha256-LICENSE.txt', await readFile(path.join(root, 'notices', 'js-sha256-LICENSE.txt')), options);
 const name = `${manifest.name}-${manifest.version}.eext`;
 await mkdir(path.join(root, 'build'), { recursive: true });
 await writeFile(path.join(root, 'build', name), await archive.generateAsync({
