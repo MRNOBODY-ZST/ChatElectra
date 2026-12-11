@@ -1,0 +1,429 @@
+{
+  "sourceBoardId": "04966837ec949da8",
+  "revision": "4b9a7bd364c6da93297c682b84ca535078582c9b894393e78f040c24cda16bef",
+  "routedBoardId": "8d2aa12eced484e5",
+  "sourceSnapshotSha256": "14026dfcbdf92129c364cb5213461087551c8ce3f072a82126c811605014ce9d",
+  "objectCount": 641,
+  "vias": [
+    {
+      "id": "862c0f8df37658e9",
+      "net": "VCC",
+      "layer": 12,
+      "kind": "via",
+      "center": {
+        "x": 469.9988000000001,
+        "y": 819.6578999999999
+      },
+      "diameterMil": 24,
+      "holeDiameterMil": 12,
+      "viaType": 0
+    },
+    {
+      "id": "8a9849b98af39fb7",
+      "net": "ISP_MOSI",
+      "layer": 12,
+      "kind": "via",
+      "center": {
+        "x": 1027.8374,
+        "y": 878.7378
+      },
+      "diameterMil": 24,
+      "holeDiameterMil": 12,
+      "viaType": 0
+    },
+    {
+      "id": "a4b268978c24a948",
+      "net": "RESET_N",
+      "layer": 12,
+      "kind": "via",
+      "center": {
+        "x": 791.778,
+        "y": 784.248
+      },
+      "diameterMil": 24,
+      "holeDiameterMil": 12,
+      "viaType": 0
+    },
+    {
+      "id": "ac0a7b79f71c89c0",
+      "net": "ISP_SCK",
+      "layer": 12,
+      "kind": "via",
+      "center": {
+        "x": 995.9875,
+        "y": 1021.2174
+      },
+      "diameterMil": 24,
+      "holeDiameterMil": 12,
+      "viaType": 0
+    }
+  ],
+  "c2": {
+    "ref": "C2",
+    "branches": {
+      "supply": {
+        "net": "VCC",
+        "sourcePadId": "3e29f1cb20fab506e38",
+        "capacitorPadId": "2440c87ca62d1f2de14",
+        "centerDistanceMil": 123.6493,
+        "status": "observed",
+        "layer": 1,
+        "traceCenterlineMil": 304.6287,
+        "lineIds": [
+          "9c122ef0baf9c9ce",
+          "53564188de196cc9",
+          "371f85d5e4113ca4",
+          "99ecba8ea62bf6af",
+          "9533aebf95304b34",
+          "fb45db5f95106ab9",
+          "70cb9e567e29d9f9",
+          "bc2fb9fb391091c0"
+        ],
+        "steps": [
+          {
+            "kind": "line",
+            "id": "9c122ef0baf9c9ce",
+            "widthNm": 403860,
+            "fromNm": [
+              24059835,
+              15951159
+            ],
+            "toNm": [
+              24059835,
+              14864804
+            ],
+            "lengthNm": 1086355.0
+          },
+          {
+            "kind": "line",
+            "id": "53564188de196cc9",
+            "widthNm": 403860,
+            "fromNm": [
+              24059835,
+              14864804
+            ],
+            "toNm": [
+              23917341,
+              14722310
+            ],
+            "lengthNm": 201516.9474
+          },
+          {
+            "kind": "line",
+            "id": "371f85d5e4113ca4",
+            "widthNm": 403860,
+            "fromNm": [
+              23917341,
+              14722310
+            ],
+            "toNm": [
+              23804311,
+              14722310
+            ],
+            "lengthNm": 113030.0
+          },
+          {
+            "kind": "endpoint-contact",
+            "supportLineId": "371f85d5e4113ca4",
+            "incomingLineId": "99ecba8ea62bf6af",
+            "supportEndpointNm": [
+              23804311,
+              14722310
+            ],
+            "enteringEndpointNm": [
+              23804314,
+              14722307
+            ],
+            "supportWidthNm": 403860,
+            "incomingWidthNm": 403860,
+            "fromNm": [
+              23804311,
+              14722310
+            ],
+            "toNm": [
+              23804314,
+              14722307
+            ],
+            "lengthNm": 4.2426
+          },
+          {
+            "kind": "line",
+            "id": "99ecba8ea62bf6af",
+            "widthNm": 403860,
+            "fromNm": [
+              23804314,
+              14722307
+            ],
+            "toNm": [
+              23132103,
+              14050101
+            ],
+            "lengthNm": 950646.3774
+          },
+          {
+            "kind": "line",
+            "id": "9533aebf95304b34",
+            "widthNm": 403860,
+            "fromNm": [
+              23132103,
+              14050101
+            ],
+            "toNm": [
+              22543966,
+              13461967
+            ],
+            "lengthNm": 831749.2006
+          },
+          {
+            "kind": "line",
+            "id": "fb45db5f95106ab9",
+            "widthNm": 507997,
+            "fromNm": [
+              22543966,
+              13461967
+            ],
+            "toNm": [
+              22543966,
+              12566363
+            ],
+            "lengthNm": 895604.0
+          },
+          {
+            "kind": "line",
+            "id": "70cb9e567e29d9f9",
+            "widthNm": 507997,
+            "fromNm": [
+              22543966,
+              12566363
+            ],
+            "toNm": [
+              25418478,
+              12566363
+            ],
+            "lengthNm": 2874512.0
+          },
+          {
+            "kind": "line",
+            "id": "bc2fb9fb391091c0",
+            "widthNm": 507997,
+            "fromNm": [
+              25418478,
+              12566363
+            ],
+            "toNm": [
+              25972958,
+              13120845
+            ],
+            "lengthNm": 784154.5503
+          }
+        ],
+        "contactDistanceNm": 4.2426,
+        "noncoincidentContacts": 1
+      },
+      "return": {
+        "net": "GND",
+        "sourcePadId": "3e29f1cb20fab506e39",
+        "capacitorPadId": "2440c87ca62d1f2de15",
+        "centerDistanceMil": 110.8011,
+        "status": "observed",
+        "layer": 1,
+        "traceCenterlineMil": 325.4875,
+        "lineIds": [
+          "ed006ce2fdeff7c2",
+          "0a7c80abc85734f4",
+          "8385014862a499c1",
+          "4d7b3888b86e1a48",
+          "ffe4f12be2e4a3d5"
+        ],
+        "steps": [
+          {
+            "kind": "line",
+            "id": "ed006ce2fdeff7c2",
+            "widthNm": 254000,
+            "fromNm": [
+              23259992,
+              15951159
+            ],
+            "toNm": [
+              23259992,
+              17059359
+            ],
+            "lengthNm": 1108200.0
+          },
+          {
+            "kind": "line",
+            "id": "0a7c80abc85734f4",
+            "widthNm": 254000,
+            "fromNm": [
+              23259992,
+              17059359
+            ],
+            "toNm": [
+              25924444,
+              17059359
+            ],
+            "lengthNm": 2664452.0
+          },
+          {
+            "kind": "line",
+            "id": "8385014862a499c1",
+            "widthNm": 254000,
+            "fromNm": [
+              25924444,
+              17059359
+            ],
+            "toNm": [
+              26331860,
+              16651943
+            ],
+            "lengthNm": 576173.2327
+          },
+          {
+            "kind": "line",
+            "id": "4d7b3888b86e1a48",
+            "widthNm": 254000,
+            "fromNm": [
+              26331860,
+              16651943
+            ],
+            "toNm": [
+              26331860,
+              15220912
+            ],
+            "lengthNm": 1431031.0
+          },
+          {
+            "kind": "line",
+            "id": "ffe4f12be2e4a3d5",
+            "widthNm": 254000,
+            "fromNm": [
+              26331860,
+              15220912
+            ],
+            "toNm": [
+              24572912,
+              13461967
+            ],
+            "lengthNm": 2487525.9958
+          }
+        ],
+        "contactDistanceNm": 0.0,
+        "noncoincidentContacts": 0
+      }
+    }
+  },
+  "gerber": {
+    "topSha256": "4de9bc21ff29c3b21ba34d22bca71651b5f49ee19946e6460394dac82c247e0c",
+    "strokes": [
+      {
+        "record": 270,
+        "lineId": "9c122ef0baf9c9ce",
+        "fromNm": [
+          24059840,
+          15951160
+        ],
+        "toNm": [
+          24059840,
+          14864800
+        ],
+        "diameterNm": 403860
+      },
+      {
+        "record": 268,
+        "lineId": "53564188de196cc9",
+        "fromNm": [
+          24059840,
+          14864800
+        ],
+        "toNm": [
+          23917340,
+          14722310
+        ],
+        "diameterNm": 403860
+      },
+      {
+        "record": 266,
+        "lineId": "371f85d5e4113ca4",
+        "fromNm": [
+          23917340,
+          14722310
+        ],
+        "toNm": [
+          23804310,
+          14722310
+        ],
+        "diameterNm": 403860
+      },
+      {
+        "record": 264,
+        "lineId": "99ecba8ea62bf6af",
+        "fromNm": [
+          23804310,
+          14722310
+        ],
+        "toNm": [
+          23132100,
+          14050100
+        ],
+        "diameterNm": 403860
+      },
+      {
+        "record": 262,
+        "lineId": "9533aebf95304b34",
+        "fromNm": [
+          23132100,
+          14050100
+        ],
+        "toNm": [
+          22543970,
+          13461970
+        ],
+        "diameterNm": 403860
+      },
+      {
+        "record": 256,
+        "lineId": "fb45db5f95106ab9",
+        "fromNm": [
+          22543970,
+          13461970
+        ],
+        "toNm": [
+          22543970,
+          12566360
+        ],
+        "diameterNm": 508000
+      },
+      {
+        "record": 258,
+        "lineId": "70cb9e567e29d9f9",
+        "fromNm": [
+          22543970,
+          12566360
+        ],
+        "toNm": [
+          25418480,
+          12566360
+        ],
+        "diameterNm": 508000
+      },
+      {
+        "record": 282,
+        "lineId": "bc2fb9fb391091c0",
+        "fromNm": [
+          25418480,
+          12566360
+        ],
+        "toNm": [
+          25972960,
+          13120840
+        ],
+        "diameterNm": 508000
+      }
+    ],
+    "drills": {
+      "PTH": 32,
+      "NPTH": 4
+    },
+    "minDrillToStrokeGapMm": 5.244149
+  }
+}
