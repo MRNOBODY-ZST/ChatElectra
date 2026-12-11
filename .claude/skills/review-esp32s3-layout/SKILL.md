@@ -1,6 +1,6 @@
 ---
 name: review-esp32s3-layout
-description: 对照乐鑫固定版本指南，只读复核 ESP32-S3 芯片原生 USB、外置主晶振或 UART0 的 PCB 布局。用于判断某个器件专用条件是否满足、定位相应铜与出处、识别需要场解或工程师补充的输入。
+description: 按乐鑫《ESP Hardware Design Guidelines》固定版本，只读审查 ESP32-S3 芯片或模组的 PCB 布局。覆盖叠层、电源与去耦、外置晶振、RF 与天线、Flash/PSRAM、UART0、原生 USB、SDIO、触摸和模组摆放，逐条给出板上实测、原文出处和还缺的资料。
 ---
 
 从工程根目录执行[ESP32-S3 芯片周边审查](../../../.agents/skills/review-esp32s3-layout/SKILL.md)。
