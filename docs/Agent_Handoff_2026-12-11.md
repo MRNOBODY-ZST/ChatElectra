@@ -1,6 +1,6 @@
 # ChatElectra 开发交接 · 2026-12-11
 
-**接手起点**　产品与实验的代码基线是 `main@d317342`。本轮开发已暂停。下一位 Agent 恢复开发时，优先处理 TinyFPGA-BX 的第二内层电源面：三个铺铜区的时间戳修正后，工程冷开为零飞线，但强制重铺后再次断连。原版、失败回执、待验证候选均已保留，足以从这里接着做。[项目蓝图](ChatElectra_Project_Blueprint.md) · [项目计划第 10 章与验收条目](ChatElectra_Project_Plan.md) · [开发约定](../AGENTS.md)
+**接手起点**　代码基线为 `main@25e94db`。TinyFPGA 电源面的配对归档和工作台 1.12.0 预检已经提交。**项目方向已经调整**：TinyFPGA 电源面这条线暂停，下一步先让参赛者本人立项，再拆分评测口径、补改线能力。先读[项目计划的方向调整一节](ChatElectra_Project_Plan.md#2026-12-11-方向调整--停止追导入保真回到立项与改线能力)。下文“当前技术阻塞”保留作已知宿主限制。[项目蓝图](ChatElectra_Project_Blueprint.md) · [项目计划第 10 章与验收条目](ChatElectra_Project_Plan.md) · [开发约定](../AGENTS.md)
 
 ## 先拿到正确的工作现场
 
@@ -52,10 +52,14 @@
 
 ## 暂停处的文件与下一步
 
-1. **先归档已验证的配对工程。** 两个未跟踪脚本是 `evaluation/probe-tinyfpga-zone-pair.mjs` 和 `evaluation/probe_tinyfpga_zone_pair.py`。在 `evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/` 下，`zone-paired/` 和 `zone-paired-2/` 的 ZIP、报告、冷开与移址回执四件均逐字节相同。交接包保留 `zone-paired/` 一份，ZIP 的 SHA-256 为 `9df13e5bf68f663d43b4dce0b4bd3d2fac076feb4bfddeb7cd17e525ddf120ce`。交接时 `--verify` 已通过。恢复时可先从干净 checkout 加入这一份和验证器，核对工程许可、离线负例和重放文档，单独提交。仅克隆当前远端会缺少这个 ZIP，已提交的重铺复算也会读它。
-2. **收尾工作台 1.12.0 草稿。** 改动为 `companion/kicad_zone_import.py`、`test_kicad_zone_import.py`、`workbench_mcp.py` 和该目录的 README。`preview_kicad_zone_import` 显示偏移、网、层、多轮廓风险，`prepare_kicad_zone_copy` 按源 SHA 在新路径生成候选。此板三个变更偏移为 222169、258154、299098，得到与实机对照相同的候选摘要 `ff035484845ba9c5467881636437420e67da757baf270328db872b6b276c8ad5`。五项专项测试和工作台 stdio 调用已通过；就绪后按独立功能提交。给用户的结果需保留“待验证重铺”的提示。
-3. **验证可编辑的分区方案。** 新候选把带孔的 `+3V3` 母区拆成两个同网简单区。原机临时位置是 `%TEMP%\ce-plane-edit-urblubxd\split.kicad_pcb`，交接包另存 `local-input/split.kicad_pcb`，SHA-256 为 `b7f7c21aa34e4b39eb3176a987d6ffce529ea0f736453950e90330a1c8fa9839`。**此候选尚无 LCEDA 重铺回执。** 先复核源区并集及接缝，再导入独立的可见工程，记录两个分区的宿主 ID、层和边界。强制重铺 In2.Cu、保存、冷开，核验三处供电扇出、接缝两侧实际铜连通性、非目标几何及完整 DRC。保留重铺前后制造图以核查接缝铜隙和与 `+1V2` 的净距。把候选生成方法纳入版本控制后，其他人才能从冻结源板重建该输入。
-4. **回写计划与验收表。** 当前计划书和 PDF 有时间更早的知识库统计，赛事表的部分 G5 描述也早于可见窗口实验。采用上文对应回执更新数字与测试口径。两名独立硬件工程师的盲评、新用户独立 Windows 安装复现、打样及充电电流／温升等台架测量，均需要相应参与者。用户最后确认比赛尚未立项，正式目标、权重和提交回执以赛事账号为准。[赛事证据表](contest-evidence.md) · [盲评包](../evaluation/blind-review/README.md) · [独立 Windows 复现](windows-reproduction.md) · [竞赛填报草案](contest-entry.md)
+第 1、2 项已完成：配对归档与验证器在 `5d52331`，工作台 1.12.0 的 KiCad 区预检在 `25e94db`，交接时 `--verify`、重铺复算和 5 项专项测试均已通过。`zone-paired-2/` 与 `zone-paired/` 逐字节相同，未提交，可删除。
+
+第 3 项**不再执行**。分区候选 `split.kicad_pcb` 绕开的是宿主重铺器的问题，不会增加改线能力；停止理由见项目计划的方向调整一节。后续按该节表格的顺序推进：
+
+1. 参赛者本人立项，并发出盲评与独立复现邀请（需本人操作）。
+2. 拆分评测：导入保真与改线能力分开计分，第三轮只用冻结哈希的原生 `.eprj3` 输入。
+3. 按 R1/R2 拒绝原因逐项加离线夹具并修复：线宽/间距歧义、飞线与端点条件、规则扫描上限、未建模区域。
+4. 跑第三轮留出评测，再回写赛事证据表。计划 PDF 的统计数字仍较旧，需重新生成。
 
 ## 第一轮复验命令
 
