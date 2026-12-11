@@ -1,0 +1,1518 @@
+{
+  "status": "verified-transport-reconnection",
+  "revision": "b35111cf8ab40418a58864e52f52fdd6a489822c",
+  "scope": "New official MCP transport process, same editor session and extension activation. All 16 registered MCU signals.",
+  "events": [
+    {
+      "stage": "copy-accepted-layout",
+      "at": "2026-12-11T00:22:17.364Z"
+    },
+    {
+      "stage": "open-isolated-session",
+      "at": "2026-12-11T00:22:17.385Z"
+    },
+    {
+      "stage": "capture-baseline",
+      "at": "2026-12-11T00:22:28.665Z"
+    },
+    {
+      "stage": "submit-on-first-client",
+      "at": "2026-12-11T00:22:33.205Z"
+    },
+    {
+      "stage": "status-before-first-client-exit",
+      "at": "2026-12-11T00:22:34.967Z"
+    },
+    {
+      "stage": "first-client-exited",
+      "at": "2026-12-11T00:22:35.017Z"
+    },
+    {
+      "stage": "second-client-initialized",
+      "at": "2026-12-11T00:22:35.565Z"
+    },
+    {
+      "stage": "reopen-saved-copy",
+      "at": "2026-12-11T00:22:37.793Z"
+    },
+    {
+      "stage": "verified",
+      "at": "2026-12-11T00:22:45.321Z"
+    }
+  ],
+  "input": {
+    "mode": "copy-accepted-layout",
+    "priorEvaluationSha256": "c9b435f6b76f07369ead97558545b8422a5d6bd622bf4c2a80d0a66869913f7f",
+    "layoutBoardId": "052044ed00630bee",
+    "offsetMil": -45,
+    "nativeFileSha256": "ba8397213bb397c4b6f14d567ef42fd5c90599cc2a3c451062ae03bceea007d5"
+  },
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "session": "2608576e-2c0d-4cb5-8975-85786da7da87",
+  "boardsBefore": [
+    "052044ed00630bee",
+    "2850a16a6df10965",
+    "3901ce14e305f9de",
+    "df5e2876f35c4839"
+  ],
+  "submitted": {
+    "requestId": "51fbd2b2-29fb-409a-b0ab-c603ded0d603",
+    "sourceBoardId": "052044ed00630bee",
+    "nets": [
+      "GPIO_B0_IO",
+      "GPIO_B0_MCU",
+      "GPIO_D5_IO",
+      "GPIO_D5_MCU",
+      "GPIO_D6_IO",
+      "GPIO_D6_MCU",
+      "GPIO_D7_IO",
+      "GPIO_D7_MCU",
+      "SENSE2_IO",
+      "SENSE2_MCU",
+      "SENSE3_IO",
+      "SENSE3_MCU",
+      "UART_RX_IO",
+      "UART_RX_MCU",
+      "UART_TX_IO",
+      "UART_TX_MCU"
+    ],
+    "options": {
+      "layers": [
+        1,
+        2
+      ],
+      "priority": "completion"
+    },
+    "state": "submitted",
+    "saved": false,
+    "verified": false,
+    "copyId": "ae44cba2b638f1e6",
+    "jobId": "autoroute-1"
+  },
+  "beforeDisconnect": {
+    "requestId": "51fbd2b2-29fb-409a-b0ab-c603ded0d603",
+    "sourceBoardId": "052044ed00630bee",
+    "nets": [
+      "GPIO_B0_IO",
+      "GPIO_B0_MCU",
+      "GPIO_D5_IO",
+      "GPIO_D5_MCU",
+      "GPIO_D6_IO",
+      "GPIO_D6_MCU",
+      "GPIO_D7_IO",
+      "GPIO_D7_MCU",
+      "SENSE2_IO",
+      "SENSE2_MCU",
+      "SENSE3_IO",
+      "SENSE3_MCU",
+      "UART_RX_IO",
+      "UART_RX_MCU",
+      "UART_TX_IO",
+      "UART_TX_MCU"
+    ],
+    "options": {
+      "layers": [
+        1,
+        2
+      ],
+      "priority": "completion"
+    },
+    "state": "running",
+    "saved": false,
+    "verified": false,
+    "copyId": "ae44cba2b638f1e6",
+    "jobId": "autoroute-1",
+    "progress": 0
+  },
+  "firstTransportClosed": true,
+  "rediscovered": {
+    "requestId": "51fbd2b2-29fb-409a-b0ab-c603ded0d603",
+    "sourceBoardId": "052044ed00630bee",
+    "nets": [
+      "GPIO_B0_IO",
+      "GPIO_B0_MCU",
+      "GPIO_D5_IO",
+      "GPIO_D5_MCU",
+      "GPIO_D6_IO",
+      "GPIO_D6_MCU",
+      "GPIO_D7_IO",
+      "GPIO_D7_MCU",
+      "SENSE2_IO",
+      "SENSE2_MCU",
+      "SENSE3_IO",
+      "SENSE3_MCU",
+      "UART_RX_IO",
+      "UART_RX_MCU",
+      "UART_TX_IO",
+      "UART_TX_MCU"
+    ],
+    "options": {
+      "layers": [
+        1,
+        2
+      ],
+      "priority": "completion"
+    },
+    "state": "running",
+    "saved": false,
+    "verified": false,
+    "copyId": "ae44cba2b638f1e6",
+    "jobId": "autoroute-1",
+    "progress": 20
+  },
+  "terminal": {
+    "requestId": "51fbd2b2-29fb-409a-b0ab-c603ded0d603",
+    "sourceBoardId": "052044ed00630bee",
+    "nets": [
+      "GPIO_B0_IO",
+      "GPIO_B0_MCU",
+      "GPIO_D5_IO",
+      "GPIO_D5_MCU",
+      "GPIO_D6_IO",
+      "GPIO_D6_MCU",
+      "GPIO_D7_IO",
+      "GPIO_D7_MCU",
+      "SENSE2_IO",
+      "SENSE2_MCU",
+      "SENSE3_IO",
+      "SENSE3_MCU",
+      "UART_RX_IO",
+      "UART_RX_MCU",
+      "UART_TX_IO",
+      "UART_TX_MCU"
+    ],
+    "options": {
+      "layers": [
+        1,
+        2
+      ],
+      "priority": "completion"
+    },
+    "state": "completed",
+    "saved": false,
+    "verified": false,
+    "copyId": "ae44cba2b638f1e6",
+    "jobId": "autoroute-1",
+    "progress": 100
+  },
+  "saved": {
+    "requestId": "51fbd2b2-29fb-409a-b0ab-c603ded0d603",
+    "sourceBoardId": "052044ed00630bee",
+    "nets": [
+      "GPIO_B0_IO",
+      "GPIO_B0_MCU",
+      "GPIO_D5_IO",
+      "GPIO_D5_MCU",
+      "GPIO_D6_IO",
+      "GPIO_D6_MCU",
+      "GPIO_D7_IO",
+      "GPIO_D7_MCU",
+      "SENSE2_IO",
+      "SENSE2_MCU",
+      "SENSE3_IO",
+      "SENSE3_MCU",
+      "UART_RX_IO",
+      "UART_RX_MCU",
+      "UART_TX_IO",
+      "UART_TX_MCU"
+    ],
+    "options": {
+      "layers": [
+        1,
+        2
+      ],
+      "priority": "completion"
+    },
+    "state": "completed",
+    "saved": true,
+    "verified": false,
+    "copyId": "ae44cba2b638f1e6",
+    "jobId": "autoroute-1",
+    "progress": 100
+  },
+  "drc": {
+    "source": [
+      {
+        "kind": "No Connection",
+        "layers": [
+          12
+        ],
+        "objects": [
+          [
+            "TH Pad",
+            "027d32a28a8ca911e10"
+          ]
+        ],
+        "position": {
+          "x": 200,
+          "y": 900
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          12
+        ],
+        "objects": [
+          [
+            "TH Pad",
+            "062dcdb6b9de5e1ae10"
+          ]
+        ],
+        "position": {
+          "x": 1600,
+          "y": 1200
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          12
+        ],
+        "objects": [
+          [
+            "TH Pad",
+            "1420aaa385516261e10"
+          ]
+        ],
+        "position": {
+          "x": 1600,
+          "y": 300
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          12
+        ],
+        "objects": [
+          [
+            "TH Pad",
+            "1e8fe74e79596251e10"
+          ]
+        ],
+        "position": {
+          "x": 1600,
+          "y": 900
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          12
+        ],
+        "objects": [
+          [
+            "TH Pad",
+            "1fc84796d1ef5cc2e10"
+          ]
+        ],
+        "position": {
+          "x": 200,
+          "y": 600
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          12
+        ],
+        "objects": [
+          [
+            "TH Pad",
+            "2ac5b1dcd573a90de10"
+          ]
+        ],
+        "position": {
+          "x": 200,
+          "y": 299.99999999999994
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          12
+        ],
+        "objects": [
+          [
+            "TH Pad",
+            "33bd756a5273d25ee10"
+          ]
+        ],
+        "position": {
+          "x": 200,
+          "y": 1200
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          12
+        ],
+        "objects": [
+          [
+            "TH Pad",
+            "dc84853fe4f972bae10"
+          ]
+        ],
+        "position": {
+          "x": 1600,
+          "y": 600
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "060eb7116548b9d7e7"
+          ]
+        ],
+        "position": {
+          "x": 1274.66,
+          "y": 950
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "060eb7116548b9d7e8"
+          ]
+        ],
+        "position": {
+          "x": 1215.3400000000001,
+          "y": 950
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "0cb32496e188c344e13"
+          ]
+        ],
+        "position": {
+          "x": 727.5,
+          "y": 721.26
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "0cb32496e188c344e14"
+          ]
+        ],
+        "position": {
+          "x": 727.5,
+          "y": 752.756
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "0cb32496e188c344e18"
+          ]
+        ],
+        "position": {
+          "x": 727.5,
+          "y": 878.74
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "0cb32496e188c344e19"
+          ]
+        ],
+        "position": {
+          "x": 727.5,
+          "y": 910.236
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "0cb32496e188c344e32"
+          ]
+        ],
+        "position": {
+          "x": 1072.5,
+          "y": 784.2520000000001
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "0cb32496e188c344e33"
+          ]
+        ],
+        "position": {
+          "x": 1072.5,
+          "y": 752.756
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "0cb32496e188c344e34"
+          ]
+        ],
+        "position": {
+          "x": 1072.5,
+          "y": 721.26
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "0cb32496e188c344e35"
+          ]
+        ],
+        "position": {
+          "x": 1072.5,
+          "y": 689.764
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "49f2be8ddd4624fae7"
+          ]
+        ],
+        "position": {
+          "x": 435.34,
+          "y": 950
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "49f2be8ddd4624fae8"
+          ]
+        ],
+        "position": {
+          "x": 494.66,
+          "y": 950
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "6182876773d892e2e7"
+          ]
+        ],
+        "position": {
+          "x": 1274.66,
+          "y": 1250
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "6182876773d892e2e8"
+          ]
+        ],
+        "position": {
+          "x": 1215.3400000000001,
+          "y": 1250
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "71bdfad4242135b5e7"
+          ]
+        ],
+        "position": {
+          "x": 435.34,
+          "y": 1250
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "71bdfad4242135b5e8"
+          ]
+        ],
+        "position": {
+          "x": 494.66,
+          "y": 1250
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "7e3e6cba242425abe7"
+          ]
+        ],
+        "position": {
+          "x": 1274.66,
+          "y": 650
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "7e3e6cba242425abe8"
+          ]
+        ],
+        "position": {
+          "x": 1215.3400000000001,
+          "y": 650
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "c7ce4c5c0f67d2b6e7"
+          ]
+        ],
+        "position": {
+          "x": 435.34000000000003,
+          "y": 350.00000000000006
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "c7ce4c5c0f67d2b6e8"
+          ]
+        ],
+        "position": {
+          "x": 494.6600000000001,
+          "y": 350.00000000000006
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "d5e421cfa3f384dce7"
+          ]
+        ],
+        "position": {
+          "x": 1274.66,
+          "y": 350
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "d5e421cfa3f384dce8"
+          ]
+        ],
+        "position": {
+          "x": 1215.3400000000001,
+          "y": 350
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "dba05790526a636de7"
+          ]
+        ],
+        "position": {
+          "x": 435.34000000000003,
+          "y": 650
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "SMD Pad",
+            "dba05790526a636de8"
+          ]
+        ],
+        "position": {
+          "x": 494.6600000000001,
+          "y": 650
+        },
+        "rule": "Common"
+      }
+    ],
+    "copy": [],
+    "introduced": []
+  },
+  "ratlines": {
+    "source": [
+      "UART_TX_MCU",
+      "UART_RX_MCU",
+      "SENSE3_MCU",
+      "SENSE2_MCU",
+      "GPIO_B0_MCU",
+      "GPIO_D7_MCU",
+      "GPIO_D6_MCU",
+      "GPIO_D5_MCU",
+      "UART_TX_IO",
+      "UART_RX_IO",
+      "SENSE3_IO",
+      "SENSE2_IO",
+      "GPIO_D5_IO",
+      "GPIO_D6_IO",
+      "GPIO_D7_IO",
+      "GPIO_B0_IO"
+    ],
+    "copy": []
+  },
+  "protectedHashes": {
+    "source": "6c4bb91c97b665819c5af1b16f21c528f7c99c4c92b36adc7a6c581c25d53c89",
+    "copy": "6c4bb91c97b665819c5af1b16f21c528f7c99c4c92b36adc7a6c581c25d53c89"
+  },
+  "protectedRecordsVerified": true,
+  "copperEvidence": {
+    "raw": "{\"type\":\"LINE\",\"ticket\":302,\"id\":\"eb8056062ca8bdd9\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_B0_MCU\",\"layerId\":1,\"startX\":1215.3369,\"startY\":1249.9968,\"endX\":1116.1272,\"endY\":1150.7871,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":303,\"id\":\"c596df2a94c1a32c\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_B0_MCU\",\"layerId\":1,\"startX\":1116.1272,\"startY\":1150.7871,\"endX\":1116.1272,\"endY\":787.768,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":304,\"id\":\"6f06e6abeba09ec9\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_B0_MCU\",\"layerId\":1,\"startX\":1116.1272,\"startY\":787.768,\"endX\":1112.6072,\"endY\":784.248,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":305,\"id\":\"ca957efa1eaf317f\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_B0_MCU\",\"layerId\":1,\"startX\":1112.6072,\"startY\":784.248,\"endX\":1072.4973,\"endY\":784.248,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":306,\"id\":\"486d26e21722c29a\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D6_MCU\",\"layerId\":1,\"startX\":1215.3369,\"startY\":649.9983,\"endX\":1144.0771,\"endY\":721.2582,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":307,\"id\":\"a0773e99af68921e\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D6_MCU\",\"layerId\":1,\"startX\":1144.0771,\"startY\":721.2582,\"endX\":1072.4973,\"endY\":721.2582,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":308,\"id\":\"50d235bdc3f2b7d4\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_B0_IO\",\"layerId\":1,\"startX\":1274.6568,\"startY\":1249.9968,\"endX\":1324.6566,\"endY\":1199.997,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":309,\"id\":\"f14325b97161ad34\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_B0_IO\",\"layerId\":1,\"startX\":1324.6566,\"startY\":1199.997,\"endX\":1599.9959,\"endY\":1199.997,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":310,\"id\":\"0303443f73ae5e62\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE2_IO\",\"layerId\":1,\"startX\":435.3389,\"startY\":1249.9968,\"endX\":385.339,\"endY\":1199.997,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":311,\"id\":\"48d712d35f6d52ec\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE2_IO\",\"layerId\":1,\"startX\":385.339,\"startY\":1199.997,\"endX\":199.9995,\"endY\":1199.997,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":312,\"id\":\"42518e03c1d89049\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D7_IO\",\"layerId\":1,\"startX\":1599.9959,\"startY\":899.9977,\"endX\":1324.6566,\"endY\":899.9977,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":313,\"id\":\"a4afa17e4fdb70af\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D7_IO\",\"layerId\":1,\"startX\":1324.6566,\"startY\":899.9977,\"endX\":1274.6568,\"endY\":949.9976,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":314,\"id\":\"487da402d51eb737\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D5_MCU\",\"layerId\":1,\"startX\":1215.3369,\"startY\":349.9991,\"endX\":1215.3369,\"endY\":590.5485,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":315,\"id\":\"685796281d13e4a3\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D5_MCU\",\"layerId\":1,\"startX\":1215.3369,\"startY\":590.5485,\"endX\":1116.1272,\"endY\":689.7582,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":316,\"id\":\"da57fa1fbedc8bc4\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D5_MCU\",\"layerId\":1,\"startX\":1116.1272,\"startY\":689.7582,\"endX\":1072.4973,\"endY\":689.7582,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":317,\"id\":\"111e7bfda87d625d\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D7_MCU\",\"layerId\":1,\"startX\":1215.3369,\"startY\":949.9976,\"endX\":1215.3369,\"endY\":851.9678,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":318,\"id\":\"46c0d84696ad8e5e\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D7_MCU\",\"layerId\":1,\"startX\":1215.3369,\"startY\":851.9678,\"endX\":1116.1272,\"endY\":752.7581,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":319,\"id\":\"49f9632a72d36827\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D7_MCU\",\"layerId\":1,\"startX\":1116.1272,\"startY\":752.7581,\"endX\":1072.4973,\"endY\":752.7581,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":320,\"id\":\"371d4b32958ceddb\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE3_MCU\",\"layerId\":1,\"startX\":494.6587,\"startY\":949.9976,\"endX\":565.9186,\"endY\":878.7378,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":321,\"id\":\"32ab29297b5c834d\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE3_MCU\",\"layerId\":1,\"startX\":565.9186,\"startY\":878.7378,\"endX\":727.4982,\"endY\":878.7378,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":322,\"id\":\"7bbe3b5c8a1c516a\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D6_IO\",\"layerId\":1,\"startX\":1274.6568,\"startY\":649.9983,\"endX\":1324.6566,\"endY\":599.9985,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":323,\"id\":\"f3ae38d1c8e78e10\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D6_IO\",\"layerId\":1,\"startX\":1324.6566,\"startY\":599.9985,\"endX\":1599.9959,\"endY\":599.9985,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":324,\"id\":\"4ebbfc382b129e27\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_RX_IO\",\"layerId\":1,\"startX\":435.3389,\"startY\":649.9983,\"endX\":249.9994,\"endY\":649.9983,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":325,\"id\":\"9782260f481a77b9\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_RX_IO\",\"layerId\":1,\"startX\":249.9994,\"startY\":649.9983,\"endX\":199.9995,\"endY\":599.9985,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":326,\"id\":\"06307eaaae17d71c\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE3_IO\",\"layerId\":1,\"startX\":435.3389,\"startY\":949.9976,\"endX\":385.339,\"endY\":899.9977,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":327,\"id\":\"fcbc156e63e0c185\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE3_IO\",\"layerId\":1,\"startX\":385.339,\"startY\":899.9977,\"endX\":199.9995,\"endY\":899.9977,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":328,\"id\":\"3752f491f75b42a9\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_RX_MCU\",\"layerId\":1,\"startX\":494.6587,\"startY\":649.9983,\"endX\":589.4185,\"endY\":649.9983,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":329,\"id\":\"3fb475b8176c96c6\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_RX_MCU\",\"layerId\":1,\"startX\":589.4185,\"startY\":649.9983,\"endX\":692.1782,\"endY\":752.7581,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":330,\"id\":\"6974618797758a18\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_RX_MCU\",\"layerId\":1,\"startX\":692.1782,\"startY\":752.7581,\"endX\":727.4982,\"endY\":752.7581,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":331,\"id\":\"e531bef061d62c29\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_IO\",\"layerId\":1,\"startX\":199.9995,\"startY\":299.9992,\"endX\":385.339,\"endY\":299.9992,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":332,\"id\":\"cb4fe6b5b4d7018f\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_IO\",\"layerId\":1,\"startX\":385.339,\"startY\":299.9992,\"endX\":435.3389,\"endY\":349.9991,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":333,\"id\":\"bb8aa53bd739898a\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE2_MCU\",\"layerId\":1,\"startX\":727.4982,\"startY\":910.2377,\"endX\":687.3883,\"endY\":910.2377,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":334,\"id\":\"8c4991c6b5165cd2\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE2_MCU\",\"layerId\":1,\"startX\":687.3883,\"startY\":910.2377,\"endX\":494.6587,\"endY\":1102.9672,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":335,\"id\":\"c5ebdd55372435a4\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"SENSE2_MCU\",\"layerId\":1,\"startX\":494.6587,\"startY\":1102.9672,\"endX\":494.6587,\"endY\":1249.9968,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":336,\"id\":\"5891b83253a7d81d\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D5_IO\",\"layerId\":1,\"startX\":1274.6568,\"startY\":349.9991,\"endX\":1324.6566,\"endY\":299.9992,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":337,\"id\":\"1f3d4c49d35216bb\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"GPIO_D5_IO\",\"layerId\":1,\"startX\":1324.6566,\"startY\":299.9992,\"endX\":1599.9959,\"endY\":299.9992,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":338,\"id\":\"5193a076ce8b81a3\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_MCU\",\"layerId\":1,\"startX\":494.6587,\"startY\":349.9991,\"endX\":393.049,\"endY\":248.3894,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":339,\"id\":\"57896284ede1c0c3\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_MCU\",\"layerId\":1,\"startX\":393.049,\"startY\":248.3894,\"endX\":152.4596,\"endY\":248.3894,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":340,\"id\":\"6f8dcf38b2a46913\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_MCU\",\"layerId\":1,\"startX\":152.4596,\"startY\":248.3894,\"endX\":145.6596,\"endY\":255.1894,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":341,\"id\":\"7bbddef7c7399d2d\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_MCU\",\"layerId\":1,\"startX\":145.6596,\"startY\":255.1894,\"endX\":145.6596,\"endY\":418.8889,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":342,\"id\":\"4cc9ff4f7d563a9a\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_MCU\",\"layerId\":1,\"startX\":145.6596,\"startY\":418.8889,\"endX\":311.0492,\"endY\":584.2785,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":343,\"id\":\"27eaaf197ecd5c6a\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_MCU\",\"layerId\":1,\"startX\":311.0492,\"startY\":584.2785,\"endX\":546.8886,\"endY\":584.2785,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":344,\"id\":\"ec51d4278afbfa94\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_MCU\",\"layerId\":1,\"startX\":546.8886,\"startY\":584.2785,\"endX\":683.8683,\"endY\":721.2582,\"width\":10,\"locked\":false,\"zIndex\":-1}|\n{\"type\":\"LINE\",\"ticket\":345,\"id\":\"54a4df84ba89dceb\"}||{\"partitionId\":\"\",\"groupId\":0,\"netName\":\"UART_TX_MCU\",\"layerId\":1,\"startX\":683.8683,\"startY\":721.2582,\"endX\":727.4982,\"endY\":721.2582,\"width\":10,\"locked\":false,\"zIndex\":-1}|",
+    "components": [
+      {
+        "ref": "J1",
+        "pins": [
+          {
+            "num": "1",
+            "net": "UART_TX_IO",
+            "x": 200,
+            "y": 300,
+            "layer": 12,
+            "shape": [
+              "RECT",
+              78.7,
+              78.7,
+              0
+            ],
+            "angle": 90
+          }
+        ]
+      },
+      {
+        "ref": "J2",
+        "pins": [
+          {
+            "num": "1",
+            "net": "UART_RX_IO",
+            "x": 200,
+            "y": 600,
+            "layer": 12,
+            "shape": [
+              "RECT",
+              78.7,
+              78.7,
+              0
+            ],
+            "angle": 90
+          }
+        ]
+      },
+      {
+        "ref": "J3",
+        "pins": [
+          {
+            "num": "1",
+            "net": "SENSE3_IO",
+            "x": 200,
+            "y": 900,
+            "layer": 12,
+            "shape": [
+              "RECT",
+              78.7,
+              78.7,
+              0
+            ],
+            "angle": 90
+          }
+        ]
+      },
+      {
+        "ref": "J4",
+        "pins": [
+          {
+            "num": "1",
+            "net": "SENSE2_IO",
+            "x": 200,
+            "y": 1200,
+            "layer": 12,
+            "shape": [
+              "RECT",
+              78.7,
+              78.7,
+              0
+            ],
+            "angle": 90
+          }
+        ]
+      },
+      {
+        "ref": "J5",
+        "pins": [
+          {
+            "num": "1",
+            "net": "GPIO_D5_IO",
+            "x": 1600,
+            "y": 300,
+            "layer": 12,
+            "shape": [
+              "RECT",
+              78.7,
+              78.7,
+              0
+            ],
+            "angle": 90
+          }
+        ]
+      },
+      {
+        "ref": "J6",
+        "pins": [
+          {
+            "num": "1",
+            "net": "GPIO_D6_IO",
+            "x": 1600,
+            "y": 600,
+            "layer": 12,
+            "shape": [
+              "RECT",
+              78.7,
+              78.7,
+              0
+            ],
+            "angle": 90
+          }
+        ]
+      },
+      {
+        "ref": "J7",
+        "pins": [
+          {
+            "num": "1",
+            "net": "GPIO_D7_IO",
+            "x": 1600,
+            "y": 900,
+            "layer": 12,
+            "shape": [
+              "RECT",
+              78.7,
+              78.7,
+              0
+            ],
+            "angle": 90
+          }
+        ]
+      },
+      {
+        "ref": "J8",
+        "pins": [
+          {
+            "num": "1",
+            "net": "GPIO_B0_IO",
+            "x": 1600,
+            "y": 1200,
+            "layer": 12,
+            "shape": [
+              "RECT",
+              78.7,
+              78.7,
+              0
+            ],
+            "angle": 90
+          }
+        ]
+      },
+      {
+        "ref": "R1",
+        "pins": [
+          {
+            "num": "1",
+            "net": "UART_TX_MCU",
+            "x": 494.7,
+            "y": 350,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 180
+          },
+          {
+            "num": "2",
+            "net": "UART_TX_IO",
+            "x": 435.3,
+            "y": 350,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 180
+          }
+        ]
+      },
+      {
+        "ref": "R2",
+        "pins": [
+          {
+            "num": "1",
+            "net": "UART_RX_MCU",
+            "x": 494.7,
+            "y": 650,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 180
+          },
+          {
+            "num": "2",
+            "net": "UART_RX_IO",
+            "x": 435.3,
+            "y": 650,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 180
+          }
+        ]
+      },
+      {
+        "ref": "R3",
+        "pins": [
+          {
+            "num": "1",
+            "net": "SENSE3_MCU",
+            "x": 494.7,
+            "y": 950,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 180
+          },
+          {
+            "num": "2",
+            "net": "SENSE3_IO",
+            "x": 435.3,
+            "y": 950,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 180
+          }
+        ]
+      },
+      {
+        "ref": "R4",
+        "pins": [
+          {
+            "num": "1",
+            "net": "SENSE2_MCU",
+            "x": 494.7,
+            "y": 1250,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 180
+          },
+          {
+            "num": "2",
+            "net": "SENSE2_IO",
+            "x": 435.3,
+            "y": 1250,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 180
+          }
+        ]
+      },
+      {
+        "ref": "R5",
+        "pins": [
+          {
+            "num": "1",
+            "net": "GPIO_D5_MCU",
+            "x": 1215.3,
+            "y": 350,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 0
+          },
+          {
+            "num": "2",
+            "net": "GPIO_D5_IO",
+            "x": 1274.7,
+            "y": 350,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      {
+        "ref": "R6",
+        "pins": [
+          {
+            "num": "1",
+            "net": "GPIO_D6_MCU",
+            "x": 1215.3,
+            "y": 650,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 0
+          },
+          {
+            "num": "2",
+            "net": "GPIO_D6_IO",
+            "x": 1274.7,
+            "y": 650,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      {
+        "ref": "R7",
+        "pins": [
+          {
+            "num": "1",
+            "net": "GPIO_D7_MCU",
+            "x": 1215.3,
+            "y": 950,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 0
+          },
+          {
+            "num": "2",
+            "net": "GPIO_D7_IO",
+            "x": 1274.7,
+            "y": 950,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      {
+        "ref": "R8",
+        "pins": [
+          {
+            "num": "1",
+            "net": "GPIO_B0_MCU",
+            "x": 1215.3,
+            "y": 1250,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 0
+          },
+          {
+            "num": "2",
+            "net": "GPIO_B0_IO",
+            "x": 1274.7,
+            "y": 1250,
+            "layer": 1,
+            "shape": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      {
+        "ref": "U1",
+        "pins": [
+          {
+            "num": "9",
+            "net": "GPIO_D5_MCU",
+            "x": 1072.5,
+            "y": 689.8,
+            "layer": 1,
+            "shape": [
+              "OVAL",
+              65,
+              17.7
+            ],
+            "angle": 0
+          },
+          {
+            "num": "10",
+            "net": "GPIO_D6_MCU",
+            "x": 1072.5,
+            "y": 721.3,
+            "layer": 1,
+            "shape": [
+              "OVAL",
+              65,
+              17.7
+            ],
+            "angle": 0
+          },
+          {
+            "num": "11",
+            "net": "GPIO_D7_MCU",
+            "x": 1072.5,
+            "y": 752.8,
+            "layer": 1,
+            "shape": [
+              "OVAL",
+              65,
+              17.7
+            ],
+            "angle": 0
+          },
+          {
+            "num": "12",
+            "net": "GPIO_B0_MCU",
+            "x": 1072.5,
+            "y": 784.3,
+            "layer": 1,
+            "shape": [
+              "OVAL",
+              65,
+              17.7
+            ],
+            "angle": 0
+          },
+          {
+            "num": "25",
+            "net": "SENSE2_MCU",
+            "x": 727.5,
+            "y": 910.2,
+            "layer": 1,
+            "shape": [
+              "OVAL",
+              65,
+              17.7
+            ],
+            "angle": 0
+          },
+          {
+            "num": "26",
+            "net": "SENSE3_MCU",
+            "x": 727.5,
+            "y": 878.7,
+            "layer": 1,
+            "shape": [
+              "OVAL",
+              65,
+              17.7
+            ],
+            "angle": 0
+          },
+          {
+            "num": "30",
+            "net": "UART_RX_MCU",
+            "x": 727.5,
+            "y": 752.8,
+            "layer": 1,
+            "shape": [
+              "OVAL",
+              65,
+              17.7
+            ],
+            "angle": 0
+          },
+          {
+            "num": "31",
+            "net": "UART_TX_MCU",
+            "x": 727.5,
+            "y": 721.3,
+            "layer": 1,
+            "shape": [
+              "OVAL",
+              65,
+              17.7
+            ],
+            "angle": 0
+          }
+        ]
+      }
+    ]
+  },
+  "copper": [
+    {
+      "net": "UART_TX_MCU",
+      "endpoints": [
+        "R1.1",
+        "U1.31"
+      ],
+      "segments": 8,
+      "vias": 0,
+      "lengthMil": 1264.6874329380576
+    },
+    {
+      "net": "UART_TX_IO",
+      "endpoints": [
+        "J1.1",
+        "R1.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 256.05003669729854
+    },
+    {
+      "net": "UART_RX_MCU",
+      "endpoints": [
+        "R2.1",
+        "U1.30"
+      ],
+      "segments": 3,
+      "vias": 0,
+      "lengthMil": 275.4040321160859
+    },
+    {
+      "net": "UART_RX_IO",
+      "endpoints": [
+        "J2.1",
+        "R2.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 256.0499659866557
+    },
+    {
+      "net": "SENSE3_MCU",
+      "endpoints": [
+        "R3.1",
+        "U1.26"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 262.35624632269725
+    },
+    {
+      "net": "SENSE3_IO",
+      "endpoints": [
+        "J3.1",
+        "R3.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 256.05003669729854
+    },
+    {
+      "net": "SENSE2_MCU",
+      "endpoints": [
+        "R4.1",
+        "U1.25"
+      ],
+      "segments": 3,
+      "vias": 0,
+      "lengthMil": 459.7002434800726
+    },
+    {
+      "net": "SENSE2_IO",
+      "endpoints": [
+        "J4.1",
+        "R4.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 256.04996598665565
+    },
+    {
+      "net": "GPIO_D5_MCU",
+      "endpoints": [
+        "R5.1",
+        "U1.9"
+      ],
+      "segments": 3,
+      "vias": 0,
+      "lengthMil": 424.48300325896605
+    },
+    {
+      "net": "GPIO_D5_IO",
+      "endpoints": [
+        "J5.1",
+        "R5.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 346.04976598665564
+    },
+    {
+      "net": "GPIO_D6_MCU",
+      "endpoints": [
+        "R6.1",
+        "U1.10"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 172.35644632269722
+    },
+    {
+      "net": "GPIO_D6_IO",
+      "endpoints": [
+        "J6.1",
+        "R6.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 346.0496952759421
+    },
+    {
+      "net": "GPIO_D7_MCU",
+      "endpoints": [
+        "R7.1",
+        "U1.11"
+      ],
+      "segments": 3,
+      "vias": 0,
+      "lengthMil": 281.9634032589661
+    },
+    {
+      "net": "GPIO_D7_IO",
+      "endpoints": [
+        "J7.1",
+        "R7.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 346.04976598665564
+    },
+    {
+      "net": "GPIO_B0_MCU",
+      "endpoints": [
+        "R8.1",
+        "U1.12"
+      ],
+      "segments": 4,
+      "vias": 0,
+      "lengthMil": 548.4107349985193
+    },
+    {
+      "net": "GPIO_B0_IO",
+      "endpoints": [
+        "J8.1",
+        "R8.2"
+      ],
+      "segments": 2,
+      "vias": 0,
+      "lengthMil": 346.04969527594204
+    }
+  ],
+  "sourceHashes": {
+    "before": "6c4bb91c97b665819c5af1b16f21c528f7c99c4c92b36adc7a6c581c25d53c89",
+    "after": "6c4bb91c97b665819c5af1b16f21c528f7c99c4c92b36adc7a6c581c25d53c89"
+  },
+  "sourceUnchanged": true,
+  "projectBoards": [
+    "052044ed00630bee",
+    "2850a16a6df10965",
+    "3901ce14e305f9de",
+    "ae44cba2b638f1e6",
+    "df5e2876f35c4839"
+  ]
+}
