@@ -1,0 +1,312 @@
+{
+  "status": "verified",
+  "scope": "Case B native design geometry, four registered GND pins to the same solid L2 fill",
+  "schematicReadbackSha256": "092bcc29087e6441ecb2d5b564551b6de33f8fde72d26baf1dcc63b59e30650a",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "sourceBoardId": "daba3c92de0b361f",
+  "resultBoardIds": [
+    "b3cfb547b8fa000d",
+    "51ef843de18259b2"
+  ],
+  "boards": {
+    "daba3c92de0b361f": {
+      "pcbSha256": "27811463b04cdb621f2ad25cbbec8330aa9eda750c8323f775452c255a23b9f2",
+      "protectedGroundCopperSha256": "df42db4b00c9d8f0b81b46d6df5de978260c1408f8d32d09fa1b680e8ccd7ff1",
+      "planeId": "9cf8e1968f7cd812",
+      "planeLayer": 15,
+      "planeBoundsMil": [
+        30,
+        30,
+        3170,
+        3870
+      ],
+      "pins": [
+        {
+          "ref": "J23",
+          "pin": "1",
+          "uid": "gge43",
+          "lineId": "8578c9e404d5cc9b",
+          "viaId": "a92e7f2f24c63759",
+          "padTraceContactMil": [
+            1732.5,
+            3380
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            1832.5,
+            3380
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 472.0,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J23",
+          "pin": "2",
+          "uid": "gge43",
+          "lineId": "a92ebda30bff238d",
+          "viaId": "3ba8b45405c7f8ac",
+          "padTraceContactMil": [
+            1847.5,
+            3480
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            1947.5,
+            3480
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 372.0,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J24",
+          "pin": "1",
+          "uid": "gge44",
+          "lineId": "f003acb3f81f92cc",
+          "viaId": "d8e81e197969caad",
+          "padTraceContactMil": [
+            2672.5,
+            3380
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            2772.5,
+            3380
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 379.5,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J24",
+          "pin": "2",
+          "uid": "gge44",
+          "lineId": "bf184f0e3e3836a8",
+          "viaId": "3e3e7afd3180a1e4",
+          "padTraceContactMil": [
+            2787.5,
+            3480
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            2887.5,
+            3480
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 264.5,
+          "traceLengthMil": 100.0
+        }
+      ]
+    },
+    "b3cfb547b8fa000d": {
+      "pcbSha256": "66cf46748c61c501293634d6a0f0f548abd7740134b9d8c99226b2009b161ffc",
+      "protectedGroundCopperSha256": "df42db4b00c9d8f0b81b46d6df5de978260c1408f8d32d09fa1b680e8ccd7ff1",
+      "planeId": "9cf8e1968f7cd812",
+      "planeLayer": 15,
+      "planeBoundsMil": [
+        30,
+        30,
+        3170,
+        3870
+      ],
+      "pins": [
+        {
+          "ref": "J23",
+          "pin": "1",
+          "uid": "gge43",
+          "lineId": "8578c9e404d5cc9b",
+          "viaId": "a92e7f2f24c63759",
+          "padTraceContactMil": [
+            1732.5,
+            3380
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            1832.5,
+            3380
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 472.0,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J23",
+          "pin": "2",
+          "uid": "gge43",
+          "lineId": "a92ebda30bff238d",
+          "viaId": "3ba8b45405c7f8ac",
+          "padTraceContactMil": [
+            1847.5,
+            3480
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            1947.5,
+            3480
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 372.0,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J24",
+          "pin": "1",
+          "uid": "gge44",
+          "lineId": "f003acb3f81f92cc",
+          "viaId": "d8e81e197969caad",
+          "padTraceContactMil": [
+            2672.5,
+            3380
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            2772.5,
+            3380
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 379.5,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J24",
+          "pin": "2",
+          "uid": "gge44",
+          "lineId": "bf184f0e3e3836a8",
+          "viaId": "3e3e7afd3180a1e4",
+          "padTraceContactMil": [
+            2787.5,
+            3480
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            2887.5,
+            3480
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 264.5,
+          "traceLengthMil": 100.0
+        }
+      ]
+    },
+    "51ef843de18259b2": {
+      "pcbSha256": "2c0019640a06c438cdd45653b4803b8c556c77f1e2f7833f96a29cebff26b2a8",
+      "protectedGroundCopperSha256": "df42db4b00c9d8f0b81b46d6df5de978260c1408f8d32d09fa1b680e8ccd7ff1",
+      "planeId": "9cf8e1968f7cd812",
+      "planeLayer": 15,
+      "planeBoundsMil": [
+        30,
+        30,
+        3170,
+        3870
+      ],
+      "pins": [
+        {
+          "ref": "J23",
+          "pin": "1",
+          "uid": "gge43",
+          "lineId": "8578c9e404d5cc9b",
+          "viaId": "a92e7f2f24c63759",
+          "padTraceContactMil": [
+            1732.5,
+            3380
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            1832.5,
+            3380
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 472.0,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J23",
+          "pin": "2",
+          "uid": "gge43",
+          "lineId": "a92ebda30bff238d",
+          "viaId": "3ba8b45405c7f8ac",
+          "padTraceContactMil": [
+            1847.5,
+            3480
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            1947.5,
+            3480
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 372.0,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J24",
+          "pin": "1",
+          "uid": "gge44",
+          "lineId": "f003acb3f81f92cc",
+          "viaId": "d8e81e197969caad",
+          "padTraceContactMil": [
+            2672.5,
+            3380
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            2772.5,
+            3380
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 379.5,
+          "traceLengthMil": 100.0
+        },
+        {
+          "ref": "J24",
+          "pin": "2",
+          "uid": "gge44",
+          "lineId": "bf184f0e3e3836a8",
+          "viaId": "3e3e7afd3180a1e4",
+          "padTraceContactMil": [
+            2787.5,
+            3480
+          ],
+          "padInteriorMarginMil": 25,
+          "viaCenterMil": [
+            2887.5,
+            3480
+          ],
+          "holeMil": 16,
+          "viaDiameterMil": 36,
+          "annulusMil": 10.0,
+          "viaToFillEdgeMarginMil": 264.5,
+          "traceLengthMil": 100.0
+        }
+      ]
+    }
+  }
+}

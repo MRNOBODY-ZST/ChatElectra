@@ -43,6 +43,16 @@ node extension/scripts/eco-4l-bank-reopen.mjs --from ./control-breakout --to ./c
 
 本机运行 `aa932db61ff2460bbcac1fbab62f3142` 的独立 `verify` 返回 `passed`，完整本地回执的 SHA-256 为 `217fcb4017bff278538fafe5da62f9e32682e6875660c949ef8314fb048b3e6d`。公开的模型报告省略临时编辑器会话 ID。以下原理图与截图取自前面的默定位移对照。
 
+### 从发布包逐脚复核 GND
+
+0.6.0 的证据 ZIP 内含 B 的原理图网表回读、源 PCB 和两份重开的改版 PCB。下载后在仓库根目录运行以下命令，路径替换为该 ZIP 的实际位置。
+
+```powershell
+python evaluation/check_bank_ground.py ./ChatElectra-0.6.0-native-evidence.zip --run-id 0d5cf99524dc40e9a10817ef5096f764
+```
+
+检查器按原理图器件 UID、位号和脚号找到 J23、J24 的四个地脚，从原生封装多边形还原旋转后的顶层焊盘，逐脚匹配线端、通孔过孔和同一个 L2 实心矩形。三块板上，每个焊盘的线端均在铜边以内 25 mil，沿 100 mil 顶层线接到孔径 16 mil、外径 36 mil 的过孔。四个完整铜环距地铜外边界最小余量为 264.5 mil。源板与两份改版板的四段线、四个过孔和地铜完整原生属性摘要相同。该核查覆盖本案例的设计铜形，实物孔壁金属化、电流承载和回流阻抗仍需量测。[逐脚几何与 PCB 摘要](../../../../docs/evidence/bank-ground-v060.json) · [下载原始工程证据](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0)
+
 ![与 PCB 配套的原理图](schematic.png)
 
 | 源板 | 向东北移动后 | 向东南移动后 |
