@@ -1,0 +1,118 @@
+{
+  "case": "tinyfpga-result",
+  "caseHash": "78fc3cde200eaf93af297f263145ff65a133ef19ff52169ee37e35a6ac573ef7",
+  "reportHash": null,
+  "sourceCommitAtStart": "e030e9ee57b5530e029d46aadd6759ba3446692a",
+  "harness": "claude",
+  "version": "2.1.90 (Claude Code)",
+  "configuredModel": null,
+  "reportedModel": "claude-opus-4-6",
+  "state": "completed",
+  "seconds": 37.615,
+  "calls": [
+    {
+      "tool": "kb_scopes",
+      "success": true,
+      "arguments": {
+        "match": "TinyFPGA-BX"
+      },
+      "resultHash": "a4b4cc079bd741a33dd127475dd3fdde18436f5249c759738f9a3902662f391a",
+      "scopes": [
+        "holdout-v2"
+      ],
+      "matchingCards": [
+        {
+          "id": "holdout.tinyfpga-led-gap",
+          "title": "TinyFPGA-BX 的 70 网如何通过规则扫描，LED 缺线修复为何仍未通过导入保真验收",
+          "scope": "holdout-v2"
+        }
+      ],
+      "hasMore": false,
+      "nextOffset": null
+    },
+    {
+      "tool": "kb_show",
+      "success": true,
+      "arguments": {
+        "id": "holdout.tinyfpga-led-gap"
+      },
+      "resultHash": "e47a7a5322db2a5e7727e8ba7c9b62f2fc3062402a2a7a7ddfa4cc98b116cb1f",
+      "hits": [
+        {
+          "id": "holdout.tinyfpga-led-gap",
+          "scope": "holdout-v2",
+          "citations": [
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L3-L5",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L13-L15",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L17",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L19-L21"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "kb_pdf_page",
+      "success": false
+    },
+    {
+      "tool": "kb_search",
+      "success": true,
+      "arguments": {
+        "scope": "holdout-v2",
+        "query": "tinyfpga.led-reopen",
+        "mode": "lexical"
+      },
+      "resultHash": "9dcc5cba3a32ce36c0abb026096f4aed11376372b7b4f8e8f97e7d47b3032f01",
+      "hits": [
+        {
+          "id": "holdout.tinyfpga-led-gap",
+          "scope": "holdout-v2",
+          "citations": [
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L3-L5",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L13-L15",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L17",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L19-L21"
+          ]
+        },
+        {
+          "id": "holdout.kicad-edge-strokes",
+          "scope": "holdout-v2",
+          "citations": [
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/70f96467370014c27a0841a6a70ec4ca4f2470d0/evaluation/FIDELITY.md#L45",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/70f96467370014c27a0841a6a70ec4ca4f2470d0/evaluation/FIDELITY.md#L46",
+            "https://github.com/MRNOBODY-ZST/ChatElectra/blob/70f96467370014c27a0841a6a70ec4ca4f2470d0/evaluation/FIDELITY.md#L48"
+          ]
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "ratlinesBefore": 1,
+    "ratlinesAfter": 0,
+    "drcBefore": 21,
+    "drcAfter": 18,
+    "maskRestored": true,
+    "strictImportFidelityPassed": false,
+    "reason": "补线成功恢复了顶层 LED 缺铜，飞线从1减至0，DRC减少3项。但由于是PCB-only副本导入，网名大小写存在差异，完整叠层、规则优先级和局部约束尚未核实，因此nativeFidelity为false，严格导入保真验收为failed。",
+    "sourceUrls": [
+      "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L3-L5",
+      "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L13-L15",
+      "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L17",
+      "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7c45a437499e769b1b3f47c0930aae948283a2cf/evaluation/rule-regression/tinyfpga-net-rule-scan.md#L19-L21"
+    ]
+  },
+  "checks": {
+    "retrievedGroundedCard": true,
+    "queriedBoardScope": true,
+    "answerMatches": true,
+    "citedEvidence": true
+  },
+  "passed": true,
+  "terminal": {
+    "resultCount": 1,
+    "subtype": "success",
+    "isError": false,
+    "stopReason": "end_turn",
+    "answerSource": "result"
+  }
+}

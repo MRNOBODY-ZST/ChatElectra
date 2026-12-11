@@ -23,8 +23,9 @@
 | Codex CLI 0.175.0，配置模型 gpt-6.2-astra，76.621 秒 | 读到 `lookup-pcb-knowledge` 正文，主动用 `match="TinyFPGA"` 找到唯一范围 `holdout-v2`，随即按此范围检索到目标卡。另有两个未分类的 error 事件 | 报告飞线 1→0、DRC 21→18、恢复遮盖铜和严格导入保真未通过。指出部分网名大小写变化，区分补线与总 DRC 变化，并列出固定版本段落、实机回执、导入记录。[完整答复和调用](codex-tinyfpga-result-v1.json) |
 | Claude Code 2.1.90，消息模型 claude-opus-4-6，15.896 秒 | 无参枚举 14 个范围，四次检索中有一次选中 `holdout-v2`，首位命中含所需原始引文的板卡。未观察到根据板名过滤范围或读取 Skill 正文 | CLI 进程正常退出，本次记录器未取得最终答复文本。只确认检索命中，答案数值及最终引用未通过判据。[完整调用和未交付状态](claude-tinyfpga-result-v1.json) |
 | 同版 Claude Code，同题独立复跑，41.523 秒 | 以 `match="TinyFPGA"` 和 `match="holdout"` 两次找到唯一范围 `holdout-v2`。随后查询使用了其他范围，未取得此板的修复卡片 | CLI 成功终态返回公开的最终文本。六个结果字段均填 null，三个链接指向通用代码。回复还在 JSON 外附了说明。数值、固定板卡出处及要求的格式未通过。[终态字段、原答与全部调用](claude-tinyfpga-result-v2.json) |
+| 同版 Claude Code，加入匹配卡 ID 后独立复跑一次，37.615 秒 | 以 `match="TinyFPGA-BX"` 获得 LED 卡片的标题、ID 和范围，直接调用 `kb_show` 读到原始依据，又在 `holdout-v2` 内检索。有一次额外的 PDF 页读取失败 | 成功终态明确报告飞线 1→0、DRC 21→18，遮盖段恢复，严格导入保真未通过。引用固定修订第 19–21 行，四项冻结判据全部通过。[目录返回、逐次调用及最终答复](claude-tinyfpga-result-v3.json) |
 
-本题对应冻结的单独 PCB 副本实测。Codex 跑一次，Claude 跑两次。Claude 复跑使用相同题面、服务配置和权限，观察器增加对成功终态的 `structured_output`、`result` 及明确结束的公开助手文本的识别。本次从 `result` 读到原答，首试为何没有获得最终文本仍无终态记录可回查。用下列命令在本机模型服务复验，输出使用新文件名。
+本题对应冻结的单独 PCB 副本实测。Codex 跑一次，Claude 跑三次。Claude 第二、三次使用相同题面和权限，观察器增加对成功终态的 `structured_output`、`result` 及明确结束的公开助手文本的识别。两次均从 `result` 读到原答，首试为何没有获得最终文本仍无终态记录可回查。第三次使用新增卡片索引的目录服务，数值、使用范围及原始引文仍来自完整卡片。用下列命令在本机模型服务复验，输出使用新文件名。
 
 ```powershell
 python evaluation/skill_discovery.py codex tinyfpga-result codex-new.json --cases evaluation/skill-discovery/cases-tinyfpga-v1.json
