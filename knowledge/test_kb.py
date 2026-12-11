@@ -32,6 +32,16 @@ class Retrieval(unittest.TestCase):
         scoped = kb.search(self.db, "铜边距", "locked-guard", 1)["hits"]
         self.assertEqual(scoped[0]["id"], "locked-guard.clearance")
 
+    def test_catalogue_finds_boards_inside_a_collective_scope(self):
+        with patch.object(kb.local_library, "scopes", return_value={"project:bench": "本机工程资料"}):
+            self.assertEqual(set(kb.list_scopes("ＴｉｎｙＦＰＧＡ‑ＢＸ")["scopes"]), {"holdout-v2"})
+            self.assertIn("key-gle",kb.list_scopes("KEY1")["scopes"])
+            self.assertIn("project:bench",kb.list_scopes("bench")["scopes"])
+            self.assertEqual(kb.list_scopes("unsupported-part-123")["scopes"],{})
+            for term in ("", "  ", 5, "a"*129):
+                with self.assertRaises(ValueError):
+                    kb.list_scopes(term)
+
     def test_source_provenance(self):
         card = kb.show(self.db, "esp32s3.usb-impedance")
         ref = card["citations"][0]

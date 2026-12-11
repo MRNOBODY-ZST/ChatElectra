@@ -60,6 +60,22 @@ def read_catalog():
     return json.loads(cards_bytes), json.loads(evidence_bytes), digest
 
 
+def list_scopes(match=None):
+    scopes = {**SCOPES, **local_library.scopes()}
+    if match is not None:
+        if not isinstance(match, str) or not match.strip() or len(match) > 128:
+            raise ValueError("match 需要 1 至 128 字符的板名、料号或主题。")
+        def normalized(text):
+            return unicodedata.normalize("NFKC", text).casefold().translate({0x2010: "-", 0x2011: "-"})
+        term = normalized(match.strip())
+        wanted = {key for key, title in scopes.items() if term in normalized(key) or term in normalized(title)}
+        for card in json.loads((DATA_DIR / "cards.json").read_bytes()):
+            if any(term in normalized(label) for label in (card["id"], card["title"], *card["keywords"])):
+                wanted.add(card["scope"])
+        scopes = {key: title for key, title in scopes.items() if key in wanted}
+    return {"defaultScope": "lceda-pro", "scopes": scopes}
+
+
 def vector_terms(tokens):
     # Light English inflection handling alongside Chinese bigrams. Keep the
     # original token and reserve derived stems for the cosine index only.
@@ -298,14 +314,14 @@ def main():
     lookup.add_argument("--limit", type=int, default=5)
     lookup.add_argument("--mode", choices=("lexical","vector","hybrid"), default="hybrid")
     actions.add_parser("show").add_argument("id")
-    actions.add_parser("scopes")
+    actions.add_parser("scopes").add_argument("--match", help="按板名、料号、标题或关键词筛选范围目录")
     actions.add_parser("index")
     check = actions.add_parser("check")
     check.add_argument("rule", choices=["esp32s3.usb-impedance", "ti.ddr4-byte-skew"])
     check.add_argument("--input", required=True, help="观测 JSON 文件路径，或 - 从 stdin 读取")
     args = parser.parse_args()
     if args.action == "scopes":
-        return {"defaultScope": "lceda-pro", "scopes": {**SCOPES,**local_library.scopes()}}
+        return list_scopes(args.match)
     with closing(sqlite3.connect(cache_path(args.cache_dir), timeout=15)) as db:
         digest = ensure_index(db)
         with db:

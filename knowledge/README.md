@@ -4,6 +4,7 @@
 
 ```powershell
 python knowledge/kb.py scopes
+python knowledge/kb.py scopes --match TinyFPGA
 python knowledge/kb.py search "飞线为什么过不去？怎么查挡住它的对象？" --limit 2
 python knowledge/kb.py search "规则间距和实际铜边距各是多少？" --scope locked-guard
 python knowledge/kb.py search "差分对跨层时如何安排地回流？" --scope esp32s3-native-usb --limit 1

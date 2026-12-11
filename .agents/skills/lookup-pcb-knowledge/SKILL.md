@@ -11,9 +11,12 @@ description: 检索 ChatElectra 本地 PCB 知识库并给出可追溯的出处�
 
 ```powershell
 python knowledge/kb.py scopes
+python knowledge/kb.py scopes --match TinyFPGA
 python knowledge/kb.py search '网类的标称线宽和间距从哪项规则读取' --scope lceda-pro --limit 4
 python knowledge/kb.py show lceda.net-rules
 ```
+
+知道板名、料号或网名时，可以用 `kb_scopes({match:"TinyFPGA"})` 筛选目录，再用返回的范围查实际问题。例如 TinyFPGA-BX 的 LED 修复收在 `holdout-v2`。若同一芯片出现多个范围，按原生接口、晶振或 UART 等用途选择。
 
 省略 `--scope` 时查询通用 `lceda-pro` 卡。厂商参数和夹具记录使用 `scopes` 中的专属范围，例如核实两个端点确属 ESP32-S3 原生 USB 后再用 `esp32s3-native-usb`。打开匹配的卡片，核对 `scope`、`requires`、引用中的版本与定位。对于数值，带上单位、测量方式、作用段和适用条件。区分厂家设计目标、当前板的软件规则和某次夹具测量。正式用作当前板规则时，通过 `inspectNetRules` 和实际几何核实网与层，查明局部例外。
 

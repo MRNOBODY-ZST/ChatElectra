@@ -6,7 +6,7 @@ import sys
 import local_library
 import ddr4_skew
 
-from kb import SCOPES, cache_path, check_impedance, ensure_index, search, show
+from kb import cache_path, check_impedance, ensure_index, list_scopes, search, show
 
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
@@ -37,7 +37,8 @@ TOOLS = {
         "scope": string("引用中的 project:<名称>"), "document": string("文档 ID"),
         "sha256": string("原 PDF 文件 SHA-256"), "page": {"type":"integer","minimum":1},
         "offset": {"type":"integer","minimum":0}}, ["scope","document","sha256","page"])),
-    "kb_scopes": ("列出可查的设备、夹具和宿主范围。", object_schema({})),
+    "kb_scopes": ("查找设备、夹具和宿主的资料范围。可传单个板名、料号或主题筛选范围和内置卡标题、关键词。", object_schema({
+        "match": {**string("目录筛选词，例如 TinyFPGA 或 KEY1"), "minLength":1, "maxLength":128}})),
     "kb_check_impedance": ("比较用户给出的 ESP32-S3 原生 USB 阻抗预测与厂商范围，缺少输入时返回 unknown。",
                            object_schema({"observation":object_schema(OBSERVATION_FIELDS)}, ["observation"])),
     "kb_check_ddr4_skew": ("按 TI SPRACU1A DRS37 复核已确认 DDR4 字节的八条偏斜。rule.inclusiveMaxAbsPs 为原厂允许上限，reportedPeak 为本报告的实录峰值。缺少引脚、板版或配对参考时返回 unknown。",
@@ -56,7 +57,9 @@ def invoke(db, name, args):
     if not isinstance(args, dict) or args.keys() - schema["properties"].keys() or not set(schema["required"]) <= args.keys():
         raise ValueError("工具字段或必需字段不匹配。")
     if name == "kb_scopes":
-        return {"defaultScope":"lceda-pro", "scopes":{**SCOPES,**local_library.scopes()}}
+        if "match" in args and args["match"] is None:
+            raise ValueError("match 需要文本。")
+        return list_scopes(**args)
     if name == "kb_show":
         if not isinstance(args["id"], str):
             raise ValueError("id 需要字符串。")
