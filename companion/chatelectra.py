@@ -418,6 +418,48 @@ def run_case(args):
         return {"id":job,"directory":str(work),**evidence}
 
 
+def diagnose_session(session):
+    ensure(isinstance(session, str) and session.strip(), "--session requires a session ID")
+    expected = json.loads((ROOT / "extension/extension.json").read_bytes())["version"]
+    command = ["node", str(ROOT / "extension/scripts/smoke-mcp.mjs"), "--session", session]
+    try:
+        response = subprocess.run(command, capture_output=True, encoding="utf8", cwd=ROOT, timeout=180)
+        smoke = json.loads(response.stdout)
+        ensure(isinstance(smoke, dict), "official MCP probe did not return an object")
+        passed = response.returncode == 0 and smoke.get("ok") is True
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        smoke, passed = {"error": str(exc)}, False
+
+    server, bridge, board = (smoke.get(key, {}) for key in ("server", "bridge", "board"))
+    transport = "ready" if smoke.get("transportReady") else "handshake-only" if server else "unconfirmed"
+    version = bridge.get("version")
+    plugin_status = "matched" if version == expected else "version-mismatch" if version else "unconfirmed"
+    pcb = {"status": "not-checked" if not bridge else "unconfirmed"}
+    if passed and board.get("boardId"):
+        pcb = {"status": "active", "boardId": board["boardId"], "counts": board["counts"]}
+    elif board.get("status") == "NO_ACTIVE_PCB":
+        pcb = {"status": "NO_ACTIVE_PCB"}
+    actions = []
+    if transport != "ready":
+        actions.append("用 lceda-pro doctor 核对桌面连接，并确认终端可调用 lceda-pro。")
+    elif not version:
+        actions.append("用 lceda-pro session list 核对目标会话，在该编辑器的扩展管理器检查 ChatElectra 是否已启用。")
+    if plugin_status == "version-mismatch":
+        actions.append(f"在目标编辑器的扩展管理器安装或启用与当前工程匹配的 ChatElectra {expected}，然后重新检查。")
+    if pcb["status"] == "NO_ACTIVE_PCB":
+        actions.append("在所选会话打开目标工程的 PCB 标签页并切到该页，再用相同的 sessionId 检查。")
+    elif pcb["status"] == "unconfirmed":
+        actions.append("检查下方宿主错误以及目标 PCB 的活动标签页，再运行会话检查。")
+    result = {"ok": passed and plugin_status == "matched" and pcb["status"] == "active",
+              "transport": {"status": transport, "serverVersion": server.get("version")},
+              "plugin": {"status": plugin_status, "expectedVersion": expected, "actualVersion": version,
+                         "hostVersion": bridge.get("hostVersion")},
+              "pcb": pcb, "actions": actions}
+    if smoke.get("error"):
+        result["error"] = smoke["error"]
+    return {"ok": result["ok"], "checks": {"eda": result}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs",type=Path,default=default_runs(),help="local journal and evidence directory")
@@ -434,9 +476,12 @@ def main():
     check.add_argument("id")
     check.add_argument("--compare-sources", action="store_true",
                        help="also compare recorded controller source bytes with this checkout")
-    sub.add_parser("doctor",help="check Python, Node, SQLite FTS5, the knowledge index and official MCP")
+    doctor = sub.add_parser("doctor",help="check local dependencies, or inspect a specific editor session")
+    doctor.add_argument("--session",help="only inspect this editor's active plugin version and PCB over official MCP")
     args = parser.parse_args()
     if args.action == "doctor":
+        if args.session is not None:
+            return diagnose_session(args.session)
         caps = {}
         for name, command in {"node":["node","--version"],"knowledge":[sys.executable,str(ROOT/"knowledge/kb.py"),"index"],
                               "eda":["node",str(ROOT/"extension/scripts/smoke-mcp.mjs")]}.items():

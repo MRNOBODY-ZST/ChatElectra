@@ -80,18 +80,22 @@ async function run(settings, report) {
       throw new Error('invoke 缺少预期的 session/code/args 参数');
     }
     if (settings.mode === 'discovery') return;
+    report.transportReady = true;
 
     const invoke = (code, args) => invokeExternal(client, settings.session, settings.timeout, code, args);
     const info = await stage('bridgeInfo', () => invoke('return await external.chatElectra.bridgeInfo();'));
     if (info.name !== 'ChatElectra' || info.protocolVersion !== 1 || !info.version || !Array.isArray(info.tools)) {
       throw new Error('bridgeInfo 与 ChatElectra 协议 v1 不符');
     }
-    report.bridge = { name: info.name, version: info.version, protocolVersion: info.protocolVersion };
+    report.bridge = { name: info.name, version: info.version, protocolVersion: info.protocolVersion, hostVersion: info.hostVersion };
     if (settings.mode === 'bridge') return;
     const board = await stage('inspectBoard', () => invoke(
       'return await external.chatElectra.inspectBoard(__CLI__.args);',
-      settings.board ? { boardId: settings.board } : {},
-    ));
+      { limit: 1, ...(settings.board && { boardId: settings.board }) },
+    ).catch(error => {
+      if (/\[NO_ACTIVE_PCB\]/.test(error.message)) report.board = { status: 'NO_ACTIVE_PCB' };
+      throw error;
+    }));
     if (typeof board.boardId !== 'string' || !board.boardId || !Number.isInteger(board.counts?.components)) {
       throw new Error('inspectBoard 未返回有效的 PCB 身份与器件数量');
     }

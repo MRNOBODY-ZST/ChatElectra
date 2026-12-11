@@ -59,7 +59,7 @@ $runId = Read-Host '请输入要复核的运行 ID'
 python companion/chatelectra.py verify $runId
 ```
 
-- `doctor` 探测 Node、SQLite 知识索引与官方 MCP 传输。要核对正在打开的某块 PCB，使用工程 README 中带 session 和板 ID 的 smoke 命令。
+- `doctor` 探测 Node、SQLite 知识索引与官方 MCP 传输。用 `lceda-pro session list | Out-String` 找到目标编辑器的 sessionId，再运行 `python companion/chatelectra.py doctor --session <sessionId>`，可只读检查该会话。结果的 `checks.eda.transport` 表示官方 MCP 能否执行查询，`plugin.actualVersion` 和 `expectedVersion` 分别来自运行中的插件和本次检出的扩展清单。遇到 `version-mismatch`，在该编辑器的扩展管理器中安装或启用对应版本的 EEXT。遇到 `pcb.status=NO_ACTIVE_PCB`，打开目标工程的 PCB 标签页并切到该页，再用相同的 sessionId 检查。插件版本与源码一致且成功读取活动板时退出码为 0，其他情况返回 1。若还要核对预期 PCB UUID，使用[绑定板号的 smoke 命令](../README.md#从安装到第一次调用)。
 - `locked-guard` 验证单网绕开锁线与封堵窗口。 `shared-corridor` 在同一个副本上检查共享通道的两网，`--native` 额外建立一份原生路由对照副本。 `blocked-channel` 在双层 PCB 上验证锁定铜环的不可达证明与基线恢复。
 - `verify` 离线复核归档的验收字段、夹具摘要、报告以及已记录的截图哈希。重新测量实际 PCB 可以再次运行 `run`，每次都有独立工程和运行 ID。
 - 新运行在创建目录前采集 Git 修订、工作树是否干净，以及控制器目录中的 Python、JavaScript 和扩展 npm 清单的逐文件 SHA-256，随后将这些数据写入 `manifest.json`。用 `python companion/chatelectra.py verify $runId --compare-sources` 核对本机这些文件的实际字节，包括行尾。根文档的改动会影响工作树状态，只有被列入哈希范围的文件才影响逐文件核对。运行中工程师改文件、操作系统、模型服务和已安装的宿主包另查相应回执。早期运行可继续用普通 `verify`。
