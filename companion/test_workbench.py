@@ -1,4 +1,6 @@
 from pathlib import Path
+import io
+import json
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
@@ -8,6 +10,32 @@ import workbench_mcp
 
 
 class Workbench(unittest.TestCase):
+    def test_board_view_tool_sends_binary_content_separately_from_json(self):
+        action = "capture_board_view"
+        request = {"id":7, "method":"tools/call", "params":{"name":action,"arguments":{"boardId":"a","session":"s"}}}
+        image = {"type":"image","mimeType":"image/png","data":"YWJj"}
+        result = {"boardId":"a","byteLength":3,"image":image}
+        with patch.object(workbench_mcp, "call_action", return_value=result), \
+                patch("sys.stdin", io.StringIO(json.dumps(request)+"\n")), patch("sys.stdout", new_callable=io.StringIO) as output:
+            workbench_mcp.serve()
+        text, returned = json.loads(output.getvalue())["result"]["content"]
+        self.assertEqual(returned, image)
+        self.assertEqual(json.loads(text["text"]), {"boardId":"a","byteLength":3})
+
+    def test_object_view_rejects_invalid_scaling_and_unbound_boards_before_launch(self):
+        action = "show_board_object"
+        args = {"session":"s","boardId":"a","id":"line","scaleRatio":32}
+        with patch.object(workbench_mcp,"BINDING",{"session":"s","boards":{"a"}}), \
+                patch.object(workbench_mcp.subprocess,"run") as run:
+            for scale in (0,-1,float("nan"),float("inf"),True,"32"):
+                with self.assertRaisesRegex(ValueError,"scaleRatio"):
+                    workbench_mcp.call_action(action,{**args,"scaleRatio":scale})
+            with self.assertRaisesRegex(ValueError,"outside"):
+                workbench_mcp.call_action("open_project_board",{"session":"s","projectId":"p","boardId":"b"})
+            with self.assertRaisesRegex(ValueError,"outside"):
+                workbench_mcp.call_action("list_project_boards",{"session":"s"})
+            run.assert_not_called()
+
     def test_visible_session_discovery_is_unbound_and_has_no_write_receipt(self):
         name="list_visible_eda_sessions"
         spec=next(t for t in workbench_mcp.TOOLS if t["name"]==name)

@@ -83,6 +83,18 @@ python companion/chatelectra.py verify $runId
 
 离线 `verify` 检查工程文件、截图与报告的 SHA-256，再核对两份换线记录和重开实测。模型模式还会校验模型动作。运行目录位于 `--runs` 指定的根目录下，子目录名为运行 ID，`run` 的 `directory` 字段返回其绝对路径。复制其中的 `output/` 到新目录后即可另行打开工程。
 
+## 让 Harness 直接看到 EDA 画布
+
+工作台 1.9.0 可以把插件捕获的原生 PNG 或 JPEG 作为 MCP 图像送回支持视觉的客户端。你可以说「看一下当前 PCB 画布，告诉我能读清哪些网名」或「把刚才新增的线放大给我看」。图像随工具结果发送给当前 Harness，另有 JSON 记录对应的板号、格式、字节数及 SHA-256。
+
+| 工程操作 | 工作台工具与参数 |
+|---|---|
+| 查看 EDA 当前画面 | `capture_board_view({session,boardId})`。绑定活动 PCB，直接读取当前渲染。0.6.1 插件也支持。 |
+| 从已打开工程的起始页选板 | `list_project_boards({session})`。用返回的 `projectId` 和 PCB 的 `boardId` 调用 `open_project_board({session,projectId,boardId})`，插件核对实际活动页。 |
+| 放大并查看一个图元 | `show_board_object({session,boardId,id,scaleRatio:32})`。从写回执、选区或违规报告取得图元 ID。插件按对象中心移动视口，再捕获图像。 |
+
+选板和定点缩放使用 0.7.0 起的插件接口。先用 `list_visible_eda_sessions` 找目标窗口，再读取该工程的目录或活动板。宿主返回的 `nativeViewportBounds` 使用原生坐标；布线和几何检查取图元回读的 mil 坐标。[0.7.0 可见窗口实测](../docs/evidence/visible-navigation-070.json)
+
 ## 按 PCB 版本查询局部几何
 
 先从指定的编辑器会话导出观察窗口，然后写入本地 SQLite。每份快照绑定工程、PCB、原生配置与几何的 revision，以及观察区域。导出前后 revision 不一致时丢弃结果。文件里包含该窗口的网名、对象身份和几何，应保存在选定的工程资料目录。示例窗口为 mil 坐标，运行时可改为目标区域。导出需要新的文件名。

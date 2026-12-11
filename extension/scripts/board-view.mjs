@@ -1,0 +1,61 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { connect, initialize, invokeExternal } from './official-mcp.mjs';
+
+// Statically named plugin calls. Only the structured arguments originate in the Harness.
+const commands = new Map([
+  ['list_project_boards', 'return await external.chatElectra.listProjectBoards(__CLI__.args);'],
+  ['open_project_board', 'return await external.chatElectra.openProjectBoard(__CLI__.args);'],
+  ['capture_board_view', 'return await external.chatElectra.captureBoard(__CLI__.args);'],
+  ['show_board_object', `const {boardId, id, scaleRatio} = __CLI__.args;
+    const location = await external.chatElectra.locateObject({boardId, id, scaleRatio});
+    if (location.boardId !== boardId || location.id !== id || location.located !== true || !location.nativeViewportBounds)
+      throw Error('The plugin did not confirm point zoom on the requested PCB');
+    const frame = await external.chatElectra.captureBoard({boardId});
+    return {...frame,location};`],
+]);
+
+export function decodeBoardImage(result, boardId) {
+  const img = result?.image;
+  if (result?.boardId !== boardId || !Number.isSafeInteger(img?.byteLength) ||
+      img.byteLength < 1 || img.byteLength > 4 * 1024 * 1024 ||
+      typeof img.base64 !== 'string' || img.base64.length !== 4 * Math.ceil(img.byteLength / 3)) {
+    throw Error('截图返回的板身份、大小或编码异常');
+  }
+  const bytes = Buffer.from(img.base64, 'base64');
+  const png = img.mimeType === 'image/png' && bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a','hex'));
+  const jpeg = img.mimeType === 'image/jpeg' && bytes[0] === 0xff && bytes[1] === 0xd8;
+  if (bytes.length !== img.byteLength || (!png && !jpeg)) throw Error('截图内容与宿主报告的格式或长度不符');
+  return bytes;
+}
+
+export async function boardView(invoke, action, args) {
+  const code = commands.get(action);
+  if (!code) throw Error('Unknown board view action');
+  const result = await invoke(code, args);
+  if (action === 'list_project_boards' || action === 'open_project_board') {
+    if (!result.projectId || (args.projectId && args.projectId !== result.projectId)) throw Error('工程身份不符');
+    if (action === 'open_project_board' && (result.boardId !== args.boardId || !result.tabId || result.documentType !== 3))
+      throw Error('宿主没有激活指定 PCB');
+    if (action === 'list_project_boards' && ![result.boards,result.pcbs,result.schematics].every(Array.isArray))
+      throw Error('工程目录不完整');
+    return result;
+  }
+  const bytes = decodeBoardImage(result, args.boardId);
+  const { image, ...frame } = result;
+  return { ...frame, mimeType:image.mimeType, byteLength:bytes.length, sha256:createHash('sha256').update(bytes).digest('hex'),
+    image: {type:'image', mimeType:image.mimeType, data:image.base64} };
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const {session,...args} = JSON.parse(readFileSync(0,'utf8'));
+  const client = connect('lceda-pro',45000);
+  try {
+    await initialize(client,'chatelectra-board-view');
+    const result = await boardView((code, input) => invokeExternal(client,session,45000,code,input), process.argv[2], args);
+    console.log(JSON.stringify(result));
+  } finally {
+    await client.close();
+  }
+}

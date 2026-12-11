@@ -36,6 +36,14 @@ def descriptor(name, description, properties, optional=(), read_only=True, destr
 
 TOOLS = [
     descriptor("list_visible_eda_sessions","首次接入时列出当前存活的可见 EDA 窗口，返回 session、工程路径和标题。按用户指定的工程选择会话后，再调用 inspect_active_board。",{}),
+    descriptor("list_project_boards","在选定的 0.7.0+ 插件会话中，从当前工程首页或画布枚举 Board、PCB、原理图及图页。可传 projectId 复核归属。",
+               {"session":TEXT,"projectId":TEXT},("projectId",)),
+    descriptor("open_project_board","用 0.7.0+ 插件按工程 UUID 和 PCB UUID 打开并激活目标标签，返回实际回读的文档。",
+               {"session":TEXT,"projectId":TEXT,"boardId":TEXT},read_only=False),
+    descriptor("capture_board_view","用插件读取指定活动 PCB 当前渲染的图像。返回原生 MCP 图片和 PNG/JPEG 字节摘要，保持当前视口。",
+               {"session":TEXT,"boardId":TEXT}),
+    descriptor("show_board_object","通过 0.7.0+ 插件把指定 PCB 的可见视口移到图元中心，保持选区，然后返回当前画布图像。scaleRatio 为宿主缩放值，可用 32 查看走线附近。",
+               {"session":TEXT,"boardId":TEXT,"id":TEXT,"scaleRatio":{"type":"number","exclusiveMinimum":0}},read_only=False),
     descriptor("inspect_active_board","首次接入时用选定的 session 读取活动 PCB、工程 UUID、铜层、图元计数和桥接版本。已知板号时可传 boardId 核对当前活动板。",
                {"session":TEXT,"boardId":TEXT},("boardId",)),
     descriptor("preview_routes","通过官方 EDA MCP 读取指定源 PCB，比较一至三条普通信号路径，返回候选与 baselineId。默认只读。",
@@ -84,9 +92,9 @@ def call_action(name, args):
     schema=tool["inputSchema"]
     if set(args)-set(schema["properties"]) or set(schema["required"])-set(args):
         raise ValueError("missing or unexpected arguments")
-    if BINDING and name=="list_visible_eda_sessions":
-        raise ValueError("desktop session discovery is outside the bound test fixture")
-    for field in ("session","boardId","sourceBoardId","routeRequestId","baselineId","requestId","jobId","reviewId","net","cursor","ratlineCursor"):
+    if BINDING and name in ("list_visible_eda_sessions","list_project_boards"):
+        raise ValueError("desktop or project discovery is outside the bound test fixture")
+    for field in ("session","projectId","boardId","id","sourceBoardId","routeRequestId","baselineId","requestId","jobId","reviewId","net","cursor","ratlineCursor"):
         if field in args and not (isinstance(args[field],str) and args[field].strip()):
             raise ValueError("expected nonempty text for "+field)
     if BINDING and name=="inspect_active_board" and "boardId" not in args:
@@ -111,6 +119,13 @@ def call_action(name, args):
     if name=="list_visible_eda_sessions":
         command=["node",str(CLI/"list-visible-eda-sessions.mjs")]
         input_json=None
+    elif name in ("list_project_boards","open_project_board","capture_board_view","show_board_object"):
+        if name=="show_board_object":
+            scale=args["scaleRatio"]
+            if type(scale) not in (int,float) or not 0<scale<=sys.float_info.max:
+                raise ValueError("scaleRatio must be a finite positive host zoom value")
+        command=["node",str(CLI/"board-view.mjs"),name]
+        input_json=json.dumps(args)
     elif name=="inspect_active_board":
         command=["node",str(CLI/"inspect-active-board.mjs")]
         input_json=json.dumps(args)
@@ -196,7 +211,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.8.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.9.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}
@@ -207,7 +222,11 @@ def serve():
                 data=call_action(params["name"],params.get("arguments",{}))
                 evaluation_event({"tool":params.get("name"),"event":"returned","args":params.get("arguments"),
                                   "status":data.get("status") or data.get("state"),"reason":data.get("reason"),"copyId":data.get("copyId")})
-                reply["result"]={"content":[{"type":"text","text":json.dumps(data,ensure_ascii=False)}]}
+                image=data.pop("image") if params["name"] in ("capture_board_view","show_board_object") else None
+                content=[{"type":"text","text":json.dumps(data,ensure_ascii=False)}]
+                if image is not None:
+                    content.append(image)
+                reply["result"]={"content":content}
             except (KeyError,ValueError,TypeError,OSError,sqlite3.Error,subprocess.TimeoutExpired) as exc:
                 evaluation_event({"tool":params.get("name"),"event":"failed","reason":str(exc)[:500]})
                 reply["result"]={"isError":True,"content":[{"type":"text","text":str(exc)}]}
