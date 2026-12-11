@@ -1,5 +1,6 @@
 """Resolve a Chinese placement instruction with a live, read-only workbench MCP tool."""
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -44,44 +45,52 @@ def _json_text(content):
 
 
 def _validate_observation(args, data, session, board_id):
-    if not isinstance(args, dict) or args.get("session") != session or args.get("boardId") != board_id \
-            or args.get("refs") is not None and set(args.get("refs", [])) != set(REFS):
-        raise ValueError("Unbound placement request")
-    if not isinstance(args.get("refs"), list) or len(args["refs"]) != len(REFS):
+    refs = args.get("refs") if isinstance(args, dict) else None
+    if (not isinstance(refs, list) or len(refs) != len(REFS) or not all(isinstance(r, str) for r in refs)
+            or set(refs) != set(REFS) or args != {"session": session, "boardId": board_id, "refs": refs}):
         raise ValueError("Unbound placement request")
     if not isinstance(data, dict) or data.get("boardId") != board_id or data.get("unit") != "mil":
         raise ValueError("Unbound placement observation")
     if data.get("axes") != {"positiveX": "right", "positiveY": "up"}:
         raise ValueError("Unexpected placement axes")
     components = data.get("components")
-    if not isinstance(components, list) or len(components) != len(REFS) \
-            or {c.get("ref") for c in components} != set(REFS):
+    if (not isinstance(components, list) or not all(isinstance(c, dict) for c in components)
+            or [c.get("ref") for c in components] != refs):
         raise ValueError("Model did not inspect the four live components")
     ids = set()
     for component in components:
-        if not isinstance(component, dict) or not all(isinstance(component.get(k), (str, int, float))
-                                                       for k in ("ref", "id", "x", "y", "rotation")):
+        if (not isinstance(component.get("id"), str) or not component["id"] or type(component.get("locked")) is not bool
+                or not all(_number(component.get(k)) for k in ("x", "y", "rotation"))):
             raise ValueError("Malformed placement component")
         if component["id"] in ids:
             raise ValueError("Duplicate placement component ID")
         ids.add(component["id"])
-        if not isinstance(component.get("pins"), list) or not component["pins"]:
-            raise ValueError("Placement component has no pad readback")
+        pins = component.get("pins")
+        if (not isinstance(pins, list) or len(pins) != 2 or not all(isinstance(p, dict) for p in pins)
+                or {p.get("number") for p in pins} != {"1", "2"}
+                or not all(isinstance(p.get("net"), str) and p["net"] and _number(p.get("x")) and _number(p.get("y"))
+                           for p in pins)):
+            raise ValueError("Malformed placement pad readback")
     return data
 
 
+def _number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
 def _validate_answer(answer, board_id):
-    if not isinstance(answer, dict) or answer.get("boardId") != board_id:
+    if not isinstance(answer, dict) or set(answer) != {"boardId", "moves", "nets"} or answer["boardId"] != board_id:
         raise ValueError("Model returned a different board")
     moves = answer.get("moves")
-    if not isinstance(moves, list) or {m.get("ref") for m in moves if isinstance(m, dict)} != {"J2", "R1", "R2"}:
+    if (not isinstance(moves, list) or len(moves) != 3
+            or {m.get("ref") for m in moves if isinstance(m, dict)} != {"J2", "R1", "R2"}):
         raise ValueError("Model returned an incomplete move set")
     if any(not isinstance(m, dict) or set(m) != {"ref", "id", "x", "y", "rotation"}
-           or not all(isinstance(m.get(k), (str, int, float)) for k in ("ref", "id", "x", "y", "rotation"))
+           or not isinstance(m["id"], str) or not m["id"] or not all(_number(m[k]) for k in ("x", "y", "rotation"))
            for m in moves):
         raise ValueError("Malformed model move")
     nets = answer.get("nets")
-    if not isinstance(nets, list) or len(nets) != 4 or len(set(nets)) != 4 or not all(isinstance(n, str) and n for n in nets):
+    if not isinstance(nets, list) or len(nets) != 4 or not all(isinstance(n, str) and n for n in nets) or len(set(nets)) != 4:
         raise ValueError("Malformed model network list")
     return answer
 

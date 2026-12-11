@@ -2,6 +2,9 @@
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 
@@ -14,7 +17,9 @@ spec.loader.exec_module(model)
 def observation(board="board-1"):
     return {"boardId": board, "unit": "mil", "axes": {"positiveX": "right", "positiveY": "up"},
             "components": [{"ref": ref, "id": f"id-{ref}", "x": i * 100, "y": i * 20,
-                            "rotation": 0, "pins": [{"number": "1", "net": f"N{i}", "x": i * 100, "y": i * 20}]}
+                            "rotation": 0, "locked": ref == "J1",
+                            "pins": [{"number": str(j), "net": f"N{i}_{j}", "x": i * 100 + j, "y": i * 20}
+                                     for j in (1, 2)]}
                            for i, ref in enumerate(model.REFS)]}
 
 
@@ -37,6 +42,23 @@ def events(board="board-1", *, answer=None, refs=None, error=False):
 
 
 class ClaudePlacementEvidenceTest(unittest.TestCase):
+    def test_placement_server_lists_one_tool_and_refuses_an_unlisted_write(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binding = Path(directory) / "binding.json"
+            binding.write_text(json.dumps({"session": "session-1", "boardId": "board-1"}), encoding="utf8")
+            requests = [
+                {"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+                {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {
+                    "name": "apply_route_copy", "arguments": {"boardId": "board-1", "session": "session-1"}}}
+            ]
+            proc = subprocess.run([sys.executable, str(MODULE_PATH), "--serve-read", str(binding)],
+                                  input="".join(json.dumps(r) + "\n" for r in requests), capture_output=True,
+                                  encoding="utf8", timeout=5, check=True)
+        first, second = [json.loads(line)["result"] for line in proc.stdout.splitlines()]
+        self.assertEqual([tool["name"] for tool in first["tools"]], [model.TOOL])
+        self.assertTrue(second["isError"])
+        self.assertEqual(second["content"][0]["text"], "unknown action")
+
     def test_accepts_bound_read_and_structured_answer(self):
         trace = [{"tool": model.TOOL, "event": "started", "args": {"session": "session-1", "boardId": "board-1", "refs": model.REFS}},
                  {"tool": model.TOOL, "event": "returned", "args": {"session": "session-1", "boardId": "board-1", "refs": model.REFS}}]

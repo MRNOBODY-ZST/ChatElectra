@@ -61,13 +61,22 @@ def verify_bank_decision(work, variant, source_id, targets, harness="codex"):
     ensure(decision == saved and decision["seconds"] > 0 and decision["cli"], "ECO model evidence differs")
     ensure(decision.get("provider", "codex") == harness, "ECO model provider differs")
     if harness == "claude":
-        ensure(decision.get("reportedModel") and decision.get("answerSource") in ("structured_output", "result"),
+        model = decision.get("reportedModel")
+        ensure(isinstance(model, str) and model.strip() and model not in ("unknown", "<synthetic>")
+               and decision.get("answerSource") in ("structured_output", "result"),
                "Claude model identity or structured answer missing")
     reads = decision["reads"]
     ensure(reads and all(r["tool"] == "inspect_placement_group" and r["observation"]["boardId"] == source_id
                          and r["observation"]["unit"] == "mil" for r in reads), "ECO model inspection was not bound to source")
     components = {c["ref"]: c for read in reads for c in read["observation"]["components"]}
     ensure(set(components) == {"J1", "J2", "R1", "R2"}, "incomplete model inspection")
+    if harness == "claude":
+        ensure(len(reads) == 1 and len(reads[0]["requestedRefs"]) == 4
+               and [c["ref"] for c in reads[0]["observation"]["components"]] == reads[0]["requestedRefs"],
+               "Claude did not read the four requested references together")
+        ensure({c["ref"] for c in components.values() if c["locked"]} == {"J1"}
+               and all(len(c["pins"]) == 2 and {p["number"] for p in c["pins"]} == {"1", "2"} for c in components.values())
+               and {p["net"] for c in components.values() for p in c["pins"]} == targets, "ECO pad readback differs")
     answer = decision["answer"]
     ensure(answer["boardId"] == source_id and set(answer["nets"]) == targets
            and set(answer["nets"]) == {p["net"] for p in variant["replacement"]["paths"]}, "model target nets differ")
@@ -76,6 +85,12 @@ def verify_bank_decision(work, variant, source_id, targets, harness="codex"):
            and all(m["id"] == components[m["ref"]]["id"] for m in moves), "model target components differ")
     ensure([{k: m[k] for k in ("id", "x", "y", "rotation")} for m in moves] == variant["moves"],
            "executed coordinates differ from model output")
+    deltas = variant["alternate"]
+    for move in moves:
+        source = components[move["ref"]]
+        ensure((move["x"], move["y"], move["rotation"]) ==
+               (source["x"] + deltas["dx"], source["y"] + deltas["dy"], source["rotation"]),
+               "ECO action differs from observed component pose and requested direction")
 
 
 def verify_bank(work, planned, receipt, model, harness="codex"):
@@ -330,10 +345,8 @@ def run_case(args):
         commands = [["node", str(scripts / script), "--export", str(work / "output")],
                     ["node", str(scripts / "eco-4l-bank-reopen.mjs"), "--from", str(work / "output"),
                      "--to", str(work / "reopened")]]
-        if args.model:
-            commands[0].append("--model")
-        elif args.harness:
-            commands[0].extend(["--harness", args.harness])
+        if use_model:
+            commands[0].extend(["--harness", args.harness or "codex"])
     if name=="blocked-channel" and use_model:
         command.extend(["--harness", args.harness or "codex"])
         if evidence_mode:
