@@ -1,0 +1,393 @@
+{
+  "revision": "27c97a36958cb65ee7529a5410650d07b9a1a3d2",
+  "sourcePcbSha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+  "nativeZipSha256": "c2966763dcde59e5761d68ef8eb726c54c06094b9b577a15272d2561b5c159b9",
+  "nativePcbMember": "TinyFPGA-BX/pcb/TinyFPGA-BX.epcb2",
+  "nativePcbSha256": "9076c77b826450f3809e219b7916ef82eb1f1e665ede06fa90eb89d1a0d4e632",
+  "coldReadSha256": "2b6f93564f7be9329a3f6b51c2ec5c588559c2da24fd9e6f5ac89d5a37af4b35",
+  "pcbUuid": "9a1a58e3baa3917f",
+  "coordinateFrame": "KiCad mm, X right and Y down",
+  "hostVersion": "JLCEDA Pro 4.1.128.eafc08c8",
+  "sourceZones": [
+    {
+      "net": "GND",
+      "layer": "In1.Cu",
+      "fills": 1
+    },
+    {
+      "net": "+3V3",
+      "layer": "In2.Cu",
+      "fills": 1
+    },
+    {
+      "net": "+1V2",
+      "layer": "In2.Cu",
+      "fills": 1
+    }
+  ],
+  "sourceTargetOutlines": 2,
+  "sourceTargetFillVertices": 1438,
+  "sourceTargetLinesByLayer": {
+    "B.Cu": 4,
+    "F.Cu": 82,
+    "In2.Cu": 56
+  },
+  "sourceTargetVias": 16,
+  "sourceTargetPads": 31,
+  "sourceDrillsChecked": 105,
+  "sourcePourFreeComponentUpperBounds": {
+    "U1.C6": {
+      "pads": [
+        "C15.1",
+        "U1.A5",
+        "U1.B5",
+        "U1.C6"
+      ],
+      "objects": 11
+    },
+    "U1.C8": {
+      "pads": [
+        "C14.1",
+        "U1.B9",
+        "U1.C8"
+      ],
+      "objects": 12
+    },
+    "U1.H8": {
+      "pads": [
+        "C10.1",
+        "C16.1",
+        "C2.1",
+        "C4.1",
+        "C5.1",
+        "C8.1",
+        "C9.1",
+        "D1.2",
+        "J2.3",
+        "J4.3",
+        "R10.1",
+        "R5.1",
+        "R6.1",
+        "R7.1",
+        "U1.H3",
+        "U1.H8",
+        "U1.J5",
+        "U2.4",
+        "U2.5",
+        "U3.1",
+        "U3.4",
+        "U4.1",
+        "U4.3",
+        "U5.8"
+      ],
+      "objects": 166
+    }
+  },
+  "nativePours": [
+    {
+      "id": "ie1191",
+      "layer": 15,
+      "net": "GND"
+    }
+  ],
+  "nativePouredParents": [
+    "ie1191"
+  ],
+  "targetLineComparison": {
+    "matched": 139,
+    "sourceOnly": [
+      {
+        "sourceSegment": 418,
+        "startMm": [
+          152.0709,
+          106.4731
+        ],
+        "endMm": [
+          152.07,
+          106.474
+        ],
+        "widthMm": 0.3,
+        "layer": "F.Cu",
+        "retainedContact": "ie759 crosses ie760 annulus"
+      },
+      {
+        "sourceSegment": 488,
+        "startMm": [
+          154.536,
+          129.9231
+        ],
+        "endMm": [
+          154.537425,
+          129.924525
+        ],
+        "widthMm": 0.3,
+        "layer": "F.Cu",
+        "retainedContact": "inside R6.1, attached to ie836"
+      },
+      {
+        "sourceSegment": 519,
+        "startMm": [
+          149.281825,
+          117.16898
+        ],
+        "endMm": [
+          149.281829,
+          117.168976
+        ],
+        "widthMm": 0.3,
+        "layer": "In2.Cu",
+        "retainedContact": "ie870 and ie871 end caps overlap on In2.Cu"
+      }
+    ],
+    "R6PadMarginLowerNm": 48575
+  },
+  "nativeTargetLinesByLayer": {
+    "1": 80,
+    "16": 55,
+    "2": 4
+  },
+  "nativeTargetVias": 16,
+  "frontFanouts": {
+    "U1.C6": {
+      "pad": "U1.C6",
+      "nativePad": "ie0ie33",
+      "padMm": [
+        151.53,
+        113.314
+      ],
+      "steps": [
+        {
+          "sourceSegment": 483,
+          "nativeLine": "ie831"
+        },
+        {
+          "sourceSegment": 484,
+          "nativeLine": "ie832"
+        },
+        {
+          "sourceSegment": 459,
+          "nativeLine": "ie804"
+        },
+        {
+          "pad": "C15.1",
+          "nativeId": "ie125ie12"
+        },
+        {
+          "sourceSegment": 497,
+          "nativeLine": "ie845"
+        }
+      ],
+      "sourceVia": 54,
+      "nativeVia": "ie850",
+      "viaMm": [
+        151.515987,
+        111.048068
+      ],
+      "diameterMm": 0.5,
+      "drillMm": 0.2
+    },
+    "U1.C8": {
+      "pad": "U1.C8",
+      "nativePad": "ie0ie35",
+      "padMm": [
+        152.33,
+        113.314
+      ],
+      "steps": [
+        {
+          "sourceSegment": 458,
+          "nativeLine": "ie803"
+        },
+        {
+          "sourceSegment": 456,
+          "nativeLine": "ie801"
+        },
+        {
+          "sourceSegment": 457,
+          "nativeLine": "ie802"
+        },
+        {
+          "sourceSegment": 455,
+          "nativeLine": "ie800"
+        },
+        {
+          "sourceSegment": 453,
+          "nativeLine": "ie798"
+        },
+        {
+          "sourceSegment": 454,
+          "nativeLine": "ie799"
+        },
+        {
+          "pad": "C14.1",
+          "nativeId": "ie130ie12"
+        },
+        {
+          "sourceSegment": 452,
+          "nativeLine": "ie797"
+        },
+        {
+          "sourceSegment": 451,
+          "nativeLine": "ie796"
+        }
+      ],
+      "sourceVia": 55,
+      "nativeVia": "ie851",
+      "viaMm": [
+        153.929411,
+        112.064588
+      ],
+      "diameterMm": 0.5,
+      "drillMm": 0.2
+    },
+    "U1.H8": {
+      "pad": "U1.H8",
+      "nativePad": "ie0ie80",
+      "padMm": [
+        152.33,
+        115.314
+      ],
+      "steps": [
+        {
+          "sourceSegment": 427,
+          "nativeLine": "ie771"
+        },
+        {
+          "sourceSegment": 428,
+          "nativeLine": "ie772"
+        },
+        {
+          "sourceSegment": 429,
+          "nativeLine": "ie773"
+        },
+        {
+          "sourceSegment": 430,
+          "nativeLine": "ie774"
+        },
+        {
+          "sourceSegment": 431,
+          "nativeLine": "ie775"
+        },
+        {
+          "sourceSegment": 449,
+          "nativeLine": "ie794"
+        },
+        {
+          "sourceSegment": 450,
+          "nativeLine": "ie795"
+        }
+      ],
+      "sourceVia": 57,
+      "nativeVia": "ie867",
+      "viaMm": [
+        153.813445,
+        117.194042
+      ],
+      "diameterMm": 0.5,
+      "drillMm": 0.2
+    }
+  },
+  "sourceInnerPlaneWitnesses": [
+    {
+      "pins": [
+        "U1.C6",
+        "U1.C8"
+      ],
+      "pointsMm": [
+        [
+          151.695987,
+          111.048068
+        ],
+        [
+          153.929411,
+          112.244588
+        ]
+      ],
+      "contourClearanceLowerNm": 59858,
+      "holeClearanceLowerNm": 58665,
+      "availableRadiusLowerNm": 58665,
+      "endpointAnnulusMarginsLowerNm": [
+        70000,
+        70000
+      ],
+      "certifiedWidthLowerMm": 0.11733
+    },
+    {
+      "pins": [
+        "U1.C8",
+        "U1.H8"
+      ],
+      "pointsMm": [
+        [
+          153.929411,
+          111.884588
+        ],
+        [
+          153.5,
+          108.625
+        ],
+        [
+          153.75,
+          108.5
+        ],
+        [
+          156,
+          108.5
+        ],
+        [
+          157.125,
+          109.125
+        ],
+        [
+          157.25,
+          109.75
+        ],
+        [
+          156.125,
+          116.5
+        ],
+        [
+          155,
+          117.5
+        ],
+        [
+          154.75,
+          117.5
+        ],
+        [
+          153.993445,
+          117.194042
+        ]
+      ],
+      "contourClearanceLowerNm": 21829,
+      "holeClearanceLowerNm": 36935,
+      "availableRadiusLowerNm": 21829,
+      "endpointAnnulusMarginsLowerNm": [
+        70000,
+        70000
+      ],
+      "certifiedWidthLowerMm": 0.043658
+    }
+  ],
+  "originalRatlines": [
+    {
+      "id": "ratie0ie33ie0ie35",
+      "pins": [
+        "U1.C6",
+        "U1.C8"
+      ]
+    },
+    {
+      "id": "ratie0ie80ie0ie35",
+      "pins": [
+        "U1.H8",
+        "U1.C8"
+      ]
+    }
+  ],
+  "originalNoConnectionPins": [
+    "U1.C6",
+    "U1.C8",
+    "U1.H8"
+  ]
+}
