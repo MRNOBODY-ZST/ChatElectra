@@ -36,3 +36,20 @@ node evaluation/profile-visible-locate.mjs --verify docs/evidence/a-visible-loca
 ```sh
 node evaluation/profile-visible-locate.mjs "<accepted-case-A-run>" "<new-output-directory>"
 ```
+
+## 从正常工作台入口取得定位确认
+
+另开一份同板的可见工程副本，通过工作台 1.11.0 的 MCP `initialize`、`tools/list` 和 `tools/call` 调用 `locate_board_object({session,boardId,id})`。这次使用机器上常规安装的 0.6.1 插件。工作台对同一序列的 120 个图元各返回一个文本内容块，逐项核对板号、ID 和 `located:true`。**该调用的端到端应答 p95 为 710.04 ms，120/120 次在 1 秒内完成。** [工作台实机回执](workbench-061.json)
+
+| 样本数 | p50 ms | p95 ms | p99 ms | 最大 ms |
+| ---: | ---: | ---: | ---: | ---: |
+| 120 | 632.4190 | 710.0353 | 852.3701 | 897.3695 |
+
+客户端串行复用已完成握手的 Python 工作台服务。从发出每条 `tools/call` 起计时，到收到并解析工作台应答为止。每次均经过实际部署使用的 Node 适配器启动、官方 LCEDA stdio 子进程启动与握手，以及插件调用。模型思考、工程打开和首次工具发现发生在所测区间之外。0.6.1 按包围框请求宿主适配，返回的确认不含视口边界。此轮最后单独调用 `capture_board_view`，收到并核验 235633 字节的 PNG，未对 120 次定位逐帧验证。上方 0.7.0 的倍率定位实验按每个目标单独比对图像。[命名入口与参数](../../../companion/README.md#让-harness-直接看到-eda-画布)
+
+使用错误 PCB UUID 的请求返回 `BOARD_CHANGED`。在该 0.6.1 窗口向 `locate_board_object` 或 `show_board_object` 传入 `scaleRatio:40`，两者均返回 `PLUGIN_FEATURE_UNAVAILABLE` 并标明需要 0.7.0。适配器测试另核对旧插件收到的定位调用数为零。结束时仍单独选中 U1，源 PCB 和临时 PCB 文件的 SHA-256 与原始输入相同。复验使用下列命令。[逐请求测量脚本](../../../evaluation/profile-workbench-locate.mjs) · [适配器测试](../../../extension/src/board-view.test.mjs)
+
+```sh
+node evaluation/profile-workbench-locate.mjs --verify docs/evidence/a-visible-locate-070/workbench-061.json
+node evaluation/profile-workbench-locate.mjs "<original-accepted-A2-run>" "<new-receipt.json>"
+```
