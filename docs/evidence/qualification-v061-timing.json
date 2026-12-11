@@ -1,0 +1,111 @@
+{
+  "releaseRevision": "08f1ed291fb7b62b298b68a81574bb03b70b1f9b",
+  "eextSha256": "03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce",
+  "qualificationSha256": "3eb4cb01c62afac74dd498197670742324a9f487ac3d47ebc35338a842a3dd16",
+  "clocks": {
+    "journal": "UTC wall clock from the companion SQLite journal",
+    "milestones": "file-system UTC; displayed with millisecond precision",
+    "independentOfflineVerify": "external perf_counter_ns around a fresh verify --compare-sources subprocess; excluded from journal duration"
+  },
+  "runs": [
+    {
+      "fixture": "mcu-2l",
+      "runId": "a368e618a77b4f53bf22a948434f92c6",
+      "journalStartedUtc": "2026-12-11T04:40:32.144645+00:00",
+      "journalFinishedUtc": "2026-12-11T04:42:41.059725+00:00",
+      "journalDurationSeconds": 128.91508,
+      "gitWorktreeCleanAtLaunch": true,
+      "matchedControllerFiles": 97,
+      "independentOfflineVerifySeconds": 0.093876,
+      "preparationBoundary": "input/case-input.json last write after system library placement, source design checks, protected copper and seed session closure",
+      "nativeTimingsMs": {
+        "coldSessionStartupMs": 11240,
+        "readyToFirstBoardSummaryMs": 94,
+        "readyToReopenAndDrcMs": 74872,
+        "totalIncludingStartupAndExportsMs": 90829,
+        "userWaitMs": 0
+      },
+      "modelActionsMs": [
+        18852,
+        22754
+      ],
+      "routeJobUntilCompletionMs": 4248,
+      "milestones": {
+        "input/case-input.json": {
+          "lastWriteUtc": "2026-12-11T04:41:09.425+00:00",
+          "sha256": "0df91f69122ede063eda7424a79865cb82e81f8ef89e1635a219662f3eeeb1db"
+        },
+        "output/report.json": {
+          "lastWriteUtc": "2026-12-11T04:42:41.030+00:00",
+          "sha256": "17781478dacce726c8c3ac51da5f9abda99ea588e83d8053ff1b5a1fa8ec7b46"
+        }
+      },
+      "preparationBoundaryUtc": "2026-12-11T04:41:09.425+00:00",
+      "journalStartToPreparationBoundarySeconds": 37.280355,
+      "preparationBoundaryToJournalFinishSeconds": 91.634725
+    },
+    {
+      "fixture": "eco-4l-bank",
+      "runId": "6d9af9969c254289a19e83f03d34a9dc",
+      "journalStartedUtc": "2026-12-11T04:42:55.951439+00:00",
+      "journalFinishedUtc": "2026-12-11T04:48:00.647033+00:00",
+      "journalDurationSeconds": 304.695594,
+      "gitWorktreeCleanAtLaunch": true,
+      "matchedControllerFiles": 97,
+      "independentOfflineVerifySeconds": 0.092812,
+      "preparationBoundary": "output/source-readback.json last write after source schematic and PCB creation and native baseline readback",
+      "variants": [
+        {
+          "name": "north-east",
+          "modelSeconds": 28.46,
+          "elapsedMsIncludingModel": 91558
+        },
+        {
+          "name": "south-east",
+          "modelSeconds": 26.699,
+          "elapsedMsIncludingModel": 90671
+        }
+      ],
+      "bankReportToReopenedReportSeconds": 56.147,
+      "milestones": {
+        "output/source-readback.json": {
+          "lastWriteUtc": "2026-12-11T04:43:55.145+00:00",
+          "sha256": "f9565fe60783a23794daff94f2b2ee5016ab1a0dbd2947f58f0967a9d07c77da"
+        },
+        "output/bank-report.json": {
+          "lastWriteUtc": "2026-12-11T04:47:04.456+00:00",
+          "sha256": "9a47c0eb112b453dabadb222f7e1c06f0d9a2881869aa7a2d374e81bef2635dd"
+        },
+        "reopened/reopen-report.json": {
+          "lastWriteUtc": "2026-12-11T04:48:00.603+00:00",
+          "sha256": "9c418077f8c1d4455308d2fa38f7ef7f2b6b08c4cf68c64ad6f11aaf80a81c31"
+        }
+      },
+      "preparationBoundaryUtc": "2026-12-11T04:43:55.145+00:00",
+      "journalStartToPreparationBoundarySeconds": 59.193561,
+      "preparationBoundaryToJournalFinishSeconds": 245.502033
+    },
+    {
+      "fixture": "blocked-channel",
+      "runId": "c5411afac7bc41a7a8cec1ca04e16a5b",
+      "journalStartedUtc": "2026-12-11T04:48:06.019173+00:00",
+      "journalFinishedUtc": "2026-12-11T04:48:52.607262+00:00",
+      "journalDurationSeconds": 46.588089,
+      "gitWorktreeCleanAtLaunch": true,
+      "matchedControllerFiles": 97,
+      "independentOfflineVerifySeconds": 0.091264,
+      "ephemeralSeedBoardId": "454e85466fd2e87d",
+      "preparationBoundary": "NTFS creation time of the generated source PCB, identified by its DOCHEAD UUID, before host opening and baseline checks",
+      "modelMs": 21871,
+      "milestones": {
+        "report.json": {
+          "lastWriteUtc": "2026-12-11T04:48:52.581+00:00",
+          "sha256": "3b4f7b85087331f18d4d98944c6661d4cdad10e7ac199e8fc3d7b2b502afb1f5"
+        }
+      },
+      "preparationBoundaryUtc": "2026-12-11T04:48:06.130+00:00",
+      "journalStartToPreparationBoundarySeconds": 0.110827,
+      "preparationBoundaryToJournalFinishSeconds": 46.477262
+    }
+  ]
+}
