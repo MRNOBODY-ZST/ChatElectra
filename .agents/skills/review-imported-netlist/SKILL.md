@@ -1,0 +1,29 @@
+---
+name: review-imported-netlist
+description: 只读比较导入前后的原理图电气网表，按位号、脚号和完整端点集合列出缺脚、错网、网名变化与空电气页。适用于 KiCad 旧版 D 网表、嘉立创 EDA Pro 的 JLCEDA 2.0.0 导出及项目记录的电气回读。
+---
+
+# 核对导入后原理图的电气网表
+
+选择同一设计版次的源端网表和导入后实际导出的原理图网表，记录工程、原理图和页 UUID 及导出范围。若来源是 EDA 实机，先按目标页 UUID 确认原理图父级和活动标签，等待就绪，读取 `eda.sch_Netlist.getNetlist('JLCEDA')`，再核对活动 UUID。把返回的文档 JSON 原文保存为宿主输入。PCB 网表、带编号的焊盘、图面上的元件与导线数可作为旁证；原理图的电气验收需要该页或该工程的实际电气导出。
+
+从 ChatElectra 安装根运行以下命令；在其他工程调用时将脚本解析到安装根，两个输入都使用用户工程文件的实际路径。
+
+```powershell
+$check = '.agents/skills/review-imported-netlist/scripts/compare_netlists.py'
+python -B $check './source.net' './after-jlceda.json'
+```
+
+- `source`、`host` 两侧都可读 KiCad S 表达式 `(export (version D) ...)` 或 JLCEDA 2.0.0 的 `components → props.Designator / pinInfoMap` 文档。KiCad 端点取 `nets/net/node`，位号必须唯一。缺失的 KiCad 节点只记录为缺项；源端没有列出的脚无法据此认定为未接。带转义字符的 KiCad 电气标识、其他 KiCad 版本、图形化原理图源文件和多份未选定的导出文档需要另行解析。
+- 可直接使用仓库已有的 `schematic-readback.json`、包含 `endpointRows` 的 KiCad 审计报告，或原生页回执内的 `electrical` 对象。用 `--source-at` 或 `--host-at` 传 JSON Pointer 选择目标对象。保留本次 JSON 中的文件名、SHA-256、Pointer 以及原始工程版次，回溯导出来源。
+- `sameNameAndMembers` 要求网名和全部成员相同。`renamedWithIdenticalMembers` 只按完整端点集合配对，原名与新名均保留；电源名、网类或外部接口允许改名需另有设计依据。拆网、并网及遗漏端点见两侧的 `unmatched*Groups` 和 `endpoints`。同名但成员变化也在逐脚结果中有标记。显式空网名记为未归网；缺失的一行记为缺脚。引脚、位号或 JSON 键重复，及无法完整解析的输入会报 `incomplete`。
+- 返回码 0 对应同名同组且全部已列端点一致；1 表示存在差异、仅改名或宿主没有电气记录；2 表示资料不足或输入解析失败。输出 `empty-host-netlist` 表示源端有电气网，而宿主导出组件字典为空；仍列出全部缺失组件、网和引脚。是否为真正的空模板、或有图形却缺电气语义，需回查对应页的图元与导入来源。
+
+两个归档正反例可直接重放。
+
+```powershell
+python -B $check tests/cases/eco-4l/bank/schematic-readback.json tests/cases/eco-4l/bank/qualified-source-jlceda.json
+python -B $check evaluation/rule-regression/tinyfpga-electrical/upstream-v1.json evaluation/rule-regression/tinyfpga-electrical/project-import-4.1.128.json --host-at /attempts/7/projects/0/pages/0/electrical
+```
+
+第一条以既有接口板的独立原理图回读为参考。宿主原文来自冻结 B 案 `6d9af9969c254289a19e83f03d34a9dc` 的已保存工程，从隔离副本重开源图页 `882b0fe929938ab7` 得到；44 件、88 脚和 43 网逐项相符。第二条的 TinyFPGA 页 `30968987fbc1647d` 有 944 个绘图记录，电气导出却是 0 件 0 脚；与源端 44 件、224 脚和 70 网逐项对照。对照真正的配对模板，用同一源输入与 `evaluation/rule-regression/tinyfpga-paired-workbench/trial-3.json --host-at /originalPages/0/electrical` 比较。该页有 34 个绘图记录，回执注明 `originalSchematicImported=false`。另可运行 `python knowledge/kb.py show holdout.tinyfpga-paired-copy`，注意两次实验的页 UUID。[冻结 B 案](https://github.com/MRNOBODY-ZST/ChatElectra/blob/d76aa02085d47c5d58c9a0af55c13844b6038e10/docs/evidence/qualification-v061.json) · [实测 JLCEDA 2.0.0 导出原文](https://github.com/MRNOBODY-ZST/ChatElectra/blob/bac54f13fec41b73c293492be83be8540b28a786/tests/cases/eco-4l/bank/qualified-source-jlceda.json) · [TinyFPGA 原生导入及电气复验](https://github.com/MRNOBODY-ZST/ChatElectra/blob/092c3fa07834ce412ae02ae303f79808f5bae838/evaluation/rule-regression/tinyfpga-electrical/project-import-4.1.128.json)
