@@ -3,42 +3,174 @@ name: review-manufacturing-outputs
 description: 复核嘉立创专业版两层板的 BOM、贴片表、Gerber 和主钻带。适用于逐位检查料号与装配位姿，逐孔核对 EAGLE 或 KiCad 导入的孔心、孔径、槽孔、重复过孔和 SDK 读数，以及检查镜像焊盘或支柱孔的顶底阻焊开窗。
 ---
 
-# 核对两层板的制造交付
+# 核对两层板的制造交付文件
 
-### 核对装配清单
+## 这个 Skill 做什么
 
-确认要交付的工程、最终 PCB UUID、装配变体和导出单位。以同一装配版本已确认的独立 BOM 为基准，保留输入来源。装配检查器适配 LCEDA Pro 4.1.128 的双层、公制导出和绝对坐标圆孔钻带。含 DNP、镜像原点或板厂专用旋转规则的装配项需要补充相应输入；连接器槽孔可用下面的逐孔流程复核。
+发给板厂和贴片厂的文件（BOM、贴片坐标、Gerber、钻带）要和 EDA 里的设计一致。这个 Skill 用独立的检查脚本逐项核对。全程只读。
 
-1. 在指定 session 中调用 `bridgeInfo`、`inspectBoard`，确认正在查看最终保存重开的 PCB。在该标签页执行下方第一条命令，采集各器件原生参考位置、面、角度和非金属化圆孔。快照前后应为同一设计修订。
-2. 从同一版 PCB 导出 Gerber ZIP、公制贴片表和 BOM，分别放在同一目录的 `gerber.zip`、`pick-and-place.csv` 和 `eda-bom.csv`。独立批准清单的列为 `Designator,Manufacturer part,Footprint`，每个位号一行。运行第二条命令。
-3. 逐位核对组装 BOM 行数量、精确位号集合、料号和封装。贴片表用 Ref X/Y 与 PCB 原生参考点比较，记录面、转角以及 0.001 mm 的导出舍入容差。钻孔对照在相同坐标系核对孔心和直径。若失败，列出不一致的位号或文件，重新核对原点、变体和导出版本。
-4. 回报板号、文件哈希、顶底铜和板框检查、核对的器件与非金属化孔数；说明还需要板厂核验的最小孔径、叠层、阻焊及实物旋转。钻带中 PTH 的记录数可能包含独立过孔钻文件；总数不作为唯一孔位计数。需要查工具和已测案例出处时使用[本地知识库](../lookup-pcb-knowledge/SKILL.md)。
+按要核对的内容选一节：
+
+| 要核对什么 | 用哪一节 |
+|---|---|
+| BOM 的位号、料号、封装；贴片表的坐标、面、角度 | [A 装配清单](#a-装配清单) |
+| 钻带里每个孔的位置、孔径、槽孔、重复孔 | [B 钻带](#b-逐孔核对钻带) |
+| 整板制造图的连通、某个孔的焊环 | [C 连通与焊环](#c-制造图连通与焊环) |
+| 阻焊开窗（尤其镜像焊盘、支柱孔） | [D 阻焊开窗](#d-阻焊开窗) |
+
+## 适用范围
+
+- LCEDA Pro 4.1.128，**两层板**。
+- 公制导出，绝对坐标，圆孔钻带。
+
+下面这些需要用户补充相应输入，否则检查器覆盖不到：DNP（不贴）项、镜像原点、板厂专用的旋转规则。
+
+## A. 装配清单
+
+**1. 确认交付对象**
+
+确认要交付的工程、最终 PCB UUID、装配变体和导出单位。准备一份**同一装配版本、已确认的独立 BOM** 作基准，保留它的来源。
+
+**2. 采集板上实际位姿**
+
+在指定 session 调 `bridgeInfo`、`inspectBoard`，确认看的是**最终保存并重开**的 PCB。在该标签页运行：
 
 ```powershell
 node extension/scripts/assembly-snapshot.mjs --session <session> --board <pcb-uuid> --out ./assembly-board.json
+```
+
+它采集各器件的原生参考位置、面、角度，以及非金属化圆孔。快照前后应是同一个设计修订。
+
+**3. 导出制造文件**
+
+从同一版 PCB 导出，放在同一个目录，文件名固定：
+
+| 文件 | 内容 |
+|---|---|
+| `gerber.zip` | Gerber 压缩包 |
+| `pick-and-place.csv` | 公制贴片表 |
+| `eda-bom.csv` | EDA 导出的 BOM |
+
+独立批准的清单另存一份，列为 `Designator,Manufacturer part,Footprint`，每个位号一行。
+
+**4. 运行检查**
+
+```powershell
 python companion/manufacturing.py ./exports --bom ./approved-bom.csv --board ./assembly-board.json
 ```
 
-### 逐孔核对制造钻带
+**5. 逐位核对**
 
-拿到同一修订的 KiCad 板和制造导出后，选主 PTH 与主 NPTH 两份文件。按导出设置指定板原点或辅助原点，按钻带末位精度选择每轴和刀径的数值容差。旧版 KiCad PCB（版本 4 或 20171130）的通孔、圆焊盘孔、直槽，可与 KiCad 十进制英寸或 LCEDA 十进制公制钻带对照。圆孔看刀心和直径，直槽看两个刀心端点、刀宽和镀层。输出中的未建模、重复、歧义及缺失项都保留双方 ID 供查证。
+| 项 | 核对什么 |
+|---|---|
+| BOM | 行数量、精确的位号集合、料号、封装 |
+| 贴片表 | Ref X/Y 与 PCB 原生参考点比较；面；转角。导出舍入容差 0.001 mm |
+| 钻孔 | 在同一坐标系里核对孔心和直径 |
+
+失败时：列出不一致的位号或文件，重新核对原点、变体和导出版本。
+
+**6. 回报**
+
+板号、各文件哈希、顶底铜和板框的检查结果、核对的器件数和非金属化孔数。
+
+另外写明仍需**板厂**核验的内容：最小孔径、叠层、阻焊、实物旋转。
+
+注意：钻带里 PTH 的记录数可能包含独立的过孔钻文件，**总数不能当作唯一孔位数**。
+
+工具和已测案例的出处可查[本地知识库](../lookup-pcb-knowledge/SKILL.md)。
+
+## B. 逐孔核对钻带
+
+**输入**：同一修订的源板文件，以及主 PTH、主 NPTH 两份钻带。
+
+**两个要先定的参数**：
+
+- **原点**：按导出设置指定板原点或辅助原点。
+- **容差**：按钻带末位精度选每轴和刀径的数值容差。例：`0.00127` mm 对应英寸四位小数的半个末位。
+
+### KiCad 板
 
 ```powershell
 python evaluation/check_kicad_drills.py board.kicad_pcb board-PTH.drl board-NPTH.drl --origin board --tolerance-mm 0.00127
-python evaluation/esp32_drill_review.py --detail
-python knowledge/kb.py show holdout.esp32-poe-drills
 ```
 
-第一条示例的 0.00127 mm 对应英寸四位小数的半末位。LCEDA 的过孔专用清单可能与主 PTH 重叠，要逐孔证明相同位置与刀径，再汇报物理孔数。遇到 SDK 与钻带不一致时，沿同一图元 ID 核对原生 VIA 记录与制造刀号；同时保留 SDK 回读和实际 DRL 的结论。[ESP32-PoE Rev D 固定实测与重复钻孔复算](../../../evaluation/esp32-poe-drills/README.md)
+支持旧版 KiCad PCB（版本 4 或 20171130）的通孔、圆焊盘孔、直槽，可对照 KiCad 十进制英寸或 LCEDA 十进制公制的钻带。
 
-EAGLE 双层 XML 单板可使用同一个命令，把输入换为 `board.brd`，选择 `--origin board`，并确认制造导出使用同向 XY 和零偏移。焊盘孔按封装局部坐标、旋转及镜像放置配准；封装的 `hole` 也要计入。若来料是拼板钻带，先取得与单板对应的导出或已知拼板变换。运行 `python evaluation/qwiic_drill_review.py --detail` 可逐孔追溯 Qwiic 两个单板工程，查表时用 `kb_show({id:"holdout.qwiic-twist-drills"})`。[Qwiic 单板制造与 SDK 回读](../../../evaluation/qwiic-twist-drills/README.md)
+| 孔型 | 比较什么 |
+|---|---|
+| 圆孔 | 刀心、直径 |
+| 直槽 | 两个刀心端点、刀宽、镀层 |
 
-工程师要复核样板 A 的整板制造图连通时，在冻结运行目录上执行 `python evaluation/mcu_plot_connectivity.py <运行目录>`。查看 `actualGroups`、`orphanCopperComponents` 和 `probeAliases`，逐组区分已归网端子、未用单脚与飞针表自动网名。该入口需要随档的 A 板引脚规格、源板焊盘快照、移动回执和终板贴装位姿。[两份终板复算与故障注入](../../../tests/cases/mcu-2l/README.md#从终板制造图复算全部网络)
+输出里的未建模、重复、歧义、缺失项都保留双方的 ID 供查证。
 
-若需要回答 Qwiic 某个镀孔顶底层的焊环，运行 `python evaluation/qwiic_land_review.py --detail`，以主钻带和完整层图查对应孔盘。圆盘最窄环宽为外半径减去刀半径和圆心偏移。遇到局部负极性清铜或邻孔相交时先核实图像覆盖。该结果采用绘图与钻刀标称几何。[Qwiic 四份层图与三个地脚的复算](../../../evaluation/qwiic-twist-drills/annular-rings.md)
+### EAGLE 板
 
-### 核对阻焊开窗
+同一个命令，把输入换成 `board.brd`，选 `--origin board`，并确认制造导出用的是同向 XY 和零偏移。
 
-遇到 EAGLE 封装中的 `stop="no"`，检查位号、镜像变换和 29/30 层手绘图形。先按图层功能、文件极性、原点和钻带对准两张制造图；拼板参考需配准到同一个单元。按绘制顺序组合圆闪、圆弧和区域后，分别量取钻孔圆盘内与钻孔外的开窗。整板比较时，裁剪到同一板框，分别报告少开和多开面积。
+- 焊盘孔按封装的局部坐标、旋转和镜像放置来配准。
+- 封装里的 `hole` 也要计入。
+- 来料是**拼板**钻带时，先取得与单板对应的导出，或已知的拼板变换。
 
-在 Qwiic Twist 冻结样板上，`python evaluation/qwiic_mask_review.py --detail` 可复算 J7、镜像编码器 SW1 和四个支柱孔的两面结果。离线查询使用 `kb_show({id:"holdout.qwiic-mask-openings"})`。工程报告应注明所选测区半径、参考版本和显式外径处理阶段。油墨对位与实物可焊性另行取证。[原厂拼板、单孔测区与独立 KiCad 对照](../../../evaluation/qwiic-twist-drills/mask-review/README.md)
+### 两个容易错的地方
+
+- **重复孔**：LCEDA 的过孔专用清单可能与主 PTH 重叠。要逐孔证明位置和刀径相同，再汇报物理孔数。
+- **SDK 与钻带不一致**：沿同一个图元 ID 核对原生 VIA 记录和制造刀号。SDK 回读和实际 DRL 的结论**都保留**，不要只报一个。
+
+### 可重放的案例
+
+| 命令 | 内容 |
+|---|---|
+| `python evaluation/esp32_drill_review.py --detail` | ESP32-PoE Rev D 固定实测与重复钻孔复算。知识卡 `python knowledge/kb.py show holdout.esp32-poe-drills`。[说明](../../../evaluation/esp32-poe-drills/README.md) |
+| `python evaluation/qwiic_drill_review.py --detail` | Qwiic 两个单板工程逐孔追溯。知识卡 `kb_show({id:"holdout.qwiic-twist-drills"})`。[说明](../../../evaluation/qwiic-twist-drills/README.md) |
+
+## C. 制造图连通与焊环
+
+### 样板 A 的整板连通
+
+在冻结运行目录上执行：
+
+```powershell
+python evaluation/mcu_plot_connectivity.py <运行目录>
+```
+
+看 `actualGroups`、`orphanCopperComponents`、`probeAliases`，逐组区分：已归网的端子、未用的单脚、飞针表自动生成的网名。
+
+这个入口需要随档的 A 板引脚规格、源板焊盘快照、移动回执和终板贴装位姿。[两份终板复算与故障注入](../../../tests/cases/mcu-2l/README.md#从终板制造图复算全部网络)
+
+### 某个镀孔的顶底层焊环（Qwiic）
+
+```powershell
+python evaluation/qwiic_land_review.py --detail
+```
+
+用主钻带和完整层图查对应孔盘。
+
+**圆盘最窄环宽 = 外半径 − 刀半径 − 圆心偏移。**
+
+遇到局部负极性清铜或邻孔相交时，先核实图像覆盖。结果采用绘图和钻刀的**标称**几何。[Qwiic 四份层图与三个地脚的复算](../../../evaluation/qwiic-twist-drills/annular-rings.md)
+
+## D. 阻焊开窗
+
+典型问题：EAGLE 封装里的 `stop="no"`、镜像放置的焊盘、手绘在 29/30 层的阻焊图形。
+
+步骤：
+
+1. 检查位号、镜像变换和 29/30 层的手绘图形。
+2. 按图层功能、文件极性、原点和钻带把两张制造图对准。拼板参考要配准到同一个单元。
+3. 按绘制顺序组合圆闪、圆弧和区域。
+4. 分别量**钻孔圆盘内**和**钻孔外**的开窗。
+5. 整板比较时裁剪到同一板框，分别报告**少开**和**多开**的面积。
+
+Qwiic Twist 冻结样板：`python evaluation/qwiic_mask_review.py --detail` 复算 J7、镜像编码器 SW1 和四个支柱孔的两面结果。离线查询 `kb_show({id:"holdout.qwiic-mask-openings"})`。[原厂拼板、单孔测区与独立 KiCad 对照](../../../evaluation/qwiic-twist-drills/mask-review/README.md)
+
+报告里注明：所选测区半径、参考版本、显式外径的处理阶段。
+
+**油墨对位和实物可焊性不在这个检查里**，要另行取证。
+
+## 回报
+
+1. 板 UUID、修订、各文件的哈希。
+2. 用的原点和容差。
+3. 逐项的不一致：位号、孔 ID、位置、数值。
+4. 未建模、重复、歧义、缺失项。
+5. 仍需板厂或实物核验的内容。
