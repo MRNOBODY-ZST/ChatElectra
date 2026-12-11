@@ -1,9 +1,17 @@
 ---
 name: review-route-copy
-description: 验收嘉立创 EDA 布线副本的连通、DRC 增量、原理图配对与锁定对象。可解释 PCB 副本为何少报网表错误。
+description: 验收嘉立创 EDA 布线副本的连通、DRC 增量、原理图配对与锁定对象。可在可见窗口定位新增铜、核对画布前后变化，也可解释 PCB 副本为何少报网表错误。
 ---
 
 # 验收布线副本
+
+## 在可见窗口复核刚补的铜
+
+用户希望在 EDA 中看到改动时，通过工作台 `list_visible_eda_sessions({})` 对照工程路径和标题。读取所选会话的 `bridgeInfo()`。若其实际接口包含 `listProjectBoards` 与 `openProjectBoard`，可从工程清单取 `projectId` 和副本的 PCB UUID，传两者打开该 PCB，再用 `inspectBoard` 核对活动板。Board 节点名、子 PCB 标签名可能不同。已安装旧桥时，在当前工程树打开写回执指定的 PCB 再核对 UUID。
+
+从写回执取本次新增图元 ID，用已核对的副本板号定位。若当前版本支持 `locateObject({boardId,id,scaleRatio})`，保留视口边界和当前画布截图；区域缩放成功但截图范围未变化时，核对实际图像并报告观察到的范围。可在同一比例下回到相同参考点，比较画布像素、原选区、焦点与设计摘要。真实锁线夹具的导航回执来自临时私有命名空间的 0.7.0 包，机器当时安装 0.6.1。该次只检查了导航和画布，设计摘要相同。[可见导航回执](../../../docs/evidence/visible-navigation-070.json)
+
+验收补线时，分别记录源板和已保存副本的板号、目标飞线、完整 DRC、多出的目标铜及保护对象差异，并写明重开的是标签还是编辑器进程。已安装 0.6.1 的 TinyFPGA 可见工程中，重开副本 PCB 标签后新增 1 段 LED 铜，飞线由 1 变 0，全板 DRC 由 21 变 19。`python docs/evidence/visible-led/verify.py` 可离线重放；知识卡 `holdout.tinyfpga-visible-led` 收录该次证据，`locked-guard.visible-navigation` 收录另一次定点缩放对照。[可见配对补线与前后截图](../../../docs/evidence/visible-led/README.md)
 
 ## 原生求解副本在保存前检查写入范围
 

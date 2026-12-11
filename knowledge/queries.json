@@ -538,5 +538,35 @@
     "scope": "holdout-v2",
     "query": "Qwiic_GND_ENCODER_A_top 这道对照里，其他 162 条直线的对地边距变化超过 100 nm 了吗？",
     "expected": "holdout.qwiic-top-pair-isolation"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA 可见窗口用已安装插件实际补 LED 后，源板/副本的铜段和 DRC 各是多少？",
+    "expected": "holdout.tinyfpga-visible-led"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "737 像素宽的 TinyFPGA-BX 可见补线前后截图，LED 的差异落在哪个范围？",
+    "expected": "holdout.tinyfpga-visible-led"
+  },
+  {
+    "scope": "locked-guard",
+    "query": "可见锁线夹具从 P1 定点缩放到 LOCKED_GUARD 再返回时，多少像素变了？",
+    "expected": "locked-guard.visible-navigation"
+  },
+  {
+    "scope": "locked-guard",
+    "query": "可见导航中 PROJECT_CHANGED 是什么情形，0.7.0 走的是私有包还是用户安装版本？",
+    "expected": "locked-guard.visible-navigation"
+  },
+  {
+    "scope": "tinyfpga-bx-visible-linux",
+    "query": "另一台 Linux EDA 安装 0.7.0 时的 LED 定点缩放截图像素差异？",
+    "expected": null
+  },
+  {
+    "scope": "unqualified-visible-zoom-board",
+    "query": "其他板可见窗口硬件加速开启后，重复缩放的坐标误差是多少？",
+    "expected": null
   }
 ]

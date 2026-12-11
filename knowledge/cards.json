@@ -1775,5 +1775,61 @@
       "qwiic-top-pair.all-lines",
       "qwiic-pair-fill-overlay.limits"
     ]
+  },
+  {
+    "id": "holdout.tinyfpga-visible-led",
+    "scope": "holdout-v2",
+    "title": "TinyFPGA-BX 可见窗口，已安装 0.6.1 的 LED 配对副本补线验收",
+    "summary": "官方 stdio MCP 的可见工程为 4 层、70 网、45 个 PCB 器件。新建独立原理图配对副本，补 1 段顶层 LED 铜，候选长 109.2926 mil、宽 3.9370 mil。关闭并重开副本 PCB 标签后，源/副 LED 飞线 1→0，全板 DRC 21→19；只消除两个连接提示。板上铜段 802→803，新增 1、修改 0、删除 0、锁定记录变化 0。两张 737×632 全板截图的差异局限在 x=364–366、y=218–258；区域缩放回报成功时仍可得到全板画面。",
+    "requires": "限该 TinyFPGA 遮盖 LED 的真实配对工程，headless:false，已安装 ChatElectra 0.6.1。按不同 Board、PCB UUID 和新增图元 ID 核对原始回执。该次重开 PCB 标签；独立进程重启、制造铜、其他 PCB 及 0.7.0 用户安装状态需另有证据。",
+    "keywords": [
+      "可见窗口补线",
+      "已安装插件",
+      "TinyFPGA-BX_2",
+      "e43b524b38c5344c",
+      "LED 飞线",
+      "737",
+      "109.2926",
+      "3.9370",
+      "画面差异",
+      "802",
+      "803",
+      "PCB 标签重开"
+    ],
+    "evidence": [
+      "visible-led-061.installed",
+      "visible-led-061.board-ids",
+      "visible-led-061.reopened",
+      "visible-led-061.images"
+    ]
+  },
+  {
+    "id": "locked-guard.visible-navigation",
+    "scope": "locked-guard",
+    "title": "0.7.0 可见锁线夹具的项目导航、定点缩放与返回原视口",
+    "summary": "LCEDA Pro 4.1.128 的可见 locked-guard 实机使用 0.7.0 打包入口的私有命名空间，宿主已安装版本为 0.6.1。错误工程被 PROJECT_CHANGED 拒绝，随后打开目标 PCB。在缩放参数 80 下，从 P1 到 LOCKED_GUARD 再返回 P1，两次转移各有 203944 个不同像素，首末两图差异 0。三次均保留 P1 选区，焦点、原安装桥和设计摘要保持一致，飞线仍有 1 条。",
+    "requires": "限 locked-guard 的独立可见会话，按工程与 PCB UUID、点位、同倍率及原选区复核。像素比较验证画布导航；确认用户的常规安装版本、写入副本、保存后连通或其他坐标的定位精度，需要分别测量。",
+    "keywords": [
+      "定点缩放",
+      "返回原视口",
+      "画布像素",
+      "203944",
+      "缩放比例80",
+      "P1",
+      "LOCKED_GUARD",
+      "PROJECT_CHANGED",
+      "可见窗口导航",
+      "私有命名空间",
+      "选区保留"
+    ],
+    "evidence": [
+      "visible-navigation-070.fixture",
+      "visible-navigation-070.versions",
+      "visible-navigation-070.project",
+      "visible-navigation-070.first",
+      "visible-navigation-070.second",
+      "visible-navigation-070.return",
+      "visible-navigation-070.pixels"
+    ]
   }
 ]

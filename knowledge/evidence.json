@@ -544,6 +544,24 @@
       "sha256": "8b2b67d48f01e8ea6fdcaa76b29f4b894a5f14e5b22dff4fe6833a3ad4e4ffcf",
       "retrieved": "2026-12-11",
       "path": "evaluation/rule-regression/qwiic-top-pair-rule/fill-difference.json"
+    },
+    "visible-led-061": {
+      "title": "TinyFPGA-BX 在可见编辑器的已安装插件上保存 LED 配对副本",
+      "publisher": "ChatElectra",
+      "revision": "d32fa8f0d884da15fde20612781cbc20eb06eb00",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/d32fa8f0d884da15fde20612781cbc20eb06eb00/docs/evidence/visible-led/README.md",
+      "sha256": "59fb492f1e9f4928011cc53db0dfe2d8adbc4f20459ea98dd7f75fbedc9e7cef",
+      "retrieved": "2026-12-11",
+      "path": "docs/evidence/visible-led/README.md"
+    },
+    "visible-navigation-070": {
+      "title": "0.7.0 私有包在可见锁线夹具中的工程选择与定点定位",
+      "publisher": "ChatElectra",
+      "revision": "d32fa8f0d884da15fde20612781cbc20eb06eb00",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/d32fa8f0d884da15fde20612781cbc20eb06eb00/docs/evidence/visible-navigation-070.json",
+      "sha256": "a5f686a1547830df8d5e0f68ce266e724226bbbdd29dbb68cc0fb5c9acc97f7b",
+      "retrieved": "2026-12-11",
+      "path": "docs/evidence/visible-navigation-070.json"
     }
   },
   "passages": {
@@ -1976,6 +1994,94 @@
         128
       ],
       "excerpt": "      \"unregisteredOtherTraceRecords\": [],\n      \"otherStraightTraceGapChangesOver100Nm\": [],\n      \"addedGroundAreaMm2\": 0.0,\n      \"removedGroundAreaMm2\": 0.8217546137556925,\n      \"changedAreaOutsideDistanceFromTargetCopperMm2\": {\n        \"10\": 0.38227258723039964,\n        \"11\": 0.35126750242453664,\n        \"15\": 0.2795863172808778,\n        \"25\": 0.1050994931080568\n      },\n      \"totalChangedGroundAreaMm2\": 0.8217546137556918"
+    },
+    "visible-led-061.installed": {
+      "source": "visible-led-061",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "2026-12-11，Codex 通过官方 stdio MCP 打开一个本地工程，宿主会话报告 `headless:false`，标题为 TinyFPGA-BX。这个窗口已加载用户安装的 ChatElectra **0.6.1**，`bridgeInfo` 返回 24 个接口。工程有 70 个网、45 个 PCB 器件、4 层铜。输入是从上游设计遮盖一段顶层 LED 铜后得到的真实配对工程。建副本、落铜、保存、比较及回读均在该可见会话内执行。"
+    },
+    "visible-led-061.board-ids": {
+      "source": "visible-led-061",
+      "lines": [
+        5,
+        8
+      ],
+      "excerpt": "| 工程树 | PCB 文档 | PCB UUID | LED 飞线 | 全板 DRC | 铜段 |\n|---|---|---|---:|---:|---:|\n| TinyFPGA-BX_1 | TinyFPGA-BX | `c830bf2ecff6e341` | 1 | 21 | 802 |\n| TinyFPGA-BX_2 | TinyFPGA-BX_1 | `79fcdcfd7cabd41a` | 0 | 19 | 803 |"
+    },
+    "visible-led-061.reopened": {
+      "source": "visible-led-061",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt": "插件从工程读取顶层标称规则和两端直线，在许可窗口内生成一条 109.2926 mil 长、3.9370 mil 宽的竖直候选。Codex 将同一批输入和预览基线交给带原理图的副本写入接口。新增线的 ID 为 `e43b524b38c5344c`。源板和副本各有独立的原理图和图页。关闭并重新打开已保存的副本 PCB 标签后，`compareReviewBoard` 返回新增 1、删除 0、修改 0、锁定记录变化 0。复查的两份完整 DRC 只差 `ie1063` 和 `ie1067` 两个断口端的连接提示。仍有 19 个 PCB 检查项。可运行 `python docs/evidence/visible-led/verify.py` 独立比较回执。[预览与写入回执](write.json) · [源板回读](source-readback.json) · [副本回读](copy-readback.json)"
+    },
+    "visible-led-061.images": {
+      "source": "visible-led-061",
+      "lines": [
+        12,
+        12
+      ],
+      "excerpt": "**在画布上找改动。** 工程树切到第二块 Board 的 PCB。新段在 USB 三条并行信号线的左侧，经过黄色 BX 丝印的 B 字，连接 LED 网原有的两个折点。通过 `external.chatElectra.captureBoard` 得到以下宿主 PNG。全板前后两图均为 737 × 632 像素，差异限于图像左上角起算的 x=364–366、y=218–258 区域。区域缩放返回成功时仍可能拿到整板画面；本轮局部图采用宿主定点缩放后读取当前画布获得。[全板补线前](LED-before.png) · [全板补线后](LED-after.png) · [补线后局部](LED-repaired-detail.png)"
+    },
+    "visible-navigation-070.fixture": {
+      "source": "visible-navigation-070",
+      "lines": [
+        6,
+        10
+      ],
+      "excerpt": "  \"mode\": \"visible\",\n  \"fixture\": \"locked-guard\",\n  \"sessionId\": \"bb935681-59dc-46ac-96a2-8f4f6486d6ac\",\n  \"projectPathMatched\": true,\n  \"closedOwnedWindow\": true,"
+    },
+    "visible-navigation-070.versions": {
+      "source": "visible-navigation-070",
+      "lines": [
+        13,
+        21
+      ],
+      "excerpt": "  \"bridge\": {\n    \"source\": \"packaged-private-namespace\",\n    \"group\": \"chatElectraQa82c2740b1b0742d2a51519ef29efbc40\",\n    \"version\": \"0.7.0\",\n    \"installedVersion\": \"0.6.1\",\n    \"host\": \"4.1.128\",\n    \"localPackageSha256\": \"f4b49c90d5f130a2af5941761f42c45356b5f72d2ded75deb071791b13b41439\",\n    \"localEntrySha256\": \"9b7b769c7bb4a717c61d8cef50d65d9d6ce4247230688ec1660ce9b65a212ee5\"\n  },"
+    },
+    "visible-navigation-070.project": {
+      "source": "visible-navigation-070",
+      "lines": [
+        53,
+        58
+      ],
+      "excerpt": "  \"rejectedWrongProject\": \"PROJECT_CHANGED\",\n  \"opened\": {\n    \"projectId\": \"3cdf67741acd1bc0e91b438ad1029bebdae1c3174412e97d4b8d8152da23122c\",\n    \"boardId\": \"7543e1a41e8d7975\",\n    \"tabId\": \"7543e1a41e8d7975@3cdf67741acd1bc0e91b438ad1029bebdae1c3174412e97d4b8d8152da23122c\",\n    \"documentType\": 3"
+    },
+    "visible-navigation-070.first": {
+      "source": "visible-navigation-070",
+      "lines": [
+        69,
+        83
+      ],
+      "excerpt": "      \"id\": \"5d2aa22bdb5b8b06\",\n      \"ref\": \"P1\",\n      \"center\": [\n        200,\n        500\n      ],\n      \"scaleRatio\": 80,\n      \"nativeViewportBounds\": {\n        \"left\": 11.393749999999999,\n        \"right\": 28.606250000000003,\n        \"top\": 55.75,\n        \"bottom\": 44.25\n      },\n      \"selectionIds\": [\n        \"5d2aa22bdb5b8b06\""
+    },
+    "visible-navigation-070.second": {
+      "source": "visible-navigation-070",
+      "lines": [
+        94,
+        108
+      ],
+      "excerpt": "      \"id\": \"f17621fbe3da2669\",\n      \"ref\": \"LOCKED_GUARD\",\n      \"center\": [\n        500,\n        500\n      ],\n      \"scaleRatio\": 80,\n      \"nativeViewportBounds\": {\n        \"left\": 41.39375,\n        \"right\": 58.60625,\n        \"top\": 55.75,\n        \"bottom\": 44.25\n      },\n      \"selectionIds\": [\n        \"5d2aa22bdb5b8b06\""
+    },
+    "visible-navigation-070.return": {
+      "source": "visible-navigation-070",
+      "lines": [
+        119,
+        133
+      ],
+      "excerpt": "      \"id\": \"5d2aa22bdb5b8b06\",\n      \"ref\": \"P1\",\n      \"center\": [\n        200,\n        500\n      ],\n      \"scaleRatio\": 80,\n      \"nativeViewportBounds\": {\n        \"left\": 11.393749999999999,\n        \"right\": 28.606250000000003,\n        \"top\": 55.75,\n        \"bottom\": 44.25\n      },\n      \"selectionIds\": [\n        \"5d2aa22bdb5b8b06\""
+    },
+    "visible-navigation-070.pixels": {
+      "source": "visible-navigation-070",
+      "lines": [
+        144,
+        155
+      ],
+      "excerpt": "  \"changedPixels\": {\n    \"firstToSecond\": 203944,\n    \"secondToReturn\": 203944,\n    \"firstToReturn\": 0\n  },\n  \"focusPreserved\": true,\n  \"existingBridgeUnchanged\": true,\n  \"design\": {\n    \"before\": \"9a9dedfa0b51757fbfc332c9eb89afbe68f191c2cbdaa8170e4b769ff185f0c2\",\n    \"after\": \"9a9dedfa0b51757fbfc332c9eb89afbe68f191c2cbdaa8170e4b769ff185f0c2\",\n    \"ratlines\": 1\n  }"
     }
   }
 }
