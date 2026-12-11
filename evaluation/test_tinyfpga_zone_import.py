@@ -10,7 +10,8 @@ class ZoneImportTest(unittest.TestCase):
         actual = verify()
         self.assertEqual([v["rats"] for v in actual.values()], [2,0,2])
         self.assertEqual(actual["distinct-timestamps"]["fills"]["+3V3"],
-                         {"vertices":1438,"maxAxisErrorNm":1.26})
+                         {"vertices":1438,"maxAxisErrorNm":1.26,"sourceMotherVertexCounts":[5,12],
+                          "nativeMotherVertexCounts":[12],"sourceMotherIndicesPresent":[2]})
 
     def test_equal_count_can_hide_moved_or_reordered_vertex(self):
         path = [0,0,"L",10,0,5,2,0,0]

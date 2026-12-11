@@ -51,27 +51,35 @@ def source_contours(raw):
         require({"GND":"In1.Cu","+1V2":"In2.Cu","+3V3":"In2.Cu"}.get(name) == layer
                 and name not in contours, "Unexpected source zone layer or key")
         filled, = children(zone, "filled_polygon")
-        pts = field(filled, "pts")
-        require(all(row[0] == "xy" and len(row) == 3 for row in pts), "Unsupported source fill")
-        contours[name] = [(Decimal(x),Decimal(y)) for _,x,y in pts]
+        def points(poly):
+            pts = field(poly, "pts")
+            require(all(row[0] == "xy" and len(row) == 3 for row in pts), "Unsupported source geometry")
+            return [(Decimal(x),Decimal(y)) for _,x,y in pts]
+        contours[name] = {"fill":points(filled), "outlines":[points(p) for p in children(zone,"polygon")]}
     require(set(contours) == set(NET_LAYERS), "Source zone missing")
     return contours
 
 
-def verify_contour(path, source):
-    require(path[2:3] == ["L"] and len(path) == 2*(len(source)+1)+1, "Wrong fill vertex count or command")
+def path_vertices(path, mm_per_unit):
+    require(path[2:3] == ["L"] and len(path) > 7, "Unsupported path format")
     coords = path[:2]+path[3:]
     require(all(type(n) in (int, Decimal) for n in coords), "Unexpected fill command or ordinate")
-    vertices = [(x*MM_PER_UNIT,-y*MM_PER_UNIT) for x,y in zip(coords[::2],coords[1::2])]
+    vertices = [(x*mm_per_unit,-y*mm_per_unit) for x,y in zip(coords[::2],coords[1::2],strict=True)]
     require(vertices[-1] == vertices[0], "Unclosed native fill")
-    delta = max(abs(x-y) for p,q in zip(vertices[:-1],source,strict=True) for x,y in zip(p,q,strict=True))
+    return vertices[:-1]
+
+
+def verify_contour(path, source):
+    vertices = path_vertices(path, MM_PER_UNIT)
+    require(len(vertices) == len(source), "Wrong fill vertex count")
+    delta = max(abs(x-y) for p,q in zip(vertices,source,strict=True) for x,y in zip(p,q,strict=True))
     # Five fractional digits in the 10-mil drawing coordinate (half LSB = 1.27 nm).
     require(delta <= Decimal("0.00000127"), "Native fill departs from source vertex")
     return {"vertices":len(source), "maxAxisErrorNm":float(delta*1_000_000)}
 
 
 def summarize_arm(records, disk, cold, contours):
-    pours, fillings = {}, {}
+    pours, outlines, fillings = {}, {}, {}
     for row in records:
         header, data = row.split("||",1)
         h, body = json.loads(header), json.loads(data.removesuffix("|"),parse_float=Decimal)
@@ -79,6 +87,7 @@ def summarize_arm(records, disk, cold, contours):
             key = h["id"]
             require(key not in pours and body["path"], "Duplicate or empty pour")
             pours[key] = {"id":key, "net":body["netName"], "layer":body["layerId"], "paths":len(body["path"])}
+            outlines[key] = [path_vertices(p, Decimal("0.0254")) for p in body["path"]]
         else:
             kind,key = json.loads(h["id"])
             require(kind == h["type"] == "POURED" and key not in fillings, "Unexpected fill ownership")
@@ -95,7 +104,14 @@ def summarize_arm(records, disk, cold, contours):
         fill, = fillings[key]
         path, = fill["path"]
         require(fill["fill"] is True and fill["strokeWidth"] == 0,"Unfilled or stroked path")
-        observations[net] = verify_contour(path,contours[net])
+        saved = outlines[key]
+        expected = contours[net]["outlines"]
+        require(len(saved) == 1 and saved[0] == expected[-1] and len(expected) == (2 if net=="+3V3" else 1),
+                "Mother-zone polygon correspondence changed")
+        observations[net] = {**verify_contour(path,contours[net]["fill"]),
+            "sourceMotherVertexCounts":[len(poly) for poly in expected],
+            "nativeMotherVertexCounts":[len(poly) for poly in saved],
+            "sourceMotherIndicesPresent":[len(expected)]}
     return observations
 
 
