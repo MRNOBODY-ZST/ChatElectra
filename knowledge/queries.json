@@ -368,5 +368,15 @@
     "scope": "key-gle",
     "query": "KEY1 落铜前，原生候选减去两种标称矩阵门限还剩多少余量？",
     "expected": "keygle.unplotted-gap"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA 用 board-with-schematic 保存后，全板剩下哪两根飞线？",
+    "expected": "holdout.tinyfpga-paired-copy"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "配对副本的 Import Changes 还在吗，P1 和 P2 的网表有电气器件吗？",
+    "expected": "holdout.tinyfpga-paired-copy"
   }
 ]

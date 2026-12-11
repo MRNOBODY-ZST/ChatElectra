@@ -1,6 +1,6 @@
 # ChatElectra 本地 PCB 知识库
 
-这个目录收录 54 张工程知识卡。37 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 110 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+这个目录收录 55 张工程知识卡。38 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 113 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
 
 ```powershell
 python knowledge/kb.py scopes
@@ -14,6 +14,7 @@ python knowledge/kb.py search "同一 byte 的 DQ 到 DQS 偏斜上限" --scope 
 python knowledge/kb.py search "AVR AREF 去耦典型值" --scope avr-decoupling --limit 1
 python knowledge/kb.py search "ESP32-PoE 板框线宽导入后变了多少" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "TinyFPGA 的 LED 补线后为何严格验收仍为 failed" --scope holdout-v2 --limit 1
+python knowledge/kb.py search "配对副本的 Import Changes 还在吗，P1 和 P2 的网表有电气器件吗？" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "KEY1 首次修复为什么停在板框" --scope key-gle --limit 1
 python knowledge/kb.py search "KEY1 到 GND 和 VUSB 铺铜的光绘铜边净距" --scope key-gle --limit 1
 python knowledge/kb.py show lceda.net-rules
@@ -88,7 +89,7 @@ python -m unittest discover -s knowledge
 
 增加条目时，在 [证据清单](evidence.json) 登记来源修订、版权归属、定位与少量必要原文；在 [知识卡](cards.json) 说明适用范围、限制和引用 ID。新增设备范围须在 `SCOPES` 注册，并为该范围添加正例及型号不匹配反例。第一条核验命令检查本地固定修订及工作树漂移，列出受影响卡片。第二条命令还会访问清单中固定修订的乐鑫源码，核对全文哈希与每段引文。浅克隆没有历史对象时，以工作树文件与固定哈希核对。
 
-当前的开发问题集含 64 个正例与 10 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 59/64 和 63/64，稀疏向量命中 60/64 和 64/64，两路融合命中 59/64 和 64/64。三种模式均正确返回 10 个空结果。开发检索器时用这组问题排查过英文 timeout/retrying 的漏检。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
+当前的开发问题集含 66 个正例与 10 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 60/66 和 65/66，稀疏向量命中 62/66 和 66/66，两路融合命中 61/66 和 66/66。三种模式均正确返回 10 个空结果。开发检索器时用这组问题排查过英文 timeout/retrying 的漏检。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
 
 项目资料较多时，稀疏向量使用 SQLite 倒排表，按作用域和查询词取得相关行，选出候选后才读取卡片原文。既有 0.5.0 本地资料库仍可读，下一次有内容变更的导入会建立新索引。在单作用域的 3,200 段合成资料上，28 个查询各重复 3 次，混合查询 p95 从 32.016 ms 降至 2.168 ms。三种模式的前五个 ID、分数及余弦值各自与原实现完全一致。此处只计已建库的内存热查询。运行 `python knowledge/benchmark_search.py` 可重放，`--engine` 可指定旧检出的 knowledge 目录。[数据与口径](../docs/evidence/knowledge-search-performance.json)
 

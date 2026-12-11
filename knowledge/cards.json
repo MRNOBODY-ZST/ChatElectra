@@ -1258,8 +1258,8 @@
     "id": "holdout.tinyfpga-led-gap",
     "scope": "holdout-v2",
     "title": "TinyFPGA-BX 的 70 网如何通过规则扫描，LED 缺线修复为何仍未通过导入保真验收",
-    "summary": "按两页读取 70 网并检查 69 个异网。J5 的 ie20ie35 是 B.CrtYd，无网的 75 层封装占位线。候选 LED 与相邻同网线 ie1064 的圆头铜边距为 4.323669661 mil，工程标称 3.937007874 mil。后续单次 R1 在 28.786 秒内完成 PCB 副本补线，重开飞线 1→0，保存的 3.937 mil 顶层直线匹配遮盖段，DRC 21→18，新增 0。",
-    "requires": "固定 TinyFPGA-BX 顶层 LED 遮盖包、文中列出的导入研究阶段与 0.6.0 桥接。此处 PCB-only 副本不能核实整板原理图配对，原网名大小写差异、叠层和局部规则使 nativeFidelity=false，严格验收仍为 failed。其他板须重新核验自定义层名、规则与几何。",
+    "summary": "按两页读取 70 网并检查 69 个异网。J5 的 ie20ie35 是 B.CrtYd，无网的 75 层封装占位线。候选 LED 与相邻同网线 ie1064 的圆头铜边距为 4.323669661 mil，工程标称 3.937007874 mil。后续单次 R1 在 28.786 秒内完成 pcb-only 副本补线，重开目标 LED 飞线 1→0，保存的 3.937 mil 顶层直线匹配遮盖段，DRC 21→18，新增 0。",
+    "requires": "固定 TinyFPGA-BX 顶层 LED 遮盖包、文中列出的导入研究阶段与 0.6.0 桥接。这一回执只采目标网飞线；未记录全板飞线总数。PCB-only 副本未核实整板原理图配对，原网名大小写差异、叠层和局部规则使 nativeFidelity=false，严格验收仍为 failed。其他板须重新核验自定义层名、规则与几何。",
     "keywords": [
       "TinyFPGA-BX",
       "LED",
@@ -1272,13 +1272,41 @@
       "4.323669661 mil",
       "端点包围盒",
       "导入保真",
-      "圆头线"
+      "圆头线",
+      "pcb-only"
     ],
     "evidence": [
       "tinyfpga.led-scan",
       "tinyfpga.led-courtyard",
       "tinyfpga.led-clearance",
       "tinyfpga.led-reopen"
+    ]
+  },
+  {
+    "id": "holdout.tinyfpga-paired-copy",
+    "scope": "holdout-v2",
+    "title": "TinyFPGA-BX 用 board-with-schematic 配对复制后，全板飞线、网表 DRC 和模板图页的实测结果",
+    "summary": "在重开的 Board1_1 中，顶层 LED 直线宽 3.937 mil、长 109.2926 mil，目标 LED 飞线 1→0，全板 3→2，剩余两根 +3V3。源板原有 1720 条设计记录完整，副本仅加一段铜。DRC 21→19，新加 0 项；消失两项分别对应 ie1063、ie1067 的 No Connection。原有 Import Changes 保留 1 项，19 项与未遮盖对照逐条相符。P1 与 P2 有独立 UUID，每页 34 条绘图记录，页网表均为 0 个器件和 0 个引脚。",
+    "requires": "仅对应固定 TinyFPGA-BX 单 PCB 导入后，LCEDA Pro 4.1.128 和扩展 0.6.0 的 board-with-schematic 试次 3。复制的是宿主模板原理图，上游原理图未导入。上游逐脚一致性与完整导入保真仍待验证。独立 pcb-only 试次使用另一副本，DRC 对照为 21→18。",
+    "keywords": [
+      "TinyFPGA-BX",
+      "board-with-schematic",
+      "配对副本",
+      "整板复制",
+      "模板图页",
+      "全板飞线",
+      "+3V3",
+      "Import Changes",
+      "P1",
+      "P2",
+      "逐脚电气一致性",
+      "ie1063",
+      "ie1067"
+    ],
+    "evidence": [
+      "tinyfpga.pair-scope",
+      "tinyfpga.pair-copper",
+      "tinyfpga.pair-templates"
     ]
   }
 ]
