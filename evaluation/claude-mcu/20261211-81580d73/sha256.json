@@ -1,0 +1,14 @@
+{
+  "fixture.json": "bbdb1bf6f1b16ce97134f9234b2cf08d56aaa3401be081084e1c8ef7e79f10a2",
+  "manifest.json": "9c7d2b2edb2449ca6462e64dc1e6da81c2fe1b19f970f76af81189725fadd075",
+  "output/after.png": "eb72bcd2e656e8e716261fc74407c4265c67ea688647faea3392d1f9aa4c8f5a",
+  "output/assembly-board.json": "7f905c294a642b16822328bc6ffebf3c18f6becf58ea35f4c61a94b7e44ccf52",
+  "output/before.png": "771228e200a71e18da39ead308454a9950cc8950fbe854a331889c395abca2e2",
+  "output/eda-bom.csv": "175a917772aac5e85e5254c9c82702f872563d8cceb81a07e16eddd678b4a853",
+  "output/gerber.zip": "26144f5646fc7265831d0a47ac63cd082a229a3b0567314dca478b7203a163c9",
+  "output/pick-and-place.csv": "51c6ed696813fb32f839a69fb170851501a248561df0411f36f11c0a081aca29",
+  "output/progress.jsonl": "3f405cad3ea6d976cf24503e62165d890e6d4afc1a960949d2901b8befc82409",
+  "output/report.json": "0cf7cf05918c8b7c1088978e4183469f5c9279c614ec594f6f99917589fa9ba6",
+  "output/source-snapshot.json": "8005481c6e236777a474d551232afe9fffb51ed05933f6ba24faf80a6d1a17e9",
+  "report.json": "0cf7cf05918c8b7c1088978e4183469f5c9279c614ec594f6f99917589fa9ba6"
+}

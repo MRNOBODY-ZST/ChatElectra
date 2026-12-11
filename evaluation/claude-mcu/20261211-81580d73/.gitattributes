@@ -1,0 +1,7 @@
+# Keep the exported bytes and their SHA-256 on every checkout.
+*.json -text
+manifest.json whitespace=trailing-space,space-before-tab,cr-at-eol
+*.jsonl -text
+*.csv -text
+*.zip -text
+*.png -text
