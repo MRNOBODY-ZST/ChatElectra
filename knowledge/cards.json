@@ -929,8 +929,8 @@
     "id": "holdout.qwiic-preservation",
     "scope": "holdout-v2",
     "title": "Qwiic Twist 零飞线副本的新增 DRC 与改动范围",
-    "summary": "ENCODER_A 的第 2、3 次 R0 都从 1 根飞线到 0，DRC 总数 43 到 21，但各新增 1 项 No Connection，84 个原有 LINE 记录改变。目标铜实际 5.98 mil，冻结参考 6 mil。该副本未通过铜几何和保护对象硬门。",
-    "requires": "仅限 Qwiic Twist 二轮 R0 第 2、3 次回读；核对新增违规和保护对象，再解释总数。",
+    "summary": "ENCODER_A 的二轮 R0 第 2、3 次均从 1 根飞线到 0，DRC 总数 43 到 21，各新增 1 项顶层 No Connection。目标新线宽 5.98 mil，参考宽 6 mil，两端偏差 0.002687、0.002832 mil，均超出 0.001 mil 容差。另有 84 项 LINE 差异，历史比较器合并统计原有键变更和非目标网新增；回执缺少逐项 ID 与前后负载。",
+    "requires": "适用于 Qwiic Twist 第二轮的两个保存副本。要区分旧线修改、其他网新增和锁定状态，需提供与该试次两份设计摘要相符的原生记录。",
     "keywords": [
       "Qwiic",
       "Twist",
@@ -941,10 +941,17 @@
       "No Connection",
       "DRC",
       "5.98",
-      "零飞线"
+      "零飞线",
+      "原有键",
+      "新增线",
+      "目标网增量",
+      "逐图元",
+      "容差"
     ],
     "evidence": [
-      "holdout.native"
+      "holdout.native",
+      "holdout.qwiic-target-only",
+      "holdout.qwiic-marker"
     ]
   },
   {

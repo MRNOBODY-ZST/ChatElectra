@@ -1,6 +1,6 @@
 # ChatElectra 本地 PCB 知识库
 
-这个目录收录 64 张工程知识卡。48 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 152 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+这个目录收录 64 张工程知识卡。49 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 154 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
 
 ```powershell
 python knowledge/kb.py scopes
@@ -13,6 +13,7 @@ python knowledge/kb.py search "U0TXD 串阻放在哪里？" --scope esp32s3-uart
 python knowledge/kb.py search "同一 byte 的 DQ 到 DQS 偏斜上限" --scope am64x-am243x-ddr4 --limit 1
 python knowledge/kb.py search "AVR AREF 去耦典型值" --scope avr-decoupling --limit 1
 python knowledge/kb.py search "ESP32-PoE 板框线宽导入后变了多少" --scope holdout-v2 --limit 1
+python knowledge/kb.py search "Qwiic Twist 的 84 项 LINE 差异都是修改旧线吗？只取目标新线能否通过？" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "ESP32-PoE Rev D 过孔补充钻带为什么多出 234 条" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "底层 /ESP_EN 到三种铺铜并集的 Gerber 净距区间是多少？" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "TinyFPGA 的 LED 补线后为何严格验收仍为 failed" --scope holdout-v2 --limit 1

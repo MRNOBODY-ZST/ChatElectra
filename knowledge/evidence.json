@@ -197,9 +197,9 @@
     "six-board-second-series": {
       "title": "六板第二轮的 54 个槽位、阶段证据与铜几何复核",
       "publisher": "ChatElectra",
-      "revision": "fa4157b068df04d9673c096a5d6517fa696722d8",
-      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/fa4157b068df04d9673c096a5d6517fa696722d8/evaluation/holdout-v2/README.md",
-      "sha256": "279ac444aedf602fde5629d65ad5bd7af5339f3feb49dac50fb73fe682bbcb0a",
+      "revision": "ff65eff65c8d7bda92c783a0bc3d82cf460d71c7",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/ff65eff65c8d7bda92c783a0bc3d82cf460d71c7/evaluation/holdout-v2/README.md",
+      "sha256": "bfde69b258661a09da56d3cfa698e044312a8691acae2b99dbb5831148bb9b0b",
       "retrieved": "2026-12-10",
       "path": "evaluation/holdout-v2/README.md"
     },
@@ -463,6 +463,15 @@
       "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/1214227fdc342dcd7395c6cfdd579392c464e48f/evaluation/rule-regression/esp32-poe-r1-calibrated/manufacturing/README.md",
       "retrieved": "2026-12-10",
       "sha256": "2026b735e1e61b4c5f10b1034bdae4f4823e502a74ca075691d0c5c54745a78b"
+    },
+    "qwiic-r0-copper-delta": {
+      "title": "Qwiic Twist 目标新线、其他 LINE 差异与新增 DRC 的原生回执复算",
+      "publisher": "ChatElectra",
+      "revision": "ff65eff65c8d7bda92c783a0bc3d82cf460d71c7",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/ff65eff65c8d7bda92c783a0bc3d82cf460d71c7/evaluation/holdout-v2/qwiic-twist-r0/protection.md",
+      "sha256": "de40fd2f0e465b9ba5377b68c7d02ffe618f7edd59efe58d03166f4d81f9b44e",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/holdout-v2/qwiic-twist-r0/protection.md"
     }
   },
   "passages": {
@@ -918,7 +927,7 @@
         21,
         21
       ],
-      "excerpt": "18 次 R0 中，4 次取得已保存并重开的副本，5 次收到作业号后到达 120 秒预算并收到取消回执，9 次宿主调用超时且未保留具体阶段记录。4 个已重开的结果都未通过指定掩码几何与非目标记录保护。Qwiic 第 2、3 次各将 ENCODER_A 的一根飞线降为零，完整 DRC 总数 43 → 21，但均新增 1 项 No Connection、改变 84 个原有 LINE 记录。目标铜读回宽 5.98 mil，冻结参考宽 6 mil。[Qwiic 第 2 次原生回执](qwiic-twist-r0/qwiic-twist-R0-native-2.json)"
+      "excerpt": "18 次 R0 中，4 次取得已保存并重开的副本，5 次收到作业号后到达 120 秒预算并收到取消回执，9 次宿主调用超时且未保留具体阶段记录。4 个已重开的结果都未通过指定掩码几何与非目标记录保护。Qwiic 第 2、3 次各将 ENCODER_A 的一根飞线降为零，完整 DRC 总数 43 → 21，均新增 1 项 No Connection。目标新线宽 5.98 mil，冻结参考宽 6 mil。另外 84 项 LINE 差异在归档时合并统计了已有键变更和非目标 LINE 新增，缺少逐项身份。[两份副本的目标铜、DRC 图元与差异复算](qwiic-twist-r0/protection.md)"
     },
     "holdout.pads": {
       "source": "six-board-second-series",
@@ -1663,6 +1672,22 @@
         17
       ],
       "excerpt": "几何核验返回 `bounded`，适用门限核验返回 `unknown / regional-rule-applicability-unresolved`。原生默认表的 Track 对 Copper/Plane Zone 单元为 0.1524 mm，但 `/ESP_EN` 和 GND 的 `Copper Safe Spacing` 均为空。单独解析这一项返回 `unresolved-spacing-reference:/ESP_EN`。另外两个铺铜框网名为 `Earth` 和 `Net-(C2-Pad2)`，而规则原文中存在的是 `EARTH` 与 `NET-(C2-PAD2)`。只有重新核实各网的实际规则适用性后才能作合规判断。本次保留制造图测距，工作台预览继续返回 unsupported。[逐网实际字符串与规则矩阵](gap/report.json)"
+    },
+    "holdout.qwiic-target-only": {
+      "source": "qwiic-r0-copper-delta",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt": "两次实际新增线均为层 1、宽 5.98 mil，从 (759.9981, 764.9981) 到 (839.9979, 764.9981) mil。冻结遮盖线宽 6 mil，端点 (760, 765)、(840, 765) mil；线宽偏差 −0.020 mil，两端点分别偏离 0.002687、0.002832 mil，三项均超出 0.001 mil 容差。单独采用这条新增线也会被本板的几何验收拒绝。回执中的新增线负载没有图元 ID，原始飞线和已消失的飞线计数不能代替间距、独立连通和保护集核验。[遮盖线参考与源板计数](../../holdout-native-import.json) · [冻结几何判定](https://github.com/MRNOBODY-ZST/ChatElectra/blob/31527b6bda0c62c8c4206d402279a6b2516602c4/evaluation/run_native.py)"
+    },
+    "holdout.qwiic-marker": {
+      "source": "qwiic-r0-copper-delta",
+      "lines": [
+        11,
+        11
+      ],
+      "excerpt": "每次均新增一项 `Common / No Connection`，顶层标记在 (1078.29225, 685.67325) mil。第 2 次副本 `5dd7367adcebe046` 中的 Track ID 为 `6987b9d33e97ec32`，第 3 次副本 `4b2a7039a00a2dd1` 中为 `fca742b5ffa33e31`。两份 DRC 都未给出该图元的网名；将这两个 ID 归入 84 项差异，需要相应副本的记录负载。两次的源设计摘要相同，副本摘要不同。完整 DRC 各从 43 降为 21，正式槽位均为 failed。"
     }
   }
 }
