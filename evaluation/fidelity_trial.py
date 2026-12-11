@@ -165,6 +165,10 @@ def evaluate_new_trial(board, original_bytes, original_native, masked_before, so
             final_project != project or copy_id not in after_ids or creation.get("sourceBoardId") != source_id or
             creation.get("projectId") != project or creation.get("requestId") != request or creation.get("saved") is not True):
         return {**result, "status": "failed", "reason": "no-new-saved-copy-bound-to-this-request"}
+    if after_ids != prior_ids | {copy_id}:
+        return {**result, "status": "failed", "reason": "unexpected-project-inventory-change",
+                "copyBoardId": copy_id, "unexpectedAdditions": sorted(after_ids - prior_ids - {copy_id}),
+                "missingBoards": sorted(prior_ids - after_ids)}
     after = reopen_and_capture(copy_id)
     if after["boardId"] != copy_id:
         return {**result, "status": "failed", "reason": "wrong-reopened-board"}

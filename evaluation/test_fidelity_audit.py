@@ -101,14 +101,16 @@ class Fidelity(unittest.TestCase):
         self.after = capture("copy", self.full, False)
         self.actions = []
 
-    def run_once(self, after=None, native=native_reader, event_count=1, existing_copy=False):
-        inventory = ["source"] + (["copy"] if existing_copy else [])
+    def run_once(self, after=None, native=native_reader, event_count=1, existing_copy=False, change_inventory=None):
+        inventory = ["source","unrelated"] + (["copy"] if existing_copy else [])
         def solver(id_, request, emit):
             self.actions.append(id_)
             for i in range(event_count):
                 emit("candidate", "tool-call-" + str(i))
             if "copy" not in inventory:
                 inventory.append("copy")
+            if change_inventory is not None:
+                change_inventory(inventory)
             return {"sourceBoardId":id_,"copyId":"copy","projectId":"p","requestId":request,"saved":True}
         return evaluate_new_trial(BOARD, SOURCE, {"raw":self.full,"boardId":"reference"}, self.before, source_reader, native,
                                   solver, lambda id_: (after or self.after) if id_=="copy" else self.before,
@@ -133,6 +135,15 @@ class Fidelity(unittest.TestCase):
         result = self.run_once(existing_copy=True)
         self.assertEqual(result["status"], "failed")
         self.assertEqual(result["reason"], "no-new-saved-copy-bound-to-this-request")
+
+    def test_only_one_board_may_be_added_and_all_existing_boards_must_remain(self):
+        for change, added, removed in ((lambda ids: ids.append("stray"), ["stray"], []),
+                                       (lambda ids: ids.remove("unrelated"), [], ["unrelated"])):
+            result = self.run_once(change_inventory=change)
+            self.assertEqual(result["status"], "failed")
+            self.assertEqual(result["reason"], "unexpected-project-inventory-change")
+            self.assertEqual(result["unexpectedAdditions"], added)
+            self.assertEqual(result["missingBoards"], removed)
 
     def test_contradicted_geometry_budget_or_protected_record_fails(self):
         after = deepcopy(self.after)
