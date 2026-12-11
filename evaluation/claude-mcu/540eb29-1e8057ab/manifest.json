@@ -1,0 +1,11 @@
+{
+  "id": "1e8057ab0d394c78b8582f67cf1951cd",
+  "fixture": "mcu-2l",
+  "fixtureSha256": "bbdb1bf6f1b16ce97134f9234b2cf08d56aaa3401be081084e1c8ef7e79f10a2",
+  "gitCommit": "540eb29c5654f80f77a64b54da5fc5daf3456b29",
+  "native": false,
+  "model": true,
+  "started": "2026-12-11T03:29:53.132569+00:00",
+  "bridgeVersion": "0.6.0",
+  "harness": "claude"
+}

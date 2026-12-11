@@ -1,0 +1,39 @@
+{
+  "name": "mcu-2l",
+  "revision": 1,
+  "unit": "mil",
+  "outline": { "widthMil": 1800, "heightMil": 1600 },
+  "mountingHoles": [[100,100],[1700,100],[100,1500],[1700,1500]],
+  "holeDiameterMil": 98.4252,
+  "devices": {
+    "mcu": { "mpn": "ATMEGA328P-AU", "supplierId": "C14877", "pins": 32 },
+    "series": { "mpn": "0603WAF330JT5E", "supplierId": "C23140", "pins": 2 },
+    "reset": { "mpn": "0603WAF1002T5E", "supplierId": "C25804", "pins": 2 },
+    "ceramic": { "mpn": "CC0603KRX7R9BB104", "supplierId": "C14663", "pins": 2 },
+    "bulk": { "mpn": "CL10A106MA8NRNC", "supplierId": "C96446", "pins": 2 },
+    "header": { "mpn": "HEAD2", "supplierId": "C9900010030", "pins": 2 },
+    "isp": { "mpn": "A2541WV-2x3P", "supplierId": "C225518", "pins": 6 }
+  },
+  "channels": [
+    {"name":"UART_TX","port":"PD1","pin":31,"side":"left","lane":350},
+    {"name":"UART_RX","port":"PD0","pin":30,"side":"left","lane":650},
+    {"name":"SENSE3","port":"PC3/ADC3","pin":26,"side":"left","lane":950},
+    {"name":"SENSE2","port":"PC2/ADC2","pin":25,"side":"left","lane":1250},
+    {"name":"GPIO_D5","port":"PD5","pin":9,"side":"right","lane":350},
+    {"name":"GPIO_D6","port":"PD6","pin":10,"side":"right","lane":650},
+    {"name":"GPIO_D7","port":"PD7","pin":11,"side":"right","lane":950},
+    {"name":"GPIO_B0","port":"PB0","pin":12,"side":"right","lane":1250}
+  ],
+  "mcuSupportPins": {"3":"GND","4":"VCC","5":"GND","6":"VCC","15":"ISP_MOSI","16":"ISP_MISO","17":"ISP_SCK","18":"VCC","20":"AREF","21":"GND","29":"RESET_N"},
+  "intentionallyUnusedPins": [1,2,7,8,13,14,19,22,23,24,27,28,32],
+  "support": [
+    {"ref":"J9","kind":"header","at":[520,160,0],"nets":["VCC","GND"],"role":"regulated 3.3 V input"},
+    {"ref":"J10","kind":"isp","at":[1175,1450,0],"nets":["ISP_MISO","VCC","ISP_SCK","ISP_MOSI","RESET_N","GND"],"role":"AVR ISP"},
+    {"ref":"R9","kind":"reset","at":[650,790,90],"nets":["RESET_N","VCC"],"role":"10 kOhm external reset pull-up"},
+    {"ref":"C1","kind":"ceramic","at":[860,530,180],"nets":["VCC","GND"],"role":"100 nF at U1.4 and U1.3"},
+    {"ref":"C2","kind":"ceramic","at":[995,530,0],"nets":["GND","VCC"],"role":"100 nF at U1.5 and U1.6"},
+    {"ref":"C3","kind":"ceramic","at":[1010,1080,180],"nets":["VCC","GND"],"role":"100 nF at U1.18 AVCC"},
+    {"ref":"C4","kind":"ceramic","at":[895,1080,180],"nets":["AREF","GND"],"role":"100 nF AREF bypass at U1.20 and U1.21"},
+    {"ref":"C5","kind":"bulk","at":[530,270,0],"nets":["VCC","GND"],"role":"10 uF at supply entry"}
+  ]
+}
