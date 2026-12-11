@@ -1,0 +1,126 @@
+{
+  "baseArchiveSha256": "c2966763dcde59e5761d68ef8eb726c54c06094b9b577a15272d2561b5c159b9",
+  "sourcePcbSha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+  "stampedPcbSha256": "ff035484845ba9c5467881636437420e67da757baf270328db872b6b276c8ad5",
+  "splitSchematicSha256": "b053c61527a2f7e554d90b0853a8eb5ca0ba1b6e83a6165b7d25bc61d76a52c0",
+  "creation": {
+    "initial": {
+      "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad",
+      "boards": [
+        {
+          "name": "TinyFPGA-BX",
+          "schematic": "240b9c508235f5e1"
+        }
+      ],
+      "pcbs": [
+        {
+          "uuid": "4c0da7f255d54216",
+          "name": "TinyFPGA-BX",
+          "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad"
+        }
+      ],
+      "schematics": [
+        {
+          "uuid": "240b9c508235f5e1",
+          "name": "TinyFPGA-BX",
+          "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad",
+          "pages": [
+            {
+              "uuid": "30968987fbc1647d",
+              "name": "TinyFPGA-BX",
+              "parent": "240b9c508235f5e1"
+            }
+          ]
+        }
+      ]
+    },
+    "detached": {
+      "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad",
+      "boards": [
+        {
+          "name": "TinyFPGA-BX",
+          "schematic": "240b9c508235f5e1"
+        }
+      ],
+      "pcbs": [
+        {
+          "uuid": "4c0da7f255d54216",
+          "name": "TinyFPGA-BX",
+          "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad"
+        }
+      ],
+      "schematics": [
+        {
+          "uuid": "240b9c508235f5e1",
+          "name": "TinyFPGA-BX",
+          "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad",
+          "pages": [
+            {
+              "uuid": "30968987fbc1647d",
+              "name": "TinyFPGA-BX",
+              "parent": "240b9c508235f5e1"
+            }
+          ]
+        }
+      ]
+    },
+    "tree": {
+      "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad",
+      "boards": [
+        {
+          "name": "TinyFPGA-BX_1",
+          "pcb": "4c0da7f255d54216",
+          "schematic": "240b9c508235f5e1"
+        }
+      ],
+      "pcbs": [
+        {
+          "uuid": "4c0da7f255d54216",
+          "name": "TinyFPGA-BX",
+          "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad"
+        }
+      ],
+      "schematics": [
+        {
+          "uuid": "240b9c508235f5e1",
+          "name": "TinyFPGA-BX",
+          "project": "9a17b39aee5c5bd86b88cd0949537af4dc67f87a59df524c1781d6a47fa8baad",
+          "pages": [
+            {
+              "uuid": "30968987fbc1647d",
+              "name": "TinyFPGA-BX",
+              "parent": "240b9c508235f5e1"
+            }
+          ]
+        }
+      ]
+    },
+    "sessions": [
+      "60aea96a-c4f2-4d9e-bf6e-840702f9c88c",
+      "88c46547-eebb-4d93-a6d0-e696758dbf7e",
+      "96a95787-a2d4-4525-937b-72aeb8c4ad07"
+    ]
+  },
+  "stages": {
+    "cold": {
+      "file": "cold.json.gz",
+      "sha256": "6b922b157502f9a9cd9263c5dce1086a970f12dca8839274cc5b315af18b5f31"
+    },
+    "portable": {
+      "file": "portable.json.gz",
+      "sha256": "75a2053daba222418c0f2e236eb17ccf2082caf1b011cdf0942c86e8c4cb1266"
+    }
+  },
+  "archive": {
+    "file": "TinyFPGA-BX-zone-pair.zip",
+    "sha256": "9df13e5bf68f663d43b4dce0b4bd3d2fac076feb4bfddeb7cd17e525ddf120ce",
+    "files": {
+      "TinyFPGA-BX/LICENSE.upstream": "c6c72291118aa040922faac5af99f1485bb1d725201082d76eee18c1f8ca4511",
+      "TinyFPGA-BX/NOTICE.txt": "8c2fc05a56b1c736dd9b1898b3aa4a97d5a915b1073d1abac8adfdc3328e407c",
+      "TinyFPGA-BX/TinyFPGA-BX.eprj3": "6db35216edb25424c530f74c1f6d0d68dc4995cf57ad71ec7803abfcaba4fc46",
+      "TinyFPGA-BX/pcb/TinyFPGA-BX.epcb2": "19de672467ab8c8efe5ce6be1eed038abacb5bc52eb36660a9951aba93ba4593",
+      "TinyFPGA-BX/sch/TinyFPGA-BX/TinyFPGA-BX.ecfg": "287887f3b3a83e06c53f7e9904be9d1e235d3809aef362099e97ecea68b2249e",
+      "TinyFPGA-BX/sch/TinyFPGA-BX/TinyFPGA-BX.esch2": "1da7ee3513dbb0eca70780d75faa007fd5174dafcaa8f98c60047a6a0b247ac3"
+    }
+  }
+}
