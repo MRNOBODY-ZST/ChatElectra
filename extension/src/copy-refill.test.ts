@@ -73,7 +73,7 @@ describe('paired result bottom refill',()=>{
     expect(api.pcb_PrimitivePour.rebuildCopperRegionsByLayer).not.toHaveBeenCalled();
     expect(api.pcb_Document.save).not.toHaveBeenCalled();
   });
-  it.each(['protected', 'focus', 'incomplete', 'lost-save-reply'])('reports partial after %s failure',async(fail)=>{
+  it.each(['protected', 'focus', 'incomplete', 'lost-save-reply', 'focus-during-save'])('reports partial after %s failure',async(fail)=>{
     const {args,api,state,host}=fixture(), req=await args();
     const rebuild=api.pcb_PrimitivePour.rebuildCopperRegionsByLayer, original=rebuild.getMockImplementation()!;
     rebuild.mockImplementationOnce(async layer=>{
@@ -84,9 +84,11 @@ describe('paired result bottom refill',()=>{
       return regions;
     });
     if (fail==='lost-save-reply') api.pcb_Document.save.mockRejectedValueOnce(Error('lost reply'));
+    if (fail==='focus-during-save') api.pcb_Document.save.mockImplementationOnce(async()=>{ state.focus='src'; return true; });
     const result=await host.applyRouteCopyRefill(req);
-    expect(result).toMatchObject({state:'partial',saved:fail==='lost-save-reply'?null:false});
-    expect(api.pcb_Document.save).toHaveBeenCalledTimes(fail==='lost-save-reply'?1:0);
+    const saveWasDispatched=fail==='lost-save-reply' || fail==='focus-during-save';
+    expect(result).toMatchObject({state:'partial',saved:saveWasDispatched?null:false});
+    expect(api.pcb_Document.save).toHaveBeenCalledTimes(saveWasDispatched?1:0);
     expect(await host.applyRouteCopyRefill(req)).toEqual(result);
     expect(rebuild).toHaveBeenCalledTimes(1);
   });

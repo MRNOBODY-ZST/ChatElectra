@@ -155,8 +155,8 @@ export function createCopyRefill(api: EDA, gate: BoardWriteGate) {
       result.saved = null;
       const saved = await api.pcb_Document.save();
       requireValue(saved === true, 'SAVE_UNCONFIRMED', '宿主未确认保存，请重新打开副本检查。');
-      result.saved = true;
       await verifyFocus(api, plan.doc);
+      result.saved = true;
       const savedRecords = await canvasRecords(api, route.copyId);
       await verifyFocus(api, plan.doc);
       requireValue(sameCanvas(after, savedRecords), 'SAVE_READBACK_CHANGED', '保存回读与已核验的重铺结果不同。');
