@@ -10,6 +10,7 @@ import sys
 import workbench_pour
 import workbench_refill
 import workbench_native_scope
+import kicad_zone_import
 import write_receipts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +89,11 @@ TOOLS = [
         "inspectTargetLine":{"type":"boolean"}},("offset","limit","inspectTargetLine")),
     descriptor("save_reviewed_native_route_copy","按指定 reviewId 重新核对真实作业、源板和副本的完整写集；核验通过才调用原生保存并回读，用本次独立 requestId 重试。",
                {**NATIVE_REVIEW,"reviewId":TEXT,"requestId":TEXT},read_only=False,destructive=True),
+    descriptor("preview_kicad_zone_import","只读本机 KiCad 板文件，检查格式 4 的重复零铺铜区时间戳。列出网、层、多轮廓母区、原始字节位置和候选摘要。",
+               {"sourcePath":TEXT}),
+    descriptor("prepare_kicad_zone_copy","按预览的源 SHA-256 在新路径生成导入候选文件。下一步在独立工程比较导入及实际重铺后的轮廓、飞线和完整 DRC。",
+               {"sourcePath":TEXT,"outputPath":TEXT,"sourceSha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}},
+               read_only=False),
 ]
 
 
@@ -100,6 +106,12 @@ def call_action(name, args):
     schema=tool["inputSchema"]
     if set(args)-set(schema["properties"]) or set(schema["required"])-set(args):
         raise ValueError("missing or unexpected arguments")
+    if name in ("preview_kicad_zone_import","prepare_kicad_zone_copy"):
+        if BINDING:
+            raise ValueError("file access is outside the bound test fixture")
+        if not all(isinstance(v,str) and v.strip() for v in args.values()):
+            raise ValueError("expected nonempty paths and source fingerprint")
+        return kicad_zone_import.prepare(args["sourcePath"],args.get("outputPath"),args.get("sourceSha256"))
     if BINDING and name in ("list_visible_eda_sessions","list_project_boards","create_local_project","create_project_board","open_local_project"):
         raise ValueError("desktop or project discovery is outside the bound test fixture")
     for field in ("session","projectId","boardId","id","sourceBoardId","routeRequestId","baselineId","requestId","jobId","reviewId","net","cursor","ratlineCursor","folderPath","projectPath","name"):
@@ -219,7 +231,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.11.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.12.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

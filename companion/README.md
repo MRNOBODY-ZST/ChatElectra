@@ -98,6 +98,14 @@ python companion/chatelectra.py verify $runId
 
 在已安装的 0.6.1 插件上，省略倍率会请求宿主按图元包围框适配。`located:true` 表明宿主接受了指令，实际居中和画面变化需另行取图核对。在 0.6.1 传入倍率会先返回 `PLUGIN_FEATURE_UNAVAILABLE` 并标明所需版本。0.7.0 在一张已打开的 A2 板上用同一条官方连接定位 120 个图元，应答 p95 为 57.36 ms，首次收到匹配的画布截图 p95 为 1221.76 ms。此处计时从已握手的官方连接发送请求开始。[可见 A2 板的定位和截图基准](../docs/evidence/a-visible-locate-070/README.md)
 
+### KiCad 旧板导入前核对铺铜区
+
+可以问 Harness「检查这个 KiCad 板有哪些铺铜区使用了重复的零时间戳，哪些区有多个轮廓」。工作台 1.12.0 的 `preview_kicad_zone_import({sourcePath})` 读取本地绝对路径，报告网、层、轮廓数、填充数、字节偏移及候选 SHA-256。在文件格式 4 中遇到多个零时间戳的普通铜区时，`prepare_kicad_zone_copy({sourcePath,outputPath,sourceSha256})` 可在新路径写入副本，原始编号之外的所有字节保持原样。其他格式、非零时间戳冲突或可能涉及禁布区的输入会报告适用范围。两项操作在 EDA 关闭时也可用。
+
+在 TinyFPGA-BX 上，生成文件的摘要与实机导入对照中的三字节修订完全相同。初次冷开时可以读回全部三个填充，但原生 `+3V3` 母区只保存了两个输入轮廓中的一个。要判断还能否编辑，在另一个 Board 副本重铺相应层、保存、冷重开，再对照母区、填充、飞线和完整 DRC。[输入与实机对照](../evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/zone-import/README.md)
+
+在独立终端可直接运行 `python companion/kicad_zone_import.py 我的板.kicad_pcb`。写入副本时加 `--output 导入副本.kicad_pcb --source-sha256 <预览的源摘要>`。
+
 ### 在可见窗口建工程和 Board
 
 工作台 1.10.0 配合插件 0.8.0 可执行「在 D 盘的 Projects 目录创建电源测试工程，增加一块 Board 并把新 PCB 打开」。本机 Windows 半离线或全离线客户端需要可写的现有父目录，以及嘉立创扩展的外部交互权限。新工程包含一块空白 Board、PCB、原理图和 P1 页。工程名是单个合法目录名，同名工程由宿主拒绝覆盖。
