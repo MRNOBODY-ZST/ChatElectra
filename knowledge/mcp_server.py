@@ -37,8 +37,11 @@ TOOLS = {
         "scope": string("引用中的 project:<名称>"), "document": string("文档 ID"),
         "sha256": string("原 PDF 文件 SHA-256"), "page": {"type":"integer","minimum":1},
         "offset": {"type":"integer","minimum":0}}, ["scope","document","sha256","page"])),
-    "kb_scopes": ("查找设备、夹具和宿主的资料范围。可传单个板名、料号或主题筛选范围和内置卡标题、关键词。", object_schema({
-        "match": {**string("目录筛选词，例如 TinyFPGA 或 KEY1"), "minLength":1, "maxLength":128}})),
+    "kb_scopes": ("用板名、料号或主题筛选目录。matchingCards 提供内置卡 ID、标题和范围。"
+                  "若标题符合问题，直接把该 id 传给 kb_show 读取原始证据；需要搜索时使用返回的 scope。", object_schema({
+        "match": {**string("目录筛选词，例如 TinyFPGA 或 KEY1"), "minLength":1, "maxLength":128},
+        "offset": {"type":"integer", "minimum":0, "description":"按同一 match 使用上一页的 nextOffset"},
+        "limit": {"type":"integer", "minimum":1, "maximum":20, "description":"内置卡片每页数量，默认 8"}})),
     "kb_check_impedance": ("比较用户给出的 ESP32-S3 原生 USB 阻抗预测与厂商范围，缺少输入时返回 unknown。",
                            object_schema({"observation":object_schema(OBSERVATION_FIELDS)}, ["observation"])),
     "kb_check_ddr4_skew": ("按 TI SPRACU1A DRS37 复核已确认 DDR4 字节的八条偏斜。rule.inclusiveMaxAbsPs 为原厂允许上限，reportedPeak 为本报告的实录峰值。缺少引脚、板版或配对参考时返回 unknown。",

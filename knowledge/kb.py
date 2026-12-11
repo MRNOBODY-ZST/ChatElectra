@@ -60,20 +60,33 @@ def read_catalog():
     return json.loads(cards_bytes), json.loads(evidence_bytes), digest
 
 
-def list_scopes(match=None):
+def list_scopes(match=None, offset=0, limit=8):
     scopes = {**SCOPES, **local_library.scopes()}
-    if match is not None:
-        if not isinstance(match, str) or not match.strip() or len(match) > 128:
-            raise ValueError("match 需要 1 至 128 字符的板名、料号或主题。")
-        def normalized(text):
-            return unicodedata.normalize("NFKC", text).casefold().translate({0x2010: "-", 0x2011: "-"})
-        term = normalized(match.strip())
-        wanted = {key for key, title in scopes.items() if term in normalized(key) or term in normalized(title)}
-        for card in json.loads((DATA_DIR / "cards.json").read_bytes()):
-            if any(term in normalized(label) for label in (card["id"], card["title"], *card["keywords"])):
-                wanted.add(card["scope"])
-        scopes = {key: title for key, title in scopes.items() if key in wanted}
-    return {"defaultScope": "lceda-pro", "scopes": scopes}
+    if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 20:
+        raise ValueError("offset 需要非负整数，limit 需要 1 至 20 的整数。")
+    if match is None:
+        if offset or limit != 8:
+            raise ValueError("卡片分页需要 match。")
+        return {"defaultScope": "lceda-pro", "scopes": scopes}
+    if not isinstance(match, str) or not match.strip() or len(match) > 128:
+        raise ValueError("match 需要 1 至 128 字符的板名、料号或主题。")
+
+    def normalized(text):
+        return unicodedata.normalize("NFKC", text).casefold().translate({0x2010: "-", 0x2011: "-"})
+
+    term = normalized(match.strip())
+    wanted = {key for key, title in scopes.items() if term in normalized(key) or term in normalized(title)}
+    matches = []
+    for card in json.loads((DATA_DIR / "cards.json").read_bytes()):
+        named = term in normalized(card["id"]) or term in normalized(card["title"])
+        if named or any(term in normalized(keyword) for keyword in card["keywords"]):
+            wanted.add(card["scope"])
+            matches.append((not named, card["scope"], card["id"], card))
+    cards = [{key: card[key] for key in ("id", "title", "scope")} for *_, card in sorted(matches)]
+    end = offset + limit
+    return {"defaultScope": "lceda-pro", "scopes": {key: title for key, title in scopes.items() if key in wanted},
+            "matchingCards": cards[offset:end], "totalMatchingCards": len(cards), "hasMore": end < len(cards),
+            "nextOffset": end if end < len(cards) else None}
 
 
 def vector_terms(tokens):
@@ -314,14 +327,17 @@ def main():
     lookup.add_argument("--limit", type=int, default=5)
     lookup.add_argument("--mode", choices=("lexical","vector","hybrid"), default="hybrid")
     actions.add_parser("show").add_argument("id")
-    actions.add_parser("scopes").add_argument("--match", help="按板名、料号、标题或关键词筛选范围目录")
+    directory = actions.add_parser("scopes")
+    directory.add_argument("--match", help="按板名、料号、标题或关键词筛选范围和卡片目录")
+    directory.add_argument("--offset", type=int, default=0, help="从匹配内置卡的第几个索引开始，首项为 0")
+    directory.add_argument("--limit", type=int, default=8, help="每页 1 至 20 张，默认 8")
     actions.add_parser("index")
     check = actions.add_parser("check")
     check.add_argument("rule", choices=["esp32s3.usb-impedance", "ti.ddr4-byte-skew"])
     check.add_argument("--input", required=True, help="观测 JSON 文件路径，或 - 从 stdin 读取")
     args = parser.parse_args()
     if args.action == "scopes":
-        return list_scopes(args.match)
+        return list_scopes(args.match, args.offset, args.limit)
     with closing(sqlite3.connect(cache_path(args.cache_dir), timeout=15)) as db:
         digest = ensure_index(db)
         with db:

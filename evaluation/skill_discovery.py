@@ -58,6 +58,8 @@ def tool_observation(tool, args, output, success, headings):
         event.update(arguments=args, resultHash=fingerprint(result))
         if tool == "kb_scopes":
             event["scopes"] = list(result.get("scopes", {}))
+            if "matchingCards" in result:
+                event.update(matchingCards=result["matchingCards"], hasMore=result["hasMore"], nextOffset=result["nextOffset"])
         else:
             cards = result.get("hits", []) if tool == "kb_search" else [result]
             event["hits"] = [{"id": card["id"], "scope": card["scope"],

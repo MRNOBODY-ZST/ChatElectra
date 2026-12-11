@@ -47,6 +47,8 @@ Windows 默认库位于 `%LOCALAPPDATA%\ChatElectra\libraries\<本仓库路径�
 
 ### 让 Harness 直接查询
 
+知道板名或料号时，可调用 `kb_scopes({"match":"TinyFPGA"})`。从 `matchingCards` 选中符合问题的标题，把它的 `id` 传给 `kb_show`，即可核对原文及适用条件。目录每页默认 8 张内置卡，最多 20 张。`hasMore` 为真时，用同一筛选词和 `nextOffset` 续页；命令行对应 `scopes --match <关键词> --limit <数量> --offset <偏移>`。本机项目资料按 `scopes` 返回的 `project:` 范围检索。
+
 在项目根目录运行 `python knowledge/mcp_server.py` 可启动本地 stdio MCP。服务名建议取 `chatelectra_knowledge`。`kb_scopes({})`、`kb_search({query,scope?,limit?,mode?})` 和 `kb_show({id})` 用于查找资料。`kb_check_impedance({observation})` 对照 ESP32-S3 的阻抗报告，`kb_check_ddr4_skew({observation})` 按 TI DRS37 对照 DDR4 单个 byte 的归一化 PCB 布线报告。每次调用都会检查知识卡版本。MCP 与 CLI 使用同一索引与判定逻辑，工程观测由调用方传入。
 
 DDR4 检查以板 UUID 与固定板版、控制器和 DRAM 引脚映射、八个 DQ、所属 DQS 对、包含相同参考的报告记录为输入。结果保留每行的引脚、报告位置、有符号原值与绝对值。合成例中 DQ13 为 2.001 ps，超过 2 ps 上限，正负 2 ps 均在边界内。运行 `python knowledge/kb.py check ti.ddr4-byte-skew --input knowledge/examples/ddr4-drs37.synthetic.json` 可以重放；此数据不代表实板测量。[输入示例](examples/ddr4-drs37.synthetic.json) · [Codex 和 Claude Code 的操作流程](../.agents/skills/review-ddr4-byte-skew/SKILL.md)

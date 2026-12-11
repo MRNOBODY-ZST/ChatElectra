@@ -26,11 +26,12 @@ class KnowledgeMcp(unittest.TestCase):
         packet("tools/call", {"name":"kb_scopes","arguments":{"unexpected":True}})
         packet("tools/call", {"name":"missing","arguments":{}})
         packet("ping")
+        packet("tools/call", {"name":"kb_scopes","arguments":{"match":"TinyFPGA","limit":1}})
         raw = b"bad json\n" + b"".join((json.dumps(p, ensure_ascii=False) + "\n").encode() for p in requests)
         out = subprocess.run([sys.executable, str(DATA_DIR / "mcp_server.py")], input=raw, capture_output=True,
                              cwd=DATA_DIR.parent, check=True, timeout=15)
         replies = [json.loads(line) for line in out.stdout.splitlines()]
-        self.assertEqual([r["id"] for r in replies], [None,1,3,4,5,6,7,8,9,10,11])
+        self.assertEqual([r["id"] for r in replies], [None,1,3,4,5,6,7,8,9,10,11,12])
         self.assertEqual(replies[0]["error"]["code"], -32700)
         self.assertEqual(replies[1]["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual({tool["name"] for tool in replies[2]["result"]["tools"]},
@@ -45,6 +46,9 @@ class KnowledgeMcp(unittest.TestCase):
         self.assertTrue(replies[8]["result"]["isError"])
         self.assertEqual(replies[9]["error"]["code"], -32602)
         self.assertEqual(replies[10]["result"], {})
+        self.assertEqual(set(payload(3)), {"defaultScope","scopes"})
+        self.assertEqual(payload(11)["matchingCards"][0]["id"], "holdout.tinyfpga-led-gap")
+        self.assertEqual(payload(11)["matchingCards"][0]["scope"], "holdout-v2")
 
 
 if __name__ == "__main__":

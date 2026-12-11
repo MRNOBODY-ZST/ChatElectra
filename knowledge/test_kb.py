@@ -34,13 +34,42 @@ class Retrieval(unittest.TestCase):
 
     def test_catalogue_finds_boards_inside_a_collective_scope(self):
         with patch.object(kb.local_library, "scopes", return_value={"project:bench": "本机工程资料"}):
-            self.assertEqual(set(kb.list_scopes("ＴｉｎｙＦＰＧＡ‑ＢＸ")["scopes"]), {"holdout-v2"})
+            self.assertEqual(kb.list_scopes(), {"defaultScope": "lceda-pro", "scopes": {**kb.SCOPES, "project:bench":"本机工程资料"}})
+            directory = kb.list_scopes("ＴｉｎｙＦＰＧＡ‑ＢＸ")
+            self.assertEqual(set(directory["scopes"]), {"holdout-v2"})
+            for entry in directory["matchingCards"]:
+                self.assertEqual(set(entry), {"id","title","scope"})
+                full = kb.show(self.db, entry["id"])
+                self.assertEqual(entry, {key:full[key] for key in entry})
+            self.assertIn("holdout.tinyfpga-led-gap", [c["id"] for c in directory["matchingCards"]])
             self.assertIn("key-gle",kb.list_scopes("KEY1")["scopes"])
             self.assertIn("project:bench",kb.list_scopes("bench")["scopes"])
-            self.assertEqual(kb.list_scopes("unsupported-part-123")["scopes"],{})
+            self.assertEqual(kb.list_scopes("project:bench")["matchingCards"], [])
+            missing = kb.list_scopes("unsupported-part-123")
+            self.assertEqual((missing["scopes"],missing["matchingCards"],missing["hasMore"],missing["nextOffset"]), ({},[],False,None))
             for term in ("", "  ", 5, "a"*129):
                 with self.assertRaises(ValueError):
                     kb.list_scopes(term)
+
+    def test_card_directory_pagination_is_bounded_and_stable(self):
+        full = kb.list_scopes("holdout",limit=20)
+        self.assertGreater(full["totalMatchingCards"], 2)
+        matched, page = [], kb.list_scopes("holdout",limit=2)
+        while True:
+            self.assertLessEqual(len(page["matchingCards"]), 2)
+            matched.extend(page["matchingCards"])
+            if not page["hasMore"]:
+                break
+            self.assertEqual(page["nextOffset"],len(matched))
+            page = kb.list_scopes("holdout",offset=page["nextOffset"],limit=2)
+            self.assertEqual(full["scopes"],page["scopes"])
+        self.assertIsNone(page["nextOffset"])
+        self.assertEqual(len({c["id"] for c in matched}),full["totalMatchingCards"])
+        self.assertEqual(matched[:20],full["matchingCards"])
+        self.assertEqual(kb.list_scopes("holdout",offset=len(matched)+1)["matchingCards"], [])
+        for offset,limit in [(True,2),(0,False),(-1,1),(0,0),(0,21)]:
+            with self.assertRaises(ValueError):
+                kb.list_scopes("holdout",offset,limit)
 
     def test_source_provenance(self):
         card = kb.show(self.db, "esp32s3.usb-impedance")
