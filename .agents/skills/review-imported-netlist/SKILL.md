@@ -14,6 +14,8 @@ $check = '.agents/skills/review-imported-netlist/scripts/compare_netlists.py'
 python -B $check './source.net' './after-jlceda.json'
 ```
 
+若任务要核对同一个 Board 的原理图和 PCB，先从 `dmt_Board.getAllBoardsInfo()` 读出两个实体 UUID，核实页属于该原理图。分别激活绑定的原理图页与 PCB，将 `sch_Netlist.getNetlist('JLCEDA')` 和 `pcb_Net.getNetlist('JLCEDA')` 返回的原文存为两个输入。按位号核对两端 Unique ID，再用 PCB 原生焊盘列表核对脚号、网名和重复次数。丝印标志等无焊盘虚拟封装可在 PCB 导出中占一项。TinyFPGA-BX 的配对实测提供 44 个共同 UID、231 个物理焊盘、224 个逻辑脚和整份原理图/PCB DRC，可离线运行 `evaluation/probe_tinyfpga_native_pair.py --review` 重算。[工程、命令与配对回执](../../../evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/README.md)
+
 - `source`、`host` 两侧都可读 KiCad S 表达式 `(export (version D) ...)` 或 JLCEDA 2.0.0 的 `components → props.Designator / pinInfoMap` 文档。KiCad 端点取 `nets/net/node`，位号必须唯一。缺失的 KiCad 节点只记录为缺项；源端没有列出的脚无法据此认定为未接。带转义字符的 KiCad 电气标识、其他 KiCad 版本、图形化原理图源文件和多份未选定的导出文档需要另行解析。
 - 可直接使用仓库已有的 `schematic-readback.json`、包含 `endpointRows` 的 KiCad 审计报告，或原生页回执内的 `electrical` 对象。用 `--source-at` 或 `--host-at` 传 JSON Pointer 选择目标对象。保留本次 JSON 中的文件名、SHA-256、Pointer 以及原始工程版次，回溯导出来源。
 - `sameNameAndMembers` 要求网名和全部成员相同。`renamedWithIdenticalMembers` 只按完整端点集合配对，原名与新名均保留；电源名、网类或外部接口允许改名需另有设计依据。拆网、并网及遗漏端点见两侧的 `unmatched*Groups` 和 `endpoints`。同名但成员变化也在逐脚结果中有标记。显式空网名记为未归网；缺失的一行记为缺脚。引脚、位号或 JSON 键重复，及无法完整解析的输入会报 `incomplete`。

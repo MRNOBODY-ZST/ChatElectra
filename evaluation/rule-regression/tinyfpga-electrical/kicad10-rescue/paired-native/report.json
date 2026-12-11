@@ -1,0 +1,1847 @@
+{
+  "host": "JLCEDA Pro 4.1.128.eafc08c8",
+  "revision": "27c97a36958cb65ee7529a5410650d07b9a1a3d2",
+  "schematicSha256": "b053c61527a2f7e554d90b0853a8eb5ca0ba1b6e83a6165b7d25bc61d76a52c0",
+  "pcbSha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+  "initial": {
+    "project": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5",
+    "boards": [
+      {
+        "name": "TinyFPGA-BX",
+        "schematic": "240b9c508235f5e1"
+      }
+    ],
+    "pcbs": [],
+    "schematics": [
+      {
+        "uuid": "240b9c508235f5e1",
+        "name": "TinyFPGA-BX",
+        "project": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5",
+        "pages": [
+          {
+            "uuid": "30968987fbc1647d",
+            "name": "TinyFPGA-BX",
+            "parent": "240b9c508235f5e1"
+          }
+        ]
+      }
+    ]
+  },
+  "existingProjectImport": {
+    "uuid": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5",
+    "name": "TinyFPGA-BX"
+  },
+  "beforeAttach": {
+    "project": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5",
+    "boards": [
+      {
+        "name": "TinyFPGA-BX",
+        "schematic": "240b9c508235f5e1"
+      }
+    ],
+    "pcbs": [
+      {
+        "uuid": "9a1a58e3baa3917f",
+        "name": "TinyFPGA-BX",
+        "project": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5"
+      }
+    ],
+    "schematics": [
+      {
+        "uuid": "240b9c508235f5e1",
+        "name": "TinyFPGA-BX",
+        "project": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5",
+        "pages": [
+          {
+            "uuid": "30968987fbc1647d",
+            "name": "TinyFPGA-BX",
+            "parent": "240b9c508235f5e1"
+          }
+        ]
+      }
+    ]
+  },
+  "attached": {
+    "project": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5",
+    "boards": [
+      {
+        "name": "TinyFPGA-BX_1",
+        "pcb": "9a1a58e3baa3917f",
+        "schematic": "240b9c508235f5e1"
+      }
+    ],
+    "pcbs": [
+      {
+        "uuid": "9a1a58e3baa3917f",
+        "name": "TinyFPGA-BX",
+        "project": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5"
+      }
+    ],
+    "schematics": [
+      {
+        "uuid": "240b9c508235f5e1",
+        "name": "TinyFPGA-BX",
+        "project": "83e4cb6d9b0995d6e6c96c9f9e664c0338218addb1685cee83b3997bf31a56a5",
+        "pages": [
+          {
+            "uuid": "30968987fbc1647d",
+            "name": "TinyFPGA-BX",
+            "parent": "240b9c508235f5e1"
+          }
+        ]
+      }
+    ]
+  },
+  "savedSession": "ce30960a-27eb-42a1-b288-45ef1877361c",
+  "coldSession": "cc5a864e-e74a-4cf1-94d9-9a375b7ab4da",
+  "portableFiles": {
+    "LICENSE.upstream": "c6c72291118aa040922faac5af99f1485bb1d725201082d76eee18c1f8ca4511",
+    "NOTICE.txt": "ab793bea1c1af5b29ae3dda6868c9003d083b2b1d2162a31fb7db9cd05745f1c",
+    "TinyFPGA-BX.eprj3": "f9772f4e94f433f60f2001b99c6724be451254ae61ac4100535b38f4c8da433d",
+    "pcb/TinyFPGA-BX.epcb2": "9076c77b826450f3809e219b7916ef82eb1f1e665ede06fa90eb89d1a0d4e632",
+    "sch/TinyFPGA-BX/TinyFPGA-BX.ecfg": "49eae76cbb4eb1931292a4aff537fa3fc3c3041080294ffa89fb962d8e60fe0c",
+    "sch/TinyFPGA-BX/TinyFPGA-BX.esch2": "08b4c0eba2d7d779bbaaebbe2404349d2aa6c882edf02d69050768e2315f963a"
+  },
+  "portable": {
+    "project": "31512a2345b4cd7ebf651d655a60d08c7cd2c912dd1fc296148da985b70685a1",
+    "boards": [
+      {
+        "name": "TinyFPGA-BX_1",
+        "pcb": "9a1a58e3baa3917f",
+        "schematic": "240b9c508235f5e1"
+      }
+    ],
+    "pcbs": [
+      {
+        "uuid": "9a1a58e3baa3917f",
+        "name": "TinyFPGA-BX",
+        "project": "31512a2345b4cd7ebf651d655a60d08c7cd2c912dd1fc296148da985b70685a1"
+      }
+    ],
+    "schematics": [
+      {
+        "uuid": "240b9c508235f5e1",
+        "name": "TinyFPGA-BX",
+        "project": "31512a2345b4cd7ebf651d655a60d08c7cd2c912dd1fc296148da985b70685a1",
+        "pages": [
+          {
+            "uuid": "30968987fbc1647d",
+            "name": "TinyFPGA-BX",
+            "parent": "240b9c508235f5e1"
+          }
+        ]
+      }
+    ]
+  },
+  "portableSession": "ec7bac94-af32-4a4a-b603-3c2a817b2de1",
+  "analysis": {
+    "schematicVsUpstream": {
+      "status": "observed",
+      "componentRecords": 44,
+      "referenceSetExact": true,
+      "pinRows": 224,
+      "uniquePins": 224,
+      "expectedPins": 224,
+      "commonPins": 224,
+      "exactNetNamesAtPin": 196,
+      "namedNativeGroups": 60,
+      "expectedGroups": 70,
+      "matchingEndpointGroups": 60,
+      "nativeLED": [
+        [
+          "D2",
+          "2"
+        ],
+        [
+          "J5",
+          "3"
+        ],
+        [
+          "U1",
+          "B3"
+        ]
+      ],
+      "expectedLED": [
+        [
+          "D2",
+          "2"
+        ],
+        [
+          "J5",
+          "3"
+        ],
+        [
+          "U1",
+          "B3"
+        ]
+      ]
+    },
+    "pcbPhysicalPads": 231,
+    "pcbPhysicalPadNetMultisetEqualsUpstream": true,
+    "pcbLogicalNetsEqualUpstream": true,
+    "uids": [
+      {
+        "ref": "C1",
+        "schKey": "b4693cfd16d534cd",
+        "schUniqueId": "b4693cfd16d534cd",
+        "pcbUniqueId": "b4693cfd16d534cd"
+      },
+      {
+        "ref": "C10",
+        "schKey": "3e75135af30e0f04",
+        "schUniqueId": "3e75135af30e0f04",
+        "pcbUniqueId": "3e75135af30e0f04"
+      },
+      {
+        "ref": "C11",
+        "schKey": "20764de07767b3a1",
+        "schUniqueId": "20764de07767b3a1",
+        "pcbUniqueId": "20764de07767b3a1"
+      },
+      {
+        "ref": "C12",
+        "schKey": "26a39bcafcc8ce7c",
+        "schUniqueId": "26a39bcafcc8ce7c",
+        "pcbUniqueId": "26a39bcafcc8ce7c"
+      },
+      {
+        "ref": "C13",
+        "schKey": "e7ba3aba9f9889c8",
+        "schUniqueId": "e7ba3aba9f9889c8",
+        "pcbUniqueId": "e7ba3aba9f9889c8"
+      },
+      {
+        "ref": "C14",
+        "schKey": "00361082df9d4549",
+        "schUniqueId": "00361082df9d4549",
+        "pcbUniqueId": "00361082df9d4549"
+      },
+      {
+        "ref": "C15",
+        "schKey": "86bb77bda672094d",
+        "schUniqueId": "86bb77bda672094d",
+        "pcbUniqueId": "86bb77bda672094d"
+      },
+      {
+        "ref": "C16",
+        "schKey": "c8e923f96b539988",
+        "schUniqueId": "c8e923f96b539988",
+        "pcbUniqueId": "c8e923f96b539988"
+      },
+      {
+        "ref": "C17",
+        "schKey": "48700c84863a802e",
+        "schUniqueId": "48700c84863a802e",
+        "pcbUniqueId": "48700c84863a802e"
+      },
+      {
+        "ref": "C2",
+        "schKey": "a2c5d49bc5dde298",
+        "schUniqueId": "a2c5d49bc5dde298",
+        "pcbUniqueId": "a2c5d49bc5dde298"
+      },
+      {
+        "ref": "C3",
+        "schKey": "cc82bf2c2e22e605",
+        "schUniqueId": "cc82bf2c2e22e605",
+        "pcbUniqueId": "cc82bf2c2e22e605"
+      },
+      {
+        "ref": "C4",
+        "schKey": "3a68d3ddabf48558",
+        "schUniqueId": "3a68d3ddabf48558",
+        "pcbUniqueId": "3a68d3ddabf48558"
+      },
+      {
+        "ref": "C5",
+        "schKey": "ddba3c46cf8b8e66",
+        "schUniqueId": "ddba3c46cf8b8e66",
+        "pcbUniqueId": "ddba3c46cf8b8e66"
+      },
+      {
+        "ref": "C6",
+        "schKey": "ab4a8fe24fad9fe4",
+        "schUniqueId": "ab4a8fe24fad9fe4",
+        "pcbUniqueId": "ab4a8fe24fad9fe4"
+      },
+      {
+        "ref": "C7",
+        "schKey": "48d2dd422533522c",
+        "schUniqueId": "48d2dd422533522c",
+        "pcbUniqueId": "48d2dd422533522c"
+      },
+      {
+        "ref": "C8",
+        "schKey": "80f3708378e3d903",
+        "schUniqueId": "80f3708378e3d903",
+        "pcbUniqueId": "80f3708378e3d903"
+      },
+      {
+        "ref": "C9",
+        "schKey": "7ddfd2f632a8b17d",
+        "schUniqueId": "7ddfd2f632a8b17d",
+        "pcbUniqueId": "7ddfd2f632a8b17d"
+      },
+      {
+        "ref": "D1",
+        "schKey": "6eb2f7ba7a12821c",
+        "schUniqueId": "6eb2f7ba7a12821c",
+        "pcbUniqueId": "6eb2f7ba7a12821c"
+      },
+      {
+        "ref": "D2",
+        "schKey": "cca08e5caf06c018",
+        "schUniqueId": "cca08e5caf06c018",
+        "pcbUniqueId": "cca08e5caf06c018"
+      },
+      {
+        "ref": "J1",
+        "schKey": "51bfc0e5166a1c40",
+        "schUniqueId": "51bfc0e5166a1c40",
+        "pcbUniqueId": "51bfc0e5166a1c40"
+      },
+      {
+        "ref": "J2",
+        "schKey": "1fb9863844ab5169",
+        "schUniqueId": "1fb9863844ab5169",
+        "pcbUniqueId": "1fb9863844ab5169"
+      },
+      {
+        "ref": "J3",
+        "schKey": "bd3ee0abdb58119f",
+        "schUniqueId": "bd3ee0abdb58119f",
+        "pcbUniqueId": "bd3ee0abdb58119f"
+      },
+      {
+        "ref": "J4",
+        "schKey": "7aadee231938cadd",
+        "schUniqueId": "7aadee231938cadd",
+        "pcbUniqueId": "7aadee231938cadd"
+      },
+      {
+        "ref": "J5",
+        "schKey": "188f82074eb8ca32",
+        "schUniqueId": "188f82074eb8ca32",
+        "pcbUniqueId": "188f82074eb8ca32"
+      },
+      {
+        "ref": "L1",
+        "schKey": "d450ceac7adb81c3",
+        "schUniqueId": "d450ceac7adb81c3",
+        "pcbUniqueId": "d450ceac7adb81c3"
+      },
+      {
+        "ref": "R1",
+        "schKey": "353b166cc2dee846",
+        "schUniqueId": "353b166cc2dee846",
+        "pcbUniqueId": "353b166cc2dee846"
+      },
+      {
+        "ref": "R10",
+        "schKey": "41bc0941336b1513",
+        "schUniqueId": "41bc0941336b1513",
+        "pcbUniqueId": "41bc0941336b1513"
+      },
+      {
+        "ref": "R2",
+        "schKey": "6f63fc6711cfa315",
+        "schUniqueId": "6f63fc6711cfa315",
+        "pcbUniqueId": "6f63fc6711cfa315"
+      },
+      {
+        "ref": "R3",
+        "schKey": "fe89d0632cfce75f",
+        "schUniqueId": "fe89d0632cfce75f",
+        "pcbUniqueId": "fe89d0632cfce75f"
+      },
+      {
+        "ref": "R4",
+        "schKey": "fdc86a4b576d9e98",
+        "schUniqueId": "fdc86a4b576d9e98",
+        "pcbUniqueId": "fdc86a4b576d9e98"
+      },
+      {
+        "ref": "R5",
+        "schKey": "9cdd622c9eeecfe7",
+        "schUniqueId": "9cdd622c9eeecfe7",
+        "pcbUniqueId": "9cdd622c9eeecfe7"
+      },
+      {
+        "ref": "R6",
+        "schKey": "e06ccd13940482ac",
+        "schUniqueId": "e06ccd13940482ac",
+        "pcbUniqueId": "e06ccd13940482ac"
+      },
+      {
+        "ref": "R7",
+        "schKey": "ba2c6d155e7fd301",
+        "schUniqueId": "ba2c6d155e7fd301",
+        "pcbUniqueId": "ba2c6d155e7fd301"
+      },
+      {
+        "ref": "R8",
+        "schKey": "86d447fa2a9c8586",
+        "schUniqueId": "86d447fa2a9c8586",
+        "pcbUniqueId": "86d447fa2a9c8586"
+      },
+      {
+        "ref": "R9",
+        "schKey": "1e1ffada38203b9e",
+        "schUniqueId": "1e1ffada38203b9e",
+        "pcbUniqueId": "1e1ffada38203b9e"
+      },
+      {
+        "ref": "SW1",
+        "schKey": "c39dab7994ba8bcb",
+        "schUniqueId": "c39dab7994ba8bcb",
+        "pcbUniqueId": "c39dab7994ba8bcb"
+      },
+      {
+        "ref": "TP1",
+        "schKey": "4726d92b84fba278",
+        "schUniqueId": "4726d92b84fba278",
+        "pcbUniqueId": "4726d92b84fba278"
+      },
+      {
+        "ref": "TP2",
+        "schKey": "21ffbae72f4f4154",
+        "schUniqueId": "21ffbae72f4f4154",
+        "pcbUniqueId": "21ffbae72f4f4154"
+      },
+      {
+        "ref": "TP3",
+        "schKey": "8df4c48c9acaaf69",
+        "schUniqueId": "8df4c48c9acaaf69",
+        "pcbUniqueId": "8df4c48c9acaaf69"
+      },
+      {
+        "ref": "U1",
+        "schKey": "1bdc0ab44f99f92d",
+        "schUniqueId": "1bdc0ab44f99f92d",
+        "pcbUniqueId": "1bdc0ab44f99f92d"
+      },
+      {
+        "ref": "U2",
+        "schKey": "48f0ae2437312dae",
+        "schUniqueId": "48f0ae2437312dae",
+        "pcbUniqueId": "48f0ae2437312dae"
+      },
+      {
+        "ref": "U3",
+        "schKey": "66797bcd97f4f6c2",
+        "schUniqueId": "66797bcd97f4f6c2",
+        "pcbUniqueId": "66797bcd97f4f6c2"
+      },
+      {
+        "ref": "U4",
+        "schKey": "bac468049775df37",
+        "schUniqueId": "bac468049775df37",
+        "pcbUniqueId": "bac468049775df37"
+      },
+      {
+        "ref": "U5",
+        "schKey": "adf583383e4d69d4",
+        "schUniqueId": "adf583383e4d69d4",
+        "pcbUniqueId": "adf583383e4d69d4"
+      }
+    ],
+    "pcbOnly": [
+      {
+        "ref": "REF***",
+        "uid": "ccaac7af1499a691",
+        "pins": []
+      }
+    ],
+    "groups": [
+      {
+        "pcbNet": "+1V2",
+        "schNetWithSameMembers": "+1V2",
+        "members": [
+          [
+            "C11",
+            "1"
+          ],
+          [
+            "C12",
+            "1"
+          ],
+          [
+            "C13",
+            "1"
+          ],
+          [
+            "C3",
+            "1"
+          ],
+          [
+            "R4",
+            "2"
+          ],
+          [
+            "TP3",
+            "1"
+          ],
+          [
+            "U1",
+            "D4"
+          ],
+          [
+            "U1",
+            "E3"
+          ],
+          [
+            "U1",
+            "E9"
+          ],
+          [
+            "U1",
+            "F1"
+          ],
+          [
+            "U1",
+            "F2"
+          ],
+          [
+            "U4",
+            "5"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "+3V3",
+        "schNetWithSameMembers": "+3V3",
+        "members": [
+          [
+            "C10",
+            "1"
+          ],
+          [
+            "C14",
+            "1"
+          ],
+          [
+            "C15",
+            "1"
+          ],
+          [
+            "C16",
+            "1"
+          ],
+          [
+            "C2",
+            "1"
+          ],
+          [
+            "C4",
+            "1"
+          ],
+          [
+            "C5",
+            "1"
+          ],
+          [
+            "C8",
+            "1"
+          ],
+          [
+            "C9",
+            "1"
+          ],
+          [
+            "D1",
+            "2"
+          ],
+          [
+            "J2",
+            "3"
+          ],
+          [
+            "J4",
+            "3"
+          ],
+          [
+            "R10",
+            "1"
+          ],
+          [
+            "R5",
+            "1"
+          ],
+          [
+            "R6",
+            "1"
+          ],
+          [
+            "R7",
+            "1"
+          ],
+          [
+            "U1",
+            "A5"
+          ],
+          [
+            "U1",
+            "B5"
+          ],
+          [
+            "U1",
+            "B9"
+          ],
+          [
+            "U1",
+            "C6"
+          ],
+          [
+            "U1",
+            "C8"
+          ],
+          [
+            "U1",
+            "H3"
+          ],
+          [
+            "U1",
+            "H8"
+          ],
+          [
+            "U1",
+            "J5"
+          ],
+          [
+            "U2",
+            "4"
+          ],
+          [
+            "U2",
+            "5"
+          ],
+          [
+            "U3",
+            "1"
+          ],
+          [
+            "U3",
+            "4"
+          ],
+          [
+            "U4",
+            "1"
+          ],
+          [
+            "U4",
+            "3"
+          ],
+          [
+            "U5",
+            "8"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "+5V",
+        "schNetWithSameMembers": "+5V",
+        "members": [
+          [
+            "C1",
+            "1"
+          ],
+          [
+            "C17",
+            "1"
+          ],
+          [
+            "J2",
+            "1"
+          ],
+          [
+            "L1",
+            "1"
+          ],
+          [
+            "U2",
+            "1"
+          ],
+          [
+            "U2",
+            "3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "109",
+        "schNetWithSameMembers": "109",
+        "members": [
+          [
+            "J4",
+            "9"
+          ],
+          [
+            "R10",
+            "2"
+          ],
+          [
+            "U1",
+            "J8"
+          ],
+          [
+            "U5",
+            "7"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "10A",
+        "schNetWithSameMembers": "10A",
+        "members": [
+          [
+            "J1",
+            "8"
+          ],
+          [
+            "U1",
+            "D1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "10B",
+        "schNetWithSameMembers": "10B",
+        "members": [
+          [
+            "J1",
+            "10"
+          ],
+          [
+            "U1",
+            "E1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "110",
+        "schNetWithSameMembers": "110",
+        "members": [
+          [
+            "J4",
+            "5"
+          ],
+          [
+            "U1",
+            "J9"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "111",
+        "schNetWithSameMembers": "111",
+        "members": [
+          [
+            "J2",
+            "14"
+          ],
+          [
+            "U1",
+            "H9"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "112",
+        "schNetWithSameMembers": "112",
+        "members": [
+          [
+            "J4",
+            "7"
+          ],
+          [
+            "U1",
+            "G9"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "115",
+        "schNetWithSameMembers": "115",
+        "members": [
+          [
+            "U1",
+            "D6"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "116",
+        "schNetWithSameMembers": "116",
+        "members": [
+          [
+            "J2",
+            "10"
+          ],
+          [
+            "U1",
+            "A9"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "119",
+        "schNetWithSameMembers": "119",
+        "members": [
+          [
+            "J2",
+            "13"
+          ],
+          [
+            "U1",
+            "D9"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "13A",
+        "schNetWithSameMembers": "13A",
+        "members": [
+          [
+            "J1",
+            "9"
+          ],
+          [
+            "U1",
+            "E2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "140",
+        "schNetWithSameMembers": "140",
+        "members": [
+          [
+            "J4",
+            "1"
+          ],
+          [
+            "U1",
+            "E8"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "141",
+        "schNetWithSameMembers": "141",
+        "members": [
+          [
+            "J2",
+            "12"
+          ],
+          [
+            "U1",
+            "D8"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "148",
+        "schNetWithSameMembers": "148",
+        "members": [
+          [
+            "J2",
+            "11"
+          ],
+          [
+            "U1",
+            "C9"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "170",
+        "schNetWithSameMembers": "170",
+        "members": [
+          [
+            "J2",
+            "9"
+          ],
+          [
+            "U1",
+            "B8"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "174",
+        "schNetWithSameMembers": "174",
+        "members": [
+          [
+            "J2",
+            "8"
+          ],
+          [
+            "U1",
+            "A8"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "177",
+        "schNetWithSameMembers": "177",
+        "members": [
+          [
+            "J2",
+            "6"
+          ],
+          [
+            "U1",
+            "A7"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "180",
+        "schNetWithSameMembers": "180",
+        "members": [
+          [
+            "J2",
+            "7"
+          ],
+          [
+            "U1",
+            "B7"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "183",
+        "schNetWithSameMembers": "183",
+        "members": [
+          [
+            "J2",
+            "5"
+          ],
+          [
+            "U1",
+            "B6"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "185",
+        "schNetWithSameMembers": "185",
+        "members": [
+          [
+            "J2",
+            "4"
+          ],
+          [
+            "U1",
+            "A6"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "212",
+        "schNetWithSameMembers": "212",
+        "members": [
+          [
+            "U1",
+            "D5"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "221",
+        "schNetWithSameMembers": "221",
+        "members": [
+          [
+            "J1",
+            "2"
+          ],
+          [
+            "U1",
+            "A2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "224",
+        "schNetWithSameMembers": "224",
+        "members": [
+          [
+            "J1",
+            "3"
+          ],
+          [
+            "U1",
+            "A1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "24A",
+        "schNetWithSameMembers": "24A",
+        "members": [
+          [
+            "U1",
+            "G3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "24B",
+        "schNetWithSameMembers": "24B",
+        "members": [
+          [
+            "J4",
+            "2"
+          ],
+          [
+            "U1",
+            "G1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "26A",
+        "schNetWithSameMembers": "26A",
+        "members": [
+          [
+            "J1",
+            "11"
+          ],
+          [
+            "U1",
+            "G2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "26B",
+        "schNetWithSameMembers": "26B",
+        "members": [
+          [
+            "J1",
+            "14"
+          ],
+          [
+            "U1",
+            "H2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "2A",
+        "schNetWithSameMembers": "2A",
+        "members": [
+          [
+            "J1",
+            "5"
+          ],
+          [
+            "U1",
+            "C2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "3A",
+        "schNetWithSameMembers": "3A",
+        "members": [
+          [
+            "J1",
+            "4"
+          ],
+          [
+            "U1",
+            "B1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "3B",
+        "schNetWithSameMembers": "3B",
+        "members": [
+          [
+            "J1",
+            "6"
+          ],
+          [
+            "U1",
+            "C1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "54",
+        "schNetWithSameMembers": "54",
+        "members": [
+          [
+            "J1",
+            "12"
+          ],
+          [
+            "U1",
+            "H1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "55",
+        "schNetWithSameMembers": "55",
+        "members": [
+          [
+            "J1",
+            "13"
+          ],
+          [
+            "U1",
+            "J1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "56",
+        "schNetWithSameMembers": "56",
+        "members": [
+          [
+            "J5",
+            "2"
+          ],
+          [
+            "U1",
+            "J2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "57",
+        "schNetWithSameMembers": "57",
+        "members": [
+          [
+            "J4",
+            "6"
+          ],
+          [
+            "U1",
+            "J3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "70",
+        "schNetWithSameMembers": "70",
+        "members": [
+          [
+            "J4",
+            "8"
+          ],
+          [
+            "U1",
+            "J4"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "7A",
+        "schNetWithSameMembers": "7A",
+        "members": [
+          [
+            "J1",
+            "7"
+          ],
+          [
+            "U1",
+            "D2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "81_GBIN5",
+        "schNetWithSameMembers": "81_GBIN5",
+        "members": [
+          [
+            "U1",
+            "G4"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "82",
+        "schNetWithSameMembers": "82",
+        "members": [
+          [
+            "J4",
+            "10"
+          ],
+          [
+            "R7",
+            "2"
+          ],
+          [
+            "TP1",
+            "1"
+          ],
+          [
+            "U1",
+            "H4"
+          ],
+          [
+            "U5",
+            "3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "CDONE",
+        "schNetWithSameMembers": "CDONE",
+        "members": [
+          [
+            "U1",
+            "E6"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "CLK",
+        "schNetWithSameMembers": "CLK",
+        "members": [
+          [
+            "J5",
+            "1"
+          ],
+          [
+            "U1",
+            "B2"
+          ],
+          [
+            "U3",
+            "3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "CRESET_B",
+        "schNetWithSameMembers": "CRESET_B",
+        "members": [
+          [
+            "R6",
+            "2"
+          ],
+          [
+            "SW1",
+            "2"
+          ],
+          [
+            "TP2",
+            "1"
+          ],
+          [
+            "U1",
+            "H6"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "GND",
+        "schNetWithSameMembers": "GND",
+        "members": [
+          [
+            "C1",
+            "2"
+          ],
+          [
+            "C10",
+            "2"
+          ],
+          [
+            "C11",
+            "2"
+          ],
+          [
+            "C12",
+            "2"
+          ],
+          [
+            "C13",
+            "2"
+          ],
+          [
+            "C14",
+            "2"
+          ],
+          [
+            "C15",
+            "2"
+          ],
+          [
+            "C16",
+            "2"
+          ],
+          [
+            "C17",
+            "2"
+          ],
+          [
+            "C2",
+            "2"
+          ],
+          [
+            "C3",
+            "2"
+          ],
+          [
+            "C4",
+            "2"
+          ],
+          [
+            "C5",
+            "2"
+          ],
+          [
+            "C8",
+            "2"
+          ],
+          [
+            "C9",
+            "2"
+          ],
+          [
+            "J1",
+            "1"
+          ],
+          [
+            "J2",
+            "2"
+          ],
+          [
+            "J3",
+            "5"
+          ],
+          [
+            "J3",
+            "6"
+          ],
+          [
+            "J4",
+            "15"
+          ],
+          [
+            "J4",
+            "16"
+          ],
+          [
+            "J4",
+            "4"
+          ],
+          [
+            "R8",
+            "2"
+          ],
+          [
+            "R9",
+            "2"
+          ],
+          [
+            "SW1",
+            "1"
+          ],
+          [
+            "U1",
+            "E4"
+          ],
+          [
+            "U1",
+            "E5"
+          ],
+          [
+            "U1",
+            "F4"
+          ],
+          [
+            "U1",
+            "F5"
+          ],
+          [
+            "U1",
+            "F6"
+          ],
+          [
+            "U1",
+            "F9"
+          ],
+          [
+            "U2",
+            "2"
+          ],
+          [
+            "U3",
+            "2"
+          ],
+          [
+            "U4",
+            "2"
+          ],
+          [
+            "U5",
+            "4"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "LED",
+        "schNetWithSameMembers": "LED",
+        "members": [
+          [
+            "D2",
+            "2"
+          ],
+          [
+            "J5",
+            "3"
+          ],
+          [
+            "U1",
+            "B3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(C6-Pad1)",
+        "schNetWithSameMembers": "$1N23",
+        "members": [
+          [
+            "C6",
+            "1"
+          ],
+          [
+            "C7",
+            "1"
+          ],
+          [
+            "U1",
+            "J6"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(C6-Pad2)",
+        "schNetWithSameMembers": "$1N122",
+        "members": [
+          [
+            "C6",
+            "2"
+          ],
+          [
+            "C7",
+            "2"
+          ],
+          [
+            "R4",
+            "1"
+          ],
+          [
+            "U1",
+            "J7"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(D1-Pad1)",
+        "schNetWithSameMembers": "$1N17",
+        "members": [
+          [
+            "D1",
+            "1"
+          ],
+          [
+            "R8",
+            "1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(D2-Pad1)",
+        "schNetWithSameMembers": "$1N60",
+        "members": [
+          [
+            "D2",
+            "1"
+          ],
+          [
+            "R9",
+            "1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(J3-Pad1)",
+        "schNetWithSameMembers": "$1N85",
+        "members": [
+          [
+            "J3",
+            "1"
+          ],
+          [
+            "L1",
+            "2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(J3-Pad2)",
+        "schNetWithSameMembers": "$1N90",
+        "members": [
+          [
+            "J3",
+            "2"
+          ],
+          [
+            "R3",
+            "2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(J3-Pad3)",
+        "schNetWithSameMembers": "$1N10",
+        "members": [
+          [
+            "J3",
+            "3"
+          ],
+          [
+            "R1",
+            "1"
+          ],
+          [
+            "R2",
+            "2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(J3-Pad4)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "J3",
+            "4"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U1-PadC3)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U1",
+            "C3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U1-PadC4)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U1",
+            "C4"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U1-PadC5)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U1",
+            "C5"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U1-PadD3)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U1",
+            "D3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U1-PadD7)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U1",
+            "D7"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U1-PadE7)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U1",
+            "E7"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U1-PadF3)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U1",
+            "F3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U1-PadG5)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U1",
+            "G5"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "Net-(U4-Pad4)",
+        "schNetWithSameMembers": null,
+        "members": [
+          [
+            "U4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "SCK",
+        "schNetWithSameMembers": "SCK",
+        "members": [
+          [
+            "J4",
+            "11"
+          ],
+          [
+            "U1",
+            "G7"
+          ],
+          [
+            "U1",
+            "G8"
+          ],
+          [
+            "U5",
+            "6"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "SDI",
+        "schNetWithSameMembers": "SDI",
+        "members": [
+          [
+            "J4",
+            "12"
+          ],
+          [
+            "U1",
+            "H7"
+          ],
+          [
+            "U5",
+            "2"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "SDO",
+        "schNetWithSameMembers": "SDO",
+        "members": [
+          [
+            "J4",
+            "13"
+          ],
+          [
+            "U1",
+            "G6"
+          ],
+          [
+            "U1",
+            "H5"
+          ],
+          [
+            "U5",
+            "5"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "SS",
+        "schNetWithSameMembers": "SS",
+        "members": [
+          [
+            "J4",
+            "14"
+          ],
+          [
+            "R5",
+            "2"
+          ],
+          [
+            "U1",
+            "F7"
+          ],
+          [
+            "U1",
+            "F8"
+          ],
+          [
+            "U5",
+            "1"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "USB_N",
+        "schNetWithSameMembers": "USB_N",
+        "members": [
+          [
+            "J5",
+            "6"
+          ],
+          [
+            "R3",
+            "1"
+          ],
+          [
+            "U1",
+            "A4"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "USB_P",
+        "schNetWithSameMembers": "USB_P",
+        "members": [
+          [
+            "J5",
+            "5"
+          ],
+          [
+            "R2",
+            "1"
+          ],
+          [
+            "U1",
+            "B4"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "USB_PU",
+        "schNetWithSameMembers": "USB_PU",
+        "members": [
+          [
+            "J5",
+            "4"
+          ],
+          [
+            "R1",
+            "2"
+          ],
+          [
+            "U1",
+            "A3"
+          ]
+        ]
+      },
+      {
+        "pcbNet": "VPP_FAST",
+        "schNetWithSameMembers": "VPP_FAST",
+        "members": [
+          [
+            "U1",
+            "C7"
+          ]
+        ]
+      }
+    ],
+    "sameNameAndMembers": 53,
+    "renamedWithSameMembers": 7,
+    "blankSchematicEndpoints": [
+      [
+        "J3",
+        "4",
+        "Net-(J3-Pad4)"
+      ],
+      [
+        "U1",
+        "C3",
+        "Net-(U1-PadC3)"
+      ],
+      [
+        "U1",
+        "C4",
+        "Net-(U1-PadC4)"
+      ],
+      [
+        "U1",
+        "C5",
+        "Net-(U1-PadC5)"
+      ],
+      [
+        "U1",
+        "D3",
+        "Net-(U1-PadD3)"
+      ],
+      [
+        "U1",
+        "D7",
+        "Net-(U1-PadD7)"
+      ],
+      [
+        "U1",
+        "E7",
+        "Net-(U1-PadE7)"
+      ],
+      [
+        "U1",
+        "F3",
+        "Net-(U1-PadF3)"
+      ],
+      [
+        "U1",
+        "G5",
+        "Net-(U1-PadG5)"
+      ],
+      [
+        "U4",
+        "4",
+        "Net-(U4-Pad4)"
+      ]
+    ],
+    "schematicFootprintPropertiesPopulated": 0,
+    "pcbDrc": {
+      "Clearance Error": {
+        "Device to TH Pad": 14,
+        "SMD Pad to Via": 1
+      },
+      "Connection Error": {
+        "+3V3": 3
+      },
+      "Netlist Error": {
+        "Netlist Error": 1
+      }
+    },
+    "schematicDrcRecords": {
+      "CHECKFLOATPIN": 1,
+      "MISSFOOTPRINT": 51,
+      "SHOWDANDLING": 6
+    }
+  },
+  "zipSha256": "c2966763dcde59e5761d68ef8eb726c54c06094b9b577a15272d2561b5c159b9"
+}
