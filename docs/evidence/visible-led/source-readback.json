@@ -1,0 +1,688 @@
+{
+  "boardName": "TinyFPGA-BX",
+  "parentBoardName": "TinyFPGA-BX_1",
+  "boardId": "c830bf2ecff6e341",
+  "counts": {
+    "components": 45,
+    "nets": 70,
+    "copperLayers": 4,
+    "tracks": 802,
+    "vias": 77
+  },
+  "ratlines": {
+    "items": [
+      {
+        "primitiveId": "ratie1063ie1067",
+        "net": "LED",
+        "startId": "ie1063",
+        "endId": "ie1067",
+        "start": {
+          "x": 5912.53409448819,
+          "y": -4304.18437007874
+        },
+        "end": {
+          "x": 5912.53409448819,
+          "y": -4194.891771653543
+        },
+        "length": 109.29259842519684,
+        "locked": false
+      }
+    ],
+    "hasMore": false,
+    "total": 1
+  },
+  "geometry": {
+    "items": [
+      {
+        "primitiveId": "ie0ie21",
+        "type": "ComponentPad",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5914.566930000001,
+          "right": 5922.44095,
+          "top": -4441.496065354331,
+          "bottom": -4449.370085354331
+        },
+        "locked": false,
+        "componentId": "ie0",
+        "designator": "U1"
+      },
+      {
+        "primitiveId": "ie1059",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5915.551181102363,
+          "right": 5920.472440944882,
+          "top": -4443.464566929134,
+          "bottom": -4447.40157480315
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1060",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5908.661417322835,
+          "right": 5919.488188976378,
+          "top": -4436.574803149607,
+          "bottom": -4447.40157480315
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1061",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5904.724409448819,
+          "right": 5912.598425196849,
+          "top": -4380.472440944882,
+          "bottom": -4388.346456692913
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1062",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5908.661417322835,
+          "right": 5912.598425196849,
+          "top": -4384.4094488188975,
+          "bottom": -4440.511811023623
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1063",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5904.724409448819,
+          "right": 5914.502598425197,
+          "top": -4302.2158661417325,
+          "bottom": -4311.994055118111
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1064",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5904.724409448819,
+          "right": 5908.661417322834,
+          "top": -4308.057047244095,
+          "bottom": -4384.4094488188975
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1065",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5877.463976377953,
+          "right": 5881.400984251968,
+          "top": -4079.2695275590545,
+          "bottom": -4163.758661417322
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1066",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5813.027559055118,
+          "right": 5865.281062992126,
+          "top": -4063.1496062992123,
+          "bottom": -4067.0866141732286
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1067",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5877.463976377953,
+          "right": 5914.502598425197,
+          "top": -4159.821653543307,
+          "bottom": -4196.860275590551
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1068",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5861.344055118111,
+          "right": 5881.400984251968,
+          "top": -4063.1496062992123,
+          "bottom": -4083.2065354330707
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1069",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5798.2677165354335,
+          "right": 5816.964566929133,
+          "top": -4048.3897637795276,
+          "bottom": -4067.0866141732286
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1070",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5753.2677165354335,
+          "right": 5790.708661417322,
+          "top": -4036.893700787402,
+          "bottom": -4040.8307086614177
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1071",
+        "type": "Line",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5786.771653543308,
+          "right": 5802.204724409448,
+          "top": -4036.893700787402,
+          "bottom": -4052.3267716535433
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie1072",
+        "type": "Via",
+        "layerId": 12,
+        "net": "LED",
+        "bbox": {
+          "left": 5790.3937,
+          "right": 5810.078739999999,
+          "top": -4040.51575,
+          "bottom": -4060.200790000001
+        },
+        "locked": false
+      },
+      {
+        "primitiveId": "ie20ie38",
+        "type": "ComponentPad",
+        "layerId": 2,
+        "net": "LED",
+        "bbox": {
+          "left": 5738.228344291338,
+          "right": 5862.244094291338,
+          "top": -4030.6732277165356,
+          "bottom": -4070.0433077165353
+        },
+        "locked": false,
+        "componentId": "ie20",
+        "designator": "J5"
+      },
+      {
+        "primitiveId": "ie70ie16",
+        "type": "ComponentPad",
+        "layerId": 1,
+        "net": "LED",
+        "bbox": {
+          "left": 5739.488190472441,
+          "right": 5770.98425047244,
+          "top": -4023.1141777165362,
+          "bottom": -4054.6102377165357
+        },
+        "locked": false,
+        "componentId": "ie70",
+        "designator": "D2"
+      }
+    ],
+    "hasMore": false,
+    "total": 17
+  },
+  "drc": {
+    "boardId": "c830bf2ecff6e341",
+    "state": "failed",
+    "checkedAt": 1796969867741,
+    "totalCount": 21,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 2
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 2
+      },
+      {
+        "name": "Netlist Error",
+        "count": 1
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -4379.885821099737
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie14",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err21"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -4450.358267716536
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie15",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err22"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -4550.358267716536
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie16",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err23"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -4650.358267716536
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie17",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err24"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -4750.358267716536
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie18",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err25"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -4850.358267716536
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie19",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err26"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -4950.358267716536
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie20",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err27"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -5050.358267716536
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie21",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err28"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6234.488182440946,
+          "y": -5150.358267716536
+        },
+        "obj1": "ie10",
+        "obj1Type": "Device",
+        "obj2": "ie105ie22",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err29"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 5616.77165547244,
+          "y": -3883.8228327165352
+        },
+        "obj1": "ie20",
+        "obj1Type": "Device",
+        "obj2": "ie5ie9",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err30"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 5683.700785472442,
+          "y": -3950.3582677165355
+        },
+        "obj1": "ie20",
+        "obj1Type": "Device",
+        "obj2": "ie5ie10",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err31"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 5683.700785472442,
+          "y": -4050.3582677165355
+        },
+        "obj1": "ie20",
+        "obj1Type": "Device",
+        "obj2": "ie5ie11",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err32"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 5683.700785472442,
+          "y": -4150.358267716536
+        },
+        "obj1": "ie20",
+        "obj1Type": "Device",
+        "obj2": "ie5ie12",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err33"
+      },
+      {
+        "ruleName": "otherClearance",
+        "errorType": "Other Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 5666.377959291339,
+          "y": -4221.044083802572
+        },
+        "obj1": "ie20",
+        "obj1Type": "Device",
+        "obj2": "ie5ie13",
+        "obj2Type": "TH Pad",
+        "explanation": "otherClearance",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err34"
+      },
+      {
+        "ruleName": "Default",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 6048.65378,
+          "y": -4128.802833858268
+        },
+        "obj1": "ie20ie37",
+        "obj1Type": "SMD Pad",
+        "obj2": "ie733",
+        "obj2Type": "Via",
+        "explanation": "Default",
+        "minDistance": 0.374078771653501,
+        "clearance": 0.3937007874015748,
+        "globalIndex": "err35"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 5965.74803,
+          "y": -4461.1811053543315
+        },
+        "obj1": "ie0ie33",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err37"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 5997.24409,
+          "y": -4461.1811053543315
+        },
+        "obj1": "ie0ie35",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err38"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 5997.24409,
+          "y": -4539.921255354331
+        },
+        "obj1": "ie0ie80",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err39"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 5909.613503937007,
+          "y": -4307.104960629922
+        },
+        "obj1": "ie1063",
+        "obj1Type": "Track",
+        "explanation": "Common",
+        "globalIndex": "err40"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 5895.983287401576,
+          "y": -4178.340964566929
+        },
+        "obj1": "ie1067",
+        "obj1Type": "Track",
+        "explanation": "Common",
+        "globalIndex": "err41"
+      },
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist",
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+        "globalIndex": "err36"
+      }
+    ],
+    "truncated": false,
+    "offset": 0,
+    "availableCount": 21,
+    "unit": "mil"
+  }
+}

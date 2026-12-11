@@ -8,6 +8,8 @@
 
 Codex 和 Claude Code 是 AI 入口。在可信工程内使用项目的官方 LCEDA stdio MCP 配置。工具发现、调用示例和参数见 [工程桥接使用说明](README.md)。
 
+用户想在桌面上观看时，使用工作台 `list_visible_eda_sessions({})` 辨认工程，所有板级操作通过目标窗口中的 ChatElectra 插件执行。需要打开本地工程时，官方 MCP 的 `open` 支持 `headless:false`；复查返回的会话、路径和标题。0.7.0 的 `listProjectBoards` 可以从已加载的工程首页读取目录，`openProjectBoard` 按工程 UUID 和 PCB UUID 激活标签。把保存后的副本留在可见窗口，可用 `locateObject({boardId,id,scaleRatio:32})` 将视口移到改动，再用无 region 的 `captureBoard` 查看当前渲染。此过程由 Harness 调用 API 驱动。[一次实际可见的补线](docs/evidence/visible-led/README.md)
+
 先确认目标 session，调用 `external.chatElectra.bridgeInfo()` 和 `inspectBoard`。后续调用传回读到的 PCB UUID，按需取页。在当前工程内新增布线副本属于工程修改，执行前明确目标网与用户意图。产生一个 requestId 并在重试时复用。原生布线前调用工作台 `capture_native_route_baseline`，绑定源板、目标网络、层和本次布线请求。作业 completed 后在活动副本调用 `review_native_route_copy`，核对实际新增、修改及删除。要保留写集通过的副本，调用 `save_reviewed_native_route_copy` 并核对 saved；该工具会先重新核验，再调用底层 `saveRouteCopy({jobId})`。连通性、DRC 和制造约束按[副本验收 Skill](.agents/skills/review-route-copy/SKILL.md)另查。
 
 选线宽或诊断飞线前，用 `inspectNetRules` 查目标网和网络类的标称规则，核对层、单位与局部例外。用 `inspectRegion` 获取障碍物和焊盘，再用 `diagnoseConnection` 检查给定层上一根飞线的直连候选。查看 `hasMore`、`unmodeled` 和规则来源。要看画布，运行 README 中的 `capture-board.mjs` 并打开输出图片。

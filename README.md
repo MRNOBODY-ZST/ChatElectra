@@ -4,6 +4,8 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 已安装插件并打开 PCB 时，先选定对应的编辑器 session，在 Harness 中说「只读当前板，告诉我板名、PCB UUID、铜层和器件数」。有多块板时，用返回的 UUID 指定后续预览的目标。[首次读板](#从安装到第一次调用) · [接入自己的工程](companion/README.md#在自己的-pcb-工程使用-codex-或-claude-code) · [按任务选择 Skill](#从一个具体任务开始)
 
+**希望看着插件改板时**，可以对 Codex 或 Claude Code 说「列出我的可见 EDA 窗口，在 TinyFPGA-BX 工程的配对副本上补回 LED 断线，完成后把画布留在新线上」。工作台通过官方 MCP 找窗口，已安装的插件在该窗口创建副本、落铜、保存。一次可见实测把 LED 飞线从 1 降至 0，全板 DRC 从 21 降至 19，板上只新增一段顶层铜。开发版 0.7.0 进一步支持从工程首页发现 Board、打开指定 PCB 和定点缩放。[前后画面与工程回读](docs/evidence/visible-led/README.md) · [可见会话发现](companion/README.md)
+
 **#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [0.6.1 插件、校验和与工程回执](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.1) · [赛事立项与提交](docs/contest-entry.md)
 
 | 在嘉立创专业版重开的工程 | 实际结果 |

@@ -1,0 +1,163 @@
+{
+  "host": "4.1.128",
+  "plugin": "0.6.1",
+  "headless": false,
+  "bridgeSource": "installed",
+  "preview": {
+    "status": "planned",
+    "reason": "direct-trace-gap",
+    "gridMil": 10,
+    "expandedStates": 0,
+    "obstacleChecks": 0,
+    "blockerIds": [],
+    "points": [
+      {
+        "x": 5912.53409448819,
+        "y": -4304.18437007874
+      },
+      {
+        "x": 5912.53409448819,
+        "y": -4194.891771653543
+      }
+    ],
+    "lengthMil": 109.29259842519696,
+    "bendCount": 0,
+    "boardId": "c830bf2ecff6e341",
+    "net": "LED",
+    "layer": 1,
+    "bounds": {
+      "left": 5862,
+      "bottom": -4355,
+      "right": 5963,
+      "top": -4144
+    },
+    "usableBounds": {
+      "left": 5862,
+      "right": 5963,
+      "bottom": -4355,
+      "top": -4144
+    },
+    "widthMil": 3.937007874015748,
+    "clearanceMil": 3.93700787401575,
+    "maxStates": 20000,
+    "copyScope": "board-with-schematic",
+    "sourceRevision": "f63667b07ef141533589b8dd86dbaa3fb5bbe5d20c36b6561dbe057c66fe356a",
+    "ruleSources": {
+      "width": {
+        "field": "Track",
+        "reference": "default",
+        "ruleKey": "Default",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Physics",
+          "Track",
+          "Default"
+        ]
+      },
+      "widthRangeMil": [
+        3.93700787401575,
+        100
+      ],
+      "spacing": {
+        "field": "Safe Spacing",
+        "reference": "default",
+        "ruleKey": "Default",
+        "sourceUnit": "mm",
+        "configPath": [
+          "config",
+          "Spacing",
+          "Safe Spacing",
+          "Default"
+        ]
+      },
+      "table": "1",
+      "foreignSpacing": [],
+      "netScan": {
+        "nets": 70,
+        "pages": 2,
+        "checkedForeignNets": 69,
+        "strategy": "identical-direct-assignments",
+        "inspectedRepresentatives": 1
+      }
+    },
+    "courtyardGraphics": [
+      {
+        "id": "ie20ie35",
+        "componentId": "ie20",
+        "designator": "J5",
+        "layer": 75,
+        "layerName": "B.CrtYd"
+      }
+    ],
+    "connectedAnchorContinuations": [
+      "ie1064"
+    ],
+    "endpointIds": [
+      "ie1063",
+      "ie1067"
+    ],
+    "obstacleCount": 0,
+    "connectionMode": "trace-end-gap",
+    "widthSelection": "matching-existing-traces-within-layer-limits",
+    "boardOutline": {
+      "kind": "rectangle",
+      "records": 1,
+      "edgeClearanceMil": 3.93700787401575,
+      "edgeBoxes": 0
+    },
+    "directProbe": {
+      "verdict": "no-conflict-in-checked-primitives",
+      "conflictIds": [],
+      "hasMore": false
+    },
+    "baselineId": "a5334490b368244477c2b1f6aaac42dbe927e9da3d5f66cec3b4adb618dcebe5"
+  },
+  "write": {
+    "sourceBoardId": "c830bf2ecff6e341",
+    "requestId": "visible-tinyfpga-led-20261211-141351",
+    "copyScope": "board-with-schematic",
+    "state": "completed",
+    "geometryVerified": true,
+    "protectedRecordsVerified": true,
+    "saved": true,
+    "verified": false,
+    "sourcePair": {
+      "projectId": "30e0947f66f75cda9d437c58b4c142a109e2a6820722824c83e6003275698164",
+      "boardName": "TinyFPGA-BX_1",
+      "pcbId": "c830bf2ecff6e341",
+      "schematicId": "240b9c508235f5e1",
+      "pageIds": [
+        "30968987fbc1647d"
+      ]
+    },
+    "copyBoardName": "TinyFPGA-BX_2",
+    "copyId": "79fcdcfd7cabd41a",
+    "copyPair": {
+      "projectId": "30e0947f66f75cda9d437c58b4c142a109e2a6820722824c83e6003275698164",
+      "boardName": "TinyFPGA-BX_2",
+      "pcbId": "79fcdcfd7cabd41a",
+      "schematicId": "7207069373ce4f49",
+      "pageIds": [
+        "d0269e1ae78d4fe6"
+      ]
+    },
+    "savedDesignSha256": "513ab002cf393e47d95125618f2dd8f8704f6a7efaa61471534d66a08cc88462",
+    "net": "LED",
+    "layer": 1,
+    "widthMil": 3.937007874015748,
+    "segments": [
+      {
+        "id": "e43b524b38c5344c",
+        "start": {
+          "x": 5912.53409448819,
+          "y": -4304.18437007874
+        },
+        "end": {
+          "x": 5912.53409448819,
+          "y": -4194.891771653543
+        }
+      }
+    ]
+  }
+}
