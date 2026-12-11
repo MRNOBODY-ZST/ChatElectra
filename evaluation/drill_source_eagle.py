@@ -44,7 +44,7 @@ def extract_holes(raw):
             if key in nets:
                 raise ValueError(f"Duplicate contact assignment {key}")
             nets[key] = signal.attrib["name"]
-    rows, unmodeled = [], []
+    rows, unmodeled, land_diameters = [], [], {}
 
     def holes(container, prefix, element=None):
         for index, item in enumerate(container):
@@ -56,6 +56,8 @@ def extract_holes(raw):
             pin = item.attrib["name"] if item.tag == "pad" else None
             net = nets.get((ref, pin)) if pin is not None else None
             uid = f"{prefix}/pad/{pin}" if pin is not None else f"{prefix}/hole/{index}"
+            if pin is not None and item.get("diameter") is not None:
+                land_diameters[uid] = float(item.attrib["diameter"])
             rows.append({"id":uid, "source":item.tag, "ref":ref, "pin":pin, "net":net,
                          "pointMm":placed_point(element, item), "diameterMm":float(item.attrib["drill"]),
                          "plating":"PTH" if item.tag == "pad" else "NPTH"})
@@ -73,9 +75,12 @@ def extract_holes(raw):
             if via.get("extent") != "1-16":
                 unmodeled.append(uid+": unsupported span")
                 continue
+            if via.get("diameter") is not None:
+                land_diameters[uid] = float(via.attrib["diameter"])
             rows.append({"id":uid, "source":"via", "net":net, "pointMm":list(xy(via)),
                          "diameterMm":float(via.attrib["drill"]), "plating":"PTH"})
     if len({r["id"] for r in rows}) != len(rows) or any(not math.isfinite(r["diameterMm"]) or r["diameterMm"] <= 0 for r in rows):
         raise ValueError("Duplicate drill identity or invalid diameter")
     return {"status":"unmodeled" if unmodeled else "observed", "unmodeled":unmodeled, "rows":rows,
+            "explicitLandDiametersMm":land_diameters,
             "counts":dict(sorted(Counter(r["source"] for r in rows).items()))}

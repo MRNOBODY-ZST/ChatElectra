@@ -34,3 +34,5 @@ python knowledge/kb.py show holdout.esp32-poe-drills
 EAGLE 双层 XML 单板可使用同一个命令，把输入换为 `board.brd`，选择 `--origin board`，并确认制造导出使用同向 XY 和零偏移。焊盘孔按封装局部坐标、旋转及镜像放置配准；封装的 `hole` 也要计入。若来料是拼板钻带，先取得与单板对应的导出或已知拼板变换。运行 `python evaluation/qwiic_drill_review.py --detail` 可逐孔追溯 Qwiic 两个单板工程，查表时用 `kb_show({id:"holdout.qwiic-twist-drills"})`。[Qwiic 单板制造与 SDK 回读](../../../evaluation/qwiic-twist-drills/README.md)
 
 工程师要复核样板 A 的整板制造图连通时，在冻结运行目录上执行 `python evaluation/mcu_plot_connectivity.py <运行目录>`。查看 `actualGroups`、`orphanCopperComponents` 和 `probeAliases`，逐组区分已归网端子、未用单脚与飞针表自动网名。该入口需要随档的 A 板引脚规格、源板焊盘快照、移动回执和终板贴装位姿。[两份终板复算与故障注入](../../../tests/cases/mcu-2l/README.md#从终板制造图复算全部网络)
+
+若需要回答 Qwiic 某个镀孔顶底层的焊环，运行 `python evaluation/qwiic_land_review.py --detail`，以主钻带和完整层图查对应孔盘。圆盘最窄环宽为外半径减去刀半径和圆心偏移。遇到局部负极性清铜或邻孔相交时先核实图像覆盖。该结果采用绘图与钻刀标称几何。[Qwiic 四份层图与三个地脚的复算](../../../evaluation/qwiic-twist-drills/annular-rings.md)

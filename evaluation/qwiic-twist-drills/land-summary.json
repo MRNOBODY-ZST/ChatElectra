@@ -1,0 +1,254 @@
+{
+  "archiveSha256": "79fb7458dd9f51ee7245eec5723a08fd228c54b4cf9ab6374191c541b505bb49",
+  "gerbonara": "1.5.0",
+  "stages": {
+    "original": {
+      "Top": {
+        "plotSha256": "9234132d05745668c27f1a445dd4544a0ad6973dcd8e1a9e0d2f0fe4fea0f33d",
+        "clearObjectsChecked": 0,
+        "features": 55,
+        "minimumFlashRingMm": 0.1778,
+        "explicitDiameters": 14,
+        "matchingExplicitDiameters": 14,
+        "groundPads": [
+          {
+            "sourceId": "J3/pad/1",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 9,
+            "drillHit": "Drill_PTH_Through.DRL#40",
+            "plottedCenterMm": [
+              8.89,
+              1.27
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.8796,
+            "drillDiameterMm": 1.016,
+            "minimumFlashRingMm": 0.4318,
+            "explicitSourceDiameterMm": 1.8796,
+            "explicitDiameterMatches": true
+          },
+          {
+            "sourceId": "J7/pad/6",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 48,
+            "drillHit": "Drill_PTH_Through.DRL#39",
+            "plottedCenterMm": [
+              8.255,
+              19.05
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.016,
+            "drillDiameterMm": 0.508,
+            "minimumFlashRingMm": 0.254,
+            "explicitSourceDiameterMm": null,
+            "explicitDiameterMatches": null
+          },
+          {
+            "sourceId": "SW1/pad/C",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 50,
+            "drillHit": "Drill_PTH_Through.DRL#47",
+            "plottedCenterMm": [
+              22.74,
+              12.7
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.8,
+            "drillDiameterMm": 1.1,
+            "minimumFlashRingMm": 0.35,
+            "explicitSourceDiameterMm": 1.8,
+            "explicitDiameterMatches": true
+          }
+        ]
+      },
+      "Bottom": {
+        "plotSha256": "722e64c96d265a72948cf74027913b6f293a6fc908921974fd67cf608776fd9f",
+        "clearObjectsChecked": 1,
+        "features": 55,
+        "minimumFlashRingMm": 0.1778,
+        "explicitDiameters": 14,
+        "matchingExplicitDiameters": 14,
+        "groundPads": [
+          {
+            "sourceId": "J3/pad/1",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 8,
+            "drillHit": "Drill_PTH_Through.DRL#40",
+            "plottedCenterMm": [
+              8.89,
+              1.27
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.8796,
+            "drillDiameterMm": 1.016,
+            "minimumFlashRingMm": 0.4318,
+            "explicitSourceDiameterMm": 1.8796,
+            "explicitDiameterMatches": true
+          },
+          {
+            "sourceId": "J7/pad/6",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 25,
+            "drillHit": "Drill_PTH_Through.DRL#39",
+            "plottedCenterMm": [
+              8.255,
+              19.05
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.016,
+            "drillDiameterMm": 0.508,
+            "minimumFlashRingMm": 0.254,
+            "explicitSourceDiameterMm": null,
+            "explicitDiameterMatches": null
+          },
+          {
+            "sourceId": "SW1/pad/C",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 28,
+            "drillHit": "Drill_PTH_Through.DRL#47",
+            "plottedCenterMm": [
+              22.74,
+              12.7
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.8,
+            "drillDiameterMm": 1.1,
+            "minimumFlashRingMm": 0.35,
+            "explicitSourceDiameterMm": 1.8,
+            "explicitDiameterMatches": true
+          }
+        ]
+      }
+    },
+    "masked": {
+      "Top": {
+        "plotSha256": "72b4e493289be7a60ebed1ccac99a04a3add826a586564325b6a1559bf573663",
+        "clearObjectsChecked": 0,
+        "features": 55,
+        "minimumFlashRingMm": 0.1778,
+        "explicitDiameters": 14,
+        "matchingExplicitDiameters": 14,
+        "groundPads": [
+          {
+            "sourceId": "J3/pad/1",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 9,
+            "drillHit": "Drill_PTH_Through.DRL#40",
+            "plottedCenterMm": [
+              8.89,
+              1.27
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.8796,
+            "drillDiameterMm": 1.016,
+            "minimumFlashRingMm": 0.4318,
+            "explicitSourceDiameterMm": 1.8796,
+            "explicitDiameterMatches": true
+          },
+          {
+            "sourceId": "J7/pad/6",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 48,
+            "drillHit": "Drill_PTH_Through.DRL#39",
+            "plottedCenterMm": [
+              8.255,
+              19.05
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.016,
+            "drillDiameterMm": 0.508,
+            "minimumFlashRingMm": 0.254,
+            "explicitSourceDiameterMm": null,
+            "explicitDiameterMatches": null
+          },
+          {
+            "sourceId": "SW1/pad/C",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 50,
+            "drillHit": "Drill_PTH_Through.DRL#47",
+            "plottedCenterMm": [
+              22.74,
+              12.7
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.8,
+            "drillDiameterMm": 1.1,
+            "minimumFlashRingMm": 0.35,
+            "explicitSourceDiameterMm": 1.8,
+            "explicitDiameterMatches": true
+          }
+        ]
+      },
+      "Bottom": {
+        "plotSha256": "3d6e630ed00c2dbc67f70af87b5ac96aa0bcabe9412cebb9aae8b995e01efa09",
+        "clearObjectsChecked": 1,
+        "features": 55,
+        "minimumFlashRingMm": 0.1778,
+        "explicitDiameters": 14,
+        "matchingExplicitDiameters": 14,
+        "groundPads": [
+          {
+            "sourceId": "J3/pad/1",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 8,
+            "drillHit": "Drill_PTH_Through.DRL#40",
+            "plottedCenterMm": [
+              8.89,
+              1.27
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.8796,
+            "drillDiameterMm": 1.016,
+            "minimumFlashRingMm": 0.4318,
+            "explicitSourceDiameterMm": 1.8796,
+            "explicitDiameterMatches": true
+          },
+          {
+            "sourceId": "J7/pad/6",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 25,
+            "drillHit": "Drill_PTH_Through.DRL#39",
+            "plottedCenterMm": [
+              8.255,
+              19.05
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.016,
+            "drillDiameterMm": 0.508,
+            "minimumFlashRingMm": 0.254,
+            "explicitSourceDiameterMm": null,
+            "explicitDiameterMatches": null
+          },
+          {
+            "sourceId": "SW1/pad/C",
+            "net": "GND",
+            "section": "Pad",
+            "plotObject": 28,
+            "drillHit": "Drill_PTH_Through.DRL#47",
+            "plottedCenterMm": [
+              22.74,
+              12.7
+            ],
+            "centerOffsetMm": 0.0,
+            "landDiameterMm": 1.8,
+            "drillDiameterMm": 1.1,
+            "minimumFlashRingMm": 0.35,
+            "explicitSourceDiameterMm": 1.8,
+            "explicitDiameterMatches": true
+          }
+        ]
+      }
+    }
+  }
+}
