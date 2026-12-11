@@ -41,7 +41,7 @@ async function chooseEco(session,boardId,alternate,source,{provider,persist}) {
   let feedback='';
   const rejected=[];
   for (let i=1;i<=2;i++) {
-        const decision=await askEco(session,boardId,alternate,feedback,persist.provider);
+      const decision=await askEco(session,boardId,alternate,feedback,provider);
     try {
       checkAnswer(decision.answer,boardId,source,alternate);
       return {...decision,rejected};
