@@ -38,7 +38,8 @@ python companion/chatelectra.py doctor
 直接使用发布版时，可下载并解压 `ChatElectra-0.6.1-install.zip`。自行构建时，最后一行是本次源码对应的 `.eext` 路径。在 EDA 的 **高级 → 扩展管理器 → 导入扩展** 选择该文件并启用。旧版可从“设置”进入扩展管理器。打开 **ChatElectra → 桥接状态**，核对版本。辅助程序 `doctor` 返回 `ok: true` 表明 Node、知识索引和官方 MCP 握手通过。要确认 GUI 插件已在自己的窗口内注册，再用下面的命令查找并填入该窗口的真实 session ID。[官方扩展安装说明](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
 
 ```powershell
-lceda-pro session list | Out-String
+$sessions = (lceda-pro session list | Out-String | ConvertFrom-Json).value
+$sessions | Where-Object { $_.status -eq 'alive' -and -not $_.headless } | Select-Object sessionId,title
 $session = Read-Host '请输入与当前 EDA 窗口匹配的 sessionId'
 node extension/scripts/smoke-mcp.mjs --session $session --info-only
 ```
