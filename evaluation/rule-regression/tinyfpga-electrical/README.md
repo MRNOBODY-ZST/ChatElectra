@@ -20,6 +20,17 @@
 
 绑定宿主元件位号时，先匹配每个封装的物理焊盘数量和**包括重复项的完整焊盘编号集合**。这个步骤只使用编号。U1、J3、J4、J5、U3、U5、SW1 的编号集合均唯一，7 个器件共 130 个物理焊盘可独立绑定到位号，并与上游网表逐项相符。其余 101 项也有经摘要验证的网名；多个源封装共享编号组合，其元件位号保留为未知。LED 的 U1.B3 和 J5.3 可由这份指纹明确定位。第三个宿主焊盘的身份为 `ie70 / 2 / ie16`，该记录写有 LED。D2.2 的位号另有早期 SDK 逐网回读证据。完整 231 项的位号对应仍依赖早期宿主多重集检查。
 
+### 用原生 DRC 违规位置区分两列排针
+
+4.1.128 宿主为两列 14 脚排针记录了 `Other Spacing / otherClearance` 的零距离违规。每项同时给出 Device、TH Pad 的物理 ID、底层编号和以 mil 表示的违规位置。用原生 `PAD_NET` 的组件 ID 与物理焊盘 ID 还原具体脚号，再把该位置投到源 PCB 上两个候选位号同脚号的几何轮廓。计算使用未旋转方形、圆形或等宽高椭圆通孔焊盘的**外边界**，保留包络内、包络外及到边界的有符号距离。违规位置可能位于孔中，不能用作实际焊盘中心或铜接触点。[四阶段实测与每个候选的距离](drc-pad-locations-v1.json)
+
+| 原生元件 | 现场几何见证 | 区分的位号 |
+| --- | --- | --- |
+| `ie5` | 1–5 脚的 5 个标记全在 J1 对应焊盘的外边界上，差值小于 0.0001 mil；相对另一候选 J2 的对应脚至少距外包络 533.07 mil。 | J1 |
+| `ie105` | 6–14 脚的 9 个标记全在 J2 对应脚的包络内，第 6 脚距圆周小于 0.0001 mil；相对 J1 的对应脚至少距外包络 550.78 mil。 | J2 |
+
+判定以两个不同脚上的观测为起点，要求至少一个标记触及外边界，且能用已建模几何排除其他候选。所有候选比较都在读取待核实网名之前完成。四个快照在上述 14 个标记上相同。以几何对应支持两列排针的身份后，28 个物理焊盘的原生网名与源 PCB 逐项吻合。至此有 **130 个**焊盘由唯一编号组合绑定，**28 个**由上述空间对应补充，余下 **73 个**仍缺少可区分位号的几何或明文属性。此处保存的是由 DRC 标记得到的排针对应证据，原生 `Designator` 属性原文、整板电气导入和真实导通须分别核对。
+
 ## 复算
 
 以下命令在仓库根目录用 Python 标准库运行。首次加 `--fetch` 将五个指定文件下载到用户缓存，每份都验证 SHA-256。缓存齐备后去掉该参数可断网复算。输出包含完整数据，`--verify` 验证全部记录是否与归档一致。生成另一份报告可用 `--out <新文件>`。
@@ -27,4 +38,5 @@
 ```powershell
 python evaluation/tinyfpga_electrical.py --fetch --verify evaluation/rule-regression/tinyfpga-electrical/upstream-v1.json
 python evaluation/tinyfpga_electrical.py --native-pads --verify evaluation/rule-regression/tinyfpga-electrical/native-pads-v1.json
+python evaluation/tinyfpga_drc_pad_locations.py --verify evaluation/rule-regression/tinyfpga-electrical/drc-pad-locations-v1.json
 ```

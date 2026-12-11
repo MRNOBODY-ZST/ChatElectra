@@ -1,0 +1,571 @@
+{
+  "board": "tinyfpga-bx",
+  "sourceSha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+  "stageBindings": {
+    "original": {
+      "boardId": "52caa9452ee66dee",
+      "project": "7e6788ddc6cef9e342ce6bd3a764e5c87f2e3f76c11aa7e039ddf47c368a37f7",
+      "inventorySha256": "0619e7ca94eb1cec2c7eabe1a859123d87e84c7377b588ffb362119c99b56132",
+      "status": "partial",
+      "counts": {
+        "match": 130,
+        "unverified-designator": 101
+      }
+    },
+    "before": {
+      "boardId": "52caa9452ee66dee",
+      "project": "c7740e697d9d78d2dccc4b0a147818e8bc8221cf3d3b76cbc330a4939830d16b",
+      "inventorySha256": "0619e7ca94eb1cec2c7eabe1a859123d87e84c7377b588ffb362119c99b56132",
+      "status": "partial",
+      "counts": {
+        "match": 130,
+        "unverified-designator": 101
+      }
+    },
+    "source": {
+      "boardId": "52caa9452ee66dee",
+      "project": "c7740e697d9d78d2dccc4b0a147818e8bc8221cf3d3b76cbc330a4939830d16b",
+      "inventorySha256": "0619e7ca94eb1cec2c7eabe1a859123d87e84c7377b588ffb362119c99b56132",
+      "status": "partial",
+      "counts": {
+        "match": 130,
+        "unverified-designator": 101
+      }
+    },
+    "copy": {
+      "boardId": "4c040e822617d59d",
+      "project": "c7740e697d9d78d2dccc4b0a147818e8bc8221cf3d3b76cbc330a4939830d16b",
+      "inventorySha256": "0619e7ca94eb1cec2c7eabe1a859123d87e84c7377b588ffb362119c99b56132",
+      "status": "partial",
+      "counts": {
+        "match": 130,
+        "unverified-designator": 101
+      }
+    }
+  },
+  "allFourMarkerInventoriesEqual": true,
+  "scope": "DRC marker correspondence to outer pad envelopes",
+  "toleranceMil": 0.0001,
+  "witnesses": {
+    "ie105": {
+      "reference": "J2",
+      "candidateSignedDistancesMil": {
+        "J1": [
+          551.5330668035554,
+          550.7873950393715,
+          550.7873950393715,
+          550.7873950393715,
+          550.7873950393715,
+          550.7873950393715,
+          550.7873950393715,
+          550.7873950393715,
+          550.7873950393715
+        ],
+        "J2": [
+          -1.9291340720428707e-06,
+          -17.716528897638334,
+          -17.716528897638334,
+          -17.716528897638334,
+          -17.716528897638334,
+          -17.716528897638334,
+          -17.716528897638334,
+          -17.716528897638334,
+          -17.716528897638334
+        ]
+      },
+      "markers": [
+        {
+          "padId": "ie14",
+          "pin": "6",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -4379.885821099737
+          }
+        },
+        {
+          "padId": "ie15",
+          "pin": "7",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -4450.358267716536
+          }
+        },
+        {
+          "padId": "ie16",
+          "pin": "8",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -4550.358267716536
+          }
+        },
+        {
+          "padId": "ie17",
+          "pin": "9",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -4650.358267716536
+          }
+        },
+        {
+          "padId": "ie18",
+          "pin": "10",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -4750.358267716536
+          }
+        },
+        {
+          "padId": "ie19",
+          "pin": "11",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -4850.358267716536
+          }
+        },
+        {
+          "padId": "ie20",
+          "pin": "12",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -4950.358267716536
+          }
+        },
+        {
+          "padId": "ie21",
+          "pin": "13",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -5050.358267716536
+          }
+        },
+        {
+          "padId": "ie22",
+          "pin": "14",
+          "otherObject": "ie10",
+          "pointMil": {
+            "x": 6234.488182440946,
+            "y": -5150.358267716536
+          }
+        }
+      ]
+    },
+    "ie5": {
+      "reference": "J1",
+      "candidateSignedDistancesMil": {
+        "J1": [
+          -1.9291327291171e-06,
+          -1.9291327291171e-06,
+          -1.9291327291171e-06,
+          -1.929134157307999e-06,
+          -1.929133638611802e-06
+        ],
+        "J2": [
+          533.0708680708659,
+          533.0708680708659,
+          533.0708680708659,
+          551.1291300330915,
+          600.8833125670302
+        ]
+      },
+      "markers": [
+        {
+          "padId": "ie10",
+          "pin": "2",
+          "otherObject": "ie20",
+          "pointMil": {
+            "x": 5683.700785472442,
+            "y": -3950.3582677165355
+          }
+        },
+        {
+          "padId": "ie11",
+          "pin": "3",
+          "otherObject": "ie20",
+          "pointMil": {
+            "x": 5683.700785472442,
+            "y": -4050.3582677165355
+          }
+        },
+        {
+          "padId": "ie12",
+          "pin": "4",
+          "otherObject": "ie20",
+          "pointMil": {
+            "x": 5683.700785472442,
+            "y": -4150.358267716536
+          }
+        },
+        {
+          "padId": "ie13",
+          "pin": "5",
+          "otherObject": "ie20",
+          "pointMil": {
+            "x": 5666.377959291339,
+            "y": -4221.044083802572
+          }
+        },
+        {
+          "padId": "ie9",
+          "pin": "1",
+          "otherObject": "ie20",
+          "pointMil": {
+            "x": 5616.77165547244,
+            "y": -3883.8228327165352
+          }
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "1",
+      "padId": "ie9",
+      "nativeNet": "+5V",
+      "nativeSha256": "7e1b8419e9758891f54d322507c43178b03aab58e128f5084bfa1062b9321492",
+      "sourceNames": [
+        "+5V"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "10",
+      "padId": "ie18",
+      "nativeNet": "116",
+      "nativeSha256": "eed34ebf6885e79699464de2f077a814570163664ec46828c5f5ce00239aa982",
+      "sourceNames": [
+        "116"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "11",
+      "padId": "ie19",
+      "nativeNet": "148",
+      "nativeSha256": "e7100a5edbb1bb11ac25a810a1b591325d6c48fa195ebc61cca7ae5636631f60",
+      "sourceNames": [
+        "148"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "12",
+      "padId": "ie20",
+      "nativeNet": "141",
+      "nativeSha256": "799cc7a973cb8209934a6e62cb2dd6d0798d7b9fb3f41c66eb294fa981f56b2b",
+      "sourceNames": [
+        "141"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "13",
+      "padId": "ie21",
+      "nativeNet": "119",
+      "nativeSha256": "8eb915f5b5cae44dec2ff5f7514c773b0540e5dab105ccae0cafe68a7da15508",
+      "sourceNames": [
+        "119"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "14",
+      "padId": "ie22",
+      "nativeNet": "111",
+      "nativeSha256": "3afeb8af89ac38387a8a0fd3d405d355872cd7f6df1b3c3064b65ebb1efce904",
+      "sourceNames": [
+        "111"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "2",
+      "padId": "ie10",
+      "nativeNet": "GND",
+      "nativeSha256": "d19ad2745395a03d2e3d8d8eb618be1803a935463cee42917c2003b9a1c270ed",
+      "sourceNames": [
+        "GND"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "3",
+      "padId": "ie11",
+      "nativeNet": "+3V3",
+      "nativeSha256": "577ef7788074a203a39bfd3b76cb8bdf2afb45964476f38057b124c518df484f",
+      "sourceNames": [
+        "+3V3"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "4",
+      "padId": "ie12",
+      "nativeNet": "185",
+      "nativeSha256": "569fdc84a913921fee2a51acd93ceba0bd04b35b0484da1c91e43ba5d50b2eb9",
+      "sourceNames": [
+        "185"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "5",
+      "padId": "ie13",
+      "nativeNet": "183",
+      "nativeSha256": "abd2768d98fd2fdb130f30d3312ba156501d3af5d8928523e298d72f9ce0920d",
+      "sourceNames": [
+        "183"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "6",
+      "padId": "ie14",
+      "nativeNet": "177",
+      "nativeSha256": "752d02b172a83732705174ea1e39061dc918e089dd5e5192c057661f345ace97",
+      "sourceNames": [
+        "177"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "7",
+      "padId": "ie15",
+      "nativeNet": "180",
+      "nativeSha256": "3d25066ef8d37b6335fd120dba911dd8b03d33e66281366c43c67a91f496c599",
+      "sourceNames": [
+        "180"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "8",
+      "padId": "ie16",
+      "nativeNet": "174",
+      "nativeSha256": "f18493c4f1a6a96d8de2dd83df25412c6bcb3c0e1107a0f555e3bc9c3d4e8843",
+      "sourceNames": [
+        "174"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie105",
+      "reference": "J2",
+      "pin": "9",
+      "padId": "ie17",
+      "nativeNet": "170",
+      "nativeSha256": "ad9ebe91248db813a6020770f9487c8beb622950c028305790d6c2b6cf0dfc77",
+      "sourceNames": [
+        "170"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "1",
+      "padId": "ie9",
+      "nativeNet": "GND",
+      "nativeSha256": "d19ad2745395a03d2e3d8d8eb618be1803a935463cee42917c2003b9a1c270ed",
+      "sourceNames": [
+        "GND"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "10",
+      "padId": "ie18",
+      "nativeNet": "10B",
+      "nativeSha256": "370cef5d396316f5d4bf3446a99f8535bd5a2bdf8cb98961bf4c470ad7c26daf",
+      "sourceNames": [
+        "10B"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "11",
+      "padId": "ie19",
+      "nativeNet": "26A",
+      "nativeSha256": "cb817c4a1cc895555497795ff092b5fa20b00a61b9c30565f4e05a84eab7d4a1",
+      "sourceNames": [
+        "26A"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "12",
+      "padId": "ie20",
+      "nativeNet": "54",
+      "nativeSha256": "99b7148ef54f4f8407c4319b47eae14f20fbf499dd86f19eb5572dc8a15f1e3e",
+      "sourceNames": [
+        "54"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "13",
+      "padId": "ie21",
+      "nativeNet": "55",
+      "nativeSha256": "fbf19973274106ad3d0bf42a8d54682aaa6e8c3b80eb59b3ec2a281283ba264f",
+      "sourceNames": [
+        "55"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "14",
+      "padId": "ie22",
+      "nativeNet": "26B",
+      "nativeSha256": "2e2326cb94baa4eeb13f39ff826c4e88570cea12383aa5d44a6a9611a5670be8",
+      "sourceNames": [
+        "26B"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "2",
+      "padId": "ie10",
+      "nativeNet": "221",
+      "nativeSha256": "7be1c716181e179cd7c12069d2c395c5d7de7b7feaf5a8d8a9dbbb7b6d0a598c",
+      "sourceNames": [
+        "221"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "3",
+      "padId": "ie11",
+      "nativeNet": "224",
+      "nativeSha256": "8f5357a579c3cf181f3b9013f3faf74a38409fe57adb0a2be2d03dd2d3c2c49b",
+      "sourceNames": [
+        "224"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "4",
+      "padId": "ie12",
+      "nativeNet": "3A",
+      "nativeSha256": "09840bae1deb0e93b7fe9b09bfbea37a215fe2e2555be841276837769ee24c14",
+      "sourceNames": [
+        "3A"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "5",
+      "padId": "ie13",
+      "nativeNet": "2A",
+      "nativeSha256": "09d5fec82d217b29adfe5dadf73d897c58cfa83b9bdff001c9ee5d352a6abf83",
+      "sourceNames": [
+        "2A"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "6",
+      "padId": "ie14",
+      "nativeNet": "3B",
+      "nativeSha256": "24ebbb55bd663e4779959d3a28917bb48a0a7758eb19d217d69539cd546f4493",
+      "sourceNames": [
+        "3B"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "7",
+      "padId": "ie15",
+      "nativeNet": "7A",
+      "nativeSha256": "2ace562a15d8aa4a9e7c0b1a31ec7ec235cceadfba01bcd8534961634ecf0eb8",
+      "sourceNames": [
+        "7A"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "8",
+      "padId": "ie16",
+      "nativeNet": "10A",
+      "nativeSha256": "f20b317212886479685717b317319bbfebbcfb8e619a06293bb41086c96f02ff",
+      "sourceNames": [
+        "10A"
+      ],
+      "matchesSource": true
+    },
+    {
+      "owner": "ie5",
+      "reference": "J1",
+      "pin": "9",
+      "padId": "ie17",
+      "nativeNet": "13A",
+      "nativeSha256": "3a125cde7c0c0c636eb5fc8cb007419fa274ff975b72ef0d60db16c6ba06b562",
+      "sourceNames": [
+        "13A"
+      ],
+      "matchesSource": true
+    }
+  ],
+  "counts": {
+    "priorUniqueNumbering": 130,
+    "additionalSpatialRows": 28,
+    "spatialRowsMatchingSourceNet": 28,
+    "unlocatedRows": 73
+  }
+}
