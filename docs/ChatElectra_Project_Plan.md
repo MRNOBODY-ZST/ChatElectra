@@ -8,6 +8,8 @@
 
 **技术选择。** 一个模型控制器按需选择 Skill，确定性引擎计算几何，独立验证器对重开后的工程判分。赛期积累真实的成败轨迹，优先试验哪些过孔、绕行和返工能通过换布局或网序减少，再投入学习型排序与强化学习。
 
+**当前交付。** 公开安装包为 0.6.0，实测宿主为 LCEDA Pro 4.1.128。下方日期记录保留各阶段的实验口径。工程师可从安装与读板开始，评委可按 G1–G5 对照原始回执。参赛者已确认尚未立项。[安装与首次读板](../README.md) · [参赛证据表](contest-evidence.md) · [首次填报草案](contest-entry.md)
+
 **执行窗口。** 按个人约 180 小时规划，首周解决宿主往返与锁线保真。目标 2027 年 2 月 9 日提交，距活动页面公布的 2 月 12 日截止留三天缓冲。
 
 ### 2026-12-10 实施记录 · 第一条普通信号的自主绕行
@@ -42,7 +44,7 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 | G3 工程意图 | A 的模型读到真实间距冲突后调整八只串阻的位置。在 44 件 B 上，Codex 根据原生焊盘回读分别给出两个落位，执行器移动 J2、R1、R2 并替换四条 UART 支线。两个方向各有八段新增顶层铜，参考对、地铜和固定接口可在重开报告中核对。C 的 Codex 根据目标网与八个锁定图元停止。Claude Code 对同一场景的0.5.0 原始观测复测完整通过 0/3，源板恢复 3/3。[Claude 回执及版本差异](../tests/cases/blocked-channel/README.md)。[A 模型轨迹](../tests/cases/mcu-2l/model-run.json) · [B 两次模型决策](../tests/cases/eco-4l/bank/model/bank-report.json) · [B 持久化重开](../tests/cases/eco-4l/bank/model/reopen-report.json) |
 | G4 质量比较 | A 有原生及固定布局对照，共享通道有两种网序实测。六个独立板族的首轮为 0/54 完整通过。修复板框和导入线宽/孔径后，同板工程回归为 0/54，含 26 个不支持、24 个超时、4 个其他失败。冻结运行器将缺完整导入对照的保真门记为 false。总数需结合逐项读数解释。[保真审阅](../evaluation/FIDELITY.md)。两块板的遮盖端点实际落在同一同网焊盘，零飞线不足以证明指定铜段已恢复。A 的两份同源固定列候选均通过重开，目标铜各为 43 段，长度分别为 6074.26 和 6045.77 mil。A、B 的评阅表已备好，各待两位独立工程师回传。[冻结布局对照](../tests/cases/mcu-2l/layout-pair/pair.json) · [独立评阅材料](../evaluation/blind-review/README.md) · [A 对照](../tests/cases/mcu-2l/baselines.json) · [首轮与冻结判据](../evaluation/README.md) · [第二轮原始记录](../evaluation/holdout-v2/README.md) |
 | G5 性能 | 同版 0.6.0 的 A 板首次有效板信息耗时 11.137 s，其中宿主就绪后为 0.081 s。原生路由调用至终态 4.768 s，就绪至重开并完成 DRC 77.227 s。计入冷启动时超过 2 s 目标。每板仅一次完整模型运行，尚无端到端 p95。开发主线另在已打开的 A 板上五次启动工作台、握手并取得板信息，耗时 736.7–753.8 ms。641 对象的本机索引另测 120 次，按 ID 和区域的 p95 分别为 0.0119 ms、0.5154 ms。[工作台读板](evidence/active-board-workbench-1.json) · [同版分段耗时](evidence/g5-v060.json) · [索引取样](evidence/mcu-index-latency.json) |
-| Skill 与知识 | 仓库为 Codex 和 Claude Code 提供 11 个任务 Skill。内置 55 张卡、41 份来源、113 处引文，厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索对 66 道有证据题全部在前五位召回，10 道无据问题全部正确返回空，首位命中 61/66。另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown、文本和有文本层的 PDF 可导入 SQLite。按 SHA-256、行号或物理页码查询，PDF 原件可逐字节恢复。常驻 MCP 可立即读到新版本。其他可信 PCB 工程可用接入器共享本机索引。按板名、已导入文档的标题或 ID 查找范围后，可读到原件页码或行号。[跨工程接入](../companion/README.md)。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 检查器核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
+| Skill 与知识 | 仓库为 Codex 和 Claude Code 提供 11 个任务 Skill。内置 58 张卡、44 份来源、123 处引文，厂商内容覆盖 Espressif、TI、Microchip。开发集混合检索对 71 道有证据题全部在前五位召回，10 道无据问题全部正确返回空，首位命中 66/71。另行冻结的 6 道问答中，Codex 和 Claude Code 均答对 3 道数值/出处并在 3 道缺证据时保留未知。Claude 有 1 题未实际查询题目指定的作用域。[Claude 调用记录](../knowledge/audit-result-claude-v1.json)。工程自有 Markdown、文本和有文本层的 PDF 可导入 SQLite。按 SHA-256、行号或物理页码查询，PDF 原件可逐字节恢复。常驻 MCP 可立即读到新版本。其他可信 PCB 工程可用接入器共享本机索引。按板名、已导入文档的标题或 ID 查找范围后，可读到原件页码或行号。[跨工程接入](../companion/README.md)。单作用域 3,200 段合成资料的混合查询热 p95 从 32.016 降至 2.168 ms。[知识索引计时](evidence/knowledge-search-performance.json)。TI DRS37 检查器核验同一 byte、同一时序参考下的偏斜，合成测试覆盖 ±2 ps 边界、超限和缺参。[DDR4 审读](../.agents/skills/review-ddr4-byte-skew/SKILL.md) · [知识库用法](../knowledge/README.md) · [独立问答](../knowledge/audit-result-v1.json) |
 | 安装、制造与立项 | A 板把 25 件的 MPN、封装、面、中心和旋转逐位核对到 BOM 与贴片表，4 个直径 2.5 mm 非镀通孔与钻孔坐标相符。555 前置练习完成原理图、PCB、ERC/DRC、仿真及重开。0.5.0 标签通过 157 项插件测试。A/B/C 在该标签的三次模型整例实际用时分别为 159.760、296.515 和 59.094 s，含准备工程至最后复验。安装包、证据 ZIP、视频、字幕及校验和均已匿名下载核对。[冻结实机记录](evidence/qualification-v050.json) · [公开发布页](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.5.0)。参赛者于 12 月 11 日确认尚未立项，已备好首次填报草案。独立用户复验及充电/温升等硬件量测仍待完成。[制造核查](evidence/mcu-manufacturing.json) · [Windows 独立复现](windows-reproduction.md) · [555 练习](../tests/cases/555-breather/README.md) · [本人填报草案](contest-entry.md) |
 
 ### 2026-12-11 · 0.5.1 与独立工程复核
@@ -73,7 +75,11 @@ GitHub 仓库已从原私有仓库公开，保留全部原始提交。0.3.0 在�
 
 TinyFPGA-BX 的单网 R1 现场回放读完 70 个网并逐项核对 69 个异网规则，在独立 PCB 副本中补回一条宽 **3.937 mil** 的顶层 LED 直线。重开后 LED 飞线 **1 → 0**，既有记录和受保护对象保留，新增 DRC 为零。该工程导入存在网名大小写差异，叠层、局部规则和全部几何保真尚未通过，因此严格成绩仍记为 `failed`，不计入六板整板分数。[现场回执](../evaluation/rule-regression/tinyfpga-exact-gap/tinyfpga-bx-R1-deterministic-1.json) · [现场根因和规则扫描](../evaluation/rule-regression/tinyfpga-net-rule-scan.md)
 
-在同一遮盖输入上，标准工作台另建带原理图的 Board 副本。重开后源板 1,720 项设计记录全部保留，副本只多一段 109.2926 mil 的 LED 铜。全板飞线 3 → 2，留下原有的两条 +3V3。DRC 21 → 19，只消除了两个 LED 锚点的断连，19 项与未遮盖原板逐条一致。源板及副本各有独立原理图、各两页。此次只导入 KiCad 板文件，两页均为宿主模板，每页网表均为 0 器件、0 引脚。上游 TinyFPGA 原理图、网表和 PCB 源文件的电气端点已经在离线来源复核中一致，但这不改变配对副本模板页的状态。[常规工作台配对试验](../evaluation/rule-regression/tinyfpga-paired-workbench/README.md) · [上游来源与宿主焊盘复核](../evaluation/rule-regression/tinyfpga-electrical/README.md)
+在同一遮盖输入上，标准工作台另建带原理图的 Board 副本。重开后源板 1,720 项设计记录全部保留，副本只多一段 109.2926 mil 的 LED 铜。全板飞线 3 → 2，留下原有的两条 +3V3。DRC 21 → 19，只消除了两个 LED 锚点的断连，19 项与未遮盖原板逐条一致。源板及副本各有独立原理图、各两页。此次只导入 KiCad 板文件，两页均为宿主模板，每页网表均为 0 器件、0 引脚。独立从上游原理图和符号库重建的 70 个连通组全部与同修订网表相符，224 个逻辑端点对应 231 个有号物理焊盘。J3、U5 的封装字段有差异。宿主记录支持全部 231 项网名，其中 130 个焊盘由唯一的编号组合绑定位号。再将 14 个宿主 DRC 标记与源板同脚号焊盘的外边界逐一比对，区分了 J1 与 J2 的另 28 个焊盘。其余 73 个焊盘仍缺独立的位号证据。[常规工作台配对试验](../evaluation/rule-regression/tinyfpga-paired-workbench/README.md) · [上游来源与宿主焊盘复核](../evaluation/rule-regression/tinyfpga-electrical/README.md)
+
+新建的两份 25 件 MCU 工程使用 Claude Code 2.1.90，模型回报为 claude-opus-4-6。控制器把允许的偏移和上轮 DRC 交给模型，两次均依次选择 0、+80、−45 mil，间距冲突依次为 1、2、0。首例由宿主生成 48 段目标铜、6257.98 mil。与 B、C 同修订的复验生成 44 段、6097.76 mil，含建板用时 172.526 秒。两份结果均为零目标过孔，重开后 16 个目标网逐网连通，飞线与 PCB DRC 均为零。复验的 25 个位号、制造导出和原始回执可离线复算。[首例](../evaluation/claude-mcu/20261211-81580d73/README.md) · [同修订复验与制造文件](../evaluation/claude-mcu/540eb29-1e8057ab/README.md)
+
+四层 B 的 Claude Code 实测中，东北与东南两轮分别通过 MCP 读取源板四个器件及八个焊盘，用时 16.603、40.382 秒，给出三件的绝对位姿及四条 UART 网名。控制器执行后独立冷重开，两份最终板各有 43 网零飞线、零 DRC；四个地脚均可在原生工程逐脚复查。开发中五次失败的控制器和模型记录保留。C 另用 0.6.0 包返回两层八个锁铜 ID，读取闭环证书一次，停止写入并恢复。其模型解释中的笼统表述与端点几何分别记录。[B 双方向复算](../tests/cases/eco-4l/bank/claude/README.md) · [C 回执及重放](../evaluation/claude-enclosure-v060/README.md)
 
 在另一道未点名工具的冻结题中，Codex 从板名找到 TinyFPGA 的独立 PCB 修复卡，查回 DRC 21 → 18。在目录增加匹配卡 ID 后，Claude Code 同题补测一次，用 37.615 秒找到原始卡、核对四项判据和固定修订的出处。此前两次 Claude 试验的未观察到终答、答错范围以及这次的额外 PDF 读取失败均保留。[题面、历次输出及工具调用](../evaluation/skill-discovery/README.md)
 
@@ -318,7 +324,9 @@ release_state: draft
 
 **连通率如何算。** 只对验收前列定、至少有两个目标端子的网计分。设某网有 p 个目标端子，最终分别落在 c 个不同铜连通分量中，该网尚缺的最少连接数为 c−1。跨网汇总的进度为 1−Σ(c−1)/Σ(p−1)。若一个四端网只连成两个分量、一个二端网已经连通，进度为 1−1/4，即 75%。全连通网络数为 1/2。这两个数字均需报告。分母为零记作不适用。短路、意外连接、误删端点仍会独立判失败。零飞线也要核对端子集合，避免通过漏读焊盘“提高”布通率。局部任务另列非目标网的原始/新增问题，再给全板结论。
 
-G5 中查询延迟在每板建好索引后用至少 100 次随机有效 ID 查询统计。6 分钟从已打开案例时提交意图起算，到重开与全板检查完成为止，扣除用户思考/等待确认时长，同时另报包含等待的墙钟时间。两次求解最多占 4 分钟，其余 2 分钟是读写、模型及验证的合计目标。超出仍保留真实时间与结果。
+G5 中查询延迟在每板建好索引后用至少 100 次随机有效 ID 查询统计。在已打开的 A 类板，685 个原生图元中无放回抽取 120 个，经同一官方 stdio 连接定位，120 次应答的 ID 和板号均匹配，p95 为 55.76 ms。另定位两个相距 1664.33 mil 的器件，无界面宿主的两帧截图完全一致，真实桌面中的居中时间仍待测。[逐样本记录与测量范围](evidence/a-locate-stdio.md)
+
+6 分钟从已打开案例时提交意图起算，到重开与全板检查完成为止，扣除用户思考/等待确认时长，同时另报包含等待的墙钟时间。两次求解最多占 4 分钟，其余 2 分钟是读写、模型及验证的合计目标。超出仍保留真实时间与结果。
 
 **实验组与预算。** 在同一冻结输入上运行 R0 宿主原生默认配置、R1 固定的规则编译与确定性网序、R2 完整 Agent + Skill + 相同后端，以及可用时的 R3 外部引擎。R2 对 R1 衡量模型决策增益，R1 对 R0 衡量工程策略。R3 同时改变引擎，单独分析。有余量再关闭 R2 的检索或失败重规划，逐项消融。每组给相同保护区、规则、总时间、候选数量上限、CPU 并行度。默认引擎无法表达约束时披露，并分报“直接可用”与“共同可表达子集”。保存模型标识与日期、温度、工具版本、支持时的种子、线程数和缓存策略。不同模型按相同发布版本和输入再测。
 
@@ -338,17 +346,18 @@ G5 中查询延迟在每板建好索引后用至少 100 次随机有效 ID 查�
 
 **产品操作面。** 宿主内以“所选对象／受影响对象／证据”串起任务。板上点选对象就能看到当前规则来源、采用的单位和适用范围。候选列表只显示对选择有影响的指标。对比层提供“原图、候选、仅变化、仅锁定”切换。提交按钮展示将移动的位号、重布的网和副本名。求解时能取消，断线后按作业号恢复。失败报告中的每个问题都有“在 PCB 中定位”和可行的下一步，控制台保留完整机器结果。预算不足时优先做好这一条用户路径，不另建复杂 Web 控制台。
 
-**当前的复现入口。** 在可信 checkout 的根目录运行。A 与 44 件 B 的模型模式使用本机配置的 Codex，C 可以指定 Harness。命令返回运行 ID，验收程序用该 ID 离线复核输出。要独立构建指定提交并比对发布包 SHA-256，可使用干净检出验证程序。[Windows 安装、实机运行和固定版本构建](windows-reproduction.md)
+**当前的复现入口。** 下面的跨 Harness 命令适用于修订 `540eb29` 及之后的主线。冻结标签 `v0.6.0` 的 A/B 可用 `--model` 复现当时的 Codex 运行。当前 A、44 件 B 和 C 都可以选本机已配置的 Codex 或 Claude Code。A、B 的 `--model` 使用 Codex，切换 Claude 时用 `--harness claude`；C 的 Claude 闭环核验试验还须传 `--evidence-mode verified-enclosure`。命令返回运行 ID，验收程序用该 ID 离线复核输出。固定提交的构建程序会比对发布包 SHA-256。[Windows 安装、实机运行和固定版本构建](windows-reproduction.md)
 
 ```powershell
 python companion/chatelectra.py doctor
 python companion/chatelectra.py run mcu-2l --model
 python companion/chatelectra.py run eco-4l-bank --model
 python companion/chatelectra.py run blocked-channel --harness codex
-python companion/chatelectra.py verify <上一步返回的运行ID>
+$runId = Read-Host '要复核的运行 ID'
+python companion/chatelectra.py verify $runId
 ```
 
-每次输出包含输入摘要、模型及路由器版本、原生输出工程或已恢复基线、带对象 ID 的差异、规则和 DRC 报告、前后同视图截图、逐阶段日志和总耗时。案例 C 的自动化用例通过条件是提交测试隔断的独立不可达证据，并验明恢复后 G1 定义的全板语义一致。仅超时另记，不通过主 C。其路由结果在统计中保留为未布通。视频建议控制在 4–5 分钟。前 30 秒介绍工程和锁定对象，90 秒运行 A，90 秒演示 B 的条件变更与保护检查，60 秒运行 C，再给出仓库、限制和复现入口。视频中的加速片段标出实际运行时间。
+每个案例保留运行 ID、夹具摘要和验收报告。A 还保留布局前后的画布、制造导出和分阶段用时，B 保留两种改位的原生板与冷重开检查，C 记录锁铜图元、停止决策与恢复后的基线，随后清理临时工程。案例 C 的自动化用例通过条件是提交测试隔断的独立不可达证据，并验明恢复后 G1 定义的全板语义一致。仅超时另记，不通过主 C。其路由结果在统计中保留为未布通。视频建议控制在 4–5 分钟。前 30 秒介绍工程和锁定对象，90 秒运行 A，90 秒演示 B 的条件变更与保护检查，60 秒运行 C，再给出仓库、限制和复现入口。视频中的加速片段标出实际运行时间。
 
 ## 12 · 软件架构、响应时间与运行成本
 
@@ -418,7 +427,7 @@ python companion/chatelectra.py verify <上一步返回的运行ID>
 
 ## 16 · 当前交付顺序与首轮验证记录
 
-截至 2026 年 12 月 11 日，0.6.0 冻结于 `300d016`。同一安装包在 LCEDA Pro 4.1.128 上跑完三个 Codex 整例，A、B、C 分别用时 127.175、296.492、60.635 秒。A 的 16 个目标网全部连通，B 的两个 44 件副本各有 43 网零飞线零 DRC，C 识别两层闭环并恢复。五次加载都记录了实际安装包的 SHA-256。Key-Gle 的配对写入与标准工作台的单网预览、保存、重开、重试各有额外实机回执。六板两次冻结评测、独立用户复现与实物量测各按各自判据计分。[下载 0.6.0](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) · [冻结三案例](evidence/qualification-v060.json) · [工作台实机入口](../tests/cases/locked-guard/README.md)
+截至 2026 年 12 月 11 日，0.6.0 冻结于 `300d016`。同一安装包在 LCEDA Pro 4.1.128 上跑完三个 Codex 整例，A、B、C 分别用时 127.175、296.492、60.635 秒。A 的 16 个目标网全部连通，B 的两个 44 件副本各有 43 网零飞线零 DRC，C 识别两层闭环并恢复。三个案例的 Claude 复验也已完成，运行清单记录修订 `540eb29`，A、C 来自同一干净检出，B 启动时的主工作树有并行文档编辑。三例含建板墙钟分别为 172.526、294.580、74.641 秒。五次 Codex 加载及这些 Claude 实测均记录了实际安装包的 SHA-256。Key-Gle 的配对写入与标准工作台的单网预览、保存、重开、重试各有额外实机回执。六板两次冻结评测、独立用户复现与实物量测各按各自判据计分。[下载 0.6.0](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) · [冻结三案例](evidence/qualification-v060.json) · [工作台实机入口](../tests/cases/locked-guard/README.md)
 
 | 下一步 | 责任方 | 何时算完成 |
 |---|---|---|

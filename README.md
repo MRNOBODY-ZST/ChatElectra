@@ -2,6 +2,8 @@
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 
+已安装插件并打开 PCB 时，先选定对应的编辑器 session，在 Harness 中说「只读当前板，告诉我板名、PCB UUID、铜层和器件数」。有多块板时，用返回的 UUID 指定后续预览的目标。[首次读板](#从安装到第一次调用) · [接入自己的工程](companion/README.md#在自己的-pcb-工程使用-codex-或-claude-code) · [按任务选择 Skill](#从一个具体任务开始)
+
 **#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [0.6.0 插件、校验和与工程回执](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) · [赛事立项与提交](docs/contest-entry.md)
 
 | 在嘉立创专业版重开的工程 | 实际结果 |
@@ -12,6 +14,8 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 | [赛事 CLI 练习 · Type-C 充电 555 呼吸灯](tests/cases/555-breather/README.md) | 保存并重新打开 23 器件的原理图和 PCB。17 个网络、64 个引脚一致，ERC、DRC、飞线均为零。呼吸周期有 SPICE 仿真记录，充电和温升待实物测量。 |
 
 0.6.0 从冻结提交 `300d016` 构建。Codex 参与了 A、B、C 的工程决策，含建板、模型、保存和重开的墙钟时间分别为 127.175、296.492、60.635 秒。五次宿主加载均记录同一安装包 SHA-256。A 的源板含一项网表导入提示，最终副本为单独复制的 PCB；可归因于布线的是 16 个目标网恢复连通。[0.6.0 复验清单](docs/evidence/qualification-v060.json) · [0.5.0 历史回执](docs/evidence/qualification-v050.json)
+
+Claude Code 也在开发修订 `540eb29` 和同一款 0.6.0 安装包上完成了三个案例。A 依据两次真实冲突选择第三个串阻位置；B 查询四个位号，分别给出东北、东南两种改位；C 读取两层锁铜后停止。A、C 来自干净检出，B 在主工作树执行，运行时有并行的文档编辑。案例目录保留模型决策、宿主回执、B 的早期失败和离线重放命令。[Claude A 的布局与制造回执](evaluation/claude-mcu/540eb29-1e8057ab/README.md) · [Claude B 的改位与换线](tests/cases/eco-4l/bank/claude/README.md) · [Claude C 的工具观测与恢复](evaluation/claude-enclosure-v060/README.md)
 
 六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。例如 Qwiic 原生副本有一次把目标飞线从 1 降至 0，同时改变了保护范围内的旧铜。BMP280 的独立复验已修复底层线宽缺行，随后停在未建模区域。[底层规则实测](evaluation/rule-regression/README.md) · [首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
 
@@ -40,7 +44,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
 
-知识库含 55 张卡、41 份有版本的来源和 113 处引文。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
+知识库含 58 张卡、44 份有版本的来源和 123 处引文。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
 工程配置提供三个 MCP 服务。
 
@@ -70,15 +74,18 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 使用当前主线工作台时，可以直接对 Harness 说「用我指定的 session 读一次当前板，告诉我板名、PCB UUID、铜层和器件数」。工具 `inspect_active_board` 在该会话内调用插件的 `bridgeInfo` 和 `inspectBoard`。后续预览与写入传回实读 PCB UUID。[工作台调用参数](companion/README.md)
 
-在项目根目录，可用下列命令检查从传输到板数据的不同环节。把尖括号占位符替换为本机实际的值。
+在项目根目录，下面的 PowerShell 命令先检查官方 MCP 握手及工具发现，再读取桥接版本和当前 PCB。把上一阶段查到的正确 session 输入提示框。
 
 ```powershell
 node extension/scripts/smoke-mcp.mjs
-node extension/scripts/smoke-mcp.mjs --session <session-id> --info-only
-node extension/scripts/smoke-mcp.mjs --session <session-id> --board <pcb-uuid>
+$edaSession = Read-Host '目标编辑器 session'
+node extension/scripts/smoke-mcp.mjs --session $edaSession --info-only
+$firstRead = node extension/scripts/smoke-mcp.mjs --session $edaSession | ConvertFrom-Json
+$firstRead.board
+node extension/scripts/smoke-mcp.mjs --session $edaSession --board $firstRead.board.boardId
 ```
 
-第一条只验证官方 MCP 握手及工具发现。第二条通过插件读取版本，可用于还没打开板的会话。第一次读板还不知道 PCB UUID 时，使用 `--session <session-id>` 单独运行，检查返回的 `boardId`。
+只需检查尚未打开 PCB 的会话时，可运行到 `--info-only`。PCB 打开后，smoke 脚本在 `board.boardId` 返回第一次读到的板号，工作台工具在顶层 `boardId` 返回板号。
 
 若当前 Codex CLI 报 `No MCP server named 'lceda' found`，可从仓库根目录用下面的 PowerShell 命令为本次会话显式加载同一配置。本机 Codex CLI 0.175.0 已用相同参数加 `mcp get lceda --json` 核对到启用的 stdio 配置；Claude Code 的项目配置已返回 `Connected`。[Codex 项目配置与信任](https://developers.openai.com/codex/config-basic/)
 
