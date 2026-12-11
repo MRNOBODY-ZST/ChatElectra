@@ -1,5 +1,6 @@
 import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
 import { readBoardPair, type BoardPair } from './board-pair';
+import { sha256 } from 'js-sha256';
 
 // Host write APIs operate on the active editor tab. Route and placement share
 // one lease for this activation, including the lifetime of a submitted route.
@@ -33,7 +34,11 @@ export function canonicalJson(value: unknown): string {
 
 export type CanvasRecords = Map<string, string>;
 
-export async function canvasRecords(api: EDA): Promise<CanvasRecords> {
+export function canvasDigest(records: CanvasRecords): string {
+  return sha256(JSON.stringify([...records.keys()].sort().map(key => [key, records.get(key)])));
+}
+
+export async function canvasRecords(api: EDA, expectedBoardId?: string): Promise<CanvasRecords> {
   const text = await api.sys_FileManager.getDocumentSource();
   if (!text) throw new BoardAccessError('COPY_UNVERIFIABLE', '无法读取当前 PCB 的原生内容。');
   const records = new Map<string, string>();
@@ -46,7 +51,9 @@ export async function canvasRecords(api: EDA): Promise<CanvasRecords> {
     // The final record in a 4.1.128 canvas export can omit the trailing delimiter.
     const payload = JSON.parse(line.slice(split + 2, line.endsWith('|') ? -1 : undefined));
     if (header.type === 'DOCHEAD') {
-      if (pcbHeader || payload.docType !== 'PCB') throw new BoardAccessError('COPY_UNVERIFIABLE', 'PCB 文档头无效。');
+      if (pcbHeader || payload.docType !== 'PCB' || (expectedBoardId && payload.uuid && payload.uuid !== expectedBoardId)) {
+        throw new BoardAccessError('COPY_UNVERIFIABLE', 'PCB 文档头或 UUID 与当前目标不符。');
+      }
       pcbHeader = true;
       continue;
     }

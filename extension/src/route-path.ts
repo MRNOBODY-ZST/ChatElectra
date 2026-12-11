@@ -1,5 +1,5 @@
 import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
-import { canvasRecords, openVerifiedBoardCopy, openVerifiedCopy, verifyBoardCopyPairs, type BoardWriteGate, type CanvasRecords } from './board-copy';
+import { canvasDigest, canvasRecords, openVerifiedBoardCopy, openVerifiedCopy, verifyBoardCopyPairs, type BoardWriteGate, type CanvasRecords } from './board-copy';
 import { readBoardPair, type BoardPair } from './board-pair';
 import { checkRouteLayers } from './route-options';
 
@@ -12,7 +12,7 @@ type BatchResult = {
   sourceBoardId: string; copyId?: string; requestId: string; paths: PathReadback[];
   copyScope: 'pcb-only' | 'board-with-schematic'; sourcePair?: BoardPair; copyPair?: BoardPair; copyBoardName?: string;
   state: 'failed' | 'partial' | 'completed'; geometryVerified: boolean; protectedRecordsVerified: boolean; saved: boolean; verified: false;
-  error?: { code: string; message: string };
+  savedDesignSha256?: string; error?: { code: string; message: string };
 };
 const toleranceMil = 0.0001;
 
@@ -43,7 +43,7 @@ function pathArgs(fields: Record<string, unknown>): PathArgs {
 type Copper = { start: Point; end: Point; widthMil: number };
 // The editor can split or merge collinear copper at intersections. Project real
 // matching copper onto the requested segment and check coverage including gaps.
-function covered({ start, end, widthMil }: Copper, copper: Copper[]): boolean {
+export function covered({ start, end, widthMil }: Copper, copper: Copper[]): boolean {
   const length = Math.hypot(end.x - start.x, end.y - start.y);
   const dx = (end.x - start.x) / length, dy = (end.y - start.y) / length;
   const distance = (p: Point) => (p.x - start.x) * dy - (p.y - start.y) * dx;
@@ -196,6 +196,7 @@ export function createPathWriter(api: EDA, gate: BoardWriteGate) {
       if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '铜线回读已通过，但副本保存未获确认。');
       result.saved = true;
       await verifyFocus(api, copy);
+      if (result.copyPair) result.savedDesignSha256 = canvasDigest(after);
       result.state = 'completed';
     } catch (error) {
       result.state = dispatched || result.copyBoardName ? 'partial' : 'failed';

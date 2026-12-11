@@ -2,6 +2,7 @@ import manifest from '../extension.json';
 import { BoardAccessError } from './board-context';
 import { createBoardWriteGate } from './board-copy';
 import { captureBoard } from './capture';
+import { createCopyRefill } from './copy-refill';
 import { createEcoRouteWriter } from './eco-route';
 import { createHost } from './host';
 import { inspectNet } from './net';
@@ -63,6 +64,7 @@ const job: Parameter[] = [['jobId', 'string', '本次扩展激活期间创建的
 export function registerBridge(api: EDA, review = createBoardReview(api)) {
   const host = createHost(api);
   const gate = createBoardWriteGate();
+  const refill = createCopyRefill(api, gate);
   const { routePathCopy, routePathsCopy } = createPathWriter(api, gate);
   const eco = createEcoRouteWriter(api, gate);
   const placement = createPlacement(api, gate);
@@ -96,7 +98,7 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
     register('bridgeInfo', '查询版本、坐标单位与可用工具；无需打开工程。', [], '', () => ({
       name: 'ChatElectra', version: manifest.version, protocolVersion: 1, namespace: 'chatElectra',
       hostVersion: api.sys_Environment.getEditorCurrentVersion(), unit: 'mil', tools: [...names],
-      capabilities: { regionPourState: true, schematicBoardCopy: true }
+      capabilities: { regionPourState: true, schematicBoardCopy: true, pairedCopyBottomRefill: true }
     }));
     register('inspectBoard', '读取当前活动 PCB 概况、铜层、一页器件与网络。后续分页传 boardId。',
       [['boardId', 'string', '续页时绑定先前读取的 PCB UUID'], ...paging], '{limit: 20}', fields =>
@@ -172,6 +174,12 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
     register('routePathsCopy', '将两或三条不同网络的有序路径写到同一 PCB 副本，统一回读与保存。',
       [board, ['requestId', 'string', '重试时复用的请求 ID', true],
         ['paths', 'object[]', '每项为 {net,layer,widthMil,points}，网络名称唯一', true]], '__CLI__.args', routePathsCopy);
+    const refillParams: Parameter[] = [board, ['routeReceipt', 'object', '本机工作台查出的已保存配对单网布线回执', true]];
+    register('previewRouteCopyRefill', '核验工作台布线来源，枚举该副本的全部底层铺铜母区并绑定预览。', refillParams,
+      '__CLI__.args', refill.previewRouteCopyRefill);
+    register('applyRouteCopyRefill', '在预览已确认的布线副本重铺明示的全部底层母区，核查原生记录并保存。',
+      [...refillParams, ['frameIds','string[]','本次允许重铺的底层母区 ID',true], ['baselineId','string','重铺预览摘要',true],
+        ['requestId','string','本次重铺独立的幂等键',true]], '__CLI__.args', refill.applyRouteCopyRefill);
     register('cancelRoute', '请求取消本会话已知作业，保留 PCB 副本。', job, '__CLI__.args', routing.cancelRoute);
   } catch (error) {
     for (const name of names) api.sys_ExternalApi.unregister('chatElectra', name);

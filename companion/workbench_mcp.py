@@ -8,6 +8,7 @@ import sqlite3
 import subprocess
 import sys
 import workbench_pour
+import workbench_refill
 import write_receipts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,12 +23,13 @@ PLAN = {"session":TEXT,"boardId":TEXT,"layer":{"type":"integer","minimum":1},"bo
         "nets":{"type":"array","minItems":1,"maxItems":3,"uniqueItems":True,"items":TEXT},
         "gridMil":{"type":"number","exclusiveMinimum":0},"maxStates":{"type":"integer","minimum":1,"maximum":100000}}
 BINDING = None
+REFILL = {"session":TEXT,"boardId":TEXT,"sourceBoardId":TEXT,"routeRequestId":TEXT}
 
 
-def descriptor(name, description, properties, optional=(), read_only=True):
+def descriptor(name, description, properties, optional=(), read_only=True, destructive=False):
     return {"name":name,"description":description,"inputSchema":{"type":"object","properties":properties,
             "required":[key for key in properties if key not in optional],"additionalProperties":False},
-            "annotations":{"readOnlyHint":read_only,"destructiveHint":False}}
+            "annotations":{"readOnlyHint":read_only,"destructiveHint":destructive}}
 
 
 TOOLS = [
@@ -39,6 +41,10 @@ TOOLS = [
                {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates","copyScope"),False),
     descriptor("inspect_route_net","从指定活动 PCB 读回指定网络的飞线、实际铜几何与是否有续页。",
                {"session":TEXT,"boardId":TEXT,"net":TEXT,"cursor":TEXT,"ratlineCursor":TEXT},("cursor","ratlineCursor")),
+    descriptor("preview_route_copy_refill","从本机已保存的配对单网布线回执核实来源。在活动副本只读枚举全部底层母区，返回 frame IDs 和 baselineId。boardId 填副本 UUID。",REFILL),
+    descriptor("apply_route_copy_refill","按重铺预览和明示的完整母区 ID，在活动的配对布线副本重铺底层并保存。用原布线源板 UUID 和本次 requestId 离线查询回执。",
+               {**REFILL,"frameIds":{"type":"array","items":TEXT,"minItems":1,"uniqueItems":True},"baselineId":TEXT,"requestId":TEXT},
+               read_only=False,destructive=True),
     descriptor("inspect_locked_enclosure","核查活动 PCB 上异网锁铜能否封住两个焊盘之间的所有板内走线。返回各物理铜层的闭环见证、端点内外侧或证据不足的原因。",
                {"session":TEXT,"boardId":TEXT,"targetNet":TEXT,"guardNet":TEXT}),
     descriptor("review_pour_clearance","测量物理底层 2 的一整段直铜到指定异网铺铜的制造图边距。多网时传 additionalPourNets，结果是所有列名铺铜的并集净距。提供 session 时只读导出并新增本地证据目录，提供 captureId 时离线复算。二者只能给一个。返回 bounded 及 nm/mil 区间或 unknown 和原因。",
@@ -67,7 +73,7 @@ def call_action(name, args):
     schema=tool["inputSchema"]
     if set(args)-set(schema["properties"]) or set(schema["required"])-set(args):
         raise ValueError("missing or unexpected arguments")
-    for field in ("session","boardId","requestId","net","cursor","ratlineCursor"):
+    for field in ("session","boardId","sourceBoardId","routeRequestId","baselineId","requestId","net","cursor","ratlineCursor"):
         if field in args and not (isinstance(args[field],str) and args[field].strip()):
             raise ValueError("expected nonempty text for "+field)
     if BINDING and name=="inspect_active_board" and "boardId" not in args:
@@ -76,6 +82,10 @@ def call_action(name, args):
         raise ValueError("outside the test session")
     if name=="route_copy_receipt":
         return write_receipts.status(args["boardId"],args["requestId"])
+    if name in ("preview_route_copy_refill","apply_route_copy_refill"):
+        if BINDING and (args["sourceBoardId"]!=BINDING["boardId"] or BINDING.get("copyScope")!="board-with-schematic"):
+            raise ValueError("outside the test copy scope")
+        return workbench_refill.run(args,apply=name=="apply_route_copy_refill")
     if name=="review_pour_clearance":
         return workbench_pour.run(args)
     if name=="preview_gap_pour_clearance":
@@ -165,7 +175,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.4.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.5.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

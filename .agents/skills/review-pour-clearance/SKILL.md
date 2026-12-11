@@ -5,6 +5,14 @@ description: 在嘉立创 EDA Pro 中测量底层直铜与异网铺铜的制造�
 
 # 复核底层直铜到铺铜的间距
 
+## 已保存的配对布线副本需要重铺时
+
+当用户要重铺该副本底层并保存，从 `route_copy_receipt({boardId:源PCB,requestId:先前布线请求})` 取出单网 `apply_route_copy` 回执。检查 `completed`、`saved:true`、层 2 和 `board-with-schematic`。在原工程打开回执的 `copyId`，用 `inspect_active_board` 核对活动会话与工程。在工作台调用 `preview_route_copy_refill({session,boardId:copyId,sourceBoardId,routeRequestId})`。记录其 `baselineId`、`designSha256` 和 `frames` 中每个底层母区的 ID 与网名。旧布线回执通过实际铜段回读绑定，预览会显示 `legacy-segment-readback`。新回执还核对布线保存时的整板记录摘要。
+
+宿主按整层重建派生铜。用户授权覆盖此次列出的全部底层母区时，调用 `apply_route_copy_refill`，沿用四个预览输入，加上 `baselineId`、完整的 `frameIds` 数组和本次独立的 `requestId`。授权只覆盖部分母区时保留预览，向用户说明实际涉及的其余母区。回报 `recordChanges`、`protectedRecordsVerified`、各区域 `fills`、`state` 和 `saved`。重试沿用相同参数和请求 ID。原工程关闭后仍能用源 PCB UUID 和本次重铺请求 ID 查询回执。若 `partial` 或 `outcome-unknown`，先核查同一副本的活动状态和已保存的工程，避免再次派发。
+
+独立重开同一路径的工程并定位结果 PCB，读取目标网飞线、全板 DRC 分项和实际铜线 ID，再通过下面的 `review_pour_clearance` 导出新 Gerber。将冷重开的制造图净距与该板、该层、各对网实际适用的规则比较。
+
 ## 预览尚未落铜的直线
 
 用 `inspect_route_net` 或官方桥 `inspectNet` 确认目标网只有一条活动飞线，读取 `startId`、`endId`。当两个 ID 是底层直线的不同图元，且端点等宽时，可在 `chatelectra_workbench` 调用 `preview_gap_pour_clearance`。传 `{session,boardId,net,startId,endId,pourNet}`。多参考网加 `additionalPourNets` 并列全实际底层填充网。并集的标称阈值需要逐网核对。若要绑定先前已知的同版原生设计摘要，再传 `designSha256`。
