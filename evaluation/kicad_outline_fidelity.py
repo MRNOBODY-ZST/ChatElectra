@@ -11,7 +11,7 @@ GRID = Decimal("0.00001")
 TOKEN = re.compile(r'\s+|;[^\n]*|[()]|"(?:\\.|[^"\\])*"|[^\s();"]+')
 
 
-def board_tree(raw):
+def sexpr_tree(raw, root_kind):
     text = raw.decode("utf-8-sig")
     stack = [[]]
     offset = 0
@@ -32,9 +32,13 @@ def board_tree(raw):
             stack.pop()
         else:
             stack[-1].append(token[1:-1] if token.startswith('"') else token)
-    if offset != len(text) or len(stack) != 1 or len(stack[0]) != 1 or stack[0][0][:1] != ["kicad_pcb"]:
-        raise ValueError("Malformed KiCad board")
+    if offset != len(text) or len(stack) != 1 or len(stack[0]) != 1 or stack[0][0][:1] != [root_kind]:
+        raise ValueError(f"Malformed KiCad {root_kind}")
     return stack[0][0]
+
+
+def board_tree(raw):
+    return sexpr_tree(raw, "kicad_pcb")
 
 
 def edge_objects(group, path=()):

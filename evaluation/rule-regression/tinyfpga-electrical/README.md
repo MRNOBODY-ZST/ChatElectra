@@ -1,0 +1,23 @@
+# TinyFPGA-BX 原图、原网表与 PCB 的逐脚对照
+
+同一冻结修订中，直接从 KiCad 原理图和缓存符号库重建的 **70 个电气连通域**全部与上游 `.net` 的端点集合吻合。**224 个逻辑端点**在 PCB 上对应 **231 个有号物理焊盘**，逐个焊盘的网名与导出网表一致。这个结论描述源文件声明的归网。实际铜连通、宿主模板页及原理图的成功导入各有独立的验收条件。[足迹、逐脚与导线证据](upstream-v1.json) · [固定版本源文件](https://github.com/tinyfpga/TinyFPGA-BX/tree/27c97a36958cb65ee7529a5410650d07b9a1a3d2/board)
+
+| 核对对象 | 实测范围与结果 |
+| --- | --- |
+| 单页原理图 | 84 个符号单元含供电符号和 FPGA 多单元，44 个电气器件、224 个脚、210 根导线、60 个结点。按符号针脚原点、旋转镜像、线段、结点、标签与隐式电源求连通。53 组有显式名称匹配，17 组未标名，按完整端点集合配对。|
+| 上游网表 | `.net` 标出 Eeschema 4.0.7、`TinyFPGA-BX.sch`、2018-03-27。先算原图连通再作逐组对照，无导出网缺失、也无多余连通组。|
+| PCB | 45 个封装记录。44 件的位号、值和原理图时间戳对应，另有独立的虚拟 OSHW 标志 `REF***`，0 个焊盘。在 224 个逻辑脚中，J3.6 有 6 个 GND 焊盘，SW1.1、SW1.2 各有 2 个焊盘。每一重复焊盘分别计入实物侧的 231 项。|
+| TinyFPGA-BX 源文件中的封装差异 | J3 在原图和导出中指定 `Connectors:USB_Micro-B`，PCB 使用 `Connectors_Molex:USB_Micro-B_Molex_47346-0001`。U5 从原图指定的 `SOIC-8-1EP` 命名封装变为 PCB 上的 `SOIC-8`。两处位号、值和元件时间戳仍一致，其制造含义需按封装图与 BOM 核对。|
+| 同目录 XML | `TinyFPGA-BX.xml` 文件内写的是 2017 年 `TinyFPGA-ICE.sch`、Eeschema 4.0.6，仅 36 件、48 网、191 节点，缺少 LED。来源识别和计数保存在 `excludedXml`，BX 对照采用同修订的 BX 网表。|
+
+原图中，D2.2 在 (5250,2500)、J5.3 在 (10950,850)、U1.B3 在 (11850,8700)。这三个脚经三处 `LED` 全局标签连接。报告保存标签锚点、导线坐标和每个脚的原始坐标，另外保存 PCB 侧三个焊盘各自的局部坐标、层与网名。每条网络的详细数据可查 `schematicConnectivity.groups` 和 `endpointRows`。[原图几何核验器](../../tinyfpga_legacy_schematic.py)
+
+既有 LCEDA 原板及遮盖板导入回执分别记录，宿主 231 项命名焊盘的 `(net,ref,pad)` 多重集与输入相等，两次都直接保存了三个 LED 端点。回执另载网名枚举的大小写差异样本。这次逐脚表来自冻结的 KiCad 原件；导入回执自身只存全量比较结果和部分具体行。宿主配对副本的原理图仍是两页零电气器件的模板，上游原理图的 LCEDA 导入保真继续留待现场验证。[早期导入回执](../../holdout-native-import.json) · [宿主板与模板页](../tinyfpga-paired-workbench/README.md)
+
+## 复算
+
+以下命令在仓库根目录用 Python 标准库运行。首次加 `--fetch` 将五个指定文件下载到用户缓存，每份都验证 SHA-256。缓存齐备后去掉该参数可断网复算。输出包含完整数据，`--verify` 验证全部记录是否与归档一致。生成另一份报告可用 `--out <新文件>`。
+
+```powershell
+python evaluation/tinyfpga_electrical.py --fetch --verify evaluation/rule-regression/tinyfpga-electrical/upstream-v1.json
+```
