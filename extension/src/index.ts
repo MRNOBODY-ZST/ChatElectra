@@ -8,6 +8,7 @@ import { createHost } from './host';
 import { inspectNet } from './net';
 import { inspectNetRules } from './net-rules';
 import { createPlacement } from './placement';
+import { listProjectBoards, openProjectBoard } from './project-navigation';
 import { diagnoseConnection, inspectRegion } from './region';
 import { createPathWriter } from './route-path';
 import { createRouting } from './routing';
@@ -100,6 +101,13 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
       hostVersion: api.sys_Environment.getEditorCurrentVersion(), unit: 'mil', tools: [...names],
       capabilities: { regionPourState: true, schematicBoardCopy: true, pairedCopyBottomRefill: true }
     }));
+    register('listProjectBoards', '从当前工程首页或画布列出 Board、PCB、原理图和图页；boardId 是 PCB UUID。',
+      [['projectId', 'string', '可选，绑定先前取得的工程 UUID']], '{}',
+      fields => listProjectBoards(api, optionalText(fields, 'projectId')));
+    register('openProjectBoard', '在当前工程打开并激活指定 PCB，核验实际活动标签、工程与 PCB UUID。',
+      [['projectId', 'string', 'listProjectBoards 返回的工程 UUID', true],
+       ['boardId', 'string', 'listProjectBoards 返回的 PCB UUID', true]], '__CLI__.args',
+      fields => openProjectBoard(api, requiredText(fields, 'projectId'), requiredText(fields, 'boardId')));
     register('inspectBoard', '读取当前活动 PCB 概况、铜层、一页器件与网络。后续分页传 boardId。',
       [['boardId', 'string', '续页时绑定先前读取的 PCB UUID'], ...paging], '{limit: 20}', fields =>
         host.inspectBoard({ expectedBoardId: optionalText(fields, 'boardId'), offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit') }));
