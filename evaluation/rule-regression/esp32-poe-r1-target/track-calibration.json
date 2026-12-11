@@ -1,0 +1,2445 @@
+{
+  "board": "esp32-poe",
+  "revision": "deb38a377d50eadb04ddc7118a17a5ae58b1ee53",
+  "sourceSha256": "d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6",
+  "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+  "units": "native rule in mm; PCB geometry in mil",
+  "host": "4.1.128",
+  "boardId": "52caa9452ee66dee",
+  "net": "/ESP_EN",
+  "rat": {
+    "primitiveId": "ratie1509ie1506",
+    "net": "/ESP_EN",
+    "startId": "ie1509",
+    "endId": "ie1506",
+    "start": {
+      "x": 3644.0000393700793,
+      "y": -5070.999960629922
+    },
+    "end": {
+      "x": 3644.0000393700793,
+      "y": -4812.000039370078
+    },
+    "length": 258.99992125984284,
+    "locked": false
+  },
+  "rule": {
+    "editName": "Default",
+    "unit": "mm",
+    "isSetDefault": true,
+    "form": {
+      "status": 1,
+      "data": {
+        "1": {
+          "minValue": 0.1524,
+          "defaultValue": 0.1524,
+          "maxValue": 2.54
+        }
+      }
+    }
+  },
+  "pairRules": {
+    "Safe Spacing": [],
+    "Creepage Distance": []
+  },
+  "regionRules": [],
+  "assignments": [
+    {
+      "type": "net",
+      "name": "/ESP_EN",
+      "Safe Spacing": "default",
+      "Copper Safe Spacing": null,
+      "Plane Safe Spacing": null,
+      "Track": "default",
+      "Net Length Range": "default",
+      "Net Length Tolerance": null,
+      "Blind/Buried Via": "default",
+      "Via Size": "default",
+      "Plane Zone": "default",
+      "Copper Zone": "default",
+      "Solder Mask Expansion": "default",
+      "Paste Mask Expansion": "default",
+      "Creepage Distance": null,
+      "targetNet": null
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "color": "#ff0000",
+      "transparency": -25400,
+      "inactiveColor": "#ff0000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "color": "#0000ff",
+      "transparency": -25400,
+      "inactiveColor": "#0000ff",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    }
+  ],
+  "regionSummaries": [
+    {
+      "primitiveId": "ie205ie2",
+      "type": "Region",
+      "layerId": 71,
+      "net": "",
+      "bbox": {
+        "left": 3550.94488,
+        "right": 3679.05512,
+        "top": -3745.94488,
+        "bottom": -3874.05512
+      },
+      "locked": false,
+      "componentId": "ie205",
+      "designator": "FID1"
+    },
+    {
+      "primitiveId": "ie210ie2",
+      "type": "Region",
+      "layerId": 71,
+      "net": "",
+      "bbox": {
+        "left": 4520.94488,
+        "right": 4649.05512,
+        "top": -3745.94488,
+        "bottom": -3874.05512
+      },
+      "locked": false,
+      "componentId": "ie210",
+      "designator": "FID2"
+    },
+    {
+      "primitiveId": "ie215ie2",
+      "type": "Region",
+      "layerId": 71,
+      "net": "",
+      "bbox": {
+        "left": 4525.94488,
+        "right": 4654.05512,
+        "top": -6570.944879999999,
+        "bottom": -6699.055120000001
+      },
+      "locked": false,
+      "componentId": "ie215",
+      "designator": "FID3"
+    },
+    {
+      "primitiveId": "ie255ie9",
+      "type": "Region",
+      "layerId": 3,
+      "net": "",
+      "bbox": {
+        "left": 3877.5090600000003,
+        "right": 4132.490940000001,
+        "top": -5552.50906,
+        "bottom": -5807.49094
+      },
+      "locked": false,
+      "componentId": "ie255",
+      "designator": "L4"
+    },
+    {
+      "primitiveId": "ie3773",
+      "type": "Region",
+      "layerId": 2,
+      "net": "",
+      "bbox": {
+        "left": 3949.9,
+        "right": 4580.1,
+        "top": -6074.9,
+        "bottom": -6300.1
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie3774",
+      "type": "Region",
+      "layerId": 1,
+      "net": "",
+      "bbox": {
+        "left": 3949.9,
+        "right": 4580.1,
+        "top": -6059.9,
+        "bottom": -6300.1
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie3775",
+      "type": "Region",
+      "layerId": 2,
+      "net": "",
+      "bbox": {
+        "left": 4199.9,
+        "right": 4235.1,
+        "top": -5594.9,
+        "bottom": -5650.1
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie3776",
+      "type": "Region",
+      "layerId": 2,
+      "net": "",
+      "bbox": {
+        "left": 4201.019609999999,
+        "right": 4241.219609999999,
+        "top": -5552.4,
+        "bottom": -5567.6
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie3777",
+      "type": "Region",
+      "layerId": 2,
+      "net": "",
+      "bbox": {
+        "left": 4439.9,
+        "right": 4465.1,
+        "top": -5929.9,
+        "bottom": -5945.1
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie3778",
+      "type": "Region",
+      "layerId": 2,
+      "net": "",
+      "bbox": {
+        "left": 4319.9,
+        "right": 4355.1,
+        "top": -5064.9,
+        "bottom": -5105.1
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie3779",
+      "type": "Region",
+      "layerId": 1,
+      "net": "",
+      "bbox": {
+        "left": 3905.4,
+        "right": 3975.1,
+        "top": -6290.4,
+        "bottom": -6690.1
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie3780",
+      "type": "Region",
+      "layerId": 2,
+      "net": "",
+      "bbox": {
+        "left": 3905.4,
+        "right": 3975.1,
+        "top": -6290.4,
+        "bottom": -6690.1
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie3787",
+      "type": "Region",
+      "layerId": 11,
+      "net": "",
+      "bbox": {
+        "left": 3546.2598449999996,
+        "right": 4654.527555000001,
+        "top": -3743.1102349999996,
+        "bottom": -6701.7716550000005
+      },
+      "locked": false
+    },
+    {
+      "primitiveId": "ie40ie4",
+      "type": "Region",
+      "layerId": 3,
+      "net": "",
+      "bbox": {
+        "left": 4529.754410629921,
+        "right": 4600.875510629921,
+        "top": -4069.43945,
+        "bottom": -4140.56055
+      },
+      "locked": false,
+      "componentId": "ie40",
+      "designator": "BUT1"
+    },
+    {
+      "primitiveId": "ie45ie4",
+      "type": "Region",
+      "layerId": 3,
+      "net": "",
+      "bbox": {
+        "left": 3599.1244893700787,
+        "right": 3670.245589370079,
+        "top": -4069.43945,
+        "bottom": -4140.56055
+      },
+      "locked": false,
+      "componentId": "ie45",
+      "designator": "RST1"
+    },
+    {
+      "primitiveId": "ie500ie2",
+      "type": "Region",
+      "layerId": 71,
+      "net": "",
+      "bbox": {
+        "left": 3550.94488,
+        "right": 3679.05512,
+        "top": -3745.94488,
+        "bottom": -3874.05512
+      },
+      "locked": false,
+      "componentId": "ie500",
+      "designator": "FID4"
+    },
+    {
+      "primitiveId": "ie505ie2",
+      "type": "Region",
+      "layerId": 71,
+      "net": "",
+      "bbox": {
+        "left": 4520.94488,
+        "right": 4649.05512,
+        "top": -3745.94488,
+        "bottom": -3874.05512
+      },
+      "locked": false,
+      "componentId": "ie505",
+      "designator": "FID5"
+    },
+    {
+      "primitiveId": "ie510ie2",
+      "type": "Region",
+      "layerId": 71,
+      "net": "",
+      "bbox": {
+        "left": 4525.94488,
+        "right": 4654.05512,
+        "top": -6570.944879999999,
+        "bottom": -6699.055120000001
+      },
+      "locked": false,
+      "componentId": "ie510",
+      "designator": "FID6"
+    },
+    {
+      "primitiveId": "ie535ie3",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4481.04579,
+        "right": 4632.95421,
+        "top": -4223.94579,
+        "bottom": -4375.8542099999995
+      },
+      "locked": false,
+      "componentId": "ie535",
+      "designator": "Sign_PB-Free"
+    },
+    {
+      "primitiveId": "ie540ie23",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4476.68861,
+        "right": 4518.31139,
+        "top": -3989.18861,
+        "bottom": -4030.81139
+      },
+      "locked": false,
+      "componentId": "ie540",
+      "designator": "Sign_RecycleBin"
+    },
+    {
+      "primitiveId": "ie540ie46",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4490,
+        "right": 4505,
+        "top": -4002.5,
+        "bottom": -4017.5
+      },
+      "locked": false,
+      "componentId": "ie540",
+      "designator": "Sign_RecycleBin"
+    },
+    {
+      "primitiveId": "ie545ie10",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4246.920545,
+        "right": 4292.079455,
+        "top": -5310.420544999999,
+        "bottom": -5355.579454999999
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie545ie11",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4199.466185,
+        "right": 4243.533815,
+        "top": -5436.966185,
+        "bottom": -5481.033815
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie545ie17",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4138.522905000001,
+        "right": 4183.477095,
+        "top": -5386.522905,
+        "bottom": -5431.477095
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie545ie19",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4075.3256349999997,
+        "right": 4119.674365,
+        "top": -5437.325635000001,
+        "bottom": -5481.674365
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie545ie2",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4458.340655,
+        "right": 4500.659345,
+        "top": -5368.840655,
+        "bottom": -5411.159345
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie545ie20",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 3847.154865,
+        "right": 3888.8451350000005,
+        "top": -5442.154865,
+        "bottom": -5483.845135
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie545ie32",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 3842.475015,
+        "right": 3886.524985,
+        "top": -5307.475015,
+        "bottom": -5351.524985000001
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie545ie34",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 3957.966185,
+        "right": 4002.033815,
+        "top": -5375.966184999999,
+        "bottom": -5420.033814999999
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie545ie8",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4247.703775,
+        "right": 4292.296225,
+        "top": -5437.703775,
+        "bottom": -5482.296225
+      },
+      "locked": false,
+      "componentId": "ie545",
+      "designator": "Logo_Olimex"
+    },
+    {
+      "primitiveId": "ie90ie4",
+      "type": "Region",
+      "layerId": 4,
+      "net": "",
+      "bbox": {
+        "left": 4235.03334,
+        "right": 4256.766659999999,
+        "top": -5963.233339999999,
+        "bottom": -5984.96666
+      },
+      "locked": false,
+      "componentId": "ie90",
+      "designator": "U4"
+    }
+  ],
+  "regionSourceRecords": [
+    {
+      "head": {
+        "type": "POLY",
+        "ticket": 3526,
+        "id": "ie3787"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "netName": "",
+        "layerId": 11,
+        "width": 5.9055,
+        "path": [
+          4651.5748,
+          -6698.8189,
+          "L",
+          3549.2126,
+          -6698.8189,
+          3549.2126,
+          -6450,
+          3595,
+          -6405,
+          3595,
+          -6055,
+          3549.2126,
+          -6010,
+          3549.2126,
+          -3746.063,
+          4651.5748,
+          -3746.063,
+          4651.5748,
+          -6698.8189
+        ],
+        "locked": false,
+        "zIndex": 3787,
+        "specialColor": null,
+        "polyType": "BOARD_OUTLINE"
+      }
+    },
+    {
+      "head": {
+        "type": "REGION",
+        "ticket": 3527,
+        "id": "ie3773"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "layerId": 2,
+        "width": 0.2,
+        "prohibitType": [
+          "COPPER"
+        ],
+        "path": [
+          [
+            3950,
+            -6300,
+            "L",
+            3950,
+            -6105,
+            3980,
+            -6075,
+            4025,
+            -6075,
+            4025,
+            -6105,
+            4580,
+            -6105,
+            4580,
+            -6300,
+            4530,
+            -6300,
+            3950,
+            -6300
+          ]
+        ],
+        "locked": false,
+        "name": "PROHIBIT",
+        "regionType": "PROHIBIT"
+      }
+    },
+    {
+      "head": {
+        "type": "REGION",
+        "ticket": 3528,
+        "id": "ie3774"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "layerId": 1,
+        "width": 0.2,
+        "prohibitType": [
+          "COPPER"
+        ],
+        "path": [
+          [
+            3950,
+            -6300,
+            "L",
+            3950,
+            -6105,
+            3995,
+            -6060,
+            4175,
+            -6060,
+            4220,
+            -6105,
+            4580,
+            -6105,
+            4580,
+            -6300,
+            3950,
+            -6300
+          ]
+        ],
+        "locked": false,
+        "name": "PROHIBIT",
+        "regionType": "PROHIBIT"
+      }
+    },
+    {
+      "head": {
+        "type": "REGION",
+        "ticket": 3529,
+        "id": "ie3775"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "layerId": 2,
+        "width": 0.2,
+        "prohibitType": [
+          "COPPER"
+        ],
+        "path": [
+          [
+            4200,
+            -5595,
+            "L",
+            4235,
+            -5595,
+            4235,
+            -5650,
+            4200,
+            -5650,
+            4200,
+            -5595
+          ]
+        ],
+        "locked": false,
+        "name": "PROHIBIT",
+        "regionType": "PROHIBIT"
+      }
+    },
+    {
+      "head": {
+        "type": "REGION",
+        "ticket": 3530,
+        "id": "ie3776"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "layerId": 2,
+        "width": 0.2,
+        "prohibitType": [
+          "COPPER"
+        ],
+        "path": [
+          [
+            4201.1196,
+            -5552.5,
+            "L",
+            4241.1196,
+            -5552.5,
+            4241.1196,
+            -5567.5,
+            4201.1196,
+            -5567.5,
+            4201.1196,
+            -5552.5
+          ]
+        ],
+        "locked": false,
+        "name": "PROHIBIT",
+        "regionType": "PROHIBIT"
+      }
+    },
+    {
+      "head": {
+        "type": "REGION",
+        "ticket": 3531,
+        "id": "ie3777"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "layerId": 2,
+        "width": 0.2,
+        "prohibitType": [
+          "COPPER"
+        ],
+        "path": [
+          [
+            4440,
+            -5930,
+            "L",
+            4465,
+            -5930,
+            4465,
+            -5945,
+            4440,
+            -5945,
+            4440,
+            -5930
+          ]
+        ],
+        "locked": false,
+        "name": "PROHIBIT",
+        "regionType": "PROHIBIT"
+      }
+    },
+    {
+      "head": {
+        "type": "REGION",
+        "ticket": 3532,
+        "id": "ie3778"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "layerId": 2,
+        "width": 0.2,
+        "prohibitType": [
+          "COPPER"
+        ],
+        "path": [
+          [
+            4355,
+            -5065,
+            "L",
+            4355,
+            -5105,
+            4320,
+            -5105,
+            4320,
+            -5065,
+            4355,
+            -5065
+          ]
+        ],
+        "locked": false,
+        "name": "PROHIBIT",
+        "regionType": "PROHIBIT"
+      }
+    },
+    {
+      "head": {
+        "type": "REGION",
+        "ticket": 3533,
+        "id": "ie3779"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "layerId": 1,
+        "width": 0.2,
+        "prohibitType": [
+          "TRACK",
+          "COPPER"
+        ],
+        "path": [
+          [
+            3975,
+            -6690,
+            "L",
+            3932.5,
+            -6690,
+            3932.5,
+            -6485,
+            3905.5,
+            -6458,
+            3905.5,
+            -6302,
+            3925,
+            -6290.5,
+            3925,
+            -6425,
+            3975,
+            -6475,
+            3975,
+            -6690
+          ]
+        ],
+        "locked": false,
+        "name": "PROHIBIT",
+        "regionType": "PROHIBIT"
+      }
+    },
+    {
+      "head": {
+        "type": "REGION",
+        "ticket": 3534,
+        "id": "ie3780"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "layerId": 2,
+        "width": 0.2,
+        "prohibitType": [
+          "TRACK",
+          "COPPER"
+        ],
+        "path": [
+          [
+            3975,
+            -6690,
+            "L",
+            3932.5,
+            -6690,
+            3932.5,
+            -6485,
+            3905.5,
+            -6458,
+            3905.5,
+            -6302,
+            3925,
+            -6290.5,
+            3925,
+            -6425,
+            3975,
+            -6475,
+            3975,
+            -6690
+          ]
+        ],
+        "locked": false,
+        "name": "PROHIBIT",
+        "regionType": "PROHIBIT"
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "ie3773",
+      "layer": 2,
+      "types": [
+        7
+      ],
+      "bbox": {
+        "left": 3949.9,
+        "right": 4580.1,
+        "top": -6074.9,
+        "bottom": -6300.1
+      },
+      "widthMil": 0.2,
+      "path": [
+        3950,
+        -6300,
+        "L",
+        3950,
+        -6105,
+        3980,
+        -6075,
+        4025,
+        -6075,
+        4025,
+        -6105,
+        4580,
+        -6105,
+        4580,
+        -6300,
+        4530,
+        -6300,
+        3950,
+        -6300
+      ]
+    },
+    {
+      "id": "ie3774",
+      "layer": 1,
+      "types": [
+        7
+      ],
+      "bbox": {
+        "left": 3949.9,
+        "right": 4580.1,
+        "top": -6059.9,
+        "bottom": -6300.1
+      },
+      "widthMil": 0.2,
+      "path": [
+        3950,
+        -6300,
+        "L",
+        3950,
+        -6105,
+        3995,
+        -6060,
+        4175,
+        -6060,
+        4220,
+        -6105,
+        4580,
+        -6105,
+        4580,
+        -6300,
+        3950,
+        -6300
+      ]
+    },
+    {
+      "id": "ie3775",
+      "layer": 2,
+      "types": [
+        7
+      ],
+      "bbox": {
+        "left": 4199.9,
+        "right": 4235.1,
+        "top": -5594.9,
+        "bottom": -5650.1
+      },
+      "widthMil": 0.2,
+      "path": [
+        4200,
+        -5595,
+        "L",
+        4235,
+        -5595,
+        4235,
+        -5650,
+        4200,
+        -5650,
+        4200,
+        -5595
+      ]
+    },
+    {
+      "id": "ie3776",
+      "layer": 2,
+      "types": [
+        7
+      ],
+      "bbox": {
+        "left": 4201.019609999999,
+        "right": 4241.219609999999,
+        "top": -5552.4,
+        "bottom": -5567.6
+      },
+      "widthMil": 0.2,
+      "path": [
+        4201.1196,
+        -5552.5,
+        "L",
+        4241.1196,
+        -5552.5,
+        4241.1196,
+        -5567.5,
+        4201.1196,
+        -5567.5,
+        4201.1196,
+        -5552.5
+      ]
+    },
+    {
+      "id": "ie3777",
+      "layer": 2,
+      "types": [
+        7
+      ],
+      "bbox": {
+        "left": 4439.9,
+        "right": 4465.1,
+        "top": -5929.9,
+        "bottom": -5945.1
+      },
+      "widthMil": 0.2,
+      "path": [
+        4440,
+        -5930,
+        "L",
+        4465,
+        -5930,
+        4465,
+        -5945,
+        4440,
+        -5945,
+        4440,
+        -5930
+      ]
+    },
+    {
+      "id": "ie3778",
+      "layer": 2,
+      "types": [
+        7
+      ],
+      "bbox": {
+        "left": 4319.9,
+        "right": 4355.1,
+        "top": -5064.9,
+        "bottom": -5105.1
+      },
+      "widthMil": 0.2,
+      "path": [
+        4355,
+        -5065,
+        "L",
+        4355,
+        -5105,
+        4320,
+        -5105,
+        4320,
+        -5065,
+        4355,
+        -5065
+      ]
+    },
+    {
+      "id": "ie3779",
+      "layer": 1,
+      "types": [
+        5,
+        7
+      ],
+      "bbox": {
+        "left": 3905.4,
+        "right": 3975.1,
+        "top": -6290.4,
+        "bottom": -6690.1
+      },
+      "widthMil": 0.2,
+      "path": [
+        3975,
+        -6690,
+        "L",
+        3932.5,
+        -6690,
+        3932.5,
+        -6485,
+        3905.5,
+        -6458,
+        3905.5,
+        -6302,
+        3925,
+        -6290.5,
+        3925,
+        -6425,
+        3975,
+        -6475,
+        3975,
+        -6690
+      ]
+    },
+    {
+      "id": "ie3780",
+      "layer": 2,
+      "types": [
+        5,
+        7
+      ],
+      "bbox": {
+        "left": 3905.4,
+        "right": 3975.1,
+        "top": -6290.4,
+        "bottom": -6690.1
+      },
+      "widthMil": 0.2,
+      "path": [
+        3975,
+        -6690,
+        "L",
+        3932.5,
+        -6690,
+        3932.5,
+        -6485,
+        3905.5,
+        -6458,
+        3905.5,
+        -6302,
+        3925,
+        -6290.5,
+        3925,
+        -6425,
+        3975,
+        -6475,
+        3975,
+        -6690
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "ie1497",
+      "layer": 2,
+      "widthMil": 40,
+      "a": [
+        3600,
+        -5115
+      ],
+      "b": [
+        3600,
+        -5151.181102362205
+      ]
+    },
+    {
+      "id": "ie1499",
+      "layer": 1,
+      "widthMil": 40,
+      "a": [
+        3625,
+        -5115
+      ],
+      "b": [
+        3600,
+        -5140.000000000001
+      ]
+    },
+    {
+      "id": "ie1500",
+      "layer": 1,
+      "widthMil": 40,
+      "a": [
+        3600,
+        -5140.000000000001
+      ],
+      "b": [
+        3600,
+        -5150
+      ]
+    },
+    {
+      "id": "ie1501",
+      "layer": 1,
+      "widthMil": 20,
+      "a": [
+        3675,
+        -5065.000000000001
+      ],
+      "b": [
+        3625,
+        -5115
+      ]
+    },
+    {
+      "id": "ie1502",
+      "layer": 1,
+      "widthMil": 20,
+      "a": [
+        3730.0000000000005,
+        -5065.000000000001
+      ],
+      "b": [
+        3675,
+        -5065.000000000001
+      ]
+    },
+    {
+      "id": "ie1503",
+      "layer": 2,
+      "widthMil": 30,
+      "a": [
+        3753.5,
+        -5065.000000000001
+      ],
+      "b": [
+        3730.0000000000005,
+        -5065.000000000001
+      ]
+    },
+    {
+      "id": "ie1504",
+      "layer": 2,
+      "widthMil": 30,
+      "a": [
+        3760.1000000000004,
+        -5071.599999999999
+      ],
+      "b": [
+        3753.5,
+        -5065.000000000001
+      ]
+    },
+    {
+      "id": "ie1505",
+      "layer": 2,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3583.998700787402,
+        -4751.9987007874015
+      ],
+      "b": [
+        3583.998700787402,
+        -4547.220078740158
+      ]
+    },
+    {
+      "id": "ie1506",
+      "layer": 2,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3644.0000393700793,
+        -4812.000039370078
+      ],
+      "b": [
+        3583.998700787402,
+        -4751.9987007874015
+      ]
+    },
+    {
+      "id": "ie1507",
+      "layer": 2,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3607.4392913385827,
+        -4523.779488188977
+      ],
+      "b": [
+        3621.2187795275586,
+        -4510
+      ]
+    },
+    {
+      "id": "ie1508",
+      "layer": 2,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3583.998700787402,
+        -4547.220078740158
+      ],
+      "b": [
+        3607.4392913385827,
+        -4523.779488188977
+      ]
+    },
+    {
+      "id": "ie1509",
+      "layer": 2,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3600,
+        -5115
+      ],
+      "b": [
+        3644.0000393700793,
+        -5070.999960629922
+      ]
+    },
+    {
+      "id": "ie1511",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3634.9982677165362,
+        -4496.220511811024
+      ],
+      "b": [
+        3621.2187795275586,
+        -4510
+      ]
+    },
+    {
+      "id": "ie1512",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3650,
+        -4405
+      ],
+      "b": [
+        3650,
+        -4481.2187795275595
+      ]
+    },
+    {
+      "id": "ie1513",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3640,
+        -4395
+      ],
+      "b": [
+        3650,
+        -4405
+      ]
+    },
+    {
+      "id": "ie1514",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3650,
+        -4481.2187795275595
+      ],
+      "b": [
+        3634.9982677165362,
+        -4496.220511811024
+      ]
+    },
+    {
+      "id": "ie1515",
+      "layer": 1,
+      "widthMil": 20,
+      "a": [
+        3634.685039370079,
+        -4190.708661417323
+      ],
+      "b": [
+        3640,
+        -4196.023622047244
+      ]
+    },
+    {
+      "id": "ie1516",
+      "layer": 1,
+      "widthMil": 20,
+      "a": [
+        3640,
+        -4196.023622047244
+      ],
+      "b": [
+        3640,
+        -4255
+      ]
+    },
+    {
+      "id": "ie1517",
+      "layer": 1,
+      "widthMil": 20,
+      "a": [
+        3640,
+        -4255
+      ],
+      "b": [
+        3640,
+        -4280
+      ]
+    },
+    {
+      "id": "ie1518",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3640,
+        -4280
+      ],
+      "b": [
+        3640,
+        -4395
+      ]
+    },
+    {
+      "id": "ie1519",
+      "layer": 1,
+      "widthMil": 20,
+      "a": [
+        3634.685039370079,
+        -4190.708661417323
+      ],
+      "b": [
+        3654.2913385826773,
+        -4190.708661417323
+      ]
+    },
+    {
+      "id": "ie1520",
+      "layer": 1,
+      "widthMil": 20,
+      "a": [
+        3654.2913385826773,
+        -4190.708661417323
+      ],
+      "b": [
+        3675,
+        -4170
+      ]
+    },
+    {
+      "id": "ie1521",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3741.929133858268,
+        -3908.070866141733
+      ],
+      "b": [
+        3765.354330708661,
+        -3908.070866141733
+      ]
+    },
+    {
+      "id": "ie1522",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3685.0000000000005,
+        -4035.0000000000005
+      ],
+      "b": [
+        3685.0000000000005,
+        -3965
+      ]
+    },
+    {
+      "id": "ie1523",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3685.0000000000005,
+        -3965
+      ],
+      "b": [
+        3741.929133858268,
+        -3908.070866141733
+      ]
+    },
+    {
+      "id": "ie1524",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3692.8976771653543,
+        -4042.8976771653543
+      ],
+      "b": [
+        3685.0000000000005,
+        -4035.0000000000005
+      ]
+    },
+    {
+      "id": "ie1525",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3675,
+        -4170
+      ],
+      "b": [
+        3692.8976771653543,
+        -4152.102322834646
+      ]
+    },
+    {
+      "id": "ie1526",
+      "layer": 1,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3692.8976771653543,
+        -4152.102322834646
+      ],
+      "b": [
+        3692.8976771653543,
+        -4042.8976771653543
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "name": "baseline",
+      "requested": {
+        "1": {
+          "minValue": 0.1524,
+          "defaultValue": 0.1524,
+          "maxValue": 2.54
+        }
+      },
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.1524,
+            "defaultValue": 0.1524,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 42,
+      "failedItems": 0,
+      "target": [
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        }
+      ]
+    },
+    {
+      "name": "all-min-8",
+      "requested": {
+        "1": {
+          "minValue": 0.2032,
+          "defaultValue": 0.2032,
+          "maxValue": 2.54
+        }
+      },
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.2032,
+            "defaultValue": 0.2032,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 1220,
+      "failedItems": 0,
+      "target": [
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1505",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1507",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1508",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1511",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1512",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1513",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1514",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1518",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1521",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1522",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1523",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1524",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1525",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1526",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        }
+      ]
+    },
+    {
+      "name": "all-max-5",
+      "requested": {
+        "1": {
+          "minValue": 0.1016,
+          "defaultValue": 0.1016,
+          "maxValue": 0.127
+        }
+      },
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.1016,
+            "defaultValue": 0.1016,
+            "maxValue": 0.127
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 2901,
+      "failedItems": 0,
+      "target": [
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1497",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1503",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1504",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1505",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1507",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1508",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1499",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1500",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1501",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1502",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1511",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1512",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1513",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1514",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1515",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1516",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1517",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1518",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1519",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1520",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1521",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1522",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1523",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1524",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1525",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1526",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        }
+      ]
+    },
+    {
+      "name": "bottom-default",
+      "requested": {
+        "1": {
+          "minValue": 0.2032,
+          "defaultValue": 0.2032,
+          "maxValue": 2.54
+        },
+        "2": {
+          "minValue": 0.1524,
+          "defaultValue": 0.1524,
+          "maxValue": 2.54
+        }
+      },
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.2032,
+            "defaultValue": 0.2032,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.15239999999999998,
+            "defaultValue": 0.15239999999999998,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 440,
+      "failedItems": 0,
+      "target": [
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1511",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1512",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1513",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1514",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1518",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1521",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1522",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1523",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1524",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1525",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1526",
+          "layers": [
+            1
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        }
+      ]
+    },
+    {
+      "name": "bottom-max-5",
+      "requested": {
+        "1": {
+          "minValue": 0.1524,
+          "defaultValue": 0.1524,
+          "maxValue": 2.54
+        },
+        "2": {
+          "minValue": 0.1016,
+          "defaultValue": 0.1016,
+          "maxValue": 0.127
+        }
+      },
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.15239999999999998,
+            "defaultValue": 0.15239999999999998,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.1016,
+            "defaultValue": 0.1016,
+            "maxValue": 0.127
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 1757,
+      "failedItems": 0,
+      "target": [
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1497",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1503",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1504",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1505",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1507",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1508",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        }
+      ]
+    },
+    {
+      "name": "bottom-min-8",
+      "requested": {
+        "1": {
+          "minValue": 0.1524,
+          "defaultValue": 0.1524,
+          "maxValue": 2.54
+        },
+        "2": {
+          "minValue": 0.2032,
+          "defaultValue": 0.2032,
+          "maxValue": 2.54
+        }
+      },
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.15239999999999998,
+            "defaultValue": 0.15239999999999998,
+            "maxValue": 2.54
+          },
+          "2": {
+            "minValue": 0.2032,
+            "defaultValue": 0.2032,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 822,
+      "failedItems": 0,
+      "target": [
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1505",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1507",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1508",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "Track Error",
+          "rule": "Default",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Default"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        }
+      ]
+    },
+    {
+      "name": "restored",
+      "requested": {
+        "1": {
+          "minValue": 0.1524,
+          "defaultValue": 0.1524,
+          "maxValue": 2.54
+        }
+      },
+      "read": {
+        "status": 1,
+        "data": {
+          "1": {
+            "minValue": 0.15239999999999998,
+            "defaultValue": 0.15239999999999998,
+            "maxValue": 2.54
+          }
+        }
+      },
+      "state": "failed",
+      "totalCount": 42,
+      "failedItems": 0,
+      "target": [
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1509",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        },
+        {
+          "kind": "No Connection",
+          "rule": "Common",
+          "obj1": "ie1506",
+          "layers": [
+            2
+          ],
+          "explanation": "Common"
+        }
+      ]
+    }
+  ]
+}
