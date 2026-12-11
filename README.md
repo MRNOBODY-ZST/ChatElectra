@@ -6,6 +6,8 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 **希望看着插件改板时**，可以对 Codex 或 Claude Code 说「列出我的可见 EDA 窗口，在 TinyFPGA-BX 工程的配对副本上补回 LED 断线，完成后把画布留在新线上」。工作台通过官方 MCP 找窗口，已安装的插件在该窗口创建副本、落铜、保存。一次可见实测把 LED 飞线从 1 降至 0，全板 DRC 从 21 降至 19，板上只新增一段顶层铜。0.7.0 公开预览版支持从工程首页发现 Board、打开指定 PCB 和定点缩放。[0.7.0 预览安装包](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.7.0) · [前后画面与工程回读](docs/evidence/visible-led/README.md) · [可见会话发现](companion/README.md)
 
+**从空白工程开始**，在已装 0.8.0 的客户端对 Harness 说「在 D 盘 Projects 目录新建一个工程，增加第二块 Board，并打开它的 PCB」。插件通过专业版 SDK 创建本地 EPRJ3、原理图与 PCB。工作台 1.10.0 负责找到目标窗口、传回图像。实机在可见窗口创建两块 Board 后冷重开，四份设计文档和两页原理图的 UUID 配对一致。0.8.0 以预览版发布，完整 A/B/C 同包验收对应 0.6.1。[下载 0.8.0 EEXT](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.8.0/chatelectra-bridge-0.8.0.eext) · [可见建板步骤](companion/README.md#在可见窗口建工程和-board) · [实机回执](docs/evidence/visible-project-creation-080.json)
+
 **#嘉立创EDA AI生态热身赛**　[中文演示 · 4 分 42 秒](docs/demo/README.md) · [0.6.1 插件、校验和与工程回执](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.1) · [赛事立项与提交](docs/contest-entry.md)
 
 | 在嘉立创专业版重开的工程 | 实际结果 |
