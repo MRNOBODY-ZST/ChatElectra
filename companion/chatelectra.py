@@ -55,10 +55,14 @@ def bank_file_hashes(work):
             if path.is_file()}
 
 
-def verify_bank_decision(work, variant, source_id, targets):
+def verify_bank_decision(work, variant, source_id, targets, harness="codex"):
     decision = variant["modelDecision"]
     saved = json.loads((work / "output" / ("model-" + variant["alternate"]["name"] + ".json")).read_bytes())
     ensure(decision == saved and decision["seconds"] > 0 and decision["cli"], "ECO model evidence differs")
+    ensure(decision.get("provider", "codex") == harness, "ECO model provider differs")
+    if harness == "claude":
+        ensure(decision.get("reportedModel") and decision.get("answerSource") in ("structured_output", "result"),
+               "Claude model identity or structured answer missing")
     reads = decision["reads"]
     ensure(reads and all(r["tool"] == "inspect_placement_group" and r["observation"]["boardId"] == source_id
                          and r["observation"]["unit"] == "mil" for r in reads), "ECO model inspection was not bound to source")
@@ -74,16 +78,16 @@ def verify_bank_decision(work, variant, source_id, targets):
            "executed coordinates differ from model output")
 
 
-def verify_bank(work, planned, receipt, model):
+def verify_bank(work, planned, receipt, model, harness="codex"):
     ensure(receipt["files"] == bank_file_hashes(work), "saved ECO project or evidence digest differs")
-    ensure(receipt["model"] is model, "ECO run mode differs")
+    ensure(receipt["model"] is model and receipt.get("harness", "codex") == harness, "ECO run mode differs")
     for folder in (work / "output", work / "reopened"):
         ensure(len(list(folder.glob("*.eprj3"))) == 1 and len(list((folder / "pcb").glob("*.epcb2"))) == 5
                and len(list((folder / "sch").rglob("*.esch2"))) == 1, "incomplete saved ECO project")
-    verify_bank_reports(work, planned, model)
+    verify_bank_reports(work, planned, model, harness)
 
 
-def verify_bank_reports(work, planned, model):
+def verify_bank_reports(work, planned, model, harness="codex"):
     host = json.loads((work / "output/bank-report.json").read_bytes())
     reopened = json.loads((work / "reopened/reopen-report.json").read_bytes())
     schematic = json.loads((work / "output/schematic-readback.json").read_bytes())
@@ -117,9 +121,9 @@ def verify_bank_reports(work, planned, model):
     targets = {channel + "_" + side for channel in planned["groups"][0]["channels"] for side in ("DUT", "RACK")}
     for v in variants:
         change, saved = v["alternate"], v["replacement"]
-        ensure(v.get("decision", "fixture-input") == ("codex" if model else "fixture-input"), "ECO decision source differs")
+        ensure(v.get("decision", "fixture-input") == (harness if model else "fixture-input"), "ECO decision source differs")
         if model:
-            verify_bank_decision(work, v, source_id, targets)
+            verify_bank_decision(work, v, source_id, targets, harness)
         ensure(saved["placementSourceId"] == v["placementBoardId"] and saved["geometryVerified"] and saved["protectedRecordsVerified"]
                and saved["boardDrcState"] == "passed" and not saved["remainingDrc"] and set(saved["ratlines"]) == nets
                and not any(saved["ratlines"].values()), "ECO replacement failed or used another placement")
@@ -222,7 +226,7 @@ def verify(run_dir):
             ensure(img["file"] in ("before.png","after.png") and
                    digest((run_dir/"output"/img["file"]).read_bytes())==img["sha256"],"MCU image differs")
     elif name == "eco-4l-bank":
-        verify_bank(run_dir, planned, result, manifest["model"])
+        verify_bank(run_dir, planned, result, manifest["model"], manifest.get("harness", "codex"))
     elif name == "eco-4l":
         ensure(result["copperStack"]==[1,15,16,2] and len(result["variants"])==2,"incomplete ECO cases")
         for v in result["variants"]:
@@ -328,6 +332,8 @@ def run_case(args):
                      "--to", str(work / "reopened")]]
         if args.model:
             commands[0].append("--model")
+        elif args.harness:
+            commands[0].extend(["--harness", args.harness])
     if name=="blocked-channel" and use_model:
         command.extend(["--harness", args.harness or "codex"])
         if evidence_mode:
@@ -355,7 +361,8 @@ def run_case(args):
             if name=="mcu-2l":
                 (work/"report.json").write_bytes((work/"output/report.json").read_bytes())
             if name == "eco-4l-bank":
-                receipt = {"fixture": json.loads(fixture)["title"], "model": args.model, "files": bank_file_hashes(work)}
+                receipt = {"fixture": json.loads(fixture)["title"], "model": use_model,
+                           "harness": args.harness or "codex", "files": bank_file_hashes(work)}
                 (work/"report.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf8")
             evidence = verify(work)
         except (Exception, KeyboardInterrupt) as exc:
