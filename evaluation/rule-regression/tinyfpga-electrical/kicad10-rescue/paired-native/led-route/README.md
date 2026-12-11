@@ -23,7 +23,7 @@
 python -B evaluation/probe_tinyfpga_electrical_route.py --export-masked-project ./tinyfpga-led-demo
 ```
 
-在嘉立创 EDA 专业版打开 `tinyfpga-led-demo/TinyFPGA-BX/TinyFPGA-BX.eprj3`，选择唯一的 Board `TinyFPGA-BX_1` 下的 PCB。导出命令只在本地解包、校验和写文件。固定版原生配对 ZIP 及输出 PCB 均核验 SHA-256，PCB 仅移除顶层 LED 记录 `ie1066`，源板的 803 条 LINE 剩 802 条，其中 LED 为 13 条。原理图、工程树、嵌入封装及其他 PCB 记录保留。输出文件的 802 条走线均与已冷开真机遮盖基线按网、层、宽度与端点匹配；该基线中 LED 有 1 条飞线，另有 2 条 +3V3 飞线。导出的新目录尚未由此次离线命令实机重开，打开后可从该板自己的 `inspectNet` 再读两端锚点。[基线原文](before.json.gz)
+在嘉立创 EDA 专业版打开 `tinyfpga-led-demo/TinyFPGA-BX/TinyFPGA-BX.eprj3`，选择唯一的 Board `TinyFPGA-BX_1` 下的 PCB。导出命令只在本地解包、校验和写文件。固定版原生配对 ZIP 及输出 PCB 均核验 SHA-256，PCB 仅移除顶层 LED 记录 `ie1066`，源板的 803 条 LINE 剩 802 条，其中 LED 为 13 条。原理图、工程树、嵌入封装及其他 PCB 记录保留。输出文件的 802 条走线均与已冷开真机遮盖基线按网、层、宽度与端点匹配；该基线中 LED 有 1 条飞线，另有 2 条 +3V3 飞线。随后在新路径的可见 LCEDA Pro 4.1.128 窗口从起始页打开这份导出，已安装的 0.6.1 插件实际读回 45 个器件、70 个网、802 条走线、77 个过孔。全板有 2 条 +3V3 飞线和 1 条 LED 飞线，完整 PCB DRC 为 21 项。[本次独立可见窗口回执](exported-visible.json)[基线原文](before.json.gz)
 
 ## 复算及现场回归
 

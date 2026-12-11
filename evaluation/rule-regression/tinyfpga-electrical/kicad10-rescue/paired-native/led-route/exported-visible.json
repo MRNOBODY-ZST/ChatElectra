@@ -1,0 +1,24 @@
+{
+  "headless": false,
+  "sessionId": "5017f710-2489-4d61-ba83-dcbfbee9f65d",
+  "inputNativePcbSha256": "bbfaf6bc64598694778db4fe9c66956412cb2e76f3ce3a52584eb60f3c93eb02",
+  "plugin": "0.6.1",
+  "host": "4.1.128",
+  "projectId": "98ef9471f357b74267db5bbedb6820d2b43d9b89cd713f4ea3ad446ccb0ee19b",
+  "boardId": "9a1a58e3baa3917f",
+  "parentBoard": "TinyFPGA-BX_1",
+  "counts": {
+    "components": 45,
+    "nets": 70,
+    "copperLayers": 4,
+    "tracks": 802,
+    "vias": 77
+  },
+  "ledRatlines": 1,
+  "allRatlines": [
+    "+3V3",
+    "+3V3",
+    "LED"
+  ],
+  "drc": 21
+}
