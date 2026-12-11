@@ -1,0 +1,512 @@
+{
+  "board": "esp32-poe",
+  "revision": "deb38a377d50eadb04ddc7118a17a5ae58b1ee53",
+  "sourceSha256": "d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6",
+  "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.1",
+    "host": "4.1.128",
+    "packageSha256": "03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce"
+  },
+  "scope": {
+    "boardId": "52caa9452ee66dee",
+    "projectId": "3437e650e184abac01202685df99e9f04495002515a04fab084be1b4f4cf4beb",
+    "tabId": "52caa9452ee66dee@3437e650e184abac01202685df99e9f04495002515a04fab084be1b4f4cf4beb",
+    "rat": {
+      "primitiveId": "ratie1509ie1506",
+      "net": "/ESP_EN",
+      "startId": "ie1509",
+      "endId": "ie1506",
+      "start": {
+        "x": 3644.0000393700793,
+        "y": -5070.999960629922
+      },
+      "end": {
+        "x": 3644.0000393700793,
+        "y": -4812.000039370078
+      },
+      "length": 258.99992125984284,
+      "locked": false
+    },
+    "anchors": [
+      {
+        "id": "ie1509",
+        "net": "/ESP_EN",
+        "layer": 2,
+        "widthMil": 6.000000000000001,
+        "a": [
+          3600,
+          -5115
+        ],
+        "b": [
+          3644.0000393700793,
+          -5070.999960629922
+        ]
+      },
+      {
+        "id": "ie1506",
+        "net": "/ESP_EN",
+        "layer": 2,
+        "widthMil": 6.000000000000001,
+        "a": [
+          3644.0000393700793,
+          -4812.000039370078
+        ],
+        "b": [
+          3583.998700787402,
+          -4751.9987007874015
+        ]
+      }
+    ],
+    "sourceAnchors": [
+      {
+        "head": {
+          "type": "LINE",
+          "ticket": 1387,
+          "id": "ie1506"
+        },
+        "data": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "/ESP_EN",
+          "layerId": 2,
+          "startX": 3644,
+          "startY": -4812,
+          "endX": 3583.9987,
+          "endY": -4751.9987,
+          "width": 6,
+          "locked": false,
+          "zIndex": 1506
+        }
+      },
+      {
+        "head": {
+          "type": "LINE",
+          "ticket": 1390,
+          "id": "ie1509"
+        },
+        "data": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "/ESP_EN",
+          "layerId": 2,
+          "startX": 3600,
+          "startY": -5115,
+          "endX": 3644,
+          "endY": -5071,
+          "width": 6,
+          "locked": false,
+          "zIndex": 1509
+        }
+      }
+    ],
+    "frames": [
+      {
+        "id": "ie3782",
+        "net": "Earth",
+        "layer": 2,
+        "priority": 2,
+        "method": "solid",
+        "fillCount": 2
+      },
+      {
+        "id": "ie3783",
+        "net": "Net-(C2-Pad2)",
+        "layer": 2,
+        "priority": 3,
+        "method": "solid",
+        "fillCount": 1
+      },
+      {
+        "id": "ie3785",
+        "net": "GND",
+        "layer": 2,
+        "priority": 5,
+        "method": "solid",
+        "fillCount": 37
+      }
+    ],
+    "pairs": {
+      "Safe Spacing": [],
+      "Creepage Distance": []
+    },
+    "regionRules": [],
+    "spacing": {
+      "Default": {
+        "editName": "Default",
+        "unit": "mm",
+        "isSetDefault": true,
+        "column": [
+          "Track",
+          "SMD Pad",
+          "TH Pad",
+          "SMD Test Point",
+          "TH Test Point",
+          "Via",
+          "Fill Region/Teardrop",
+          "Copper/Plane Zone",
+          "Slot Region",
+          "Line",
+          "Text/Image",
+          "Board Outline"
+        ],
+        "row": [
+          "Track",
+          "SMD Pad",
+          "TH Pad",
+          "SMD Test Point",
+          "TH Test Point",
+          "Via",
+          "Fill Region/Teardrop",
+          "Copper/Plane Zone",
+          "Slot Region",
+          "Line",
+          "Text/Image",
+          "Board Outline",
+          "Hole"
+        ],
+        "status": 0,
+        "tables": {
+          "1": {
+            "status": 1,
+            "content": [
+              [
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "assignments": [
+      {
+        "type": "net",
+        "name": "/ESP_EN",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": null,
+        "Plane Safe Spacing": null,
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      },
+      {
+        "type": "net",
+        "name": "GND",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": null,
+        "Plane Safe Spacing": null,
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      }
+    ],
+    "differentlyCasedDirectNames": [
+      "EARTH",
+      "NET-(C2-PAD2)"
+    ]
+  },
+  "individualRuleReferences": {
+    "reason": "unresolved-spacing-reference:/ESP_EN"
+  },
+  "measurement": {
+    "status": "bounded",
+    "kind": "unrouted-bottom-gap/v1",
+    "boardId": "52caa9452ee66dee",
+    "sessionId": "314ffdf8-2f61-4d8f-b283-84ffcf4b9fed",
+    "projectId": "3437e650e184abac01202685df99e9f04495002515a04fab084be1b4f4cf4beb",
+    "designSha256": "327fd54b9a0c6df42b0358f7b2f64df5b49d9c06a6597419064e729d2f2ed86f",
+    "fillInventorySha256": "4668efa97e3f16e66d2a0c264515cb2aa38145f06fe01eb651393645d04e2689",
+    "net": "/ESP_EN",
+    "layer": 2,
+    "ratlineId": "ratie1509ie1506",
+    "tabId": "52caa9452ee66dee@3437e650e184abac01202685df99e9f04495002515a04fab084be1b4f4cf4beb",
+    "startId": "ie1509",
+    "endId": "ie1506",
+    "pourNets": [
+      "GND",
+      "Earth",
+      "Net-(C2-Pad2)"
+    ],
+    "pourFrames": [
+      {
+        "parent": "ie3782",
+        "pouredId": "ie3782",
+        "fillCount": 2,
+        "net": "Earth"
+      },
+      {
+        "parent": "ie3783",
+        "pouredId": "ie3783",
+        "fillCount": 1,
+        "net": "Net-(C2-Pad2)"
+      },
+      {
+        "parent": "ie3785",
+        "pouredId": "ie3785",
+        "fillCount": 37,
+        "net": "GND"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "ie1509",
+        "line": 4126,
+        "startNm": [
+          91440000,
+          -129921000
+        ],
+        "endNm": [
+          92557600,
+          -128803400
+        ],
+        "diameterNm": 152400
+      },
+      {
+        "id": "ie1506",
+        "line": 4120,
+        "startNm": [
+          92557600,
+          -122224800
+        ],
+        "endNm": [
+          91033570,
+          -120700770
+        ],
+        "diameterNm": 152400
+      }
+    ],
+    "gap": {
+      "net": "/ESP_EN",
+      "layer": 2,
+      "startId": "ie1509",
+      "endId": "ie1506",
+      "start": [
+        3644.0000393700793,
+        -5070.999960629922
+      ],
+      "end": [
+        3644.0000393700793,
+        -4812.000039370078
+      ],
+      "widthMil": 6.000000000000001,
+      "anchors": [
+        {
+          "id": "ie1509",
+          "net": "/ESP_EN",
+          "layer": 2,
+          "a": [
+            3600,
+            -5115
+          ],
+          "b": [
+            3644.0000393700793,
+            -5070.999960629922
+          ],
+          "widthMil": 6.000000000000001
+        },
+        {
+          "id": "ie1506",
+          "net": "/ESP_EN",
+          "layer": 2,
+          "a": [
+            3644.0000393700793,
+            -4812.000039370078
+          ],
+          "b": [
+            3583.998700787402,
+            -4751.9987007874015
+          ],
+          "widthMil": 6.000000000000001
+        }
+      ]
+    },
+    "projectedCandidate": {
+      "startNm": [
+        92557600,
+        -128803400
+      ],
+      "endNm": [
+        92557600,
+        -122224800
+      ],
+      "diameterNm": 152400
+    },
+    "coordinateGridNm": 10,
+    "endpointAbsErrorPerAxisNm": [
+      [
+        1.00000001422,
+        0.9999999812
+      ],
+      [
+        1.00000001422,
+        0.9999999812
+      ]
+    ],
+    "diameterAbsErrorNm": 2.54e-11,
+    "registrationTolerancePerCoordinateAndDiameterNm": 5,
+    "identicalPlottedStraightStrokeCount": 0,
+    "nativeSha256": "ce3ba6456ecb3e4636de53b0c824b0a61d378272ec4edd472a6e0e943519f421",
+    "gerberSha256": {
+      "bottom-full.gbl": "f1a6559091ad8f207ae0c122dc16aa34a76a7fb0363515bd3ec15bcc3cd983f3",
+      "bottom-copperfilled.gbl": "e8c9207ccb6d6cb1c6c9bdbc15522af5c7540e42ebfd57cb9fdb4556d2f7848a"
+    },
+    "objectCounts": {
+      "region": 40
+    },
+    "lowerNm": 431800.0,
+    "upperNm": 431800.0,
+    "lowerMil": 17.0,
+    "upperMil": 17.0,
+    "upperWitness": {
+      "objectIndex": 31,
+      "primitive": "region",
+      "sourceLine": 1665,
+      "witness": "nearest-point"
+    },
+    "arcBoxesChecked": 0,
+    "requestedArcToleranceNm": 20,
+    "nativeCandidateClearance": {
+      "source": "native-mil-endpoints-and-width-to-current-pour-plot",
+      "maxEndpointDisplacementUpperNm": 2,
+      "radiusDifferenceUpperNm": 1,
+      "lowerNm": 431797.0,
+      "upperNm": 431803.0
+    },
+    "nominalRuleReview": {
+      "status": "unknown",
+      "scope": "nominal-track-to-bottom-pour-union",
+      "regionalAndManufacturingApplicability": "not-certified",
+      "ruleSha256": "de5d170bdd60392e848042c20540688b6e8961f0abb5f4fd1ae7292d6f0460a4",
+      "reason": "regional-rule-applicability-unresolved"
+    }
+  }
+}
