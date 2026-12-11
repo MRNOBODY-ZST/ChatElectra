@@ -9,6 +9,7 @@ import re
 import tempfile
 from zipfile import ZipFile
 
+from gerber_drawing_signature import drawing_signature
 from holdout import ROOT, digest
 from import_live import hidden, invoke
 from probe_keygle import convert
@@ -92,32 +93,6 @@ def read_arm(output, name, payload):
     return {**field, "bridge":snap["bridge"], "boardId":snap["boardId"], "drc":snap["drc"],
             "rats":snap["rats"], "ruleHash":snap["ruleHash"], "copperLines":len(snap["lines"]),
             "plotSha256":digest(plot), "plotIgnoringTimestampSha256":digest(normalized)}
-
-
-def drawing_signature(plot):
-    """Preserve every plot command and macro, resolving only aperture selection and build time."""
-    apertures = {}
-    used = set()
-    commands = []
-    timestamps = 0
-    for line in plot.decode("ascii").rstrip("\r\n").splitlines():
-        if re.fullmatch(r"G04 EasyEDA Pro v[0-9.]+, [0-9 :\-]+\*", line):
-            timestamps += 1
-        elif m := re.fullmatch(r"%ADD([1-9]\d+)([^*]+)\*%", line):
-            if m[1] in apertures:
-                raise ValueError("Redefined aperture")
-            apertures[m[1]] = m[2]
-        elif m := re.fullmatch(r"(?:G54)?D([1-9]\d+)\*", line):
-            used.add(m[1])
-            commands.append(["select", apertures[m[1]]])
-        else:
-            if re.search(r"D[1-9]\d+", line) or line.startswith(("%ADD", "%AB")):
-                raise ValueError("Unrecognized aperture use or definition")
-            commands.append(["verbatim", line])
-    if timestamps != 1 or not used or not commands or commands[-1] != ["verbatim", "M02*"]:
-        raise ValueError("Incomplete LCEDA copper plot")
-    return {"commandCount":len(commands), "sha256":digest(json.dumps(commands,separators=(",",":")).encode()),
-            "unusedDefinitions":{k:v for k,v in apertures.items() if k not in used}}
 
 
 def replay(directory):
