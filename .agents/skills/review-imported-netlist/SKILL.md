@@ -27,3 +27,10 @@ python -B $check evaluation/rule-regression/tinyfpga-electrical/upstream-v1.json
 ```
 
 第一条以既有接口板的独立原理图回读为参考。宿主原文来自冻结 B 案 `6d9af9969c254289a19e83f03d34a9dc` 的已保存工程，从隔离副本重开源图页 `882b0fe929938ab7` 得到；44 件、88 脚和 43 网逐项相符。第二条的 TinyFPGA 页 `30968987fbc1647d` 有 944 个绘图记录，电气导出却是 0 件 0 脚；与源端 44 件、224 脚和 70 网逐项对照。对照真正的配对模板，用同一源输入与 `evaluation/rule-regression/tinyfpga-paired-workbench/trial-3.json --host-at /originalPages/0/electrical` 比较。该页有 34 个绘图记录，回执注明 `originalSchematicImported=false`。另可运行 `python knowledge/kb.py show holdout.tinyfpga-paired-copy`，注意两次实验的页 UUID。[冻结 B 案](https://github.com/MRNOBODY-ZST/ChatElectra/blob/d76aa02085d47c5d58c9a0af55c13844b6038e10/docs/evidence/qualification-v061.json) · [实测 JLCEDA 2.0.0 导出原文](https://github.com/MRNOBODY-ZST/ChatElectra/blob/bac54f13fec41b73c293492be83be8540b28a786/tests/cases/eco-4l/bank/qualified-source-jlceda.json) · [TinyFPGA 原生导入及电气复验](https://github.com/MRNOBODY-ZST/ChatElectra/blob/092c3fa07834ce412ae02ae303f79808f5bae838/evaluation/rule-regression/tinyfpga-electrical/project-import-4.1.128.json)
+
+同一 TinyFPGA 原图通过 KiCad 符号重映射升级后，可用下面的宿主回执复查一个「脚数相同、连接不同」的实际案例。在这张页上两侧各 224 个端点，52 个网名与端点均相同，7 个改名的网保留完整端点。源 GND 分到 GND 与 `$1N66` 两组，另有 10 个源单脚在宿主导出中网名为空。分别报告每个孤脚的状态，空网名本身不连接这些脚。
+
+```powershell
+$case = 'evaluation/rule-regression/tinyfpga-electrical'
+python -B $check "$case/upstream-v1.json" "$case/kicad10-rescue/upgraded-sheet.json" --host-at /projects/0/pages/0/electrical
+```
