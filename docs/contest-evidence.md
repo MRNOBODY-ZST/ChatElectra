@@ -37,6 +37,7 @@
 | 素材 | 填报或分发范围 |
 |---|---|
 | ChatElectra 源码和安装包 | 冻结仓库可公开读取，有真实提交、三例、发布包和校验和。该标签根目录没有项目通用 LICENSE；公开说明可写“源码可访问、可按固定提交复建”。为自有作品选择并声明对外开源许可由权利人决定。[固定源码树](https://github.com/MRNOBODY-ZST/ChatElectra/tree/300d016a33410268a6b4766cd622e00b9a9ec617) · [发布附件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0) |
+| 安装包内的 SHA-256 实现 | js-sha256 0.11.1 由 Chen, Yi-Cyuan 按 MIT 许可发布。安装压缩包随附项目的版权和许可原文，发布页也提供同一许可的单独下载。[上游许可原文](../extension/notices/js-sha256-LICENSE.txt) · [发布附件](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.1) |
 | 作者先前的扩展与 MCP Server | 作者已允许本项目参考与复用。0.6.0 复用了按宿主查询、配置任务和采画布的思路，发布路径使用官方 MCP。两个对照修订的仓库树均未列通用 LICENSE；旧 Server 树还含宿主资源备份，不随本版打包。来源树和第三方材料需分别确认对外分发范围。[原扩展固定修订](https://github.com/jiangyiqi99/lceda_mcp_extension/tree/e64a247505f91fbb1a69a8ca0fdf5005110b787f) · [原 Server 固定修订](https://github.com/jiangyiqi99/lceda_mcp_server/tree/3564340aef414ae5b85fd7e3246b281b4fcd2dd6) · [本版打包清单](../extension/scripts/build.mjs) |
 | 案例、器件库、上游硬件 | A/B/C 为自制测试设计，A/B 的原生工程由宿主系统库生成器件实例，授权来源与自有控制器代码分别处理。六板目录的清单按设计逐个固定来源、修订、许可文件及哈希，涵盖 CC BY-SA 3.0/4.0、CERN-OHL-1.2、Apache-2.0。Key-Gle 材料按下方随附说明署名。[A 的器件来源](../tests/cases/mcu-2l/README.md) · [六板清单](../evaluation/holdout-v1.json) · [Key-Gle 来源与 NOTICE](../evaluation/native-holdout/README.md) |
 | 厂商知识 | Espressif 指南摘引与七张改编卡适用 CC BY-SA 4.0，中文卡收窄适用条件。TI 与 Microchip 项列出修订、页码、原厂链接和短引文。工程师自行导入的本地文档与官方指南保留各自授权。[知识材料与许可说明](../knowledge/README.md) |
@@ -45,4 +46,4 @@
 
 硬件设计来自 @clomads / vdbx.io 的 Key-Gle，固定修订 `a84da78465f0fc2ee06b5334a71222cd4f0e09b6`。ChatElectra 在隔离工程中遮盖一段底层 KEY1 铜、在独立 Board 副本补线，并导出几何、网表及 DRC 对照。附件中的硬件设计衍生部分沿用 CC BY-SA 4.0。第三方来源依上游 NOTICE 的分项说明。[上游设计](https://github.com/vdbxio/key-gle/tree/a84da78465f0fc2ee06b5334a71222cd4f0e09b6/hardware) · [LICENSE](https://github.com/vdbxio/key-gle/blob/a84da78465f0fc2ee06b5334a71222cd4f0e09b6/LICENSE) · [NOTICE](https://github.com/vdbxio/key-gle/blob/a84da78465f0fc2ee06b5334a71222cd4f0e09b6/NOTICE.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-提交页面可使用仓库地址、带话题的 4 分 42 秒中文演示、0.6.0 标签的三个 Codex 实例、同安装包的三个 Claude 案例、555 练习的工程／仿真结果及上面的来源说明。独立工程师评分、新用户 Windows 复现、打样后的充电电流与温升实测分别依赖外部评阅、独立环境和实物仪器。本人立项、宣传授权、获批目标及权重、提交回执和审核结论以活动账号为准。未取得获批原文时，不能从工程三例推导官方完成率。[填报草案与官方入口](contest-entry.md) · [视频和章节](demo/README.md) · [555 练习](../tests/cases/555-breather/README.md)
+提交页面可使用仓库地址、带话题的 4 分 42 秒中文演示、0.6.1 安装包的三个 Codex 案例、0.6.0 安装包上的三个 Claude 案例、555 练习的工程／仿真结果及上面的来源说明。独立工程师评分、新用户 Windows 复现、打样后的充电电流与温升实测分别依赖外部评阅、独立环境和实物仪器。本人立项、宣传授权、获批目标及权重、提交回执和审核结论以活动账号为准。未取得获批原文时，不能从工程三例推导官方完成率。[填报草案与官方入口](contest-entry.md) · [视频和章节](demo/README.md) · [555 练习](../tests/cases/555-breather/README.md)
