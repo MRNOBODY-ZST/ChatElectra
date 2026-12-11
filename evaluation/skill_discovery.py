@@ -77,8 +77,42 @@ def content_text(value):
     return "\n".join(block["text"] for block in value if isinstance(block, dict) and block.get("type") == "text")
 
 
+def claude_final(results, last_message, pending):
+    """Only the top-level completed turn can supply a gradeable public answer."""
+    terminal = {"resultCount": len(results)}
+    if len(results) != 1:
+        return terminal, None
+    final = results[0]
+    known_subtypes = {"success", "error_during_execution", "error_max_turns", "error_max_budget_usd",
+                      "error_max_structured_output_retries"}
+    subtype = final.get("subtype")
+    terminal.update(subtype=subtype if subtype in known_subtypes else "other-or-absent",
+                    isError=final.get("is_error") if type(final.get("is_error")) is bool else None)
+    stops = {"end_turn", "stop_sequence", "tool_use", "max_tokens", "refusal", "pause_turn"}
+    if final.get("stop_reason") in stops:
+        terminal["stopReason"] = final["stop_reason"]
+    if subtype != "success" or final.get("is_error") is not False or pending:
+        return terminal, None
+    if final.get("structured_output") is not None:
+        raw = json.dumps(final["structured_output"], ensure_ascii=False)
+        return {**terminal, "answerSource": "structured_output"}, raw
+    raw = final.get("result")
+    if isinstance(raw, str) and raw.strip():
+        return {**terminal, "answerSource": "result"}, raw
+    if last_message is not None:
+        parts = last_message.get("content")
+        stop = last_message.get("stop_reason") or final.get("stop_reason")
+        if stop in ("end_turn", "stop_sequence") and isinstance(parts, list) and all(
+                p.get("type") in {"text", "thinking", "redacted_thinking"} for p in parts):
+            raw = content_text(parts)
+            if raw.strip():
+                return {**terminal, "answerSource": "final-assistant-text", "messageStopReason": stop}, raw
+    return terminal, None
+
+
 def read_trace(harness, stdout, headings):
     calls, pending = [], {}
+    results, last_message, terminal = [], None, None
     answer, model = None, None
     for line in stdout.splitlines():
         if not line.strip():
@@ -100,9 +134,14 @@ def read_trace(harness, stdout, headings):
             elif item["type"] not in {"reasoning", "todo_list"}:
                 calls.append({"tool": item["type"], "unclassified": True})
         if harness == "claude":
+            if event.get("parent_tool_use_id") is not None:
+                continue
             message = event.get("message", {})
             if event.get("type") == "assistant":
                 model = message.get("model") or model
+                last_message = message if not results and not event.get("error") else None
+            elif event.get("type") == "user":
+                last_message = None
             if event.get("type") in {"user", "assistant"} and isinstance(message.get("content"), list):
                 for part in message["content"]:
                     if part.get("type") == "tool_use":
@@ -111,14 +150,16 @@ def read_trace(harness, stdout, headings):
                         tool, args = pending.pop(part["tool_use_id"])
                         calls.append(tool_observation(tool, args, content_text(part.get("content", [])),
                                                       not part.get("is_error"), headings))
-            if event.get("type") == "result" and not event.get("is_error"):
-                answer = event.get("result")
+            if event.get("type") == "result":
+                results.append(event)
+    if harness == "claude":
+        terminal, answer = claude_final(results, last_message, pending)
     calls.extend({"tool": name, "success": False} for name, _ in pending.values())
     try:
         parsed = json.loads((answer or "").strip().removeprefix("```json").removesuffix("```").strip())
     except ValueError:
         parsed = None
-    return calls, parsed, model, answer
+    return calls, parsed, model, answer, terminal
 
 
 def grade(case, report, calls, answer):
@@ -204,13 +245,17 @@ def run(harness, case_id, output, cases_file=CASES):
                 stdout = stdout.decode("utf8", errors="replace")
             stdout = stdout.rpartition("\n")[0]
         seconds = round(perf_counter() - started, 3)
-    calls, answer, model, text_answer = read_trace(harness, stdout, skill_headings())
+    calls, answer, model, text_answer, terminal = read_trace(harness, stdout, skill_headings())
+    if state != "completed":
+        answer, text_answer = None, None
     checks = grade(case, report, calls, answer)
     result = {"case": case_id, "caseHash": fingerprint(case), "reportHash": fingerprint(report) if report else None,
               "sourceCommitAtStart": revision,
               "harness": harness, "version": version, "configuredModel": configured, "reportedModel": model,
               "state": state, "seconds": seconds, "calls": calls, "answer": answer, "checks": checks,
               "passed": state == "completed" and all(checks.values())}
+    if terminal is not None:
+        result["terminal"] = terminal
     if answer is None:
         result["answerState"] = "unparseable-json" if text_answer else "missing-final-text"
         # Final replies only; never archive protocol logs or internal model messages.
