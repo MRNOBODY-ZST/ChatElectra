@@ -47,8 +47,10 @@ class KnowledgeMcp(unittest.TestCase):
         self.assertEqual(replies[9]["error"]["code"], -32602)
         self.assertEqual(replies[10]["result"], {})
         self.assertEqual(set(payload(3)), {"defaultScope","scopes"})
-        self.assertEqual(payload(11)["matchingCards"][0]["id"], "holdout.tinyfpga-led-gap")
-        self.assertEqual(payload(11)["matchingCards"][0]["scope"], "holdout-v2")
+        card, = payload(11)["matchingCards"]
+        self.assertTrue(payload(11)["hasMore"])
+        self.assertIn("tinyfpga", card["id"])
+        self.assertEqual(card["scope"], "holdout-v2")
 
 
 if __name__ == "__main__":

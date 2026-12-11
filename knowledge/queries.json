@@ -478,5 +478,20 @@
     "scope": "holdout-v2",
     "query": "新试次 3e29c4e7af46186b 这项断连 DRC 指向已有线还是后来新增的 GND？",
     "expected": "holdout.qwiic-native-scope-061"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA-BX 导入后 C1.2 至 C4.2 为什么落到 $1N66，修复后多少地脚在同一网？",
+    "expected": "holdout.tinyfpga-ground-junctions"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA 的两个 GND 交点分段后，各自的四个线端属于哪个 WIRE？",
+    "expected": "holdout.tinyfpga-ground-junctions"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA 原理图地修复后为什么仍只有 60/70，十个空网脚原图都画了 No Connect 吗？",
+    "expected": "holdout.tinyfpga-ground-junctions"
   }
 ]

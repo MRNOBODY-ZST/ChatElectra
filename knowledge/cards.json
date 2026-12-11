@@ -1616,5 +1616,41 @@
       "qwiic-native-scope-061.drc",
       "qwiic-native-scope-061.preview"
     ]
+  },
+  {
+    "id": "holdout.tinyfpga-ground-junctions",
+    "scope": "holdout-v2",
+    "title": "TinyFPGA-BX 原理图 GND 拆网、两个交点分段及十个空网单脚",
+    "summary": "KiCad 10.0.8 由工程缓存恢复原图符号，44 件、224 脚与 70 组端点和上游对应。LCEDA Pro 4.1.128 导入升级页后仅 59/70 组对应，原 35 个 GND 脚中 C1.2、C2.2、C3.2、C4.2 另成 $1N66。把经过两个既有 junction 的三条直线在结点处拆为七段，所有其他对象及整页线形和 KiCad 电气端点均保持。保存并冷重开后，两处八个原生线端同属 ie1360，35 脚全部回到 GND。严格匹配 60/70，其中 53 组同名同成员，7 组改名但成员一致。余下十个上游独立单脚在宿主分别为空，原图在这些位置没有显式 No Connect 标记。",
+    "requires": "限 TinyFPGA-BX 修订 27c97a3 的原理图页和 4.1.128 对应的冷重开网表。核对两个上游交点 (1600,5150)、(3500,5150) mil，升级图的毫米坐标为 (40.64,130.81)、(88.9,130.81)。此工程的当前导入范围是原理图页；其他文件、图页或 PCB 上的地连接应分别核实。十个空网脚须保留各自的位号与脚号。",
+    "keywords": [
+      "TinyFPGA-BX",
+      "KiCad 10",
+      "GND 拆网",
+      "两处交点",
+      "junction",
+      "分段",
+      "ie1360",
+      "$1N66",
+      "C1.2",
+      "C2.2",
+      "C3.2",
+      "C4.2",
+      "35 脚",
+      "60/70",
+      "十个空网单脚",
+      "No Connect",
+      "冷重开",
+      "原理图导入"
+    ],
+    "evidence": [
+      "tinyfpga-rescued-sheet.stages",
+      "tinyfpga-rescued-sheet.split",
+      "tinyfpga-rescued-sheet.native-crossings",
+      "tinyfpga-split-junctions.geometry",
+      "tinyfpga-split-junctions.native",
+      "tinyfpga-split-junctions.counts",
+      "tinyfpga-split-junctions.open-pins"
+    ]
   }
 ]

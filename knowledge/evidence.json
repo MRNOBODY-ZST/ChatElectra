@@ -481,6 +481,24 @@
       "sha256": "58636e2528e5085a94ba5e99ee14661d630b74b2bc564db61c9bf78eaa031f89",
       "retrieved": "2026-12-11",
       "path": "evaluation/rule-regression/qwiic-native-scope/README.md"
+    },
+    "tinyfpga-rescued-sheet": {
+      "title": "TinyFPGA-BX 缓存符号恢复后的电气对照",
+      "publisher": "ChatElectra",
+      "revision": "363a1663dc82fdeb389f69f5a5bd388fd198351a",
+      "path": "evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/README.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/363a1663dc82fdeb389f69f5a5bd388fd198351a/evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/README.md",
+      "retrieved": "2026-12-10",
+      "sha256": "0f15d52aee43f90599faa9d0b6c5ff21fcd712da63f9ed74564cce877ac6868f"
+    },
+    "tinyfpga-split-junctions": {
+      "title": "TinyFPGA-BX 在源图两个 GND 结点分段后的保存重开",
+      "publisher": "ChatElectra",
+      "revision": "9849b6591a74a7a1ecd5a23e4d356272f029c4d2",
+      "path": "evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/split-junctions/README.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/9849b6591a74a7a1ecd5a23e4d356272f029c4d2/evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/split-junctions/README.md",
+      "retrieved": "2026-12-10",
+      "sha256": "6e901069547950258cad0f82957e8c77f385a9698ca787921fdabfdd10916b67"
     }
   },
   "passages": {
@@ -1721,6 +1739,62 @@
         19
       ],
       "excerpt": "同一遮盖输入的定向规划器另做了一次只读预览。它读完 22 个网并核查 21 个异网，确认顶层端点为 `ie178`、`ie181`，目标线宽和标称间距均约 6 mil。窗口内 GND 铺铜母区 `ie53` 的状态为 `no-linked-region`，缺当前填充轮廓及适用的间距证据。预览用时 25.200 秒，返回 `unsupported / unmodeled-region-geometry`，候选数为零。[只读预览和窗口对象](qwiic-twist-R1-deterministic-1.json) · [诊断索引](diagnostics.json)"
+    },
+    "tinyfpga-rescued-sheet.stages": {
+      "source": "tinyfpga-rescued-sheet",
+      "lines": [
+        5,
+        9
+      ],
+      "excerpt": "| 阶段 | 器件及引脚 | 与上游端点集合相同的组 | 网名字符串与上游逐脚相同 |\n| --- | --- | --- | --- |\n| 旧 `.sch` 直接导入 LCEDA | 0 件、0 脚 | 0/70 | 0/224 |\n| KiCad 重映射、恢复、保存后，CLI 从新文件导出 | 44 件、224 脚 | 70/70 | 196/224 |\n| 升级后单个 `.kicad_sch` 经 LCEDA 转换并重开 | 44 件、224 脚 | 59/70 | 192/224 |"
+    },
+    "tinyfpga-rescued-sheet.split": {
+      "source": "tinyfpga-rescued-sheet",
+      "lines": [
+        15,
+        15
+      ],
+      "excerpt": "原网表的 35 个 GND 脚经 LCEDA 导入后，31 个仍在 GND。C1.2、C2.2、C3.2、C4.2 另成一组 `$1N66`。这四个脚在旧图中的坐标依次为 (900,4950)、(2800,4950)、(4200,4900)、(2300,4950) mil。原图对水平线与两根接地引线的相交处各有一条显式 `Connection`，升级图也保留了这两个 `junction`。在宿主活动页的源数据中，可以在同一位置回读到端接的线段及各自所属的 WIRE。[原文件第 460 行](https://github.com/tinyfpga/TinyFPGA-BX/blob/27c97a36958cb65ee7529a5410650d07b9a1a3d2/board/TinyFPGA-BX.sch#L460) · [第 531 行](https://github.com/tinyfpga/TinyFPGA-BX/blob/27c97a36958cb65ee7529a5410650d07b9a1a3d2/board/TinyFPGA-BX.sch#L531) · [实际活动页源记录](native-schematic-page.txt.gz)"
+    },
+    "tinyfpga-rescued-sheet.native-crossings": {
+      "source": "tinyfpga-rescued-sheet",
+      "lines": [
+        17,
+        20
+      ],
+      "excerpt": "| 上游交点，mil | KiCad 10 的 junction，mm | LCEDA 活动页源坐标 | 到达该坐标的原生 LINE 与 WIRE |\n| --- | --- | --- | --- |\n| 1600, 5150 | 40.64, 130.81 | 160, 515 | line184、line185 属于 ie1385，line232、line233 属于 ie1444 |\n| 3500, 5150 | 88.9, 130.81 | 350, 515 | line183、line184 属于 ie1385，line155、line156 属于 ie1360 |"
+    },
+    "tinyfpga-split-junctions.geometry": {
+      "source": "tinyfpga-split-junctions",
+      "lines": [
+        5,
+        11
+      ],
+      "excerpt": "| 原图中的直线，mm | 分段位置，mm |\n| --- | --- |\n| (22.86, 130.81) → (106.68, 130.81) | (40.64, 130.81) 与 (88.9, 130.81) |\n| (40.64, 133.35) → (40.64, 129.54) | (40.64, 130.81) |\n| (88.9, 129.54) → (88.9, 133.35) | (88.9, 130.81) |\n\n两个坐标都是旧图中写明的 `Connection`，升级页也有对应的 `junction`。生成器对固定输入 SHA-256 做校验，沿原方向保留第一段 UUID，并为另外四段生成确定性 UUID。逐个 S 表达式比较，所有非导线对象相同。对所有导线按直线、样式和端点事件用有理数计算，每一区间的覆盖次数相同。KiCad 10.0.8 CLI 从两张输入页导出的 224 条 `(位号,脚号,网名)` 完全相等，仍保留 70 个原图连通组。[生成器](../../../../tinyfpga_split_junctions.py) · [分段后的 KiCad XML 网表](kicad-netlist.xml.gz) · [几何和电气回归](../../../../test_tinyfpga_split_junctions.py)"
+    },
+    "tinyfpga-split-junctions.native": {
+      "source": "tinyfpga-split-junctions",
+      "lines": [
+        13,
+        13
+      ],
+      "excerpt": "在原活动页导出中，两处交点的横线和竖线原先分别属于不同的 WIRE。分段后的冷重开页上，坐标 (160,515) 处的 line158、line159、line160、line161 与 (350,515) 处的 line155、line156、line163、line165 均属于同一个 WIRE `ie1360`。对应的页网表确认 C1–C4 的地脚确已接通。[冷重开后的完整页源记录](native-page.txt.gz)"
+    },
+    "tinyfpga-split-junctions.counts": {
+      "source": "tinyfpga-split-junctions",
+      "lines": [
+        15,
+        22
+      ],
+      "excerpt": "| 相对固定上游网表 | 未分段导入 | 分段后保存重开 |\n| --- | ---: | ---: |\n| 相同器件和逻辑端点 | 44 件、224 脚 | 44 件、224 脚 |\n| 端点集合相符的组 | 59/70 | 60/70 |\n| 同名且整组成员相符 | 52 | 53 |\n| 名称变化但整组成员相符 | 7 | 7 |\n| LCEDA 端无法匹配上游的非空组 | 2 | 0 |\n| 从上游可定位、在 LCEDA 中网名为空的独立单脚 | 10 | 10 |"
+    },
+    "tinyfpga-split-junctions.open-pins": {
+      "source": "tinyfpga-split-junctions",
+      "lines": [
+        24,
+        24
+      ],
+      "excerpt": "J3.4、U1.C3、U1.C4、U1.C5、U1.D3、U1.D7、U1.E7、U1.F3、U1.G5、U4.4 在两份原生页中均逐脚留空。旧图将其分别列作单脚组，这些位置没有显式 No Connect 标记。另有三组宿主自动网名在本次导入后重新编号，`$1N124 → $1N122` 影响 4 脚，`$1N86 → $1N85` 和 `$1N91 → $1N90` 各影响 2 脚。三组的成员逐脚相同。本项验收限于所导入原理图页；该临时工程内没有 PCB。"
     }
   }
 }

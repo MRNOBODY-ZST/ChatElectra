@@ -34,3 +34,5 @@ python -B $check evaluation/rule-regression/tinyfpga-electrical/upstream-v1.json
 $case = 'evaluation/rule-regression/tinyfpga-electrical'
 python -B $check "$case/upstream-v1.json" "$case/kicad10-rescue/upgraded-sheet.json" --host-at /projects/0/pages/0/electrical
 ```
+
+已定位拆网且有修改前后的独立页回执时，将两份宿主网表分别与同一源端表比较。TinyFPGA 的两个 GND 交点分段后，用 `$case/kicad10-rescue/split-junctions/report.json` 和 `--host-at /cold/electrical` 复算。35 个原 GND 脚全部同组，53 组同名同成员，7 组仅改名，10 个上游单脚逐脚留空。看 `unmatchedHostGroups` 是否还有实际端点组，另行核对源图有无显式 No Connect 标记。需要原图交点单位、线段身份与保存证据时，调用 `kb_show({id:"holdout.tinyfpga-ground-junctions"})`。[原生保存、冷重开与未分段对照](../../../evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/split-junctions/README.md)
