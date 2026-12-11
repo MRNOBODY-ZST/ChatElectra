@@ -14,10 +14,10 @@ import { readInterface } from './eco-4l-board.mjs';
 import { verifyMove, verifyReplacement, copperGraph } from './eco-4l-verify.mjs';
 import { captureSnapshot, compareSnapshots } from '../../.agents/skills/review-route-copy/scripts/drc-snapshot.mjs';
 
-async function askEco(session,boardId,alternate,feedback) {
+async function askEco(session,boardId,alternate,feedback,provider='codex') {
   const script=fileURLToPath(new URL('./eco-4l-bank-model.py',import.meta.url));
   return new Promise((resolve,reject)=>{
-    execFile('python',[script,session,boardId,alternate.name,feedback],{
+    execFile('python',[script,session,boardId,alternate.name,feedback,provider],{
       windowsHide:true,timeout:260000,encoding:'utf8',
       env:{...process.env,PYTHONIOENCODING:'utf8'}
     },(err,stdout)=>{
@@ -37,11 +37,11 @@ function checkAnswer(answer,boardId,source,alternate) {
   }
 }
 
-async function chooseEco(session,boardId,alternate,source,persist) {
+async function chooseEco(session,boardId,alternate,source,{provider,persist}) {
   let feedback='';
   const rejected=[];
   for (let i=1;i<=2;i++) {
-    const decision=await askEco(session,boardId,alternate,feedback);
+        const decision=await askEco(session,boardId,alternate,feedback,persist.provider);
     try {
       checkAnswer(decision.answer,boardId,source,alternate);
       return {...decision,rejected};
@@ -55,12 +55,15 @@ async function chooseEco(session,boardId,alternate,source,persist) {
   }
 }
 
-const {values}=parseArgs({options:{export:{type:'string'},source:{type:'boolean'},model:{type:'boolean'},help:{type:'boolean',short:'h'}}});
+const {values}=parseArgs({options:{export:{type:'string'},source:{type:'boolean'},model:{type:'boolean'},harness:{type:'string'},help:{type:'boolean',short:'h'}}});
 if(values.help || !values.export){
-  console.log('node extension/scripts/eco-4l-bank.mjs --export NEW_DIRECTORY [--source | --model]');
+  console.log('node extension/scripts/eco-4l-bank.mjs --export NEW_DIRECTORY [--source | --model | --harness codex|claude]');
   if(!values.help)process.exitCode=1;
 } else {
-  if(values.source && values.model)throw Error('--model needs an ECO write run');
+  if(values.source && (values.model || values.harness))throw Error('model harness needs an ECO write run');
+  if(values.harness && !['codex','claude'].includes(values.harness))throw Error('--harness must be codex or claude');
+  if(values.model && values.harness && values.harness!=='codex')throw Error('--model and non-Codex --harness are mutually exclusive');
+  const provider=values.harness || (values.model?'codex':null);
   const dir=path.resolve(values.export);
   await mkdir(dir);
   const project=await createFixtureProject(dir,[],bank.board);
@@ -141,7 +144,7 @@ if(values.help || !values.export){
       for(const alternate of bank.alternates){
         await focus(native,project.pcbId);
         const started=performance.now();
-        const modelDecision=values.model ? await chooseEco(session,project.pcbId,alternate,source,persist) : undefined;
+        const modelDecision=provider ? await chooseEco(session,project.pcbId,alternate,source,{provider,persist}) : undefined;
         if (modelDecision) await persist('model-'+alternate.name, modelDecision);
         const chosen=modelDecision?.answer;
         const chosenContract=chosen?{...contract,targetNets:chosen.nets}:contract;
@@ -163,7 +166,7 @@ if(values.help || !values.export){
         const copperCoordinates=[...source.lines.filter(l=>contract.targetNets.includes(l.net)).map(l=>l.xy),
           ...replacement.paths.flatMap(p=>p.points.map(point=>[point.x,point.y]))].flat();
         const xs=copperCoordinates.filter((_,i)=>i%2===0),ys=copperCoordinates.filter((_,i)=>i%2===1);
-        variants.push({alternate,decision:chosen?'codex':'fixture-input',modelDecision,moves,elapsedMs:Math.round(performance.now()-started),
+        variants.push({alternate,decision:chosen?provider:'fixture-input',modelDecision,moves,elapsedMs:Math.round(performance.now()-started),
           newVias:0,changedCopperCenterlineBoundsMil:{left:Math.min(...xs),right:Math.max(...xs),bottom:Math.min(...ys),top:Math.max(...ys)},
           placementBoardId:pid,placedDrc:compareSnapshots(baseline,placedDrc),replacement});
       }

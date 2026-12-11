@@ -1,4 +1,4 @@
-"""Resolve a Chinese placement instruction against a live PCB using a read-only Codex workbench tool."""
+"""Resolve a Chinese placement instruction with a live, read-only workbench MCP tool."""
 import json
 import os
 from pathlib import Path
@@ -13,13 +13,203 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "chatelectra_workbench"
 TOOL = "inspect_placement_group"
+CLAUDE_TOOL = f"mcp__{NAME}__{TOOL}"
+REFS = ["J1", "J2", "R1", "R2"]
 QUESTIONS = {
     "north-east": "台架北面的夹具调整了出口。请以源板为准，把 UART 的 RACK 端向右 40 mil、向上 110 mil 平移，同步移动两只 330 Ω 串阻。",
     "south-east": "条件变了，台架的出线口现在在南面。请从同一块原始板重新取值，把 UART 的 RACK 端和两个串阻向右 40 mil、向下 110 mil 平移。"
 }
 
+ANSWER_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["boardId", "moves", "nets"],
+    "properties": {
+        "boardId": {"type": "string"},
+        "moves": {"type": "array", "minItems": 3, "maxItems": 3, "items": {
+            "type": "object", "additionalProperties": False,
+            "required": ["ref", "id", "x", "y", "rotation"],
+            "properties": {"ref": {"type": "string"}, "id": {"type": "string"},
+                           "x": {"type": "number"}, "y": {"type": "number"},
+                           "rotation": {"type": "number"}}
+        }},
+        "nets": {"type": "array", "minItems": 4, "maxItems": 4,
+                 "items": {"type": "string"}}
+    }
+}
 
-def decide(session, board_id, direction, feedback=""):
+
+def question_for(direction, feedback=""):
+    question = QUESTIONS[direction] + (
+        "PCB 工程坐标向右为 X 正方向，向上为 Y 正方向。固定 DUT 端，保留旋转、地铜及差分参考对。"
+        "DUT 端为 J1，RACK 端为 J2，UART 串阻为 R1 和 R2。"
+        "先调用 inspect_placement_group 一次查询这四个位号的实时位置、器件 ID 及其焊盘网。"
+        "只输出 JSON 对象，包含 boardId、moves 数组（每项含 ref、id、x、y、rotation，使用绝对 mil 坐标）和 nets 数组。"
+        "moves 只包含需要移动的 J2、R1、R2，nets 是受这次移动影响的四条普通 UART 支线。不要执行写入。"
+    )
+    if feedback:
+        question += " 上轮预检未通过，未写入副本。请重新查源板并按本轮方向重算。预检信息：" + feedback
+    return question
+
+
+def _json_text(content):
+    if isinstance(content, list):
+        if len(content) != 1 or content[0].get("type") != "text":
+            raise ValueError("Unexpected MCP content")
+        content = content[0].get("text")
+    if not isinstance(content, str):
+        raise ValueError("MCP result is not text")
+    return json.loads(content)
+
+
+def _validate_observation(args, data, session, board_id):
+    if not isinstance(args, dict) or args.get("session") != session or args.get("boardId") != board_id \
+            or args.get("refs") is not None and set(args.get("refs", [])) != set(REFS):
+        raise ValueError("Unbound placement request")
+    if not isinstance(args.get("refs"), list) or len(args["refs"]) != len(REFS):
+        raise ValueError("Unbound placement request")
+    if not isinstance(data, dict) or data.get("boardId") != board_id or data.get("unit") != "mil":
+        raise ValueError("Unbound placement observation")
+    if data.get("axes") != {"positiveX": "right", "positiveY": "up"}:
+        raise ValueError("Unexpected placement axes")
+    components = data.get("components")
+    if not isinstance(components, list) or len(components) != len(REFS) \
+            or {c.get("ref") for c in components} != set(REFS):
+        raise ValueError("Model did not inspect the four live components")
+    ids = set()
+    for component in components:
+        if not isinstance(component, dict) or not all(isinstance(component.get(k), (str, int, float))
+                                                       for k in ("ref", "id", "x", "y", "rotation")):
+            raise ValueError("Malformed placement component")
+        if component["id"] in ids:
+            raise ValueError("Duplicate placement component ID")
+        ids.add(component["id"])
+        if not isinstance(component.get("pins"), list) or not component["pins"]:
+            raise ValueError("Placement component has no pad readback")
+    return data
+
+
+def _validate_answer(answer, board_id):
+    if not isinstance(answer, dict) or answer.get("boardId") != board_id:
+        raise ValueError("Model returned a different board")
+    moves = answer.get("moves")
+    if not isinstance(moves, list) or {m.get("ref") for m in moves if isinstance(m, dict)} != {"J2", "R1", "R2"}:
+        raise ValueError("Model returned an incomplete move set")
+    if any(not isinstance(m, dict) or set(m) != {"ref", "id", "x", "y", "rotation"}
+           or not all(isinstance(m.get(k), (str, int, float)) for k in ("ref", "id", "x", "y", "rotation"))
+           for m in moves):
+        raise ValueError("Malformed model move")
+    nets = answer.get("nets")
+    if not isinstance(nets, list) or len(nets) != 4 or len(set(nets)) != 4 or not all(isinstance(n, str) and n for n in nets):
+        raise ValueError("Malformed model network list")
+    return answer
+
+
+def _claude_answer(events, trace, session, board_id):
+    pending, format_calls, seen = {}, set(), set()
+    reads, model, final = [], None, None
+    for event in events:
+        kind = event.get("type")
+        if kind == "result":
+            if final is not None:
+                raise ValueError("Repeated Claude result")
+            final = event
+        if kind not in ("assistant", "user"):
+            continue
+        message = event.get("message")
+        if not isinstance(message, dict):
+            continue
+        if kind == "assistant" and isinstance(message.get("model"), str) and message["model"].strip():
+            if message["model"] not in ("<synthetic>", "unknown"):
+                model = message["model"]
+        for part in message.get("content", []):
+            if not isinstance(part, dict):
+                continue
+            if kind == "assistant" and part.get("type") == "tool_use":
+                call_id = part.get("id")
+                if not isinstance(call_id, str) or call_id in seen:
+                    raise ValueError("Invalid Claude tool call identity")
+                seen.add(call_id)
+                if part.get("name") == "StructuredOutput":
+                    format_calls.add(call_id)
+                elif part.get("name") == CLAUDE_TOOL:
+                    if not isinstance(part.get("input"), dict):
+                        raise ValueError("Malformed placement tool request")
+                    pending[call_id] = part["input"]
+                else:
+                    raise ValueError("Unexpected tool invoked during placement decision")
+            elif kind == "user" and part.get("type") == "tool_result":
+                call_id = part.get("tool_use_id")
+                if call_id in format_calls:
+                    format_calls.remove(call_id)
+                    continue
+                if call_id not in pending or part.get("is_error"):
+                    raise ValueError("Unmatched or unsuccessful Claude tool response")
+                args = pending.pop(call_id)
+                data = _json_text(part.get("content"))
+                data = _validate_observation(args, data, session, board_id)
+                reads.append({"tool": TOOL, "requestedRefs": args["refs"], "observation": data})
+    if final is None or final.get("subtype") != "success" or final.get("is_error") or not model:
+        raise ValueError("Claude did not complete a structured placement decision")
+    if pending or format_calls:
+        raise ValueError("Incomplete Claude tool calls")
+    if len(reads) != 1:
+        raise ValueError("Expected one live placement observation")
+    answer = final.get("structured_output")
+    answer_source = "structured_output"
+    if answer is None:
+        answer_source = "result"
+        raw = (final.get("result") or "").strip()
+        if raw.startswith("```json") and raw.endswith("```"):
+            raw = raw[7:-3].strip()
+        try:
+            answer = json.loads(raw)
+        except ValueError:
+            raise ValueError("Claude returned no structured placement decision") from None
+    _validate_answer(answer, board_id)
+    tool_trace = [row for row in trace if row.get("tool") == TOOL]
+    if len(tool_trace) != 2 or [row.get("event") for row in tool_trace] != ["started", "returned"]:
+        raise ValueError("Workbench journal does not confirm the live placement call")
+    if any(not isinstance(row.get("args"), dict) or row["args"].get("session") != session
+           or row["args"].get("boardId") != board_id or set(row["args"].get("refs", [])) != set(REFS)
+           for row in tool_trace):
+        raise ValueError("Workbench journal has an unbound placement call")
+    return {"provider": "claude", "reportedModel": model, "reads": reads, "answer": answer,
+            "answerSource": answer_source, "usage": final.get("usage")}
+
+
+def _claude_decide(session, board_id, direction, feedback, question, skill):
+    command = shutil.which("claude") or shutil.which("claude.cmd")
+    if not command:
+        raise ValueError("Claude Code CLI unavailable")
+    with tempfile.TemporaryDirectory(prefix="chatelectra-bank-claude-", ignore_cleanup_errors=True) as tmp:
+        directory = Path(tmp)
+        trace = directory / "trace.jsonl"
+        binding = directory / "binding.json"
+        binding.write_text(json.dumps({"session": session, "boardId": board_id, "traceFile": str(trace)}), encoding="utf8")
+        config = directory / "mcp.json"
+        config.write_text(json.dumps({"mcpServers": {NAME: {"type": "stdio", "command": sys.executable,
+            "args": [str(ROOT / "companion/workbench_mcp.py"), "--bind-fixture", str(binding)]}}}), encoding="utf8")
+        events_path = directory / "turn.jsonl"
+        prompt = question + f"\nsession={session}\nboardId={board_id}\n布局 Skill\n{skill}"
+        version = subprocess.check_output([command, "--version"], encoding="utf8", stderr=subprocess.DEVNULL, timeout=8).strip()
+        start = perf_counter()
+        with events_path.open("wb") as stream:
+            result = subprocess.run([command, "-p", "--verbose", "--output-format", "stream-json",
+                "--strict-mcp-config", "--mcp-config", str(config), "--no-session-persistence", "--tools", "",
+                "--allowedTools", CLAUDE_TOOL, "--json-schema", json.dumps(ANSWER_SCHEMA)], input=prompt,
+                stdout=stream, stderr=subprocess.DEVNULL, text=True, encoding="utf8", cwd=directory, timeout=260,
+                env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"})
+        events = [json.loads(line) for line in events_path.read_text(encoding="utf8").splitlines() if line.strip()]
+        if result.returncode:
+            types = [e.get("type") for e in events][-8:]
+            raise ValueError(f"Claude Code exit {result.returncode}, last event types {types}")
+        trace_rows = [json.loads(line) for line in trace.read_text(encoding="utf8").splitlines() if line.strip()] if trace.exists() else []
+        evidence = _claude_answer(events, trace_rows, session, board_id)
+        evidence.update(cli=version, seconds=round(perf_counter() - start, 3))
+        return evidence
+
+
+def _codex_decide(session, board_id, direction, feedback=""):
     command = shutil.which("codex.cmd" if os.name == "nt" else "codex") or shutil.which("codex")
     if not command:
         raise ValueError("Codex CLI unavailable")
@@ -92,5 +282,19 @@ def decide(session, board_id, direction, feedback=""):
             "cli":subprocess.check_output([command,"--version"],text=True).strip(),"configuredModel":config.get("model")}
 
 
+def decide(session, board_id, direction, feedback="", provider="codex"):
+    if direction not in QUESTIONS:
+        raise ValueError("Unknown placement direction")
+    if provider not in ("codex", "claude"):
+        raise ValueError("Unsupported placement harness")
+    if provider == "codex":
+        return _codex_decide(session, board_id, direction, feedback)
+    question = question_for(direction, feedback)
+    skill = (ROOT / ".agents/skills/place-interface-group/SKILL.md").read_text(encoding="utf8")
+    return {**_claude_decide(session, board_id, direction, feedback, question, skill), "question": question}
+
+
 if __name__ == "__main__":
-    print(json.dumps(decide(*sys.argv[1:]),ensure_ascii=True))
+    if len(sys.argv) not in (5, 6):
+        raise SystemExit("usage: eco-4l-bank-model.py SESSION BOARD_ID DIRECTION FEEDBACK [codex|claude]")
+    print(json.dumps(decide(*sys.argv[1:5], provider=sys.argv[5] if len(sys.argv) == 6 else "codex"), ensure_ascii=True))
