@@ -22,15 +22,19 @@ try {
   await withFixtureSession(input,'lceda-pro','chatelectra-reconnect-setup',async({session,native,invoke,bridge,ids})=>{
     report.bridge=bridge;
     const read=id=>native('return await ('+readDesign.toString()+')(__CLI__.args.boardId);',{boardId:id});
-    const before=await read(input.pcbId);
     const drcBefore=await violations(invoke,input.pcbId);
+    // Detailed DRC updates the source canvas. Bind the experiment to the saved,
+    // reopened state which the native copy operation will actually clone.
+    assert.equal(await native('return await eda.pcb_Document.save();'),true);
+    await focus(native,input.pcbId,true);
+    const before=await read(input.pcbId);
     const args={boardId:input.pcbId,nets:targetNets,layers:[1,2],requestId:randomUUID()};
     const call=(client,name,params)=>invokeExternal(client,session,45000,'return await external.chatElectra.'+name+'(__CLI__.args);',params);
     const first=connect('lceda-pro',45000);
     try {
       await initialize(first,'chatelectra-first-route-client');
       report.submitted=await call(first,'routeCopy',args);
-      assert.ok(report.submitted.jobId && report.submitted.copyId);
+      assert.ok(report.submitted.jobId && report.submitted.copyId,JSON.stringify(report.submitted));
       report.beforeDisconnect=await call(first,'routeStatus',{jobId:report.submitted.jobId});
     } finally { await first.close(); }
     report.firstTransportClosed=true;

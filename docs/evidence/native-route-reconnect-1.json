@@ -1,0 +1,49 @@
+{
+  "status": "incomplete",
+  "revision": "96372116534851275a19054647d62820594e1b24",
+  "scope": "New official MCP transport process, same editor session and extension activation. Original MCU placement, all 16 registered signals.",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "submitted": {
+    "requestId": "6d5b850d-1e93-4148-b1b1-4f0d3a484f6b",
+    "sourceBoardId": "74ef7be33d24235d",
+    "nets": [
+      "GPIO_B0_IO",
+      "GPIO_B0_MCU",
+      "GPIO_D5_IO",
+      "GPIO_D5_MCU",
+      "GPIO_D6_IO",
+      "GPIO_D6_MCU",
+      "GPIO_D7_IO",
+      "GPIO_D7_MCU",
+      "SENSE2_IO",
+      "SENSE2_MCU",
+      "SENSE3_IO",
+      "SENSE3_MCU",
+      "UART_RX_IO",
+      "UART_RX_MCU",
+      "UART_TX_IO",
+      "UART_TX_MCU"
+    ],
+    "options": {
+      "layers": [
+        1,
+        2
+      ],
+      "priority": "completion"
+    },
+    "state": "failed",
+    "saved": false,
+    "verified": false,
+    "copyId": "f8b5720de14efe83",
+    "error": {
+      "code": "COPY_DIFFERS",
+      "message": "副本内容与源画布不一致。请核对并保存源 PCB，再以新 requestId 尝试。"
+    }
+  },
+  "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(report.submitted.jobId && report.submitted.copyId)\n"
+}
