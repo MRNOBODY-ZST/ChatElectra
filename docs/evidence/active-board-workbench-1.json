@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "revision": "f4877a294d145cd9e32ee1ca25ab19b85a97e1a8",
+  "scope": "One generated 25-component MCU board in an already open editor session. Each sample spans a fresh Python workbench launch, MCP initialize and tool discovery, native reads, JSON return and process exit. Excludes editor startup and model time.",
+  "samples": [
+    {
+      "boundBoard": false,
+      "elapsedMs": 743.4,
+      "capturedAt": "2026-12-11T00:08:37.879Z"
+    },
+    {
+      "boundBoard": true,
+      "elapsedMs": 740,
+      "capturedAt": "2026-12-11T00:08:38.620Z"
+    },
+    {
+      "boundBoard": true,
+      "elapsedMs": 753.8,
+      "capturedAt": "2026-12-11T00:08:39.364Z"
+    },
+    {
+      "boundBoard": true,
+      "elapsedMs": 736.7,
+      "capturedAt": "2026-12-11T00:08:40.112Z"
+    },
+    {
+      "boundBoard": true,
+      "elapsedMs": 740.2,
+      "capturedAt": "2026-12-11T00:08:40.850Z"
+    }
+  ],
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "summary": {
+    "boardId": "780d89e03a7580e7",
+    "projectId": "f7148438784efcb582acb8bede9e7e7ded064bc0e65242b2f955fed5a4aceb61",
+    "boardName": "Probe-780d89e03a7580e7",
+    "unit": "mil",
+    "counts": {
+      "components": 25,
+      "nets": 23,
+      "copperLayers": 2,
+      "tracks": 100,
+      "vias": 4
+    },
+    "copperLayers": [
+      {
+        "id": 1,
+        "name": "Top Layer",
+        "type": "SIGNAL",
+        "locked": false
+      },
+      {
+        "id": 2,
+        "name": "Bottom Layer",
+        "type": "SIGNAL",
+        "locked": false
+      }
+    ],
+    "capturedAt": "2026-12-11T00:08:37.879Z",
+    "bridgeVersion": "0.6.0",
+    "hostVersion": "4.1.128",
+    "capabilities": {
+      "regionPourState": true,
+      "schematicBoardCopy": true
+    }
+  },
+  "server": {
+    "name": "chatelectra-workbench",
+    "version": "1.4.0"
+  },
+  "wrongBoardRejected": true
+}

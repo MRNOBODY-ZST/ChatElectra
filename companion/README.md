@@ -104,6 +104,8 @@ python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照
 | `preview_gap_pour_clearance` | `boardId, net, startId, endId, pourNet` 加上 `session` 或 `captureId` 两者之一。两个 ID 必须是当前一条底层飞线两端的既有等宽直线锚点。工具只读导出同一源 PCB 的两份 Gerber，返回投影候选到所列铺铜并集的净距区间、原生坐标与 Gerber 取整误差、规则矩阵状态和证据摘要。现场返回的 `designSha256` 绑定离线重放。 |
 | `route_copy_receipt` | 传源板 `boardId, requestId`。即使 EDA 已关闭，也可取回此工作台保存的宿主回执，包括部分完成的副本。|
 
+在已打开的 25 器件 MCU 样板上，五次各自启动工作台、握手、发现工具并调用 `inspect_active_board`，耗时 736.7–753.8 ms。首次未给板号，随后四次按首次返回的 UUID 核对；额外一次给错板号按预期被拒。计时包含子进程退出，不含启动 EDA 与模型推理。运行 `node evaluation/profile-active-board.mjs <新的报告路径>` 可在临时工程复验。[完整计时与板身份](../docs/evidence/active-board-workbench-1.json)
+
 例如在 Harness 中提问「底层 CS 的这段铜离 GND 铺铜最近是多少？按 8 mil 比较，留存制造图」。先按所选 session 和活动板 UUID 读取选择集，或通过 `inspect_route_net` 分页取得所选直线的精确 ID。现场向 `review_pour_clearance` 传以下参数，将两个身份占位符及线段 ID 换成实读值。
 
 ```json
