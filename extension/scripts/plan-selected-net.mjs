@@ -11,6 +11,7 @@ import { readCourtyardGraphics } from './footprint-courtyard.mjs';
 import { readRoutingRevision } from './routing-context.mjs';
 import { checkTwoLayerGapRegions } from './two-layer-gap-regions.mjs';
 import { boardOutline, insideOutline, edgeObstacles } from './board-outline.mjs';
+import { anchorTipToleranceMil as eps, samePoint, traceGapWidth } from './trace-gap-anchors.mjs';
 
 // Official MCP invoke exposes a restricted editor sandbox. Use the pinned
 // browser-compatible hash implementation there without depending on WebCrypto.
@@ -36,7 +37,6 @@ export function writeRoutingCopy(invoke, boardId, net, expected, write, batch = 
 const unsupported = (reason, detail = {}) => ({ status: 'unsupported', reason, ...detail });
 const validBox = b => b && [b.left,b.right,b.bottom,b.top].every(Number.isFinite) && b.left < b.right && b.bottom < b.top;
 const overlaps = (a,b) => a.left <= b.right && a.right >= b.left && a.bottom <= b.top && a.top >= b.bottom;
-const eps = 0.0001;
 async function sharedGapLimits(invoke, board, bridge, rules, layer, anchorWidth, state, outline, rat) {
   const track=rules.track, row=track?.rows?.[0], assignment=rules.assignments?.[0];
   // Native DRC calibrations cover width bounds at existing trace ends for two
@@ -130,11 +130,6 @@ async function regionItems(call, boardId, bbox, includePourState = false) {
   }
 }
 
-function samePoint(a, b) {
-  return Number.isFinite(a?.x) && Number.isFinite(a?.y) && Number.isFinite(b?.x) && Number.isFinite(b?.y) &&
-    Math.hypot(a.x - b.x, a.y - b.y) <= eps;
-}
-
 function unmodeledObject(item, roi) {
   const {id, type, layer, net, bbox, detail} = item;
   const object = { id, type, layer, net, bbox, ...(item.componentId ? {componentId:item.componentId, designator:item.designator} : {}) };
@@ -219,24 +214,7 @@ async function readGapWidth(call, boardId, net, layer, rat) {
   const {start,end}=rat;
   if (![start?.x,start?.y,end?.x,end?.y].every(Number.isFinite) || samePoint(start,end)) return;
   const items=await regionItems(call, boardId, span(start,end,eps));
-  if (!items) return;
-  const widths = [];
-  for (const [id,p,q] of [[rat.startId,start,end],[rat.endId,end,start]]) {
-    const line = items.find(item=>item.id===id);
-    if (line?.type !== 'Line' || line.net !== net || line.layer !== layer || line.detail?.kind !== 'line') return;
-    const d=line.detail;
-    if (!Number.isFinite(d.widthMil) || d.widthMil <= 0 ||
-        ![d.start?.x,d.start?.y,d.end?.x,d.end?.y].every(Number.isFinite)) return;
-    // Both terminals must be at genuine ends. The direct bridge must leave
-    // each existing segment without backtracking over its copper.
-    const atStart=samePoint(p,d.start), atEnd=samePoint(p,d.end);
-    if (atStart === atEnd) return;
-    const other=atStart ? d.end : d.start;
-    if ((other.x-p.x)*(q.x-p.x)+(other.y-p.y)*(q.y-p.y) > 0) return;
-    widths.push(d.widthMil);
-  }
-  if (Math.abs(widths[0]-widths[1]) > Number.EPSILON*16*Math.max(...widths)) return;
-  return widths[0];
+  if (items) return traceGapWidth(items,rat,net,layer);
 }
 
 function checkedInput({ session, boardId, net, layer, bounds, gridMil = 10, maxStates = 20000, copyScope = 'pcb-only' }) {

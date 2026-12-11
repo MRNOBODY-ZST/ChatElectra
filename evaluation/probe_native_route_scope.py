@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -59,7 +60,9 @@ def trial(work,project,nets,payload=None):
         if call(work,session,"routeCopy",req)["jobId"]!=job["jobId"]: raise ValueError("Retry changed the job ID")
         args={"session":session,"boardId":job["copyId"],"jobId":job["jobId"],"baselineId":baseline["baselineId"]}
         clock=monotonic()
-        review=mcp(work,"review_native_route_copy",{**args,"limit":100})
+        query={**args,"limit":100}
+        if payload: query["inspectTargetLine"]=True
+        review=mcp(work,"review_native_route_copy",query)
         seconds["review"]=round(monotonic()-clock,3)
         if "reviewId" not in review: raise ValueError(f"Review returned no identity: {review}")
         items=list(review["audit"]["items"])
@@ -83,6 +86,10 @@ def trial(work,project,nets,payload=None):
             "sourceDigestBefore":first["normalizedRecordSha256"],"sourceDigestAfter":source_after["normalizedRecordSha256"],
             "nativeDelta":independent_delta(first,observed),"reviewItems":items,
             "beforeRats":len(first["rats"]),"observedCopyRats":len(observed["rats"])}
+    if payload:
+        rats=[r for r in first["rats"] if r["net"]==nets[0]]
+        anchor_ids={r[k] for r in rats for k in ("startId","endId")}
+        result["sourceGapObservations"]={"rats":rats,"anchors":[line for line in first["lines"] if line["id"] in anchor_ids]}
     if saved.get("saved"):
         with hidden(project) as session:
             cold=stage(work,session,nets,job["copyId"])
@@ -126,6 +133,41 @@ def verify(r):
             and q["save"]["state"]=="failed" and q["hostAfter"]["saved"] is False,"Qwiic result was not blocked")
     require(any(g["newNet"]=="GND" and g["type"]=="LINE" and g["scope"]=="outside" and g["count"]>0
                 for g in q["review"]["audit"]["groups"]),"missing identified GND additions")
+    if r.get("inspectTargetLine") is True:
+        verify_target_line(q)
+
+
+def verify_target_line(row):
+    """Independently recover endpoint ordering and signed width error from both pre-solve and post-solve SDK lists."""
+    def check(condition):
+        if not condition: raise ValueError("Target-line geometry or source anchor evidence differs")
+    target=row["review"]["targetLine"]
+    check(target["status"]=="different-anchor-geometry" and target["unit"]=="mil")
+    [net]=row["expectedNets"]
+    [line]=[l for l in row["nativeDelta"]["sdkAddedLines"] if l["net"]==net]
+    [rat]=row["sourceGapObservations"]["rats"]
+    anchors=row["sourceGapObservations"]["anchors"]
+    xy=lambda p:(p["x"],p["y"])
+    def same(sdk,returned):
+        d=returned["detail"]
+        return (returned["id"],returned["net"],returned["layer"],returned["locked"],d["kind"],xy(d["start"]),xy(d["end"]),d["widthMil"])==(
+            sdk["id"],net,sdk["layer"],sdk["locked"],"line",tuple(sdk["a"]),tuple(sdk["b"]),sdk["width"])
+    check(same(line,target["line"]) and target["sourceRatline"]==rat and len(anchors)==len(target["sourceAnchors"])==2)
+    tips=[]
+    for side in ("start","end"):
+        [anchor]=[a for a in anchors if a["id"]==rat[side+"Id"]]
+        [returned]=[a for a in target["sourceAnchors"] if a["id"]==anchor["id"]]
+        check(same(anchor,returned) and anchor["net"]==net and anchor["layer"]==line["layer"] and anchor["width"]==target["anchorWidthMil"])
+        [tip]=[p for p in (anchor["a"],anchor["b"]) if tuple(p)==xy(rat[side])]
+        tips.append(tip)
+    check(tips==[list(xy(p)) for p in target["anchorTips"]])
+    alignments=[[math.dist(tip,line[p]) for tip,p in zip(tips,order)] for order in (("a","b"),("b","a"))]
+    best=min(alignments,key=max)
+    check(target["candidateOrder"]==("start-to-end" if best==alignments[0] else "end-to-start")
+          and len(target["endpointOffsetsMil"])==2 and all(math.isclose(x,y,rel_tol=1e-14) for x,y in zip(best,target["endpointOffsetsMil"]))
+          and target["widthDeltaMil"]==line["width"]-target["anchorWidthMil"]
+          and all(d>.001 for d in best) and target["widthDeltaMil"]<-.001
+          and target["excludedForeignLines"]==len(row["nativeDelta"]["sdkAddedLines"])-1)
 
 
 if __name__=="__main__":
@@ -144,7 +186,8 @@ if __name__=="__main__":
     frozen=next(b for b in json.loads((ROOT/"holdout-native-import.json").read_bytes())["boards"] if b["id"]==board["id"])
     if digest(masked)!=frozen["maskedSha256"]: raise ValueError("Unexpected Qwiic input digest")
     result={"revision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-            "clean":not subprocess.check_output(["git","status","--porcelain"],cwd=ROOT),"maskedSha256":digest(masked)}
+            "clean":not subprocess.check_output(["git","status","--porcelain"],cwd=ROOT),"maskedSha256":digest(masked),
+            "inspectTargetLine":True}
     try:
         with tempfile.TemporaryDirectory(prefix="ce-holdout-native-") as tmp, patch.dict(os.environ,{"CHATELECTRA_NATIVE_BASELINES":tmp+"/baselines"}):
             work=Path(tmp)

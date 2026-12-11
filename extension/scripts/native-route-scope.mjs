@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { connect, initialize, invokeExternal } from './official-mcp.mjs';
+import { anchorTipToleranceMil, samePoint, traceGapWidth } from './trace-gap-anchors.mjs';
+import { sdkLines, sourceGap, inspectTargetLine } from './native-target-line.mjs';
 
 // These functions run inside the official invoke sandbox. Never interpolate caller-provided code.
 export function canonical(value) {
@@ -124,9 +126,15 @@ export async function nativeScopeHost(action,args,sha256,eda,bridge) {
     // Activate only the existing tabs. Never create, close, reopen or save a tab to obtain evidence.
     await guard(doc.uuid,project,doc.tabId);
     if (!await eda.dmt_EditorControl.activateDocument(b.sourceTab)) fail('Original source tab is unavailable');
-    let source;
+    const wantsLine=action==='review' && args.inspectTargetLine===true;
+    let source, gap;
     try {
       source=await read(b.sourceBoardId,project,b.sourceTab);
+      if (wantsLine && b.nets.length===1 && !job.saved && info.unit==='mil') {
+        try { gap=await sourceGap(eda,b.nets[0]); }
+        catch (error) { gap={reason:error.message}; }
+        if ((await read(b.sourceBoardId,project,b.sourceTab)).digest!==source.digest) fail('Source changed while reading its ratline');
+      }
     } finally {
       // A user moving to a third tab takes precedence over restoring our original selection.
       if (matches(await current(),b.sourceBoardId,project,b.sourceTab)) {
@@ -141,7 +149,20 @@ export async function nativeScopeHost(action,args,sha256,eda,bridge) {
     const reviewId=sha256(canonical([args.baselineId,args.jobId,doc.uuid,doc.tabId,source.digest,copy.digest]));
     Object.assign(result,{status:audit.verdict,reviewId,audit,copyDigest:copy.digest,sourceDigest:source.digest,
       sourceRecords:source.records.size,copyRecords:copy.records.size,verifiedOnly:'native-write-scope'});
-    if (action==='review') return result;
+    if (action==='review') {
+      if (wantsLine) {
+        try {
+          if (!gap) fail('Requires an unsaved result, one authorized net and mil units');
+          result.targetLine=await inspectTargetLine(eda,source.records,copy.records,audit,b.nets[0],gap);
+          const checked=await bridge.routeStatus({jobId:args.jobId});
+          if (checked.jobId!==job.jobId || checked.copyId!==doc.uuid || checked.sourceBoardId!==b.sourceBoardId ||
+              checked.saved!==false || checked.state!=='completed' || (await read(doc.uuid,project,doc.tabId)).digest!==copy.digest) {
+            fail('Result changed while inspecting target copper');
+          }
+        } catch (error) { result.targetLine={status:'unknown',reason:error.message}; }
+      }
+      return result;
+    }
     if (audit.verdict!=='in-scope') return {...result,saveDisposition:'refused-scope'};
     if (args.reviewId!==reviewId) return {...result,saveDisposition:'refused-stale-review'};
     if (job.saved) return {...result,saveDisposition:'already-saved-before-this-check'};
@@ -168,7 +189,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   if (!['capture','review','save'].includes(action)) throw Error('Unknown native route action');
   const lib=await readFile(new URL(import.meta.resolve('js-sha256/build/sha256.min.js')),'utf8');
   const script='const hash=(()=>{const module={exports:{}},process=undefined;\n'+lib+'\nreturn module.exports.sha256;})();\n'+
-    [canonical,parseCanvas,compareScope].map(fn=>fn.toString()).join('\n')+
+    'const anchorTipToleranceMil='+anchorTipToleranceMil+';\n'+
+    [canonical,parseCanvas,compareScope,samePoint,traceGapWidth,sdkLines,sourceGap,inspectTargetLine].map(fn=>fn.toString()).join('\n')+
     '\nreturn await ('+nativeScopeHost.toString()+')('+JSON.stringify(action)+',__CLI__.args,hash,eda,external.chatElectra);';
   const client=connect('lceda-pro',90000);
   try {

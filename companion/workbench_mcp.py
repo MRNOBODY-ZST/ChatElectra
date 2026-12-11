@@ -66,8 +66,9 @@ TOOLS = [
     descriptor("capture_native_route_baseline","原生 routeCopy 前，绑定活动源板的完整设计摘要、工程、打算提交的 requestId、网与层。本机保存只读基线。",{
         "session":TEXT,"boardId":TEXT,"routeRequestId":TEXT,"nets":{"type":"array","items":TEXT,"minItems":1,"uniqueItems":True},
         "layers":{"type":"array","items":{"type":"integer","minimum":1},"minItems":1,"uniqueItems":True}},("layers",)),
-    descriptor("review_native_route_copy","保存前核对已完成 routeCopy 作业。boardId 填活动副本 UUID，临时切换到原源板标签读取并恢复副本。返回整板写集判定、全部计数与分页明细。",{
-        **NATIVE_REVIEW,"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":100}},("offset","limit")),
+    descriptor("review_native_route_copy","保存前核对已完成 routeCopy 作业。boardId 填活动副本 UUID，临时读取源板并恢复副本。返回整板写集、计数和分页。inspectTargetLine 可从被拒绝的单网作业只读提取唯一目标直线并核对源板两根锚线。",{
+        **NATIVE_REVIEW,"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":100},
+        "inspectTargetLine":{"type":"boolean"}},("offset","limit","inspectTargetLine")),
     descriptor("save_reviewed_native_route_copy","按指定 reviewId 重新核对真实作业、源板和副本的完整写集；核验通过才调用原生保存并回读，用本次独立 requestId 重试。",
                {**NATIVE_REVIEW,"reviewId":TEXT,"requestId":TEXT},read_only=False,destructive=True),
 ]
@@ -189,7 +190,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.6.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.7.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

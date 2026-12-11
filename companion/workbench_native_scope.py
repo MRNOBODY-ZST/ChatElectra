@@ -75,6 +75,8 @@ def run(action, args):
         raise ValueError("Expected the result copy in the captured session")
     if action == "review":
         offset,limit=args.get("offset",0),args.get("limit",40)
+        if "inspectTargetLine" in args and type(args["inspectTargetLine"]) is not bool:
+            raise ValueError("Expected a boolean for inspectTargetLine")
         if type(offset) is not int or offset<0 or type(limit) is not int or not 1<=limit<=100:
             raise ValueError("Expected offset >= 0 and limit 1–100")
         try:

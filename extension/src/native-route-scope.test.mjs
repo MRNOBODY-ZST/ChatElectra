@@ -117,3 +117,50 @@ describe('native job identity and save',()=>{
     expect(eda.dmt_EditorControl.activateDocument).not.toHaveBeenCalled();
   });
 });
+
+function candidateFixture() {
+  const h=host(), net='A', row=(id,a,b,width=5)=>({id,startX:a,startY:0,endX:b,endY:0,width});
+  const l=row('a',0,5), r=row('z',100,120), added=row('candidate',5,100);
+  const rows=[l,r,added], primitive=p=>({
+    getState_PrimitiveId:()=>p.id,getState_Net:()=>net,getState_Layer:()=>1,getState_PrimitiveLock:()=>false,
+    getState_StartX:()=>p.startX,getState_StartY:()=>p.startY,getState_EndX:()=>p.endX,getState_EndY:()=>p.endY,getState_LineWidth:()=>p.width});
+  h.eda.pcb_PrimitiveLine={get:async ids=>rows.filter(x=>ids.includes(x.id)).map(primitive)};
+  const rat={net,startId:'a',start:{x:5,y:0},endId:'z',end:{x:100,y:0}};
+  h.eda.pcb_Document={getRatlines:async()=>({items:[rat],hasMore:false,total:1}),getCalculatingRatlineStatus:async()=>'active'};
+  const info=h.bridge.bridgeInfo; h.bridge.bridgeInfo=async()=>({...await info(),unit:'mil'});
+  const native=p=>record('LINE',p.id,{...line(net),startX:p.startX,endX:p.endX,width:p.width});
+  h.s.sourceRows=[native(l),native(r)];
+  const sync=()=>{h.s.copyRows=[...h.s.sourceRows,native(added),record('LINE','foreign',line('GND'))];};
+  sync();
+  return {...h,rows,rat,added,r,sync};
+}
+
+describe('read-only extraction of one target line from a refused copy',()=>{
+  it('binds the SDK line to the complete write set even when a page excludes it, and resolves reverse orientation',async()=>{
+    const {invoke,setup,added,sync,bridge}=candidateFixture(),args=await setup();
+    Object.assign(added,{startX:100,endX:5});sync();
+    const review=await invoke('review',{...args,inspectTargetLine:true,offset:2});
+    expect(review.audit.items).toHaveLength(0);
+    expect(review.targetLine).toMatchObject({status:'same-anchor-geometry',endpointOffsetsMil:[0,0],widthDeltaMil:0,
+      excludedForeignLines:1,candidateOrder:'end-to-start',line:{id:'candidate'}});
+    Object.assign(added,{startX:100.002,endX:5.003,width:4.98});sync();
+    const changed=await invoke('review',{...args,inspectTargetLine:true});
+    expect(changed.targetLine.status).toBe('different-anchor-geometry');
+    expect(changed.targetLine.endpointOffsetsMil[0]).toBeCloseTo(.003,10);
+    expect(changed.targetLine.endpointOffsetsMil[1]).toBeCloseTo(.002,10);
+    expect(changed.targetLine.widthDeltaMil).toBeCloseTo(-.02,10);
+    expect(bridge.saveRouteCopy).not.toHaveBeenCalled();
+  });
+  it.each(['foreign-edit','multiple-target','unequal-anchors','missing-tip','missing-sdk-line','different-native-width','already-saved'])(
+    'reports insufficient extraction evidence for %s while preserving the refusal',async defect=>{
+      const {invoke,setup,s,r,rat,rows,added,job}=candidateFixture(),args=await setup();
+      if (defect==='foreign-edit') s.copyRows.shift();
+      if (defect==='multiple-target') s.copyRows.push(record('LINE','other',line('A')));
+      if (defect==='unequal-anchors') r.width=6;
+      if (defect==='missing-tip') rat.endId='unavailable';
+      if (defect==='missing-sdk-line') rows.pop();
+      if (defect==='different-native-width') added.width=4;
+      if (defect==='already-saved') job.saved=true;
+      expect(await invoke('review',{...args,inspectTargetLine:true})).toMatchObject({status:'out-of-scope',targetLine:{status:'unknown'}});
+    });
+});

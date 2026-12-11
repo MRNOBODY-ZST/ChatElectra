@@ -14,6 +14,8 @@ description: 验收嘉立创 EDA 布线副本的连通、DRC 增量、原理图�
 
 通过写集检查后，继续按下面的方法验证飞线、DRC、规则和制造输出。直接调用低层 `saveRouteCopy` 只有作业和焦点检查。对已由旧入口保存的作业，工作台会报告 `after-host-save`。[三个工程工具及适用范围](../../../companion/README.md#原生路由保存前的写集检查)
 
+若单网原生作业因新增异网直线被拒绝，复用该 `review_native_route_copy` 查询，传 `inspectTargetLine:true`。从 `targetLine.line` 读唯一新增目标直线的 SDK 端点与线宽；从 `sourceAnchors`、`anchorTips` 读原板实际锚线，用 `endpointOffsetsMil` 与 `widthDeltaMil` 报告逐端偏移和宽差。目标线与原板端点匹配时返回 `same-anchor-geometry`，有差异为 `different-anchor-geometry`，取证不完整返回 `unknown`。原副本仍受整板写集判定约束。若要重新规划，回到源板、显式核对规则和异网铜，再通过现有规划入口建立独立候选和基线。
+
 从用户任务和该次回执取得源板与副本 UUID、目标网与端子、允许修改的层和区域。读原板前取 `bridgeInfo`、`inspectBoard`，绑定 session 和板身份。核对授权写集、基线和当前版本；源板在改线后又被编辑过时，应使用当时留存的原板证据，并说明差异。
 
 ## 对同一次检查取全量明细
