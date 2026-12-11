@@ -1,6 +1,6 @@
 # ChatElectra 本地 PCB 知识库
 
-这个目录收录 74 张工程知识卡。61 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 200 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+这个目录收录 75 张工程知识卡。63 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 204 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
 
 ```powershell
 python knowledge/kb.py scopes
@@ -15,6 +15,7 @@ python knowledge/kb.py search "AVR AREF 去耦典型值" --scope avr-decoupling 
 python knowledge/kb.py search "ESP32-PoE 板框线宽导入后变了多少" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "Qwiic Twist 的 84 项 LINE 差异都是修改旧线吗？只取目标新线能否通过？" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "ESP32-PoE Rev D 过孔补充钻带为什么多出 234 条" --scope holdout-v2 --limit 1
+python knowledge/kb.py search "Qwiic Twist 支柱孔与 J7 底面的阻焊开窗比原厂多多少" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "Qwiic Twist 0.6.1 额外新增的 84 段铜是哪一层哪个网？" --scope holdout-v2 --limit 3
 python knowledge/kb.py search "GND 和 ENCODER_A 的网对分层规则校准后，25 mil 以外的地铜改变多少？" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "TinyFPGA 可见窗口补 LED 后铜段和 DRC 怎样变化？" --scope holdout-v2 --limit 1
@@ -100,7 +101,7 @@ python -m unittest discover -s knowledge
 
 增加条目时，在 [证据清单](evidence.json) 登记来源修订、版权归属、定位与少量必要原文；在 [知识卡](cards.json) 说明适用范围、限制和引用 ID。新增设备范围须在 `SCOPES` 注册，并为该范围添加正例及型号不匹配反例。第一条核验命令检查本地固定修订及工作树漂移，列出受影响卡片。第二条命令还会访问清单中固定修订的乐鑫源码，核对全文哈希与每段引文。浅克隆没有历史对象时，以工作树文件与固定哈希核对。
 
-当前的开发问题集含 107 个正例与 13 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 99/107 和 106/107，稀疏向量命中 101/107 和 107/107，两路融合命中 100/107 和 107/107。三种模式均正确返回 13 个空结果。仅使用 BM25 时，英文 “Retrying after timeout” 问题仍未召回重试卡。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
+当前的开发问题集含 111 个正例与 13 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 103/111 和 110/111，稀疏向量命中 105/111 和 111/111，两路融合命中 104/111 和 111/111。三种模式均正确返回 13 个空结果。仅使用 BM25 时，英文 “Retrying after timeout” 问题仍未召回重试卡。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
 
 项目资料较多时，稀疏向量使用 SQLite 倒排表，按作用域和查询词取得相关行，选出候选后才读取卡片原文。既有 0.5.0 本地资料库仍可读，下一次有内容变更的导入会建立新索引。在单作用域的 3,200 段合成资料上，28 个查询各重复 3 次，混合查询 p95 从 32.016 ms 降至 2.168 ms。三种模式的前五个 ID、分数及余弦值各自与原实现完全一致。此处只计已建库的内存热查询。运行 `python knowledge/benchmark_search.py` 可重放，`--engine` 可指定旧检出的 knowledge 目录。[数据与口径](../docs/evidence/knowledge-search-performance.json)
 

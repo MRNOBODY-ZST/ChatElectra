@@ -1,6 +1,6 @@
 ---
 name: review-manufacturing-outputs
-description: 复核嘉立创专业版两层板的 BOM、贴片表和制造输出，将 EAGLE XML 或旧版 KiCad 的单板与主 PTH/NPTH 钻带逐孔对照。适用于检查镜像焊盘孔心、孔径、KiCad 连接器槽孔、重复过孔记录与 SDK 读数差异。
+description: 复核嘉立创专业版两层板的 BOM、贴片表、Gerber 和主钻带。适用于逐位检查料号与装配位姿，逐孔核对 EAGLE 或 KiCad 导入的孔心、孔径、槽孔、重复过孔和 SDK 读数，以及检查镜像焊盘或支柱孔的顶底阻焊开窗。
 ---
 
 # 核对两层板的制造交付
@@ -36,3 +36,9 @@ EAGLE 双层 XML 单板可使用同一个命令，把输入换为 `board.brd`，
 工程师要复核样板 A 的整板制造图连通时，在冻结运行目录上执行 `python evaluation/mcu_plot_connectivity.py <运行目录>`。查看 `actualGroups`、`orphanCopperComponents` 和 `probeAliases`，逐组区分已归网端子、未用单脚与飞针表自动网名。该入口需要随档的 A 板引脚规格、源板焊盘快照、移动回执和终板贴装位姿。[两份终板复算与故障注入](../../../tests/cases/mcu-2l/README.md#从终板制造图复算全部网络)
 
 若需要回答 Qwiic 某个镀孔顶底层的焊环，运行 `python evaluation/qwiic_land_review.py --detail`，以主钻带和完整层图查对应孔盘。圆盘最窄环宽为外半径减去刀半径和圆心偏移。遇到局部负极性清铜或邻孔相交时先核实图像覆盖。该结果采用绘图与钻刀标称几何。[Qwiic 四份层图与三个地脚的复算](../../../evaluation/qwiic-twist-drills/annular-rings.md)
+
+### 核对阻焊开窗
+
+遇到 EAGLE 封装中的 `stop="no"`，检查位号、镜像变换和 29/30 层手绘图形。先按图层功能、文件极性、原点和钻带对准两张制造图；拼板参考需配准到同一个单元。按绘制顺序组合圆闪、圆弧和区域后，分别量取钻孔圆盘内与钻孔外的开窗。整板比较时，裁剪到同一板框，分别报告少开和多开面积。
+
+在 Qwiic Twist 冻结样板上，`python evaluation/qwiic_mask_review.py --detail` 可复算 J7、镜像编码器 SW1 和四个支柱孔的两面结果。离线查询使用 `kb_show({id:"holdout.qwiic-mask-openings"})`。工程报告应注明所选测区半径、参考版本和显式外径处理阶段。油墨对位与实物可焊性另行取证。[原厂拼板、单孔测区与独立 KiCad 对照](../../../evaluation/qwiic-twist-drills/mask-review/README.md)

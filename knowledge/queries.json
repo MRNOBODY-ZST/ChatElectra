@@ -598,5 +598,25 @@
     "scope": "unmeasured-tinyfpga-assembly",
     "query": "这块装配实物的 C6 至 H8 有多少毫欧和额定压降？",
     "expected": null
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic Twist J7 六个 stop=no 编程触点底面为什么开了阻焊窗，原厂是多少？",
+    "expected": "holdout.qwiic-mask-openings"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic Twist SW1 M1 M2 底面阻焊开窗原厂与 LCEDA 显式铜盘版各是多少平方毫米？",
+    "expected": "holdout.qwiic-mask-openings"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic 四个 JP 支柱孔钻孔外的阻焊开窗在原厂和 LCEDA 各是多少？",
+    "expected": "holdout.qwiic-mask-openings"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic 显式焊盘外径版全板顶底阻焊少开和多开面积是多少，是否覆盖原厂阻焊？",
+    "expected": "holdout.qwiic-mask-openings"
   }
 ]

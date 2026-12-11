@@ -1899,5 +1899,45 @@
       "tinyfpga-power-plane.short-lines",
       "tinyfpga-power-records.rats"
     ]
+  },
+  {
+    "id": "holdout.qwiic-mask-openings",
+    "scope": "holdout-v2",
+    "title": "Qwiic Twist 阻焊开窗与原厂制造图的逐孔差异",
+    "summary": "冻结 SparkFun Qwiic Twist 单板与原厂 14 拼制造图、KiCad 10.0.8 独立阻焊导出及 LCEDA Pro 4.1.128 原始/显式铜盘导出逐一对照。原版与遮盖版的两面阻焊集合相同。J7 六个 stop=no 触点在 LCEDA 底面每孔开窗 0.811 mm²（原始输入）或 0.586 mm²（显式外径），原厂与 KiCad 底面各为 0。SW1 M1/M2 底面原厂约 3.537 mm²，显式铜盘版约 7.626 mm²。四个 3.302 mm 支柱孔在原厂孔外各有约 1.086 mm² 开窗，LCEDA 两版均为 0。显式版全板顶面相对原厂少开/多开 47.003/0.046 mm²，底面为 38.724/22.232 mm²。",
+    "requires": "限 SparkFun Qwiic Twist 冻结 EAGLE 单板、f9bbde3 修订原厂 14 拼生产图、LCEDA Pro 4.1.128 原始及显式输入各自的原版和遮盖对照、KiCad 10.0.8 阻焊参考。使用 evaluation/qwiic_mask_review.py 的原点注册与 Gerbonara/Shapely 解析。比较开窗面积时使用同一板框或孔心测区。板厂油墨补偿、对位、可焊性与成品通断各需实物证据。",
+    "keywords": [
+      "Qwiic Twist",
+      "阻焊",
+      "solder mask",
+      "开窗",
+      "stop=no",
+      "J7",
+      "SW1.M1",
+      "SW1.M2",
+      "JP3",
+      "JP4",
+      "JP11",
+      "JP13",
+      "支柱孔",
+      "GTS",
+      "GBS",
+      "F.Mask",
+      "B.Mask",
+      "1.086",
+      "3.537",
+      "7.626",
+      "47.003",
+      "22.232",
+      "原厂制造图",
+      "SparkFun",
+      "KiCad 10.0.8"
+    ],
+    "evidence": [
+      "qwiic-mask-openings.table",
+      "qwiic-mask-openings.board",
+      "qwiic-mask-openings.registration",
+      "qwiic-mask-records.bound-inputs"
+    ]
   }
 ]

@@ -580,6 +580,24 @@
       "sha256": "5dce66f0f286562f8194f8722c37a8ffd50d141f1775f77264c8a7c7c2085702",
       "retrieved": "2026-12-10",
       "path": "evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/power-plane/report.json"
+    },
+    "qwiic-mask-review": {
+      "title": "Qwiic Twist 阻焊开窗逐孔与原厂制造图对照",
+      "publisher": "ChatElectra",
+      "revision": "7321c10ec223548bc064b2591a03c2ce1bf3bb3c",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7321c10ec223548bc064b2591a03c2ce1bf3bb3c/evaluation/qwiic-twist-drills/mask-review/README.md",
+      "sha256": "811010b8f7c8050d3faf1f02952c889c3c6ef254d9be44754e194ab633e4522f",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/qwiic-twist-drills/mask-review/README.md"
+    },
+    "qwiic-mask-review-results": {
+      "title": "Qwiic Twist 阻焊开窗机器可读逐孔结果",
+      "publisher": "ChatElectra",
+      "revision": "7321c10ec223548bc064b2591a03c2ce1bf3bb3c",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/7321c10ec223548bc064b2591a03c2ce1bf3bb3c/evaluation/qwiic-twist-drills/mask-review/results.json",
+      "sha256": "b610dd1934f4108fa077f39f99a931b798ccb1d9b6abcf6fb4d97c1294e598a8",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/qwiic-twist-drills/mask-review/results.json"
     }
   },
   "passages": {
@@ -2164,6 +2182,38 @@
         392
       ],
       "excerpt": "  \"originalRatlines\": [\n    {\n      \"id\": \"ratie0ie33ie0ie35\",\n      \"pins\": [\n        \"U1.C6\",\n        \"U1.C8\"\n      ]\n    },\n    {\n      \"id\": \"ratie0ie80ie0ie35\",\n      \"pins\": [\n        \"U1.H8\",\n        \"U1.C8\"\n      ]\n    }\n  ],\n  \"originalNoConnectionPins\": [\n    \"U1.C6\",\n    \"U1.C8\",\n    \"U1.H8\"\n  ]"
+    },
+    "qwiic-mask-openings.table": {
+      "source": "qwiic-mask-review",
+      "lines": [
+        7,
+        19
+      ],
+      "excerpt": "下表为孔心附近合成后的**开窗面积**，单位 mm²。J7 在距孔心 0.80 mm 的圆内计量，SW1 安装脚使用 1.70 mm，支柱孔使用 1.80 mm。三种输入同原点、同测区。测区大于相关开窗，支柱孔的 KiCad 结果按此半径截取。每行的同类孔在所列精度下一致。\n\n| 对象和面 | 数量 | SparkFun 原厂拼板对应单元 | KiCad 10.0.8 单板 | LCEDA 原始输入 | LCEDA 显式铜盘输入 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| J7.1–6 顶 | 6 | 1.171 | 1.171 | 0.822 | 0.597 |\n| J7.1–6 底 | 6 | 0 | 0 | 0.811 | 0.586 |\n| SW1.M1/M2 顶 | 2 | 8.147 | 8.128 | 7.547 | 7.626 |\n| SW1.M1/M2 底 | 2 | 3.537 | 3.517 | 5.342 | 7.626 |\n| JP3/JP4/JP11/JP13 顶及底 | 4 | 9.649 | 10.179 | 0 | 0 |\n\n- J7 封装六个脚均为 `stop=\"no\"`，仅源 29 层有半径 0.61065625 mm、线宽 0 的圆。原厂顶层输出填满相应开口，底层无开口。LCEDA 顶面每孔另外绘制一条 0.003 mm 宽的圆弧环，中心圆闪直径却随铜盘从 1.016 变成 0.8636 mm；两部分做并集后实测开窗如表。底层仍产生圆闪。KiCad 参考铜盘尺寸通过了前次独立验收，其阻焊图在此处也接近原厂面积。\n- SW1 的放置变换为 `MR270`。源 30 层的四段圆弧多边形映到板顶，中心线半径 1.55 mm；源 29 层映到板底，半径 1.00 mm。两层多边形笔宽皆为 0.127 mm。原厂上下开口不同，显式铜盘版的两面均由更大的圆闪覆盖。对底面 M1，扣除 2.1 mm 钻孔圆盘后，原厂仍开窗 0.074 mm²，LCEDA 显式版开窗 4.162 mm²。\n- 四个 3.302 mm 支柱孔均已在原厂和 LCEDA 主钻带中逐孔核准。原厂输出的每个孔在钻孔圆盘**以外**还有约 1.086 mm² 的阻焊开口，两份 LCEDA 导出在该局部均为 0。按 59 孔、两面逐一检查时，33 个过孔在四种制造图中均未在孔心圆盘上开窗。[主钻带证据](../README.md)"
+    },
+    "qwiic-mask-openings.board": {
+      "source": "qwiic-mask-review",
+      "lines": [
+        21,
+        30
+      ],
+      "excerpt": "## 整板面积\n\n在源单板 30.48 × 25.4 mm 的板框内裁剪并计算集合差。`少开` 为原厂开窗减去待测开窗，`多开` 为待测开窗减去原厂开窗。面积已包括上表各孔以及 SMD 等所有可见阻焊绘制对象。全板量化不把全部差异归于八个焊盘。\n\n| 阻焊面 | 原厂开窗总面积 mm² | KiCad 少开 / 多开 mm² | LCEDA 原始少开 / 多开 mm² | LCEDA 显式少开 / 多开 mm² |\n| --- | ---: | ---: | ---: | ---: |\n| 顶面 | 205.925 | 0.738 / 3.470 | 45.810 / 0.046 | 47.003 / 0.046 |\n| 底面 | 85.535 | 0.168 / 3.445 | 38.724 / 19.014 | 38.724 / 22.232 |\n\n以每个版本自己的原版与仅遮盖一段 `ENCODER_A` 的输入分别重复复算，顶、底两张开窗集合均相同。以上数值度量生产图指令所表示的开口，实物油墨、制程补偿、对位与可焊性仍需板厂或硬件检验。"
+    },
+    "qwiic-mask-openings.registration": {
+      "source": "qwiic-mask-review",
+      "lines": [
+        32,
+        38
+      ],
+      "excerpt": "## 原点、精度与复算\n\n原厂参考为冻结修订的 14 拼 EAGLE 生产图。保留了原厂 GTS、GBS、TXT 和拼板 BRD。用四个大孔求得拼板绘图相对于单板的位移 (+7.3025, +7.3025) mm；再从拼板全部 826 个钻孔中取左下板框内的 59 个，逐个按位置和刀径匹配，无重复、缺孔或多孔。原厂钻带 2.4 英寸，匹配容差为 0.001271 mm。另核对左下单元 60 个与单板同名的封装、库、坐标、旋转、焊盘、钻孔与手绘阻焊元素。单板另有板外不含焊盘或阻焊图形的 `FRAME1`。[SparkFun 生产归档](https://github.com/sparkfun/Qwiic_Twist/tree/f9bbde3fad9b549a7cbdb31b192a003f8ffae182/Hardware/Production)\n\nKiCad 两面阻焊图从前次已哈希固定的显示层修正版单板导出，执行 `kicad-cli pcb export gerbers -l F.Mask,B.Mask -o cam display-layer-copy.kicad_pcb`，实测版本 10.0.8。X2 的文件功能是对应面的 Soldermask，文件极性为 Negative，所以绘制对象表示去掉阻焊的开窗。LCEDA 使用其命名的 SolderMaskLayer；EAGLE 使用原始 GTS/GBS。程序逐一解析图元，校验图元极性、解析圆弧和宏展开形状后求并集，保留孔内面积和孔外开窗的独立读数。默认每四分之一圆 128 段；加倍至 256 后，表中整板少开/多开面积改变量小于 0.001 mm²。这是数值收敛检查。[两面独立参照、原厂拼板与许可](reference.zip) · [原 KiCad 输入及映射哈希](../kicad-land-control.md)\n\n在仓库根目录的 Python 环境安装 Gerbonara 1.5.0 和 Shapely 2.1.2，即可离线重放，无需打开编辑器。"
+    },
+    "qwiic-mask-records.bound-inputs": {
+      "source": "qwiic-mask-review-results",
+      "lines": [
+        2,
+        23
+      ],
+      "excerpt": "  \"panelMaskSource\": \"SparkFun f9bbde3fad9b549a7cbdb31b192a003f8ffae182, first drill-registered board in production panel\",\n  \"archives\": {\n    \"panel\": \"c8648c659818a3f192cf92016e0024fea2ead84b00d355eba3a214376bd5e74e\",\n    \"unmodified\": \"79fb7458dd9f51ee7245eec5723a08fd228c54b4cf9ab6374191c541b505bb49\",\n    \"explicit\": \"b26c5e46f65b22a985678a725d5a0fbfd46a0bf88f78edd54279d380a65f730f\"\n  },\n  \"panelOffsetMm\": [\n    7.302500000000001,\n    7.302500000000001\n  ],\n  \"panelHoles\": 826,\n  \"registeredDrills\": 59,\n  \"referenceCellMm\": [\n    0,\n    0,\n    30.48,\n    25.4\n  ],\n  \"arcSegmentsPerQuadrant\": 128,\n  \"panelCellPackagesMatched\": 60,\n  \"gerbonara\": \"1.5.0\",\n  \"shapely\": \"2.1.2\","
     }
   }
 }
