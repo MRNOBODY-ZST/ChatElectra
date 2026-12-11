@@ -1,0 +1,6 @@
+{
+  "status": "incomplete",
+  "revision": "4f7542adbd03f42d3b4823272dfe538dc3f16aea",
+  "scope": "New official MCP transport process, same editor session and extension activation. Original MCU placement, all 16 registered signals.",
+  "reason": "REQUEST_TIMEOUT: invoke timed out after 44750ms (budget 45000ms; gave up waiting; the code may still be running in the render, and its result will be discarded)"
+}
