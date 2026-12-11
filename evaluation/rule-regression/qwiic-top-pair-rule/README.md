@@ -29,6 +29,8 @@ LCEDA Pro 4.1.128 在覆铜计算时使用了指定网对的铺铜间距。按�
 
 ## 复算与复采
 
+`review.json` 也逐根给出完整 ENCODER_A 顶层直线至 GND 填充的严格上下界。遮盖板的 7 根已有线和原版、修复副本各 8 根线均唯一配准到实际 GTL。修复板 8 根线中，最小的下界为 256517 nm，即约 10.09909 mil；80 mil 补线本身的下界为 256520 nm。此处计入所有已画直线的端帽，未把焊盘作为待量对象。
+
 ```powershell
 python evaluation/review_qwiic_pair_rule.py evaluation/rule-regression/qwiic-top-pair-rule evaluation/rule-regression/qwiic-top-pour
 # 以下两个独立 CAM 检查需要 gerbonara==1.5.0 和 shapely==2.1.2

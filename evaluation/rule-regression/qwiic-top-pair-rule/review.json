@@ -100,6 +100,43 @@
       "ratlinesByNet": {
         "ENCODER_A": 1,
         "GND": 7
+      },
+      "targetStraightTraceDistancesToGround": {
+        "ie176": {
+          "plotLine": 2422,
+          "lowerNm": 626907.0,
+          "upperNm": 626910.0
+        },
+        "ie177": {
+          "plotLine": 2424,
+          "lowerNm": 780340.0,
+          "upperNm": 780340.0
+        },
+        "ie178": {
+          "plotLine": 2426,
+          "lowerNm": 256516.0,
+          "upperNm": 256536.0
+        },
+        "ie179": {
+          "plotLine": 2428,
+          "lowerNm": 846853.0,
+          "upperNm": 846854.0
+        },
+        "ie180": {
+          "plotLine": 2430,
+          "lowerNm": 256520.0,
+          "upperNm": 256540.0
+        },
+        "ie181": {
+          "plotLine": 2431,
+          "lowerNm": 256520.0,
+          "upperNm": 256540.0
+        },
+        "ie182": {
+          "plotLine": 2433,
+          "lowerNm": 256517.0,
+          "upperNm": 256537.0
+        }
       }
     },
     "prospective": {
@@ -212,6 +249,48 @@
       "drcCount": 28,
       "ratlinesByNet": {
         "GND": 7
+      },
+      "targetStraightTraceDistancesToGround": {
+        "ie176": {
+          "plotLine": 2372,
+          "lowerNm": 626907.0,
+          "upperNm": 626910.0
+        },
+        "ie177": {
+          "plotLine": 2374,
+          "lowerNm": 780340.0,
+          "upperNm": 780340.0
+        },
+        "ie178": {
+          "plotLine": 2376,
+          "lowerNm": 256517.0,
+          "upperNm": 256537.0
+        },
+        "ie179": {
+          "plotLine": 2378,
+          "lowerNm": 846853.0,
+          "upperNm": 846854.0
+        },
+        "ie180": {
+          "plotLine": 2380,
+          "lowerNm": 256540.0,
+          "upperNm": 256540.0
+        },
+        "ie181": {
+          "plotLine": 2381,
+          "lowerNm": 256520.0,
+          "upperNm": 256540.0
+        },
+        "ie182": {
+          "plotLine": 2383,
+          "lowerNm": 256517.0,
+          "upperNm": 256537.0
+        },
+        "a8e033dcbf7305c4": {
+          "plotLine": 2503,
+          "lowerNm": 256520.0,
+          "upperNm": 256540.0
+        }
       }
     },
     "original": {
@@ -324,6 +403,48 @@
       "drcCount": 28,
       "ratlinesByNet": {
         "GND": 7
+      },
+      "targetStraightTraceDistancesToGround": {
+        "ie176": {
+          "plotLine": 2372,
+          "lowerNm": 626907.0,
+          "upperNm": 626910.0
+        },
+        "ie177": {
+          "plotLine": 2374,
+          "lowerNm": 780340.0,
+          "upperNm": 780340.0
+        },
+        "ie178": {
+          "plotLine": 2376,
+          "lowerNm": 256520.0,
+          "upperNm": 256540.0
+        },
+        "ie179": {
+          "plotLine": 2377,
+          "lowerNm": 256517.0,
+          "upperNm": 256537.0
+        },
+        "ie180": {
+          "plotLine": 2379,
+          "lowerNm": 846853.0,
+          "upperNm": 846854.0
+        },
+        "ie181": {
+          "plotLine": 2381,
+          "lowerNm": 256540.0,
+          "upperNm": 256540.0
+        },
+        "ie182": {
+          "plotLine": 2382,
+          "lowerNm": 256520.0,
+          "upperNm": 256540.0
+        },
+        "ie183": {
+          "plotLine": 2384,
+          "lowerNm": 256517.0,
+          "upperNm": 256537.0
+        }
       }
     }
   },

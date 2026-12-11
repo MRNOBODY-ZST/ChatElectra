@@ -6,8 +6,9 @@ from pathlib import Path
 import re
 
 from gerber_pour import check
-from gerber_pour_distance import copper_block
+from gerber_pour_distance import copper_block, find_plotted_track, measure, pour_geometry
 from holdout import digest
+from review_pour_distance import MATCH_TOLERANCE_NM, native_trace
 from review_qwiic_top_gap import compare, drc_delta, independent_cam
 
 
@@ -104,11 +105,50 @@ def nonpour(path):
     return header, commands
 
 
+def target_clearances(path, bound_arm):
+    native = json.loads((path / "target-top.json").read_bytes())
+    check(
+        native["boardId"] == bound_arm["boardId"]
+        and native["designSha256"] == bound_arm["designSha256"]
+        and (native["net"], native["layer"]) == ("ENCODER_A", 1),
+        "unbound ENCODER_A inventory",
+    )
+    raw = {file: (path / file).read_bytes() for file in bound_arm["gerberSha256"]}
+    check(
+        all(digest(content) == bound_arm["gerberSha256"][name] for name, content in raw.items()),
+        "plots changed during replay",
+    )
+    copper, full = pour_geometry(raw, layer_id=1)
+    result = {}
+    seen = set()
+    for row in native["lines"]:
+        uid = row["id"]
+        trace = {"trace": {**row, "widthMil": row["width"]}, "unit": "mil"}
+        a, b, width = native_trace(trace, uid, native["net"], layer_id=1)
+        actual = find_plotted_track(
+            full, a, b, width, MATCH_TOLERANCE_NM, expected_net=native["net"], layer_id=1
+        )
+        check(actual["line"] not in seen and uid not in result, "duplicate ENCODER_A plot witness")
+        seen.add(actual["line"])
+        distance = measure(
+            copper, actual["startNm"], actual["endNm"], actual["diameterNm"], refine_arc_upper=True
+        )
+        result[uid] = {
+            "plotLine": actual["line"],
+            "lowerNm": distance["lowerNm"],
+            "upperNm": distance["upperNm"],
+        }
+    check(bool(result), "no registered ENCODER_A lines")
+    return result
+
+
 def review(path, baseline):
     out = compare(path, paired_rule=True)
     out["ruleControls"] = {}
     out["drawingControls"] = {}
     for name in ("masked", "original", "prospective"):
+        arm = out["arms"][name]
+        arm["targetStraightTraceDistancesToGround"] = target_clearances(path / name, arm)
         existing = json.loads((baseline / name / "capture.json").read_bytes())
         if name != "prospective":
             out["ruleControls"][name] = projection(path, name, existing)
