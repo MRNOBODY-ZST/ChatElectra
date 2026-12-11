@@ -403,5 +403,15 @@
     "scope": "mcu-2l",
     "query": "locateObject 会换掉原选区吗？两帧截图能确定 GUI 居中时间吗？",
     "expected": "mcu.host-locate-latency"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "ESP32-PoE Rev D 三份钻孔文件 543 条，实际为什么只有 309 个物理孔？",
+    "expected": "holdout.esp32-poe-drills"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "这板的 USB 连接器槽孔和 SDK 报 0.40132 mm 的过孔在制造钻带中怎样核对？",
+    "expected": "holdout.esp32-poe-drills"
   }
 ]

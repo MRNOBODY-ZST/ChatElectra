@@ -1393,5 +1393,39 @@
       "mcu-host-locate.boundary",
       "mcu-host-locate.screen"
     ]
+  },
+  {
+    "id": "holdout.esp32-poe-drills",
+    "scope": "holdout-v2",
+    "title": "ESP32-PoE Rev D 钻孔、连接器槽孔及 SDK 孔径读数与制造钻带差异",
+    "summary": "冻结源板有 299 个 PTH、10 个 NPTH，含六个金属化槽。与 OLIMEX 英寸 DRL、LCEDA 主公制 DRL 分别在 0.00127 mm、0.00001 mm 容差内 309/309 逐孔符合。LCEDA 原始三文件共 543 次记录，其中 234 条过孔补充与主 PTH 完全重复。SDK 与源板仅 193/309 通过 0.00127 mm；115 个 0.4 mm 孔读成 0.40132 mm，一个 0.5 mm 孔读成 0.49784 mm。原生 VIA 与实际导出保留源孔径。",
+    "requires": "仅用于 OLIMEX Rev D 固定 KiCad 源与 LCEDA Pro 4.1.128 的归档；圆孔看中心，直槽看两个刀心端点与刀宽，并查文件声明的 PTH/NPTH。其他板应确认相同修订、孔位原点、单位和刀具文件角色，实物加工公差须由板厂确认。",
+    "keywords": [
+      "ESP32-PoE Rev D",
+      "OLIMEX",
+      "钻孔",
+      "槽孔",
+      "孔径",
+      "PTH",
+      "NPTH",
+      "KiCad",
+      "Excellon",
+      "Drill_PTH_Through_Via",
+      "过孔重复",
+      "金属化",
+      "234",
+      "543",
+      "309",
+      "0.40132",
+      "0.49784",
+      "SDK"
+    ],
+    "evidence": [
+      "esp32-poe-revd-drills.inventory",
+      "esp32-poe-revd-drills.coordinates",
+      "esp32-poe-revd-drills.outputs",
+      "esp32-poe-revd-drills.supplement",
+      "esp32-poe-revd-drills.readback"
+    ]
   }
 ]
