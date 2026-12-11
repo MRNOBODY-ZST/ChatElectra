@@ -14,7 +14,7 @@ import { readInterface } from './eco-4l-board.mjs';
 import { verifyMove, verifyReplacement, copperGraph } from './eco-4l-verify.mjs';
 import { captureSnapshot, compareSnapshots } from '../../.agents/skills/review-route-copy/scripts/drc-snapshot.mjs';
 
-async function askEco(session,boardId,alternate,feedback,provider='codex') {
+async function askEco(session,boardId,alternate,feedback,provider) {
   const script=fileURLToPath(new URL('./eco-4l-bank-model.py',import.meta.url));
   return new Promise((resolve,reject)=>{
     execFile('python',[script,session,boardId,alternate.name,feedback,provider],{
@@ -41,13 +41,14 @@ async function chooseEco(session,boardId,alternate,source,{provider,persist}) {
   let feedback='';
   const rejected=[];
   for (let i=1;i<=2;i++) {
-      const decision=await askEco(session,boardId,alternate,feedback,provider);
+    let decision;
     try {
+      decision=await askEco(session,boardId,alternate,feedback,provider);
       checkAnswer(decision.answer,boardId,source,alternate);
       return {...decision,rejected};
     } catch (error) {
-      const detail=String(error.message).slice(0,600);
-      feedback='所选板、网络清单或绝对位姿与本轮指令不符，请按原始坐标和本轮位移核对。';
+      const detail=decision ? String(error.message).slice(0,600) : 'Model CLI or MCP evidence check failed';
+      feedback='只调用一次给定位号的布局只读工具，然后以 JSON 给出四个网名和三个器件的绝对位姿。';
       rejected.push({attempt:i,detail,decision});
       await persist('rejected-'+alternate.name+'-'+i,rejected.at(-1));
       if(i===2)throw error;

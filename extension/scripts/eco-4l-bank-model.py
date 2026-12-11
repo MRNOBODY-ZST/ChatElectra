@@ -20,29 +20,11 @@ QUESTIONS = {
     "south-east": "条件变了，台架的出线口现在在南面。请从同一块原始板重新取值，把 UART 的 RACK 端和两个串阻向右 40 mil、向下 110 mil 平移。"
 }
 
-ANSWER_SCHEMA = {
-    "type": "object", "additionalProperties": False,
-    "required": ["boardId", "moves", "nets"],
-    "properties": {
-        "boardId": {"type": "string"},
-        "moves": {"type": "array", "minItems": 3, "maxItems": 3, "items": {
-            "type": "object", "additionalProperties": False,
-            "required": ["ref", "id", "x", "y", "rotation"],
-            "properties": {"ref": {"type": "string"}, "id": {"type": "string"},
-                           "x": {"type": "number"}, "y": {"type": "number"},
-                           "rotation": {"type": "number"}}
-        }},
-        "nets": {"type": "array", "minItems": 4, "maxItems": 4,
-                 "items": {"type": "string"}}
-    }
-}
-
-
 def question_for(direction, feedback=""):
     question = QUESTIONS[direction] + (
         "PCB 工程坐标向右为 X 正方向，向上为 Y 正方向。固定 DUT 端，保留旋转、地铜及差分参考对。"
         "DUT 端为 J1，RACK 端为 J2，UART 串阻为 R1 和 R2。"
-        "先调用 inspect_placement_group 一次查询这四个位号的实时位置、器件 ID 及其焊盘网。"
+        "只调用 inspect_placement_group 一次查询这四个位号的实时位置、器件 ID 及其焊盘网，然后直接完成回答。"
         "只输出 JSON 对象，包含 boardId、moves 数组（每项含 ref、id、x、y、rotation，使用绝对 mil 坐标）和 nets 数组。"
         "moves 只包含需要移动的 J2、R1、R2，nets 是受这次移动影响的四条普通 UART 支线。不要执行写入。"
     )
@@ -136,7 +118,7 @@ def _claude_answer(events, trace, session, board_id):
                         raise ValueError("Malformed placement tool request")
                     pending[call_id] = part["input"]
                 else:
-                    raise ValueError("Unexpected tool invoked during placement decision")
+                    raise ValueError("Unexpected tool invoked during placement decision: " + repr(part.get("name")))
             elif kind == "user" and part.get("type") == "tool_result":
                 call_id = part.get("tool_use_id")
                 if call_id in format_calls:
@@ -166,18 +148,16 @@ def _claude_answer(events, trace, session, board_id):
         except ValueError:
             raise ValueError("Claude returned no structured placement decision") from None
     _validate_answer(answer, board_id)
-    tool_trace = [row for row in trace if row.get("tool") == TOOL]
-    if len(tool_trace) != 2 or [row.get("event") for row in tool_trace] != ["started", "returned"]:
+    if len(trace) != 2 or [row.get("event") for row in trace] != ["started", "returned"]:
         raise ValueError("Workbench journal does not confirm the live placement call")
-    if any(not isinstance(row.get("args"), dict) or row["args"].get("session") != session
-           or row["args"].get("boardId") != board_id or set(row["args"].get("refs", [])) != set(REFS)
-           for row in tool_trace):
+    expected_args = {"session": session, "boardId": board_id, "refs": reads[0]["requestedRefs"]}
+    if any(row.get("tool") != TOOL or row.get("args") != expected_args for row in trace):
         raise ValueError("Workbench journal has an unbound placement call")
     return {"provider": "claude", "reportedModel": model, "reads": reads, "answer": answer,
             "answerSource": answer_source, "usage": final.get("usage")}
 
 
-def _claude_decide(session, board_id, direction, feedback, question, skill):
+def _claude_decide(session, board_id, question, skill):
     command = shutil.which("claude") or shutil.which("claude.cmd")
     if not command:
         raise ValueError("Claude Code CLI unavailable")
@@ -188,16 +168,16 @@ def _claude_decide(session, board_id, direction, feedback, question, skill):
         binding.write_text(json.dumps({"session": session, "boardId": board_id, "traceFile": str(trace)}), encoding="utf8")
         config = directory / "mcp.json"
         config.write_text(json.dumps({"mcpServers": {NAME: {"type": "stdio", "command": sys.executable,
-            "args": [str(ROOT / "companion/workbench_mcp.py"), "--bind-fixture", str(binding)]}}}), encoding="utf8")
+            "args": [str(Path(__file__).resolve()), "--serve-read", str(binding)]}}}), encoding="utf8")
         events_path = directory / "turn.jsonl"
-        prompt = question + f"\nsession={session}\nboardId={board_id}\n布局 Skill\n{skill}"
+        prompt = f"布局参考\n{skill}\n本次工程指令\n{question}\nsession={session}\nboardId={board_id}"
         version = subprocess.check_output([command, "--version"], encoding="utf8", stderr=subprocess.DEVNULL, timeout=8).strip()
         start = perf_counter()
         with events_path.open("wb") as stream:
             result = subprocess.run([command, "-p", "--verbose", "--output-format", "stream-json",
                 "--strict-mcp-config", "--mcp-config", str(config), "--no-session-persistence", "--tools", "",
                 "--allowedTools", CLAUDE_TOOL], input=prompt,
-                stdout=stream, stderr=subprocess.DEVNULL, text=True, encoding="utf8", cwd=directory, timeout=260,
+                stdout=stream, stderr=subprocess.DEVNULL, text=True, encoding="utf8", cwd=directory, timeout=180,
                 env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"})
         events = [json.loads(line) for line in events_path.read_text(encoding="utf8").splitlines() if line.strip()]
         if result.returncode:
@@ -291,10 +271,25 @@ def decide(session, board_id, direction, feedback="", provider="codex"):
         return _codex_decide(session, board_id, direction, feedback)
     question = question_for(direction, feedback)
     skill = (ROOT / ".agents/skills/place-interface-group/SKILL.md").read_text(encoding="utf8")
-    return {**_claude_decide(session, board_id, direction, feedback, question, skill), "question": question}
+    return {**_claude_decide(session, board_id, question, skill), "question": question}
+
+
+def serve_read(binding_file):
+    # Reduce both discovery and dispatch to this single read, including calls that skip tools/list.
+    sys.path.insert(0, str(ROOT / "companion"))
+    import workbench_mcp
+    binding = json.loads(Path(binding_file).read_bytes())
+    workbench_mcp.BINDING = {**binding, "boards": {binding["boardId"]}}
+    workbench_mcp.TOOLS = [t for t in workbench_mcp.TOOLS if t["name"] == TOOL]
+    sys.stdin.reconfigure(encoding="utf8")
+    sys.stdout.reconfigure(encoding="utf8")
+    workbench_mcp.serve()
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--serve-read":
+        serve_read(sys.argv[2])
+        sys.exit(0)
     if len(sys.argv) not in (5, 6):
         raise SystemExit("usage: eco-4l-bank-model.py SESSION BOARD_ID DIRECTION FEEDBACK [codex|claude]")
     print(json.dumps(decide(*sys.argv[1:5], provider=sys.argv[5] if len(sys.argv) == 6 else "codex"), ensure_ascii=True))
