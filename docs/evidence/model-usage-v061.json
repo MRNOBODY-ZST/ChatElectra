@@ -1,0 +1,112 @@
+{
+  "release": {
+    "revision": "08f1ed291fb7b62b298b68a81574bb03b70b1f9b",
+    "name": "chatelectra-bridge",
+    "version": "0.6.1",
+    "eextSha256": "03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce",
+    "runtimeDigestRequired": true
+  },
+  "runs": [
+    {
+      "fixture": "mcu-2l",
+      "runId": "a368e618a77b4f53bf22a948434f92c6",
+      "journalStatus": "passed",
+      "decisions": [
+        {
+          "configuredModel": "gpt-6.2-astra",
+          "usage": {
+            "input_tokens": 18591,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 10,
+            "reasoning_output_tokens": 0
+          },
+          "precedingRejections": 0
+        },
+        {
+          "configuredModel": "gpt-6.2-astra",
+          "usage": {
+            "input_tokens": 18705,
+            "cached_input_tokens": 16768,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 11,
+            "reasoning_output_tokens": 0
+          },
+          "precedingRejections": 0
+        }
+      ],
+      "coverage": "recorded-decisions",
+      "reportedTotals": {
+        "input_tokens": 37296,
+        "cached_input_tokens": 16768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 21,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "fixture": "eco-4l-bank",
+      "runId": "6d9af9969c254289a19e83f03d34a9dc",
+      "journalStatus": "passed",
+      "decisions": [
+        {
+          "configuredModel": "gpt-6.2-astra",
+          "usage": {
+            "input_tokens": 56240,
+            "cached_input_tokens": 53760,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 327,
+            "reasoning_output_tokens": 0
+          },
+          "precedingRejections": 0
+        },
+        {
+          "configuredModel": "gpt-6.2-astra",
+          "usage": {
+            "input_tokens": 56252,
+            "cached_input_tokens": 53760,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 325,
+            "reasoning_output_tokens": 0
+          },
+          "precedingRejections": 0
+        }
+      ],
+      "coverage": "recorded-decisions",
+      "reportedTotals": {
+        "input_tokens": 112492,
+        "cached_input_tokens": 107520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 652,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "fixture": "blocked-channel",
+      "runId": "c5411afac7bc41a7a8cec1ca04e16a5b",
+      "journalStatus": "passed",
+      "decisions": [
+        {
+          "configuredModel": "gpt-6.2-astra",
+          "usage": {
+            "input_tokens": 18091,
+            "cached_input_tokens": 16768,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 294,
+            "reasoning_output_tokens": 0
+          },
+          "precedingRejections": 0
+        }
+      ],
+      "coverage": "recorded-decisions",
+      "reportedTotals": {
+        "input_tokens": 18091,
+        "cached_input_tokens": 16768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 294,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "billingAmount": null
+}

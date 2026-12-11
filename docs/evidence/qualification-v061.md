@@ -12,6 +12,8 @@ A 的源板包含 32 项断连和 1 项 `Import Changes / Netlist Error`。源 P
 
 ## 阶段耗时
 
+同一实机证据包还保留了 Codex 的 token 用量。A 两次决策合计输入 37,296（其中缓存 16,768）、输出 21。B 两次合计输入 112,492（缓存 107,520）、输出 652。C 输入 18,091（缓存 16,768）、输出 294。账单金额没有记录。要从原始报告重算，在仓库根目录运行 `python evaluation/replay_model_usage.py <证据ZIP路径> docs/evidence/qualification-v061.json`。[逐回合计数](model-usage-v061.json)
+
 单位为秒。整例时间取 companion 运行日志。用同一台机器另起一个进程，从启动到退出测量 `verify --compare-sources`，列于最后一栏。[时间戳、原件哈希与模型用时](qualification-v061-timing.json)
 
 | 案例 | 启动至建板测量边界 | 边界至 EDA 操作和本次验收结束 | 整例合计 | 另行离线复验 |
