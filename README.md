@@ -19,13 +19,17 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 Claude Code 也在开发修订 `540eb29` 和同一款 0.6.0 安装包上完成了三个案例。A 依据两次真实冲突选择第三个串阻位置；B 查询四个位号，分别给出东北、东南两种改位；C 读取两层锁铜后停止。A、C 来自干净检出，B 在主工作树执行，运行时有并行的文档编辑。案例目录保留模型决策、宿主回执、B 的早期失败和离线重放命令。[Claude A 的布局与制造回执](evaluation/claude-mcu/540eb29-1e8057ab/README.md) · [Claude B 的改位与换线](tests/cases/eco-4l/bank/claude/README.md) · [Claude C 的工具观测与恢复](evaluation/claude-enclosure-v060/README.md)
 
-六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。Qwiic 有两次把目标飞线从 1 降至 0。每次另报 84 项 LINE 差异，归档把原有记录变化和非目标 LINE 新增合并计数。单独提取的目标线宽 5.98 mil，也超出 6 mil 参考线的冻结容差。另一份 0.6.1 开发回执实际定位到 84 段额外新增的顶层 GND，修改和删除原记录均为 0，且一处新增断连位于其中一段铜。[历史差异复算](evaluation/holdout-v2/qwiic-twist-r0/protection.md) · [有逐项图元身份的新试次](evaluation/rule-regression/qwiic-native-scope/README.md)BMP280 的独立复验已修复底层线宽缺行，随后停在未建模区域。[底层规则实测](evaluation/rule-regression/README.md) · [首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
+六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。Qwiic 有两次把目标飞线从 1 降至 0。每次另报 84 项 LINE 差异，归档把原有记录变化和非目标 LINE 新增合并计数。单独提取的目标线宽 5.98 mil，也超出 6 mil 参考线的冻结容差。另一份 0.6.1 开发回执实际定位到 84 段额外新增的顶层 GND，修改和删除原记录均为 0，且一处新增断连位于其中一段铜。[历史差异复算](evaluation/holdout-v2/qwiic-twist-r0/protection.md) · [有逐项图元身份的新试次](evaluation/rule-regression/qwiic-native-scope/README.md)。BMP280 的独立复验已修复底层线宽缺行，随后停在未建模区域。[底层规则实测](evaluation/rule-regression/README.md) · [首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
 
 ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运行中的官方 stdio 进程退出后，第二个进程用相同请求标识继续同一原生作业，保存重开后 16 条目标网全通、全板 DRC 为零，编辑器与扩展实例没有重启。该证据不涵盖编辑器或插件重载恢复。详见[断线接管](docs/evidence/native-route-reconnect.md)。
 
 在开源四层键盘 Key-Gle 上，0.6.1 工作台从 KEY1 飞线预览一段 **5 mil 宽、73.9815 mil 长**的底层铜，用时 4.263 秒。写前复查、复制带原理图的 Board 并保存用时 7.345 秒。副本检查了 3 个底层母区，重铺并保存用时 1.956 秒。独立重开后副本零飞线，DRC 14 → 12 → 11，最终与同样重铺的完整原板逐项一致。制造图上 KEY1 到 GND/VUSB 铺铜并集的净距为 **202519–202539 nm**，本板标称门限约 **199999.6 nm**。冻结的首次留出试次仍为 0/1。[0.6.1 工作台实测、20 项核验和复算命令](evaluation/native-holdout/paired-workbench-refill-061/README.md) · [0.6.0 开发对照](evaluation/native-holdout/paired-workbench-refill-3/README.md) · [首次留出试次](evaluation/native-holdout/masked-r1.md)
 
 在此前的 0.6.0 实验中，TinyFPGA-BX 在读取 70 个网的规则后，已在 28.786 秒内保存一条顶层 LED 补线。重开后 LED 飞线 1 → 0，原有记录保留，新增 DRC 为零。另用带模板原理图的 Board 副本，通过标准工作台补回同一段铜。全板 3 → 2 条飞线，21 → 19 项 DRC，与未遮盖对照逐项一致。KiCad 导入仍有网名大小写差异，严格保真验收仍未通过。Key-Gle 新增写入前的只读检查，可从尚有飞线的源板测出 KEY1 候选到 GND/VUSB 现状铺铜的保守间距 202,518–202,540 nm，并用同一工程的六组标称规则复核。[TinyFPGA 现场回放](evaluation/rule-regression/tinyfpga-net-rule-scan.md) · [配对副本](evaluation/rule-regression/tinyfpga-paired-workbench/README.md) · [Key-Gle 现场及离线证据](evaluation/native-holdout/gap-pour-2/README.md)
+
+开发主线的工作台 1.7.0 可在保存原生路由副本前审查全部改动。Qwiic 的一次实测只授权 ENCODER_A，求解器多写了 96 段异网铜。工具按图元 ID 提取目标线，与两端现状锚线比较后拒绝保存，宿主确认 `saved:false`。另一次定向补线采用顶层专用网对规则，实际整段铜到 GND 的净距达到 10.099213–10.100000 mil，全板 DRC 30 → 28，另有 7 根 GND 飞线。[保存前审阅与目标线核对](evaluation/rule-regression/native-workbench-scope/README.md) · [源间距与独立光绘复算](evaluation/rule-regression/qwiic-top-pair-rule/README.md)
+
+可下载带真实原理图和 PCB 的 TinyFPGA-BX 工程，在 EDA 打开 `TinyFPGA-BX/TinyFPGA-BX.eprj3`。44 个共同器件的 Unique ID、224 个逻辑端点和 231 个物理焊盘已在新路径冷重开核对。原理图的封装字段缺失、7 组自动网名差异、10 个未标记孤脚和板上原有 DRC 均可在该工程复查。[可编辑工程 ZIP](evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/TinyFPGA-BX-LCEDA.zip) · [逐脚和 DRC 实测](evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/README.md)
 
 ## 从一个具体任务开始
 
@@ -36,7 +40,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 | 为 1–3 条普通双焊盘信号规划候选，并在一个副本中应用 | [布线 Skill](.agents/skills/route-selected-nets/SKILL.md) · [多网共享通道实测](tests/cases/shared-corridor/README.md) |
 | 移动指定接口或串阻，比较位置与朝向 | [接口布局](.agents/skills/place-interface-group/SKILL.md) |
 | 改位后替换指定旧线，核对新增铜与受保护对象 | [ECO 支线替换](.agents/skills/replace-eco-traces/SKILL.md) |
-| 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
+| 在保存前审查原生求解器的全部改动，保存后比较铜与完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
 | 落铜前检查底层直线断口到异网铺铜的净距，或复核已保存直线的制造图间距 | [复核铺铜间距](.agents/skills/review-pour-clearance/SKILL.md) · [源板候选实测](evaluation/native-holdout/gap-pour-2/README.md) |
 | 核查导入原理图后的实际电气网表，定位缺脚、网名变化、拆网或空模板 | [逐脚比较导入前后网表](.agents/skills/review-imported-netlist/SKILL.md) |
 | 拿到 BOM、贴片表和钻孔文件后，核对实板位号、装配面、旋转与孔位 | [制造输出核查](.agents/skills/review-manufacturing-outputs/SKILL.md) |
@@ -47,7 +51,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
 
-开发主线提供 12 个任务 Skill。知识库含 65 张卡、53 份有版本的来源和 157 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 86 道开发题中首位命中 80 道、前五命中 86 道，另有 10 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
+开发主线提供 12 个任务 Skill。知识库含 70 张卡、60 份有版本的来源和 181 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 98 道有证据开发题中首位命中 91 道、前五命中 98 道，另有 10 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
 工程配置提供三个 MCP 服务。
 
@@ -144,7 +148,9 @@ codex -c 'mcp_servers.lceda.command="lceda-pro"' -c 'mcp_servers.lceda.args=["--
 | `saveRouteCopy` | `jobId`。在原生路由作业完成后，保存仍处于活动状态的该作业副本，核对 `saved:true`。 |
 | `cancelRoute` | `jobId`。在目标副本上请求取消作业，返回宿主确认状态，保留副本供检查。 |
 
-**一次副本布线。** 先检查源板并保存所需改动。用源板 UUID、真实网名和唯一 `requestId` 调用 `routeCopy`。宿主从已保存版本复制 PCB，插件在启动路由前还会比较源画布和副本的原生记录。若看到 `COPY_DIFFERS`，先核对源板是否有未保存改动，再核对返回的副本。结果为 `failed` 或 `unknown` 时检查 `error` 及已知 `copyId`，避免重复创建。收到作业号后用 `routeStatus` 查询。调用超时时，在**同一会话、同一扩展实例**内复用原 requestId。重启编辑器或重新加载插件会清空内存记录，此时应人工核对已有副本。作业结束后，在返回的副本上重新读取目标网、保护铜和 DRC。认可结果后，在该副本仍为活动页时调用 `saveRouteCopy({jobId})` 并核对 `saved:true`。`verified:false` 表示工程品质尚需验证。副本是同一工程内的另一个 PCB 文档。
+**一次原生副本布线。** 先保存源板需要保留的编辑。在源板活动时用工作台 `capture_native_route_baseline` 绑定会话、板 UUID、目标网、允许的铜层和本次路由请求 ID。随后在官方桥调用 `routeCopy`，用 `routeStatus` 轮询作业。若宿主调用超时，在同一会话和扩展实例中复用路由请求 ID；如果出现 `COPY_DIFFERS`，核对源板编辑和返回的副本。重启编辑器或重新加载扩展后，要按已知副本身份另行对账。
+
+在结果副本仍为活动 PCB 时，调用 `review_native_route_copy` 核对写集。单网直线任务可加 `inspectTargetLine:true` 检查候选的端点与宽度。用户需要保留且写集通过时，用 `save_reviewed_native_route_copy` 重验并保存，再按返回的副本 UUID 冷重开，复核飞线、实际铜、规则和完整 DRC。扩展底层 `saveRouteCopy` 提供作业保存，工作台在此之前增加源板与副本的写集核验。[工作台参数与真实拒绝案例](evaluation/rule-regression/native-workbench-scope/README.md)
 
 ### 在 EDA 里对比原板和候选
 
