@@ -1427,5 +1427,34 @@
       "esp32-poe-revd-drills.supplement",
       "esp32-poe-revd-drills.readback"
     ]
+  },
+  {
+    "id": "holdout.esp32-poe-bottom-row",
+    "scope": "holdout-v2",
+    "title": "ESP32-PoE Rev D 的 /ESP_EN 底层缺哪项布线规则",
+    "summary": "冻结 R1 三次在目标网停止。同掩码的实际复现显示底层 2 没有显式 Track 行，默认 Track 只返回层 1 的 6 / 6 / 100 mil。五种标称间距全部为 6 mil，/ESP_EN 两端的底层直铜也宽 6 mil。全板 8 个区域中两个同时禁止走线和覆铜。此时尚未进入 126 个异网的规则扫描。",
+    "requires": "限 OLIMEX ESP32-PoE Rev D、固定掩码、EDA Pro 4.1.128、扩展 0.6.0 的只读回执。核对导入保真、区域形状及规则是否适用于自己的目标层后再用。",
+    "keywords": [
+      "ESP32-PoE",
+      "ESP32 PoE Rev D",
+      "/ESP_EN",
+      "R1",
+      "track.rows",
+      "ambiguous-width-or-spacing",
+      "底层缺行",
+      "6/6/100",
+      "127 网",
+      "NO_WIRES",
+      "禁布线区域",
+      "ie3779",
+      "ie3780",
+      "259 mil"
+    ],
+    "evidence": [
+      "esp32-poe-rule-row.diagnosis",
+      "esp32-poe-rule-row.track",
+      "esp32-poe-rule-row.regions",
+      "esp32-poe-rule-row.import"
+    ]
   }
 ]
