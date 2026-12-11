@@ -45,7 +45,9 @@ def verify(directory, revision, expected_sha):
             skill_tests = sorted(p.relative_to(checkout).as_posix() for p in (checkout / ".agents/skills").rglob("*.test.mjs"))
             if not scripts:
                 raise ValueError("This revision has no supported evaluation test suite")
-            suites = ("evaluation", "knowledge", "companion")
+            suites = ["evaluation", "knowledge", "companion"]
+            if any((checkout / "tests").glob("test_*.py")):
+                suites.append("tests")
             checks = [
                 ("dependency-install", [npm, "--prefix", "extension", "ci", "--no-audit", "--fund=false"]),
                 ("extension-build", [npm, "--prefix", "extension", "run", "build"]),
