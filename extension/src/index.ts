@@ -9,6 +9,7 @@ import { inspectNet } from './net';
 import { inspectNetRules } from './net-rules';
 import { createPlacement } from './placement';
 import { listProjectBoards, openProjectBoard } from './project-navigation';
+import { projectCreation } from './project-creation';
 import { diagnoseConnection, inspectRegion } from './region';
 import { createPathWriter } from './route-path';
 import { createRouting } from './routing';
@@ -65,6 +66,7 @@ const job: Parameter[] = [['jobId', 'string', '本次扩展激活期间创建的
 export function registerBridge(api: EDA, review = createBoardReview(api)) {
   const host = createHost(api);
   const gate = createBoardWriteGate();
+  const creation = projectCreation(api,gate);
   const refill = createCopyRefill(api, gate);
   const { routePathCopy, routePathsCopy } = createPathWriter(api, gate);
   const eco = createEcoRouteWriter(api, gate);
@@ -101,6 +103,13 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
       hostVersion: api.sys_Environment.getEditorCurrentVersion(), unit: 'mil', tools: [...names],
       capabilities: { regionPourState: true, schematicBoardCopy: true, pairedCopyBottomRefill: true }
     }));
+    register('createLocalProject', '在本机目录新建带一组空白 Board、原理图、图页与 PCB 的 EPRJ3 工程。返回工程路径；在独立窗口打开可观察编辑。',
+      [['folderPath','string','已有的 Windows 本地父目录',true],['name','string','新工程的文件夹名',true],
+       ['requestId','string','本次插件激活期间重试使用同一标识',true]], '__CLI__.args',
+      fields => creation.createLocalProject(requiredText(fields,'folderPath'),requiredText(fields,'name'),requiredText(fields,'requestId')));
+    register('createProjectBoard', '在指定的现有工程内创建一块新的配对 Board，回读其 PCB、原理图和图页 UUID。',
+      [['projectId','string','当前工程 UUID',true],['requestId','string','本次插件激活期间重试使用同一标识',true]], '__CLI__.args',
+      fields => creation.createProjectBoard(requiredText(fields,'projectId'),requiredText(fields,'requestId')));
     register('listProjectBoards', '从当前工程首页或画布列出 Board、PCB、原理图和图页；boardId 是 PCB UUID。',
       [['projectId', 'string', '可选，绑定先前取得的工程 UUID']], '{}',
       fields => listProjectBoards(api, optionalText(fields, 'projectId')));
