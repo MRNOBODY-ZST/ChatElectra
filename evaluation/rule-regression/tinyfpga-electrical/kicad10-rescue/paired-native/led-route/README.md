@@ -15,6 +15,18 @@
 
 四份压缩文件均含当前 PCB/Board/页层次、物理焊盘列表、原理图及 PCB 的两份 JLCEDA 网表原文、两侧原生 DRC、全板飞线、铜线和记录摘要。此次可复现结果只覆盖该 LED 断口。[原版读回](original.json.gz) · [写前源板](before.json.gz) · [写后源板](source.json.gz) · [写后副本](copy.json.gz)
 
+## 在 EDA 前台重复演示
+
+从仓库根目录运行以下命令。它在一个新目录写入可长期保存、直接打开的原生工程，输出 JSON 中的 `projectPath` 是入口。每次需要完整重放时换一个新目录。
+
+```powershell
+python -B evaluation/probe_tinyfpga_electrical_route.py --export-masked-project ./tinyfpga-led-demo
+```
+
+在嘉立创 EDA 专业版打开 `tinyfpga-led-demo/TinyFPGA-BX/TinyFPGA-BX.eprj3`，选择唯一的 Board `TinyFPGA-BX_1` 下的 PCB。导出命令只在本地解包、校验和写文件。固定版原生配对 ZIP 及输出 PCB 均核验 SHA-256，PCB 仅移除顶层 LED 记录 `ie1066`，源板的 803 条 LINE 剩 802 条，其中 LED 为 13 条。原理图、工程树、嵌入封装及其他 PCB 记录保留。输出文件的 802 条走线均与已冷开真机遮盖基线按网、层、宽度与端点匹配；该基线中 LED 有 1 条飞线，另有 2 条 +3V3 飞线。导出的新目录尚未由此次离线命令实机重开，打开后可从该板自己的 `inspectNet` 再读两端锚点。[基线原文](before.json.gz)
+
+## 复算及现场回归
+
 ```powershell
 python -B evaluation/review_tinyfpga_electrical_route.py
 python -B -m unittest discover -s evaluation -p test_tinyfpga_electrical_route.py
