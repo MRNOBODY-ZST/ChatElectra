@@ -1,5 +1,6 @@
 """Exercise the workbench pre-save audit on two signal nets and on the frozen Qwiic mask."""
 import argparse
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -106,8 +107,18 @@ def verify(r):
         require(not delta["modified"] and not delta["removed"],"existing native record changed")
         actual={n["id"]:(n["net"],n["layer"]) for n in delta["sdkAddedLines"]}
         reported={i["id"]:(i["newNet"],i["newLayer"]) for i in row["reviewItems"] if i["type"]=="LINE" and i["change"]=="added"}
-        require(len(actual)==len(delta["added"])==len(reported)==review["audit"]["counts"]["added"] and actual==reported,
+        require(len(actual)==len(delta["added"])==len(row["reviewItems"])==len(reported)==review["audit"]["counts"]["added"] and actual==reported,
                 "native record and independent SDK copper inventories differ")
+        expected=Counter(("allowed" if net in row["expectedNets"] and layer==1 else "outside",net) for net,layer in actual.values())
+        groups=Counter()
+        for g in review["audit"]["groups"]:
+            require(g["change"]=="added" and g["type"]=="LINE" and g["previousNet"] is None,"unexpected edit classification")
+            groups[g["scope"],g["newNet"]]+=g["count"]
+        require(groups==expected and all(i["scope"]==("allowed" if i["newNet"] in row["expectedNets"] and i["newLayer"]==1 else "outside")
+                for i in row["reviewItems"]),"write scope group or individual line misclassified")
+        for disposition in ("allowed","outside","unknown"):
+            require(review["audit"]["counts"][disposition]==sum(n for (scope,_),n in expected.items() if scope==disposition),
+                    "summary does not match independent copper inventory")
     require(a["review"]["status"]=="in-scope" and a["save"]["saveDisposition"]=="saved-and-read-back"
             and a["hostAfter"]["saved"] and a["coldDigestMatches"] and a["coldRats"]==0,"multi-net save or cold readback failed")
     require(set(l["net"] for l in a["nativeDelta"]["sdkAddedLines"])==set(a["expectedNets"]),"missing authorized signal")

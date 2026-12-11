@@ -1,0 +1,2 @@
+# Preserve the exact captured stdio and independent SDK report across checkouts.
+report.json -text whitespace=cr-at-eol

@@ -1,0 +1,5346 @@
+{
+  "revision": "2837598df67c241e495a4e1ff6f3bafe78f8129a",
+  "clean": true,
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "multi": {
+    "expectedNets": [
+      "A",
+      "B"
+    ],
+    "bridge": {
+      "source": "packaged-entry",
+      "version": "0.6.1",
+      "host": "4.1.128",
+      "packageSha256": "03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce"
+    },
+    "baseline": {
+      "status": "captured",
+      "sourceBoardId": "28e7050b74fbe03a",
+      "projectId": "f1facf73f2f599cc2b0ecc356a12382181b61ea2dacaa30ffac986e2dc0c40fd",
+      "sourceDigest": "affaeb92a59913a1f5e995f044684c76c9504200313728ec6e81adc8db629ea1",
+      "sourceRecords": 154,
+      "physical": [
+        {
+          "id": 1,
+          "type": "SIGNAL",
+          "locked": false
+        },
+        {
+          "id": 2,
+          "type": "SIGNAL",
+          "locked": false
+        }
+      ],
+      "pluginVersion": "0.6.1",
+      "hostVersion": "4.1.128",
+      "nets": [
+        "A",
+        "B"
+      ],
+      "layers": [
+        1
+      ],
+      "routeRequestId": "eb296e4a234e4ee7a83c5d95cc8bd9be",
+      "baselineId": "d594dbc8341cf5f2769f4a31b8614a11af927902038fa499a06fbcd05e3b6ef0"
+    },
+    "job": {
+      "requestId": "eb296e4a234e4ee7a83c5d95cc8bd9be",
+      "sourceBoardId": "28e7050b74fbe03a",
+      "nets": [
+        "A",
+        "B"
+      ],
+      "options": {
+        "layers": [
+          1
+        ],
+        "cornerDegrees": 45,
+        "priority": "completion"
+      },
+      "state": "completed",
+      "saved": false,
+      "verified": false,
+      "copyId": "795e388e9d68e4a8",
+      "jobId": "autoroute-1",
+      "progress": 100
+    },
+    "review": {
+      "status": "in-scope",
+      "saved": false,
+      "jobState": "completed",
+      "jobId": "autoroute-1",
+      "sourceBoardId": "28e7050b74fbe03a",
+      "copyId": "795e388e9d68e4a8",
+      "projectId": "f1facf73f2f599cc2b0ecc356a12382181b61ea2dacaa30ffac986e2dc0c40fd",
+      "evidenceTiming": "before-host-save",
+      "sourceUnchanged": true,
+      "reviewId": "aa324e410edda5a2fdc481655a26bcfecd6be923549456a53510221760673076",
+      "audit": {
+        "verdict": "in-scope",
+        "counts": {
+          "added": 2,
+          "modified": 0,
+          "removed": 0,
+          "allowed": 2,
+          "outside": 0,
+          "unknown": 0
+        },
+        "groups": [
+          {
+            "change": "added",
+            "newNet": "B",
+            "previousNet": null,
+            "scope": "allowed",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "A",
+            "previousNet": null,
+            "scope": "allowed",
+            "type": "LINE",
+            "count": 1
+          }
+        ],
+        "items": [
+          {
+            "change": "added",
+            "scope": "allowed",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "B",
+            "id": "ab2ffcc58c91b859",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "allowed",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "A",
+            "id": "bcd8b21b02e23e75",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          }
+        ],
+        "offset": 0,
+        "total": 2,
+        "hasMore": false
+      },
+      "copyDigest": "14ec1333087fcb97502f386f9cbc37382d087889702dfb29f3c8449a653b0756",
+      "sourceDigest": "affaeb92a59913a1f5e995f044684c76c9504200313728ec6e81adc8db629ea1",
+      "sourceRecords": 154,
+      "copyRecords": 156,
+      "verifiedOnly": "native-write-scope"
+    },
+    "save": {
+      "status": "in-scope",
+      "saved": true,
+      "jobState": "completed",
+      "jobId": "autoroute-1",
+      "sourceBoardId": "28e7050b74fbe03a",
+      "copyId": "795e388e9d68e4a8",
+      "projectId": "f1facf73f2f599cc2b0ecc356a12382181b61ea2dacaa30ffac986e2dc0c40fd",
+      "evidenceTiming": "before-host-save",
+      "sourceUnchanged": true,
+      "reviewId": "aa324e410edda5a2fdc481655a26bcfecd6be923549456a53510221760673076",
+      "audit": {
+        "verdict": "in-scope",
+        "counts": {
+          "added": 2,
+          "modified": 0,
+          "removed": 0,
+          "allowed": 2,
+          "outside": 0,
+          "unknown": 0
+        },
+        "groups": [
+          {
+            "change": "added",
+            "newNet": "B",
+            "previousNet": null,
+            "scope": "allowed",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "A",
+            "previousNet": null,
+            "scope": "allowed",
+            "type": "LINE",
+            "count": 1
+          }
+        ],
+        "items": [
+          {
+            "change": "added",
+            "scope": "allowed",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "B",
+            "id": "ab2ffcc58c91b859",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "allowed",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "A",
+            "id": "bcd8b21b02e23e75",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          }
+        ],
+        "offset": 0,
+        "total": 2,
+        "hasMore": false
+      },
+      "copyDigest": "14ec1333087fcb97502f386f9cbc37382d087889702dfb29f3c8449a653b0756",
+      "sourceDigest": "affaeb92a59913a1f5e995f044684c76c9504200313728ec6e81adc8db629ea1",
+      "sourceRecords": 154,
+      "copyRecords": 156,
+      "verifiedOnly": "native-write-scope",
+      "saveDisposition": "saved-and-read-back",
+      "operation": "save-reviewed-native-route",
+      "requestId": "496fa4d184bc44c7bf98b8bf0c77fbdc",
+      "state": "completed"
+    },
+    "hostAfter": {
+      "requestId": "eb296e4a234e4ee7a83c5d95cc8bd9be",
+      "sourceBoardId": "28e7050b74fbe03a",
+      "nets": [
+        "A",
+        "B"
+      ],
+      "options": {
+        "layers": [
+          1
+        ],
+        "cornerDegrees": 45,
+        "priority": "completion"
+      },
+      "state": "completed",
+      "saved": true,
+      "verified": false,
+      "copyId": "795e388e9d68e4a8",
+      "jobId": "autoroute-1",
+      "progress": 100
+    },
+    "seconds": {
+      "capture": 0.738,
+      "review": 0.885,
+      "saveOrRefuse": 1.602
+    },
+    "replayAndOfflineReceipt": true,
+    "sourceUnchanged": true,
+    "sourceDigestBefore": "ac55d61d0bbde79b7483be000f29c4f43be87ae5318d18ee19b403db77728d56",
+    "sourceDigestAfter": "ac55d61d0bbde79b7483be000f29c4f43be87ae5318d18ee19b403db77728d56",
+    "nativeDelta": {
+      "added": [
+        {
+          "id": "ab2ffcc58c91b859",
+          "type": "LINE"
+        },
+        {
+          "id": "bcd8b21b02e23e75",
+          "type": "LINE"
+        }
+      ],
+      "removed": [],
+      "modified": [],
+      "sdkAddedLines": [
+        {
+          "id": "ab2ffcc58c91b859",
+          "net": "B",
+          "layer": 1,
+          "a": [
+            199.9994920002743,
+            599.9984760008228
+          ],
+          "b": [
+            799.9979680010972,
+            599.9984760008228
+          ],
+          "width": 9.999974600013715,
+          "locked": false
+        },
+        {
+          "id": "bcd8b21b02e23e75",
+          "net": "A",
+          "layer": 1,
+          "a": [
+            199.9994920002743,
+            299.9992380004114
+          ],
+          "b": [
+            799.9979680010972,
+            299.9992380004114
+          ],
+          "width": 9.999974600013715,
+          "locked": false
+        }
+      ]
+    },
+    "reviewItems": [
+      {
+        "change": "added",
+        "scope": "allowed",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "B",
+        "id": "ab2ffcc58c91b859",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "allowed",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "A",
+        "id": "bcd8b21b02e23e75",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      }
+    ],
+    "beforeRats": 2,
+    "observedCopyRats": 0,
+    "coldDigestMatches": true,
+    "coldRats": 0
+  },
+  "qwiic": {
+    "expectedNets": [
+      "ENCODER_A"
+    ],
+    "bridge": {
+      "source": "installed",
+      "version": "0.6.1",
+      "host": "4.1.128"
+    },
+    "baseline": {
+      "status": "captured",
+      "sourceBoardId": "52caa9452ee66dee",
+      "projectId": "c650fbe3f55d99238e3ee8eff12beddf25993dc251639185e74da529214d4f23",
+      "sourceDigest": "4d54573e6ece332946ac0f7adfaef8dfde99362ae72a46f1687b9482ee4c5a91",
+      "sourceRecords": 923,
+      "physical": [
+        {
+          "id": 1,
+          "type": "SIGNAL",
+          "locked": false
+        },
+        {
+          "id": 2,
+          "type": "SIGNAL",
+          "locked": false
+        }
+      ],
+      "pluginVersion": "0.6.1",
+      "hostVersion": "4.1.128",
+      "nets": [
+        "ENCODER_A"
+      ],
+      "layers": [
+        1
+      ],
+      "routeRequestId": "2f64d2e71472476d9d746591be54c8eb",
+      "baselineId": "5eb99a5f24301455b5761c55a275666ad618124c2f7e60c8df324281ff54bddb"
+    },
+    "job": {
+      "requestId": "2f64d2e71472476d9d746591be54c8eb",
+      "sourceBoardId": "52caa9452ee66dee",
+      "nets": [
+        "ENCODER_A"
+      ],
+      "options": {
+        "layers": [
+          1
+        ],
+        "cornerDegrees": 45,
+        "priority": "completion"
+      },
+      "state": "completed",
+      "saved": false,
+      "verified": false,
+      "copyId": "45ae1376fd8a85b5",
+      "jobId": "autoroute-1",
+      "progress": 100
+    },
+    "review": {
+      "status": "out-of-scope",
+      "saved": false,
+      "jobState": "completed",
+      "jobId": "autoroute-1",
+      "sourceBoardId": "52caa9452ee66dee",
+      "copyId": "45ae1376fd8a85b5",
+      "projectId": "c650fbe3f55d99238e3ee8eff12beddf25993dc251639185e74da529214d4f23",
+      "evidenceTiming": "before-host-save",
+      "sourceUnchanged": true,
+      "reviewId": "0df32463d06f4be7df9e649c48910a9fa4b2f06b21035dfb9afca587a921639f",
+      "audit": {
+        "verdict": "out-of-scope",
+        "counts": {
+          "added": 97,
+          "modified": 0,
+          "removed": 0,
+          "allowed": 1,
+          "outside": 96,
+          "unknown": 0
+        },
+        "groups": [
+          {
+            "change": "added",
+            "newNet": "GND",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 84
+          },
+          {
+            "change": "added",
+            "newNet": "3.3V",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 2
+          },
+          {
+            "change": "added",
+            "newNet": "!RST",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "INT_R",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "SDA",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "SCL",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "RED",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "A",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 2
+          },
+          {
+            "change": "added",
+            "newNet": "BLUE_RAW",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "B",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "N$3",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "ENCODER_A",
+            "previousNet": null,
+            "scope": "allowed",
+            "type": "LINE",
+            "count": 1
+          }
+        ],
+        "items": [
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "05cda4320ff1f543",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "06152cf0db48523c",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "0e4422345d297765",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "17134442c71ad37b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "18e21f70582bcc63",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1a9fff0b70122b82",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1ab3f03717f184ea",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1bf1c178495edf46",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1c919778b67d5a5b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1e37b76ae87f6448",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "3.3V",
+            "id": "285b10a39316268e",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "2aa40a593414047f",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "2cf3929589014b28",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "2e56efe05ba0127a",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "31a995307fe58514",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "356683ad557e1d48",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "36d7e14eba49c31c",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "38d638d4506c752a",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "39f65647bbfedee9",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "3abf7b664e4f3143",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "3b2154012aa88ca8",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "423b96eeb2e9c466",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "43d3f0972a51b6bc",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "47503fc8b93a1a79",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "48800ee5e341fc81",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4a7cd32259993a01",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4b53fd9c6b89be2d",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4bef51456dc786e2",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4d83222a0ff630fa",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4dff49eec2891d4d",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4e30cd0926dabb35",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4fc81bf4bfc862d3",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "54201e9783e13b8a",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "577129f412ef448c",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "59dc63ffb97732a9",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "5a8a2b09622d8d64",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "5b8993c06d35268f",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "5c1ec105319b5705",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "!RST",
+            "id": "5cccc5996015e394",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "5f536969b33400ef",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "3.3V",
+            "id": "5f756dea3bd4da8f",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "614d5a080c5f0eec",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "6289bbcda39be617",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "INT_R",
+            "id": "63c666441ef5c6eb",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "74f012d4b85151a5",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "7779ae3c322f49d9",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "7e01518923799eff",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "SDA",
+            "id": "7f174508cea897d4",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "SCL",
+            "id": "80a11fe85ce9fb7f",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "81b290ed4bcf0dab",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "81f17480d3d0db10",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "82ab1a01b4a96d9c",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "8698845ca3c525ca",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "880247e2b802885e",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "8b56922eff628a51",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "8d347f5e50be324d",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "8dee0766d432601c",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "8eae6d0bfd181560",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "92d36653d0198a4f",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "962d783e888400b6",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "97e1593764e748e9",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "9813d83585bb0665",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "9b2f068db8c75107",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "9fb052deb3ed1407",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "a0481018e0023e63",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "a1dfa7ae8fdae2e2",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "a3f5ae2d2b05f5de",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "a6baa9eaea57236f",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "a70cc4a677886c17",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "a7e22ffd30113348",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "a7f920fdc7c03cba",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "b141e3e5ff16de3b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "RED",
+            "id": "b880dc8c069009a2",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "A",
+            "id": "c9cd13be7accb227",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "ca0d006aabd594c9",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "d078465202451cba",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "d4313ae784b2a07d",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "A",
+            "id": "d6534cdab9964d0b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "d6686ed7cc1b062b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "d75c1e398ad547a3",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "dc363c698f7d21cc",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "dd793f02f1875eab",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "e102fcb8a1c69b82",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "e87c580afe951340",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "BLUE_RAW",
+            "id": "e8bc19d58068701e",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "eb7715846aefe094",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "B",
+            "id": "ec3616e600b0f731",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "f1ef17fa8c2df9fa",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "N$3",
+            "id": "f20b6e40c9c85d3b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "f41b1cca36e1417e",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "f4aeebd62e6a3a2a",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "f716a9a563f0b89b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "fab12d1c666afcd2",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "allowed",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "ENCODER_A",
+            "id": "fc1f82ccb0a10b93",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "fc934742637d2a17",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "fdb49ae20d4c7d2d",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "ffb4269fe75754dc",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          }
+        ],
+        "offset": 0,
+        "total": 97,
+        "hasMore": false
+      },
+      "copyDigest": "4c29f92b4c78485a974785e535c427fd537fa7f700496a9ddb3f46d8a1fd259c",
+      "sourceDigest": "4d54573e6ece332946ac0f7adfaef8dfde99362ae72a46f1687b9482ee4c5a91",
+      "sourceRecords": 923,
+      "copyRecords": 1020,
+      "verifiedOnly": "native-write-scope"
+    },
+    "save": {
+      "status": "out-of-scope",
+      "saved": false,
+      "jobState": "completed",
+      "jobId": "autoroute-1",
+      "sourceBoardId": "52caa9452ee66dee",
+      "copyId": "45ae1376fd8a85b5",
+      "projectId": "c650fbe3f55d99238e3ee8eff12beddf25993dc251639185e74da529214d4f23",
+      "evidenceTiming": "before-host-save",
+      "sourceUnchanged": true,
+      "reviewId": "0df32463d06f4be7df9e649c48910a9fa4b2f06b21035dfb9afca587a921639f",
+      "audit": {
+        "verdict": "out-of-scope",
+        "counts": {
+          "added": 97,
+          "modified": 0,
+          "removed": 0,
+          "allowed": 1,
+          "outside": 96,
+          "unknown": 0
+        },
+        "groups": [
+          {
+            "change": "added",
+            "newNet": "GND",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 84
+          },
+          {
+            "change": "added",
+            "newNet": "3.3V",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 2
+          },
+          {
+            "change": "added",
+            "newNet": "!RST",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "INT_R",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "SDA",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "SCL",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "RED",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "A",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 2
+          },
+          {
+            "change": "added",
+            "newNet": "BLUE_RAW",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "B",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "N$3",
+            "previousNet": null,
+            "scope": "outside",
+            "type": "LINE",
+            "count": 1
+          },
+          {
+            "change": "added",
+            "newNet": "ENCODER_A",
+            "previousNet": null,
+            "scope": "allowed",
+            "type": "LINE",
+            "count": 1
+          }
+        ],
+        "items": [
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "05cda4320ff1f543",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "06152cf0db48523c",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "0e4422345d297765",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "17134442c71ad37b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "18e21f70582bcc63",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1a9fff0b70122b82",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1ab3f03717f184ea",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1bf1c178495edf46",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1c919778b67d5a5b",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "1e37b76ae87f6448",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "3.3V",
+            "id": "285b10a39316268e",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "2aa40a593414047f",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "2cf3929589014b28",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "2e56efe05ba0127a",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "31a995307fe58514",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "356683ad557e1d48",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "36d7e14eba49c31c",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "38d638d4506c752a",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "39f65647bbfedee9",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "3abf7b664e4f3143",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "3b2154012aa88ca8",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "423b96eeb2e9c466",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "43d3f0972a51b6bc",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "47503fc8b93a1a79",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "48800ee5e341fc81",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4a7cd32259993a01",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4b53fd9c6b89be2d",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4bef51456dc786e2",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4d83222a0ff630fa",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4dff49eec2891d4d",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4e30cd0926dabb35",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "4fc81bf4bfc862d3",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "54201e9783e13b8a",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "577129f412ef448c",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "59dc63ffb97732a9",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "5a8a2b09622d8d64",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "5b8993c06d35268f",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "5c1ec105319b5705",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "!RST",
+            "id": "5cccc5996015e394",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          },
+          {
+            "change": "added",
+            "scope": "outside",
+            "type": "LINE",
+            "previousNet": null,
+            "newNet": "GND",
+            "id": "5f536969b33400ef",
+            "previousLayer": null,
+            "newLayer": 1,
+            "wasLocked": null,
+            "locked": false
+          }
+        ],
+        "offset": 0,
+        "total": 97,
+        "hasMore": true
+      },
+      "copyDigest": "4c29f92b4c78485a974785e535c427fd537fa7f700496a9ddb3f46d8a1fd259c",
+      "sourceDigest": "4d54573e6ece332946ac0f7adfaef8dfde99362ae72a46f1687b9482ee4c5a91",
+      "sourceRecords": 923,
+      "copyRecords": 1020,
+      "verifiedOnly": "native-write-scope",
+      "saveDisposition": "refused-scope",
+      "operation": "save-reviewed-native-route",
+      "requestId": "305379f13d784256993063fe2122f3f9",
+      "state": "failed"
+    },
+    "hostAfter": {
+      "requestId": "2f64d2e71472476d9d746591be54c8eb",
+      "sourceBoardId": "52caa9452ee66dee",
+      "nets": [
+        "ENCODER_A"
+      ],
+      "options": {
+        "layers": [
+          1
+        ],
+        "cornerDegrees": 45,
+        "priority": "completion"
+      },
+      "state": "completed",
+      "saved": false,
+      "verified": false,
+      "copyId": "45ae1376fd8a85b5",
+      "jobId": "autoroute-1",
+      "progress": 100
+    },
+    "seconds": {
+      "capture": 0.716,
+      "review": 1.025,
+      "saveOrRefuse": 0.996
+    },
+    "replayAndOfflineReceipt": true,
+    "sourceUnchanged": true,
+    "sourceDigestBefore": "6a392843423c88f084d03e33aafe5c0805ada97462d75a71719a4ac44ddd7355",
+    "sourceDigestAfter": "6a392843423c88f084d03e33aafe5c0805ada97462d75a71719a4ac44ddd7355",
+    "nativeDelta": {
+      "added": [
+        {
+          "id": "05cda4320ff1f543",
+          "type": "LINE"
+        },
+        {
+          "id": "06152cf0db48523c",
+          "type": "LINE"
+        },
+        {
+          "id": "0e4422345d297765",
+          "type": "LINE"
+        },
+        {
+          "id": "17134442c71ad37b",
+          "type": "LINE"
+        },
+        {
+          "id": "18e21f70582bcc63",
+          "type": "LINE"
+        },
+        {
+          "id": "1a9fff0b70122b82",
+          "type": "LINE"
+        },
+        {
+          "id": "1ab3f03717f184ea",
+          "type": "LINE"
+        },
+        {
+          "id": "1bf1c178495edf46",
+          "type": "LINE"
+        },
+        {
+          "id": "1c919778b67d5a5b",
+          "type": "LINE"
+        },
+        {
+          "id": "1e37b76ae87f6448",
+          "type": "LINE"
+        },
+        {
+          "id": "285b10a39316268e",
+          "type": "LINE"
+        },
+        {
+          "id": "2aa40a593414047f",
+          "type": "LINE"
+        },
+        {
+          "id": "2cf3929589014b28",
+          "type": "LINE"
+        },
+        {
+          "id": "2e56efe05ba0127a",
+          "type": "LINE"
+        },
+        {
+          "id": "31a995307fe58514",
+          "type": "LINE"
+        },
+        {
+          "id": "356683ad557e1d48",
+          "type": "LINE"
+        },
+        {
+          "id": "36d7e14eba49c31c",
+          "type": "LINE"
+        },
+        {
+          "id": "38d638d4506c752a",
+          "type": "LINE"
+        },
+        {
+          "id": "39f65647bbfedee9",
+          "type": "LINE"
+        },
+        {
+          "id": "3abf7b664e4f3143",
+          "type": "LINE"
+        },
+        {
+          "id": "3b2154012aa88ca8",
+          "type": "LINE"
+        },
+        {
+          "id": "423b96eeb2e9c466",
+          "type": "LINE"
+        },
+        {
+          "id": "43d3f0972a51b6bc",
+          "type": "LINE"
+        },
+        {
+          "id": "47503fc8b93a1a79",
+          "type": "LINE"
+        },
+        {
+          "id": "48800ee5e341fc81",
+          "type": "LINE"
+        },
+        {
+          "id": "4a7cd32259993a01",
+          "type": "LINE"
+        },
+        {
+          "id": "4b53fd9c6b89be2d",
+          "type": "LINE"
+        },
+        {
+          "id": "4bef51456dc786e2",
+          "type": "LINE"
+        },
+        {
+          "id": "4d83222a0ff630fa",
+          "type": "LINE"
+        },
+        {
+          "id": "4dff49eec2891d4d",
+          "type": "LINE"
+        },
+        {
+          "id": "4e30cd0926dabb35",
+          "type": "LINE"
+        },
+        {
+          "id": "4fc81bf4bfc862d3",
+          "type": "LINE"
+        },
+        {
+          "id": "54201e9783e13b8a",
+          "type": "LINE"
+        },
+        {
+          "id": "577129f412ef448c",
+          "type": "LINE"
+        },
+        {
+          "id": "59dc63ffb97732a9",
+          "type": "LINE"
+        },
+        {
+          "id": "5a8a2b09622d8d64",
+          "type": "LINE"
+        },
+        {
+          "id": "5b8993c06d35268f",
+          "type": "LINE"
+        },
+        {
+          "id": "5c1ec105319b5705",
+          "type": "LINE"
+        },
+        {
+          "id": "5cccc5996015e394",
+          "type": "LINE"
+        },
+        {
+          "id": "5f536969b33400ef",
+          "type": "LINE"
+        },
+        {
+          "id": "5f756dea3bd4da8f",
+          "type": "LINE"
+        },
+        {
+          "id": "614d5a080c5f0eec",
+          "type": "LINE"
+        },
+        {
+          "id": "6289bbcda39be617",
+          "type": "LINE"
+        },
+        {
+          "id": "63c666441ef5c6eb",
+          "type": "LINE"
+        },
+        {
+          "id": "74f012d4b85151a5",
+          "type": "LINE"
+        },
+        {
+          "id": "7779ae3c322f49d9",
+          "type": "LINE"
+        },
+        {
+          "id": "7e01518923799eff",
+          "type": "LINE"
+        },
+        {
+          "id": "7f174508cea897d4",
+          "type": "LINE"
+        },
+        {
+          "id": "80a11fe85ce9fb7f",
+          "type": "LINE"
+        },
+        {
+          "id": "81b290ed4bcf0dab",
+          "type": "LINE"
+        },
+        {
+          "id": "81f17480d3d0db10",
+          "type": "LINE"
+        },
+        {
+          "id": "82ab1a01b4a96d9c",
+          "type": "LINE"
+        },
+        {
+          "id": "8698845ca3c525ca",
+          "type": "LINE"
+        },
+        {
+          "id": "880247e2b802885e",
+          "type": "LINE"
+        },
+        {
+          "id": "8b56922eff628a51",
+          "type": "LINE"
+        },
+        {
+          "id": "8d347f5e50be324d",
+          "type": "LINE"
+        },
+        {
+          "id": "8dee0766d432601c",
+          "type": "LINE"
+        },
+        {
+          "id": "8eae6d0bfd181560",
+          "type": "LINE"
+        },
+        {
+          "id": "92d36653d0198a4f",
+          "type": "LINE"
+        },
+        {
+          "id": "962d783e888400b6",
+          "type": "LINE"
+        },
+        {
+          "id": "97e1593764e748e9",
+          "type": "LINE"
+        },
+        {
+          "id": "9813d83585bb0665",
+          "type": "LINE"
+        },
+        {
+          "id": "9b2f068db8c75107",
+          "type": "LINE"
+        },
+        {
+          "id": "9fb052deb3ed1407",
+          "type": "LINE"
+        },
+        {
+          "id": "a0481018e0023e63",
+          "type": "LINE"
+        },
+        {
+          "id": "a1dfa7ae8fdae2e2",
+          "type": "LINE"
+        },
+        {
+          "id": "a3f5ae2d2b05f5de",
+          "type": "LINE"
+        },
+        {
+          "id": "a6baa9eaea57236f",
+          "type": "LINE"
+        },
+        {
+          "id": "a70cc4a677886c17",
+          "type": "LINE"
+        },
+        {
+          "id": "a7e22ffd30113348",
+          "type": "LINE"
+        },
+        {
+          "id": "a7f920fdc7c03cba",
+          "type": "LINE"
+        },
+        {
+          "id": "b141e3e5ff16de3b",
+          "type": "LINE"
+        },
+        {
+          "id": "b880dc8c069009a2",
+          "type": "LINE"
+        },
+        {
+          "id": "c9cd13be7accb227",
+          "type": "LINE"
+        },
+        {
+          "id": "ca0d006aabd594c9",
+          "type": "LINE"
+        },
+        {
+          "id": "d078465202451cba",
+          "type": "LINE"
+        },
+        {
+          "id": "d4313ae784b2a07d",
+          "type": "LINE"
+        },
+        {
+          "id": "d6534cdab9964d0b",
+          "type": "LINE"
+        },
+        {
+          "id": "d6686ed7cc1b062b",
+          "type": "LINE"
+        },
+        {
+          "id": "d75c1e398ad547a3",
+          "type": "LINE"
+        },
+        {
+          "id": "dc363c698f7d21cc",
+          "type": "LINE"
+        },
+        {
+          "id": "dd793f02f1875eab",
+          "type": "LINE"
+        },
+        {
+          "id": "e102fcb8a1c69b82",
+          "type": "LINE"
+        },
+        {
+          "id": "e87c580afe951340",
+          "type": "LINE"
+        },
+        {
+          "id": "e8bc19d58068701e",
+          "type": "LINE"
+        },
+        {
+          "id": "eb7715846aefe094",
+          "type": "LINE"
+        },
+        {
+          "id": "ec3616e600b0f731",
+          "type": "LINE"
+        },
+        {
+          "id": "f1ef17fa8c2df9fa",
+          "type": "LINE"
+        },
+        {
+          "id": "f20b6e40c9c85d3b",
+          "type": "LINE"
+        },
+        {
+          "id": "f41b1cca36e1417e",
+          "type": "LINE"
+        },
+        {
+          "id": "f4aeebd62e6a3a2a",
+          "type": "LINE"
+        },
+        {
+          "id": "f716a9a563f0b89b",
+          "type": "LINE"
+        },
+        {
+          "id": "fab12d1c666afcd2",
+          "type": "LINE"
+        },
+        {
+          "id": "fc1f82ccb0a10b93",
+          "type": "LINE"
+        },
+        {
+          "id": "fc934742637d2a17",
+          "type": "LINE"
+        },
+        {
+          "id": "fdb49ae20d4c7d2d",
+          "type": "LINE"
+        },
+        {
+          "id": "ffb4269fe75754dc",
+          "type": "LINE"
+        }
+      ],
+      "removed": [],
+      "modified": [],
+      "sdkAddedLines": [
+        {
+          "id": "e8bc19d58068701e",
+          "net": "BLUE_RAW",
+          "layer": 1,
+          "a": [
+            134.99965710018515,
+            318.45919111203676
+          ],
+          "b": [
+            134.99965710018515,
+            318.4691910866367
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "c9cd13be7accb227",
+          "net": "A",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            689.9982474009462
+          ],
+          "b": [
+            973.4675273875353,
+            689.9982474009462
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "fc1f82ccb0a10b93",
+          "net": "ENCODER_A",
+          "layer": 1,
+          "a": [
+            759.9980696010424,
+            764.9980569010493
+          ],
+          "b": [
+            839.997866401152,
+            764.9980569010493
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "5cccc5996015e394",
+          "net": "!RST",
+          "layer": 1,
+          "a": [
+            483.45877201226307,
+            724.9981585009944
+          ],
+          "b": [
+            483.4687719868631,
+            724.9981585009944
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "7f174508cea897d4",
+          "net": "SDA",
+          "layer": 1,
+          "a": [
+            199.9994920002743,
+            480.30878001325874
+          ],
+          "b": [
+            199.9994920002743,
+            480.31877998785876
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "4b53fd9c6b89be2d",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            189.9995174002606
+          ],
+          "b": [
+            1005.4674461075791,
+            189.9995174002606
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "6289bbcda39be617",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1005.4674461075791,
+            189.9995174002606
+          ],
+          "b": [
+            1065.4672937076614,
+            249.9993650003429
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "f20b6e40c9c85d3b",
+          "net": "N$3",
+          "layer": 1,
+          "a": [
+            1128.4571337131476,
+            309.99921260042515
+          ],
+          "b": [
+            1128.4671336877477,
+            309.99921260042515
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "63c666441ef5c6eb",
+          "net": "INT_R",
+          "layer": 1,
+          "a": [
+            783.4580100126745,
+            274.99930150037716
+          ],
+          "b": [
+            783.4680099872746,
+            274.99930150037716
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "b880dc8c069009a2",
+          "net": "RED",
+          "layer": 1,
+          "a": [
+            134.99965710018515,
+            748.4580989126266
+          ],
+          "b": [
+            134.99965710018515,
+            748.4680988872265
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "ec3616e600b0f731",
+          "net": "B",
+          "layer": 1,
+          "a": [
+            895.2777259900279,
+            401.5689800127507
+          ],
+          "b": [
+            895.2777259900279,
+            401.57897998735075
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "80a11fe85ce9fb7f",
+          "net": "SCL",
+          "layer": 1,
+          "a": [
+            294.99925070040456,
+            183.4595340118516
+          ],
+          "b": [
+            294.99925070040456,
+            183.4695339864516
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "d6534cdab9964d0b",
+          "net": "A",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            745.9381053134232
+          ],
+          "b": [
+            973.4675273875353,
+            745.9381053134232
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "4a7cd32259993a01",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            74.99980950010286,
+            251.539361088745
+          ],
+          "b": [
+            31.539919888443258,
+            251.539361088745
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "fab12d1c666afcd2",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            31.539919888443258,
+            251.539361088745
+          ],
+          "b": [
+            29.99992380004114,
+            249.9993650003429
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "43d3f0972a51b6bc",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            169.97956825103313,
+            216.1794509030965
+          ],
+          "b": [
+            183.85953299585213,
+            202.2994861582775
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "8d347f5e50be324d",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            183.85953299585213,
+            202.2994861582775
+          ],
+          "b": [
+            183.85953299585213,
+            69.65982306369554
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "39f65647bbfedee9",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            183.85953299585213,
+            69.65982306369554
+          ],
+          "b": [
+            218.55944485789976,
+            34.95991120164795
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "2e56efe05ba0127a",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            218.55944485789976,
+            34.95991120164795
+          ],
+          "b": [
+            334.9591492020594,
+            34.95991120164795
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "9b2f068db8c75107",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            334.9591492020594,
+            34.95991120164795
+          ],
+          "b": [
+            349.99911100048,
+            49.999873000068575
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "1bf1c178495edf46",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            74.99980950010286,
+            251.539361088745
+          ],
+          "b": [
+            110.35971968575137,
+            216.1794509030965
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "ca0d006aabd594c9",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            110.35971968575137,
+            216.1794509030965
+          ],
+          "b": [
+            169.97956825103313,
+            216.1794509030965
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "a0481018e0023e63",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            189.9995174002606
+          ],
+          "b": [
+            973.4575274129351,
+            161.16959062842102
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "e87c580afe951340",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            161.16959062842102
+          ],
+          "b": [
+            969.9975362013304,
+            157.70959941681627
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "dc363c698f7d21cc",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            969.9975362013304,
+            157.70959941681627
+          ],
+          "b": [
+            969.9975362013304,
+            144.99963170019888
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "a1dfa7ae8fdae2e2",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1164.9970409015978,
+            699.99822200096
+          ],
+          "b": [
+            1121.2671519757378,
+            699.99822200096
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "06152cf0db48523c",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1121.2671519757378,
+            699.99822200096
+          ],
+          "b": [
+            1092.6172247466984,
+            671.3482947719208
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "f4aeebd62e6a3a2a",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1065.4672937076614,
+            249.9993650003429
+          ],
+          "b": [
+            1092.2572256610981,
+            276.7892969537796
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "fdb49ae20d4c7d2d",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1092.2572256610981,
+            276.7892969537796
+          ],
+          "b": [
+            1092.2572256610981,
+            414.90894612916907
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "38d638d4506c752a",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1092.2572256610981,
+            414.90894612916907
+          ],
+          "b": [
+            1127.347136532546,
+            449.9988570006172
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "81b290ed4bcf0dab",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1127.347136532546,
+            449.9988570006172
+          ],
+          "b": [
+            1149.9970790015773,
+            449.9988570006172
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "d75c1e398ad547a3",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            711.0881938323752,
+            774.9980315010629
+          ],
+          "b": [
+            711.0881938323752,
+            744.0581100886204
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "a7f920fdc7c03cba",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            711.0881938323752,
+            744.0581100886204
+          ],
+          "b": [
+            628.0484047538614,
+            661.0183210101065
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "2aa40a593414047f",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            628.0484047538614,
+            661.0183210101065
+          ],
+          "b": [
+            628.0484047538614,
+            571.9485472477844
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "fc934742637d2a17",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            628.0484047538614,
+            571.9485472477844
+          ],
+          "b": [
+            799.9979680010972,
+            399.9989840005486
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "1a9fff0b70122b82",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            716.5381799893828,
+            724.9981585009944
+          ],
+          "b": [
+            716.5381799893828,
+            753.8280852728338
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "36d7e14eba49c31c",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            716.5381799893828,
+            753.8280852728338
+          ],
+          "b": [
+            714.9981839009806,
+            755.3680813612361
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "a70cc4a677886c17",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            714.9981839009806,
+            755.3680813612361
+          ],
+          "b": [
+            714.9981839009806,
+            774.9980315010629
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "97e1593764e748e9",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            714.9981839009806,
+            774.9980315010629
+          ],
+          "b": [
+            711.0881938323752,
+            774.9980315010629
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "356683ad557e1d48",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            714.9981839009806,
+            774.9980315010629
+          ],
+          "b": [
+            739.9981204010151,
+            799.9979680010972
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "614d5a080c5f0eec",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            739.9981204010151,
+            799.9979680010972
+          ],
+          "b": [
+            849.9978410011657,
+            799.9979680010972
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "a6baa9eaea57236f",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            749.9980950010286,
+            389.75901001013455
+          ],
+          "b": [
+            789.7579940106832,
+            389.75901001013455
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "f716a9a563f0b89b",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            789.7579940106832,
+            389.75901001013455
+          ],
+          "b": [
+            799.9979680010972,
+            399.9989840005486
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "285b10a39316268e",
+          "net": "3.3V",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            309.99921260042515
+          ],
+          "b": [
+            973.4675273875353,
+            309.99921260042515
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "eb7715846aefe094",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            199.9994920002743,
+            559.0585799883668
+          ],
+          "b": [
+            135.93965471258645,
+            559.0585799883668
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "b141e3e5ff16de3b",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            135.93965471258645,
+            559.0585799883668
+          ],
+          "b": [
+            134.99965710018515,
+            559.998577600768
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "8dee0766d432601c",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            999.9974600013716,
+            440.9388800130048
+          ],
+          "b": [
+            999.9974600013716,
+            419.988933225976
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "82ab1a01b4a96d9c",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            999.9974600013716,
+            419.988933225976
+          ],
+          "b": [
+            964.9975489013235,
+            384.98902212592805
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "31a995307fe58514",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            964.9975489013235,
+            384.98902212592805
+          ],
+          "b": [
+            964.9975489013235,
+            379.9990348005212
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "0e4422345d297765",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            781.1680158292713
+          ],
+          "b": [
+            944.6276006410955,
+            781.1680158292713
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "ffb4269fe75754dc",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            944.6276006410955,
+            781.1680158292713
+          ],
+          "b": [
+            939.6576132648887,
+            776.1980284530646
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "8b56922eff628a51",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            939.6576132648887,
+            776.1980284530646
+          ],
+          "b": [
+            939.6576132648887,
+            666.0483082339135
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "a3f5ae2d2b05f5de",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            939.6576132648887,
+            666.0483082339135
+          ],
+          "b": [
+            931.7876332546779,
+            658.1783282237028
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "48800ee5e341fc81",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            931.7876332546779,
+            658.1783282237028
+          ],
+          "b": [
+            882.8677575114108,
+            658.1783282237028
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "423b96eeb2e9c466",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            882.8677575114108,
+            658.1783282237028
+          ],
+          "b": [
+            803.6079588317021,
+            578.9185295439939
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "5a8a2b09622d8d64",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            803.6079588317021,
+            578.9185295439939
+          ],
+          "b": [
+            803.6079588317021,
+            565.2585642403753
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "5c1ec105319b5705",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            803.6079588317021,
+            565.2585642403753
+          ],
+          "b": [
+            868.8677930713916,
+            499.9987300006858
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "2cf3929589014b28",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            868.8677930713916,
+            499.9987300006858
+          ],
+          "b": [
+            895.2777259900279,
+            499.9987300006858
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "e102fcb8a1c69b82",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            416.53894198897126,
+            274.99930150037716
+          ],
+          "b": [
+            374.9990475005143,
+            274.99930150037716
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "d078465202451cba",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            374.9990475005143,
+            274.99930150037716
+          ],
+          "b": [
+            349.99911100048,
+            249.9993650003429
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "18e21f70582bcc63",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1092.6172247466984,
+            671.3482947719208
+          ],
+          "b": [
+            1092.6172247466984,
+            507.37871125549583
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "81f17480d3d0db10",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1092.6172247466984,
+            507.37871125549583
+          ],
+          "b": [
+            1149.9970790015773,
+            449.9988570006172
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "17134442c71ad37b",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            169.97956825103313,
+            216.1794509030965
+          ],
+          "b": [
+            212.0294614440908,
+            258.2293440961542
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "f1ef17fa8c2df9fa",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            212.0294614440908,
+            258.2293440961542
+          ],
+          "b": [
+            341.7691319046687,
+            258.2293440961542
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "880247e2b802885e",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            341.7691319046687,
+            258.2293440961542
+          ],
+          "b": [
+            349.99911100048,
+            249.9993650003429
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "577129f412ef448c",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            781.1680158292713
+          ],
+          "b": [
+            1002.2874541847746,
+            781.1680158292713
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "1ab3f03717f184ea",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1002.2874541847746,
+            781.1680158292713
+          ],
+          "b": [
+            1019.9974092013988,
+            763.4580608126471
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "74f012d4b85151a5",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1019.9974092013988,
+            763.4580608126471
+          ],
+          "b": [
+            1019.9974092013988,
+            734.9981331010081
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "d4313ae784b2a07d",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            29.99992380004114,
+            249.9993650003429
+          ],
+          "b": [
+            29.99992380004114,
+            332.27915600925576
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "4dff49eec2891d4d",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            29.99992380004114,
+            332.27915600925576
+          ],
+          "b": [
+            46.909880848664336,
+            349.18911305787896
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "9fb052deb3ed1407",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            46.909880848664336,
+            349.18911305787896
+          ],
+          "b": [
+            95.51975737933103,
+            349.18911305787896
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "92d36653d0198a4f",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            95.51975737933103,
+            349.18911305787896
+          ],
+          "b": [
+            107.26972753434711,
+            360.93908321289507
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "7779ae3c322f49d9",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            107.26972753434711,
+            360.93908321289507
+          ],
+          "b": [
+            107.26972753434711,
+            413.7189491517674
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "5f536969b33400ef",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            107.26972753434711,
+            413.7189491517674
+          ],
+          "b": [
+            98.45974991173505,
+            422.52892677437956
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "4fc81bf4bfc862d3",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            98.45974991173505,
+            422.52892677437956
+          ],
+          "b": [
+            95.5797572269311,
+            422.52892677437956
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "4bef51456dc786e2",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            95.5797572269311,
+            422.52892677437956
+          ],
+          "b": [
+            76.96980449630556,
+            441.13887950500504
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "dd793f02f1875eab",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            76.96980449630556,
+            441.13887950500504
+          ],
+          "b": [
+            76.96980449630556,
+            513.7886949741046
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "7e01518923799eff",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            76.96980449630556,
+            513.7886949741046
+          ],
+          "b": [
+            123.17968712296894,
+            559.998577600768
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "59dc63ffb97732a9",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            123.17968712296894,
+            559.998577600768
+          ],
+          "b": [
+            134.99965710018515,
+            559.998577600768
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "4e30cd0926dabb35",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            809.9979426011109
+          ],
+          "b": [
+            973.4575274129351,
+            836.7278747069475
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "f41b1cca36e1417e",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            836.7278747069475
+          ],
+          "b": [
+            971.3575327469322,
+            838.8278693729503
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "3b2154012aa88ca8",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            971.3575327469322,
+            838.8278693729503
+          ],
+          "b": [
+            877.5477710242035,
+            838.8278693729503
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "1e37b76ae87f6448",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            877.5477710242035,
+            838.8278693729503
+          ],
+          "b": [
+            849.9978410011657,
+            811.2779393499126
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "05cda4320ff1f543",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            849.9978410011657,
+            811.2779393499126
+          ],
+          "b": [
+            849.9978410011657,
+            799.9979680010972
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "4d83222a0ff630fa",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            973.4575274129351,
+            809.9979426011109
+          ],
+          "b": [
+            973.4575274129351,
+            781.1680158292713
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "a7e22ffd30113348",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            711.0881938323752,
+            774.9980315010629
+          ],
+          "b": [
+            501.16872702888736,
+            984.9174983045508
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "d6686ed7cc1b062b",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            501.16872702888736,
+            984.9174983045508
+          ],
+          "b": [
+            218.15944587389922,
+            984.9174983045508
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "8698845ca3c525ca",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            218.15944587389922,
+            984.9174983045508
+          ],
+          "b": [
+            181.19953975224854,
+            947.9575921829002
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "962d783e888400b6",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            181.19953975224854,
+            947.9575921829002
+          ],
+          "b": [
+            181.19953975224854,
+            783.798009149075
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "3abf7b664e4f3143",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            181.19953975224854,
+            783.798009149075
+          ],
+          "b": [
+            184.99953010025376,
+            779.9980188010697
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "1c919778b67d5a5b",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1092.6172247466984,
+            671.3482947719208
+          ],
+          "b": [
+            1063.9672975176593,
+            699.99822200096
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "47503fc8b93a1a79",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1063.9672975176593,
+            699.99822200096
+          ],
+          "b": [
+            1054.997320301447,
+            699.99822200096
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "8eae6d0bfd181560",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            1054.997320301447,
+            699.99822200096
+          ],
+          "b": [
+            1019.9974092013988,
+            734.9981331010081
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "5f756dea3bd4da8f",
+          "net": "3.3V",
+          "layer": 1,
+          "a": [
+            999.9974600013716,
+            480.30878001325874
+          ],
+          "b": [
+            999.9974600013716,
+            480.31877998785876
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "54201e9783e13b8a",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            324.99917450044575,
+            749.9980950010286
+          ],
+          "b": [
+            293.839253646803,
+            749.9980950010286
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "9813d83585bb0665",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            293.839253646803,
+            749.9980950010286
+          ],
+          "b": [
+            263.83932984676187,
+            779.9980188010697
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        },
+        {
+          "id": "5b8993c06d35268f",
+          "net": "GND",
+          "layer": 1,
+          "a": [
+            263.83932984676187,
+            779.9980188010697
+          ],
+          "b": [
+            184.99953010025376,
+            779.9980188010697
+          ],
+          "width": 5.979984810808201,
+          "locked": false
+        }
+      ]
+    },
+    "reviewItems": [
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "05cda4320ff1f543",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "06152cf0db48523c",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "0e4422345d297765",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "17134442c71ad37b",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "18e21f70582bcc63",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "1a9fff0b70122b82",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "1ab3f03717f184ea",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "1bf1c178495edf46",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "1c919778b67d5a5b",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "1e37b76ae87f6448",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "3.3V",
+        "id": "285b10a39316268e",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "2aa40a593414047f",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "2cf3929589014b28",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "2e56efe05ba0127a",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "31a995307fe58514",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "356683ad557e1d48",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "36d7e14eba49c31c",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "38d638d4506c752a",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "39f65647bbfedee9",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "3abf7b664e4f3143",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "3b2154012aa88ca8",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "423b96eeb2e9c466",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "43d3f0972a51b6bc",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "47503fc8b93a1a79",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "48800ee5e341fc81",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "4a7cd32259993a01",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "4b53fd9c6b89be2d",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "4bef51456dc786e2",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "4d83222a0ff630fa",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "4dff49eec2891d4d",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "4e30cd0926dabb35",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "4fc81bf4bfc862d3",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "54201e9783e13b8a",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "577129f412ef448c",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "59dc63ffb97732a9",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "5a8a2b09622d8d64",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "5b8993c06d35268f",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "5c1ec105319b5705",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "!RST",
+        "id": "5cccc5996015e394",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "5f536969b33400ef",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "3.3V",
+        "id": "5f756dea3bd4da8f",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "614d5a080c5f0eec",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "6289bbcda39be617",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "INT_R",
+        "id": "63c666441ef5c6eb",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "74f012d4b85151a5",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "7779ae3c322f49d9",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "7e01518923799eff",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "SDA",
+        "id": "7f174508cea897d4",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "SCL",
+        "id": "80a11fe85ce9fb7f",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "81b290ed4bcf0dab",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "81f17480d3d0db10",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "82ab1a01b4a96d9c",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "8698845ca3c525ca",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "880247e2b802885e",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "8b56922eff628a51",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "8d347f5e50be324d",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "8dee0766d432601c",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "8eae6d0bfd181560",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "92d36653d0198a4f",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "962d783e888400b6",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "97e1593764e748e9",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "9813d83585bb0665",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "9b2f068db8c75107",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "9fb052deb3ed1407",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "a0481018e0023e63",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "a1dfa7ae8fdae2e2",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "a3f5ae2d2b05f5de",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "a6baa9eaea57236f",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "a70cc4a677886c17",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "a7e22ffd30113348",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "a7f920fdc7c03cba",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "b141e3e5ff16de3b",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "RED",
+        "id": "b880dc8c069009a2",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "A",
+        "id": "c9cd13be7accb227",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "ca0d006aabd594c9",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "d078465202451cba",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "d4313ae784b2a07d",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "A",
+        "id": "d6534cdab9964d0b",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "d6686ed7cc1b062b",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "d75c1e398ad547a3",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "dc363c698f7d21cc",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "dd793f02f1875eab",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "e102fcb8a1c69b82",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "e87c580afe951340",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "BLUE_RAW",
+        "id": "e8bc19d58068701e",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "eb7715846aefe094",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "B",
+        "id": "ec3616e600b0f731",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "f1ef17fa8c2df9fa",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "N$3",
+        "id": "f20b6e40c9c85d3b",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "f41b1cca36e1417e",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "f4aeebd62e6a3a2a",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "f716a9a563f0b89b",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "fab12d1c666afcd2",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "allowed",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "ENCODER_A",
+        "id": "fc1f82ccb0a10b93",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "fc934742637d2a17",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "fdb49ae20d4c7d2d",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      },
+      {
+        "change": "added",
+        "scope": "outside",
+        "type": "LINE",
+        "previousNet": null,
+        "newNet": "GND",
+        "id": "ffb4269fe75754dc",
+        "previousLayer": null,
+        "newLayer": 1,
+        "wasLocked": null,
+        "locked": false
+      }
+    ],
+    "beforeRats": 25,
+    "observedCopyRats": 3
+  },
+  "verified": true
+}
