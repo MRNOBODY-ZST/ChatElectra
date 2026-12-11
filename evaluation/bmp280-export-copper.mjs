@@ -3,13 +3,10 @@ import { auditFillInventory, copperInventorySha256 } from './copper-inventory.mj
 // Read the requested active trace and match all bottom links to the global
 // inventory before collecting the full-layer and CopperFilled-only exports.
 const guard="if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== __CLI__.args.id) throw Error('wrong export PCB');";
-async function readLinkedCopper(native, id, lineId, traceNet, pourNets) {
-  const observed = await native(guard + `
+// Serialized for the official invoke sandbox. Used both at capture and immediately before a write.
+export async function bottomCopperInventory() {
     const source=r=>({id:r.getState_PrimitiveId(),parent:r.getState_PourPrimitiveId(),layer:r.getState_Layer(),
       fills:r.getState_PourFills().map(f=>({id:f.id,fill:f.fill,width:f.lineWidth,paths:f.path.getSourceStrictComplex()}))});
-    const line=await eda.pcb_PrimitiveLine.get(__CLI__.args.lineId);
-    if(!line||line.getState_PrimitiveId()!==__CLI__.args.lineId||line.getState_Net()!==__CLI__.args.traceNet||line.getState_Layer()!==2)
-      throw Error('selected line ID, net or layer mismatch');
     const frames=[];
     for(const p of await eda.pcb_PrimitivePour.getAll()){
       if(p.getState_Layer()!==2) continue;
@@ -17,6 +14,15 @@ async function readLinkedCopper(native, id, lineId, traceNet, pourNets) {
       frames.push({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:2,linked:linked?source(linked):null});
     }
     const global=(await eda.pcb_PrimitivePoured.getAll()).filter(r=>r.getState_Layer()===2).map(source);
+    return {frames,global};
+}
+
+async function readLinkedCopper(native, id, lineId, traceNet, pourNets) {
+  const observed = await native(guard + `
+    const line=await eda.pcb_PrimitiveLine.get(__CLI__.args.lineId);
+    if(!line||line.getState_PrimitiveId()!==__CLI__.args.lineId||line.getState_Net()!==__CLI__.args.traceNet||line.getState_Layer()!==2)
+      throw Error('selected line ID, net or layer mismatch');
+    const {frames,global}=await (${bottomCopperInventory.toString()})();
     ${guard}
     return {frames,global,
       trace:{id:line.getState_PrimitiveId(),net:line.getState_Net(),layer:line.getState_Layer(),

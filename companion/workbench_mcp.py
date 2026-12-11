@@ -1,6 +1,7 @@
 """Named engineering actions for external harnesses, forwarded to official LCEDA MCP."""
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -132,7 +133,8 @@ def call_action(name, args):
         input_json=None
 
     def execute():
-        proc=subprocess.run(command,cwd=ROOT,input=input_json,capture_output=True,text=True,encoding="utf8",timeout=240)
+        proc=subprocess.run(command,cwd=ROOT,input=input_json,capture_output=True,text=True,encoding="utf8",timeout=240,
+                            env={**os.environ,"CHATELECTRA_PYTHON":sys.executable})
         if proc.returncode and not proc.stdout.strip():
             raise ValueError(proc.stderr.strip() or f"child exited {proc.returncode}")
         return json.loads(proc.stdout)

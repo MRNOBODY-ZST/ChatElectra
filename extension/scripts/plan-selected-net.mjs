@@ -4,7 +4,8 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { connect, initialize, invokeExternal } from './official-mcp.mjs';
 import { planTrace } from './route-planner.mjs';
-import { straightGapClearsLine } from './exact-segments.mjs';
+import { straightGapClearsLine, continuesGapAnchor } from './exact-segments.mjs';
+import { reviewBottomGap, guardBottomGap, projectedCopperBaseline } from './bottom-gap-pour.mjs';
 import { scanBoardNetRules } from './foreign-rule-scan.mjs';
 import { readCourtyardGraphics } from './footprint-courtyard.mjs';
 import { readRoutingRevision } from './routing-context.mjs';
@@ -21,14 +22,15 @@ export function readSourceRevision(invoke, boardId, net) {
 
 // Recheck the source inside the same host invocation that dispatches the copy.
 // Mode is fixed by the caller; the board and write data are passed as structured arguments.
-export function writeRoutingCopy(invoke, boardId, net, expected, write, batch = false) {
+export function writeRoutingCopy(invoke, boardId, net, expected, write, batch = false, pourGuard) {
   const method = batch ? 'routePathsCopy' : 'routePathCopy';
   return invoke(revisionCall +
     "if (revision.revision !== __CLI__.args.expected) throw Error('[STALE_BASELINE] 源板已变化');" +
+    (pourGuard ? guardBottomGap : '') +
     (write.copyScope === 'board-with-schematic'
       ? "if ((await external.chatElectra.bridgeInfo()).capabilities?.schematicBoardCopy !== true) throw Error('[UNSUPPORTED_BRIDGE] 需要支持连同原理图复制的插件');" : '') +
     'return await external.chatElectra.' + method + '(__CLI__.args.write);',
-    { boardId, net, expected, write });
+    { boardId, net, expected, write, ...(pourGuard ? {pourGuard} : {}) });
 }
 const unsupported = (reason, detail = {}) => ({ status: 'unsupported', reason, ...detail });
 const validBox = b => b && [b.left,b.right,b.bottom,b.top].every(Number.isFinite) && b.left < b.right && b.bottom < b.top;
@@ -125,7 +127,7 @@ function samePoint(a, b) {
 
 function unmodeledObject(item, roi) {
   const {id, type, layer, net, bbox, detail} = item;
-  const object = { id, type, layer, net, bbox };
+  const object = { id, type, layer, net, bbox, ...(item.componentId ? {componentId:item.componentId, designator:item.designator} : {}) };
   if (type === 'Pour') {
     // findPrimitives reports the stroked frame's bounding box. A search box
     // inside it says nothing about the presence, freshness or shape of copper.
@@ -140,10 +142,11 @@ function unmodeledObject(item, roi) {
   return { ...object, cause:'unsupported-primitive-type' };
 }
 
-function compileGeometry(items, rat, outline, layer, roi, net, board, gap, widthMil, clearanceMil) {
+function compileGeometry(items, rat, outline, layer, roi, net, board, gap, widthMil, clearanceMil, reportLimit=12) {
   const ignoredLayers = new Set([3,4,5,6,7,8,9,10]);
   const endpoints = [rat.startId,rat.endId];
-  const obstacles = [], unmodeled = [], separatedLineIds = [];
+  const anchors = new Map(gap ? items.filter(p=>endpoints.includes(p.id)).map(p=>[p.id,p]) : []);
+  const obstacles = [], unmodeled = [], separatedLineIds = [], continuationIds = [];
   const boardLayers = board.copperLayers.map(l => l.id);
   for (const item of items) {
     if (outline.ids.has(item.id)) continue;
@@ -164,6 +167,10 @@ function compileGeometry(items, rat, outline, layer, roi, net, board, gap, width
     } else if ((boardLayers.includes(item.layer) && item.layer !== layer) || ignoredLayers.has(item.layer)) {
       continue;
     } else if (item.layer === layer && ['Line','Arc','Polyline','Pad','ComponentPad'].includes(item.type)) {
+      if (gap && continuesGapAnchor(item,anchors,rat,net,layer,widthMil)) {
+        continuationIds.push(item.id);
+        continue;
+      }
       if (gap && item.type === 'Line' && straightGapClearsLine(rat,widthMil,clearanceMil,item.detail,item.bbox)) {
         separatedLineIds.push(item.id);
         continue;
@@ -174,13 +181,13 @@ function compileGeometry(items, rat, outline, layer, roi, net, board, gap, width
     }
   }
   if (unmodeled.length) {
-    const objects = unmodeled.slice(0, 12);
+    const objects = unmodeled.slice(0, reportLimit);
     return unsupported('unmodeled-region-geometry', { objectIds: objects.map(item => item.id), objectCount: unmodeled.length,
       objects, queryBbox: roi, connectionMode: gap ? 'trace-end-gap' : 'two-pads' });
   }
   if (gap) {
     if (!endpoints.every(id => items.some(item => item.id === id))) return unsupported('missing-trace-gap-anchors');
-    return { obstacles: obstacles.sort((a,b) => a.id.localeCompare(b.id)), separatedLineIds };
+    return { obstacles: obstacles.sort((a,b) => a.id.localeCompare(b.id)), separatedLineIds, continuationIds };
   }
   for (const [i, id] of endpoints.entries()) {
     const pad = items.find(item => item.id === id);
@@ -310,11 +317,31 @@ export async function loadRoutingProblem(options) {
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
   const courtyardGraphics = await readCourtyardGraphics(invoke,board,items);
   const courtyardIds = new Set(courtyardGraphics.map(graphic=>graphic.id));
-  const geometry = compileGeometry(items.filter(item=>!courtyardIds.has(item.id)), rat, outline, layer, roi, net, board,gap,widthMil,clearanceMil);
+  const candidates = items.filter(item=>!courtyardIds.has(item.id));
+  const compile = (rows, limit) => compileGeometry(rows, rat, outline, layer, roi, net, board,gap,widthMil,clearanceMil,limit);
+  const canReviewPour = options.reviewSingleGap === true && gap && layer===2 && bridge.hostVersion==='4.1.128';
+  let geometry = compile(candidates, canReviewPour ? candidates.length : 12);
   const geometrySources = courtyardGraphics.length ? {courtyardGraphics} : {};
+  if (canReviewPour && geometry.reason==='unmodeled-region-geometry') {
+    try {
+      const proof=await reviewBottomGap(invoke, input, board, rat, widthMil, clearanceMil, candidates, geometry);
+      if (proof) {
+        const reviewed = new Set([...proof.coveredPourIds,...proof.footprintGraphics.map(p=>p.id),...proof.registeredPads.map(p=>p.id)]);
+        geometry=compile(candidates.filter(p=>!reviewed.has(p.id)));
+        geometrySources.bottomGapPour=proof;
+      }
+    } catch(error) {
+      geometrySources.pourReviewFailure=error.message;
+    }
+    if (geometry.objects?.length>12) {
+      geometry.objects=geometry.objects.slice(0,12);
+      geometry.objectIds=geometry.objects.map(p=>p.id);
+    }
+  }
   if (geometry.separatedLineIds?.length) geometrySources.directGapClearedLines = {
     count:geometry.separatedLineIds.length, ids:geometry.separatedLineIds.sort().slice(0,32)
   };
+  if (geometry.continuationIds?.length) geometrySources.connectedAnchorContinuations=geometry.continuationIds.sort();
   if (geometry.status) return { ...geometry, boardId, net, layer, unit:'mil', widthMil, clearanceMil,
     ruleSources, ...geometrySources,
     endpoints:[{id:rat.startId,...rat.start}, {id:rat.endId,...rat.end}] };
@@ -333,7 +360,7 @@ export async function loadRoutingProblem(options) {
 }
 
 export async function planSelectedNet(options) {
-  const problem = await loadRoutingProblem(options);
+  const problem = await loadRoutingProblem({...options,reviewSingleGap:true});
   if (problem.status) return problem;
   const { input, trace, metadata } = problem;
   const route = planTrace(trace);
@@ -341,8 +368,9 @@ export async function planSelectedNet(options) {
   if (current.revision !== metadata.sourceRevision) throw Error('[STALE_BASELINE] 规划期间源工程或规则已变化。');
   const result = { ...route, ...metadata };
   if (route.status !== 'planned') return result;
-  const baselineId = createHash('sha256').update(JSON.stringify(['route-selected-nets/v1', input, metadata.sourceRevision, route.points,
-    trace.widthMil, trace.clearanceMil])).digest('hex');
+  const signature = ['route-selected-nets/v1', input, metadata.sourceRevision, route.points, trace.widthMil, trace.clearanceMil];
+  if (metadata.bottomGapPour) signature.push(projectedCopperBaseline(metadata.bottomGapPour));
+  const baselineId = createHash('sha256').update(JSON.stringify(signature)).digest('hex');
   return { ...result, baselineId };
 }
 
@@ -355,8 +383,11 @@ export async function applySelectedNet(options) {
     throw Error('[STALE_BASELINE] 当前源板、规则、请求范围或候选与先前预览不符，请重新规划。');
   }
   const { boardId, net, layer, widthMil, points } = plan;
+  const proof = plan.bottomGapPour;
+  const guard = proof && {projectId:proof.projectId,tabId:proof.tabId,gap:proof.gap,
+    ratlineId:proof.ratlineId,fillInventorySha256:proof.fillInventorySha256};
   return writeRoutingCopy(options.invoke, boardId, net, plan.sourceRevision,
-    { boardId, net, layer, widthMil, points, requestId: options.requestId, ...(plan.copyScope ? { copyScope: plan.copyScope } : {}) });
+    { boardId, net, layer, widthMil, points, requestId: options.requestId, ...(plan.copyScope ? { copyScope: plan.copyScope } : {}) },false,guard);
 }
 
 async function main() {
