@@ -50,7 +50,7 @@ def owner(links):
     return {"project": project, "boardName": name, "pcb": pcb, "schematic": sch[0]["uuid"], "pages": sorted(pages)}
 
 
-def draw_signature(raw):
+def draw_signature(raw, allow_empty=False):
     headers, records, types = [], [], Counter()
     for line in raw.splitlines():
         if not line.strip():
@@ -65,18 +65,27 @@ def draw_signature(raw):
             header.pop("ticket", None)
             types[header["type"]] += 1
             records.append(canonical([header, data]))
-    if not records or len(headers) != 1:
+    if (not records and not allow_empty) or len(headers) != 1:
         raise ValueError("Missing schematic header or drawing records")
     return {"docType": headers[0].get("docType"), "documentUuid": headers[0].get("uuid"),
             "drawingRecords": len(records), "drawingKinds": dict(types), "drawingSha256": signature(sorted(records))}
 
 
-def electrical(raw):
+def electrical(raw, *, adapter_page=False):
+    if adapter_page and not raw:
+        return {"status": "no-netlist-returned"}
     data = json.loads(raw)
+    evidence = {"returnedNetlistSha256": signature(data)} if adapter_page else {}
+    return {**electrical_inventory(data, adapter_page), **evidence}
+
+
+def electrical_inventory(data, allow_empty=False):
     if isinstance(data, list):
         if len(data) != 1:
             return {"status": "ambiguous-netlist-output", "documents": len(data)}
         data = data[0]
+    if allow_empty and isinstance(data, dict) and data.get("components") == {}:
+        return {"status": "observed-empty-components", "components": 0, "pins": 0}
     if not isinstance(data, dict) or not isinstance(data.get("components"), dict) or not data["components"]:
         return {"status": "unrecognized-netlist"}
     result = []
@@ -94,7 +103,7 @@ def electrical(raw):
             "canonicalNetlistSha256": signature(data), "componentAndPinSha256": signature(sorted(result))}
 
 
-def read_pages(work, project, binding):
+def read_pages(work, project, binding, *, adapter_pages=False):
     pages = []
     with hidden(project) as session:
         for uuid in binding["pages"]:
@@ -114,8 +123,9 @@ def read_pages(work, project, binding):
                 const netlist=await eda.sch_Netlist.getNetlist('JLCEDA');
                 await guard();
                 return {name:page.name,drawing,netlist};""")
-            pages.append({"uuid": uuid, "name": reply["name"], **draw_signature(reply["drawing"]),
-                          "electrical": electrical(reply["netlist"])})
+            pages.append({"uuid": uuid, "name": reply["name"],
+                          **draw_signature(reply["drawing"], allow_empty=adapter_pages),
+                          "electrical": electrical(reply.get("netlist"), adapter_page=adapter_pages)})
     return pages
 
 

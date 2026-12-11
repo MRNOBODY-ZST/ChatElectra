@@ -232,6 +232,7 @@ async function attempt() {
   await call('inspectBoard',{boardId:id,limit:1});
   const before=await observe(id), rat=before.ratlines[0];
   const result={mode:config.mode,bridge,adapter,sourceBoardId:id,beforeRatlines:before.rats,beforeDrc:before.drc.length};
+  if (config.preparedHierarchyOnly) return {...result,status:'prepared'};
   if (config.controlArm) {
     const {runControl} = await import('./bmp280-fill-control.mjs');
     return {...result,...await runControl({native,id,observe,before,arm:config.controlArm})};

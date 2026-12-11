@@ -13,7 +13,9 @@ import {readProjectLinks} from '../extension/scripts/project-schematic-links.mjs
 
 const cfg=JSON.parse(await readFile(process.argv[2],'utf8'));
 const root=path.relative(tmpdir(),cfg.work);
-if(path.isAbsolute(root)||root.includes(path.sep)||!root.startsWith('ce-keygle-')) throw Error('unexpected native fixture');
+if(path.isAbsolute(root)||root.includes(path.sep)||!['ce-keygle-','ce-holdout-native-'].some(prefix=>root.startsWith(prefix))) {
+  throw Error('unexpected native fixture');
+}
 const client=connect('lceda-pro',45000);
 const native=async(code,args={})=>{
   const file=path.join(cfg.work,'keygle-read.js');

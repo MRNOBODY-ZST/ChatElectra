@@ -19,3 +19,5 @@
 第四次独立导入并运行同一顶层 LED 的 R1。28.786 秒内，从源 PCB `52caa9452ee66dee` 产生单独 PCB 副本 `da6018293f97541f` 并保存。规划回执记录 70 网、69 个异网、J5 的封装占位线和通过实距检查的 `ie1064`。独立重开后飞线从 1 变为 0，只增加一条宽 3.937 mil、长约 109.293 mil 的顶层 LED 直线，端点匹配冻结时遮盖的铜段。原记录无变化或删除，DRC 从 21 项变为 18 项，新增 0 项。此试次采用 `pcb-only`，DRC 总数变化不直接归因于补线。[实际铜段及全部验收字段](tinyfpga-exact-gap/tinyfpga-bx-R1-deterministic-1.json)
 
 该试次的 `maskRestored`、`reopenedConnected`、`protectedRecords`、`noNewDrc` 为真。`nativeFidelity` 仍为假，导入前后的部分网名大小写不同，完整叠层、规则优先级、局部约束和全部几何尚未核实，因此严格结果仍为 `failed`。六板冻结的原试次维持原有成绩。[定向研究试次索引](tinyfpga-exact-gap/runs.json) · [源板导入检查](../holdout-native-import.json)
+
+工作台使用 `board-with-schematic` 重复同一修复并独立重开，目标 LED 飞线 1 → 0，全板飞线 3 → 2。两条保留的 +3V3 飞线也存在于未遮盖对照。副本全板 DRC 为 19 项，`Import Changes` 仍保留；两项消失的违规分别属于这根 LED 铜线的两端。复制的 P1、P2 各有图框记录、0 个电气器件和 0 个引脚。上游原理图没有参与此次导入。[配对实测及复算命令](tinyfpga-paired-workbench/README.md)
