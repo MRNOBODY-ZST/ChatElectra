@@ -67,7 +67,7 @@ def capture(out, cache):
             capture_config = {"directory":str(directory), "session":session, "boardId":pcb}
             config = directory/"config.json"
             config.write_text(json.dumps(capture_config), encoding="utf8")
-            bridge = json.loads(subprocess.check_output(["node", str(ROOT/"drill-bridge.mjs"), str(config)], encoding="utf8"))
+            bridge = json.loads(subprocess.check_output(["node", str(ROOT/"inspect-import-bridge.mjs"), str(config)], encoding="utf8"))
             guard = ("if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== "
                      + json.dumps(pcb) + ") throw Error('unexpected PCB');\n")
             native = invoke(directory, session, guard+SNAPSHOT)

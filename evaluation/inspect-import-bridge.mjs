@@ -7,7 +7,7 @@ import { activateBridge } from '../extension/scripts/routing-benchmark.mjs';
 const { directory, session, boardId } = JSON.parse(await readFile(process.argv[2], 'utf8'));
 const client = connect('lceda-pro', 45000);
 try {
-  await initialize(client, 'chatelectra-holdout-drills');
+  await initialize(client, 'chatelectra-holdout-readback');
   const invoke = (code, args = {}) => invokeExternal(client, session, 45000, code, args);
   const native = async (code) => {
     const file = path.join(directory, 'activate.js');
