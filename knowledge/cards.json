@@ -1308,5 +1308,32 @@
       "tinyfpga.pair-copper",
       "tinyfpga.pair-templates"
     ]
+  },
+  {
+    "id": "mcu.a2-c2-finite-width-supply",
+    "scope": "mcu-2l",
+    "title": "A2 顶层 C2.2 至 U1.6 的 VCC 非共端接触与 Gerber 复核",
+    "summary": "独立的 0.6.0 A2 源板上，8 段顶层 VCC 铜中心线合计 304.6287 mil。捕获端点量化到 1 nm 后有一处 4.2426 nm 的非共端接入，进入线端严格在另一条 15.9 mil 直线的有限宽矩形内。相同几何在最终顶层 Gerber 的 8 个实际笔画首尾相接。两次长度计算分别报告铜中心线和接入段，路径未经过孔。",
+    "requires": "先核对 A2 的源板 UUID 04966837ec949da8、芯片 U1.6、电容 C2.2 及同一工程的制造文件。实物去耦、电感与纹波需要另外的实验数据。",
+    "keywords": [
+      "A2",
+      "C2.2",
+      "U1.6",
+      "VCC",
+      "去耦电容",
+      "供电支路",
+      "顶层",
+      "非共端",
+      "有限宽",
+      "304.6287",
+      "4.2426",
+      "Gerber",
+      "endpoint copper"
+    ],
+    "evidence": [
+      "mcu-a2-c2-top-copper.length",
+      "mcu-a2-c2-top-copper.contact",
+      "mcu-a2-c2-top-copper.plot"
+    ]
   }
 ]

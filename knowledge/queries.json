@@ -378,5 +378,10 @@
     "scope": "holdout-v2",
     "query": "配对副本的 Import Changes 还在吗，P1 和 P2 的网表有电气器件吗？",
     "expected": "holdout.tinyfpga-paired-copy"
+  },
+  {
+    "scope": "mcu-2l",
+    "query": "A2 上 C2.2 到 U1.6 的 VCC 供电支路为什么非共端仍然连通，顶层有多长？",
+    "expected": "mcu.a2-c2-finite-width-supply"
   }
 ]
