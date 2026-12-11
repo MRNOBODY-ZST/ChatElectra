@@ -1,5 +1,7 @@
 # ChatElectra
 
+继续开发请从 [Agent 开发交接（2026-12-11）](docs/Agent_Handoff_2026-12-11.md) 开始。文中列出已发布版本、可复算的实机证据、未提交工作及下一项整板实验。
+
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 
 已安装插件并打开 PCB 时，先选定对应的编辑器 session，在 Harness 中说「只读当前板，告诉我板名、PCB UUID、铜层和器件数」。有多块板时，用返回的 UUID 指定后续预览的目标。[首次读板](#从安装到第一次调用) · [接入自己的工程](companion/README.md#在自己的-pcb-工程使用-codex-或-claude-code) · [按任务选择 Skill](#从一个具体任务开始)
