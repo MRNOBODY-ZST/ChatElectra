@@ -56,6 +56,8 @@ $boardCheck.board | Select-Object boardId,counts
 
 下面三个默认案例可直接通过辅助程序运行，无需模型账户。它们自己新建工程与隐藏会话。如果该会话需要显式装入本地构建包，报告记录 `bridge.source = packaged-entry`。
 
+若要在可见 PCB 中查看器件细节，先用 `eda.sys_Help.help('external','chatElectra','locateObject')` 核对所用开发版的帮助中含 `scaleRatio`，再从 `inspectBoard` 或 `inspectRegion` 取图元 ID。在同一会话调用 `external.chatElectra.locateObject({boardId, id, scaleRatio: 32})`，随后调用 `external.chatElectra.captureBoard({boardId})` 查看当前画面。比例按传入的有限正数交给宿主；4.1.128 的可见 LED 案例使用 32 拍到局部图。返回的 `nativeViewportBounds` 保留原生数值，该次边界中心读数为工程 mil 坐标的十分之一，请勿直接作为 `inspectRegion` 的 mil 范围。省略比例时沿用宿主区域定位，返回 `boardId`、`id` 和 `located`。[官方定点缩放](https://prodocs.lceda.cn/cn/api/reference/pro-api.dmt_editorcontrol.zoomto.html)
+
 ## 3. 先跑 C，练习核对运行记录
 
 ```powershell

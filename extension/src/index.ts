@@ -146,8 +146,8 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
         limit: numberField(fields, 'limit'), cursor: optionalText(fields, 'cursor'), ratlineCursor: optionalText(fields, 'ratlineCursor')
       }));
     register('locateObject', '将目标 PCB 视口定位到图元，保留现有选区。',
-      [board, ['id', 'string', '图元 ID', true]], '__CLI__.args', fields =>
-        host.locateObject(requiredText(fields, 'id'), requiredText(fields, 'boardId')));
+      [board, ['id', 'string', '图元 ID', true], ['scaleRatio', 'number', '可选，传给宿主的有限正缩放比例；返回原生视口边界']],
+      '__CLI__.args', fields => host.locateObject(requiredText(fields, 'id'), requiredText(fields, 'boardId'), fields.scaleRatio));
     register('captureBoard', '截取指定 PCB 的当前渲染视口。传 region 会缩放视口，返回原始图像的 MIME、字节数与 Base64。',
       [board, ['region', 'object', '可选 mil 范围 {left,bottom,right,top}，坐标按 PCB 工程坐标系']],
       '__CLI__.args', fields => captureBoard(api, requiredText(fields, 'boardId'), fields.region));

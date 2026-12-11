@@ -32,7 +32,7 @@ function fixture() {
       getPrimitivesBBox: vi.fn().mockResolvedValue({ minX: 5, maxX: 25, minY: 10, maxY: 20 }),
     },
     pcb_SelectControl: { getAllSelectedPrimitives: vi.fn().mockResolvedValue([component('c3')]) },
-    dmt_EditorControl: { zoomToRegion: vi.fn().mockResolvedValue(true) },
+    dmt_EditorControl: { zoomToRegion: vi.fn().mockResolvedValue(true), zoomTo: vi.fn() },
     pcb_Drc: { checkDetailed: vi.fn(), getDrcResult: vi.fn() },
     sys_Environment: { getEditorCurrentVersion: () => '4.1.128' },
   };
@@ -90,8 +90,42 @@ describe('PCB host access', () => {
     api.pcb_Primitive.getPrimitivesBBox.mockResolvedValueOnce(undefined);
     await expect(host.locateObject('deleted', doc.uuid)).rejects.toMatchObject({ code: 'OBJECT_NOT_FOUND' });
     expect(api.dmt_EditorControl.zoomToRegion).not.toHaveBeenCalled();
-    await expect(host.locateObject('c1', doc.uuid)).resolves.toMatchObject({ located: true, id: 'c1' });
+    await expect(host.locateObject('c1', doc.uuid)).resolves.toEqual({ boardId: doc.uuid, located: true, id: 'c1' });
     expect(api.dmt_EditorControl.zoomToRegion).toHaveBeenCalledWith(-7, 37, 32, -2, 'tab-1');
+    expect(api.dmt_EditorControl.zoomTo).not.toHaveBeenCalled();
+  });
+
+  it('centers a scaled view in the target tab and preserves native viewport coordinates', async () => {
+    const { api, host } = fixture();
+    const bounds = { left: 579.737785, right: 602.769035, top: -415.07881, bottom: -434.82881 };
+    api.dmt_EditorControl.zoomTo.mockResolvedValue(bounds);
+    api.pcb_Primitive.getPrimitivesBBox.mockResolvedValue({ minX: 5800, maxX: 6025, minY: -4300, maxY: -4200 });
+    await expect(host.locateObject('c1', doc.uuid, 32.5)).resolves.toEqual({
+      boardId: doc.uuid, located: true, id: 'c1', nativeViewportBounds: bounds,
+    });
+    expect(api.dmt_EditorControl.zoomTo).toHaveBeenCalledWith(5912.5, -4250, 32.5, doc.tabId);
+    expect(api.dmt_EditorControl.zoomToRegion).not.toHaveBeenCalled();
+  });
+
+  it('rejects invalid ratios, failed zooms and malformed native boundaries', async () => {
+    const { api, host } = fixture();
+    for (const ratio of [null, '32', 0, -2, Infinity, NaN]) {
+      await expect(host.locateObject('c1', doc.uuid, ratio)).rejects.toMatchObject({ code: 'INVALID_INPUT' });
+    }
+    expect(api.pcb_Primitive.getPrimitivesBBox).not.toHaveBeenCalled();
+    const bounds = { left: 0, right: 2, top: 3, bottom: 1 };
+    for (const invalid of [false, {}, { ...bounds, top: Infinity }, { ...bounds, left: 2 }, { ...bounds, top: 0 }]) {
+      api.dmt_EditorControl.zoomTo.mockResolvedValueOnce(invalid);
+      await expect(host.locateObject('c1', doc.uuid, 32)).rejects.toMatchObject({ code: 'LOCATE_FAILED' });
+    }
+  });
+
+  it('detects a tab switch before returning explicit zoom bounds', async () => {
+    const { api, host } = fixture();
+    api.dmt_EditorControl.zoomTo.mockResolvedValue({ left: 0, right: 2, top: 3, bottom: 1 });
+    api.dmt_SelectControl.getCurrentDocumentInfo.mockResolvedValueOnce(doc).mockResolvedValueOnce(doc)
+      .mockResolvedValueOnce({ ...doc, tabId: 'other-tab' });
+    await expect(host.locateObject('c1', doc.uuid, 32)).rejects.toMatchObject({ code: 'BOARD_CHANGED' });
   });
 
   it('keeps incomplete checks separate from a clean DRC result', async () => {

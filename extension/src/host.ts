@@ -145,9 +145,12 @@ export function createHost(api: EDA) {
     };
   }
 
-  async function locateObject(id: string, expectedBoardId: string) {
+  async function locateObject(id: string, expectedBoardId: string, scaleRatio?: unknown) {
     if (!id || !expectedBoardId) {
       throw new BoardAccessError('INVALID_TARGET', '定位需要图元 ID 和所属 PCB ID。');
+    }
+    if (scaleRatio !== undefined && (typeof scaleRatio !== 'number' || !Number.isFinite(scaleRatio) || scaleRatio <= 0)) {
+      throw new BoardAccessError('INVALID_INPUT', 'scaleRatio 须为有限正数。');
     }
     const doc = await activeBoard(api, expectedBoardId);
     const box = await api.pcb_Primitive.getPrimitivesBBox([id]);
@@ -158,13 +161,26 @@ export function createHost(api: EDA) {
     await verifyFocus(api, doc);
     // Bind the viewport action to a specific tab. Keep the engineer's
     // existing selection, including when a DRC finding is inspected.
+    const result = { boardId: doc.uuid, id, located: true as const };
+    if (scaleRatio !== undefined) {
+      const centerX = box.minX / 2 + box.maxX / 2;
+      const centerY = box.minY / 2 + box.maxY / 2;
+      const bounds = await api.dmt_EditorControl.zoomTo(centerX, centerY, scaleRatio, doc.tabId);
+      if (!bounds || ![bounds.left, bounds.right, bounds.top, bounds.bottom].every(Number.isFinite) ||
+          bounds.left >= bounds.right || bounds.bottom >= bounds.top) {
+        throw new BoardAccessError('LOCATE_FAILED', '编辑器未返回有效的视口边界。');
+      }
+      await verifyFocus(api, doc);
+      const { left, right, top, bottom } = bounds;
+      return { ...result, nativeViewportBounds: { left, right, top, bottom } };
+    }
     const pad = Math.max(12, (box.maxX - box.minX) * 0.15, (box.maxY - box.minY) * 0.15);
     const located = await api.dmt_EditorControl.zoomToRegion(
       box.minX - pad, box.maxX + pad, box.maxY + pad, box.minY - pad, doc.tabId,
     );
     if (!located) throw new BoardAccessError('LOCATE_FAILED', '编辑器未能缩放到该图元。');
     await verifyFocus(api, doc);
-    return { boardId: doc.uuid, id, located: true as const };
+    return result;
   }
 
   async function runDrc(expectedBoardId?: string, page: DrcPage = {}) {

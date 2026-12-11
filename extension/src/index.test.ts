@@ -42,4 +42,24 @@ describe('external.chatElectra contract', () => {
     expect(() => registerBridge(api)).toThrow('editor stopped');
     expect(api.sys_ExternalApi.unregister).toHaveBeenCalledExactlyOnceWith('chatElectra', 'bridgeInfo');
   });
+
+  it('exposes optional native zoom through the registered locateObject method', async () => {
+    const { api, functions, register } = registry();
+    const doc = { documentType: 3, uuid: 'pcb', parentProjectUuid: 'prj', tabId: 'pcb-tab' };
+    const bounds = { left: 11, right: 12, top: -3, bottom: -4 };
+    const zoomTo = vi.fn().mockResolvedValue(bounds);
+    Object.assign(api, {
+      dmt_SelectControl: { getCurrentDocumentInfo: async () => doc },
+      pcb_Primitive: { getPrimitivesBBox: async () => ({ minX: 105, maxX: 125, minY: -40, maxY: -30 }) },
+      dmt_EditorControl: { zoomTo },
+    });
+    registerBridge(api);
+    const help = register.mock.calls.find(call => call[1] === 'locateObject')![3];
+    expect(help.params).toContainEqual(expect.objectContaining({ name: 'scaleRatio', type: 'number', required: false }));
+    const locate = functions.get('locateObject')!;
+    await expect(locate({ boardId: 'pcb', id: 'led', scaleRatio: 32 })).resolves.toEqual({
+      boardId: 'pcb', id: 'led', located: true, nativeViewportBounds: bounds,
+    });
+    expect(zoomTo).toHaveBeenCalledWith(115, -35, 32, 'pcb-tab');
+  });
 });
