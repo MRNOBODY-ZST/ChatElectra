@@ -196,7 +196,7 @@ def _claude_decide(session, board_id, direction, feedback, question, skill):
         with events_path.open("wb") as stream:
             result = subprocess.run([command, "-p", "--verbose", "--output-format", "stream-json",
                 "--strict-mcp-config", "--mcp-config", str(config), "--no-session-persistence", "--tools", "",
-                "--allowedTools", CLAUDE_TOOL, "--json-schema", json.dumps(ANSWER_SCHEMA)], input=prompt,
+                "--allowedTools", CLAUDE_TOOL], input=prompt,
                 stdout=stream, stderr=subprocess.DEVNULL, text=True, encoding="utf8", cwd=directory, timeout=260,
                 env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"})
         events = [json.loads(line) for line in events_path.read_text(encoding="utf8").splitlines() if line.strip()]
