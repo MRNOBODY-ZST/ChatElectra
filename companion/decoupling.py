@@ -2,7 +2,9 @@
 
 import argparse
 from collections import defaultdict
+from dataclasses import dataclass
 from heapq import heappop, heappush
+from itertools import product
 import json
 import math
 from pathlib import Path
@@ -40,6 +42,8 @@ def contact(pad, vertices):
         return []
     # This disc is inside the observed SMD pad at every rotation.
     diameter = min(nm(shape[1]), nm(shape[2]))
+    if diameter <= 0:
+        return []
     center = point(detail["center"])
     return [
         vertex
@@ -48,7 +52,44 @@ def contact(pad, vertices):
     ]
 
 
-def branch(objects, net, source, destination):
+@dataclass(frozen=True)
+class Centerline:
+    id: str
+    a: tuple
+    b: tuple
+    width: int
+
+    def interior(self, p):
+        """Strict interior of the finite straight strip, independent of cap style."""
+        dx, dy = self.b[0] - self.a[0], self.b[1] - self.a[1]
+        px, py = p[0] - self.a[0], p[1] - self.a[1]
+        squared = dx * dx + dy * dy
+        return (0 < px * dx + py * dy < squared and
+                4 * (px * dy - py * dx) ** 2 < self.width ** 2 * squared)
+
+
+def endpoint_contacts(lines):
+    """Near endpoints only. An entering endpoint must be inside the other conductor."""
+    cell = max((segment.width for segment in lines), default=0) // 2 + 1
+    buckets = defaultdict(list)
+    for incoming in lines:
+        for b in (incoming.a, incoming.b):
+            x, y = b[0] // cell, b[1] // cell
+            for dx, dy in product((-1, 0, 1), repeat=2):
+                for a, support in buckets.get((x + dx, y + dy), ()):
+                    if support.id == incoming.id:
+                        continue
+                    squared = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+                    if not 0 < 4 * squared < min(support.width, incoming.width) ** 2:
+                        continue
+                    if support.interior(b):
+                        yield a, b, support, incoming
+                    elif incoming.interior(a):
+                        yield b, a, incoming, support
+            buckets[x, y].append((b, incoming))
+
+
+def branch(objects, net, source, destination, endpoint_copper=False):
     start, end = (
         point(source["detail"]["center"]),
         point(destination["detail"]["center"]),
@@ -62,6 +103,7 @@ def branch(objects, net, source, destination):
     if source["layer"] != destination["layer"]:
         return {**evidence, "status": "unknown", "reason": "different-pad-layers"}
     graph = defaultdict(list)
+    lines = []
     for item in objects:
         if (
             item["type"] != "Line"
@@ -75,34 +117,59 @@ def branch(objects, net, source, destination):
         a, b = point(line["start"]), point(line["end"])
         length = math.dist(a, b)
         if length:
-            graph[a].append((b, length, item["id"]))
-            graph[b].append((a, length, item["id"]))
+            segment = Centerline(item["id"], a, b, nm(line["widthMil"]))
+            lines.append(segment)
+            graph[a].append((b, length, segment, None))
+            graph[b].append((a, length, segment, None))
+    if endpoint_copper:
+        for a, b, support, incoming in endpoint_contacts(lines):
+            # From a (end of support) to b (inside support) the entire connector
+            # lies in that convex strip. The incoming line has positive width.
+            evidence_join = {"supportLineId": support.id, "incomingLineId": incoming.id,
+                             "supportEndpointNm": list(a), "enteringEndpointNm": list(b),
+                             "supportWidthNm": support.width, "incomingWidthNm": incoming.width}
+            gap = math.dist(a, b)
+            graph[a].append((b, gap, None, evidence_join))
+            graph[b].append((a, gap, None, evidence_join))
     targets = set(contact(destination, graph))
     distances, previous, queue = {}, {}, []
     for vertex in contact(source, graph):
-        distances[vertex] = 0
-        heappush(queue, (0, vertex))
+        distances[vertex] = (0, 0.0, 0.0)
+        heappush(queue, (distances[vertex], vertex))
     while queue:
-        travelled, vertex = heappop(queue)
-        if travelled != distances[vertex]:
+        score, vertex = heappop(queue)
+        if score != distances[vertex]:
             continue
         if vertex in targets:
-            ids = []
+            ids, steps = [], []
             while vertex in previous:
-                vertex, line_id = previous[vertex]
-                ids.append(line_id)
-            return {
+                prior, length, segment, join = previous[vertex]
+                if segment is not None:
+                    ids.append(segment.id)
+                if endpoint_copper:
+                    step = ({"kind": "line", "id": segment.id, "widthNm": segment.width} if segment is not None
+                            else {"kind": "endpoint-contact", **join})
+                    steps.append({**step, "fromNm": list(prior), "toNm": list(vertex), "lengthNm": round(length, 4)})
+                vertex = prior
+            observed = {
                 **evidence,
                 "status": "observed",
                 "layer": source["layer"],
-                "traceCenterlineMil": round(travelled / 25400, 4),
+                "traceCenterlineMil": round(score[2] / 25400, 4),
                 "lineIds": list(reversed(ids)),
             }
-        for other, length, line_id in graph[vertex]:
-            candidate = travelled + length
-            if candidate < distances.get(other, math.inf):
+            if endpoint_copper:
+                observed.update(steps=list(reversed(steps)), contactDistanceNm=round(score[1], 4),
+                                noncoincidentContacts=score[0])
+            return observed
+        for other, length, segment, join in graph[vertex]:
+            # Prefer fewer non-coincident joins, then less off-centre travel,
+            # then the shortest measured sum of complete line centrelines.
+            candidate = ((score[0] + 1, score[1] + length, score[2]) if join is not None
+                         else (score[0], score[1], score[2] + length))
+            if candidate < distances.get(other, (math.inf, math.inf, math.inf)):
                 distances[other] = candidate
-                previous[other] = vertex, line_id
+                previous[other] = vertex, length, segment, join
                 heappush(queue, (candidate, other))
     return {
         **evidence,
@@ -111,7 +178,7 @@ def branch(objects, net, source, destination):
     }
 
 
-def review(snapshot, specification, board_id, revision):
+def review(snapshot, specification, board_id, revision, *, endpoint_copper=False):
     if (
         snapshot.get("schema") != "chatelectra.region/1"
         or snapshot.get("unit") != "mil"
@@ -159,17 +226,20 @@ def review(snapshot, specification, board_id, revision):
                 snapshot["objects"], pair["ref"], pins["capacitorPin"], net
             )
             result["branches"][role] = (
-                branch(snapshot["objects"], net, source, destination)
+                branch(snapshot["objects"], net, source, destination, endpoint_copper)
                 if source["layer"] in copper and destination["layer"] in copper
                 else {"status": "unknown", "reason": "unsupported-pad-layer"}
             )
         observations.append(result)
-    return {
+    report = {
         "boardId": board_id,
         "revision": revision,
         "ic": specification["ic"],
         "capacitors": observations,
     }
+    if endpoint_copper:
+        report["contactModel"] = "same-layer-finite-width-near-endpoints-v1"
+    return report
 
 
 if __name__ == "__main__":
@@ -178,6 +248,8 @@ if __name__ == "__main__":
     parser.add_argument("pins", type=Path)
     parser.add_argument("--board", required=True)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--endpoint-copper", action="store_true",
+                        help="also prove near-endpoint contact inside finite-width same-net straight tracks")
     args = parser.parse_args()
     try:
         result = review(
@@ -185,6 +257,7 @@ if __name__ == "__main__":
             json.loads(args.pins.read_bytes()),
             args.board,
             args.revision,
+            endpoint_copper=args.endpoint_copper,
         )
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, KeyError, OSError) as exc:
