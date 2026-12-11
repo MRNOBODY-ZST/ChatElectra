@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from zipfile import ZipFile
 
+from check_kicad_drills import source_to_cam
 from drill_excellon import read_drills
 from drill_match import compare_holes
 from drill_source_kicad import extract_holes
@@ -97,12 +98,6 @@ def native_vias(document, board_id):
     return rows
 
 
-def source_to_cam(rows):
-    # KiCad PCB coordinates grow down. Both archived CAM outputs use board
-    # absolute XY (Y up). Do not subtract aux_axis_origin or search for a fit.
-    return [{**row, **{k:[row[k][0],-row[k][1]] for k in ("pointMm","endMm") if k in row}} for row in rows]
-
-
 def compare(expected, observed, tolerance):
     data = compare_holes(expected, observed, tolerance, tolerance)
     deltas = data["matches"]
@@ -138,7 +133,7 @@ def review():
             host.append(read_drills(payload, name))
     source = extract_holes(source_file)
     require(source["status"] == "observed", "Unmodeled KiCad hole: "+str(source["unmodeled"]))
-    rows = source_to_cam(source["rows"])
+    rows = source_to_cam(source["rows"], [0.0,0.0])
     native = sdk_holes(snap)
     vias = native_vias(document, snap["boardId"])
     via_ids = {v["id"] for v in vias}

@@ -1,11 +1,13 @@
 ---
 name: review-manufacturing-outputs
-description: 对照嘉立创专业版两层板的 BOM、贴片表、Gerber 与钻孔输出，逐位核对料号、封装、贴片面、转角与参考点，逐孔核对非金属化圆孔。用于已有制造导出和装配清单的交付复核。
+description: 复核嘉立创专业版两层板的 BOM、贴片表和制造输出，或将旧版 KiCad 源板与同版 PTH/NPTH 钻带逐孔对照。适用于检查孔心、孔径、连接器槽孔、重复过孔记录及 SDK 孔径与制造输出的差异。
 ---
 
 # 核对两层板的制造交付
 
-确认要交付的工程、最终 PCB UUID、装配变体和导出单位。以同一装配版本已确认的独立 BOM 为基准，保留输入来源。该检查器适配 LCEDA Pro 4.1.128 的双层、公制导出和绝对坐标圆孔钻带。源文件包含 DNP、槽孔、镜像原点、板厂专用旋转规则或另一种钻带格式时，将相应项转交对应的装配或 CAM 核查流程。
+### 核对装配清单
+
+确认要交付的工程、最终 PCB UUID、装配变体和导出单位。以同一装配版本已确认的独立 BOM 为基准，保留输入来源。装配检查器适配 LCEDA Pro 4.1.128 的双层、公制导出和绝对坐标圆孔钻带。含 DNP、镜像原点或板厂专用旋转规则的装配项需要补充相应输入；连接器槽孔可用下面的逐孔流程复核。
 
 1. 在指定 session 中调用 `bridgeInfo`、`inspectBoard`，确认正在查看最终保存重开的 PCB。在该标签页执行下方第一条命令，采集各器件原生参考位置、面、角度和非金属化圆孔。快照前后应为同一设计修订。
 2. 从同一版 PCB 导出 Gerber ZIP、公制贴片表和 BOM，分别放在同一目录的 `gerber.zip`、`pick-and-place.csv` 和 `eda-bom.csv`。独立批准清单的列为 `Designator,Manufacturer part,Footprint`，每个位号一行。运行第二条命令。
@@ -16,3 +18,15 @@ description: 对照嘉立创专业版两层板的 BOM、贴片表、Gerber 与�
 node extension/scripts/assembly-snapshot.mjs --session <session> --board <pcb-uuid> --out ./assembly-board.json
 python companion/manufacturing.py ./exports --bom ./approved-bom.csv --board ./assembly-board.json
 ```
+
+### 逐孔核对制造钻带
+
+拿到同一修订的 KiCad 板和制造导出后，选主 PTH 与主 NPTH 两份文件。按导出设置指定板原点或辅助原点，按钻带末位精度选择每轴和刀径的数值容差。旧版 KiCad PCB（版本 4 或 20171130）的通孔、圆焊盘孔、直槽，可与 KiCad 十进制英寸或 LCEDA 十进制公制钻带对照。圆孔看刀心和直径，直槽看两个刀心端点、刀宽和镀层。输出中的未建模、重复、歧义及缺失项都保留双方 ID 供查证。
+
+```powershell
+python evaluation/check_kicad_drills.py board.kicad_pcb board-PTH.drl board-NPTH.drl --origin board --tolerance-mm 0.00127
+python evaluation/esp32_drill_review.py --detail
+python knowledge/kb.py show holdout.esp32-poe-drills
+```
+
+第一条示例的 0.00127 mm 对应英寸四位小数的半末位。LCEDA 的过孔专用清单可能与主 PTH 重叠，要逐孔证明相同位置与刀径，再汇报物理孔数。遇到 SDK 与钻带不一致时，沿同一图元 ID 核对原生 VIA 记录与制造刀号；同时保留 SDK 回读和实际 DRL 的结论。[ESP32-PoE Rev D 固定实测与重复钻孔复算](../../../evaluation/esp32-poe-drills/README.md)
