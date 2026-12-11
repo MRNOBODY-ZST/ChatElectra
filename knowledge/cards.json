@@ -980,8 +980,8 @@
   {
     "id": "holdout.qwiic-ground-pad-layers",
     "scope": "holdout-v2",
-    "title": "Qwiic Twist 的 GND 焊盘层别、镜像翻面与通孔孔径证据",
-    "summary": "独立回填副本在重建前、重建后和保存重开后均读回同一组 13 个 GND 器件焊盘，9 个顶层、1 个底层、3 个多层。JP7.1 随器件镜像从封装顶层翻到底层 2。J3.1、J7.6、SW1.C 均读回为 SDK 多层 12。三者在 EAGLE 封装中的钻孔分别为 1.016、0.508、1.1 mm。原生孔径、孔壁金属化、各铜层焊环和逐焊盘热辐条几何仍待测量。",
+    "title": "Qwiic Twist 编码器板的 GND 焊盘层别与 JP7 翻面",
+    "summary": "独立回填副本在重建前、重建后和保存重开后均读回同一组 13 个 GND 器件焊盘，9 个顶层、1 个底层、3 个多层。JP7.1 随器件镜像从封装顶层翻到底层 2。J3.1、J7.6、SW1.C 均读回为 SDK 多层 12。三者在另外两份独立导出的主 PTH 中分别使用 1.016、0.508、1.1 mm 刀径。各层热辐条仍需取证。",
     "requires": "适用于冻结 Qwiic Twist 遮盖输入和 LCEDA Pro 4.1.128 的 GND 接点。按位号、脚号及图元 ID 核对原生层。评估孔径要读取原生孔形与尺寸，评估热连接要取得实际填充与焊盘接触几何。",
     "keywords": [
       "Qwiic Twist",
@@ -1005,7 +1005,8 @@
       "holdout.qwiic-source-drills",
       "holdout.qwiic-jp7-native",
       "holdout.qwiic-j3-native",
-      "holdout.qwiic-j7-sw1-native"
+      "holdout.qwiic-j7-sw1-native",
+      "qwiic-single-board-drills.ground"
     ]
   },
   {
@@ -1651,6 +1652,41 @@
       "tinyfpga-split-junctions.native",
       "tinyfpga-split-junctions.counts",
       "tinyfpga-split-junctions.open-pins"
+    ]
+  },
+  {
+    "id": "holdout.qwiic-twist-drills",
+    "scope": "holdout-v2",
+    "title": "Qwiic Twist 单板的钻孔、GND 通孔与编码器 SDK 孔心",
+    "summary": "原版与遮盖版各有 22 个通孔焊盘、33 个过孔、4 个 3.302 mm 支柱非镀孔。59 个孔在各自主 PTH/NPTH 均唯一对应，刀径差为零。三份钻带的 92 条中 33 条为重复过孔。GND 的 J3.1、J7.6 和 SW1.C 刀径依次 1.016、0.508 和 1.1 mm。SW1.C 的制造孔心为 (22.74,12.70) mm，SDK 读作 (22.74062,12.70) mm。",
+    "requires": "限 SparkFun Qwiic Twist 冻结 EAGLE 单板和 LCEDA Pro 4.1.128 的归档。以两主钻带的单位、原点、孔径和镀层逐孔配对。SDK 的焊盘与过孔清单未覆盖四支柱孔，源项目另有拼板钻带；实物孔壁和加工公差另验。",
+    "keywords": [
+      "SparkFun",
+      "Qwiic Twist",
+      "EAGLE",
+      "J3.1",
+      "J7.6",
+      "SW1.C",
+      "孔心",
+      "单板钻孔",
+      "钻带",
+      "PTH",
+      "NPTH",
+      "支柱孔",
+      "镜像编码器",
+      "GND",
+      "SDK",
+      "59",
+      "92",
+      "33",
+      "0.508",
+      "1.016",
+      "1.1"
+    ],
+    "evidence": [
+      "qwiic-single-board-drills.inventory",
+      "qwiic-single-board-drills.sdk",
+      "qwiic-single-board-drills.ground"
     ]
   }
 ]

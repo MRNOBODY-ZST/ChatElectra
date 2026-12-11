@@ -493,5 +493,15 @@
     "scope": "holdout-v2",
     "query": "TinyFPGA 原理图地修复后为什么仍只有 60/70，十个空网脚原图都画了 No Connect 吗？",
     "expected": "holdout.tinyfpga-ground-junctions"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic Twist 单板三份钻带里的 92 条怎么核算物理孔数？",
+    "expected": "holdout.qwiic-twist-drills"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic Twist 镜像编码器的 GND 脚 SW1.C 在 SDK 和主钻带的孔心各是多少？",
+    "expected": "holdout.qwiic-twist-drills"
   }
 ]

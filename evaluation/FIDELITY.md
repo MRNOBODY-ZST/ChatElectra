@@ -22,7 +22,7 @@ python evaluation/fidelity_audit.py --board tinyfpga-bx
 
 Qwiic 专项检查对照冻结 EAGLE 源、原生间距表和两份实机回执，核对遮盖文件 SHA、板 UUID 与资料边界。原生回填实验独立于正式 R1/R2 计分。[专项实现](fidelity_qwiic.py) · [原生回填回执](outline-regression/copper-gap/rebuilt-project.json)
 
-运行上方 Qwiic 命令，在 `importObservations` 中查看 `qwiic-ground-pad-layers`。源端按 `contactref → element → library/package → smd/pad` 读取封装原语及放置镜像，原生端按实际位号、脚号、图元 ID 和 SDK 层枚举取证。每个阶段列出完整的 13 条读数及缺失、额外项。例中三个通孔的源孔径依次是 1.016、0.508、1.1 mm，原生回执只保存了它们的层类别，孔径、孔壁金属化与各铜层焊环仍待取证。[独立读取与比对](pad_layer_fidelity.py) · [原生采集](probe_poured.py) · [Autodesk 元件翻面](https://help.autodesk.com/cloudhelp/ENU/Fusion-ECAD/files/ECD-CLI-F.htm#flip) · [嘉立创 SDK 0.4.33 类型定义](https://unpkg.com/@jlceda/pro-api-types@0.4.33/index.d.ts)
+运行上方 Qwiic 命令，在 `importObservations` 中查看 `qwiic-ground-pad-layers`。源端按 `contactref → element → library/package → smd/pad` 读取封装原语及放置镜像，原生端按实际位号、脚号、图元 ID 和 SDK 层枚举取证。每个阶段列出完整的 13 条读数及缺失、额外项。该回填实验的逐脚快照只包含层类别。独立单板导出的主 PTH 对 J3.1、J7.6、SW1.C 分别给出 1.016、0.508、1.1 mm 刀径。原版与遮盖版各有 59/59 个物理孔与源板唯一对应。可运行 `python evaluation/qwiic_drill_review.py --detail` 复算，并区分文件中声明的镀层和实物孔壁情况。[两份工程的逐孔制造证据](qwiic-twist-drills/README.md) · [独立读取与比对](pad_layer_fidelity.py) · [原生采集](probe_poured.py) · [Autodesk 元件翻面](https://help.autodesk.com/cloudhelp/ENU/Fusion-ECAD/files/ECD-CLI-F.htm#flip) · [嘉立创 SDK 0.4.33 类型定义](https://unpkg.com/@jlceda/pro-api-types@0.4.33/index.d.ts)
 
 ## 对照 EAGLE 和原生板边的中心线
 

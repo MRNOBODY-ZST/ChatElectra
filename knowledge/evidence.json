@@ -499,6 +499,15 @@
       "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/9849b6591a74a7a1ecd5a23e4d356272f029c4d2/evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/split-junctions/README.md",
       "retrieved": "2026-12-10",
       "sha256": "6e901069547950258cad0f82957e8c77f385a9698ca787921fdabfdd10916b67"
+    },
+    "qwiic-single-board-drills": {
+      "title": "Qwiic Twist 单板与两份 LCEDA 制造钻带逐孔复核",
+      "publisher": "ChatElectra",
+      "revision": "a62d6b5da7c85fbd5068701af8744e17740ae660",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/a62d6b5da7c85fbd5068701af8744e17740ae660/evaluation/qwiic-twist-drills/README.md",
+      "sha256": "d89a5bcf6957af40b323899dbafa2f4b086506f8e59cb38e8867e46d324cde93",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/qwiic-twist-drills/README.md"
     }
   },
   "passages": {
@@ -1795,6 +1804,30 @@
         24
       ],
       "excerpt": "J3.4、U1.C3、U1.C4、U1.C5、U1.D3、U1.D7、U1.E7、U1.F3、U1.G5、U4.4 在两份原生页中均逐脚留空。旧图将其分别列作单脚组，这些位置没有显式 No Connect 标记。另有三组宿主自动网名在本次导入后重新编号，`$1N124 → $1N122` 影响 4 脚，`$1N86 → $1N85` 和 `$1N91 → $1N90` 各影响 2 脚。三组的成员逐脚相同。本项验收限于所导入原理图页；该临时工程内没有 PCB。"
+    },
+    "qwiic-single-board-drills.inventory": {
+      "source": "qwiic-single-board-drills",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "SparkFun Qwiic Twist 的冻结 EAGLE 9.4.0 源板含 22 个封装通孔焊盘、33 个贯通过孔和 4 个支柱非镀孔，共 59 个。ChatElectra 分别导入原版和只遮盖 ENCODER_A 一段铜的副本，关闭导入会话，在 LCEDA Pro 4.1.128 的独立工程中重开单板，核对 PCB 和 0.6.1 桥接包并导出钻带。两份主 PTH/NPTH 均为 **59/59** 逐孔唯一匹配。每轴及刀径容差 0.00001 mm，最大单轴偏差 0.00000125 mm，刀径偏差为零。[冻结单板](https://github.com/sparkfun/Qwiic_Twist/blob/f9bbde3fad9b549a7cbdb31b192a003f8ffae182/Hardware/Qwiic%20Twist.brd)"
+    },
+    "qwiic-single-board-drills.sdk": {
+      "source": "qwiic-single-board-drills",
+      "lines": [
+        5,
+        5
+      ],
+      "excerpt": "两份导出各含 92 条钻孔记录。过孔专用钻带的 33 条记录与主 PTH 中的对应过孔在坐标、镀层声明和刀径上完全相同。4 个 3.302 mm 的支柱孔均进入主 NPTH。22 个有孔焊盘在两个 SDK 入口的读数按同一图元 ID 对应，并与源位号、脚号及网名逐一配对。SDK 的 55 个焊盘和过孔在 0.00001 mm 容差下各有 45 个吻合；10 个偏差均出现在镜像编码器 SW1。按 0.00127 mm 比较则 55/55 对应，最大单轴差 0.001020 mm。该 SDK 清单的覆盖面由两个实读入口决定，4 个支柱孔已独立在制造钻带中查证。"
+    },
+    "qwiic-single-board-drills.ground": {
+      "source": "qwiic-single-board-drills",
+      "lines": [
+        7,
+        11
+      ],
+      "excerpt": "| 源 GND 通孔 | 源与主 PTH 的孔心 (mm) | 主 PTH 刀径 (mm) | 备注 |\n| --- | --- | ---: | --- |\n| J3.1 | (8.89, 1.27) | 1.016 | T03，第 40 条 |\n| J7.6 | (8.255, 19.05) | 0.508 | T02，第 39 条，器件旋转 R270 |\n| SW1.C | (22.74, 12.70) | 1.100 | T04，第 47 条，镜像 MR270，SDK 孔心 (22.74062, 12.70) mm |"
     }
   }
 }

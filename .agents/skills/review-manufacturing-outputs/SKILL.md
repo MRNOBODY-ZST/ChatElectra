@@ -1,6 +1,6 @@
 ---
 name: review-manufacturing-outputs
-description: 复核嘉立创专业版两层板的 BOM、贴片表和制造输出，或将旧版 KiCad 源板与同版 PTH/NPTH 钻带逐孔对照。适用于检查孔心、孔径、连接器槽孔、重复过孔记录及 SDK 孔径与制造输出的差异。
+description: 复核嘉立创专业版两层板的 BOM、贴片表和制造输出，将 EAGLE XML 或旧版 KiCad 的单板与主 PTH/NPTH 钻带逐孔对照。适用于检查镜像焊盘孔心、孔径、KiCad 连接器槽孔、重复过孔记录与 SDK 读数差异。
 ---
 
 # 核对两层板的制造交付
@@ -30,5 +30,7 @@ python knowledge/kb.py show holdout.esp32-poe-drills
 ```
 
 第一条示例的 0.00127 mm 对应英寸四位小数的半末位。LCEDA 的过孔专用清单可能与主 PTH 重叠，要逐孔证明相同位置与刀径，再汇报物理孔数。遇到 SDK 与钻带不一致时，沿同一图元 ID 核对原生 VIA 记录与制造刀号；同时保留 SDK 回读和实际 DRL 的结论。[ESP32-PoE Rev D 固定实测与重复钻孔复算](../../../evaluation/esp32-poe-drills/README.md)
+
+EAGLE 双层 XML 单板可使用同一个命令，把输入换为 `board.brd`，选择 `--origin board`，并确认制造导出使用同向 XY 和零偏移。焊盘孔按封装局部坐标、旋转及镜像放置配准；封装的 `hole` 也要计入。若来料是拼板钻带，先取得与单板对应的导出或已知拼板变换。运行 `python evaluation/qwiic_drill_review.py --detail` 可逐孔追溯 Qwiic 两个单板工程，查表时用 `kb_show({id:"holdout.qwiic-twist-drills"})`。[Qwiic 单板制造与 SDK 回读](../../../evaluation/qwiic-twist-drills/README.md)
 
 工程师要复核样板 A 的整板制造图连通时，在冻结运行目录上执行 `python evaluation/mcu_plot_connectivity.py <运行目录>`。查看 `actualGroups`、`orphanCopperComponents` 和 `probeAliases`，逐组区分已归网端子、未用单脚与飞针表自动网名。该入口需要随档的 A 板引脚规格、源板焊盘快照、移动回执和终板贴装位姿。[两份终板复算与故障注入](../../../tests/cases/mcu-2l/README.md#从终板制造图复算全部网络)
