@@ -472,6 +472,15 @@
       "sha256": "de40fd2f0e465b9ba5377b68c7d02ffe618f7edd59efe58d03166f4d81f9b44e",
       "retrieved": "2026-12-10",
       "path": "evaluation/holdout-v2/qwiic-twist-r0/protection.md"
+    },
+    "qwiic-native-scope-061": {
+      "title": "Qwiic Twist 在 0.6.1 的逐图元写集、断连 DRC 归属和单网规划窗口",
+      "publisher": "ChatElectra",
+      "revision": "11f3c7b8782feb90f3b41ec9c13e6d64e5909c9b",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/11f3c7b8782feb90f3b41ec9c13e6d64e5909c9b/evaluation/rule-regression/qwiic-native-scope/README.md",
+      "sha256": "58636e2528e5085a94ba5e99ee14661d630b74b2bc564db61c9bf78eaa031f89",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/rule-regression/qwiic-native-scope/README.md"
     }
   },
   "passages": {
@@ -1688,6 +1697,30 @@
         11
       ],
       "excerpt": "每次均新增一项 `Common / No Connection`，顶层标记在 (1078.29225, 685.67325) mil。第 2 次副本 `5dd7367adcebe046` 中的 Track ID 为 `6987b9d33e97ec32`，第 3 次副本 `4b2a7039a00a2dd1` 中为 `fca742b5ffa33e31`。两份 DRC 都未给出该图元的网名；将这两个 ID 归入 84 项差异，需要相应副本的记录负载。两次的源设计摘要相同，副本摘要不同。完整 DRC 各从 43 降为 21，正式槽位均为 failed。"
+    },
+    "qwiic-native-scope-061.delta": {
+      "source": "qwiic-native-scope-061",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "ChatElectra 在修订 `c594f8f` 的干净检出使用 0.6.1 安装包和 LCEDA Pro 4.1.128，向宿主只提交顶层 `ENCODER_A`。求解、保存并重新打开副本后，原生记录逐项显示 **目标网新增 1 段顶层线，GND 新增 84 段顶层线，修改 0 项、删除 0 项**。每段线的 ID、网、层、端点、宽度和锁定状态都在本次回执的 `nativeDelta`。宿主作业状态为 `completed`，保存确认为真，本次完整工程判定为 `failed`。[完整回执](qwiic-twist-R0-native-1.json) · [文件摘要与试次索引](runs.json)"
+    },
+    "qwiic-native-scope-061.drc": {
+      "source": "qwiic-native-scope-061",
+      "lines": [
+        7,
+        10
+      ],
+      "excerpt": "| 目标飞线 | 1 → 0。新增目标线 `9553bc2b6045a3de` 宽 5.98 mil，两端均超出遮盖参考 0.001 mil 的位置容差。按两个原端点独立核验的铜链仍未通过。 |\n| 全板 DRC | 43 → 21。其中一项新增的 `Common / No Connection` 精确指向 `3e29c4e7af46186b`，属于此次新增的 84 段 GND 顶层铜。 |\n| 非目标对象 | 源板和副本的归一化设计摘要不同。每个已有记录的负载均相同，没有已锁定记录被修改或删除。新增 GND 铜超出指定写入范围。 |\n| 工程身份 | 源板 `52caa9452ee66dee`，副本 `6d5469f116be0da2`。试次在独立临时工程中运行，原生操作用时 63.802 秒。 |"
+    },
+    "qwiic-native-scope-061.preview": {
+      "source": "qwiic-native-scope-061",
+      "lines": [
+        19,
+        19
+      ],
+      "excerpt": "同一遮盖输入的定向规划器另做了一次只读预览。它读完 22 个网并核查 21 个异网，确认顶层端点为 `ie178`、`ie181`，目标线宽和标称间距均约 6 mil。窗口内 GND 铺铜母区 `ie53` 的状态为 `no-linked-region`，缺当前填充轮廓及适用的间距证据。预览用时 25.200 秒，返回 `unsupported / unmodeled-region-geometry`，候选数为零。[只读预览和窗口对象](qwiic-twist-R1-deterministic-1.json) · [诊断索引](diagnostics.json)"
     }
   }
 }

@@ -468,5 +468,15 @@
     "scope": "holdout-v2",
     "query": "ESP32-PoE 的 17 mil 能只归到 GND，并据此宣布 6 mil 门限和实际电气性能达标吗？",
     "expected": "holdout.esp32-poe-gap-pour-clearance"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic Twist 0.6.1 重新采样时，原生路由给哪个网额外加了 84 段顶层铜？",
+    "expected": "holdout.qwiic-native-scope-061"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "新试次 3e29c4e7af46186b 这项断连 DRC 指向已有线还是后来新增的 GND？",
+    "expected": "holdout.qwiic-native-scope-061"
   }
 ]

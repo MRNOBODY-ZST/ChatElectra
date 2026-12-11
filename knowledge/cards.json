@@ -1590,5 +1590,31 @@
       "esp32-poe-gap-manufacturing.geometry",
       "esp32-poe-gap-manufacturing.references"
     ]
+  },
+  {
+    "id": "holdout.qwiic-native-scope-061",
+    "scope": "holdout-v2",
+    "title": "Qwiic Twist 0.6.1 新试次的 84 段额外 GND 和断连 DRC 归属",
+    "summary": "只向宿主提交顶层 ENCODER_A。副本 6d5469f116be0da2 的实际增量为 1 段目标铜、84 段顶层 GND，既有记录修改 0、删除 0。新增 Common / No Connection 对应一根新增 GND 铜 3e29c4e7af46186b。飞线 1→0、DRC 43→21，但保护写集和遮盖几何均失败。同一掩码另做的定向预览因顶层 GND 母区 ie53 无关联填充返回 unsupported。",
+    "requires": "适用于 c594f8f 上运行的 0.6.1 Qwiic Twist 开发回归。两个早期冻结槽位的 84 项合并统计缺少逐条归属，需要查它们自己的原生记录。其他板要核对该次源板、副本、目标网及新增违规的实际图元。",
+    "keywords": [
+      "Qwiic Twist",
+      "0.6.1",
+      "原生布线",
+      "新试次",
+      "ENCODER_A",
+      "GND 顶层新增",
+      "84 段",
+      "3e29c4e7af46186b",
+      "ie53",
+      "nativeDelta",
+      "重开副本",
+      "超出写集"
+    ],
+    "evidence": [
+      "qwiic-native-scope-061.delta",
+      "qwiic-native-scope-061.drc",
+      "qwiic-native-scope-061.preview"
+    ]
   }
 ]

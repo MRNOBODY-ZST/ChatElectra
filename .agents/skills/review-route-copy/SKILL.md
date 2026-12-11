@@ -20,6 +20,8 @@ node $audit compare --before './before.json' --after './after.json'
 
 比较保留同类违规的重复次数，按规则、类型、图层、对象、位置和间距识别新增与消失项。即使两板总数相同，也可能增加了另一处短路。`no-new-drc` 仅描述相对于该基线的 DRC 增量；一并报告 `remaining`。`inconclusive` 时核对失败项、快照时间、版本和工程身份。对象 ID 改写会妨碍对应，将成对的新增/消失结果返回现场确认。
 
+若收到 `run_native.py` 新版生成的单网原生试次目录，可离线运行 `python evaluation/review_native_route_delta.py <试次JSON>`。它校验同目录 `runs.json` 的文件摘要，将副本中新增目标线、其他新增、已有记录修改、删除分开计数，并把新增的 Track DRC 关联到本次实际线段。若老回执只有 `changedOtherTypes`，只能报告差异类型；归属到某个网需这一次源板与副本的原生记录。[逐段定位额外顶层 GND 与新增 DRC](../../../evaluation/rule-regression/qwiic-native-scope/README.md)
+
 ## 从落盘铜路核对工程意图
 
 对每个目标网调用 `inspectNet`，分别翻完几何和飞线页，检查 `ratlineCalculation`。按物理层和铜形核对路径从正确焊盘连接到目标焊盘，合并或拆分的共线段按几何覆盖比较。在多层工程中考虑过孔跨层范围和铜区回填，缺少这些数据时指出哪段连通尚待复核。宿主可能暂留旧飞线，保存状态由回执 `saved` 核实，重开前先处理工程师未保存的编辑。
