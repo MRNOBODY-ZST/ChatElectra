@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { connect, initialize, invokeExternal, parseToolReply } from '../extension/scripts/official-mcp.mjs';
 import { createLockedGuardProject, designHash, snapshot } from '../extension/scripts/routing-benchmark.mjs';
 import { runCli } from '../extension/scripts/fixture-project.mjs';
@@ -28,7 +28,7 @@ async function command(client, name, input) {
   return result.data;
 }
 
-async function packagedBridge() {
+export async function packagedBridge() {
   const bytes = await readFile(path.join(root,'extension/build/chatelectra-bridge-0.7.0.eext'));
   const zip = await require('jszip').loadAsync(bytes);
   const manifest = JSON.parse(await zip.file('extension.json').async('string'));
@@ -37,7 +37,7 @@ async function packagedBridge() {
   return {bundle, packageSha256:sha(bytes), entrySha256:sha(Buffer.from(bundle))};
 }
 
-async function setupBridge(invoke, native, pkg) {
+export async function setupBridge(invoke, native, pkg) {
   const installedCode = 'return await external.chatElectra.bridgeInfo();';
   let installed;
   try { installed = await invoke(installedCode); }
@@ -71,7 +71,7 @@ async function setupBridge(invoke, native, pkg) {
     localPackageSha256:pkg.packageSha256, localEntrySha256:pkg.entrySha256}};
 }
 
-function pngBytes(frame) {
+export function pngBytes(frame) {
   assert.equal(frame.image.mimeType,'image/png');
   const bytes = Buffer.from(frame.image.base64,'base64');
   assert.equal(bytes.length,frame.image.byteLength);
@@ -181,6 +181,45 @@ async function exercise(project, invoke, native, pkg) {
     design:{before:designHash(before.raw),after:designHash(after.raw),ratlines:after.ratlines}};
 }
 
+// Bind the official MCP client and every native call to the newly created GUI window.
+export async function withVisibleProject(projectPath,clientName,lifecycle,operation) {
+  const client = connect(cli,65000);
+  let owned, result;
+  try {
+    await initialize(client,clientName);
+    const list = () => command(client,'session.list',{});
+    const prior = await list();
+    lifecycle.disposable = false;
+    const opened = await command(client,'open',{path:projectPath,headless:false});
+    assert.ok(opened.sessionId && !prior.some(s=>s.sessionId === opened.sessionId));
+    assert.ok(samePath(opened.path,projectPath) && opened.headless === false,'open returned unexpected window');
+    owned = opened.sessionId;
+    const assertOwned = async () => {
+      const own = (await list()).find(s => s.sessionId === owned);
+      assert.ok(own?.headless === false && own.status === 'alive' && samePath(own.path,projectPath),
+        'fixture session no longer owns this temporary path');
+    };
+    try {
+      await assertOwned();
+      const invoke = (code,args) => invokeExternal(client,owned,45000,code,args);
+      const file = path.join(path.dirname(projectPath),'probe.js');
+      const native = async (code,args={}) => {
+        await writeFile(file,code);
+        return runCli(cli,'invoke','--session',owned,'--code-file',file,'--args',JSON.stringify(args),'--timeout','45000');
+      };
+      result = await operation(invoke,native,owned);
+    } finally {
+      await assertOwned();
+      const closed = await command(client,'session.close',{session:owned,destroy:true});
+      assert.equal(closed.sessionId,owned);
+      assert.equal(closed.status,'closed');
+      assert.ok(!(await list()).some(s=>s.sessionId===owned && s.status==='alive'));
+      lifecycle.disposable = true;
+    }
+    return {owned,result};
+  } finally { await client.close(); }
+}
+
 async function main(output) {
   try { await access(output); throw Error('Choose a new receipt path'); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -191,50 +230,23 @@ async function main(output) {
   const project = await createLockedGuardProject(temporary);
   const pcb = path.join(temporary,'pcb','Probe-'+project.pcbId+'.epcb2');
   const diskBefore = sha(await readFile(pcb));
-  const client = connect(cli,65000);
-  let owned, report, cleanupComplete = false;
+  const lifecycle = {disposable:true};
   try {
-    await initialize(client,'chatelectra-visible-navigation');
-    const list = () => command(client,'session.list',{});
-    const prior = await list();
-    const opened = await command(client,'open',{path:project.projectPath,headless:false});
-    assert.ok(opened.sessionId && !prior.some(s=>s.sessionId === opened.sessionId));
-    assert.ok(samePath(opened.path,project.projectPath) && opened.headless === false,'open returned unexpected window');
-    owned = opened.sessionId;
-    const assertOwned = async () => {
-      const own = (await list()).find(s => s.sessionId === owned);
-      assert.ok(own?.headless === false && own.status === 'alive' && samePath(own.path,project.projectPath),
-        'fixture session no longer owns this temporary path');
-    };
-    try {
-      await assertOwned();
-      const invoke = (code,args) => invokeExternal(client,owned,45000,code,args);
-      const file = path.join(temporary,'probe.js');
-      const native = async (code,args={}) => {
-        await writeFile(file,code);
-        return runCli(cli,'invoke','--session',owned,'--code-file',file,'--args',JSON.stringify(args),'--timeout','45000');
-      };
-      report = await exercise(project,invoke,native,pkg);
-    } finally {
-      await assertOwned();
-      const closed = await command(client,'session.close',{session:owned,destroy:true});
-      assert.equal(closed.sessionId,owned);
-      assert.equal(closed.status,'closed');
-      assert.ok(!(await list()).some(s=>s.sessionId===owned && s.status==='alive'));
-      cleanupComplete = true;
-    }
+    const {owned,result:report} = await withVisibleProject(project.projectPath,'chatelectra-visible-navigation',lifecycle,
+      (invoke,native) => exercise(project,invoke,native,pkg));
     assert.equal(sha(await readFile(pcb)),diskBefore,'fixture source PCB changed on disk');
     const receipt = {schema:'chatelectra.visible-navigation/1',status:'passed',at:new Date().toISOString(),
       scriptSha256:sha(await readFile(fileURLToPath(import.meta.url))),mode:'visible',fixture:'locked-guard',
-      sessionId:owned,projectPathMatched:true,closedOwnedWindow:cleanupComplete,pcbFileSha256:diskBefore,
+      sessionId:owned,projectPathMatched:true,closedOwnedWindow:lifecycle.disposable,pcbFileSha256:diskBefore,
       pcbFileUnchanged:true,...report};
     await writeFile(output,JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
     console.log(JSON.stringify({status:receipt.status,bridge:report.bridge,samples:report.samples.map(s=>s.image)}));
   } finally {
-    await client.close();
-    if (!owned || cleanupComplete) await rm(temporary,{recursive:true,force:true,maxRetries:4});
+    if (lifecycle.disposable) await rm(temporary,{recursive:true,force:true,maxRetries:4});
   }
 }
 
-if (process.argv.length > 3) throw Error('node evaluation/probe-visible-navigation.mjs [new-receipt.json]');
-await main(process.argv[2] || path.join(root,'docs/evidence/visible-navigation-070.json'));
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  if (process.argv.length > 3) throw Error('node evaluation/probe-visible-navigation.mjs [new-receipt.json]');
+  await main(process.argv[2] || path.join(root,'docs/evidence/visible-navigation-070.json'));
+}
