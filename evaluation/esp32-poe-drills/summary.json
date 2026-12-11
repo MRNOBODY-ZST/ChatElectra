@@ -1,0 +1,96 @@
+{
+  "schema": "chatelectra.holdout-drill-review/1",
+  "board": "esp32-poe",
+  "revision": "deb38a377d50eadb04ddc7118a17a5ae58b1ee53",
+  "sourceSha256": "d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6",
+  "nativeBoardId": "52caa9452ee66dee",
+  "hostVersion": "4.1.128",
+  "archiveSha256": "cb130a7efa03f351423dcc56bd6e358ec91dc515af5113663c9c079b9e971087",
+  "sourceCounts": {
+    "total": 309,
+    "vias": 234,
+    "padHoles": 75,
+    "slots": 6,
+    "PTH": 299,
+    "NPTH": 10
+  },
+  "sdkDrilledPadsPerView": 75,
+  "numberOfRawSdkPadViews": 150,
+  "sdkVias": 234,
+  "nativeManufacturingRawRecords": 543,
+  "viaDiametersByIdenticalPrimitiveId": [
+    {
+      "nativeMm": 0.399999,
+      "sdkMm": 0.40132,
+      "count": 115
+    },
+    {
+      "nativeMm": 0.499999,
+      "sdkMm": 0.49784,
+      "count": 1
+    },
+    {
+      "nativeMm": 0.600001,
+      "sdkMm": 0.59944,
+      "count": 118
+    }
+  ],
+  "viaSupplementRecords": 234,
+  "viaSupplementHitsInPrimary": 234,
+  "checks": {
+    "sourceToUpstreamDrl": {
+      "status": "matched",
+      "expectedCount": 309,
+      "observedCount": 309,
+      "matchedCount": 309,
+      "maxMatchedCoordinateDeltaMm": 0.00124400000001,
+      "maxMatchedDiameterDeltaMm": 0.00122000000000003,
+      "axisAndDiameterToleranceMm": 0.00127
+    },
+    "sourceToLcedaPrimaryDrl": {
+      "status": "matched",
+      "expectedCount": 309,
+      "observedCount": 309,
+      "matchedCount": 309,
+      "maxMatchedCoordinateDeltaMm": 5e-06,
+      "maxMatchedDiameterDeltaMm": 1e-06,
+      "axisAndDiameterToleranceMm": 1e-05
+    },
+    "sourceToSdk": {
+      "status": "discrepancies",
+      "expectedCount": 309,
+      "observedCount": 309,
+      "matchedCount": 193,
+      "maxMatchedCoordinateDeltaMm": 0.00122000000001,
+      "maxMatchedDiameterDeltaMm": 0.00056,
+      "axisAndDiameterToleranceMm": 0.00127
+    },
+    "sourceViasToNativeDocument": {
+      "status": "matched",
+      "expectedCount": 234,
+      "observedCount": 234,
+      "matchedCount": 234,
+      "maxMatchedCoordinateDeltaMm": 1.36000002e-06,
+      "maxMatchedDiameterDeltaMm": 1.3399999999e-06,
+      "axisAndDiameterToleranceMm": 1e-05
+    },
+    "nativeDocumentViasToSupplement": {
+      "status": "matched",
+      "expectedCount": 234,
+      "observedCount": 234,
+      "matchedCount": 234,
+      "maxMatchedCoordinateDeltaMm": 6.26e-06,
+      "maxMatchedDiameterDeltaMm": 1.3399999999e-06,
+      "axisAndDiameterToleranceMm": 1e-05
+    },
+    "nativeSdkPadsToLcedaPrimaryPads": {
+      "status": "matched",
+      "expectedCount": 75,
+      "observedCount": 75,
+      "matchedCount": 75,
+      "maxMatchedCoordinateDeltaMm": 0.00122000000001,
+      "maxMatchedDiameterDeltaMm": 1.02e-06,
+      "axisAndDiameterToleranceMm": 0.00127
+    }
+  }
+}
