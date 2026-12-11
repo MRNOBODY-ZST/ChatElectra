@@ -92,6 +92,18 @@ class ImportedNotes(unittest.TestCase):
             finally:
                 proc.stdin.close()
 
+    def test_scope_lookup_by_current_document_title_or_id(self):
+        self.add()
+        other = "project:next-revision"
+        local_library.import_file(self.file, other, "coral-notes", "珊瑚测量板 Ｒ７")
+        for term in ("珊瑚测量板 r7", "CORAL‑NOTES", "next-revision"):
+            self.assertEqual(set(kb.list_scopes(term)["scopes"]), {other})
+        self.assertEqual(set(kb.list_scopes("装配试验")["scopes"]), {self.scope})
+        self.assertEqual(kb.list_scopes("插座缺口朝北")["scopes"], {})
+        local_library.import_file(self.file, other, "coral-notes", "更名后的控制板")
+        self.assertEqual(kb.list_scopes("珊瑚测量板 r7")["scopes"], {})
+        self.assertEqual(set(kb.list_scopes("更名后的控制板")["scopes"]), {other})
+
     def test_import_preserves_an_unrelated_database(self):
         from contextlib import closing
 

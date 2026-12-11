@@ -31,6 +31,15 @@ python $integration remove $boardProject
 
 本地 `.chatelectra-harness.json` 记录接入器拥有的条目和 Skill 入口摘要，保留它以支持更新和卸载。卸载只移除接入器写入的内容及其创建的空目录。若安装进程中断，再运行 `install` 或 `remove` 可先从本机临时事务恢复。恢复会保留期间加入的其他服务和备注。如果冲突落在同一个受管理条目，先按错误中的文件名核对该条目，再重试。全局 Harness 配置、登录状态和 PCB 文件均由原工具管理。
 
+在当前板工程中加入自己的 Markdown 或带文本层的 PDF 时，给文档起一个包含工程师常用板名的标题。以下示例从上述 `$boardProject` 目录导入装配说明。
+
+```powershell
+$library = Join-Path (Split-Path (Split-Path $integration)) 'knowledge/local_library.py'
+python $library import './装配说明.md' --scope project:fixture-r7 --id notes --title '珊瑚测量板 R7 装配说明'
+```
+
+现在可以从使用同一 ChatElectra 本机资料库的板工程询问“珊瑚测量板 R7 的 J5 卡扣朝哪边？请给出文档版本和出处”。`kb_scopes({"match":"珊瑚测量板"})` 会从当前文档标题或文档 ID 找到真实的 `project:` 范围。向 `kb_search` 传入该范围和实际问题，按命中结果的 `citations` 核对摘要与行号。对于 PDF，另有物理页码供 `kb_pdf_page` 回读。目录筛选只使用工程范围及当前文档的标题、ID。[资料库位置和版本回读方法](../knowledge/README.md)
+
 已安装两个客户端时，可运行 `python companion/check_project_harness.py` 在临时工程复验原生发现。它从 Codex 读取三组 MCP 启动参数和工程 Skill 列表，从 Claude Code 读取工程命令、实际连接的知识库与工作台工具。知识库的独立查询回归使用 `python -m unittest discover -s companion -p test_project.py`。两项检查都可以在关闭 EDA 时运行。
 
 ## 在 ChatElectra 仓库运行验收案例

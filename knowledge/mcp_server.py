@@ -37,8 +37,8 @@ TOOLS = {
         "scope": string("引用中的 project:<名称>"), "document": string("文档 ID"),
         "sha256": string("原 PDF 文件 SHA-256"), "page": {"type":"integer","minimum":1},
         "offset": {"type":"integer","minimum":0}}, ["scope","document","sha256","page"])),
-    "kb_scopes": ("用板名、料号或主题筛选目录。matchingCards 提供内置卡 ID、标题和范围。"
-                  "若标题符合问题，直接把该 id 传给 kb_show 读取原始证据；需要搜索时使用返回的 scope。", object_schema({
+    "kb_scopes": ("用板名、料号或主题筛选目录。matchingCards 提供内置卡 ID、标题和范围，可用 kb_show 读原文。"
+                  "本机导入的文档按当前标题、文档 ID 和工程范围匹配。用 scopes 中的 project: 范围调用 kb_search。", object_schema({
         "match": {**string("目录筛选词，例如 TinyFPGA 或 KEY1"), "minLength":1, "maxLength":128},
         "offset": {"type":"integer", "minimum":0, "description":"按同一 match 使用上一页的 nextOffset"},
         "limit": {"type":"integer", "minimum":1, "maximum":20, "description":"内置卡片每页数量，默认 8"}})),

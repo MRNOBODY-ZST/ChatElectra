@@ -12,6 +12,7 @@ import sqlite3
 import shutil
 import subprocess
 import sys
+import unicodedata
 
 PROJECT = Path(__file__).resolve().parents[1]
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
@@ -44,17 +45,23 @@ def read_only():
     return db
 
 
-def scopes():
+def directory_text(text):
+    return unicodedata.normalize("NFKC", text).casefold().translate({0x2010: "-", 0x2011: "-"})
+
+
+def scopes(match=None):
     db = read_only()
     if db is None:
         return {}
     with closing(db):
-        return {
-            scope: "本机导入的工程资料，须核对适用版本及来源。"
-            for (scope,) in db.execute(
-                "SELECT DISTINCT scope FROM documents ORDER BY scope"
-            )
-        }
+        label = "本机导入的工程资料，须核对适用版本及来源。"
+        if match is None:
+            return {scope: label for (scope,) in db.execute("SELECT DISTINCT scope FROM documents ORDER BY scope")}
+        term = directory_text(match)
+        # Filter current document metadata only. Prior revisions and source text
+        # remain accessible through the existing revision-bound source lookup.
+        return {scope: label for scope, key, title in db.execute("SELECT scope,id,title FROM documents ORDER BY scope")
+                if any(term in directory_text(s) for s in (scope, key, title, label))}
 
 
 def sections(text):

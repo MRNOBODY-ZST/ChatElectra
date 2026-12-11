@@ -61,30 +61,29 @@ def read_catalog():
 
 
 def list_scopes(match=None, offset=0, limit=8):
-    scopes = {**SCOPES, **local_library.scopes()}
     if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("offset 需要非负整数，limit 需要 1 至 20 的整数。")
     if match is None:
         if offset or limit != 8:
             raise ValueError("卡片分页需要 match。")
-        return {"defaultScope": "lceda-pro", "scopes": scopes}
+        return {"defaultScope": "lceda-pro", "scopes": {**SCOPES, **local_library.scopes()}}
     if not isinstance(match, str) or not match.strip() or len(match) > 128:
         raise ValueError("match 需要 1 至 128 字符的板名、料号或主题。")
 
-    def normalized(text):
-        return unicodedata.normalize("NFKC", text).casefold().translate({0x2010: "-", 0x2011: "-"})
-
-    term = normalized(match.strip())
-    wanted = {key for key, title in scopes.items() if term in normalized(key) or term in normalized(title)}
+    normalize = local_library.directory_text
+    term = normalize(match.strip())
+    wanted = {key for key, title in SCOPES.items() if term in normalize(key) or term in normalize(title)}
     matches = []
     for card in json.loads((DATA_DIR / "cards.json").read_bytes()):
-        named = term in normalized(card["id"]) or term in normalized(card["title"])
-        if named or any(term in normalized(keyword) for keyword in card["keywords"]):
+        named = term in normalize(card["id"]) or term in normalize(card["title"])
+        if named or any(term in normalize(keyword) for keyword in card["keywords"]):
             wanted.add(card["scope"])
             matches.append((not named, card["scope"], card["id"], card))
     cards = [{key: card[key] for key in ("id", "title", "scope")} for *_, card in sorted(matches)]
     end = offset + limit
-    return {"defaultScope": "lceda-pro", "scopes": {key: title for key, title in scopes.items() if key in wanted},
+    scopes = {key: title for key, title in SCOPES.items() if key in wanted}
+    scopes.update(local_library.scopes(match.strip()))
+    return {"defaultScope": "lceda-pro", "scopes": scopes,
             "matchingCards": cards[offset:end], "totalMatchingCards": len(cards), "hasMore": end < len(cards),
             "nextOffset": end if end < len(cards) else None}
 

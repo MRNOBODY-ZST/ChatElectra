@@ -1,4 +1,5 @@
 import json
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -209,6 +210,39 @@ class ProjectIntegration(unittest.TestCase):
                 self.assertEqual(result["scope"], "lceda-pro")
                 self.assertEqual(result["hits"][0]["id"], "lceda.net-rules")
                 self.assertTrue(result["hits"][0]["citations"])
+
+    def test_installed_service_discovers_an_external_board_document_by_its_title(self):
+        self.change()
+        codex = tomllib.loads((self.directory / project.CODEX).read_text(encoding="utf8"))["mcp_servers"]
+        claude = json.loads((self.directory / project.CLAUDE).read_bytes())["mcpServers"]
+        env = {**os.environ, "LOCALAPPDATA": self.tmp.name, "XDG_CACHE_HOME": self.tmp.name,
+               "CHATELECTRA_KB_LIBRARY": str(Path(self.tmp.name) / "local-notes.db")}
+        text = "# J5 连接器装配\n本版 J5 卡扣朝左。\n"
+        doc = self.directory / "装配说明.md"
+        doc.write_text(text, encoding="utf8")
+        scope = "project:fixture-r7"
+        imported = subprocess.check_output(
+            [sys.executable, str(project.ROOT / "knowledge/local_library.py"), "import", doc.name,
+             "--scope",scope,"--id","notes","--title","珊瑚测量板 装配"],
+            cwd=self.directory, env=env, timeout=15)
+        self.assertEqual(json.loads(imported)["sha256"], hashlib.sha256(text.encode()).hexdigest())
+
+        def call(service, name, args):
+            packet = {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args}}
+            out = subprocess.run([service["command"], *service["args"]], cwd=self.directory,
+                                 env={**env, **service.get("env", {})}, input=(json.dumps(packet)+"\n").encode(),
+                                 capture_output=True, check=True, timeout=15)
+            return json.loads(json.loads(out.stdout)["result"]["content"][0]["text"])
+
+        for client in (codex, claude):
+            service = client["chatelectra_knowledge"]
+            directory = call(service, "kb_scopes", {"match":"珊瑚测量板"})
+            self.assertEqual(list(directory["scopes"]), [scope])
+            result = call(service, "kb_search", {"scope":next(iter(directory["scopes"])), "query":"J5 卡扣"})
+            card = call(service, "kb_show", {"id":result["hits"][0]["id"]})
+            citation, = card["citations"]
+            self.assertEqual((citation["source"], citation["sha256"], citation["locator"], citation["excerpt"]),
+                             ("notes", json.loads(imported)["sha256"], "L1-L2", text.rstrip("\n")))
 
     @unittest.skipUnless(shutil.which("node"), "Node unavailable")
     def test_nested_planner_uses_the_configured_official_cli(self):

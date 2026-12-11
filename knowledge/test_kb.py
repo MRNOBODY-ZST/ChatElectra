@@ -33,8 +33,8 @@ class Retrieval(unittest.TestCase):
         self.assertEqual(scoped[0]["id"], "locked-guard.clearance")
 
     def test_catalogue_finds_boards_inside_a_collective_scope(self):
-        with patch.object(kb.local_library, "scopes", return_value={"project:bench": "本机工程资料"}):
-            self.assertEqual(kb.list_scopes(), {"defaultScope": "lceda-pro", "scopes": {**kb.SCOPES, "project:bench":"本机工程资料"}})
+        with patch.object(kb.local_library, "scopes", return_value={}):
+            self.assertEqual(kb.list_scopes(), {"defaultScope": "lceda-pro", "scopes": kb.SCOPES})
             directory = kb.list_scopes("ＴｉｎｙＦＰＧＡ‑ＢＸ")
             self.assertEqual(set(directory["scopes"]), {"holdout-v2"})
             for entry in directory["matchingCards"]:
@@ -43,8 +43,6 @@ class Retrieval(unittest.TestCase):
                 self.assertEqual(entry, {key:full[key] for key in entry})
             self.assertIn("holdout.tinyfpga-led-gap", [c["id"] for c in directory["matchingCards"]])
             self.assertIn("key-gle",kb.list_scopes("KEY1")["scopes"])
-            self.assertIn("project:bench",kb.list_scopes("bench")["scopes"])
-            self.assertEqual(kb.list_scopes("project:bench")["matchingCards"], [])
             missing = kb.list_scopes("unsupported-part-123")
             self.assertEqual((missing["scopes"],missing["matchingCards"],missing["hasMore"],missing["nextOffset"]), ({},[],False,None))
             for term in ("", "  ", 5, "a"*129):
