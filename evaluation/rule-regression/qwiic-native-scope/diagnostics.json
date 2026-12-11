@@ -1,0 +1,14 @@
+[
+  {
+    "board": "qwiic-twist",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "diagnostic",
+    "wallSeconds": 25.2,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R1-deterministic-1.json",
+    "evidenceSha256": "02b6ee3f9ef9cab8feed1fd710eb084ebdf415387a44c48491f5d7a7d0e61df7",
+    "candidates": 0,
+    "replans": 0
+  }
+]

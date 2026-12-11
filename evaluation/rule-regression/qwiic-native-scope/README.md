@@ -16,6 +16,8 @@ python evaluation/review_native_route_delta.py evaluation/rule-regression/qwiic-
 python evaluation/run_native.py --board qwiic-twist --mode R0-native --trials 1 --out ./qwiic-new-trial
 ```
 
+同一遮盖输入的定向规划器另做了一次只读预览。它读完 22 个网并核查 21 个异网，确认顶层端点为 `ie178`、`ie181`，目标线宽和标称间距均约 6 mil。窗口内 GND 铺铜母区 `ie53` 的状态为 `no-linked-region`，缺当前填充轮廓及适用的间距证据。预览用时 25.200 秒，返回 `unsupported / unmodeled-region-geometry`，候选数为零。[只读预览和窗口对象](qwiic-twist-R1-deterministic-1.json) · [诊断索引](diagnostics.json)
+
 两次历史正式试次只保存了 84 个 LINE 类型标记，缺少各对象的原值或新增值。上述逐项归属仅适用于这次重新采样，两个冻结轮次的成绩各为 0/54。[此前两份回执的证据边界](../../holdout-v2/qwiic-twist-r0/protection.md)
 
 源设计为 SparkFun Qwiic Twist，固定修订 `f9bbde3fad9b549a7cbdb31b192a003f8ffae182`，按 CC BY-SA 4.0 使用。此处几何摘录衍生自遮盖一段目标线、导入嘉立创专业版并在副本运行原生布线后的设计。[原始硬件](https://github.com/sparkfun/Qwiic_Twist/tree/f9bbde3fad9b549a7cbdb31b192a003f8ffae182/Hardware) · [来源与许可记录](../../holdout-v1.json)

@@ -1,0 +1,2583 @@
+{
+  "mode": "R1-deterministic",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.1",
+    "host": "4.1.128",
+    "packageSha256": "03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.15239999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.1524
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.17779999999999999,
+        "maxMm": 0.508,
+        "minWidthMm": 0.15239999999999998,
+        "outerLayersOnly": true,
+        "targetUsesDefaultClass": true,
+        "minDrillMm": 0.3,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.1524,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.1524
+            ]
+          },
+          "3.3V": {
+            "classWidthMm": 0.1524,
+            "classDrillMm": 0,
+            "nominalCandidateMm": null,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "7mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "6mil",
+          "msDrill": "0.3mm"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 43,
+  "diagnostic": {
+    "kind": "read-only-planner-region-observation",
+    "net": "ENCODER_A",
+    "layer": 1,
+    "unit": "mil",
+    "bounds": {
+      "left": 710,
+      "right": 890,
+      "bottom": 715.0000000000001,
+      "top": 815.0000000000001
+    },
+    "plan": {
+      "status": "unsupported",
+      "reason": "unmodeled-region-geometry",
+      "objectIds": [
+        "ie53"
+      ],
+      "objectCount": 1,
+      "objects": [
+        {
+          "id": "ie53",
+          "type": "Pour",
+          "layer": 1,
+          "net": "GND",
+          "bbox": {
+            "left": -0.1,
+            "right": 1200.1000000000001,
+            "top": 1000.1,
+            "bottom": -0.1
+          },
+          "frameBboxRelation": "contains-query-bbox",
+          "cause": "no-linked-region",
+          "pour": {
+            "kind": "pour",
+            "frameWidthMil": 0.2,
+            "method": "solid",
+            "priority": 2,
+            "preserveSilos": false,
+            "link": {
+              "state": "no-linked-region"
+            }
+          },
+          "requiredEvidence": "current-linked-fill-contours-and-applicable-track-to-pour-spacing"
+        }
+      ],
+      "queryBbox": {
+        "left": 751,
+        "right": 849,
+        "bottom": 756.0000000000001,
+        "top": 774.0000000000001
+      },
+      "connectionMode": "trace-end-gap",
+      "boardId": "52caa9452ee66dee",
+      "net": "ENCODER_A",
+      "layer": 1,
+      "unit": "mil",
+      "widthMil": 6.000000000000001,
+      "clearanceMil": 6,
+      "ruleSources": {
+        "width": {
+          "field": "Track",
+          "reference": "default",
+          "ruleKey": "trackWidth",
+          "sourceUnit": "mm",
+          "configPath": [
+            "config",
+            "Physics",
+            "Track",
+            "trackWidth"
+          ]
+        },
+        "widthRangeMil": [
+          6,
+          100
+        ],
+        "spacing": {
+          "field": "Safe Spacing",
+          "reference": "default",
+          "ruleKey": "safeClearance",
+          "sourceUnit": "mm",
+          "configPath": [
+            "config",
+            "Spacing",
+            "Safe Spacing",
+            "safeClearance"
+          ]
+        },
+        "table": "1",
+        "foreignSpacing": [],
+        "netScan": {
+          "nets": 22,
+          "pages": 2,
+          "checkedForeignNets": 21
+        }
+      },
+      "endpoints": [
+        {
+          "id": "ie178",
+          "x": 760,
+          "y": 765.0000000000001
+        },
+        {
+          "id": "ie181",
+          "x": 840,
+          "y": 765.0000000000001
+        }
+      ]
+    },
+    "calls": [
+      {
+        "method": "bridgeInfo",
+        "args": {},
+        "response": {
+          "name": "ChatElectra",
+          "version": "0.6.1",
+          "protocolVersion": 1,
+          "namespace": "chatElectra",
+          "hostVersion": "4.1.128",
+          "unit": "mil",
+          "tools": [
+            "bridgeInfo",
+            "inspectBoard",
+            "pinReviewSource",
+            "compareReviewBoard",
+            "inspectSelection",
+            "inspectNet",
+            "inspectRegion",
+            "inspectNetRules",
+            "diagnoseConnection",
+            "locateObject",
+            "captureBoard",
+            "runDrc",
+            "previewPlacement",
+            "applyPlacementCopy",
+            "previewEcoRoute",
+            "applyEcoRouteCopy",
+            "routeCopy",
+            "routeStatus",
+            "saveRouteCopy",
+            "routePathCopy",
+            "routePathsCopy",
+            "previewRouteCopyRefill",
+            "applyRouteCopyRefill",
+            "cancelRoute"
+          ],
+          "capabilities": {
+            "regionPourState": true,
+            "schematicBoardCopy": true,
+            "pairedCopyBottomRefill": true
+          }
+        }
+      },
+      {
+        "method": "inspectNetRules",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "ENCODER_A"
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "net": "ENCODER_A",
+          "unit": "mil",
+          "configurationName": "",
+          "assignments": [
+            {
+              "scope": "net",
+              "name": "ENCODER_A",
+              "references": {
+                "Track": "default",
+                "Via Size": "default",
+                "Safe Spacing": "default"
+              }
+            }
+          ],
+          "track": {
+            "state": "resolved",
+            "source": {
+              "field": "Track",
+              "reference": "default",
+              "ruleKey": "trackWidth",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Track",
+                "trackWidth"
+              ]
+            },
+            "nativeStatus": 1,
+            "rows": [
+              {
+                "key": "1",
+                "layerId": 1,
+                "minMil": 6,
+                "defaultMil": 6,
+                "maxMil": 100
+              }
+            ]
+          },
+          "via": {
+            "state": "resolved",
+            "source": {
+              "field": "Via Size",
+              "reference": "default",
+              "ruleKey": "viaSize",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Physics",
+                "Via Size",
+                "viaSize"
+              ]
+            },
+            "outerDiameterMil": 38,
+            "holeDiameterMil": 24,
+            "outerMinMil": 25.811,
+            "outerMaxMil": 78.7402,
+            "holeMinMil": 11.811,
+            "holeMaxMil": 393.7
+          },
+          "spacing": {
+            "state": "resolved",
+            "source": {
+              "field": "Safe Spacing",
+              "reference": "default",
+              "ruleKey": "safeClearance",
+              "sourceUnit": "mm",
+              "configPath": [
+                "config",
+                "Spacing",
+                "Safe Spacing",
+                "safeClearance"
+              ]
+            },
+            "tables": [
+              {
+                "tableKey": "1",
+                "nativeStatus": 1,
+                "trackClearances": [
+                  {
+                    "other": "Track",
+                    "clearanceMil": 6,
+                    "cells": [
+                      {
+                        "row": 0,
+                        "column": 0,
+                        "clearanceMil": 6
+                      }
+                    ]
+                  },
+                  {
+                    "other": "SMD Pad",
+                    "clearanceMil": 6,
+                    "cells": [
+                      {
+                        "row": 1,
+                        "column": 0,
+                        "clearanceMil": 6
+                      }
+                    ]
+                  },
+                  {
+                    "other": "TH Pad",
+                    "clearanceMil": 6,
+                    "cells": [
+                      {
+                        "row": 2,
+                        "column": 0,
+                        "clearanceMil": 6
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Via",
+                    "clearanceMil": 6,
+                    "cells": [
+                      {
+                        "row": 5,
+                        "column": 0,
+                        "clearanceMil": 6
+                      }
+                    ]
+                  },
+                  {
+                    "other": "Board Outline",
+                    "clearanceMil": 6,
+                    "cells": [
+                      {
+                        "row": 11,
+                        "column": 0,
+                        "clearanceMil": 6
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "differentialPairs": {
+            "state": "resolved",
+            "items": []
+          },
+          "applicability": {
+            "scope": "nominal-configuration",
+            "netPairOverrides": "not-evaluated",
+            "regionalOverrides": "not-evaluated",
+            "spacingTableLayerMapping": "not-evaluated"
+          }
+        }
+      },
+      {
+        "method": "inspectRegion",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "bbox": {
+            "left": 759.9999,
+            "right": 840.0001,
+            "bottom": 764.9999000000001,
+            "top": 765.0001000000001
+          },
+          "limit": 50
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "bbox": {
+            "left": 759.9999,
+            "right": 840.0001,
+            "bottom": 764.9999000000001,
+            "top": 765.0001000000001
+          },
+          "items": [
+            {
+              "id": "ie178",
+              "type": "Line",
+              "net": "ENCODER_A",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 747,
+                "right": 763,
+                "top": 768.0000000000001,
+                "bottom": 752
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 760,
+                  "y": 765.0000000000001
+                },
+                "end": {
+                  "x": 750,
+                  "y": 755
+                },
+                "widthMil": 6.000000000000001
+              }
+            },
+            {
+              "id": "ie181",
+              "type": "Line",
+              "net": "ENCODER_A",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 837,
+                "right": 858,
+                "top": 768.0000000000001,
+                "bottom": 747
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 855,
+                  "y": 750
+                },
+                "end": {
+                  "x": 840,
+                  "y": 765.0000000000001
+                },
+                "widthMil": 6.000000000000001
+              }
+            },
+            {
+              "id": "ie375",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 719.309090909091,
+                "right": 780.6909090909091,
+                "top": 781.8363636363637,
+                "bottom": 755
+              },
+              "componentId": "ie370",
+              "designator": "C2",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie465",
+              "type": "Component",
+              "net": "",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 286.90786999999995,
+                "right": 932.77717,
+                "top": 779.6275600000001,
+                "bottom": 220.37243999999993
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie52",
+              "type": "Pour",
+              "net": "GND",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": -0.1,
+                "right": 1200.1000000000001,
+                "top": 1000.1,
+                "bottom": -0.1
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie53",
+              "type": "Pour",
+              "net": "GND",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": -0.1,
+                "right": 1200.1000000000001,
+                "top": 1000.1,
+                "bottom": -0.1
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            }
+          ],
+          "hasMore": false,
+          "total": 6
+        }
+      },
+      {
+        "method": "diagnoseConnection",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "net": "ENCODER_A",
+          "layer": 1,
+          "widthMil": 6.000000000000001,
+          "clearanceMil": 6,
+          "limit": 50
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "net": "ENCODER_A",
+          "ratlineCalculation": "active",
+          "ratline": {
+            "primitiveId": "ratie178ie181",
+            "net": "ENCODER_A",
+            "startId": "ie178",
+            "endId": "ie181",
+            "start": {
+              "x": 760,
+              "y": 765.0000000000001
+            },
+            "end": {
+              "x": 840,
+              "y": 765.0000000000001
+            },
+            "length": 80,
+            "locked": false
+          },
+          "ratlineTotal": 1,
+          "status": "analyzed",
+          "probe": {
+            "kind": "single-layer-straight-segment",
+            "bbox": {
+              "left": 735,
+              "right": 865,
+              "bottom": 740.0000000000001,
+              "top": 790.0000000000001
+            },
+            "marginMil": 25,
+            "verified": false,
+            "verdict": "no-conflict-in-checked-primitives",
+            "layer": 1,
+            "widthMil": 6.000000000000001,
+            "clearanceMil": 6,
+            "ruleSource": "caller",
+            "checked": 1,
+            "conflicts": [],
+            "unmodeled": [
+              {
+                "id": "ie370ie8",
+                "type": "ComponentPad"
+              },
+              {
+                "id": "ie370ie9",
+                "type": "ComponentPad"
+              },
+              {
+                "id": "ie53",
+                "type": "Pour"
+              }
+            ],
+            "hasMore": false,
+            "pageCount": 21,
+            "total": 21
+          }
+        }
+      },
+      {
+        "method": "inspectRegion",
+        "args": {
+          "boardId": "52caa9452ee66dee",
+          "bbox": {
+            "left": 751,
+            "right": 849,
+            "bottom": 756.0000000000001,
+            "top": 774.0000000000001
+          },
+          "limit": 50,
+          "includePourState": true
+        },
+        "response": {
+          "boardId": "52caa9452ee66dee",
+          "unit": "mil",
+          "bbox": {
+            "left": 751,
+            "right": 849,
+            "bottom": 756.0000000000001,
+            "top": 774.0000000000001
+          },
+          "items": [
+            {
+              "id": "ie178",
+              "type": "Line",
+              "net": "ENCODER_A",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 747,
+                "right": 763,
+                "top": 768.0000000000001,
+                "bottom": 752
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 760,
+                  "y": 765.0000000000001
+                },
+                "end": {
+                  "x": 750,
+                  "y": 755
+                },
+                "widthMil": 6.000000000000001
+              }
+            },
+            {
+              "id": "ie181",
+              "type": "Line",
+              "net": "ENCODER_A",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 837,
+                "right": 858,
+                "top": 768.0000000000001,
+                "bottom": 747
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 855,
+                  "y": 750
+                },
+                "end": {
+                  "x": 840,
+                  "y": 765.0000000000001
+                },
+                "widthMil": 6.000000000000001
+              }
+            },
+            {
+              "id": "ie182",
+              "type": "Line",
+              "net": "ENCODER_A",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": 747,
+                "right": 753,
+                "top": 758,
+                "bottom": 697.0000000000002
+              },
+              "detail": {
+                "kind": "line",
+                "start": {
+                  "x": 750,
+                  "y": 755
+                },
+                "end": {
+                  "x": 750,
+                  "y": 700.0000000000001
+                },
+                "widthMil": 6.000000000000001
+              }
+            },
+            {
+              "id": "ie375",
+              "type": "Attribute",
+              "net": "",
+              "layer": 3,
+              "locked": false,
+              "bbox": {
+                "left": 719.309090909091,
+                "right": 780.6909090909091,
+                "top": 781.8363636363637,
+                "bottom": 755
+              },
+              "componentId": "ie370",
+              "designator": "C2",
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie465",
+              "type": "Component",
+              "net": "",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 286.90786999999995,
+                "right": 932.77717,
+                "top": 779.6275600000001,
+                "bottom": 220.37243999999993
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie52",
+              "type": "Pour",
+              "net": "GND",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": -0.1,
+                "right": 1200.1000000000001,
+                "top": 1000.1,
+                "bottom": -0.1
+              },
+              "detail": {
+                "kind": "pour",
+                "frameWidthMil": 0.2,
+                "method": "solid",
+                "priority": 2,
+                "preserveSilos": false,
+                "link": {
+                  "state": "no-linked-region"
+                }
+              }
+            },
+            {
+              "id": "ie53",
+              "type": "Pour",
+              "net": "GND",
+              "layer": 1,
+              "locked": false,
+              "bbox": {
+                "left": -0.1,
+                "right": 1200.1000000000001,
+                "top": 1000.1,
+                "bottom": -0.1
+              },
+              "detail": {
+                "kind": "pour",
+                "frameWidthMil": 0.2,
+                "method": "solid",
+                "priority": 2,
+                "preserveSilos": false,
+                "link": {
+                  "state": "no-linked-region"
+                }
+              }
+            },
+            {
+              "id": "ie541",
+              "type": "Component",
+              "net": "",
+              "layer": 2,
+              "locked": false,
+              "bbox": {
+                "left": 388.83701,
+                "right": 817.77717,
+                "top": 974.4307100000001,
+                "bottom": 773.83701
+              },
+              "detail": {
+                "kind": "summary"
+              }
+            },
+            {
+              "id": "ie541ie4",
+              "type": "Fill",
+              "net": "",
+              "layer": 4,
+              "locked": false,
+              "bbox": {
+                "left": 703.4039399999999,
+                "right": 759.9031500000001,
+                "top": 864.19449,
+                "bottom": 773.8370099999999
+              },
+              "componentId": "ie541",
+              "designator": "LOGO2",
+              "detail": {
+                "kind": "summary"
+              }
+            }
+          ],
+          "hasMore": false,
+          "total": 9
+        }
+      }
+    ],
+    "nativeRecords": [
+      {
+        "header": {
+          "id": "ie53",
+          "type": "POUR"
+        },
+        "data": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "width": 0.2,
+          "name": "POUR_1",
+          "order": 2,
+          "path": [
+            [
+              0,
+              0,
+              "L",
+              0,
+              1000,
+              1200,
+              1000,
+              1200,
+              0,
+              0,
+              0
+            ]
+          ],
+          "pourType": {
+            "pourType": "SOLID",
+            "fineness": 10
+          },
+          "keepIsland": false,
+          "locked": false,
+          "zIndex": 53
+        }
+      }
+    ],
+    "primitives": {
+      "observed": [
+        {
+          "id": "ie53",
+          "type": "Pour",
+          "layer": 1,
+          "net": "GND",
+          "widthMil": 0.2,
+          "path": [
+            0,
+            0,
+            "L",
+            0,
+            1000,
+            1200,
+            1000,
+            1200,
+            0,
+            0,
+            0
+          ],
+          "priority": 2,
+          "fillMethod": "solid",
+          "preserveSilos": false,
+          "linkedRegion": null
+        }
+      ],
+      "layers": [
+        {
+          "id": 1,
+          "name": "Top Layer",
+          "type": "SIGNAL",
+          "layerStatus": 1
+        },
+        {
+          "id": 2,
+          "name": "Bottom Layer",
+          "type": "SIGNAL",
+          "layerStatus": 1
+        },
+        {
+          "id": 3,
+          "name": "Top Silkscreen Layer",
+          "type": "SILKSCREEN",
+          "layerStatus": 1
+        },
+        {
+          "id": 4,
+          "name": "Bottom Silkscreen Layer",
+          "type": "SILKSCREEN",
+          "layerStatus": 1
+        },
+        {
+          "id": 5,
+          "name": "Top Solder Mask Layer",
+          "type": "SOLDER_MASK",
+          "layerStatus": 2
+        },
+        {
+          "id": 6,
+          "name": "Bottom Solder Mask Layer",
+          "type": "SOLDER_MASK",
+          "layerStatus": 2
+        },
+        {
+          "id": 7,
+          "name": "Top Paste Mask Layer",
+          "type": "PASTE_MASK",
+          "layerStatus": 2
+        },
+        {
+          "id": 8,
+          "name": "Bottom Paste Mask Layer",
+          "type": "PASTE_MASK",
+          "layerStatus": 2
+        },
+        {
+          "id": 9,
+          "name": "Top Assembly Layer",
+          "type": "ASSEMBLY",
+          "layerStatus": 2
+        },
+        {
+          "id": 10,
+          "name": "Bottom Assembly Layer",
+          "type": "ASSEMBLY",
+          "layerStatus": 2
+        },
+        {
+          "id": 11,
+          "name": "Board Outline Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 12,
+          "name": "Multi-Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 13,
+          "name": "Document Layer",
+          "type": "OTHER",
+          "layerStatus": 2
+        },
+        {
+          "id": 14,
+          "name": "Mechanical Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 15,
+          "name": "Route2",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 16,
+          "name": "Route15",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 17,
+          "name": "Route3",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 18,
+          "name": "Route4",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 19,
+          "name": "Route5",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 20,
+          "name": "Route6",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 21,
+          "name": "Route7",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 22,
+          "name": "Route8",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 23,
+          "name": "Route9",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 24,
+          "name": "Route10",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 25,
+          "name": "Route11",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 26,
+          "name": "Route12",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 27,
+          "name": "Route13",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 28,
+          "name": "Route14",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 29,
+          "name": "Inner15",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 30,
+          "name": "Inner16",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 31,
+          "name": "Inner17",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 32,
+          "name": "Inner18",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 33,
+          "name": "Inner19",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 34,
+          "name": "Inner20",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 35,
+          "name": "Inner21",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 36,
+          "name": "Inner22",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 37,
+          "name": "Inner23",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 38,
+          "name": "Inner24",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 39,
+          "name": "Inner25",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 40,
+          "name": "Inner26",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 41,
+          "name": "Inner27",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 42,
+          "name": "Inner28",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 43,
+          "name": "Inner29",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 44,
+          "name": "Inner30",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 45,
+          "name": "Inner31",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 46,
+          "name": "Inner32",
+          "type": "SIGNAL",
+          "layerStatus": 0
+        },
+        {
+          "id": 47,
+          "name": "Hole Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 48,
+          "name": "Component Shape Layer",
+          "type": "OTHER",
+          "layerStatus": 2
+        },
+        {
+          "id": 49,
+          "name": "Component Marking Layer",
+          "type": "OTHER",
+          "layerStatus": 2
+        },
+        {
+          "id": 50,
+          "name": "Pin Soldering Layer",
+          "type": "OTHER",
+          "layerStatus": 2
+        },
+        {
+          "id": 51,
+          "name": "Pin Floating Layer",
+          "type": "OTHER",
+          "layerStatus": 2
+        },
+        {
+          "id": 52,
+          "name": "Component Model Layer",
+          "type": "OTHER",
+          "layerStatus": 0
+        },
+        {
+          "id": 53,
+          "name": "3D Shell Outline Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 54,
+          "name": "3D Top Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 55,
+          "name": "3D Bottom Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 56,
+          "name": "Drill Drawing Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 57,
+          "name": "Ratline Layer",
+          "type": "OTHER",
+          "layerStatus": 1
+        },
+        {
+          "id": 58,
+          "name": "Top Stiffener Layer",
+          "type": "OTHER",
+          "layerStatus": 0
+        },
+        {
+          "id": 59,
+          "name": "Bottom Stiffener Layer",
+          "type": "OTHER",
+          "layerStatus": 0
+        },
+        {
+          "id": 71,
+          "name": "Pads",
+          "type": "CUSTOM",
+          "layerStatus": 1
+        },
+        {
+          "id": 72,
+          "name": "Vias",
+          "type": "CUSTOM",
+          "layerStatus": 1
+        },
+        {
+          "id": 73,
+          "name": "Unrouted",
+          "type": "CUSTOM",
+          "layerStatus": 1
+        },
+        {
+          "id": 74,
+          "name": "tOrigins",
+          "type": "CUSTOM",
+          "layerStatus": 1
+        },
+        {
+          "id": 75,
+          "name": "bOrigins",
+          "type": "CUSTOM",
+          "layerStatus": 1
+        },
+        {
+          "id": 76,
+          "name": "tGlue",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 77,
+          "name": "bGlue",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 78,
+          "name": "tTest",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 79,
+          "name": "bTest",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 80,
+          "name": "tKeepout",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 81,
+          "name": "bKeepout",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 82,
+          "name": "tRestrict",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 83,
+          "name": "bRestrict",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 84,
+          "name": "vRestrict",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 85,
+          "name": "Drills",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 86,
+          "name": "Holes",
+          "type": "CUSTOM",
+          "layerStatus": 1
+        },
+        {
+          "id": 87,
+          "name": "Measures",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 88,
+          "name": "Reference",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 89,
+          "name": "dxf",
+          "type": "CUSTOM",
+          "layerStatus": 2
+        },
+        {
+          "id": 90,
+          "name": "Nets",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 91,
+          "name": "Busses",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 92,
+          "name": "Pins",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 93,
+          "name": "Symbols",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 94,
+          "name": "Names",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 95,
+          "name": "Values",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 96,
+          "name": "tGND_GNDA",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 97,
+          "name": "bGND_GNDA",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 98,
+          "name": "wert",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 99,
+          "name": "tCAD",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 100,
+          "name": "tCarbon",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 101,
+          "name": "bCarbon",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 102,
+          "name": "SimResults",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 103,
+          "name": "SimProbes",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 104,
+          "name": "Modules",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 105,
+          "name": "Info",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 106,
+          "name": "Guide",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 107,
+          "name": "SpiceOrder",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 108,
+          "name": "Muster",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 109,
+          "name": "Patch_Top",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 110,
+          "name": "Vscore",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 111,
+          "name": "tMap",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 112,
+          "name": "Name",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 113,
+          "name": "tPlate",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 114,
+          "name": "bPlate",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 115,
+          "name": "Crop",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 116,
+          "name": "tplace-old",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 117,
+          "name": "ref-old",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 118,
+          "name": "fp0",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 119,
+          "name": "LPC17xx",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 120,
+          "name": "tSilk",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 121,
+          "name": "IDFDebug",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 122,
+          "name": "Badge_Outline",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 123,
+          "name": "ReferenceISLANDS",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 124,
+          "name": "Patch_BOT",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 125,
+          "name": "Rect_Pads",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 126,
+          "name": "_tsilk",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 127,
+          "name": "_bsilk",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 128,
+          "name": "tTestmark",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 129,
+          "name": "bTestmark",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 130,
+          "name": "_tNames",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 131,
+          "name": "_bNames",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 132,
+          "name": "_tValues",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 133,
+          "name": "_bValues",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 134,
+          "name": "Mask",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 135,
+          "name": "tAdjust",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 136,
+          "name": "bAdjust",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 137,
+          "name": "Drill_legend",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 138,
+          "name": "Notes",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 139,
+          "name": "HeatSink",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 140,
+          "name": "_bDocu",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 141,
+          "name": "FabDoc1",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 142,
+          "name": "FabDoc2",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 143,
+          "name": "FabDoc3",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 144,
+          "name": "Contour",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 145,
+          "name": "200bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 146,
+          "name": "201bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 147,
+          "name": "202bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 148,
+          "name": "203bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 149,
+          "name": "204bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 150,
+          "name": "205bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 151,
+          "name": "206bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 152,
+          "name": "207bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 153,
+          "name": "208bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 154,
+          "name": "209bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 155,
+          "name": "210bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 156,
+          "name": "211bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 157,
+          "name": "212bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 158,
+          "name": "213bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 159,
+          "name": "214bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 160,
+          "name": "215bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 161,
+          "name": "216bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 162,
+          "name": "217bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 163,
+          "name": "218bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 164,
+          "name": "219bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 165,
+          "name": "220bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 166,
+          "name": "221bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 167,
+          "name": "222bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 168,
+          "name": "223bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 169,
+          "name": "224bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 170,
+          "name": "225bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 171,
+          "name": "226bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 172,
+          "name": "227bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 173,
+          "name": "228bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 174,
+          "name": "229bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 175,
+          "name": "230bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 176,
+          "name": "231bmp",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 177,
+          "name": "Eagle3D_PG2",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 178,
+          "name": "Eagle3D_PG3",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 179,
+          "name": "Housing",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 180,
+          "name": "Edge",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 181,
+          "name": "Descript",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 182,
+          "name": "SMDround",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 183,
+          "name": "cooling",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 184,
+          "name": "routoute",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 185,
+          "name": "Custom115",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 186,
+          "name": "Custom116",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 187,
+          "name": "Custom117",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 188,
+          "name": "Custom118",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 189,
+          "name": "Custom119",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 190,
+          "name": "Custom120",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 191,
+          "name": "Custom121",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 192,
+          "name": "Custom122",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 193,
+          "name": "Custom123",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 194,
+          "name": "Custom124",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 195,
+          "name": "Custom125",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 196,
+          "name": "Custom126",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 197,
+          "name": "Custom127",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 198,
+          "name": "Custom128",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 199,
+          "name": "Custom129",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 200,
+          "name": "Custom130",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 201,
+          "name": "Custom131",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 202,
+          "name": "Custom132",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 203,
+          "name": "Custom133",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 204,
+          "name": "Custom134",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 205,
+          "name": "Custom135",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 206,
+          "name": "Custom136",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 207,
+          "name": "Custom137",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 208,
+          "name": "Custom138",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 209,
+          "name": "Custom139",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 210,
+          "name": "Custom140",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 211,
+          "name": "Custom141",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 212,
+          "name": "Custom142",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 213,
+          "name": "Custom143",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 214,
+          "name": "Custom144",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 215,
+          "name": "Custom145",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 216,
+          "name": "Custom146",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 217,
+          "name": "Custom147",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 218,
+          "name": "Custom148",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 219,
+          "name": "Custom149",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 220,
+          "name": "Custom150",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 221,
+          "name": "Custom151",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 222,
+          "name": "Custom152",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 223,
+          "name": "Custom153",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 224,
+          "name": "Custom154",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 225,
+          "name": "Custom155",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 226,
+          "name": "Custom156",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 227,
+          "name": "Custom157",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 228,
+          "name": "Custom158",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 229,
+          "name": "Custom159",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 230,
+          "name": "Custom160",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 231,
+          "name": "Custom161",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 232,
+          "name": "Custom162",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 233,
+          "name": "Custom163",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 234,
+          "name": "Custom164",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 235,
+          "name": "Custom165",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 236,
+          "name": "Custom166",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 237,
+          "name": "Custom167",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 238,
+          "name": "Custom168",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 239,
+          "name": "Custom169",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 240,
+          "name": "Custom170",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 241,
+          "name": "Custom171",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 242,
+          "name": "Custom172",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 243,
+          "name": "Custom173",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 244,
+          "name": "Custom174",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 245,
+          "name": "Custom175",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 246,
+          "name": "Custom176",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 247,
+          "name": "Custom177",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 248,
+          "name": "Custom178",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 249,
+          "name": "Custom179",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 250,
+          "name": "Custom180",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 251,
+          "name": "Custom181",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 252,
+          "name": "Custom182",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 253,
+          "name": "Custom183",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 254,
+          "name": "Custom184",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 255,
+          "name": "Custom185",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 256,
+          "name": "Custom186",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 257,
+          "name": "Custom187",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 258,
+          "name": "Custom188",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 259,
+          "name": "Custom189",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 260,
+          "name": "Custom190",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 261,
+          "name": "Custom191",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 262,
+          "name": "Custom192",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 263,
+          "name": "Custom193",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 264,
+          "name": "Custom194",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 265,
+          "name": "Custom195",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 266,
+          "name": "Custom196",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 267,
+          "name": "Custom197",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 268,
+          "name": "Custom198",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 269,
+          "name": "Custom199",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 270,
+          "name": "Custom200",
+          "type": "CUSTOM",
+          "layerStatus": 0
+        },
+        {
+          "id": 361,
+          "name": "Dielectric1",
+          "type": "OTHER",
+          "layerStatus": 0
+        },
+        {
+          "id": 362,
+          "name": "Dielectric2",
+          "type": "OTHER",
+          "layerStatus": 0
+        }
+      ],
+      "pourSpacing": [
+        {
+          "key": "safeClearance",
+          "unit": "mm",
+          "row": 7,
+          "col": 0,
+          "entries": [
+            {
+              "table": "1",
+              "status": 1,
+              "value": 0.15239999999999998
+            }
+          ]
+        }
+      ],
+      "pairRules": {
+        "Safe Spacing": [],
+        "Creepage Distance": []
+      },
+      "regions": [],
+      "allPoured": []
+    }
+  },
+  "wallSeconds": 25.2,
+  "board": "qwiic-twist",
+  "trial": 1,
+  "runnerRevision": "c594f8fa1a95ad6c83e3bdd314f910d99ef1dab3",
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": null,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": null
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "status": "diagnostic"
+}
