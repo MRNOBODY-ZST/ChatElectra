@@ -177,14 +177,16 @@ export async function evaluate(input,folder,model,allowed=[0,45,-45,80,-80]) {
       if (model) {
         const observation={sourceBoardId:input.pcbId,remaining,series:parts.filter(p=>p.desired).map(p=>({ref:p.ref,
           actual:p.at,nominal:p.desired})),tried:candidates.map(c=>({offsetMil:c.offsetMil,conflicts:c.conflicts}))};
-        const proc=spawnSync('python',[fileURLToPath(new URL('./mcu-2l-model.py',import.meta.url))],{
-          input:JSON.stringify(observation),encoding:'utf8',windowsHide:true,timeout:125000});
+        const provider=model===true?'codex':model;
+        const proc=spawnSync('python',[fileURLToPath(new URL('./mcu-2l-model.py',import.meta.url)),'--provider',provider],{
+          input:JSON.stringify(observation),encoding:'utf8',windowsHide:true,timeout:140000,env:{...process.env,PYTHONUTF8:'1'}});
         if (proc.error || proc.status!==0) throw Error('model decision failed: '+(proc.error?.message || proc.stderr));
         const decision=JSON.parse(proc.stdout);
+        assert.equal(decision.provider,provider);
         assert.ok(remaining.includes(decision.offsetMil));
         decisions.push({observation,decision});
         offset=decision.offsetMil;
-        progress('model-decided',{offsetMil:offset});
+        progress('model-decided',{offsetMil:offset,provider});
       }
       await focus(native,input.pcbId);
       const moves=parts.filter(p=>p.desired).map(p=>({id:original.components.find(c=>c.ref===p.ref).id,
@@ -257,12 +259,13 @@ export async function evaluate(input,folder,model,allowed=[0,45,-45,80,-80]) {
 }
 
 async function main() {
-  const {values}=parseArgs({options:{input:{type:'string'},out:{type:'string'},model:{type:'boolean'},help:{type:'boolean',short:'h'}}});
-  if (values.help) return console.log('node extension/scripts/mcu-2l-check.mjs --input <generated case-input.json> --out <new directory> [--model]');
+  const {values}=parseArgs({options:{input:{type:'string'},out:{type:'string'},model:{type:'boolean'},harness:{type:'string'},help:{type:'boolean',short:'h'}}});
+  if (values.help) return console.log('node extension/scripts/mcu-2l-check.mjs --input <generated case-input.json> --out <new directory> [--model | --harness codex|claude]');
+  if (values.harness!==undefined && !['codex','claude'].includes(values.harness)) throw Error('unknown placement harness');
   if (!values.input || !values.out) throw Error('需要生成的 --input 和结果 --out 目录');
   const input=JSON.parse(await readFile(values.input,'utf8')), folder=path.resolve(values.out);
   await mkdir(folder);
-  const json=await evaluate(input,folder,values.model);
+  const json=await evaluate(input,folder,values.harness ?? values.model);
   await writeFile(path.join(folder,'report.json'),JSON.stringify(json,null,2)+'\n');
   console.log(JSON.stringify({fixture:json.fixture,source:json.sourceBoardId,copy:json.routedBoardId,ratlines:json.remainingRatlines,
     drc:json.drcAfter,report:path.join(folder,'report.json')},null,2));

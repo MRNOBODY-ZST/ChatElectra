@@ -143,6 +143,57 @@ def verify_bank_reports(work, planned, model):
                "reopened PCB electrical verification failed")
 
 
+def verify_mcu_model(manifest, result):
+    """Validate bounded MCU placement decisions and their real candidates."""
+    decisions = result.get("modelDecisions")
+    if not manifest.get("model"):
+        ensure(not decisions, "unrequested MCU model decisions present")
+        return
+    candidates = result.get("candidates")
+    ensure(isinstance(candidates, list) and candidates, "missing MCU placement candidates")
+    ensure(isinstance(decisions, list) and len(decisions) == len(candidates),
+           "MCU model decisions do not cover candidates")
+    provider = manifest.get("harness") or "codex"
+    ensure(provider in ("codex", "claude"), "unknown MCU placement harness")
+    source_id = result.get("sourceBoardId")
+    allowed = [0, 45, -45, 80, -80]
+    tried = []
+    for index, (entry, candidate) in enumerate(zip(decisions, candidates)):
+        observed, answer = entry.get("observation"), entry.get("decision")
+        ensure(isinstance(observed, dict) and isinstance(answer, dict),
+               "malformed MCU model decision")
+        ensure(observed.get("sourceBoardId") == source_id,
+               "MCU model observed another source board")
+        remaining = [offset for offset in allowed if offset not in [item["offsetMil"] for item in tried]]
+        ensure(observed.get("remaining") == remaining,
+               "MCU model offered offsets differ from prior attempts")
+        ensure(observed.get("tried") == tried,
+               "MCU model tried history differs from candidates")
+        offset = answer.get("offsetMil")
+        ensure(type(offset) is int and offset in remaining,
+               "MCU model selected an unavailable offset")
+        ensure(offset == candidate.get("offsetMil"),
+               "MCU candidate differs from model action")
+        ensure(answer.get("milliseconds", 0) > 0, "MCU model timing is missing")
+        actual_provider = answer.get("provider")
+        if manifest.get("harness"):
+            ensure(actual_provider == provider, "MCU model provider differs from harness")
+        else:
+            ensure(actual_provider in (None, "codex"), "legacy MCU model provider differs")
+        if provider == "claude":
+            ensure(answer.get("reportedModel"), "Claude MCU receipt lacks reported model")
+            ensure(answer.get("cli"), "Claude MCU receipt lacks CLI identity")
+            ensure(answer.get("answerSource") in ("result", "structured_output"),
+                   "Claude MCU receipt lacks answer source")
+        tried.append({"offsetMil": offset, "conflicts": candidate.get("conflicts")})
+        if index < len(candidates) - 1:
+            ensure(candidate.get("conflicts"),
+                   "MCU controller continued after a conflict-free candidate")
+    ensure(candidates[-1].get("copyId") == result.get("layoutBoardId") and
+           not candidates[-1].get("conflicts"),
+           "MCU model winner is not the conflict-free layout")
+
+
 def verify(run_dir):
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf8"))
     name = manifest["fixture"]
@@ -157,6 +208,7 @@ def verify(run_dir):
     if name not in ("mcu-2l","eco-4l","eco-4l-bank"):
         ensure(result["fixtureSha256"] == manifest["fixtureSha256"], "host fixture digest differs")
     if name == "mcu-2l":
+        verify_mcu_model(manifest, result)
         ensure(result["engineeringDrcPassed"] and result["sourceUnchanged"] and not result["drcAfter"] and
                len(result["sourceRatlines"])==16 and not result["remainingRatlines"] and len(result["moved"])==8,
                "MCU routing or DRC failed")
@@ -240,10 +292,11 @@ def verify(run_dir):
 
 def run_case(args):
     name, runs = args.case, args.runs.resolve()
-    ensure(not args.harness or name == "blocked-channel", "--harness applies to blocked-channel")
+    ensure(not args.harness or name in ("mcu-2l", "blocked-channel", "eco-4l-bank"),
+           "--harness applies to mcu-2l, blocked-channel or eco-4l-bank")
     ensure(not args.evidence_mode or (name == "blocked-channel" and args.harness == "claude"),
            "--evidence-mode requires blocked-channel --harness claude")
-    evidence_mode = args.evidence_mode or ("net-reads" if args.harness == "claude" else None)
+    evidence_mode = args.evidence_mode or ("net-reads" if name == "blocked-channel" and args.harness == "claude" else None)
     use_model = bool(args.model or args.harness)
     ensure(not args.native or name in ("shared-corridor","eco-4l"), "--native applies to shared-corridor or eco-4l")
     ensure(not args.model or name in ("mcu-2l","blocked-channel","eco-4l-bank"),
@@ -264,8 +317,8 @@ def run_case(args):
             ["node",str(ROOT/"extension/scripts/mcu-2l.mjs"),"--export",str(work/"input")],
             ["node",str(ROOT/"extension/scripts"/script),"--input",str(work/"input/case-input.json"),"--out",str(work/"output")],
         ]
-        if args.model:
-            commands[-1].append("--model")
+        if use_model:
+            commands[-1].extend(["--harness", args.harness or "codex"])
     if name=="eco-4l":
         command.append("--replace")
     if name == "eco-4l-bank":
@@ -285,9 +338,9 @@ def run_case(args):
     manifest = {"id": job, "fixture": name, "fixtureSha256": digest(fixture.replace(b"\r\n", b"\n")),
                 "gitCommit": git.stdout.strip() if git.returncode == 0 else None, "native": args.native, "model": use_model,
                 "started": timestamp(), "bridgeVersion": json.loads((ROOT / "extension/package.json").read_bytes())["version"]}
-    if name == "blocked-channel" and use_model:
+    if use_model and name in ("mcu-2l", "blocked-channel", "eco-4l-bank"):
         manifest["harness"] = args.harness or "codex"
-        if evidence_mode:
+        if name == "blocked-channel" and evidence_mode:
             manifest["evidenceMode"] = evidence_mode
     (work / "manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf8")
     with closing(journal(runs)) as db:
@@ -322,8 +375,8 @@ def main():
     run = sub.add_parser("run",help="create an isolated real EDA project and validate the case")
     run.add_argument("case",choices=CASES)
     run.add_argument("--native",action="store_true",help="also measure the native router in shared-corridor or eco-4l")
-    run.add_argument("--model",action="store_true",help="use Codex in mcu-2l, blocked-channel or both eco-4l-bank variants")
-    run.add_argument("--harness",choices=("codex","claude"),help="run the blocked-channel model decision with this CLI")
+    run.add_argument("--model",action="store_true",help="use the default Codex decision harness")
+    run.add_argument("--harness",choices=("codex","claude"),help="choose the decision harness for mcu-2l, blocked-channel or eco-4l-bank")
     run.add_argument("--evidence-mode", choices=("net-reads", "verified-enclosure"),
                      help="Claude Case C evidence: inspect two nets (default) or call the engineering enclosure verifier")
     sub.add_parser("list",help="show the latest 30 runs")
