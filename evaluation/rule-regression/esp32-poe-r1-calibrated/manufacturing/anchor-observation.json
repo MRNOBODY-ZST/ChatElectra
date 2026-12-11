@@ -1,0 +1,107 @@
+{
+  "sourceSha256": "d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6",
+  "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.1",
+    "host": "4.1.128",
+    "packageSha256": "a4ab9277dbf35c340b6d71fdddd19bfba457b401447ed7433588682657a00c21"
+  },
+  "measurement": {
+    "status": "unknown",
+    "reason": "native-source-and-sdk-anchor-geometry-differ",
+    "plotScope": "existing-start-trace"
+  },
+  "boardId": "52caa9452ee66dee",
+  "projectId": "0786ad9a40066bbdf6f986d5c5e979e79c87fbc4c64fa3db7313ba4bc23af9fa",
+  "tabId": "52caa9452ee66dee@0786ad9a40066bbdf6f986d5c5e979e79c87fbc4c64fa3db7313ba4bc23af9fa",
+  "rat": {
+    "primitiveId": "ratie1509ie1506",
+    "net": "/ESP_EN",
+    "startId": "ie1509",
+    "endId": "ie1506",
+    "start": {
+      "x": 3644.0000393700793,
+      "y": -5070.999960629922
+    },
+    "end": {
+      "x": 3644.0000393700793,
+      "y": -4812.000039370078
+    },
+    "length": 258.99992125984284,
+    "locked": false
+  },
+  "anchors": [
+    {
+      "id": "ie1509",
+      "net": "/ESP_EN",
+      "layer": 2,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3600,
+        -5115
+      ],
+      "b": [
+        3644.0000393700793,
+        -5070.999960629922
+      ]
+    },
+    {
+      "id": "ie1506",
+      "net": "/ESP_EN",
+      "layer": 2,
+      "widthMil": 6.000000000000001,
+      "a": [
+        3644.0000393700793,
+        -4812.000039370078
+      ],
+      "b": [
+        3583.998700787402,
+        -4751.9987007874015
+      ]
+    }
+  ],
+  "sourceAnchors": [
+    {
+      "head": {
+        "type": "LINE",
+        "ticket": 1387,
+        "id": "ie1506"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "netName": "/ESP_EN",
+        "layerId": 2,
+        "startX": 3644,
+        "startY": -4812,
+        "endX": 3583.9987,
+        "endY": -4751.9987,
+        "width": 6,
+        "locked": false,
+        "zIndex": 1506
+      }
+    },
+    {
+      "head": {
+        "type": "LINE",
+        "ticket": 1390,
+        "id": "ie1509"
+      },
+      "data": {
+        "partitionId": "",
+        "groupId": 0,
+        "netName": "/ESP_EN",
+        "layerId": 2,
+        "startX": 3600,
+        "startY": -5115,
+        "endX": 3644,
+        "endY": -5071,
+        "width": 6,
+        "locked": false,
+        "zIndex": 1509
+      }
+    }
+  ],
+  "observedReportSha256": "162e0d4d1f686ef284467da7d3d222b496cd6cb195915389369f3c88bde9d61a"
+}

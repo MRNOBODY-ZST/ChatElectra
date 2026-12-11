@@ -10,7 +10,20 @@ const text = value => typeof value === 'string' && value.trim() === value && !!v
 const point = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite);
 const equalPoint = (a,b) => a[0] === b[0] && a[1] === b[1];
 
-async function observeGap(invoke, {boardId, net, startId, endId}, records) {
+// The 4.1.128 source serializer can round imported mil coordinates to four
+// decimal places. Never move the candidate onto that grid: the SDK endpoints
+// are bound to the live ratline and independently registered to the full Gerber.
+export function sourceAnchorAgreement(row, anchor, host) {
+  if (!row || row.netName!==anchor.net || row.layerId!==anchor.layer) return null;
+  const source=[row.startX,row.startY,row.endX,row.endY,row.width];
+  const observed=[...anchor.a,...anchor.b,anchor.widthMil];
+  if (![...source,...observed].every(Number.isFinite)) return null;
+  if (observed.every((v,i)=>v===source[i])) return {exact:true};
+  if (host!=='4.1.128' || !observed.every((v,i)=>v===source[i] || Number(v.toFixed(4))===source[i])) return null;
+  return {id:anchor.id,source,observed,sourceGridMil:0.0001};
+}
+
+async function observeGap(invoke, {boardId, net, startId, endId}, records, host) {
   const target = await invoke('const {boardId,net,limit}=__CLI__.args; return await external.chatElectra.inspectNet({boardId,net,limit});',
     {boardId, net, limit:2});
   if (target.boardId !== boardId || target.unit !== 'mil' || target.net !== net ||
@@ -39,6 +52,7 @@ async function observeGap(invoke, {boardId, net, startId, endId}, records) {
     }
     if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== boardId) throw Error('wrong anchor PCB');
     return anchors;`, {boardId, ids:[startId,endId]});
+  const roundedSources=[];
   for (const [i,id] of [startId,endId].entries()) {
     const a = anchors[i], p = i ? end : start, q = i ? start : end;
     if (!a || a.id !== id || a.net !== net || a.layer !== 2 || !point(a.a) || !point(a.b) ||
@@ -47,13 +61,13 @@ async function observeGap(invoke, {boardId, net, startId, endId}, records) {
     const far = equalPoint(p,a.a) ? a.b : a.a;
     if ((far[0]-p[0])*(q[0]-p[0]) + (far[1]-p[1])*(q[1]-p[1]) > 0) throw Error('candidate-backtracks-over-anchor');
     const row = records.get(stable({type:'LINE',id}));
-    if (!row || row.netName !== net || row.layerId !== 2 || row.width !== a.widthMil ||
-        !equalPoint(a.a,[row.startX,row.startY]) || !equalPoint(a.b,[row.endX,row.endY])) {
-      throw Error('native-source-and-sdk-anchor-geometry-differ');
-    }
+    const agreement=sourceAnchorAgreement(row,a,host);
+    if (!agreement) throw Error('native-source-and-sdk-anchor-geometry-differ');
+    if (!agreement.exact) roundedSources.push(agreement);
   }
   if (anchors[0].widthMil !== anchors[1].widthMil) throw Error('anchor-widths-differ');
-  return {gap:{net,layer:2,startId,endId,start,end,widthMil:anchors[0].widthMil,anchors},ratlineId:rat.primitiveId};
+  return {gap:{net,layer:2,startId,endId,start,end,widthMil:anchors[0].widthMil,anchors},ratlineId:rat.primitiveId,
+    ...(roundedSources.length ? {roundedSources} : {})};
 }
 
 export async function readGapCopper(invoke, request) {
@@ -81,7 +95,7 @@ export async function readGapCopper(invoke, request) {
     };
     await verifyBoundTab(); const result = await (async () => {${code}})(); await verifyBoundTab(); return result;`,
     {...args,__bound:{boardId,tabId:before.tabId,projectId:before.projectId}});
-  const observed = await observeGap(boundInvoke,request,before.records);
+  const observed = await observeGap(boundInvoke,request,before.records,bridge.hostVersion);
   const readRuleSnapshot = () => boundInvoke(`
     const [rules,assignments,pairs] = await Promise.all([eda.pcb_Drc.getCurrentRuleConfiguration(),
       eda.pcb_Drc.getNetRules(),eda.pcb_Drc.getNetByNetRules()]);
@@ -90,7 +104,7 @@ export async function readGapCopper(invoke, request) {
   const result = await captureCopper({native:boundInvoke,id:boardId,lineId:startId,traceNet:net,pourNet,additionalPourNets,
     records:before.records,read:{normalizedRecordSha256:before.identity.designSha256},verifyInventoryWindow:true,returnEndFrames:true});
   if (stable(result.trace) !== stable(observed.gap.anchors[0])) throw Error('anchor-changed-before-export');
-  const confirmed = await observeGap(boundInvoke,request,before.records);
+  const confirmed = await observeGap(boundInvoke,request,before.records,bridge.hostVersion);
   const ruleEndSha256 = sha(await readRuleSnapshot());
   const after = await checkpoint(invoke,boardId);
   if (stable(observed) !== stable(confirmed)) throw Error('ratline-or-anchor-changed-during-export');
@@ -105,7 +119,8 @@ export async function readGapCopper(invoke, request) {
   if (stable(captureStart) !== stable(captureEnd)) throw Error('gap-or-bottom-fill-inventory-changed');
   return {kind:'unrouted-bottom-gap/v1', ...before.identity, normalizedRecordSha256:before.identity.designSha256,
     projectId:board.projectId, sessionId:session, unit:'mil', bridge:{version:bridge.version,host:bridge.hostVersion},
-    gap, ratlineId, ratlineCalculation:'active', ratlineCount:1, pourNet, additionalPourNets,ruleSnapshot,
+    gap, ratlineId, ...(observed.roundedSources ? {roundedSources:observed.roundedSources} : {}),
+    ratlineCalculation:'active', ratlineCount:1, pourNet, additionalPourNets,ruleSnapshot,
     nativeRecordTypes:[...new Set([...before.records.keys()].map(key=>JSON.parse(key).type))].sort(),
     observedFillInventorySha256:fillInventorySha256, captureStart, captureEnd,
     frames:result.frames,globalBottomPoured:result.globalBottomPoured,plots:result.plots};
