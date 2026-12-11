@@ -164,6 +164,19 @@ def verify(output, report):
     proof = plan["bottomGapPour"]
     if "replayedWrite" in report or "localReceipt" in report:
         checks["writeReadbackAndRetry"] &= report["replayedWrite"]==write==report["localReceipt"]
+    if tuple(int(n) for n in report["bridge"]["version"].split(".")) >= (0,6,1):
+        preview = report["refillPreview"]
+        checks["normalRefillScope"] = (preview["status"]=="preview" and preview["frames"]==refill["before"]
+            and sorted(refill["frameIds"])==sorted(sites) and preview["boardId"]==rec["boardId"]
+            and preview["baselineId"]==refill["baselineId"] and preview["projectId"]==final_pair["project"]
+            and preview["receiptDesignBinding"]=="saved-digest" and preview["designSha256"]==write["savedDesignSha256"])
+        checks["normalRefillReceipt"] = (refill==report["replayedRefill"]==report["refillReceipt"]
+            and refill["sourceBoardId"]==src["boardId"] and refill["routeRequestId"]==write["requestId"]
+            and refill["state"]=="completed" and refill["protectedRecordsVerified"] is True
+            and all(c["authorized"] and c["type"]=="POURED" and c["change"]=="modified" for c in refill["recordChanges"])
+            and {c["id"] for c in refill["recordChanges"]}=={r["id"] for r in refilled_delta["changed"]})
+        checks["refillRejectedMissingFrame"] = (report["missingFrame"]["state"]=="failed"
+            and report["missingFrame"]["saved"] is False and report["missingFrame"]["error"]["code"]=="POUR_SCOPE_MISMATCH")
     names = sorted({f["net"] for f in refill["before"]})
     evidence = preview_gap(output/"captures"/proof["captureId"],board_id=src["boardId"],net=TARGET,
                            start_id=proof["gap"]["startId"],end_id=proof["gap"]["endId"],pour_net=names[0],
@@ -227,7 +240,7 @@ def run(work, output, raw, report):
             report["localReceipt"] = mcp(work,"route_copy_receipt",{"boardId":pcb,"requestId":req["requestId"]})
             report["receiptAndRetryMatch"] = write==report["replayedWrite"]==report["localReceipt"]
         copied = write["copyId"]
-        report["phase"] = "independent-refill"
+        report["phase"] = "normal-workbench-refill"
         # Archive the closed project before refill. Use the original working path so LCEDA keeps the
         # same local project UUID bound in the write receipt across fresh sessions.
         _, report["savedProjectSha256"] = copy_native_project(work/"independent",project,work/"pre-refill-backup")
@@ -236,9 +249,21 @@ def run(work, output, raw, report):
             binding = owner(rec["projectLinks"])
             if not receipt_matches(write["copyPair"],binding) or binding["pcb"]==pcb:
                 raise ValueError("wrong paired Board for refill")
+            refill_query = {"session":session,"boardId":copied,"sourceBoardId":pcb,"routeRequestId":write["requestId"]}
             clock = monotonic()
-            report["refill"] = refill(work,session,copied,binding["project"])
+            preview = report["refillPreview"] = mcp(work,"preview_route_copy_refill",refill_query)
+            elapsed["refillPreviewWorkbench"] = round(monotonic()-clock,3)
+            refill_args = {**refill_query,"baselineId":preview["baselineId"],"frameIds":[f["id"] for f in preview["frames"]],
+                           "requestId":uuid4().hex}
+            report["missingFrame"] = mcp(work,"apply_route_copy_refill",
+                {**refill_args,"frameIds":refill_args["frameIds"][:-1],"requestId":uuid4().hex})
+            clock = monotonic()
+            report["refill"] = mcp(work,"apply_route_copy_refill",refill_args)
             elapsed["rebuildAndSave"] = round(monotonic()-clock,3)
+            if report["refill"].get("state")!="completed":
+                raise ValueError("refill workbench: "+str(report["refill"]))
+            report["replayedRefill"] = mcp(work,"apply_route_copy_refill",refill_args)
+        report["refillReceipt"] = mcp(work,"route_copy_receipt",{"boardId":pcb,"requestId":refill_args["requestId"]})
         report["phase"] = "reopen-refilled-copy"
         with hidden(project) as session:
             post = report["refilled"] = compact(observe(work,session,copied))
