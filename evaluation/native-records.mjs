@@ -1,3 +1,7 @@
+export const canonicalNative = value => JSON.stringify(value, (_, item) =>
+  item && typeof item === 'object' && !Array.isArray(item)
+    ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
+
 // Keys intentionally exclude the host's transient ticket. Do not collapse
 // two physical records just because that normalization makes their keys equal.
 export function nativeRecords(raw, expectedBoardId) {
@@ -17,12 +21,26 @@ export function nativeRecords(raw, expectedBoardId) {
     if (header.type === 'META') continue;
     if (header.type === 'PRIMITIVE' && /0-(DRC|PROHIBITEDREGION|BOARDSHAPE|PARTITION)/.test(String(header.id))) delete data.display;
     delete header.ticket;
-    const key = JSON.stringify(header, (_, v) => v && typeof v === 'object' && !Array.isArray(v)
-      ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+    const key = canonicalNative(header);
     if (records.has(key)) throw Error('Duplicate normalized native record: ' + key);
     records.set(key, data);
   }
   if (!records.size) throw Error('Empty native design records');
   if (expectedBoardId && pcbHeaders !== 1) throw Error('missing or ambiguous PCB source document header');
   return records;
+}
+
+// Preserve both payloads of an edit and the IDs of newly added foreign copper.
+export function routeRecordDelta(before, after, net) {
+  const addedTarget = [], addedOther = [], edited = [], removed = [];
+  for (const key of new Set([...before.keys(), ...after.keys()])) {
+    const was = before.get(key), now = after.get(key);
+    if (canonicalNative(was) === canonicalNative(now)) continue;
+    const header = JSON.parse(key);
+    if (!after.has(key)) removed.push({ header, before: was });
+    else if (before.has(key)) edited.push({ header, before: was, after: now });
+    else if (header.type === 'LINE' && now.netName === net) addedTarget.push({ header, after: now });
+    else addedOther.push({ header, after: now });
+  }
+  return { addedTarget, addedOther, edited, removed };
 }

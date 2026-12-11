@@ -4,15 +4,11 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { nativeRecords } from './native-records.mjs';
+import { canonicalNative as canonical, nativeRecords, routeRecordDelta } from './native-records.mjs';
 
 const net = 'ENCODER_A';
 const dir = 'holdout-v2/qwiic-twist-r0/';
 const sha = text => createHash('sha256').update(text).digest('hex');
-const canonical = obj => JSON.stringify(obj, (_, value) =>
-  value && typeof value === 'object' && !Array.isArray(value)
-    ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value);
-
 async function frozenJson(file, digest) {
   const text = (await readFile(new URL(file, import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
   assert.equal(sha(text), digest, file);
@@ -32,21 +28,13 @@ async function checkedNative(file, boardId, digest) {
 export async function recover(sourcePath, copyPath, receipt) {
   const before = await checkedNative(sourcePath, receipt.sourceBoardId, receipt.sourceDesignHash);
   const after = await checkedNative(copyPath, receipt.copyBoardId, receipt.postDesignHash);
-  const addedTarget = [], addedOther = [], edited = [], removed = [];
-  for (const key of new Set([...before.keys(), ...after.keys()])) {
-    const was = before.get(key), now = after.get(key);
-    if (canonical(was) === canonical(now)) continue;
-    const header = JSON.parse(key);
-    if (!after.has(key)) removed.push({ header, before: was });
-    else if (before.has(key)) edited.push({ header, before: was, after: now });
-    else if (header.type === 'LINE' && now.netName === net) addedTarget.push({ header, after: now });
-    else addedOther.push({ header, after: now });
-  }
+  const delta = routeRecordDelta(before, after, net);
+  const { addedTarget, addedOther, edited, removed } = delta;
   const types = rows => rows.map(row => row.header.type).sort();
   assert.deepEqual(types([...edited, ...addedOther]), [...receipt.changedOtherTypes].sort());
   assert.deepEqual(types(removed), [...receipt.removedTypes].sort());
   assert.deepEqual(addedTarget.map(x => canonical(x.after)).sort(), receipt.actualCopper.map(canonical).sort());
-  return { addedTarget, addedOther, edited, removed };
+  return delta;
 }
 
 async function replay(trial, sourcePath, copyPath) {

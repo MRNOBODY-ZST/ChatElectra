@@ -11,7 +11,7 @@ import { runCli } from '../extension/scripts/fixture-project.mjs';
 import { activateBridge,focus,violations,newlyIntroduced } from '../extension/scripts/routing-benchmark.mjs';
 import { applySelectedNet,planSelectedNet } from '../extension/scripts/plan-selected-net.mjs';
 import { projectBottomTrackRow } from './eagle-track.mjs';
-import { nativeRecords } from './native-records.mjs';
+import { canonicalNative as canonical, nativeRecords, routeRecordDelta } from './native-records.mjs';
 
 const config=JSON.parse(await readFile(process.argv[2],'utf8'));
 // Only the imported project opened by the parent of this subprocess is in scope.
@@ -26,27 +26,15 @@ const native=async(code,args={})=>{
 const invoke=(code,args={})=>invokeExternal(client,config.session,45000,code,args);
 const call=(method,args)=>invoke('return await external.chatElectra.'+method+'(__CLI__.args);',args);
 const clock=performance.now();
-const canonical=o=>JSON.stringify(o,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
-  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const sha=value=>createHash('sha256').update(canonical(value)).digest('hex');
 
 async function observe(id) {
   const nets=await call('inspectNet',{boardId:id,net:config.net,limit:100});
   if(nets.ratlines.hasMore||nets.ratlineCalculation!=='active')throw Error('incomplete ratsnest');
   const raw=await native('return await eda.sys_FileManager.getDocumentSource()');
-  const records=nativeRecords(raw);
+  const records=nativeRecords(raw,id);
   const drc=await violations(invoke,id);
   return {rats:nets.ratlines.items.length,ratlines:nets.ratlines.items.map(r=>({start:r.start,end:r.end})),drc,records};
-}
-function addedLines(a,b){
-  const changes=[],removed=[],added=[];
-  for(const key of new Set([...a.keys(),...b.keys()])){
-    if(canonical(a.get(key))===canonical(b.get(key)))continue;
-    if(!b.has(key))removed.push(JSON.parse(key).type);
-    else if(!a.has(key)&&JSON.parse(key).type==='LINE'&&b.get(key).netName===config.net)added.push(b.get(key));
-    else changes.push(JSON.parse(key).type);
-  }
-  return {changedRecords:changes,removedRecords:removed,addedTargetLines:added};
 }
 function connects(lines,rat) {
   if(!rat||!lines.length)return false;
@@ -154,15 +142,18 @@ async function routingEvidence(job,prior) {
 async function verifySavedCopy(result,before,rat,copyBoardId) {
   await focus(native,copyBoardId,true);
   const after=await observe(copyBoardId);
-  const diff=addedLines(before.records,after.records);
+  const nativeDelta=routeRecordDelta(before.records,after.records,config.net);
+  const actualCopper=nativeDelta.addedTarget.map(entry=>entry.after);
+  const changedOtherTypes=[...nativeDelta.edited,...nativeDelta.addedOther].map(entry=>entry.header.type);
+  const removedTypes=nativeDelta.removed.map(entry=>entry.header.type);
   const introduced=newlyIntroduced(before.drc,after.drc);
   // The ground truth geometry is consulted by the separate evaluator outside
   // this process. Here verify independently that the hole is physically bridged.
   return {...result,status:'observed',copyBoardId,reopenedRats:after.rats,afterDrc:after.drc.length,
-    introducedViolations:introduced,actualRatline:rat,actualCopper:diff.addedTargetLines,
-    changedOtherTypes:diff.changedRecords,removedTypes:diff.removedRecords,
-    reopenedConnected:after.rats===0 && connects(diff.addedTargetLines,rat),
-    protectedRecords:!diff.changedRecords.length&&!diff.removedRecords.length,
+    introducedViolations:introduced,actualRatline:rat,actualCopper,nativeDelta,
+    changedOtherTypes,removedTypes,
+    reopenedConnected:after.rats===0 && connects(actualCopper,rat),
+    protectedRecords:!changedOtherTypes.length&&!removedTypes.length,
     sourceDesignHash:sha([...before.records].sort()),postDesignHash:sha([...after.records].sort())};
 }
 
