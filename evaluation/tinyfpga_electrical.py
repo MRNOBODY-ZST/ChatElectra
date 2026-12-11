@@ -312,6 +312,47 @@ def review(files):
     }
 
 
+def review_native_pads(files):
+    from tinyfpga_native_pin_hashes import recover
+
+    parts, _, _ = read_board(files["TinyFPGA-BX.kicad_pcb"])
+    _, by_pin, _ = read_export(files["TinyFPGA-BX.net"])
+    receipt = ROOT / "rule-regression" / "tinyfpga-paired-workbench" / "trial-3.json"
+    raw = receipt.read_bytes().replace(b"\r\n", b"\n")
+    if digest(raw) != "282f14ee2d1eb3c0b44f35ec95d9c1e91a20e828fc3abc3125794043b3381e7c":
+        raise ValueError("Unrecognized native paired-copy receipt")
+    host = json.loads(raw)
+    if host["sourceSha256"] != BOARD["sourceSha256"] or host["originalSchematicImported"] is not False:
+        raise ValueError("Unexpected host import identity")
+    stages, inventories = {}, {}
+    for stage in ("original", "before", "source", "copy"):
+        snapshot = host[stage]
+        evidence = recover(snapshot, parts, by_pin)
+        canonical = json.dumps(evidence, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(
+            "utf8"
+        )
+        key = digest(canonical)
+        inventories[key] = evidence
+        stages[stage] = {
+            "boardId": snapshot["boardId"],
+            "project": snapshot["projectLinks"]["project"],
+            "inventorySha256": key,
+            "status": evidence["status"],
+            "counts": evidence.get("counts", {}),
+        }
+    return {
+        "sourceRevision": REV,
+        "sourcePcbSha256": BOARD["sourceSha256"],
+        "sourceNetlistSha256": HASHES["TinyFPGA-BX.net"],
+        "receipt": receipt.relative_to(ROOT.parent).as_posix(),
+        "receiptSha256LF": digest(raw),
+        "originalSchematicImported": host["originalSchematicImported"],
+        "stages": stages,
+        "inventories": inventories,
+        "counts": {stage: row["counts"] for stage, row in stages.items()},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     base = Path(os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
@@ -319,10 +360,16 @@ def main():
         "--cache", type=Path, default=base / "ChatElectra" / "holdout-v1" / "tinyfpga-electrical" / REV
     )
     parser.add_argument("--fetch", action="store_true", help="fetch missing frozen inputs from GitHub")
+    parser.add_argument(
+        "--native-pads",
+        action="store_true",
+        help="compare the archived host PAD_NET fingerprints across all four reads",
+    )
     parser.add_argument("--out", type=Path, help="write the full report to a new JSON file")
     parser.add_argument("--verify", type=Path, help="compare the full reconstruction with an archived report")
     args = parser.parse_args()
-    result = review(source_files(args.cache, args.fetch))
+    files = source_files(args.cache, args.fetch)
+    result = review_native_pads(files) if args.native_pads else review(files)
     if args.verify and result != json.loads(args.verify.read_bytes()):
         raise ValueError("Reconstruction differs from saved report")
     if args.out:

@@ -14,10 +14,17 @@
 
 既有 LCEDA 原板及遮盖板导入回执分别记录，宿主 231 项命名焊盘的 `(net,ref,pad)` 多重集与输入相等，两次都直接保存了三个 LED 端点。回执另载网名枚举的大小写差异样本。这次逐脚表来自冻结的 KiCad 原件；导入回执自身只存全量比较结果和部分具体行。宿主配对副本的原理图仍是两页零电气器件的模板，上游原理图的 LCEDA 导入保真继续留待现场验证。[早期导入回执](../../holdout-native-import.json) · [宿主板与模板页](../tinyfpga-paired-workbench/README.md)
 
+### 从宿主 PAD_NET 指纹独立复核
+
+后续配对副本试验保存了完整原板、遮盖板、重开源板和重开副本的原生记录 SHA-256。对每条 `PAD_NET`，键中保留了元件原生 ID、引脚号与物理焊盘 ID。枚举实测及源文件中的候选网名，用同一原生记录格式计算摘要，每个快照的 231 个物理焊盘均找到了唯一匹配的负载。四次独立读取的焊盘证据完全一致，报告按内容摘要存储。[原生数据与匹配行](native-pads-v1.json)
+
+绑定宿主元件位号时，先匹配每个封装的物理焊盘数量和**包括重复项的完整焊盘编号集合**。这个步骤只使用编号。U1、J3、J4、J5、U3、U5、SW1 的编号集合均唯一，7 个器件共 130 个物理焊盘可独立绑定到位号，并与上游网表逐项相符。其余 101 项也有经摘要验证的网名；多个源封装共享编号组合，其元件位号保留为未知。LED 的 U1.B3 和 J5.3 可由这份指纹明确定位。第三个宿主焊盘的身份为 `ie70 / 2 / ie16`，该记录写有 LED。D2.2 的位号另有早期 SDK 逐网回读证据。完整 231 项的位号对应仍依赖早期宿主多重集检查。
+
 ## 复算
 
 以下命令在仓库根目录用 Python 标准库运行。首次加 `--fetch` 将五个指定文件下载到用户缓存，每份都验证 SHA-256。缓存齐备后去掉该参数可断网复算。输出包含完整数据，`--verify` 验证全部记录是否与归档一致。生成另一份报告可用 `--out <新文件>`。
 
 ```powershell
 python evaluation/tinyfpga_electrical.py --fetch --verify evaluation/rule-regression/tinyfpga-electrical/upstream-v1.json
+python evaluation/tinyfpga_electrical.py --native-pads --verify evaluation/rule-regression/tinyfpga-electrical/native-pads-v1.json
 ```
