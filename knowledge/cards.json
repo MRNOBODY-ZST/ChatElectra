@@ -1521,5 +1521,67 @@
       "keygle-workbench-refill.refill",
       "keygle-workbench-refill.history"
     ]
+  },
+  {
+    "id": "holdout.esp32-poe-calibrated-width",
+    "scope": "holdout-v2",
+    "title": "ESP32-PoE 默认 Track 的两层 DRC 校准与底层禁线区下界",
+    "summary": "在 LCEDA Pro 4.1.128 的 Rev D 遮盖工程上，单行默认 Track 的限值同时作用于两层。下限 8 mil 时，/ESP_EN 违规铜线为顶层 11 条、底层 5 条。上限 5 mil 时，分别为 20 条和 8 条。显式给底层设置范围只改变底层结果。七组 DRC 按 28 条铜线 ID 逐条复核，恢复规则后整板回到 42 项。底层禁线区 ie3780 到 6 mil 拟布线段的包围盒间距下界为 1243.543 mil。工作台用三页查齐 127 个网、126 个异网，随后预览因 GND 的 ie3785 有 37 个填充而停止。",
+    "requires": "限 OLIMEX ESP32-PoE Rev D 的两层掩码、两条等宽底层锚线和默认单行 Track。对新的宿主、层叠、显式层行或局部规则，应复核适用对象和原生 DRC。1243.543 mil 对应禁线区包围盒。实际异网铜边距需独立制造图。",
+    "keywords": [
+      "ESP32-PoE",
+      "/ESP_EN",
+      "线宽校准",
+      "单行默认 Track",
+      "min8",
+      "max5",
+      "ie3780",
+      "1243.543",
+      "禁线区",
+      "7 组 DRC",
+      "顶层底层",
+      "28 铜线",
+      "126 个异网"
+    ],
+    "evidence": [
+      "esp32-poe-layer-calibration.scope",
+      "esp32-poe-layer-calibration.rows",
+      "esp32-poe-layer-calibration.identities",
+      "esp32-poe-layer-calibration.keepouts",
+      "esp32-poe-calibrated-preview.nets",
+      "esp32-poe-calibrated-preview.blocked"
+    ]
+  },
+  {
+    "id": "holdout.esp32-poe-gap-pour-clearance",
+    "scope": "holdout-v2",
+    "title": "ESP32-PoE 底层 /ESP_EN 到 GND、Earth 与 Net-(C2-Pad2) 铺铜并集的制造图净距",
+    "summary": "LCEDA Pro 4.1.128 与 ChatElectra 0.6.1 的两份底层 Gerber 使两条 6 mil 锚线 ie1509、ie1506 分别唯一配准至全层第 4126、4120 行。GND、Earth、Net-(C2-Pad2) 分别有 37、2、1 个填充。对三网并集，拟议直连在 Gerber 栅格上的净距为 431800 nm；计入配准位移与半径误差后，SDK 候选的净距为 431797–431803 nm，约 17 mil。最近边没有单网属性。默认 Track 对 Copper/Plane Zone 单元为 0.1524 mm，但目标网及 GND 的 Copper Safe Spacing 均为空，另两个框的网名大小写与规则原文不同。规则适用性为 unknown，工作台仍为 unsupported，板上保留一根飞线。",
+    "requires": "限明确遮盖底层 /ESP_EN 的 OLIMEX ESP32-PoE Rev D 工程、同一组飞线与锚点、三个框的完整清单及已登记的 0.6.1 包。此项为拟议直线至当前导出铺铜的几何测量。判断 6 mil 门限是否适用需有当前层、区域和实际网名对应的工程规则，验证电气性能还需实板测量。",
+    "keywords": [
+      "ESP32-PoE",
+      "/ESP_EN",
+      "Gerber",
+      "制造图",
+      "底层铺铜",
+      "三网并集",
+      "17 mil",
+      "431797",
+      "431803",
+      "Earth",
+      "Net-(C2-Pad2)",
+      "GND",
+      "Copper Safe Spacing",
+      "regional-rule-applicability-unresolved",
+      "ie1509",
+      "ie1506",
+      "6 mil 门限"
+    ],
+    "evidence": [
+      "esp32-poe-gap-manufacturing.nets",
+      "esp32-poe-gap-manufacturing.registration",
+      "esp32-poe-gap-manufacturing.geometry",
+      "esp32-poe-gap-manufacturing.references"
+    ]
   }
 ]

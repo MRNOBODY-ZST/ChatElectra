@@ -448,5 +448,25 @@
     "scope": "key-gle",
     "query": "KEY1 重填后 e1167 对 e37e7 的间距项消失，完整原版做相同重填是否也消失？",
     "expected": "keygle.paired-workbench-refill"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "ESP32-PoE 默认 Track 单独把上限降到 5 mil，目标网顶底各报几条宽度违规？",
+    "expected": "holdout.esp32-poe-calibrated-width"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Rev D 底层 ie3780 禁线区距拟布直铜的 1243.543 mil 是什么下界？",
+    "expected": "holdout.esp32-poe-calibrated-width"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "ESP32-PoE 底层 /ESP_EN 到三种铺铜并集在 SDK 坐标上的 Gerber 净距区间是多少？",
+    "expected": "holdout.esp32-poe-gap-pour-clearance"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "ESP32-PoE 的 17 mil 能只归到 GND，并据此宣布 6 mil 门限和实际电气性能达标吗？",
+    "expected": "holdout.esp32-poe-gap-pour-clearance"
   }
 ]

@@ -36,6 +36,8 @@ node extension/scripts/plan-selected-net.mjs @routeArgs
 
 在 4.1.128 的两层信号板上，如果底层断口沿用两端的实际宽度、目标网直接引用默认 Track 且仅有已校准的单行，查看 `ruleSources.widthRegionCheck`。它并列记录原生区域、层、禁止类型及到候选的包围盒间距下界。类型 5 禁布线，7 禁覆铜。仍须核对局部实际铜和整板异网规则。ESP32-PoE 的冻结预览通过这一步后停在底层 GND 的 37 个填充片段。[七组 DRC 对照](../../../evaluation/rule-regression/esp32-poe-r1-target/calibration.md) · [冻结预览](../../../evaluation/rule-regression/esp32-poe-r1-calibrated/README.md)
 
+当制造图包含多个异网铺铜且没有逐区域网名属性时，报告候选到已核实的网名并集的区间，同时报告 `nominalRuleReview`。ESP32-PoE 的底层 `/ESP_EN` 拟布线到 GND、Earth 与 Net-(C2-Pad2) 并集约 17 mil，规则适用性因区域和空引用仍为 `unknown`。在知识 MCP 中调用 `kb_show({id:"holdout.esp32-poe-gap-pour-clearance"})` 可取两个锚点、净距上下界与规则原文。[两份制造图及离线复算](../../../evaluation/rule-regression/esp32-poe-r1-calibrated/manufacturing/README.md)
+
 在多网板上，查看 `ruleSources.netScan` 的总网数、页数和已覆盖异网数。全板有 32 至 256 网、每网恰有一项直接赋值、没有网对或区域例外时，工作台可合并完全相同的规则分配。回执 `strategy: identical-direct-assignments` 给出实际调用规则解析的代表数 `inspectedRepresentatives`。具有更严间距的异网仍逐名列出。遇网类、区域规则或未知分配结构会逐网查询。全板超过 256 网或本次扫描超过 45 秒会报告预算耗尽。缩小布线窗口无法减少需要核对的全板网名。
 
 直线断口遇到贴近端点的既有线时，`directGapClearedLines` 记录按中心线与两段实际宽度核过净距的图元数和最多 32 个 ID。用 `inspectRegion` 回查线段两端、线宽和同层归属。临界相切、SDK 线形与包围盒不一致、弧线或焊盘仍接受保守的障碍检查。`courtyardGraphics` 单独记录从当前板原生图层读回名称与类型、且确认归属封装的无网占位外框。其他板的同编号自定义层需要重新取证。[TinyFPGA-BX 的原始对象与图层](../../../evaluation/rule-regression/tinyfpga-net-rule-scan.md)

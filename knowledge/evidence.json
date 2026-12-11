@@ -436,6 +436,33 @@
       "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/4bf26f5fa2cb24266d8b240b8462f4432172751e/evaluation/native-holdout/paired-workbench-refill-3/README.md",
       "retrieved": "2026-12-10",
       "sha256": "82aa9c4a495b23cac34a639b2f8b9ddd771f6ac09246a0a5e01cf95a287fa06d"
+    },
+    "esp32-poe-layer-calibration": {
+      "title": "ESP32-PoE 两层默认线宽与区域的原生校准",
+      "publisher": "ChatElectra",
+      "revision": "6cad0c8fb03c1f08419c1fc219b1df84eee5007f",
+      "path": "evaluation/rule-regression/esp32-poe-r1-target/calibration.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/6cad0c8fb03c1f08419c1fc219b1df84eee5007f/evaluation/rule-regression/esp32-poe-r1-target/calibration.md",
+      "retrieved": "2026-12-10",
+      "sha256": "aa64ad3ac5c1998a922a828e88619d8d00e8bd9a79e6ab54a91a457077dab172"
+    },
+    "esp32-poe-calibrated-preview": {
+      "title": "ESP32-PoE 默认线宽校准后的工作台预览",
+      "publisher": "ChatElectra",
+      "revision": "d51b0ba6ae87dcb043c9728a0372afa0e4fc939e",
+      "path": "evaluation/rule-regression/esp32-poe-r1-calibrated/README.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/d51b0ba6ae87dcb043c9728a0372afa0e4fc939e/evaluation/rule-regression/esp32-poe-r1-calibrated/README.md",
+      "retrieved": "2026-12-10",
+      "sha256": "f61b76de3a2e5e6e05e174132ae61f7424952dcf1e5dd5e1b535c3a8087121a3"
+    },
+    "esp32-poe-gap-manufacturing": {
+      "title": "ESP32-PoE 三种底层铺铜的配准与间距门限",
+      "publisher": "ChatElectra",
+      "revision": "1214227fdc342dcd7395c6cfdd579392c464e48f",
+      "path": "evaluation/rule-regression/esp32-poe-r1-calibrated/manufacturing/README.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/1214227fdc342dcd7395c6cfdd579392c464e48f/evaluation/rule-regression/esp32-poe-r1-calibrated/manufacturing/README.md",
+      "retrieved": "2026-12-10",
+      "sha256": "2026b735e1e61b4c5f10b1034bdae4f4823e502a74ca075691d0c5c54745a78b"
     }
   },
   "passages": {
@@ -1556,6 +1583,86 @@
         37
       ],
       "excerpt": "本项记录在原先冻结的 R1 试次之后。早期工作台预览曾通过铺铜测量，随后在同网续段和旋转焊盘处返回 `endpoint-obstructed`。加上实际续段和光绘焊盘判定后，开发中的首次配对写入成功，验收器跨路径重开时发现宿主分配了不同的本地工程 ID，终止于重填前。修正为在原工作路径打开结果板后，下一次运行和本页独立检出的复测均完成了重填与冷重开。原先的研究专用 `routePathCopy`、游离 PCB 和旧 R1 试次均有各自记录。[早期整板复制与研究案例](../whole-board.md)"
+    },
+    "esp32-poe-layer-calibration.scope": {
+      "source": "esp32-poe-layer-calibration",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "在独立的 Rev D 遮盖工程上，用宿主 4.1.128 修改默认线宽范围，逐组读取写入后的实际数值和完整 DRC，再按 `/ESP_EN` 全部 28 个原生铜线 ID 核对。单设键 1 时，最小、最大宽度同时作用于顶层与底层。显式键 2 优先作用于底层。目标飞线两端的 6 mil 铜在下限升至 8 mil 或上限降至 5 mil 时均被准确标出。试验未创建新铜，恢复默认规则后全板回到最初的 42 项 DRC。[逐组规则、DRC 与原生锚线](track-calibration.json)"
+    },
+    "esp32-poe-layer-calibration.rows": {
+      "source": "esp32-poe-layer-calibration",
+      "lines": [
+        5,
+        13
+      ],
+      "excerpt": "| 第 1 行范围，mil | 显式第 2 行范围，mil | 顶层目标铜线宽违规 | 底层目标铜线宽违规 | 全板 DRC 数 |\n| --- | --- | ---: | ---: | ---: |\n| 6–100（原始） | 无 | 0 | 0 | 42 |\n| 8–100 | 无 | 11 | 5 | 1220 |\n| 4–5 | 无 | 20 | 8 | 2901 |\n| 8–100 | 6–100 | 11 | 0 | 440 |\n| 6–100 | 4–5 | 0 | 8 | 1757 |\n| 6–100 | 8–100 | 0 | 5 | 822 |\n| 6–100（恢复） | 无 | 0 | 0 | 42 |"
+    },
+    "esp32-poe-layer-calibration.identities": {
+      "source": "esp32-poe-layer-calibration",
+      "lines": [
+        15,
+        15
+      ],
+      "excerpt": "28 条目标铜线中 20 条在顶层、8 条在底层。在七组条件下，按每根铜的真实宽度计算出的超界图元集合与宿主的 `Track Error` ID 集合逐项相符。规则使用 mm，采样程序保留请求值与宿主回读值；部分 0.1524 mm 回读为 0.15239999999999998 mm。原始与恢复条件中，两个锚线各有一项原生 `No Connection`。[离线复算器](../../review_esp32_track_layers.py)"
+    },
+    "esp32-poe-layer-calibration.keepouts": {
+      "source": "esp32-poe-layer-calibration",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt": "规则定义接口 `getRegionRules()` 返回空数组，全板区域图元接口 `pcb_PrimitiveRegion.getAll()` 有 8 个禁布/禁覆铜区域。底层唯一禁线区 `ie3780` 的包围盒为 x=3905.4…3975.1、y=−6690.1…−6290.4 mil。用包含圆帽的拟布 6 mil 直铜包围盒计算，两框的最短距离向下取至 0.001 mil 为 **1243.543 mil**，这是两物理形状间距的下界。另有 6 个仅禁止覆铜的区域，其中最近的底层区域 `ie3778` 的间距下界为 672.899 mil。顶层禁线区 `ie3779` 与底层禁线区使用相同轮廓。[所有区域的原生类型、边框与多边形](track-calibration.json)"
+    },
+    "esp32-poe-calibrated-preview.nets": {
+      "source": "esp32-poe-calibrated-preview",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "冻结版本 `d185804` 在独立工程和 0.6.0 正式插件上运行了 R1 只读预览，用时 **23.982 秒**。工作台从三页读齐 127 个网名，逐一核对 126 个异网，没有异网采用更严的标称间距。目标线宽 6 mil 落在默认行 6–100 mil 范围内。区域专用接口列出 8 个原生区域，通用索引列出 31 个 `Region` 摘要，底层禁线区 `ie3780` 到拟布直铜的包围盒距离下界为 1243.543 mil。[冻结输入与运行回执](frozen/esp32-poe-R1-deterministic-1.json) · [线宽及区域的独立校准](../esp32-poe-r1-target/calibration.md)"
+    },
+    "esp32-poe-calibrated-preview.blocked": {
+      "source": "esp32-poe-calibrated-preview",
+      "lines": [
+        5,
+        5
+      ],
+      "excerpt": "经过规则检查后，完整预览返回 `unsupported / unmodeled-region-geometry`。唯一阻碍是底层 GND `Pour ie3785`，优先级 5、实心，关联 37 个 fill。它的框包含 x=3635.000039…3653.000039、y=−5079.999961…−4803.000039 mil 的查询窗口。候选数为零，未创建或保存布线副本。该结果说明这块板已能从目标层规则继续进入铺铜核验。[归档索引和 SHA-256](frozen/diagnostics.json)"
+    },
+    "esp32-poe-gap-manufacturing.nets": {
+      "source": "esp32-poe-gap-manufacturing",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "0.6.0 的独立制造导出发现，底层共有三个带网名和实际填充的母区。Earth 的 `ie3782` 优先级为 2、含 2 个 fill；Net-(C2-Pad2) 的 `ie3783` 优先级为 3、含 1 个；GND 的 `ie3785` 优先级为 5、含 37 个。原始断口采集因源文件与 SDK 的锚线小数位不同退出。随后绑定现有底层锚线 `ie1509` 导出了全层和仅 CopperFilled 两份制造图。这一组采集的图元身份为已存在的铜线。[第一次导出的作用范围、规则与退出原因](report.json) · [实铜帧和两个输出摘要](plots/native.json)"
+    },
+    "esp32-poe-gap-manufacturing.registration": {
+      "source": "esp32-poe-gap-manufacturing",
+      "lines": [
+        13,
+        13
+      ],
+      "excerpt": "在 4.1.128 宿主、ChatElectra 0.6.1 安装包 SHA-256 `03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce` 上重新导入同一掩码。测量以 SDK 原坐标为准，两次检查飞线、锚线、工程、板号、图页、原生规则和全部底层填充签名。两个 6 mil 锚线分别唯一配准到全层 GBL 第 4126 和 4120 行。仅铺铜 GBL 包含三个网的 40 个区域，铜块与全图一致。两种输出间均使用相同的 10 nm 坐标栅格。[最终现场回执](gap/report.json) · [制造采集及两次签名](gap/plots/native.json)"
+    },
+    "esp32-poe-gap-manufacturing.geometry": {
+      "source": "esp32-poe-gap-manufacturing",
+      "lines": [
+        15,
+        15
+      ],
+      "excerpt": "在制造图坐标上，两端连成的假设直线直径为 152400 nm，距全部底层异网铺铜并集的边到边距离为 **431800 nm**。将端点登记的位移上界 2 nm 与半径差上界 1 nm 计入后，本次 SDK 原坐标候选的间距为 **431797–431803 nm**，约 **17 mil**。上界见证来自只含铺铜的 GBL 第 1665 行所标记的区域。该导出没有逐区域的网名属性，最近边只能归于三网并集。整段板上仍有一根飞线，这里测量的是拟议直线。[全底层](gap/plots/bottom-full.gbl) · [仅铺铜](gap/plots/bottom-copperfilled.gbl)"
+    },
+    "esp32-poe-gap-manufacturing.references": {
+      "source": "esp32-poe-gap-manufacturing",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt": "几何核验返回 `bounded`，适用门限核验返回 `unknown / regional-rule-applicability-unresolved`。原生默认表的 Track 对 Copper/Plane Zone 单元为 0.1524 mm，但 `/ESP_EN` 和 GND 的 `Copper Safe Spacing` 均为空。单独解析这一项返回 `unresolved-spacing-reference:/ESP_EN`。另外两个铺铜框网名为 `Earth` 和 `Net-(C2-Pad2)`，而规则原文中存在的是 `EARTH` 与 `NET-(C2-PAD2)`。只有重新核实各网的实际规则适用性后才能作合规判断。本次保留制造图测距，工作台预览继续返回 unsupported。[逐网实际字符串与规则矩阵](gap/report.json)"
     }
   }
 }
