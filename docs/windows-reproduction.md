@@ -43,7 +43,17 @@ $session = Read-Host '请输入与当前 EDA 窗口匹配的 sessionId'
 node extension/scripts/smoke-mcp.mjs --session $session --info-only
 ```
 
-返回 JSON 的 `bridge.name` 应为 `ChatElectra`，`bridge.version` 应与构建包一致。使用 Codex 或 Claude Code 时，从这个受信的仓库目录启动 Harness，使用项目中的官方 stdio MCP 配置。下面三个默认案例可直接通过辅助程序运行，无需模型账户。它们自己新建工程与隐藏会话。如果该会话需要显式装入本地构建包，报告记录 `bridge.source = packaged-entry`。[Harness 接入与第一次读板](../README.md)
+返回 JSON 的 `bridge.name` 应为 `ChatElectra`，`bridge.version` 应与构建包一致。要读自己的板，在刚选的窗口中双击目标 PCB，让它成为活动页。用同一个 PowerShell 读取板号和图元计数。
+
+```powershell
+$boardCheck = node extension/scripts/smoke-mcp.mjs --session $session | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw $boardCheck.error }
+$boardCheck.board | Select-Object boardId,counts
+```
+
+命令行报告中的 `board.boardId` 是当前 PCB 的 UUID。使用 Codex 或 Claude Code 时，可从受信的仓库目录启动客户端，让它向工作台 `inspect_active_board` 传同一个 `session`。该工具将 `boardId` 放在结果顶层，后续查询传回这个值即可绑定目标板。要在其他 PCB 项目目录启动客户端，可按接入说明安装项目配置。[在自己的工程接入 Harness](../companion/README.md)
+
+下面三个默认案例可直接通过辅助程序运行，无需模型账户。它们自己新建工程与隐藏会话。如果该会话需要显式装入本地构建包，报告记录 `bridge.source = packaged-entry`。
 
 ## 3. 先跑 C，练习核对运行记录
 
@@ -77,7 +87,7 @@ $aReport = Get-Content -LiteralPath (Join-Path $a.directory 'report.json') -Enco
 $aReport | Select-Object sourceBoardId,routedBoardId,verifiedRefs,engineeringDrcPassed
 ```
 
-A 的原生工程在本次运行目录的 `input/`，截图、Gerber ZIP、BOM 和贴片表在 `output/`。这块板用于测试已有 PCB 的局部改版，工程内附的原理图页为空。仓库实测有 25 个器件、8 个移动的串阻、16 个已连通的目标网，重开后整板 DRC 从 33 降至 0。[A 的输入、验收与制造导出](../tests/cases/mcu-2l/README.md)
+A 的原生工程在本次运行目录的 `input/`，截图、Gerber ZIP、BOM 和贴片表在 `output/`。这块板用于测试已有 PCB 的局部改版，工程内附的原理图页为空。仓库实测有 25 个器件、8 个移动的串阻、16 个已连通的目标网，重开后整板 DRC 从 33 降至 0。源板计数中含一项 Import Changes / Netlist Error，PCB-only 副本不再报告这一项。要检查配套原理图与 PCB 的引脚映射，可使用 B 案例。[A 的输入、验收与制造导出](../tests/cases/mcu-2l/README.md) · [A 的逐轮 DRC 与原理图范围](../evaluation/claude-mcu/540eb29-1e8057ab/README.md)
 
 ```powershell
 $b = python companion/chatelectra.py --runs $runs run eco-4l-bank | ConvertFrom-Json
@@ -88,11 +98,20 @@ $bReport | Select-Object sourceBoardId,partCount,terminalCount,netCount
 $bReport.variants | ForEach-Object { [pscustomobject]@{direction=$_.alternate.name; board=$_.replacement.copyId} }
 ```
 
-B 的原理图、源板、两个改位中间板和两块最终板在 `output/`，独立重开的工程副本在 `reopened/`。两轮均移动 J2、R1、R2，每轮换下 4 根旧线，写入 8 个顶层线段。辅助程序在新会话回读源板和两块最终板，逐板核对 44 个器件与 88 个焊盘、43 网零飞线及全板零 DRC。要让外部模型参与位置决策，先配置可访问模型的 Codex CLI，再重跑带 `--model` 的案例。B 会分别记录两个方向的模型调用。[B 的固定输入](../tests/cases/eco-4l/bank/contract.json) · [两次模型决策](../tests/cases/eco-4l/bank/model/bank-report.json)
+B 的原理图、源板、两个改位中间板和两块最终板在 `output/`，独立重开的工程副本在 `reopened/`。两轮均移动 J2、R1、R2，每轮换下 4 根旧线，写入 8 个顶层线段。辅助程序在新会话回读源板和两块最终板，逐板核对 44 个器件与 88 个焊盘、43 网零飞线及全板零 DRC。[B 的固定输入](../tests/cases/eco-4l/bank/contract.json)
+
+### 使用 Codex 或 Claude Code 参与决策
+
+前文默认命令按夹具输入运行。要复现模型决策，先在本机配置对应的 CLI，使它能够访问模型。当前控制器的 A、B、C 都支持 `--model`（默认 Codex），也可以显式选择 `--harness codex` 或 `--harness claude`。A 根据实测 DRC 选串阻列位。B 从同一源板分别决定东北和东南两组位姿。C 在锁铜隔断处根据所给证据决定是否停止和恢复。以下命令各自启动一次新的实机案例。[B 的 Codex 两次决策](../tests/cases/eco-4l/bank/model/bank-report.json) · [B 的 Claude 两次决策](../tests/cases/eco-4l/bank/claude/README.md)
 
 ```powershell
 python companion/chatelectra.py --runs $runs run eco-4l-bank --model
+python companion/chatelectra.py --runs $runs run mcu-2l --harness claude
+python companion/chatelectra.py --runs $runs run eco-4l-bank --harness claude
+python companion/chatelectra.py --runs $runs run blocked-channel --harness claude --evidence-mode verified-enclosure
 ```
+
+最后一条复现 Claude 使用闭环验证工具的 C 案例。省略 `--evidence-mode` 时，Claude 在 C 中默认读取两网原始数据（`net-reads`），这是另一组实验。每次运行结束后，使用返回的 `id` 重跑 `verify`，按 `directory` 查看该次日志与报告。[C 的闭环工具回执](../evaluation/claude-enclosure-v060/README.md) · [C 的双网读取记录](../tests/cases/blocked-channel/claude/runs.json)
 
 ## 5. 在 EDA 中打开自己生成的工程
 
@@ -119,8 +138,10 @@ $result = Join-Path $env:TEMP ('ChatElectra-check-' + [guid]::NewGuid().ToString
 python companion/check_checkout.py $result --revision 300d016 --sha256 2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d
 ```
 
-该提交的扩展在 Windows 11、Node 24.14.0、Python 3.13.11 上重建，与 0.6.0 发布包逐字节一致。输出目录包含 `.eext`、每阶段原始日志、Skill 测试及 `report.json`。冻结代码的 264 项扩展测试通过。三个模型案例的五处实际宿主加载各自记录了同一 SHA-256。切换自有提交时换成相应的 `--revision`。如需取得属于自己的工程及运行 ID，按前文实机步骤执行。[本版实机验收](evidence/qualification-v060.json) · [正式安装包与校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0)
+该提交的扩展在 Windows 11、Node 24.14.0、Python 3.13.11 上重建，与 0.6.0 发布包逐字节一致。输出目录包含 `.eext`、每阶段原始日志、Skill 测试及 `report.json`。冻结代码的 264 项扩展测试通过。三个 Codex 模型案例的五处实际宿主加载各自记录了同一 SHA-256。[本版实机验收](evidence/qualification-v060.json) · [正式安装包与校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0)
+
+`--revision` 只决定临时检出的版本，当前工作目录仍处在原来的提交。`300d016` 的控制器仅在 C 提供 `--harness` 参数。前文的工作台 `inspect_active_board` 与 A、B、C 三个 Claude 命令在 `540eb29` 及当前主线均可使用。要重建自有版本，将 `--revision` 换为对应提交，并将 `--sha256` 换成该版本的已知包摘要或省略该参数。[Claude 案例 A 的控制器与宿主版本](../evaluation/claude-mcu/540eb29-1e8057ab/README.md)
 
 ## 记录一次独立复现
 
-如果你在另一台电脑上试用，可以在项目 Issues 附上提交号、EDA 与插件版本、Node/Python 版本、使用的案例和是否加了 `--model`。成功时附三份 `verify` 返回的案例名、运行 ID 与 `reportHash`，并记录在工程树实际打开的 PCB 或原理图。失败时附上失败命令、具体阶段、相关错误行及重试结果。公开粘贴前可隐去 Windows 用户路径和账户信息。[提交使用反馈](https://github.com/MRNOBODY-ZST/ChatElectra/issues)
+如果你在另一台电脑上试用，可以在项目 Issues 附上提交号、EDA 与插件版本、Node/Python 版本、使用的案例、是否启用模型与实际选择的 CLI。Claude 案例 C 另记 `--evidence-mode`。成功时附上每次 `verify` 返回的案例名、运行 ID 与 `reportHash`，并记录在工程树实际打开的 PCB 或原理图。失败时附上失败命令、具体阶段、相关错误行及重试结果。公开粘贴前可隐去 Windows 用户路径和账户信息。[提交使用反馈](https://github.com/MRNOBODY-ZST/ChatElectra/issues)

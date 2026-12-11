@@ -1,6 +1,6 @@
 # ChatElectra 工程验收辅助程序
 
-在仓库根目录运行。需要 Python 3.11+、Node.js 22+、构建好的扩展和可连接的 LCEDA Pro。本地 SQLite 记录每次运行的 ID、状态、开始/结束时间、报告 SHA-256 和故障原因。每次运行会打开独立的隐藏编辑器，只读当前用户工程之外的自制夹具，并在该夹具内测试写入。它会保存实际报告、输入参数、工具输出和该案例的画布，便于关闭编辑器后复查。
+在仓库根目录运行。实机案例需要 Python 3.11+、Node.js 22+、构建好的扩展和可连接的 LCEDA Pro。`run` 为自制夹具打开独立的隐藏编辑器，在运行目录保存输入、日志和验收报告。本地 SQLite 记录运行 ID、状态、开始与结束时间，以及成功报告的 SHA-256 或故障原因。A、B 另存原生工程和画面。C 回读恢复后的板并保存隔断证据，再清理临时工程。
 
 首次在 Windows 安装时，可按步骤核对官方系统库、桌面插件与 CLI 连接，运行案例并按报告的 UUID 在工程树打开对应 PCB。[从零复现 A、B、C](../docs/windows-reproduction.md)
 
@@ -21,7 +21,7 @@ claude
 
 接入器将三个服务加到项目的 `.codex/config.toml` 与 `.mcp.json`。官方 `lceda` 运行本机 LCEDA CLI 的 `--mcp stdio`。知识与工作台服务使用安装时的 Python 和 checkout 内脚本的绝对路径。LCEDA CLI 未加入 PATH 时，在 `plan` 和 `install` 后附 `--lceda 'C:\Program Files\lceda-pro\lceda-pro.exe'`。工作台启动子规划器时也使用这个可执行文件。
 
-接入器为每个仓库 Skill 生成两个轻量入口，分别放在工程的 `.agents/skills` 与 `.claude/skills`。入口指向 checkout 中的完整正文，指明脚本、相邻案例、用户输入与输出各自的根目录。可以在客户端中先提问「请用项目知识库查询 LCEDA Pro 网络类的线宽和间距，附出处」。知识检索可在 EDA 关闭时使用。要读取实际 PCB，再按项目约定绑定已打开的 session 和 PCB UUID。Codex 要求信任项目才会加载工程设置，Claude Code 首次启用项目 MCP 时按客户端提示核对服务器命令。[Codex 项目配置](https://developers.openai.com/codex/config-basic) · [Codex Skills](https://developers.openai.com/codex/skills) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Claude Code Skills](https://code.claude.com/docs/en/skills)
+接入器为每个仓库 Skill 生成两个轻量入口，分别放在工程的 `.agents/skills` 与 `.claude/skills`。入口指向 checkout 中的完整正文，指明脚本、相邻案例、用户输入与输出各自的根目录。可以在客户端中先提问「请用项目知识库查询 LCEDA Pro 网络类的线宽和间距，附出处」。知识检索可在 EDA 关闭时使用。首次读取实际 PCB 时，先在 EDA 激活目标 PCB，用 `lceda-pro session list` 核对其工程会话，向工作台 `inspect_active_board` 传该 `session`。后续工程调用使用返回的 `boardId`。Codex 要求信任项目才会加载工程设置，Claude Code 首次启用项目 MCP 时按客户端提示核对服务器命令。[Codex 项目配置](https://developers.openai.com/codex/config-basic) · [Codex Skills](https://developers.openai.com/codex/skills) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Claude Code Skills](https://code.claude.com/docs/en/skills)
 
 更新 checkout 后再次运行 `install` 即可同步 Skill 列表与命令路径。配置含这台机器的绝对路径，团队其他成员应在各自的检出目录执行接入。同名但配置不同的服务、同名的私有 Skill 或被手工修改的受管理入口会在写入前报告所在文件。任一已存在的等价服务仍由用户管理。卸载时使用以下命令。
 
@@ -45,8 +45,8 @@ python $library import './装配说明.md' --scope project:fixture-r7 --id notes
 ## 在 ChatElectra 仓库运行验收案例
 
 ```powershell
-npm --prefix extension ci
-npm --prefix extension run build
+npm.cmd --prefix extension ci
+npm.cmd --prefix extension run build
 python companion/chatelectra.py doctor
 python companion/chatelectra.py run locked-guard
 python companion/chatelectra.py run shared-corridor --native
@@ -55,13 +55,14 @@ python companion/chatelectra.py run mcu-2l
 python companion/chatelectra.py run eco-4l
 python companion/chatelectra.py run eco-4l-bank
 python companion/chatelectra.py list
-python companion/chatelectra.py verify <运行ID>
+$runId = Read-Host '请输入要复核的运行 ID'
+python companion/chatelectra.py verify $runId
 ```
 
 - `doctor` 探测 Node、SQLite 知识索引与官方 MCP 传输。要核对正在打开的某块 PCB，使用工程 README 中带 session 和板 ID 的 smoke 命令。
 - `locked-guard` 验证单网绕开锁线与封堵窗口。 `shared-corridor` 在同一个副本上检查共享通道的两网，`--native` 额外建立一份原生路由对照副本。 `blocked-channel` 在双层 PCB 上验证锁定铜环的不可达证明与基线恢复。
 - `verify` 离线复核归档的验收字段、夹具摘要、报告以及已记录的截图哈希。重新测量实际 PCB 可以再次运行 `run`，每次都有独立工程和运行 ID。
-- 新运行的 `manifest.json` 在创建运行目录前记录 Git 修订、工作树是否干净，以及控制器目录中的 Python、JavaScript 和扩展 npm 清单的逐文件 SHA-256。用 `python companion/chatelectra.py verify <运行ID> --compare-sources` 核对本机这些文件的实际字节，包括行尾。根文档的改动会影响工作树状态，只有被列入哈希范围的文件才影响逐文件核对。运行中工程师改文件、操作系统、模型服务和已安装的宿主包另查相应回执。早期运行可继续用普通 `verify`。
+- 新运行在创建目录前采集 Git 修订、工作树是否干净，以及控制器目录中的 Python、JavaScript 和扩展 npm 清单的逐文件 SHA-256，随后将这些数据写入 `manifest.json`。用 `python companion/chatelectra.py verify $runId --compare-sources` 核对本机这些文件的实际字节，包括行尾。根文档的改动会影响工作树状态，只有被列入哈希范围的文件才影响逐文件核对。运行中工程师改文件、操作系统、模型服务和已安装的宿主包另查相应回执。早期运行可继续用普通 `verify`。
 - Windows 默认把记录保存在当前用户的 `%LOCALAPPDATA%\ChatElectra\runs`。可在子命令前加 `--runs <目录>` 切换存储位置。强制结束进程后，可能保留 `running` 记录；按日志和宿主状态核对那一次运行。未完成的记录会保留用于排查。
 
 [双层不可达案例](../tests/cases/blocked-channel/README.md) · [共享通道实机记录](../tests/cases/shared-corridor/run.json) · [单网实机记录](../docs/evidence/route-selected-nets.json)
@@ -74,22 +75,40 @@ python companion/chatelectra.py verify <运行ID>
 python companion/chatelectra.py run eco-4l-bank
 python companion/chatelectra.py run eco-4l-bank --model
 python companion/chatelectra.py run eco-4l-bank --harness claude
-python companion/chatelectra.py verify <运行ID>
+$runId = Read-Host '请输入要复核的 B 运行 ID'
+python companion/chatelectra.py verify $runId
 ```
 
-默认按冻结的两组位移运行。`--model` 需要本机可用的 Codex CLI、已配置的模型和访问权限，会把东北与东南指令分别交给模型。每次决策读取活动源板的器件及焊盘，将返回的器件 ID、坐标和网名绑定到实际写入。两份决策记录保存在 `output/model-north-east.json` 和 `output/model-south-east.json`。离线 `verify` 会检查工程文件、截图与报告的 SHA-256，再核对两组模型动作、两份局部换线记录和重开后的实测数据。运行 ID 和本机路径保存在 SQLite 中，复制 `output/` 到新目录后即可另行打开工程。
-`--harness claude` 使用 Claude Code 的严格 stdio MCP 配置，实际调用同一个 `inspect_placement_group`，并把模型名、结构化输出、工具请求和工作台回执一起写入模型报告。两种 Harness 都必须返回源板真实器件 ID、绝对坐标和四条受影响网络，控制器随后按同一套宿主回读、ECO、重开与 DRC 验收。
+默认按冻结的两组位移运行。用 `--model` 或 `--harness codex` 调用已配置的 Codex CLI，用 `--harness claude` 调用已配置的 Claude Code。两种模型各自从同一源板查询器件和焊盘，为东北、东南两次改位分别返回器件 ID、绝对坐标和四条受影响网络。两份决策分别保存在 `output/model-north-east.json`、`output/model-south-east.json`。Claude 案例在运行时核对工具调用和返回的配对 ID，以及工作台日志中的请求和完成事件。模型报告保留模型名、所请求的位号、工具返回的板与器件观测、最终动作。[Claude 双方向原始回执与离线重放](../tests/cases/eco-4l/bank/claude/README.md)
+
+离线 `verify` 检查工程文件、截图与报告的 SHA-256，再核对两份换线记录和重开实测。模型模式还会校验模型动作。运行目录位于 `--runs` 指定的根目录下，子目录名为运行 ID，`run` 的 `directory` 字段返回其绝对路径。复制其中的 `output/` 到新目录后即可另行打开工程。
 
 ## 按 PCB 版本查询局部几何
 
-先从指定的编辑器会话导出观察窗口，然后写入本地 SQLite。每份快照绑定工程、PCB、原生配置与几何的 revision，以及观察区域。导出前后 revision 不一致时丢弃结果。文件里包含该窗口的网名、对象身份和几何，应保存在选定的工程资料目录。
+先从指定的编辑器会话导出观察窗口，然后写入本地 SQLite。每份快照绑定工程、PCB、原生配置与几何的 revision，以及观察区域。导出前后 revision 不一致时丢弃结果。文件里包含该窗口的网名、对象身份和几何，应保存在选定的工程资料目录。示例窗口为 mil 坐标，运行时可改为目标区域。导出需要新的文件名。
 
 ```powershell
-node extension/scripts/board-snapshot.mjs --session <session> --board <pcb-uuid> --bounds 100,300,900,700 --out before.json
-python companion/eir.py --db ./board.sqlite3 ingest ./before.json
-python companion/eir.py --db ./board.sqlite3 query <snapshot> --box 480,410,520,590
-python companion/eir.py --db ./board.sqlite3 query <snapshot> --id <图元ID>
-python companion/eir.py --db ./board.sqlite3 diff <源板快照ID> <副本快照ID>
+$session = Read-Host '请输入活动 PCB 所在的 sessionId'
+$boardId = Read-Host '请输入活动 PCB 的 UUID'
+$bounds = '100,300,900,700'
+node extension/scripts/board-snapshot.mjs --session $session --board $boardId --bounds $bounds --out before.json
+if ($LASTEXITCODE -ne 0) { throw '导出源板快照失败，请检查上述错误' }
+$before = python companion/eir.py --db ./board.sqlite3 ingest ./before.json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw '源板快照入库失败' }
+python companion/eir.py --db ./board.sqlite3 query $before.snapshot --box '480,410,520,590'
+$primitiveId = Read-Host '请输入要查的图元 ID'
+python companion/eir.py --db ./board.sqlite3 query $before.snapshot --id $primitiveId
+```
+
+如果已有同工程的布线副本，在同一编辑器中将其设为活动 PCB，再用同一观察窗口导出并比较。
+
+```powershell
+$copyId = Read-Host '请输入活动副本的 PCB UUID'
+node extension/scripts/board-snapshot.mjs --session $session --board $copyId --bounds $bounds --out after.json
+if ($LASTEXITCODE -ne 0) { throw '导出副本快照失败，请检查上述错误' }
+$after = python companion/eir.py --db ./board.sqlite3 ingest ./after.json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw '副本快照入库失败' }
+python companion/eir.py --db ./board.sqlite3 diff $before.snapshot $after.snapshot
 ```
 
 几何索引用 SQLite 整数 R-tree：原生 mil 包围盒四舍六入、遇半至偶，换算成整数纳米，返回保留原始 mil 字段的记录。对象 ID、网名、锁定属性、层、原生焊盘号和坐标保留，底层对象沿用宿主的板坐标。面积查询返回包围盒相交候选。铜区等只有摘要的对象按摘要保存，实际回填与电气连通需回到宿主验证。差异只比较同工程、同一观察区域内对象，列出新增、消失、内容变化及受影响的原锁定对象。因移动而出窗口的对象亦会列为消失。
