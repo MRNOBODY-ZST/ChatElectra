@@ -165,11 +165,11 @@ def arm(work, project, raw, name, out):
         print(name, "captured", inv, len(report["recordChanges"]), flush=True)
 
 
-def prospective(work, mask_project, out):
+def prospective(work, mask_project, out, *, source_folder="masked", clone_folder="prospective"):
     """Test a speculative paired copy in a separate clone using only the masked board."""
     source_capture = json.loads((out / "masked/capture.json").read_bytes())
     pcb = source_capture["reopened"]["boardId"]
-    project, fingerprint = copy_native_project(work/"masked", mask_project, work/"prospective")
+    project, fingerprint = copy_native_project(work/source_folder, mask_project, work/clone_folder)
     dest = out/"prospective"
     dest.mkdir()
     with hidden(project) as session:
@@ -202,7 +202,7 @@ def prospective(work, mask_project, out):
         unchanged = read_stage(work, session, pcb)
     if (before["recordHashes"] != unchanged["recordHashes"] or before["ruleHash"] != unchanged["ruleHash"] or
             before["rats"] != unchanged["rats"] or Counter(map(json.dumps, before["drc"])) != Counter(map(json.dumps, unchanged["drc"])) or
-            directory_digest(work/"masked")[0] != fingerprint):
+            directory_digest(work/source_folder)[0] != fingerprint):
         raise ValueError("Prospective run changed its source")
     report = {"host":after["bridge"], "rebuildOutput":rebuilt, "session":export_session,
         "reopened":summary(after), "beforeRefill":summary(pre), "sourceReopened":summary(unchanged),

@@ -31,7 +31,7 @@ def drc_delta(a, b):
             "removed": [json.loads(k) for k in sorted((before-after).elements())]}
 
 
-def compare(directory):
+def compare(directory, *, paired_rule=False):
     def load(name):
         return json.loads((directory/name).read_bytes())
     source = load("source.json")
@@ -75,7 +75,7 @@ def compare(directory):
             "clearance":distances,"satisfiesSourceIsolation":distances["lowerNm"] >= threshold,
             "belowSourceIsolation":distances["upperNm"] < threshold,
             "drcCount":len(cap["reopened"]["drc"]), "ratlinesByNet":cap["reopened"]["ratsByNet"]}
-        if name != "prospective":
+        if name != "prospective" and not paired_rule:
             check(len(cap["recordChanges"]) == 1 and cap["recordChanges"][0]["header"] == {"type":"POURED","id":'["POURED","ie53"]'}
                   and cap["recordChanges"][0]["before"] is None, "rebuild changed non-pour records")
     copy = load("prospective/capture.json")

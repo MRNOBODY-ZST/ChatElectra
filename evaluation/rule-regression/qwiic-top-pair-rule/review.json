@@ -1,0 +1,579 @@
+{
+  "targetNet": "ENCODER_A",
+  "sourceTopGroundIsolationMil": 10.0,
+  "arms": {
+    "masked": {
+      "boardId": "52caa9452ee66dee",
+      "designSha256": "df2da4bead0ffd1a51e27e5291b4050e8e95e3b45913808832d4dbce21ce347d",
+      "topGround": {
+        "frame": "ie53",
+        "layer": 1,
+        "net": "GND",
+        "region": "ie53",
+        "fills": 36,
+        "unfilledFrames": [
+          {
+            "id": "ie546ie2",
+            "net": "",
+            "layer": 1
+          }
+        ],
+        "geometrySha256": "692edbfb68bd990e4a0de208796bc637a337abf4944a914a868f66727c6782e1"
+      },
+      "gerberSha256": {
+        "top-full.gtl": "87cf0b69cce962760847b7e88670714730b9a265a601cabc02ac796e1614889c",
+        "top-copperfilled.gtl": "14cf3535471f8a12a3d8cf0df823ace966bb390830ffb4626859a2f35ce84f58"
+      },
+      "identicalFullAndFilteredCopperSection": true,
+      "registeredAnchors": [
+        {
+          "id": "ie178",
+          "line": 2426,
+          "startNm": [
+            19304000,
+            19431000
+          ],
+          "endNm": [
+            19050000,
+            19177000
+          ],
+          "diameterNm": 152400
+        },
+        {
+          "id": "ie181",
+          "line": 2431,
+          "startNm": [
+            21717000,
+            19050000
+          ],
+          "endNm": [
+            21336000,
+            19431000
+          ],
+          "diameterNm": 152400
+        }
+      ],
+      "anchorTipAbsErrorNm": [
+        [
+          0.0,
+          2.54e-09
+        ],
+        [
+          0.0,
+          2.54e-09
+        ]
+      ],
+      "axisNm": [
+        [
+          19304000,
+          19431000
+        ],
+        [
+          21336000,
+          19431000
+        ]
+      ],
+      "diameterNm": 152400,
+      "matchingTrackStrokes": [],
+      "objects": {
+        "region": 10,
+        "round-arc": 269,
+        "round-line": 263
+      },
+      "clearance": {
+        "lowerNm": 0.0,
+        "upperNm": 0.0,
+        "lowerMil": 0.0,
+        "upperMil": 0.0,
+        "upperWitness": {
+          "objectIndex": 2,
+          "primitive": "region",
+          "sourceLine": 1154,
+          "witness": "nearest-point"
+        },
+        "arcBoxesChecked": 0,
+        "requestedArcToleranceNm": 20
+      },
+      "satisfiesSourceIsolation": false,
+      "belowSourceIsolation": true,
+      "drcCount": 30,
+      "ratlinesByNet": {
+        "ENCODER_A": 1,
+        "GND": 7
+      }
+    },
+    "prospective": {
+      "boardId": "5786028cacd71090",
+      "designSha256": "a69cec76cc7885bc9a85e176decbc2b5db016ac8040fa2ab21bf396fe029c89e",
+      "topGround": {
+        "frame": "ie53",
+        "layer": 1,
+        "net": "GND",
+        "region": "ie53",
+        "fills": 36,
+        "unfilledFrames": [
+          {
+            "id": "ie546ie2",
+            "net": "",
+            "layer": 1
+          }
+        ],
+        "geometrySha256": "900b7d95cbd64a67391c1798d4a6dcf60f9bdec6e84e189f17252253af626e94"
+      },
+      "gerberSha256": {
+        "top-full.gtl": "76ab830e2ed7ae0173fdc04f116869e9589eb5af611d10ec57ad278458e31aff",
+        "top-copperfilled.gtl": "ced62f95f7812676dd74000de3ceec242407df3481bf9cc76588e8f586f752bb"
+      },
+      "identicalFullAndFilteredCopperSection": true,
+      "registeredAnchors": [
+        {
+          "id": "ie178",
+          "line": 2376,
+          "startNm": [
+            19304000,
+            19431000
+          ],
+          "endNm": [
+            19050000,
+            19177000
+          ],
+          "diameterNm": 152400
+        },
+        {
+          "id": "ie181",
+          "line": 2381,
+          "startNm": [
+            21717000,
+            19050000
+          ],
+          "endNm": [
+            21336000,
+            19431000
+          ],
+          "diameterNm": 152400
+        }
+      ],
+      "anchorTipAbsErrorNm": [
+        [
+          0.0,
+          2.54e-09
+        ],
+        [
+          0.0,
+          2.54e-09
+        ]
+      ],
+      "axisNm": [
+        [
+          19304000,
+          19431000
+        ],
+        [
+          21336000,
+          19431000
+        ]
+      ],
+      "diameterNm": 152400,
+      "matchingTrackStrokes": [
+        {
+          "line": 2503,
+          "startNm": [
+            19304000,
+            19431000
+          ],
+          "endNm": [
+            21336000,
+            19431000
+          ],
+          "diameterNm": 152400
+        }
+      ],
+      "objects": {
+        "region": 10,
+        "round-arc": 264,
+        "round-line": 256
+      },
+      "clearance": {
+        "lowerNm": 256520.0,
+        "upperNm": 256540.0,
+        "lowerMil": 10.099212598425197,
+        "upperMil": 10.1,
+        "upperWitness": {
+          "objectIndex": 214,
+          "primitive": "round-line",
+          "sourceLine": 1724,
+          "witness": "nearest-point"
+        },
+        "arcBoxesChecked": 35059,
+        "requestedArcToleranceNm": 20
+      },
+      "satisfiesSourceIsolation": true,
+      "belowSourceIsolation": false,
+      "drcCount": 28,
+      "ratlinesByNet": {
+        "GND": 7
+      }
+    },
+    "original": {
+      "boardId": "52caa9452ee66dee",
+      "designSha256": "01ba7e0245a1d6c864a03fa51fd5266be07925cdf8f4cae0f72301b4ddbcd14a",
+      "topGround": {
+        "frame": "ie53",
+        "layer": 1,
+        "net": "GND",
+        "region": "ie53",
+        "fills": 36,
+        "unfilledFrames": [
+          {
+            "id": "ie547ie2",
+            "net": "",
+            "layer": 1
+          }
+        ],
+        "geometrySha256": "4e940f4049d001cc5219069d47ccc28f4304f272f0a3c724650f24fe472c4baf"
+      },
+      "gerberSha256": {
+        "top-full.gtl": "f8400183d0f4190358b8586bb273e6b445e779011582dac16e236cf935384876",
+        "top-copperfilled.gtl": "db69a66cb067050cac7495e76c54b0cebe100f525484a649999f9e3944d44d43"
+      },
+      "identicalFullAndFilteredCopperSection": true,
+      "registeredAnchors": [
+        {
+          "id": "ie178",
+          "line": 2377,
+          "startNm": [
+            19304000,
+            19431000
+          ],
+          "endNm": [
+            19050000,
+            19177000
+          ],
+          "diameterNm": 152400
+        },
+        {
+          "id": "ie181",
+          "line": 2382,
+          "startNm": [
+            21717000,
+            19050000
+          ],
+          "endNm": [
+            21336000,
+            19431000
+          ],
+          "diameterNm": 152400
+        }
+      ],
+      "anchorTipAbsErrorNm": [
+        [
+          0.0,
+          2.54e-09
+        ],
+        [
+          0.0,
+          2.54e-09
+        ]
+      ],
+      "axisNm": [
+        [
+          19304000,
+          19431000
+        ],
+        [
+          21336000,
+          19431000
+        ]
+      ],
+      "diameterNm": 152400,
+      "matchingTrackStrokes": [
+        {
+          "line": 2376,
+          "startNm": [
+            21336000,
+            19431000
+          ],
+          "endNm": [
+            19304000,
+            19431000
+          ],
+          "diameterNm": 152400
+        }
+      ],
+      "objects": {
+        "region": 10,
+        "round-arc": 264,
+        "round-line": 256
+      },
+      "clearance": {
+        "lowerNm": 256520.0,
+        "upperNm": 256540.0,
+        "lowerMil": 10.099212598425197,
+        "upperMil": 10.1,
+        "upperWitness": {
+          "objectIndex": 214,
+          "primitive": "round-line",
+          "sourceLine": 1724,
+          "witness": "nearest-point"
+        },
+        "arcBoxesChecked": 35059,
+        "requestedArcToleranceNm": 20
+      },
+      "satisfiesSourceIsolation": true,
+      "belowSourceIsolation": false,
+      "drcCount": 28,
+      "ratlinesByNet": {
+        "GND": 7
+      }
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "copyBoardId": "5786028cacd71090",
+  "copyDrcDeltaToSource": {
+    "added": [],
+    "removed": [
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "Track",
+            "ie178"
+          ]
+        ],
+        "position": {
+          "x": 755,
+          "y": 760
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "Track",
+            "ie181"
+          ]
+        ],
+        "position": {
+          "x": 847.5,
+          "y": 757.5
+        },
+        "rule": "Common"
+      }
+    ]
+  },
+  "intermediateDrcDeltaToSource": {
+    "added": [
+      {
+        "clearance": 1,
+        "kind": "Safe Spacing",
+        "layers": [
+          1
+        ],
+        "minDistance": 0,
+        "objects": [
+          [
+            "Copper Region(Filled)",
+            "fb031434ecb3d2ed"
+          ],
+          [
+            "Track",
+            "a8e033dcbf7305c4"
+          ]
+        ],
+        "position": {
+          "x": 778.1000000000001,
+          "y": 765
+        },
+        "rule": "Qwiic_GND_ENCODER_A_top"
+      }
+    ],
+    "removed": [
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "Track",
+            "ie178"
+          ]
+        ],
+        "position": {
+          "x": 755,
+          "y": 760
+        },
+        "rule": "Common"
+      },
+      {
+        "kind": "No Connection",
+        "layers": [
+          1
+        ],
+        "objects": [
+          [
+            "Track",
+            "ie181"
+          ]
+        ],
+        "position": {
+          "x": 847.5,
+          "y": 757.5
+        },
+        "rule": "Common"
+      }
+    ]
+  },
+  "pairedTemplatePages": 2,
+  "originalElectricalSchematicImported": false,
+  "protectedChanges": [
+    {
+      "header": {
+        "id": "[\"POURED\",\"ie53\"]",
+        "type": "POURED"
+      },
+      "before": "bf29090f33ca967a6a4d45a3c0c5ba7594681a37ba16cfc16219280e1aea91a7",
+      "after": "53cc00fb69c1ceeb1064c70e174095e03cf1e730e36185919aef7476b5d745ff"
+    },
+    {
+      "header": {
+        "id": "a8e033dcbf7305c4",
+        "type": "LINE"
+      },
+      "before": null,
+      "after": "f2c2b3e2d9a18b8818f2584bec59206e1f5932c24203357a5445aae559fe9282"
+    }
+  ],
+  "qualifiesAsSourceClearanceRepair": true,
+  "frozenBenchmarkScoreChanged": false,
+  "ruleControls": {
+    "masked": {
+      "pair": {
+        "net1": {
+          "type": "net",
+          "name": "GND"
+        },
+        "net2": {
+          "type": "net",
+          "name": "ENCODER_A"
+        },
+        "rule": "safeClearance",
+        "copperRuleName": "Qwiic_GND_ENCODER_A_top",
+        "planeRuleName": null
+      },
+      "defaultRulesUnchanged": true,
+      "otherAssignmentsAndRegionsUnchanged": true,
+      "otherOriginalMatrixCellsUnchanged": true,
+      "topTrackToZoneMm": 0.254,
+      "bottomTrackToZoneMm": 0.15239999999999998,
+      "changedOnRule": [
+        {
+          "header": {
+            "id": "[\"RULE\",\"SAFE\",\"Qwiic_GND_ENCODER_A_top\"]",
+            "type": "RULE"
+          },
+          "before": null,
+          "after": "6636430edd43322b6c980ea03cf5c5c5a26bda6945af858f917fb5471bd1303b"
+        },
+        {
+          "header": {
+            "id": "[\"RULE_SELECTOR\",[[\"NET\",\"GND\"],[\"NET\",\"ENCODER_A\"]]]",
+            "type": "RULE_SELECTOR"
+          },
+          "before": null,
+          "after": "f3810c502c2f1ca78d463dbb6988482db191443dbf485666b0f857afe4827f70"
+        }
+      ],
+      "changedOnRefill": [
+        {
+          "header": {
+            "id": "[\"POURED\",\"ie53\"]",
+            "type": "POURED"
+          },
+          "before": "27d1573bc570a090b627dd5b59245c4d9ae307e02ef7f0f9c60bb88346461099",
+          "after": "bf29090f33ca967a6a4d45a3c0c5ba7594681a37ba16cfc16219280e1aea91a7"
+        }
+      ],
+      "drcDeltaAgainstUnscoped": {
+        "added": [],
+        "removed": []
+      }
+    },
+    "original": {
+      "pair": {
+        "net1": {
+          "type": "net",
+          "name": "GND"
+        },
+        "net2": {
+          "type": "net",
+          "name": "ENCODER_A"
+        },
+        "rule": "safeClearance",
+        "copperRuleName": "Qwiic_GND_ENCODER_A_top",
+        "planeRuleName": null
+      },
+      "defaultRulesUnchanged": true,
+      "otherAssignmentsAndRegionsUnchanged": true,
+      "otherOriginalMatrixCellsUnchanged": true,
+      "topTrackToZoneMm": 0.254,
+      "bottomTrackToZoneMm": 0.15239999999999998,
+      "changedOnRule": [
+        {
+          "header": {
+            "id": "[\"RULE\",\"SAFE\",\"Qwiic_GND_ENCODER_A_top\"]",
+            "type": "RULE"
+          },
+          "before": null,
+          "after": "6636430edd43322b6c980ea03cf5c5c5a26bda6945af858f917fb5471bd1303b"
+        },
+        {
+          "header": {
+            "id": "[\"RULE_SELECTOR\",[[\"NET\",\"GND\"],[\"NET\",\"ENCODER_A\"]]]",
+            "type": "RULE_SELECTOR"
+          },
+          "before": null,
+          "after": "f3810c502c2f1ca78d463dbb6988482db191443dbf485666b0f857afe4827f70"
+        }
+      ],
+      "changedOnRefill": [
+        {
+          "header": {
+            "id": "[\"POURED\",\"ie53\"]",
+            "type": "POURED"
+          },
+          "before": "903dc05826a3c05882ce336853c7806e0ee18ee5646e8eff7f39dd6cc52dcca5",
+          "after": "f1d2df335833d696c21c32670c1f6ed24f1b7d0ae658e2d060f38a044ae9886e"
+        }
+      ],
+      "drcDeltaAgainstUnscoped": {
+        "added": [],
+        "removed": []
+      }
+    }
+  },
+  "drawingControls": {
+    "masked": {
+      "selectedAperturesAndNonPourDrawCommandsIdentical": true,
+      "beforeFullGtlSha256": "38646c0ccfbd13d891ecff8ed91ed37f5cd873e86da04d5c76eef98846c8f6e2",
+      "afterFullGtlSha256": "87cf0b69cce962760847b7e88670714730b9a265a601cabc02ac796e1614889c"
+    },
+    "original": {
+      "selectedAperturesAndNonPourDrawCommandsIdentical": true,
+      "beforeFullGtlSha256": "678d2d1a94201df9e2dc968da26e71689bfaa292090acf6abf52677eef67c23b",
+      "afterFullGtlSha256": "f8400183d0f4190358b8586bb273e6b445e779011582dac16e236cf935384876"
+    },
+    "prospective": {
+      "selectedAperturesAndNonPourDrawCommandsIdentical": true,
+      "beforeFullGtlSha256": "98c208a3aa1c9f0ab7c7d143bb0c1dd8efe98931bdba634e0be222ca3480ffa5",
+      "afterFullGtlSha256": "76ab830e2ed7ae0173fdc04f116869e9589eb5af611d10ec57ad278458e31aff"
+    }
+  }
+}

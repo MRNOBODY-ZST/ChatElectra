@@ -1,0 +1,131 @@
+{
+  "method": "Polygon and swept-line overlay, including resolved cut-ins and chorded arcs",
+  "gerbonara": "1.5.0",
+  "shapely": "2.1.2",
+  "geos": "3.13.1",
+  "arcChordToleranceMm": 1e-06,
+  "sweptCircleSegmentsPerQuadrant": 128,
+  "scope": "Numerical estimates on the complete top GND artwork. The outside distances are diagnostic envelopes, not design rules.",
+  "arms": {
+    "original": {
+      "registeredTargetTopTraces": 8,
+      "filteredGtlSha256": [
+        "ef0c1bd7338a3b5477c4737a366b4ce6595e93421983177c4722219997aaa7fb",
+        "db69a66cb067050cac7495e76c54b0cebe100f525484a649999f9e3944d44d43"
+      ],
+      "otherNetStraightTraceCounts": {
+        "!INT": 6,
+        "!RST": 7,
+        "3.3V": 28,
+        "A": 4,
+        "ADR": 2,
+        "B": 7,
+        "BLUE": 17,
+        "BLUE_RAW": 4,
+        "ENCODER_B": 12,
+        "GREEN": 9,
+        "GREEN_RAW": 4,
+        "INT_R": 3,
+        "N$3": 2,
+        "RED": 8,
+        "RED_RAW": 3,
+        "SCL": 16,
+        "SCL_PU1": 2,
+        "SDA": 16,
+        "SDA_PU1": 2,
+        "SWITCH": 10
+      },
+      "unregisteredOtherTraceRecords": [],
+      "otherStraightTraceGapChangesOver100Nm": [],
+      "addedGroundAreaMm2": 0.0,
+      "removedGroundAreaMm2": 0.8217546137556925,
+      "changedAreaOutsideDistanceFromTargetCopperMm2": {
+        "10": 0.38227258723039964,
+        "11": 0.35126750242453664,
+        "15": 0.2795863172808778,
+        "25": 0.1050994931080568
+      },
+      "totalChangedGroundAreaMm2": 0.8217546137556918
+    },
+    "masked": {
+      "registeredTargetTopTraces": 7,
+      "filteredGtlSha256": [
+        "34132996968d76fe9eee2c3d1c8bbf0f8707d3388417459a32b56999e3b7a89e",
+        "14cf3535471f8a12a3d8cf0df823ace966bb390830ffb4626859a2f35ce84f58"
+      ],
+      "otherNetStraightTraceCounts": {
+        "!INT": 6,
+        "!RST": 7,
+        "3.3V": 28,
+        "A": 4,
+        "ADR": 2,
+        "B": 7,
+        "BLUE": 17,
+        "BLUE_RAW": 4,
+        "ENCODER_B": 12,
+        "GREEN": 9,
+        "GREEN_RAW": 4,
+        "INT_R": 3,
+        "N$3": 2,
+        "RED": 8,
+        "RED_RAW": 3,
+        "SCL": 16,
+        "SCL_PU1": 2,
+        "SDA": 16,
+        "SDA_PU1": 2,
+        "SWITCH": 10
+      },
+      "unregisteredOtherTraceRecords": [],
+      "otherStraightTraceGapChangesOver100Nm": [],
+      "addedGroundAreaMm2": 0.0,
+      "removedGroundAreaMm2": 0.8836278252525911,
+      "changedAreaOutsideDistanceFromTargetCopperMm2": {
+        "10": 0.39592071839331533,
+        "11": 0.3585445062438113,
+        "15": 0.2798687861170468,
+        "25": 0.1050994931080567
+      },
+      "totalChangedGroundAreaMm2": 0.8836278252525896
+    },
+    "prospective": {
+      "registeredTargetTopTraces": 8,
+      "filteredGtlSha256": [
+        "dfdf7050dabe99ce69392d20f64399ed56ddb4af6da15f2ea7637234810330d2",
+        "ced62f95f7812676dd74000de3ceec242407df3481bf9cc76588e8f586f752bb"
+      ],
+      "otherNetStraightTraceCounts": {
+        "!INT": 6,
+        "!RST": 7,
+        "3.3V": 28,
+        "A": 4,
+        "ADR": 2,
+        "B": 7,
+        "BLUE": 17,
+        "BLUE_RAW": 4,
+        "ENCODER_B": 12,
+        "GREEN": 9,
+        "GREEN_RAW": 4,
+        "INT_R": 3,
+        "N$3": 2,
+        "RED": 8,
+        "RED_RAW": 3,
+        "SCL": 16,
+        "SCL_PU1": 2,
+        "SDA": 16,
+        "SDA_PU1": 2,
+        "SWITCH": 10
+      },
+      "unregisteredOtherTraceRecords": [],
+      "otherStraightTraceGapChangesOver100Nm": [],
+      "addedGroundAreaMm2": 0.0,
+      "removedGroundAreaMm2": 0.8217546137556925,
+      "changedAreaOutsideDistanceFromTargetCopperMm2": {
+        "10": 0.38227258723039964,
+        "11": 0.35126750242453664,
+        "15": 0.2795863172808778,
+        "25": 0.1050994931080568
+      },
+      "totalChangedGroundAreaMm2": 0.8217546137556918
+    }
+  }
+}

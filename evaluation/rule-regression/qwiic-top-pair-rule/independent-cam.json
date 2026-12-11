@@ -1,0 +1,131 @@
+{
+  "method": "Gerbonara plus GEOS; distances are numerical estimates with chorded arcs",
+  "gerbonara": "1.5.0",
+  "shapely": "2.1.2",
+  "geos": "3.13.1",
+  "arms": {
+    "masked": {
+      "estimates": [
+        {
+          "requestedArcToleranceMm": 0.0001,
+          "gapEstimateNm": 0.0,
+          "gapEstimateMil": 0.0,
+          "nearestFilteredObjectIndex": 2,
+          "nearestType": "Region"
+        },
+        {
+          "requestedArcToleranceMm": 1e-05,
+          "gapEstimateNm": 0.0,
+          "gapEstimateMil": 0.0,
+          "nearestFilteredObjectIndex": 2,
+          "nearestType": "Region"
+        },
+        {
+          "requestedArcToleranceMm": 1e-06,
+          "gapEstimateNm": 0.0,
+          "gapEstimateMil": 0.0,
+          "nearestFilteredObjectIndex": 2,
+          "nearestType": "Region"
+        }
+      ],
+      "matchingTrackStrokes": 0,
+      "axisMm": [
+        [
+          19.304,
+          19.431
+        ],
+        [
+          21.336,
+          19.431
+        ]
+      ],
+      "diameterMm": 0.1524,
+      "gerberSha256": {
+        "top-full.gtl": "87cf0b69cce962760847b7e88670714730b9a265a601cabc02ac796e1614889c",
+        "top-copperfilled.gtl": "14cf3535471f8a12a3d8cf0df823ace966bb390830ffb4626859a2f35ce84f58"
+      }
+    },
+    "prospective": {
+      "estimates": [
+        {
+          "requestedArcToleranceMm": 0.0001,
+          "gapEstimateNm": 256515.45115809893,
+          "gapEstimateMil": 10.099033510161375,
+          "nearestFilteredObjectIndex": 215,
+          "nearestType": "Arc"
+        },
+        {
+          "requestedArcToleranceMm": 1e-05,
+          "gapEstimateNm": 256537.53827697405,
+          "gapEstimateMil": 10.099903081770632,
+          "nearestFilteredObjectIndex": 215,
+          "nearestType": "Arc"
+        },
+        {
+          "requestedArcToleranceMm": 1e-06,
+          "gapEstimateNm": 256539.75058685947,
+          "gapEstimateMil": 10.099990180585019,
+          "nearestFilteredObjectIndex": 215,
+          "nearestType": "Arc"
+        }
+      ],
+      "matchingTrackStrokes": 1,
+      "axisMm": [
+        [
+          19.304,
+          19.431
+        ],
+        [
+          21.336,
+          19.431
+        ]
+      ],
+      "diameterMm": 0.1524,
+      "gerberSha256": {
+        "top-full.gtl": "76ab830e2ed7ae0173fdc04f116869e9589eb5af611d10ec57ad278458e31aff",
+        "top-copperfilled.gtl": "ced62f95f7812676dd74000de3ceec242407df3481bf9cc76588e8f586f752bb"
+      }
+    },
+    "original": {
+      "estimates": [
+        {
+          "requestedArcToleranceMm": 0.0001,
+          "gapEstimateNm": 256515.45115809893,
+          "gapEstimateMil": 10.099033510161375,
+          "nearestFilteredObjectIndex": 215,
+          "nearestType": "Arc"
+        },
+        {
+          "requestedArcToleranceMm": 1e-05,
+          "gapEstimateNm": 256537.53827697405,
+          "gapEstimateMil": 10.099903081770632,
+          "nearestFilteredObjectIndex": 215,
+          "nearestType": "Arc"
+        },
+        {
+          "requestedArcToleranceMm": 1e-06,
+          "gapEstimateNm": 256539.75058685947,
+          "gapEstimateMil": 10.099990180585019,
+          "nearestFilteredObjectIndex": 215,
+          "nearestType": "Arc"
+        }
+      ],
+      "matchingTrackStrokes": 1,
+      "axisMm": [
+        [
+          19.304,
+          19.431
+        ],
+        [
+          21.336,
+          19.431
+        ]
+      ],
+      "diameterMm": 0.1524,
+      "gerberSha256": {
+        "top-full.gtl": "f8400183d0f4190358b8586bb273e6b445e779011582dac16e236cf935384876",
+        "top-copperfilled.gtl": "db69a66cb067050cac7495e76c54b0cebe100f525484a649999f9e3944d44d43"
+      }
+    }
+  }
+}
