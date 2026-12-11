@@ -31,7 +31,7 @@
 |---|---|
 | 改宿主插件或板级写入 | TypeScript 注册入口在 `extension/src/index.ts`。建板看 `project-creation.ts`，导航看 `project-navigation.ts`，布线和副本看 `route-path.ts`、`routing.ts`、`board-copy.ts`。目标网、层、源板和可写范围由预览确定，同一写意图重试复用 requestId。原生求解在保存前审查完整写集，再核对副本连通、逐项 DRC 和保护对象。[插件入口](../extension/src/index.ts) · [副本验收 Skill](../.agents/skills/review-route-copy/SKILL.md) |
 | 改 Harness 命名工具或自动规划 | Python 工作台在 `companion/workbench_mcp.py`。Node 适配器在 `extension/scripts/`，单网入口是 `plan-selected-net.mjs`，多网入口是 `multi-net.mjs`。测试分成接口参数、几何求解、真实插件回读三层。新增工程动作应同时检查板号错配与重试行为。[布线 Skill](../.agents/skills/route-selected-nets/SKILL.md) · [工程接入与重放](../companion/README.md) |
-| 增加 Skill 或知识 | 两个 Harness 的入口分别在 `.agents/skills/` 和 `.claude/skills/`。知识卡、证据与检索开发题位于 `knowledge/{cards,evidence,queries}.json`，检索使用 SQLite FTS5/BM25 和本地稀疏向量。当前 **12 个任务 Skill、75 张卡、66 份来源、204 处引文**。混合检索首位 104/111、前五 111/111，另有 13/13 道无证据题返回空。新增卡需有适用范围、固定来源和查询题，模型自主选 Skill 的表现另用真实 Harness 检查。[知识库与命令](../knowledge/README.md) · [Skill 发现评测](../evaluation/skill-discovery/README.md) |
+| 增加 Skill 或知识 | 两个 Harness 的入口分别在 `.agents/skills/` 和 `.claude/skills/`。知识卡、证据与检索开发题位于 `knowledge/{cards,evidence,queries}.json`，检索使用 SQLite FTS5/BM25 和本地稀疏向量。当前 **15 个任务 Skill、102 张卡、68 份来源、271 处引文**。混合检索首位 131/138、前五 138/138，另有 17/17 道无证据题返回空。厂商指南类 Skill 采用“SKILL.md 讲流程、`references/` 放逐条检查表”的结构。新增卡需有适用范围、固定来源和查询题，模型自主选 Skill 的表现另用真实 Harness 检查。[知识库与命令](../knowledge/README.md) · [Skill 发现评测](../evaluation/skill-discovery/README.md) |
 
 ## 可以引用的验收结果
 

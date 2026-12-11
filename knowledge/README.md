@@ -1,6 +1,6 @@
 # ChatElectra 本地 PCB 知识库
 
-这个目录收录 75 张工程知识卡。63 份 ChatElectra 冻结材料与 3 份厂商指南，共提供 204 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+这个目录收录 102 张工程知识卡。63 份 ChatElectra 冻结材料与 3 份厂商指南（乐鑫指南按 3 个源文件登记，TI 与 Microchip 各 1 份 PDF，共 5 份厂商来源），共提供 271 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
 
 ```powershell
 python knowledge/kb.py scopes
@@ -12,6 +12,10 @@ python knowledge/kb.py search "顶层地铜本来就少，晶振旁还要留隔�
 python knowledge/kb.py search "U0TXD 串阻放在哪里？" --scope esp32s3-uart --limit 1
 python knowledge/kb.py search "同一 byte 的 DQ 到 DQS 偏斜上限" --scope am64x-am243x-ddr4 --limit 1
 python knowledge/kb.py search "AVR AREF 去耦典型值" --scope avr-decoupling --limit 1
+python knowledge/kb.py search "3.3V 主电源线最少多宽" --scope esp32s3-layout --limit 1
+python knowledge/kb.py search "两只高速旁路电容能不能共用过孔" --scope am64x-am243x-ddr-board --limit 1
+python knowledge/kb.py search "LPDDR4 需要 VTT 吗" --scope am64x-am243x-lpddr4 --limit 1
+python knowledge/kb.py search "debugWIRE 时复位上拉最小多大" --scope avr-hardware --limit 1
 python knowledge/kb.py search "ESP32-PoE 板框线宽导入后变了多少" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "Qwiic Twist 的 84 项 LINE 差异都是修改旧线吗？只取目标新线能否通过？" --scope holdout-v2 --limit 1
 python knowledge/kb.py search "ESP32-PoE Rev D 过孔补充钻带为什么多出 234 条" --scope holdout-v2 --limit 1
@@ -101,7 +105,7 @@ python -m unittest discover -s knowledge
 
 增加条目时，在 [证据清单](evidence.json) 登记来源修订、版权归属、定位与少量必要原文；在 [知识卡](cards.json) 说明适用范围、限制和引用 ID。新增设备范围须在 `SCOPES` 注册，并为该范围添加正例及型号不匹配反例。第一条核验命令检查本地固定修订及工作树漂移，列出受影响卡片。第二条命令还会访问清单中固定修订的乐鑫源码，核对全文哈希与每段引文。浅克隆没有历史对象时，以工作树文件与固定哈希核对。
 
-当前的开发问题集含 111 个正例与 13 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 103/111 和 110/111，稀疏向量命中 105/111 和 111/111，两路融合命中 104/111 和 111/111。三种模式均正确返回 13 个空结果。仅使用 BM25 时，英文 “Retrying after timeout” 问题仍未召回重试卡。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
+当前的开发问题集含 138 个正例与 17 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 130/138 和 137/138，稀疏向量命中 132/138 和 138/138，两路融合命中 131/138 和 138/138。三种模式均正确返回 17 个空结果。仅使用 BM25 时，英文 “Retrying after timeout” 问题仍未召回重试卡。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
 
 项目资料较多时，稀疏向量使用 SQLite 倒排表，按作用域和查询词取得相关行，选出候选后才读取卡片原文。既有 0.5.0 本地资料库仍可读，下一次有内容变更的导入会建立新索引。在单作用域的 3,200 段合成资料上，28 个查询各重复 3 次，混合查询 p95 从 32.016 ms 降至 2.168 ms。三种模式的前五个 ID、分数及余弦值各自与原实现完全一致。此处只计已建库的内存热查询。运行 `python knowledge/benchmark_search.py` 可重放，`--engine` 可指定旧检出的 knowledge 目录。[数据与口径](../docs/evidence/knowledge-search-performance.json)
 
@@ -111,11 +115,11 @@ python -m unittest discover -s knowledge
 
 ### 厂商资料归属
 
-ESP32-S3 原生 USB、外置主晶振与 UART0 的七张卡摘引并改写了 Espressif Systems 的《ESP Hardware Design Guidelines》。英文引文保留原文，中文摘要缩小适用对象，并增加工程核查所需字段。上述引用和七张改编卡依 CC BY-SA 4.0 提供。[固定版本原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L392-L405) · [晶振布局原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L82-L135) · [UART 原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L326-L330) · [源项目许可说明](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/README.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ESP32-S3 的十七张卡（原生 USB、外置主晶振、UART0 七张，`esp32s3-layout` 范围的叠层、电源、射频、Flash、SDIO、触摸和模组净空十张）摘引并改写了 Espressif Systems 的《ESP Hardware Design Guidelines》，来源为同一固定提交下的 `pcb-layout-design.rst`、`shared/pcb-power-layout-four-layer.inc` 和 `esp32/esp32-touch-sensor-pcb-layout.inc`。英文引文保留原文，中文摘要缩小适用对象，并增加工程核查所需字段。上述引用、十七张改编卡以及 [ESP32-S3 逐条检查表](../.agents/skills/review-esp32s3-layout/references/esp32s3-pcb-layout.md) 依 CC BY-SA 4.0 提供。[固定版本原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L392-L405) · [晶振布局原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L82-L135) · [UART 原文](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/pcb-layout-design.rst#L326-L330) · [源项目许可说明](https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/README.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 案例 A、四器件 ECO、案例 C 的新记录分别使用 `mcu-2l`、`eco-4l` 和 `blocked-channel` 作用域。例如运行 `python knowledge/kb.py search "垂直过孔能绕过两层闭环吗" --scope blocked-channel --limit 1`。
 
-TI SPRACU1A 与 Microchip AN2519 按文档编号、版次和官方 PDF 字节的 SHA-256 固定；库内仅收录可搜索的简短引文与中文适用条件。使用 `python knowledge/verify_sources.py --fetch` 可重新下载核对。该维护命令使用 Poppler 的 `pdftotext` 验证页内引文；日常离线查询不需要 PDF 解析器。DDR4 的 2 ps 对应指定控制器、同一 byte 的 DQSn 到 DQn 和表 2-7 的计量条件。AVR 的 100 nF 在 AN2519 模拟供电章节表述为典型值。[TI SPRACU1A，表 2-7](https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20) · [Microchip AN2519，第 6 页](https://ww1.microchip.com/downloads/en/Appnotes/00002519A.pdf#page=6)
+TI SPRACU1A 与 Microchip AN2519 按文档编号、版次和官方 PDF 字节的 SHA-256 固定；库内仅收录可搜索的简短引文与中文适用条件。使用 `python knowledge/verify_sources.py --fetch` 可重新下载核对。该维护命令使用 Poppler 的 `pdftotext` 验证页内引文；日常离线查询不需要 PDF 解析器。TI 的卡分三个范围：第 1 章通用叠层与旁路电容用 `am64x-am243x-ddr-board`，第 2 章 DDR4 用 `am64x-am243x-ddr4`，第 3 章 LPDDR4 用 `am64x-am243x-lpddr4`。AN2519 的电源去耦用 `avr-decoupling`，RESET、编程接口和晶体用 `avr-hardware`。两份 PDF 的完整中文检查表在对应审查 Skill 的 `references/` 下。DDR4 的 2 ps 对应指定控制器、同一 byte 的 DQSn 到 DQn 和表 2-7 的计量条件。AVR 的 100 nF 在 AN2519 模拟供电章节表述为典型值。[TI SPRACU1A，表 2-7](https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20) · [Microchip AN2519，第 6 页](https://ww1.microchip.com/downloads/en/Appnotes/00002519A.pdf#page=6)
 
 `eco-4l-bank` 可查 44 件四层板的引脚身份和两轮改位。`555-breather` 可查前置练习的 SPICE 波形与重开结果。`mcu-2l` 的制造交付、进度用时和实际铜支路来自对应的真实运行。查询“C2 到 U1.5 的去耦返回支路”，可取得该板的中心线长度与几何方法所覆盖的范围。
 

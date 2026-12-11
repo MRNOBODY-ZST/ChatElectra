@@ -50,14 +50,17 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 | 落铜前检查底层直线断口到异网铺铜的净距，或复核已保存直线的制造图间距 | [复核铺铜间距](.agents/skills/review-pour-clearance/SKILL.md) · [源板候选实测](evaluation/native-holdout/gap-pour-2/README.md) |
 | 核查导入原理图后的实际电气网表，定位缺脚、网名变化、拆网或空模板 | [逐脚比较导入前后网表](.agents/skills/review-imported-netlist/SKILL.md) |
 | 拿到 BOM、贴片表和钻孔文件后，核对实板位号、装配面、旋转与孔位 | [制造输出核查](.agents/skills/review-manufacturing-outputs/SKILL.md) |
-| 审查 ESP32-S3 原生 USB、外置晶振和支持电路的布局条件 | [ESP32-S3 布局审查](.agents/skills/review-esp32s3-layout/SKILL.md) |
+| 按乐鑫指南逐条审查 ESP32-S3 的叠层、电源、晶振、射频、Flash、UART、USB、SDIO、触摸和模组摆放 | [ESP32-S3 布局审查](.agents/skills/review-esp32s3-layout/SKILL.md) · [逐条检查表](.agents/skills/review-esp32s3-layout/references/esp32s3-pcb-layout.md) |
+| 按 TI SPRACU1A 逐条审查 AM64x、AM243x 的 DDR4 或 LPDDR4 板级设计 | [AM64x DDR 布局审查](.agents/skills/review-am64x-ddr-layout/SKILL.md) · [逐条检查表](.agents/skills/review-am64x-ddr-layout/references/spracu1a.md) |
+| 按 Microchip AN2519 审查 AVR 的电源、RESET、编程接口和晶体 | [AVR 硬件审查](.agents/skills/review-avr-hardware/SKILL.md) · [逐条检查表](.agents/skills/review-avr-hardware/references/an2519.md) |
+| 直接使用嘉立创官方 CLI、MCP 和扩展 API，或给插件注册新接口 | [官方 CLI 使用](.agents/skills/drive-lceda-cli/SKILL.md) · [命令与 API 要点](.agents/skills/drive-lceda-cli/references/lceda-cli.md) |
 | 沿实际铜段查 AVR 去耦电容到供电引脚及地返回引脚的路径 | [AVR 去耦支路](.agents/skills/review-avr-decoupling/SKILL.md) · [案例 A 实测](tests/cases/mcu-2l/decoupling/README.md) |
 | 核对 TI 指定处理器 DDR4 同一 byte 的 DQS–DQ 归一化 PCB 偏斜 | [按原厂 DRS37 审读时延报告](.agents/skills/review-ddr4-byte-skew/SKILL.md) |
 | 在本机重放成功与失败工程，查询历次运行 | [工程验收辅助程序](companion/README.md) |
 
 在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
 
-开发主线提供 12 个任务 Skill。知识库含 75 张卡、66 份有版本的来源和 204 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 111 道有证据开发题中首位命中 104 道、前五命中 111 道，另有 13 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
+开发主线提供 15 个任务 Skill。知识库含 102 张卡、68 份有版本的来源和 271 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 138 道有证据开发题中首位命中 131 道、前五命中 138 道，另有 17 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
 工程配置提供三个 MCP 服务。
 
