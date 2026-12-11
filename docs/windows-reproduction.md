@@ -27,7 +27,7 @@ lceda-pro mode query | Out-String
 在准备放置项目的目录执行以下命令，后续命令均从仓库根目录运行。保留 `git rev-parse HEAD` 返回的提交号，便于他人复测。首次克隆和下载 npm 依赖需要网络。
 
 ```powershell
-git clone https://github.com/MRNOBODY-ZST/ChatElectra.git
+git clone --branch v0.6.1 https://github.com/MRNOBODY-ZST/ChatElectra.git
 cd ChatElectra
 git rev-parse HEAD
 npm.cmd --prefix extension ci
@@ -35,7 +35,7 @@ npm.cmd --prefix extension run build
 python companion/chatelectra.py doctor
 ```
 
-构建的最后一行是本次源码对应的 `.eext` 路径。在 EDA 的 **高级 → 扩展管理器 → 导入扩展** 选择该文件并启用。旧版可从“设置”进入扩展管理器。打开 **ChatElectra → 桥接状态**，核对版本。辅助程序 `doctor` 返回 `ok: true` 表明 Node、知识索引和官方 MCP 握手通过。要确认 GUI 插件已在自己的窗口内注册，再用下面的命令查找并填入该窗口的真实 session ID。[官方扩展安装说明](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
+直接使用发布版时，可下载并解压 `ChatElectra-0.6.1-install.zip`。自行构建时，最后一行是本次源码对应的 `.eext` 路径。在 EDA 的 **高级 → 扩展管理器 → 导入扩展** 选择该文件并启用。旧版可从“设置”进入扩展管理器。打开 **ChatElectra → 桥接状态**，核对版本。辅助程序 `doctor` 返回 `ok: true` 表明 Node、知识索引和官方 MCP 握手通过。要确认 GUI 插件已在自己的窗口内注册，再用下面的命令查找并填入该窗口的真实 session ID。[官方扩展安装说明](https://prodocs.lceda.cn/cn/api/guide/how-to-start.html)
 
 ```powershell
 lceda-pro session list | Out-String
@@ -135,10 +135,10 @@ lceda-pro open --path $entry.FullName | Out-String
 
 ```powershell
 $result = Join-Path $env:TEMP ('ChatElectra-check-' + [guid]::NewGuid().ToString('N'))
-python companion/check_checkout.py $result --revision 300d016 --sha256 2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d
+python companion/check_checkout.py $result --revision v0.6.1 --sha256 03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce
 ```
 
-该提交的扩展在 Windows 11、Node 24.14.0、Python 3.13.11 上重建，与 0.6.0 发布包逐字节一致。输出目录包含 `.eext`、每阶段原始日志、Skill 测试及 `report.json`。冻结代码的 264 项扩展测试通过。三个 Codex 模型案例的五处实际宿主加载各自记录了同一 SHA-256。[本版实机验收](evidence/qualification-v060.json) · [正式安装包与校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.0)
+该提交的扩展在 Windows 11、Node 24.14.0、Python 3.13.11 上重建，与 0.6.1 发布包逐字节一致。输出目录包含 `.eext`、每阶段原始日志、Skill 测试及 `report.json`。321 项扩展测试通过。三个 Codex 案例在干净的宿主测试修订 `08f1ed2` 上运行，五处实际加载均记录同一安装包 SHA-256。要离线复核实机 ZIP，请另检出该修订，并使用资格报告里的完整命令；发布标签还包含后续归档的材料。[本版实机验收](evidence/qualification-v061.md) · [正式安装包、第三方许可与校验和](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.1)
 
 `--revision` 只决定临时检出的版本，当前工作目录仍处在原来的提交。`300d016` 的控制器仅在 C 提供 `--harness` 参数。前文的工作台 `inspect_active_board` 与 A、B、C 三个 Claude 命令在 `540eb29` 及当前主线均可使用。要重建自有版本，将 `--revision` 换为对应提交，并将 `--sha256` 换成该版本的已知包摘要或省略该参数。[Claude 案例 A 的控制器与宿主版本](../evaluation/claude-mcu/540eb29-1e8057ab/README.md)
 
