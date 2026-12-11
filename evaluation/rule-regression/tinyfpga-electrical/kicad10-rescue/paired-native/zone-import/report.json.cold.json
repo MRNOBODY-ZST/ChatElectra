@@ -1,0 +1,109 @@
+{
+  "reportSha256": "f4d74192c25512b8d281222d228669c0e9a85db85c71809b77f3c23ba2f6d81e",
+  "observations": [
+    {
+      "label": "original",
+      "status": "observed",
+      "cold": {
+        "host": "4.1.128",
+        "plugin": "0.6.1",
+        "boardId": "52caa9452ee66dee",
+        "counts": {
+          "components": 45,
+          "nets": 70,
+          "copperLayers": 4,
+          "tracks": 803,
+          "vias": 77
+        },
+        "pours": [
+          {
+            "id": "ie1191",
+            "net": "GND",
+            "layer": 15
+          }
+        ],
+        "rats": [
+          {
+            "net": "+3V3",
+            "startId": "ie0ie33",
+            "endId": "ie0ie35"
+          },
+          {
+            "net": "+3V3",
+            "startId": "ie0ie80",
+            "endId": "ie0ie35"
+          }
+        ]
+      }
+    },
+    {
+      "label": "distinct-timestamps",
+      "status": "observed",
+      "cold": {
+        "host": "4.1.128",
+        "plugin": "0.6.1",
+        "boardId": "52caa9452ee66dee",
+        "counts": {
+          "components": 45,
+          "nets": 70,
+          "copperLayers": 4,
+          "tracks": 803,
+          "vias": 77
+        },
+        "pours": [
+          {
+            "id": "ie1191",
+            "net": "+1V2",
+            "layer": 16
+          },
+          {
+            "id": "ie1192",
+            "net": "+3V3",
+            "layer": 16
+          },
+          {
+            "id": "ie1193",
+            "net": "GND",
+            "layer": 15
+          }
+        ],
+        "rats": []
+      }
+    },
+    {
+      "label": "power-first",
+      "status": "observed",
+      "cold": {
+        "host": "4.1.128",
+        "plugin": "0.6.1",
+        "boardId": "52caa9452ee66dee",
+        "counts": {
+          "components": 45,
+          "nets": 70,
+          "copperLayers": 4,
+          "tracks": 803,
+          "vias": 77
+        },
+        "pours": [
+          {
+            "id": "ie1191",
+            "net": "GND",
+            "layer": 15
+          }
+        ],
+        "rats": [
+          {
+            "net": "+3V3",
+            "startId": "ie0ie33",
+            "endId": "ie0ie35"
+          },
+          {
+            "net": "+3V3",
+            "startId": "ie0ie80",
+            "endId": "ie0ie35"
+          }
+        ]
+      }
+    }
+  ]
+}

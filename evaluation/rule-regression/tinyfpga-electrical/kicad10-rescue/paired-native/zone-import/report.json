@@ -1,0 +1,116 @@
+{
+  "sourceHash": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+  "scriptSha256Lf": "c7f0fb406e4d890cd55e9775686b0e3f9dd3025a466429a9844bcbd45d6c11cf",
+  "origin": {
+    "session": "4c976f3a-591c-4dd7-96b1-2c6b5a3ed20f",
+    "mode": "visible",
+    "pcbs": [
+      "375cb755b955a585"
+    ],
+    "host": "4.1.128"
+  },
+  "copperRecords": {
+    "file": "report.json.copper.json.gz",
+    "sha256": "978ca0da833ea34fed796ee963c045f5db745f57a53b105de05a291f89523acc"
+  },
+  "results": [
+    {
+      "label": "original",
+      "sha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+      "sdk": {
+        "projectId": "44325b59f01a448278f119ea2ec073522fd4547c2f14ec943c9530d8e9186890"
+      },
+      "disk": {
+        "pcbId": "52caa9452ee66dee",
+        "pcbBytes": 1283927,
+        "pcbSha256": "3321fd4323cc74758a80386feacaa532fb81480c88e82c4d247022dace3b194c",
+        "pours": [
+          {
+            "id": "ie1191",
+            "net": "GND",
+            "layer": 15,
+            "paths": 1
+          }
+        ],
+        "filled": [
+          {
+            "id": "[\"POURED\",\"ie1191\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "distinct-timestamps",
+      "sha256": "ff035484845ba9c5467881636437420e67da757baf270328db872b6b276c8ad5",
+      "sdk": {
+        "projectId": "659fb54094feeb9ea792179518164893bb6af90936ad9948b285b95921972f35"
+      },
+      "disk": {
+        "pcbId": "52caa9452ee66dee",
+        "pcbBytes": 1317038,
+        "pcbSha256": "4577c804565fa8a132e7a1be76fdddd12e93f947676c9606dc9500c724bbef6d",
+        "pours": [
+          {
+            "id": "ie1191",
+            "net": "+1V2",
+            "layer": 16,
+            "paths": 1
+          },
+          {
+            "id": "ie1192",
+            "net": "+3V3",
+            "layer": 16,
+            "paths": 1
+          },
+          {
+            "id": "ie1193",
+            "net": "GND",
+            "layer": 15,
+            "paths": 1
+          }
+        ],
+        "filled": [
+          {
+            "id": "[\"POURED\",\"ie1191\"]",
+            "count": 1
+          },
+          {
+            "id": "[\"POURED\",\"ie1192\"]",
+            "count": 1
+          },
+          {
+            "id": "[\"POURED\",\"ie1193\"]",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "power-first",
+      "sha256": "50585399fae1bb1e1ae98e079cd79dbec7cdac692d4d92dbde6d30cd4d62dce4",
+      "sdk": {
+        "projectId": "1c30c64bbe7e2c118a29366c7f9b457a735d1fa0699dc370336d201e8853b3dc"
+      },
+      "disk": {
+        "pcbId": "52caa9452ee66dee",
+        "pcbBytes": 1283927,
+        "pcbSha256": "41e1838fd771136ab8b740e64e99bb9a9905e66b9ba999370b9c946899de1fae",
+        "pours": [
+          {
+            "id": "ie1191",
+            "net": "GND",
+            "layer": 15,
+            "paths": 1
+          }
+        ],
+        "filled": [
+          {
+            "id": "[\"POURED\",\"ie1191\"]",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}
