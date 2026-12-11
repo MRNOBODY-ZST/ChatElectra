@@ -31,6 +31,14 @@
 
 判定以两个不同脚上的观测为起点，要求至少一个标记触及外边界，且能用已建模几何排除其他候选。所有候选比较都在读取待核实网名之前完成。四个快照在上述 14 个标记上相同。以几何对应支持两列排针的身份后，28 个物理焊盘的原生网名与源 PCB 逐项吻合。至此有 **130 个**焊盘由唯一编号组合绑定，**28 个**由上述空间对应补充，余下 **73 个**仍缺少可区分位号的几何或明文属性。此处保存的是由 DRC 标记得到的排针对应证据，原生 `Designator` 属性原文、整板电气导入和真实导通须分别核对。
 
+### 用独立实机导入补齐其余 73 个位号
+
+在新的 LCEDA Pro 4.1.128 隔离工程中导入冻结原版，并将两次一致的 SDK 焊盘回读与采集前后的原生 PCB 记录对上。45 个器件原点及 231 个物理焊盘均得到双向唯一的几何对应。每个阶段有 **231/231 个有号物理焊盘对应到源位号且归网吻合，剩余 0 个**。按原生组件 ID 和局部焊盘 ID 对照此前两批证据，这次补齐 35 个器件的 73 个焊盘，含 `D2.2 → ie70ie16 → LED`。[SDK 读数与完整 Designator、COMPONENT、PAD_NET 负载](native-geometry.json) · [逐阶段摘要和新增物理 ID](owner-summary.json)
+
+先用元件面、放置原点、焊盘个数定位元件，再用所属元件、引脚号、铜层和焊盘中心区分各个物理焊盘。源板的局部位置先按封装旋转再平移，底面局部坐标在 KiCad 文件里已经翻面。宿主 mil 坐标乘 0.0254 并反转 Y。匹配不读取网名或位号文字，不拟合平移和镜像，双向唯一后才核对独立位号属性与网名。每轴容差 0.001271 mm，包括 0.1 mil 末位的一半和 1 nm 的源坐标表示余量。实测 39 个顶面元件、6 个底面元件，底面元件共有 25 个实体焊盘。全部 45 个元件的转角以及 231 个焊盘的铜形状、宽高、转角均另行比对通过。最大中心单轴误差与最大焊盘尺寸差同为 0.001260 mm。相同编号的 J3.6 六个物理焊盘及 SW1 两对重复焊盘都按不同位置分别验证。
+
+历史四阶段分别以板 UUID 和归档设计摘要绑定。未遮盖对照、写入前遮盖板、保存重开源板、保存重开副本的每一阶段，**45 个组件负载、45 个明确记载 parentId 和位号的 Designator 属性负载、231 个归网负载全部逐条匹配**。每一类均按原生记录键与 SHA-256 核对。上述数字证明位号、安装面、焊盘几何和声明归网的对应。原理图导入、实物孔铜以及板上两根 +3V3 飞线仍按相应证据单独验收。[新采集器](../../capture_tinyfpga_pad_geometry.py) · [物理焊盘位号与归网核验器](../../tinyfpga_owner_review.py)
+
 ## 复算
 
 以下命令在仓库根目录用 Python 标准库运行。首次加 `--fetch` 将五个指定文件下载到用户缓存，每份都验证 SHA-256。缓存齐备后去掉该参数可断网复算。输出包含完整数据，`--verify` 验证全部记录是否与归档一致。生成另一份报告可用 `--out <新文件>`。
@@ -39,4 +47,6 @@
 python evaluation/tinyfpga_electrical.py --fetch --verify evaluation/rule-regression/tinyfpga-electrical/upstream-v1.json
 python evaluation/tinyfpga_electrical.py --native-pads --verify evaluation/rule-regression/tinyfpga-electrical/native-pads-v1.json
 python evaluation/tinyfpga_drc_pad_locations.py --verify evaluation/rule-regression/tinyfpga-electrical/drc-pad-locations-v1.json
+python evaluation/tinyfpga_owner_review.py --verify evaluation/rule-regression/tinyfpga-electrical/owner-summary.json
+python evaluation/tinyfpga_owner_review.py --detail
 ```
