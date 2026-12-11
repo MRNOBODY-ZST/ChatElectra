@@ -18,9 +18,9 @@ R1 的 14 次拒绝分别涉及线宽/间距（6）、现有飞线和端点条�
 
 ## 原生 R0 保存与保护对象
 
-18 次 R0 中，4 次取得已保存并重开的副本，5 次收到作业号后到达 120 秒预算并收到取消回执，9 次宿主调用超时且未保留具体阶段记录。4 个已重开的结果都未通过指定掩码几何与非目标记录保护。Qwiic 第 2、3 次各将 ENCODER_A 的一根飞线降为零，完整 DRC 总数 43 → 21，但均新增 1 项 No Connection、改变 84 个原有 LINE 记录。目标铜读回宽 5.98 mil，冻结参考宽 6 mil。[Qwiic 第 2 次原生回执](qwiic-twist-r0/qwiic-twist-R0-native-2.json)
+18 次 R0 中，4 次取得已保存并重开的副本，5 次收到作业号后到达 120 秒预算并收到取消回执，9 次宿主调用超时且未保留具体阶段记录。4 个已重开的结果都未通过指定掩码几何与非目标记录保护。Qwiic 第 2、3 次各将 ENCODER_A 的一根飞线降为零，完整 DRC 总数 43 → 21，均新增 1 项 No Connection。目标新线宽 5.98 mil，冻结参考宽 6 mil。另外 84 项 LINE 差异在归档时合并统计了已有键变更和非目标 LINE 新增，缺少逐项身份。[两份副本的目标铜、DRC 图元与差异复算](qwiic-twist-r0/protection.md)
 
-MOSFET 第 1 次和 Si5351 第 3 次分别有 1、44 个原有 LINE 记录变更。二者起始目标网已无飞线，保存重开后的 DRC 总数分别从 2 降至 1、从 28 降至 15，均无新增项。两张板的原始焊盘接触复算见下文。[MOSFET 回执](mosfet-translator-r0/mosfet-translator-R0-native-1.json) · [Si5351 回执](si5351-r0/si5351-R0-native-3.json)
+同一比较器在 MOSFET 第 1 次和 Si5351 第 3 次分别记录了 1、44 项其他 LINE 差异。二者起始目标网已无飞线，保存重开后的 DRC 总数分别从 2 降至 1、从 28 降至 15，均无新增项。两张板的原始焊盘接触复算见下文。[MOSFET 回执](mosfet-translator-r0/mosfet-translator-R0-native-1.json) · [Si5351 回执](si5351-r0/si5351-R0-native-3.json)
 
 ## 四块 EAGLE 导入板的规则
 
