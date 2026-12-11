@@ -24,6 +24,8 @@ node $audit compare --before './before.json' --after './after.json'
 
 对每个目标网调用 `inspectNet`，分别翻完几何和飞线页，检查 `ratlineCalculation`。按物理层和铜形核对路径从正确焊盘连接到目标焊盘，合并或拆分的共线段按几何覆盖比较。在多层工程中考虑过孔跨层范围和铜区回填，缺少这些数据时指出哪段连通尚待复核。宿主可能暂留旧飞线，保存状态由回执 `saved` 核实，重开前先处理工程师未保存的编辑。
 
+说明“剩余几条飞线”时写明目标网或全板。要验收全板，分别在源板和副本用 `eda.pcb_Document.getRatlines({limit,cursor})` 翻完所有页，比较非目标网的名称、两端图元及坐标。目标网的 `inspectNet` 回读只覆盖该网。
+
 核对源板、副本的非目标铜、锁线、焊盘和器件。激活副本时以其 UUID 绑定后续读取。报告源/副本身份、目标端子、最终层/宽/长、飞线数、受保护对象的具体变化、DRC 残留或新增项，以及未覆盖的工程约束。已留存的报告可直接离线审查；缺少独立回读时，明确引用的是哪项已有证据。有关保护对象或宿主版本的依据可按需 [检索工程知识库](../lookup-pcb-knowledge/SKILL.md)。[单网实机验收样例](../../../tests/cases/locked-guard/README.md)
 ### 原理图端点与 PCB 副本
 
@@ -36,3 +38,5 @@ node $audit compare --before './before.json' --after './after.json'
 一端为 `detached`，表示工程内的 Physical Board 关联表与该 PCB 的父属性都显示它已游离。此时副本可能少检查一项原理图网表。两端各自为 `paired` 时，继续看 `comparison` 是否为同一原理图及同一组图页。旧快照、读取失败、关系不完整或 DRC 期间变更均保留 `unknown`。两次 DRC 的完整违规差分仍可在 `added`、`removed`、`remaining` 中核对。
 
 把写入回执中的源板和已保存副本 UUID 与快照一一核对。即便 PCB DRC 没有新增，也要报告检查范围和 `importChanges`。从配对源板到游离副本消失的 `Import Changes / Netlist Error` 计作上下文差异。若要判定网表设计一致，仍需逐脚核验，默认 `netlistConsistency` 为 `unverified`。Key-Gle 实例从 14 项降至 11 项，其中两项与修复的底层断口相符，一项因原理图检查上下文变化而不能归功于布线。[实板记录](../../../evaluation/native-holdout/direct-gap.md)
+
+使用 `copyScope=board-with-schematic` 后，对照回执与独立重开的工程树，逐页核对各自的父原理图、页 UUID、图形记录和网表。导入单个 PCB 时宿主可能生成有图框的模板页。若页网表的 `components` 为空，写明模板页归属、零电气器件和上游原理图的导入情况。未取得上游原理图时，将原理图电气保真度标为未知；DRC 中的 `Import Changes` 按实际增减单列。
