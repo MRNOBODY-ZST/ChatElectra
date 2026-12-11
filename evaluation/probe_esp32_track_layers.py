@@ -1,5 +1,6 @@
 """Calibrate the imported ESP32-PoE Default track bounds in a disposable masked board."""
 import argparse
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -71,7 +72,8 @@ return {read,state:drc.state,totalCount:drc.totalCount,failedItems:drc.failedIte
 """
 
 
-def run(cache):
+@contextmanager
+def prepared_mask(cache):
     board = next(b for b in MANIFEST["boards"] if b["id"] == "esp32-poe")
     raw = get_board(board, cache, False)
     payload = inspect_kicad(raw, board["targetNet"])[2].encode()
@@ -90,22 +92,27 @@ def run(cache):
                         "mode":"R1-deterministic", "layer":2, "preparedHierarchyOnly":True})
             if prep.get("status") != "prepared" or prep.get("beforeRatlines") != 1:
                 raise ValueError("Independent input preparation did not reproduce the open target gap")
-            native = invoke(work, session, BEFORE)
-            original = native["rule"]["form"]["data"]
-            if (native["host"] != "4.1.128" or list(original) != ["1"] or native["rule"]["unit"] != "mm" or
-                    native["rule"]["form"]["status"] != 1 or len(native["lines"]) != 28):
-                raise ValueError("Unexpected baseline track rule or target copper")
-            low = {"minValue": 0.2032, "defaultValue": 0.2032, "maxValue": 2.54}  # 8..100 mil
-            high = {"minValue": 0.1016, "defaultValue": 0.1016, "maxValue": 0.127}  # 4..5 mil
-            trials = [("baseline", None), ("all-min-8", {"1": low}), ("all-max-5", {"1": high}),
-                      ("bottom-default", {"1": low, "2": original["1"]}),
-                      ("bottom-max-5", {"1": original["1"], "2": high}),
-                      ("bottom-min-8", {"1": original["1"], "2": low}), ("restored", original)]
-            samples = []
-            for name, rows in trials:
-                inputs = {"boardId": native["boardId"], "ids": [l["id"] for l in native["lines"]], "rows": rows}
-                observation = invoke(work, session, "const input=" + json.dumps(inputs) + ";\n" + SAMPLE)
-                samples.append({"name":name, "requested":rows or original, **observation})
+            yield work, session, board, raw, payload, prep
+
+
+def run(cache):
+    with prepared_mask(cache) as (work, session, board, raw, payload, _prep):
+        native = invoke(work, session, BEFORE)
+        original = native["rule"]["form"]["data"]
+        if (native["host"] != "4.1.128" or list(original) != ["1"] or native["rule"]["unit"] != "mm" or
+                native["rule"]["form"]["status"] != 1 or len(native["lines"]) != 28):
+            raise ValueError("Unexpected baseline track rule or target copper")
+        low = {"minValue": 0.2032, "defaultValue": 0.2032, "maxValue": 2.54}  # 8..100 mil
+        high = {"minValue": 0.1016, "defaultValue": 0.1016, "maxValue": 0.127}  # 4..5 mil
+        trials = [("baseline", None), ("all-min-8", {"1": low}), ("all-max-5", {"1": high}),
+                  ("bottom-default", {"1": low, "2": original["1"]}),
+                  ("bottom-max-5", {"1": original["1"], "2": high}),
+                  ("bottom-min-8", {"1": original["1"], "2": low}), ("restored", original)]
+        samples = []
+        for name, rows in trials:
+            inputs = {"boardId": native["boardId"], "ids": [l["id"] for l in native["lines"]], "rows": rows}
+            observation = invoke(work, session, "const input=" + json.dumps(inputs) + ";\n" + SAMPLE)
+            samples.append({"name":name, "requested":rows or original, **observation})
     return {"board": board["id"], "revision": board["revision"], "sourceSha256":digest(raw),
             "maskedSha256":digest(payload), "units":"native rule in mm; PCB geometry in mil", **native, "samples":samples}
 

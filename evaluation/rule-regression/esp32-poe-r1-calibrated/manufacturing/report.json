@@ -1,0 +1,269 @@
+{
+  "board": "esp32-poe",
+  "revision": "deb38a377d50eadb04ddc7118a17a5ae58b1ee53",
+  "sourceSha256": "d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6",
+  "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "scope": {
+    "boardId": "52caa9452ee66dee",
+    "projectId": "03c0baa0778307faf5280baa2b1b9e94a9c9b5f4498180b02b6c678cbc9ff719",
+    "tabId": "52caa9452ee66dee@03c0baa0778307faf5280baa2b1b9e94a9c9b5f4498180b02b6c678cbc9ff719",
+    "rat": {
+      "primitiveId": "ratie1509ie1506",
+      "net": "/ESP_EN",
+      "startId": "ie1509",
+      "endId": "ie1506",
+      "start": {
+        "x": 3644.0000393700793,
+        "y": -5070.999960629922
+      },
+      "end": {
+        "x": 3644.0000393700793,
+        "y": -4812.000039370078
+      },
+      "length": 258.99992125984284,
+      "locked": false
+    },
+    "frames": [
+      {
+        "id": "ie3782",
+        "net": "Earth",
+        "layer": 2,
+        "priority": 2,
+        "method": "solid",
+        "fillCount": 2
+      },
+      {
+        "id": "ie3783",
+        "net": "Net-(C2-Pad2)",
+        "layer": 2,
+        "priority": 3,
+        "method": "solid",
+        "fillCount": 1
+      },
+      {
+        "id": "ie3785",
+        "net": "GND",
+        "layer": 2,
+        "priority": 5,
+        "method": "solid",
+        "fillCount": 37
+      }
+    ],
+    "pairs": {
+      "Safe Spacing": [],
+      "Creepage Distance": []
+    },
+    "regionRules": [],
+    "spacing": {
+      "Default": {
+        "editName": "Default",
+        "unit": "mm",
+        "isSetDefault": true,
+        "column": [
+          "Track",
+          "SMD Pad",
+          "TH Pad",
+          "SMD Test Point",
+          "TH Test Point",
+          "Via",
+          "Fill Region/Teardrop",
+          "Copper/Plane Zone",
+          "Slot Region",
+          "Line",
+          "Text/Image",
+          "Board Outline"
+        ],
+        "row": [
+          "Track",
+          "SMD Pad",
+          "TH Pad",
+          "SMD Test Point",
+          "TH Test Point",
+          "Via",
+          "Fill Region/Teardrop",
+          "Copper/Plane Zone",
+          "Slot Region",
+          "Line",
+          "Text/Image",
+          "Board Outline",
+          "Hole"
+        ],
+        "status": 0,
+        "tables": {
+          "1": {
+            "status": 1,
+            "content": [
+              [
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ],
+              [
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524,
+                0.1524
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "assignments": [
+      {
+        "type": "net",
+        "name": "/ESP_EN",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": null,
+        "Plane Safe Spacing": null,
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      },
+      {
+        "type": "net",
+        "name": "GND",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": null,
+        "Plane Safe Spacing": null,
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      }
+    ]
+  },
+  "individualRuleReferences": {
+    "reason": "unresolved-spacing-reference:/ESP_EN"
+  },
+  "measurement": {
+    "status": "unknown",
+    "reason": "native-source-and-sdk-anchor-geometry-differ",
+    "plotScope": "existing-start-trace"
+  }
+}
