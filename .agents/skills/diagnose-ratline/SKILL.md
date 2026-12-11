@@ -1,11 +1,17 @@
 ---
 name: diagnose-ratline
-description: 在嘉立创 EDA 中只读诊断一根飞线，定位挡路的铜、量化间距缺口，或证明异网锁铜是否在所有物理铜层上封闭两端。适用于断连调查或对失败规划的解释。
+description: 在嘉立创 EDA 中只读诊断飞线。适用于核对 KiCad 导入后的内层电源面断连、定位挡路的铜与间距缺口，或判断异网锁铜是否在所有物理铜层上封住端子。
 ---
 
 # 解释一根飞线的阻碍
 
-通过官方 LCEDA MCP 调用 `bridgeInfo` 和 `inspectBoard`，绑定用户指定的 session 与 PCB UUID。选中的对象用 `inspectSelection` 找到精确网名。用 `inspectNet` 核对两端焊盘、飞线 ID 和实际已有铜。同网上有多根飞线时，以请求的端子对辨认目标。计算未启用时记录 `ratlineCalculation`；飞线暂为零时需结合实际铜判断开路。
+实机检查通过官方 LCEDA MCP 调用 `bridgeInfo` 和 `inspectBoard`，绑定用户指定的 session 与 PCB UUID。选中的对象用 `inspectSelection` 找到精确网名。用 `inspectNet` 核对两端焊盘、飞线 ID 和实际已有铜。同网上有多根飞线时，以请求的端子对辨认目标。计算未启用时记录 `ratlineCalculation`。复查已有归档时，可直接读取同版源 PCB、宿主保存的 PCB 和该板的飞线、逐对象 DRC 回执。
+
+## 导入后出现电源飞线
+
+两端同属一个电源网却仍有飞线时，沿每个焊盘的既有扇出核对线段、铜层、过孔层跨度与焊环。将飞线端点 ID 对到 DRC 所指的焊盘和坐标。分别列出源板与宿主在这些内层上的铺铜母区、所属网及实际填充。源板有既有填充时，在环带之间找能避开钻孔、空洞和边界的连续正宽度铜路。只有边框、孔心或局部截图时，将对应路径记为待证。若导入后的线段数量也不同，逐项对照层、宽与端点，再核实缺段附近是否仍有同层焊环、焊盘或重叠端帽接通。
+
+TinyFPGA-BX 的 4.1.128 配对原版可从仓库根目录运行 `python evaluation/tinyfpga_power_plane.py` 复算。知识 MCP 的 `kb_show({id:"holdout.tinyfpga-power-plane"})` 给出两条飞线与源填充走廊的固定出处。`kb_show({id:"holdout.tinyfpga-short-traces"})` 可查同一工程另外三处缺少短段的逐项证据。在其他板上使用其实际几何、层表和版本重新定因。[案例、命令与坐标](../../../evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/power-plane/README.md)
 
 ## 核查一圈异网锁铜是否封住两端
 
