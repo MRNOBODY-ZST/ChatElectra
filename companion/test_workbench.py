@@ -14,13 +14,13 @@ class Workbench(unittest.TestCase):
         action = "capture_board_view"
         request = {"id":7, "method":"tools/call", "params":{"name":action,"arguments":{"boardId":"a","session":"s"}}}
         image = {"type":"image","mimeType":"image/png","data":"YWJj"}
-        result = {"boardId":"a","byteLength":3,"image":image}
+        result = {"boardId":"a","byteLength":3,"image":image,"sha256":"a"*64}
         with patch.object(workbench_mcp, "call_action", return_value=result), \
                 patch("sys.stdin", io.StringIO(json.dumps(request)+"\n")), patch("sys.stdout", new_callable=io.StringIO) as output:
             workbench_mcp.serve()
         text, returned = json.loads(output.getvalue())["result"]["content"]
         self.assertEqual(returned, image)
-        self.assertEqual(json.loads(text["text"]), {"boardId":"a","byteLength":3})
+        self.assertEqual(json.loads(text["text"]), {"boardId":"a","byteLength":3,"sha256":"a"*64})
 
     def test_object_view_rejects_invalid_scaling_and_unbound_boards_before_launch(self):
         action = "show_board_object"

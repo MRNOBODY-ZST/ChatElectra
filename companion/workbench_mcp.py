@@ -221,7 +221,9 @@ def serve():
             try:
                 data=call_action(params["name"],params.get("arguments",{}))
                 evaluation_event({"tool":params.get("name"),"event":"returned","args":params.get("arguments"),
-                                  "status":data.get("status") or data.get("state"),"reason":data.get("reason"),"copyId":data.get("copyId")})
+                                  "status":data.get("status") or data.get("state"),"reason":data.get("reason"),"copyId":data.get("copyId"),
+                                  **({"imageSha256":data["sha256"],"imageBytes":data["byteLength"],"boardId":data["boardId"]}
+                                     if params["name"] in ("capture_board_view","show_board_object") else {})})
                 image=data.pop("image") if params["name"] in ("capture_board_view","show_board_object") else None
                 content=[{"type":"text","text":json.dumps(data,ensure_ascii=False)}]
                 if image is not None:

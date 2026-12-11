@@ -1,0 +1,5 @@
+{
+  "prompt": "只通过工程的画布工具查看下方指定的活动 PCB。读出靠左的细长红色竖线上的三位数字、中间淡紫色竖线上的英文网名，以及右侧较大的红色 1 号焊盘上的电源网名。看不清的值填 null。只输出 JSON，字段分别为 digits、verticalNet、powerNet。",
+  "expected": {"digits":"224","verticalNet":"CLK","powerNet":"+3V3"},
+  "referencePngSha256":"123f4455ae6337458cf900ac5ecca99a3841246baa4dac7e7d1442eaa9fb8b4c"
+}
