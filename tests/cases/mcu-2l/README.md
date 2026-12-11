@@ -47,6 +47,14 @@ python -m unittest discover -s evaluation -p test_mcu_plot_connectivity_faults.p
 
 反例直接改动临时制造文件。在 J1.1 与 J1.2 间加铜会暴露 UART_TX_IO 对地短路，移除 J1.1 首段会把两端分开。两次都保留原飞针表。其他反例覆盖主孔漏钻、过孔专档漏项、两个引脚复用一个孔和 GND/VCC 网名互换。[六项失败注入](../../../evaluation/test_mcu_plot_connectivity_faults.py)
 
+0.6.1 的 Codex 资格运行也独立复算了终板制造图。84 个引脚归入同样的 23 个设计网络与 13 个独立未用脚，孤立铜块 0 个，28 个 PTH、4 个 NPTH 和 4 个重复列在过孔专档的孔均已核对。源板焊盘经终板位姿变换后，与飞针表中心的最大单轴偏差为 0.0012192 mm。解压本版实机证据 ZIP 后，可在仓库根目录运行下列命令。公开清单固定了本次用到的五个输入文件的字节摘要。[本次完整分组](../../../docs/evidence/mcu-fabrication-v061.json) · [五个输入文件的 SHA-256](../../../docs/evidence/mcu-fabrication-v061-inputs.json)
+
+```powershell
+$evidence = Read-Host '请输入已解压的 0.6.1 实机证据根目录'
+$case = Join-Path $evidence 'runs/a368e618a77b4f53bf22a948434f92c6'
+python evaluation/mcu_plot_connectivity.py $case --hashes docs/evidence/mcu-fabrication-v061-inputs.json --verify docs/evidence/mcu-fabrication-v061.json
+```
+
 ### 同一输入上的基线
 
 运行 `node extension/scripts/mcu-2l-baselines.mjs --input ./mcu-input/case-input.json --report ./mcu-baselines.json`。两次运行均另建 PCB 副本。原布局直接交给原生引擎，16 网连通、零 DRC、目标线长 6789.24 mil，8 个串阻仍在原位。另一对照按固定目标列移动 8 个串阻，出现 1 项焊盘与保护铜间距违规，遂停在布局副本。上面的有界搜索经过两个失败位置后，找到符合约束的第三个位置。这三种运行给出这一个自制设计上的结果；候选决策由本地代码完成。[原生与固定列对照](baselines.json)

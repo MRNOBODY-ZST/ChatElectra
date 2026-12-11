@@ -1,0 +1,7 @@
+{
+  "fixture.json": "6164b3768c57e704398812bc0c9b9e1701a1f9a44e92656164c1a23639cba62a",
+  "output/source-snapshot.json": "d8fa13897950e240e85ef7c104d6376f9008120bb58cbca80cd76c6fd04b2d0f",
+  "output/assembly-board.json": "4343ceacaf42f880b4b8cc26d410b60eb48fdf9ab7f57a475788be664a67620a",
+  "output/report.json": "17781478dacce726c8c3ac51da5f9abda99ea588e83d8053ff1b5a1fa8ec7b46",
+  "output/gerber.zip": "b3c89811b9eb75636190b02b463e857abfb74f98ae8bf7e50afafd880e97df2e"
+}

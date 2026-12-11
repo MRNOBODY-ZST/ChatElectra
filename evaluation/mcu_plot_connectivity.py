@@ -265,9 +265,9 @@ def review(plots, holes, pins, expected, via_only=None):
     }
 
 
-def audit(folder):
+def audit(folder, hashes=None):
     raw = (folder / "output/gerber.zip").read_bytes()
-    index = json.loads((folder / "sha256.json").read_bytes())
+    index = json.loads((hashes if hashes is not None else folder / "sha256.json").read_bytes())
     require(sha256(raw).hexdigest() == index["output/gerber.zip"], "frozen Gerber ZIP differs")
 
     def read_frozen(name):
@@ -319,10 +319,11 @@ def audit(folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, help="Frozen A-board run containing fixture.json, sha256.json and output/gerber.zip")
+    parser.add_argument("folder", type=Path, help="A-board run containing fixture.json and the original output files")
+    parser.add_argument("--hashes", type=Path, help="Published SHA-256 index for this run (default: <folder>/sha256.json)")
     parser.add_argument("--verify", type=Path, help="Compare recomputed measurements with a prior report")
     args = parser.parse_args()
-    result = audit(args.folder)
+    result = audit(args.folder, args.hashes)
     if args.verify:
         require(result == json.loads(args.verify.read_bytes()), "stored copper connectivity evidence differs")
     print(json.dumps(result, indent=2))
