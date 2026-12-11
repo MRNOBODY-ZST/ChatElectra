@@ -1831,5 +1831,73 @@
       "visible-navigation-070.return",
       "visible-navigation-070.pixels"
     ]
+  },
+  {
+    "id": "holdout.tinyfpga-power-plane",
+    "scope": "holdout-v2",
+    "title": "TinyFPGA-BX +3V3 两条飞线与导入时缺失的 In2.Cu 电源铺铜",
+    "summary": "KiCad 原版的 U1.C6、C8、H8 各有连接贯通过孔的顶层扇出，原生工程中对应 ie850、ie851、ie867。源 In2.Cu 已填充的 +3V3 区贯通三个焊环；把 1,438 条轮廓边和 105 个钻孔纳入检查，所选 C6–C8、C8–H8 两条路径的连续铜宽下限分别为 0.117330 mm 和 0.043658 mm。嘉立创保存的原生板仅有 In1.Cu 上 GND 的 ie1191 母区与填充。缺失的 +3V3 铜面解释了两条飞线和三条顶层 No Connection。",
+    "requires": "限 TinyFPGA-BX 固定修订 27c97a3、嘉立创专业版 4.1.128、配对原版 PCB 9a1a58e3baa3917f。复核时同时绑定源 PCB、原生 ZIP 和独立冷开回执的 SHA。铜宽取自既有填充内的两条见证路径。制造最小线宽、载流、压降和实物通断各自需要独立证据。",
+    "keywords": [
+      "TinyFPGA-BX",
+      "U1.C6",
+      "U1.C8",
+      "U1.H8",
+      "+3V3",
+      "In2.Cu",
+      "electric power plane",
+      "missing fill",
+      "airwires",
+      "pour",
+      "filled_polygon",
+      "过孔焊环",
+      "电源飞线",
+      "内层铜皮",
+      "网表一致",
+      "No Connection"
+    ],
+    "evidence": [
+      "tinyfpga-power-records.inputs",
+      "tinyfpga-power-records.rats",
+      "tinyfpga-power-records.saved-pours",
+      "tinyfpga-power-plane.fanouts",
+      "tinyfpga-power-plane.branches",
+      "tinyfpga-power-plane.corridors",
+      "tinyfpga-power-plane.limits"
+    ]
+  },
+  {
+    "id": "holdout.tinyfpga-short-traces",
+    "scope": "holdout-v2",
+    "title": "TinyFPGA-BX +3V3 的 142 条源走线与导入后 139 条线的对应关系",
+    "summary": "按铜层、线宽及两个无向端点匹配，本板 +3V3 的 139 条宿主 LINE 均能唯一配对。其余三条上游走线的局部连接均保留。原文件第 418 段附近的 ie759 仍穿过 ie760 焊环，第 488 段完全包含于 R6.1 且 ie836 落在同一焊盘，第 519 段两端的 ie870 与 ie871 在 In2.Cu 端帽相交。这三处可从实铜几何排除为两条电源飞线的原因。",
+    "requires": "限 TinyFPGA-BX 27c97a3 原板和 LCEDA Pro 4.1.128 配对原版 9a1a58e3baa3917f。源序号取原文件全部 segment，从 1 开始；按 KiCad 的 1 nm 网格对照原生 mil。对其他线路差异应核查实际坐标、形状、焊环孔径和接触层。",
+    "keywords": [
+      "TinyFPGA-BX",
+      "+3V3",
+      "142",
+      "139",
+      "漏掉三段",
+      "微短线",
+      "缺少走线",
+      "短铜",
+      "R6.1",
+      "ie759",
+      "ie760",
+      "ie836",
+      "ie870",
+      "ie871",
+      "519",
+      "差三条",
+      "焊盘覆盖",
+      "source segment",
+      "omitted traces",
+      "round caps"
+    ],
+    "evidence": [
+      "tinyfpga-power-records.inputs",
+      "tinyfpga-power-plane.short-lines",
+      "tinyfpga-power-records.rats"
+    ]
   }
 ]

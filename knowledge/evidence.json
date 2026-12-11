@@ -562,6 +562,24 @@
       "sha256": "a5f686a1547830df8d5e0f68ce266e724226bbbdd29dbb68cc0fb5c9acc97f7b",
       "retrieved": "2026-12-11",
       "path": "docs/evidence/visible-navigation-070.json"
+    },
+    "tinyfpga-power-plane": {
+      "title": "TinyFPGA-BX 两条电源飞线的源铜几何与导入差异",
+      "publisher": "ChatElectra",
+      "revision": "a530def24c4e0feac276d4dfee61361b057d12eb",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/a530def24c4e0feac276d4dfee61361b057d12eb/evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/power-plane/README.md",
+      "sha256": "a047ed85bc52f2df56a7acdbb4348dfe1ababe95e3470c6980b97a0e3abaa26a",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/power-plane/README.md"
+    },
+    "tinyfpga-power-records": {
+      "title": "TinyFPGA-BX 原生配对工程与 KiCad 电源面逐段复算",
+      "publisher": "ChatElectra",
+      "revision": "a530def24c4e0feac276d4dfee61361b057d12eb",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/a530def24c4e0feac276d4dfee61361b057d12eb/evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/power-plane/report.json",
+      "sha256": "5dce66f0f286562f8194f8722c37a8ffd50d141f1775f77264c8a7c7c2085702",
+      "retrieved": "2026-12-10",
+      "path": "evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/power-plane/report.json"
     }
   },
   "passages": {
@@ -2082,6 +2100,70 @@
         155
       ],
       "excerpt": "  \"changedPixels\": {\n    \"firstToSecond\": 203944,\n    \"secondToReturn\": 203944,\n    \"firstToReturn\": 0\n  },\n  \"focusPreserved\": true,\n  \"existingBridgeUnchanged\": true,\n  \"design\": {\n    \"before\": \"9a9dedfa0b51757fbfc332c9eb89afbe68f191c2cbdaa8170e4b769ff185f0c2\",\n    \"after\": \"9a9dedfa0b51757fbfc332c9eb89afbe68f191c2cbdaa8170e4b769ff185f0c2\",\n    \"ratlines\": 1\n  }"
+    },
+    "tinyfpga-power-plane.fanouts": {
+      "source": "tinyfpga-power-plane",
+      "lines": [
+        7,
+        9
+      ],
+      "excerpt": "| U1.C6 | 151.530, 113.314 | ie0ie33 | 54 / ie850 | 151.515987, 111.048068 |\n| U1.C8 | 152.330, 113.314 | ie0ie35 | 55 / ie851 | 153.929411, 112.064588 |\n| U1.H8 | 152.330, 115.314 | ie0ie80 | 57 / ie867 | 153.813445, 117.194042 |"
+    },
+    "tinyfpga-power-plane.branches": {
+      "source": "tinyfpga-power-plane",
+      "lines": [
+        13,
+        14
+      ],
+      "excerpt": "1. 从上游原板的逐焊盘网名、位置、外形和铜层读取 +3V3 的 31 个物理焊盘、142 条有宽度走线与 16 个贯通过孔。暂时排除铺铜，将同层走线按圆头胶囊建图，并故意把孔算实、非圆焊盘放大至外接圆。这个放宽接触条件的模型仍将三个目标焊盘分入独立组。三个上界组各有 4、3、24 个焊盘，其中前两组分别含 C15.1 和 C14.1。仅靠原有焊盘、走线和过孔无法在三组间建立旁路。\n2. 在顶层对照每一条源走线的起止点、宽度、焊盘和同网宿主 LINE。在源板上，C6、C8 分别经过 C15.1、C14.1 的实心矩形焊盘，H8 由连续线段直达过孔。三个过孔均为外径 0.5 mm、孔径 0.2 mm，末段从焊环外到达孔心。按原文件全部 105 个钻孔检查扇出与环带。配对原生 ZIP 内直接读取 Designator、Footprint、PAD、PAD_NET、COMPONENT、LINE 和 VIA。宿主端点/尺寸以原始 mil 换算到源板 1 nm 网格。"
+    },
+    "tinyfpga-power-plane.corridors": {
+      "source": "tinyfpga-power-plane",
+      "lines": [
+        15,
+        16
+      ],
+      "excerpt": "3. 在 In2.Cu 的 +3V3 区内读取 2 个轮廓和已计算的 1 个 filled_polygon。复算程序对中心线的每段和全部 1,438 条闭合边求精确有理平方距离，以整数向下取整到 nm；旧版多边形连接孔洞的返回缝也计入边界。每个路径顶点都须在非零绕数区域内。再从每段到所有钻孔的距离中扣除孔半径，并限制首尾在铜环内的余量。\n4. C6–C8 两孔之间的一条直线路径距填充边至少 0.059858 mm，距孔边至少 0.058665 mm，容得下宽 **0.117330 mm** 的连续铜带。C8–H8 的见证由 9 段组成，绕经东侧，距填充边至少 0.021829 mm，距孔边至少 0.036935 mm，连续铜宽下限 **0.043658 mm**。首尾测量点距各自铜环内外边缘至少 0.070000 mm。两个宽度是所选路径在源数据中的保守下限，不是板级工艺限值。"
+    },
+    "tinyfpga-power-plane.short-lines": {
+      "source": "tinyfpga-power-plane",
+      "lines": [
+        22,
+        28
+      ],
+      "excerpt": "原生 +3V3 有 139 条线、16 个过孔。按层、线宽和两个无向端点对照，139 条线都在上游 142 条中唯一匹配。另三处源线的位置与两条飞线的失因可分别验证。序号指原 KiCad 文件全部 segment 的顺序，从 1 起。\n\n| 源线 | 层 | 长度（µm，约） | 导入后仍在的接触 |\n| --- | --- | ---: | --- |\n| 418 | F.Cu | 1.273 | ie759 从孔内延伸到 ie760 环外，仍穿过其 0.15–0.30 mm 半径的铜环 |\n| 488 | F.Cu | 2.015 | 整个 0.3 mm 宽短段位于 R6.1 矩形焊盘内，边距至少 0.048575 mm；ie836 接在该焊盘内 |\n| 519 | In2.Cu | 0.005657 | ie870 与 ie871 在相应位置的端帽重叠，两段同宽 0.3 mm |"
+    },
+    "tinyfpga-power-plane.limits": {
+      "source": "tinyfpga-power-plane",
+      "lines": [
+        30,
+        30
+      ],
+      "excerpt": "这里测量的是设计文件中已有的铜路径。尚无该修订的上游生产光绘或实物通断测量，此次未改铜、未重新填充，也未推定电源载流或压降。制造和电气性能应由相应工艺资料与测量单独判定。"
+    },
+    "tinyfpga-power-records.inputs": {
+      "source": "tinyfpga-power-records",
+      "lines": [
+        2,
+        10
+      ],
+      "excerpt": "  \"revision\": \"27c97a36958cb65ee7529a5410650d07b9a1a3d2\",\n  \"sourcePcbSha256\": \"d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97\",\n  \"nativeZipSha256\": \"c2966763dcde59e5761d68ef8eb726c54c06094b9b577a15272d2561b5c159b9\",\n  \"nativePcbMember\": \"TinyFPGA-BX/pcb/TinyFPGA-BX.epcb2\",\n  \"nativePcbSha256\": \"9076c77b826450f3809e219b7916ef82eb1f1e665ede06fa90eb89d1a0d4e632\",\n  \"coldReadSha256\": \"2b6f93564f7be9329a3f6b51c2ec5c588559c2da24fd9e6f5ac89d5a37af4b35\",\n  \"pcbUuid\": \"9a1a58e3baa3917f\",\n  \"coordinateFrame\": \"KiCad mm, X right and Y down\",\n  \"hostVersion\": \"JLCEDA Pro 4.1.128.eafc08c8\","
+    },
+    "tinyfpga-power-records.saved-pours": {
+      "source": "tinyfpga-power-records",
+      "lines": [
+        86,
+        95
+      ],
+      "excerpt": "  \"nativePours\": [\n    {\n      \"id\": \"ie1191\",\n      \"layer\": 15,\n      \"net\": \"GND\"\n    }\n  ],\n  \"nativePouredParents\": [\n    \"ie1191\"\n  ],"
+    },
+    "tinyfpga-power-records.rats": {
+      "source": "tinyfpga-power-records",
+      "lines": [
+        372,
+        392
+      ],
+      "excerpt": "  \"originalRatlines\": [\n    {\n      \"id\": \"ratie0ie33ie0ie35\",\n      \"pins\": [\n        \"U1.C6\",\n        \"U1.C8\"\n      ]\n    },\n    {\n      \"id\": \"ratie0ie80ie0ie35\",\n      \"pins\": [\n        \"U1.H8\",\n        \"U1.C8\"\n      ]\n    }\n  ],\n  \"originalNoConnectionPins\": [\n    \"U1.C6\",\n    \"U1.C8\",\n    \"U1.H8\"\n  ]"
     }
   }
 }

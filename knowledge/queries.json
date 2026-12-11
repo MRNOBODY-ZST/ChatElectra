@@ -568,5 +568,35 @@
     "scope": "unqualified-visible-zoom-board",
     "query": "其他板可见窗口硬件加速开启后，重复缩放的坐标误差是多少？",
     "expected": null
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA 的 C6、C8、H8 都接在同一 3.3V 网，为什么导入后仍然有两条飞线？",
+    "expected": "holdout.tinyfpga-power-plane"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA-BX 的内层过孔之间两条已填充铜路，扣除钻孔后各自能证明多少铜宽？",
+    "expected": "holdout.tinyfpga-power-plane"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Where did the TinyFPGA power-plane fill go after import and which airwires remain?",
+    "expected": "holdout.tinyfpga-power-plane"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "源板多出来的三段极短铜在 R6.1、ie760 和内层水平线附近是否还导通？",
+    "expected": "holdout.tinyfpga-short-traces"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA 原板 142 条 +3V3 走线，为何嘉立创只找到 139 条？",
+    "expected": "holdout.tinyfpga-short-traces"
+  },
+  {
+    "scope": "unmeasured-tinyfpga-assembly",
+    "query": "这块装配实物的 C6 至 H8 有多少毫欧和额定压降？",
+    "expected": null
   }
 ]
