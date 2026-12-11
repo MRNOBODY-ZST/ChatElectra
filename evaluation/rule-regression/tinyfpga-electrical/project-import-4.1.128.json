@@ -1,0 +1,1498 @@
+{
+  "upstream": "https://codeload.github.com/tinyfpga/TinyFPGA-BX/zip/27c97a36958cb65ee7529a5410650d07b9a1a3d2",
+  "revision": "27c97a36958cb65ee7529a5410650d07b9a1a3d2",
+  "host": "JLCEDA Pro 4.1.128.eafc08c8",
+  "inputSha256": "6155918517efe385a8929adca8f713b9ea695104afd600844f1acaf1f70b1ca3",
+  "files": {
+    "TinyFPGA-BX-cache.lib": {
+      "bytes": 13747,
+      "sha256": "e18aad87f8ec9fa743a736e4acd1eba0d15075b86d8489d77af7e424a5b7abab"
+    },
+    "TinyFPGA-BX-rescue.lib": {
+      "bytes": 64,
+      "sha256": "9d71b8365cf2c8d19d84f8d6ac39db46ea92db0e76381efcd254e4a816abbc27"
+    },
+    "TinyFPGA-BX.kicad_pcb": {
+      "bytes": 302120,
+      "sha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97"
+    },
+    "TinyFPGA-BX.pro": {
+      "bytes": 1393,
+      "sha256": "b3f66f0cf3b2bc6b8b841fbc9391445b72057570d126cf31f8a92a73958bdc5b"
+    },
+    "TinyFPGA-BX.sch": {
+      "bytes": 38675,
+      "sha256": "274b86a8f7ab0ebb189f8152376e3aacfad540a6abd654af13aa2344ff2d4a16"
+    },
+    "tinyfpga.lib": {
+      "bytes": 6672,
+      "sha256": "0cd4daf20d1569fb0827ba9990b6f90283d0495384ac6119d2b8aeafd87b2acc"
+    },
+    "tinyfpga.pretty/CDFN3225-4LD-PL-1.kicad_mod": {
+      "bytes": 1108,
+      "sha256": "5e1600a5bf02619f228dbe3f82ff5e739a6b9ca208876b61a3836ebe6fc83bc4"
+    },
+    "tinyfpga.pretty/CM81.kicad_mod": {
+      "bytes": 6984,
+      "sha256": "f4ea24a0d893e65250ca494bbabe466c3f75395a26831fc408b45cea3f2be7b9"
+    },
+    "tinyfpga.pretty/Lattice-32QFN.kicad_mod": {
+      "bytes": 5040,
+      "sha256": "7062a68eae26d6c7e08ee731f925f7a26e6f04c445ca040d792c648f3a7c7a9b"
+    },
+    "tinyfpga.pretty/Lattice-QFN-32_5x5mm_Pitch0.5mm.kicad_mod": {
+      "bytes": 4923,
+      "sha256": "39a34800f28543ce34cd3ab0f7d9a1190a0ec6abcc579d4042b4d5d61555e7ad"
+    },
+    "tinyfpga.pretty/PTS_810_SMT_Switch.kicad_mod": {
+      "bytes": 985,
+      "sha256": "16ab6ce308fa76aba6d0ffca58e14e72daad6c41d0f374df984e5fc5b7c8cdd0"
+    },
+    "tinyfpga.pretty/SC-70-C5.kicad_mod": {
+      "bytes": 1036,
+      "sha256": "6e3142800b09db3097faffa545d7e4050648fa3aacc48f69ab58125e0be8e644"
+    },
+    "tinyfpga.pretty/Thin-DFN4.kicad_mod": {
+      "bytes": 1688,
+      "sha256": "168620eab0ba27eb6caae8243bc5572acda5da4c1a4928e6b7cf0271b8583bb7"
+    }
+  },
+  "attempts": [
+    {
+      "filename": "TinyFPGA-BX.zip",
+      "mime": "",
+      "type": "KiCad",
+      "bytes": 386221,
+      "sha256": "6155918517efe385a8929adca8f713b9ea695104afd600844f1acaf1f70b1ca3",
+      "sdk": {
+        "returned": null
+      },
+      "files": [],
+      "variant": "project-root",
+      "projects": []
+    },
+    {
+      "filename": "TinyFPGA-BX.zip",
+      "mime": "",
+      "type": "KiCad",
+      "bytes": 386533,
+      "sha256": "a8bcbcf038c724bc55dc689cb26641eed84d85a85b9de3dce3f0bc3d352d0634",
+      "sdk": {
+        "returned": null
+      },
+      "files": [],
+      "variant": "project-folder",
+      "projects": []
+    },
+    {
+      "filename": "TinyFPGA-BX.zip",
+      "mime": "application/zip",
+      "type": "KiCad",
+      "bytes": 386221,
+      "sha256": "6155918517efe385a8929adca8f713b9ea695104afd600844f1acaf1f70b1ca3",
+      "sdk": {
+        "returned": null
+      },
+      "files": [],
+      "variant": "project-root-mime",
+      "projects": []
+    },
+    {
+      "filename": "TinyFPGA-BX.zip",
+      "mime": "application/zip",
+      "type": "KiCad",
+      "bytes": 70570,
+      "sha256": "b1a0c7f7c65ace4623faec64d1868667fe7a32a922201c8103761e522177ed65",
+      "sdk": {
+        "returned": null
+      },
+      "files": [],
+      "variant": "project-deflated-mime",
+      "projects": []
+    },
+    {
+      "filename": "TinyFPGA-BX.zip",
+      "mime": "application/zip",
+      "type": null,
+      "bytes": 70570,
+      "sha256": "b1a0c7f7c65ace4623faec64d1868667fe7a32a922201c8103761e522177ed65",
+      "sdk": {
+        "returned": null
+      },
+      "files": [],
+      "variant": "project-autodetect",
+      "projects": []
+    },
+    {
+      "filename": "TinyFPGA-BX.zip",
+      "mime": "application/zip",
+      "type": "KiCad",
+      "bytes": 11899,
+      "sha256": "5c729e0558af20ca0b10dc8c8fab20f082d8ccb508b672aa7543dc51f37bc7b8",
+      "sdk": {
+        "returned": null
+      },
+      "files": [],
+      "variant": "schematic-with-libraries",
+      "projects": []
+    },
+    {
+      "filename": "TinyFPGA-BX.zip",
+      "mime": "application/zip",
+      "type": "KiCad",
+      "bytes": 53628,
+      "sha256": "6824133d0385fa7ac77aefa3ebac6414a7bf90ef86c1355e97cd34a8a94553f6",
+      "sdk": {
+        "returned": null
+      },
+      "files": [],
+      "variant": "pcb-zip-control",
+      "projects": []
+    },
+    {
+      "filename": "TinyFPGA-BX.sch",
+      "mime": "",
+      "type": "KiCad",
+      "bytes": 38675,
+      "sha256": "274b86a8f7ab0ebb189f8152376e3aacfad540a6abd654af13aa2344ff2d4a16",
+      "sdk": {
+        "returned": {
+          "uuid": "b4dcd07b11a79a2e0b4f4d6530117a429e6dbf0f4f415dec8021b49bcb401d68",
+          "name": "TinyFPGA-BX"
+        }
+      },
+      "files": [
+        "TinyFPGA-BX/eprj3-intro.md",
+        "TinyFPGA-BX/sch/TinyFPGA-BX/TinyFPGA-BX.ecfg",
+        "TinyFPGA-BX/sch/TinyFPGA-BX/TinyFPGA-BX.esch2",
+        "TinyFPGA-BX/TinyFPGA-BX.eprj3"
+      ],
+      "variant": "schematic-alone",
+      "projects": [
+        {
+          "file": "TinyFPGA-BX/TinyFPGA-BX.eprj3",
+          "inventory": {
+            "project": "b4dcd07b11a79a2e0b4f4d6530117a429e6dbf0f4f415dec8021b49bcb401d68",
+            "boards": [
+              {
+                "name": "TinyFPGA-BX",
+                "schematic": "240b9c508235f5e1"
+              }
+            ],
+            "pcbs": [],
+            "schematics": [
+              {
+                "uuid": "240b9c508235f5e1",
+                "name": "TinyFPGA-BX",
+                "project": "b4dcd07b11a79a2e0b4f4d6530117a429e6dbf0f4f415dec8021b49bcb401d68",
+                "pages": [
+                  {
+                    "uuid": "30968987fbc1647d",
+                    "name": "TinyFPGA-BX",
+                    "parent": "240b9c508235f5e1"
+                  }
+                ]
+              }
+            ]
+          },
+          "pages": [
+            {
+              "project": "b4dcd07b11a79a2e0b4f4d6530117a429e6dbf0f4f415dec8021b49bcb401d68",
+              "schematic": "240b9c508235f5e1",
+              "page": "30968987fbc1647d",
+              "docType": "SCH_PAGE",
+              "documentUuid": "30968987fbc1647d",
+              "drawingRecords": 944,
+              "drawingKinds": {
+                "CANVAS": 1,
+                "COMPONENT": 107,
+                "ATTR": 424,
+                "TEXT": 9,
+                "WIRE": 129,
+                "LINE": 274
+              },
+              "drawingSha256": "696417fe5530515247c35084b0e58638a02a3d5372645178af0210089ea11563",
+              "electrical": {
+                "status": "observed",
+                "refs": [],
+                "nativeIds": [],
+                "pins": [],
+                "rawSha256": "84b9f6ff617e000febacc09344bea6d46abb0bc0a08fb534fe3fdc43ff407392"
+              },
+              "comparison": {
+                "status": "observed",
+                "componentRecords": 0,
+                "referenceSetExact": false,
+                "pinRows": 0,
+                "uniquePins": 0,
+                "expectedPins": 224,
+                "commonPins": 0,
+                "exactNetNamesAtPin": 0,
+                "namedNativeGroups": 0,
+                "expectedGroups": 70,
+                "matchingEndpointGroups": 0,
+                "nativeLED": [],
+                "expectedLED": [
+                  [
+                    "D2",
+                    "2"
+                  ],
+                  [
+                    "J5",
+                    "3"
+                  ],
+                  [
+                    "U1",
+                    "B3"
+                  ]
+                ]
+              }
+            }
+          ],
+          "phase": "reopened-and-read",
+          "pcbs": []
+        }
+      ]
+    },
+    {
+      "filename": "TinyFPGA-BX.kicad_pcb",
+      "mime": "",
+      "type": "KiCad",
+      "bytes": 302120,
+      "sha256": "d306995aa8af2915ec273a1a34d3da432d4a729a11690b1ca40c8fad5f323e97",
+      "sdk": {
+        "returned": {
+          "uuid": "0156bb1520f433a299493373edf58c94dc27b4f6dfa7270b4a6b065a687c4bc7",
+          "name": "TinyFPGA-BX"
+        }
+      },
+      "files": [
+        "TinyFPGA-BX/eprj3-intro.md",
+        "TinyFPGA-BX/pcb/TinyFPGA-BX.epcb2",
+        "TinyFPGA-BX/TinyFPGA-BX.eprj3"
+      ],
+      "variant": "pcb-control",
+      "projects": [
+        {
+          "file": "TinyFPGA-BX/TinyFPGA-BX.eprj3",
+          "inventory": {
+            "project": "0156bb1520f433a299493373edf58c94dc27b4f6dfa7270b4a6b065a687c4bc7",
+            "boards": [],
+            "pcbs": [
+              {
+                "uuid": "52caa9452ee66dee",
+                "name": "TinyFPGA-BX",
+                "project": "0156bb1520f433a299493373edf58c94dc27b4f6dfa7270b4a6b065a687c4bc7"
+              }
+            ],
+            "schematics": []
+          },
+          "pages": [],
+          "pcbs": [
+            {
+              "project": "0156bb1520f433a299493373edf58c94dc27b4f6dfa7270b4a6b065a687c4bc7",
+              "pcb": "52caa9452ee66dee",
+              "parts": [
+                {
+                  "ref": "C1",
+                  "uid": "b4693cfd16d534cd",
+                  "pins": [
+                    [
+                      "1",
+                      "+5V"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C10",
+                  "uid": "3e75135af30e0f04",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C11",
+                  "uid": "20764de07767b3a1",
+                  "pins": [
+                    [
+                      "1",
+                      "+1V2"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C12",
+                  "uid": "26a39bcafcc8ce7c",
+                  "pins": [
+                    [
+                      "1",
+                      "+1V2"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C13",
+                  "uid": "e7ba3aba9f9889c8",
+                  "pins": [
+                    [
+                      "1",
+                      "+1V2"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C14",
+                  "uid": "00361082df9d4549",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C15",
+                  "uid": "86bb77bda672094d",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C16",
+                  "uid": "c8e923f96b539988",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C17",
+                  "uid": "48700c84863a802e",
+                  "pins": [
+                    [
+                      "1",
+                      "+5V"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C2",
+                  "uid": "a2c5d49bc5dde298",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C3",
+                  "uid": "cc82bf2c2e22e605",
+                  "pins": [
+                    [
+                      "1",
+                      "+1V2"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C4",
+                  "uid": "3a68d3ddabf48558",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C5",
+                  "uid": "ddba3c46cf8b8e66",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C6",
+                  "uid": "ab4a8fe24fad9fe4",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(C6-Pad1)"
+                    ],
+                    [
+                      "2",
+                      "Net-(C6-Pad2)"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C7",
+                  "uid": "48d2dd422533522c",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(C6-Pad1)"
+                    ],
+                    [
+                      "2",
+                      "Net-(C6-Pad2)"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C8",
+                  "uid": "80f3708378e3d903",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "C9",
+                  "uid": "7ddfd2f632a8b17d",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "D1",
+                  "uid": "6eb2f7ba7a12821c",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(D1-Pad1)"
+                    ],
+                    [
+                      "2",
+                      "+3V3"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "D2",
+                  "uid": "cca08e5caf06c018",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(D2-Pad1)"
+                    ],
+                    [
+                      "2",
+                      "LED"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "J1",
+                  "uid": "51bfc0e5166a1c40",
+                  "pins": [
+                    [
+                      "1",
+                      "GND"
+                    ],
+                    [
+                      "10",
+                      "10B"
+                    ],
+                    [
+                      "11",
+                      "26A"
+                    ],
+                    [
+                      "12",
+                      "54"
+                    ],
+                    [
+                      "13",
+                      "55"
+                    ],
+                    [
+                      "14",
+                      "26B"
+                    ],
+                    [
+                      "2",
+                      "221"
+                    ],
+                    [
+                      "3",
+                      "224"
+                    ],
+                    [
+                      "4",
+                      "3A"
+                    ],
+                    [
+                      "5",
+                      "2A"
+                    ],
+                    [
+                      "6",
+                      "3B"
+                    ],
+                    [
+                      "7",
+                      "7A"
+                    ],
+                    [
+                      "8",
+                      "10A"
+                    ],
+                    [
+                      "9",
+                      "13A"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "J2",
+                  "uid": "1fb9863844ab5169",
+                  "pins": [
+                    [
+                      "1",
+                      "+5V"
+                    ],
+                    [
+                      "10",
+                      "116"
+                    ],
+                    [
+                      "11",
+                      "148"
+                    ],
+                    [
+                      "12",
+                      "141"
+                    ],
+                    [
+                      "13",
+                      "119"
+                    ],
+                    [
+                      "14",
+                      "111"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ],
+                    [
+                      "3",
+                      "+3V3"
+                    ],
+                    [
+                      "4",
+                      "185"
+                    ],
+                    [
+                      "5",
+                      "183"
+                    ],
+                    [
+                      "6",
+                      "177"
+                    ],
+                    [
+                      "7",
+                      "180"
+                    ],
+                    [
+                      "8",
+                      "174"
+                    ],
+                    [
+                      "9",
+                      "170"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "J3",
+                  "uid": "bd3ee0abdb58119f",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(J3-Pad1)"
+                    ],
+                    [
+                      "2",
+                      "Net-(J3-Pad2)"
+                    ],
+                    [
+                      "3",
+                      "Net-(J3-Pad3)"
+                    ],
+                    [
+                      "4",
+                      "Net-(J3-Pad4)"
+                    ],
+                    [
+                      "5",
+                      "GND"
+                    ],
+                    [
+                      "6",
+                      "GND"
+                    ],
+                    [
+                      "6",
+                      "GND"
+                    ],
+                    [
+                      "6",
+                      "GND"
+                    ],
+                    [
+                      "6",
+                      "GND"
+                    ],
+                    [
+                      "6",
+                      "GND"
+                    ],
+                    [
+                      "6",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "J4",
+                  "uid": "7aadee231938cadd",
+                  "pins": [
+                    [
+                      "1",
+                      "140"
+                    ],
+                    [
+                      "10",
+                      "82"
+                    ],
+                    [
+                      "11",
+                      "SCK"
+                    ],
+                    [
+                      "12",
+                      "SDI"
+                    ],
+                    [
+                      "13",
+                      "SDO"
+                    ],
+                    [
+                      "14",
+                      "SS"
+                    ],
+                    [
+                      "15",
+                      "GND"
+                    ],
+                    [
+                      "16",
+                      "GND"
+                    ],
+                    [
+                      "2",
+                      "24B"
+                    ],
+                    [
+                      "3",
+                      "+3V3"
+                    ],
+                    [
+                      "4",
+                      "GND"
+                    ],
+                    [
+                      "5",
+                      "110"
+                    ],
+                    [
+                      "6",
+                      "57"
+                    ],
+                    [
+                      "7",
+                      "112"
+                    ],
+                    [
+                      "8",
+                      "70"
+                    ],
+                    [
+                      "9",
+                      "109"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "J5",
+                  "uid": "188f82074eb8ca32",
+                  "pins": [
+                    [
+                      "1",
+                      "CLK"
+                    ],
+                    [
+                      "2",
+                      "56"
+                    ],
+                    [
+                      "3",
+                      "LED"
+                    ],
+                    [
+                      "4",
+                      "USB_PU"
+                    ],
+                    [
+                      "5",
+                      "USB_P"
+                    ],
+                    [
+                      "6",
+                      "USB_N"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "L1",
+                  "uid": "d450ceac7adb81c3",
+                  "pins": [
+                    [
+                      "1",
+                      "+5V"
+                    ],
+                    [
+                      "2",
+                      "Net-(J3-Pad1)"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R1",
+                  "uid": "353b166cc2dee846",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(J3-Pad3)"
+                    ],
+                    [
+                      "2",
+                      "USB_PU"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R10",
+                  "uid": "41bc0941336b1513",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "109"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R2",
+                  "uid": "6f63fc6711cfa315",
+                  "pins": [
+                    [
+                      "1",
+                      "USB_P"
+                    ],
+                    [
+                      "2",
+                      "Net-(J3-Pad3)"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R3",
+                  "uid": "fe89d0632cfce75f",
+                  "pins": [
+                    [
+                      "1",
+                      "USB_N"
+                    ],
+                    [
+                      "2",
+                      "Net-(J3-Pad2)"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R4",
+                  "uid": "fdc86a4b576d9e98",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(C6-Pad2)"
+                    ],
+                    [
+                      "2",
+                      "+1V2"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R5",
+                  "uid": "9cdd622c9eeecfe7",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "SS"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R6",
+                  "uid": "e06ccd13940482ac",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "CRESET_B"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R7",
+                  "uid": "ba2c6d155e7fd301",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "82"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R8",
+                  "uid": "86d447fa2a9c8586",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(D1-Pad1)"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "R9",
+                  "uid": "1e1ffada38203b9e",
+                  "pins": [
+                    [
+                      "1",
+                      "Net-(D2-Pad1)"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "REF***",
+                  "uid": "ccaac7af1499a691",
+                  "pins": []
+                },
+                {
+                  "ref": "SW1",
+                  "uid": "c39dab7994ba8bcb",
+                  "pins": [
+                    [
+                      "1",
+                      "GND"
+                    ],
+                    [
+                      "1",
+                      "GND"
+                    ],
+                    [
+                      "2",
+                      "CRESET_B"
+                    ],
+                    [
+                      "2",
+                      "CRESET_B"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "TP1",
+                  "uid": "4726d92b84fba278",
+                  "pins": [
+                    [
+                      "1",
+                      "82"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "TP2",
+                  "uid": "21ffbae72f4f4154",
+                  "pins": [
+                    [
+                      "1",
+                      "CRESET_B"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "TP3",
+                  "uid": "8df4c48c9acaaf69",
+                  "pins": [
+                    [
+                      "1",
+                      "+1V2"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "U1",
+                  "uid": "1bdc0ab44f99f92d",
+                  "pins": [
+                    [
+                      "A1",
+                      "224"
+                    ],
+                    [
+                      "A2",
+                      "221"
+                    ],
+                    [
+                      "A3",
+                      "USB_PU"
+                    ],
+                    [
+                      "A4",
+                      "USB_N"
+                    ],
+                    [
+                      "A5",
+                      "+3V3"
+                    ],
+                    [
+                      "A6",
+                      "185"
+                    ],
+                    [
+                      "A7",
+                      "177"
+                    ],
+                    [
+                      "A8",
+                      "174"
+                    ],
+                    [
+                      "A9",
+                      "116"
+                    ],
+                    [
+                      "B1",
+                      "3A"
+                    ],
+                    [
+                      "B2",
+                      "CLK"
+                    ],
+                    [
+                      "B3",
+                      "LED"
+                    ],
+                    [
+                      "B4",
+                      "USB_P"
+                    ],
+                    [
+                      "B5",
+                      "+3V3"
+                    ],
+                    [
+                      "B6",
+                      "183"
+                    ],
+                    [
+                      "B7",
+                      "180"
+                    ],
+                    [
+                      "B8",
+                      "170"
+                    ],
+                    [
+                      "B9",
+                      "+3V3"
+                    ],
+                    [
+                      "C1",
+                      "3B"
+                    ],
+                    [
+                      "C2",
+                      "2A"
+                    ],
+                    [
+                      "C3",
+                      "Net-(U1-PadC3)"
+                    ],
+                    [
+                      "C4",
+                      "Net-(U1-PadC4)"
+                    ],
+                    [
+                      "C5",
+                      "Net-(U1-PadC5)"
+                    ],
+                    [
+                      "C6",
+                      "+3V3"
+                    ],
+                    [
+                      "C7",
+                      "VPP_FAST"
+                    ],
+                    [
+                      "C8",
+                      "+3V3"
+                    ],
+                    [
+                      "C9",
+                      "148"
+                    ],
+                    [
+                      "D1",
+                      "10A"
+                    ],
+                    [
+                      "D2",
+                      "7A"
+                    ],
+                    [
+                      "D3",
+                      "Net-(U1-PadD3)"
+                    ],
+                    [
+                      "D4",
+                      "+1V2"
+                    ],
+                    [
+                      "D5",
+                      "212"
+                    ],
+                    [
+                      "D6",
+                      "115"
+                    ],
+                    [
+                      "D7",
+                      "Net-(U1-PadD7)"
+                    ],
+                    [
+                      "D8",
+                      "141"
+                    ],
+                    [
+                      "D9",
+                      "119"
+                    ],
+                    [
+                      "E1",
+                      "10B"
+                    ],
+                    [
+                      "E2",
+                      "13A"
+                    ],
+                    [
+                      "E3",
+                      "+1V2"
+                    ],
+                    [
+                      "E4",
+                      "GND"
+                    ],
+                    [
+                      "E5",
+                      "GND"
+                    ],
+                    [
+                      "E6",
+                      "CDONE"
+                    ],
+                    [
+                      "E7",
+                      "Net-(U1-PadE7)"
+                    ],
+                    [
+                      "E8",
+                      "140"
+                    ],
+                    [
+                      "E9",
+                      "+1V2"
+                    ],
+                    [
+                      "F1",
+                      "+1V2"
+                    ],
+                    [
+                      "F2",
+                      "+1V2"
+                    ],
+                    [
+                      "F3",
+                      "Net-(U1-PadF3)"
+                    ],
+                    [
+                      "F4",
+                      "GND"
+                    ],
+                    [
+                      "F5",
+                      "GND"
+                    ],
+                    [
+                      "F6",
+                      "GND"
+                    ],
+                    [
+                      "F7",
+                      "SS"
+                    ],
+                    [
+                      "F8",
+                      "SS"
+                    ],
+                    [
+                      "F9",
+                      "GND"
+                    ],
+                    [
+                      "G1",
+                      "24B"
+                    ],
+                    [
+                      "G2",
+                      "26A"
+                    ],
+                    [
+                      "G3",
+                      "24A"
+                    ],
+                    [
+                      "G4",
+                      "81_GBIN5"
+                    ],
+                    [
+                      "G5",
+                      "Net-(U1-PadG5)"
+                    ],
+                    [
+                      "G6",
+                      "SDO"
+                    ],
+                    [
+                      "G7",
+                      "SCK"
+                    ],
+                    [
+                      "G8",
+                      "SCK"
+                    ],
+                    [
+                      "G9",
+                      "112"
+                    ],
+                    [
+                      "H1",
+                      "54"
+                    ],
+                    [
+                      "H2",
+                      "26B"
+                    ],
+                    [
+                      "H3",
+                      "+3V3"
+                    ],
+                    [
+                      "H4",
+                      "82"
+                    ],
+                    [
+                      "H5",
+                      "SDO"
+                    ],
+                    [
+                      "H6",
+                      "CRESET_B"
+                    ],
+                    [
+                      "H7",
+                      "SDI"
+                    ],
+                    [
+                      "H8",
+                      "+3V3"
+                    ],
+                    [
+                      "H9",
+                      "111"
+                    ],
+                    [
+                      "J1",
+                      "55"
+                    ],
+                    [
+                      "J2",
+                      "56"
+                    ],
+                    [
+                      "J3",
+                      "57"
+                    ],
+                    [
+                      "J4",
+                      "70"
+                    ],
+                    [
+                      "J5",
+                      "+3V3"
+                    ],
+                    [
+                      "J6",
+                      "Net-(C6-Pad1)"
+                    ],
+                    [
+                      "J7",
+                      "Net-(C6-Pad2)"
+                    ],
+                    [
+                      "J8",
+                      "109"
+                    ],
+                    [
+                      "J9",
+                      "110"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "U2",
+                  "uid": "48f0ae2437312dae",
+                  "pins": [
+                    [
+                      "1",
+                      "+5V"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ],
+                    [
+                      "3",
+                      "+5V"
+                    ],
+                    [
+                      "4",
+                      "+3V3"
+                    ],
+                    [
+                      "5",
+                      "+3V3"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "U3",
+                  "uid": "66797bcd97f4f6c2",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ],
+                    [
+                      "3",
+                      "CLK"
+                    ],
+                    [
+                      "4",
+                      "+3V3"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "U4",
+                  "uid": "bac468049775df37",
+                  "pins": [
+                    [
+                      "1",
+                      "+3V3"
+                    ],
+                    [
+                      "2",
+                      "GND"
+                    ],
+                    [
+                      "3",
+                      "+3V3"
+                    ],
+                    [
+                      "4",
+                      "Net-(U4-Pad4)"
+                    ],
+                    [
+                      "5",
+                      "+1V2"
+                    ]
+                  ]
+                },
+                {
+                  "ref": "U5",
+                  "uid": "adf583383e4d69d4",
+                  "pins": [
+                    [
+                      "1",
+                      "SS"
+                    ],
+                    [
+                      "2",
+                      "SDI"
+                    ],
+                    [
+                      "3",
+                      "82"
+                    ],
+                    [
+                      "4",
+                      "GND"
+                    ],
+                    [
+                      "5",
+                      "SDO"
+                    ],
+                    [
+                      "6",
+                      "SCK"
+                    ],
+                    [
+                      "7",
+                      "109"
+                    ],
+                    [
+                      "8",
+                      "+3V3"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "phase": "reopened-and-read"
+        }
+      ]
+    }
+  ],
+  "phase": "attempts-complete"
+}

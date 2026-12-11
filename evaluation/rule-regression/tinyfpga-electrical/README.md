@@ -14,6 +14,28 @@
 
 既有 LCEDA 原板及遮盖板导入回执分别记录，宿主 231 项命名焊盘的 `(net,ref,pad)` 多重集与输入相等，两次都直接保存了三个 LED 端点。回执另载网名枚举的大小写差异样本。这次逐脚表来自冻结的 KiCad 原件；导入回执自身只存全量比较结果和部分具体行。宿主配对副本的原理图仍是两页零电气器件的模板，上游原理图的 LCEDA 导入保真继续留待现场验证。[早期导入回执](../../holdout-native-import.json) · [宿主板与模板页](../tinyfpga-paired-workbench/README.md)
 
+### 导入同修订的整套 KiCad 源文件
+
+在 JLCEDA Pro `4.1.128.eafc08c8` 上运行九组独立导入。此次选择完整原板。原始 `.sch` 文件头为 `EESchema Schematic File Version 2`，配套网表记载生成工具为 Eeschema 4.0.7。整工程输入保留 `.pro`、`.sch`、`.kicad_pcb`、缓存库 `TinyFPGA-BX-cache.lib`、`TinyFPGA-BX-rescue.lib`、本地 `tinyfpga.lib` 和七个 `.kicad_mod`。导入包仅装这 13 个源文件。独立验收从原 `.net` 读取 44 件、224 个脚和 70 个电气连通域。源文件包 SHA-256 为 `6155918517efe385a8929adca8f713b9ea695104afd600844f1acaf1f70b1ca3`。[同修订源目录](https://github.com/tinyfpga/TinyFPGA-BX/tree/27c97a36958cb65ee7529a5410650d07b9a1a3d2/board) · [九组实机回执与逐文件摘要](project-import-4.1.128.json)
+
+本机 CLI 的 `open --path` 接受 `.eprj/.eprj2/.eprj3/.elib`。试验用 `open --headless true` 打开临时原生工程，通过 `sys_FileManager.importProjectByProjectFile` 传入 `File`、类型 `KiCad`、`importOption: 'ImportDocument'` 和 `associate3DModel: false`，目标为新临时目录的 `Offline Client Local Path`。其中一组省略类型，由 SDK 识别。成功落盘的工程均通过另一会话冷重开，绑定工程、原理图、页或 PCB 的 UUID 后读取结果。[导入 API](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_filemanager.importprojectbyprojectfile.html) · [试验脚本](../../probe_tinyfpga_project_import.py)
+
+| 传入 SDK 的文件 | 落盘、重开与独立核对 |
+| --- | --- |
+| 13 个源文件的 ZIP | 无压缩且无 MIME 时分别试 ZIP 根目录、嵌套工程目录。根目录另试显式 `application/zip`、DEFLATE 及自动识别类型。五组均返回空结果，输出目录零文件。 |
+| 原图与三份库的 ZIP、仅 PCB 的 ZIP | 都用 DEFLATE 和 `application/zip`。两组均返回空结果，输出目录零文件。以上七组失败发生在 SDK 工程发布前，回执没有更具体的错误码。 |
+| 原始 `TinyFPGA-BX.sch` 单文件 | 生成一个 Board 下的一张原理图页，工程内没有 PCB。重开后读到 107 条 COMPONENT、129 条 WIRE、274 条 LINE。活动页的 `sch_Netlist.getNetlist('JLCEDA')` 返回空组件表，实得 0 件、0 脚。源图 LED 的 D2.2、J5.3、U1.B3 在该网表中均缺失。 |
+| 原始 `TinyFPGA-BX.kicad_pcb` 单文件 | 生成一个 PCB，工程内没有原理图。重开读取到 45 个封装，所有 231 项带号归网物理焊盘的位号、脚号、网名及重复次数均与源板一致。 |
+
+这版 SDK 上，九组调用都未取得电气原理图与 PCB 的原生配对。官方 KiCad 导入说明要求旧版文件先用 KiCad 5.1 重新保存，再用 KiCad 自带归档功能打包。另一个官方图形化迁移助手列出了对 KiCad 原理图、库和工程的支持。本次试验使用固定的原始源字节和可复算的 ZIP。经 KiCad 5.1 重存的工程和独立迁移助手的转换结果仍待实测。[官方 KiCad 导入说明](https://prodocs.lceda.cn/cn/import-export/import-kicad/) · [官方格式转换助手](https://prodocs.lceda.cn/cn/import-export/easyeda-pro-format-converter/)
+
+```powershell
+python -m unittest discover -s evaluation -p test_tinyfpga_project_import.py
+python evaluation/probe_tinyfpga_project_import.py --out "$env:TEMP/tinyfpga-new-import.json"
+```
+
+第一条离线逐项复核图页、七种空返回、源图逻辑脚及 PCB 物理焊盘。第二条从固定修订下载源材料并在离线客户端新临时工程重测，需要一个尚未存在的输出文件。也可通过 `--archive` 指定同修订 GitHub ZIP。
+
 ### 从宿主 PAD_NET 指纹独立复核
 
 后续配对副本试验保存了完整原板、遮盖板、重开源板和重开副本的原生记录 SHA-256。对每条 `PAD_NET`，键中保留了元件原生 ID、引脚号与物理焊盘 ID。枚举实测及源文件中的候选网名，用同一原生记录格式计算摘要，每个快照的 231 个物理焊盘均找到了唯一匹配的负载。四次独立读取的焊盘证据完全一致，报告按内容摘要存储。[原生数据与匹配行](native-pads-v1.json)
