@@ -1,0 +1,15 @@
+{"stage":"start","atMs":0,"sourceBoardId":"5eff9f6b263863ea","model":true}
+{"stage":"session-ready","atMs":10043,"boardId":"5eff9f6b263863ea","bridge":{"source":"packaged-entry","version":"0.6.0","host":"4.1.128","packageSha256":"2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"}}
+{"stage":"board-confirmed","atMs":10121,"boardId":"5eff9f6b263863ea","counts":{"components":25,"nets":23,"copperLayers":2,"tracks":100,"vias":4}}
+{"stage":"source-checked","atMs":12493,"objects":641,"ratlines":16,"drc":33}
+{"stage":"model-decided","atMs":25281,"offsetMil":0,"provider":"claude"}
+{"stage":"placement-checked","atMs":30630,"offsetMil":0,"boardId":"ac93cd381669285f","conflicts":1}
+{"stage":"model-decided","atMs":44626,"offsetMil":80,"provider":"claude"}
+{"stage":"placement-checked","atMs":50422,"offsetMil":80,"boardId":"3739ce9fff4a67ea","conflicts":2}
+{"stage":"model-decided","atMs":79771,"offsetMil":-45,"provider":"claude"}
+{"stage":"placement-checked","atMs":85575,"offsetMil":-45,"boardId":"58aa0c91eb36946e","conflicts":0}
+{"stage":"route-dispatched","atMs":91310,"boardId":"58aa0c91eb36946e","copyId":"09bb6257a185c6a9","jobId":"autoroute-1"}
+{"stage":"route-finished","atMs":93594,"state":"completed","copyId":"09bb6257a185c6a9","elapsedMs":4261}
+{"stage":"route-copy-reopened","atMs":96479,"boardId":"09bb6257a185c6a9","saved":true}
+{"stage":"routed-board-checked","atMs":97685,"boardId":"09bb6257a185c6a9","ratlines":0,"drc":0}
+{"stage":"exports-and-source-checked","atMs":103234,"sourceBoardId":"5eff9f6b263863ea"}
