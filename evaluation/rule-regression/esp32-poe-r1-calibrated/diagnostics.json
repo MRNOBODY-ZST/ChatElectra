@@ -1,0 +1,14 @@
+[
+  {
+    "board": "esp32-poe",
+    "mode": "R1-deterministic",
+    "trial": 1,
+    "status": "diagnostic",
+    "wallSeconds": 27.101,
+    "maskedSha256": "33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21",
+    "evidenceFile": "esp32-poe-R1-deterministic-1.json",
+    "evidenceSha256": "1d7e2f81914d5753621048cb68d585ebfc9295f0a8e19e655f1b236e0936bf78",
+    "candidates": 0,
+    "replans": 0
+  }
+]
