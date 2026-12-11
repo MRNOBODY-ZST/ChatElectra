@@ -72,10 +72,12 @@ python companion/chatelectra.py verify <运行ID>
 ```powershell
 python companion/chatelectra.py run eco-4l-bank
 python companion/chatelectra.py run eco-4l-bank --model
+python companion/chatelectra.py run eco-4l-bank --harness claude
 python companion/chatelectra.py verify <运行ID>
 ```
 
 默认按冻结的两组位移运行。`--model` 需要本机可用的 Codex CLI、已配置的模型和访问权限，会把东北与东南指令分别交给模型。每次决策读取活动源板的器件及焊盘，将返回的器件 ID、坐标和网名绑定到实际写入。两份决策记录保存在 `output/model-north-east.json` 和 `output/model-south-east.json`。离线 `verify` 会检查工程文件、截图与报告的 SHA-256，再核对两组模型动作、两份局部换线记录和重开后的实测数据。运行 ID 和本机路径保存在 SQLite 中，复制 `output/` 到新目录后即可另行打开工程。
+`--harness claude` 使用 Claude Code 的严格 stdio MCP 配置，实际调用同一个 `inspect_placement_group`，并把模型名、结构化输出、工具请求和工作台回执一起写入模型报告。两种 Harness 都必须返回源板真实器件 ID、绝对坐标和四条受影响网络，控制器随后按同一套宿主回读、ECO、重开与 DRC 验收。
 
 ## 按 PCB 版本查询局部几何
 
