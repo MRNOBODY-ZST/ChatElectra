@@ -23,3 +23,5 @@ node evaluation/qwiic-r0-delta.mjs
 ```powershell
 node evaluation/qwiic-r0-delta.mjs --trial 2 --source-native ./source.txt --copy-native ./copy.txt
 ```
+
+在 0.6.1 同板另起的开发试次中，逐条归档了全部差异。该次实际新增 1 段 ENCODER_A 和 84 段 GND 顶层线，已存记录的负载修改和删除均为 0 项。新增的断连 DRC 也可按 ID 归属到其中一段 GND。[本次实机与复算](../../rule-regression/qwiic-native-scope/README.md)

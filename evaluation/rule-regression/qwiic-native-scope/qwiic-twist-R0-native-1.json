@@ -1,0 +1,1972 @@
+{
+  "mode": "R0-native",
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.1",
+    "host": "4.1.128",
+    "packageSha256": "03b283261580ba985fddd604355127c5390776698b4cd6a039d7f4d1a0f08fce"
+  },
+  "adapter": {
+    "board": "Board1",
+    "createdEmptySchematic": true,
+    "createdEmptyPage": true,
+    "ruleTranslation": {
+      "status": "translated",
+      "changes": [
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "viaSize",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaInnerdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0.5003799999999999,
+          "value": 0.3
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterMin"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.6556
+        },
+        {
+          "path": [
+            "Physics",
+            "Via Size",
+            "3.3V",
+            "form",
+            "viaOuterdiameterDefault"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.9651999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "minValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.15239999999999998
+        },
+        {
+          "path": [
+            "Physics",
+            "Track",
+            "trackWidth",
+            "form",
+            "data",
+            "1",
+            "defaultValue"
+          ],
+          "unit": "mm",
+          "previous": 0,
+          "value": 0.1524
+        }
+      ],
+      "source": {
+        "fraction": 0.25,
+        "minMm": 0.17779999999999999,
+        "maxMm": 0.508,
+        "minWidthMm": 0.15239999999999998,
+        "outerLayersOnly": true,
+        "targetUsesDefaultClass": true,
+        "minDrillMm": 0.3,
+        "classes": {
+          "default": {
+            "classWidthMm": 0,
+            "classDrillMm": 0,
+            "nominalCandidateMm": 0.1524,
+            "widthPolicy": "uniform-remaining-target-copper",
+            "remainingTargetWidthsMm": [
+              0.1524
+            ]
+          },
+          "3.3V": {
+            "classWidthMm": 0.1524,
+            "classDrillMm": 0,
+            "nominalCandidateMm": null,
+            "widthPolicy": "most-frequent-class-copper",
+            "remainingTargetWidthsMm": []
+          }
+        },
+        "sourceParameters": {
+          "rvViaOuter": "0.25",
+          "rlMinViaOuter": "7mil",
+          "rlMaxViaOuter": "20mil",
+          "msWidth": "6mil",
+          "msDrill": "0.3mm"
+        }
+      },
+      "checkedAfterReopen": true
+    }
+  },
+  "sourceBoardId": "52caa9452ee66dee",
+  "beforeRatlines": 1,
+  "beforeDrc": 43,
+  "job": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "ENCODER_A"
+    ],
+    "options": {
+      "layers": [
+        1
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "completed",
+    "saved": false,
+    "verified": false,
+    "copyId": "6d5469f116be0da2",
+    "jobId": "autoroute-1",
+    "progress": 100
+  },
+  "save": {
+    "requestId": "holdout-52caa9452ee66dee",
+    "sourceBoardId": "52caa9452ee66dee",
+    "nets": [
+      "ENCODER_A"
+    ],
+    "options": {
+      "layers": [
+        1
+      ],
+      "cornerDegrees": 45,
+      "priority": "completion"
+    },
+    "state": "completed",
+    "saved": true,
+    "verified": false,
+    "copyId": "6d5469f116be0da2",
+    "jobId": "autoroute-1",
+    "progress": 100
+  },
+  "copyBoardId": "6d5469f116be0da2",
+  "reopenedRats": 0,
+  "afterDrc": 21,
+  "introducedViolations": [
+    "{\"kind\":\"No Connection\",\"layers\":[1],\"objects\":[[\"Track\",\"3e29c4e7af46186b\"]],\"position\":{\"x\":1078.29225,\"y\":685.6732499999999},\"rule\":\"Common\"}"
+  ],
+  "actualRatline": {
+    "start": {
+      "x": 760,
+      "y": 765.0000000000001
+    },
+    "end": {
+      "x": 840,
+      "y": 765.0000000000001
+    }
+  },
+  "actualCopper": [
+    {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "ENCODER_A",
+      "layerId": 1,
+      "startX": 759.9981,
+      "startY": 764.9981,
+      "endX": 839.9979,
+      "endY": 764.9981,
+      "width": 5.98,
+      "locked": false,
+      "zIndex": -1
+    }
+  ],
+  "nativeDelta": {
+    "addedTarget": [
+      {
+        "header": {
+          "id": "9553bc2b6045a3de",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "ENCODER_A",
+          "layerId": 1,
+          "startX": 759.9981,
+          "startY": 764.9981,
+          "endX": 839.9979,
+          "endY": 764.9981,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      }
+    ],
+    "addedOther": [
+      {
+        "header": {
+          "id": "e2b14441038a5bd7",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 973.4575,
+          "startY": 189.9995,
+          "endX": 1005.4674,
+          "endY": 189.9995,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "b8e7630166f255a6",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1005.4674,
+          "startY": 189.9995,
+          "endX": 1065.4673,
+          "endY": 249.9994,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "2cb9c7ecec8b75ca",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 74.9998,
+          "startY": 251.5394,
+          "endX": 31.5399,
+          "endY": 251.5394,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "55f9119ad3dafc22",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 31.5399,
+          "startY": 251.5394,
+          "endX": 29.9999,
+          "endY": 249.9994,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "6ab3fc7cddee40f7",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 74.9998,
+          "startY": 251.5394,
+          "endX": 110.3597,
+          "endY": 216.1795,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "0985c066cf6bb525",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 110.3597,
+          "startY": 216.1795,
+          "endX": 169.9796,
+          "endY": 216.1795,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "c9dffe3bbdbf2b61",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 973.4575,
+          "startY": 189.9995,
+          "endX": 973.4575,
+          "endY": 161.1696,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "22c4dcdf5df4518f",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 973.4575,
+          "startY": 161.1696,
+          "endX": 969.9975,
+          "endY": 157.7096,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "511f4de011f63e6f",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 969.9975,
+          "startY": 157.7096,
+          "endX": 969.9975,
+          "endY": 144.9996,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "9a6611e30cdf2426",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1065.4673,
+          "startY": 249.9994,
+          "endX": 1092.2572,
+          "endY": 276.7893,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "f7dde66401533de3",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1092.2572,
+          "startY": 276.7893,
+          "endX": 1092.2572,
+          "endY": 414.9089,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "0319288e032e86a0",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1092.2572,
+          "startY": 414.9089,
+          "endX": 1127.3471,
+          "endY": 449.9989,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "06a25e1fa914bf1c",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1127.3471,
+          "startY": 449.9989,
+          "endX": 1149.9971,
+          "endY": 449.9989,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "b52d4c5887b0f0a3",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 716.5382,
+          "startY": 724.9982,
+          "endX": 716.5382,
+          "endY": 753.8281,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "4418ae559531cbd1",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 716.5382,
+          "startY": 753.8281,
+          "endX": 714.9982,
+          "endY": 755.3681,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "fedfa7034779d462",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 714.9982,
+          "startY": 755.3681,
+          "endX": 714.9982,
+          "endY": 774.998,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "f09757bbd413fa66",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 714.9982,
+          "startY": 774.998,
+          "endX": 739.9981,
+          "endY": 799.998,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "3ef8f75fcd9bd93e",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 739.9981,
+          "startY": 799.998,
+          "endX": 849.9978,
+          "endY": 799.998,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "eb49e66cfcd11e53",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 749.9981,
+          "startY": 389.759,
+          "endX": 789.758,
+          "endY": 389.759,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "1eda004fb46d6bdc",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 789.758,
+          "startY": 389.759,
+          "endX": 799.998,
+          "endY": 399.999,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "956c001daf42b30e",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 199.9995,
+          "startY": 559.0586,
+          "endX": 135.9397,
+          "endY": 559.0586,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "e359748a6387f152",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 135.9397,
+          "startY": 559.0586,
+          "endX": 134.9997,
+          "endY": 559.9986,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "1151e0b838dfdd92",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 999.9975,
+          "startY": 440.9389,
+          "endX": 999.9975,
+          "endY": 419.9889,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "32a555578a74b1dd",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 999.9975,
+          "startY": 419.9889,
+          "endX": 964.9975,
+          "endY": 384.989,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "41c60b594069fcc6",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 964.9975,
+          "startY": 384.989,
+          "endX": 964.9975,
+          "endY": 379.999,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "73d04042ed341228",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 416.5389,
+          "startY": 274.9993,
+          "endX": 374.999,
+          "endY": 274.9993,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "7922512b6000038e",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 374.999,
+          "startY": 274.9993,
+          "endX": 349.9991,
+          "endY": 249.9994,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "c62c956505e17b4e",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 169.9796,
+          "startY": 216.1795,
+          "endX": 183.8595,
+          "endY": 202.2995,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "64c48b5bf1353f84",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 183.8595,
+          "startY": 202.2995,
+          "endX": 183.8595,
+          "endY": 69.6598,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "2ea594de34369b97",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 183.8595,
+          "startY": 69.6598,
+          "endX": 218.5594,
+          "endY": 34.9599,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "29e956d5fde9ea44",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 218.5594,
+          "startY": 34.9599,
+          "endX": 334.9591,
+          "endY": 34.9599,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "aae617054e9d63c8",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 334.9591,
+          "startY": 34.9599,
+          "endX": 349.9991,
+          "endY": 49.9999,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "91d8d5b7fb36feb9",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 169.9796,
+          "startY": 216.1795,
+          "endX": 212.0295,
+          "endY": 258.2293,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "1a967863d2234622",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 212.0295,
+          "startY": 258.2293,
+          "endX": 341.7691,
+          "endY": 258.2293,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "b56f22838b00743a",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 341.7691,
+          "startY": 258.2293,
+          "endX": 349.9991,
+          "endY": 249.9994,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "4ee36f305944185a",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 973.4575,
+          "startY": 781.168,
+          "endX": 1002.2875,
+          "endY": 781.168,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "39f8bf961395ae25",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1002.2875,
+          "startY": 781.168,
+          "endX": 1019.9974,
+          "endY": 763.4581,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "743eb85afcb59ff8",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1019.9974,
+          "startY": 763.4581,
+          "endX": 1019.9974,
+          "endY": 734.9981,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "284d63c6af27a198",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 973.4575,
+          "startY": 809.9979,
+          "endX": 973.4575,
+          "endY": 836.7279,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "e7d42fd2092bdfc0",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 973.4575,
+          "startY": 836.7279,
+          "endX": 971.3575,
+          "endY": 838.8279,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "475b87b408d3244c",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 971.3575,
+          "startY": 838.8279,
+          "endX": 877.5478,
+          "endY": 838.8279,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "8522448c0cf4729b",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 877.5478,
+          "startY": 838.8279,
+          "endX": 849.9978,
+          "endY": 811.2779,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "c107720670ba88cf",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 849.9978,
+          "startY": 811.2779,
+          "endX": 849.9978,
+          "endY": 799.998,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "60d7c02ba2ea3c82",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 324.9992,
+          "startY": 749.9981,
+          "endX": 293.8393,
+          "endY": 749.9981,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "24da0bbf70aaa0d8",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 293.8393,
+          "startY": 749.9981,
+          "endX": 263.8393,
+          "endY": 779.998,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "8ad3af83e024909f",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 263.8393,
+          "startY": 779.998,
+          "endX": 184.9995,
+          "endY": 779.998,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "13ef09ff777e3d43",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 973.4575,
+          "startY": 781.168,
+          "endX": 944.6276,
+          "endY": 781.168,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "1a82d5ef9545d59a",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 944.6276,
+          "startY": 781.168,
+          "endX": 939.6576,
+          "endY": 776.198,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "49569f20d58546ad",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 939.6576,
+          "startY": 776.198,
+          "endX": 939.6576,
+          "endY": 666.0483,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "afb910d9b908c337",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 939.6576,
+          "startY": 666.0483,
+          "endX": 931.7876,
+          "endY": 658.1783,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "1d5c9db99eef3f65",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 931.7876,
+          "startY": 658.1783,
+          "endX": 882.8678,
+          "endY": 658.1783,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "68d836687758cf75",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 882.8678,
+          "startY": 658.1783,
+          "endX": 803.608,
+          "endY": 578.9185,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "62d2f5465fe2eba3",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 803.608,
+          "startY": 578.9185,
+          "endX": 803.608,
+          "endY": 565.2586,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "74bd99d06dc7892b",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 803.608,
+          "startY": 565.2586,
+          "endX": 868.8678,
+          "endY": 499.9987,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "0234e3840cb44976",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 868.8678,
+          "startY": 499.9987,
+          "endX": 895.2777,
+          "endY": 499.9987,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "2f21b18900a55008",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 973.4575,
+          "startY": 809.9979,
+          "endX": 973.4575,
+          "endY": 781.168,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "543da907ae0a4409",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 29.9999,
+          "startY": 249.9994,
+          "endX": 29.9999,
+          "endY": 332.2792,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "06ffbb906c7e5816",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 29.9999,
+          "startY": 332.2792,
+          "endX": 46.9099,
+          "endY": 349.1891,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "35f0b95bcedee198",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 46.9099,
+          "startY": 349.1891,
+          "endX": 95.5198,
+          "endY": 349.1891,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "01c355ae41ee6082",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 95.5198,
+          "startY": 349.1891,
+          "endX": 107.2697,
+          "endY": 360.9391,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "821bd101a1b4b137",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 107.2697,
+          "startY": 360.9391,
+          "endX": 107.2697,
+          "endY": 413.7189,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "a2e6a2c6005037cd",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 107.2697,
+          "startY": 413.7189,
+          "endX": 98.4597,
+          "endY": 422.5289,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "1b925721701d1e24",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 98.4597,
+          "startY": 422.5289,
+          "endX": 95.5798,
+          "endY": 422.5289,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "0b13f3479060bce0",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 95.5798,
+          "startY": 422.5289,
+          "endX": 76.9698,
+          "endY": 441.1389,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "f41ba1b2df0e8e10",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 76.9698,
+          "startY": 441.1389,
+          "endX": 76.9698,
+          "endY": 513.7887,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "286bf8e11613a3d3",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 76.9698,
+          "startY": 513.7887,
+          "endX": 123.1797,
+          "endY": 559.9986,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "ac6ea0d8231bf63d",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 123.1797,
+          "startY": 559.9986,
+          "endX": 134.9997,
+          "endY": 559.9986,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "8bf192d6f905355c",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 711.0882,
+          "startY": 774.998,
+          "endX": 501.1687,
+          "endY": 984.9175,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "72b1923a16e9a82b",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 501.1687,
+          "startY": 984.9175,
+          "endX": 218.1594,
+          "endY": 984.9175,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "d4756895a4349615",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 218.1594,
+          "startY": 984.9175,
+          "endX": 181.1995,
+          "endY": 947.9576,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "18b621d8382ce5a2",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 181.1995,
+          "startY": 947.9576,
+          "endX": 181.1995,
+          "endY": 783.798,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "b69f9a93c6df58d5",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 181.1995,
+          "startY": 783.798,
+          "endX": 184.9995,
+          "endY": 779.998,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "4d45aac50349032a",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 714.9982,
+          "startY": 774.998,
+          "endX": 711.0882,
+          "endY": 774.998,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "7ad3ad6e8b4584c6",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 711.0882,
+          "startY": 774.998,
+          "endX": 711.0882,
+          "endY": 744.0581,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "d0624f38412b0f76",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 711.0882,
+          "startY": 744.0581,
+          "endX": 628.0484,
+          "endY": 661.0183,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "c80a6bb0775c326c",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 628.0484,
+          "startY": 661.0183,
+          "endX": 628.0484,
+          "endY": 571.9485,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "9c02f4942b4ec396",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 628.0484,
+          "startY": 571.9485,
+          "endX": 799.998,
+          "endY": 399.999,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "3e29c4e7af46186b",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1092.6172,
+          "startY": 671.3483,
+          "endX": 1063.9673,
+          "endY": 699.9982,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "01004be4f086cbe7",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1063.9673,
+          "startY": 699.9982,
+          "endX": 1054.9973,
+          "endY": 699.9982,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "811fcfa581e422bf",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1054.9973,
+          "startY": 699.9982,
+          "endX": 1019.9974,
+          "endY": 734.9981,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "5b8f03acb49f98dd",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1164.997,
+          "startY": 699.9982,
+          "endX": 1121.2672,
+          "endY": 699.9982,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "4f5ccc30f3a41491",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1121.2672,
+          "startY": 699.9982,
+          "endX": 1092.6172,
+          "endY": 671.3483,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "07d050f681963829",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1092.6172,
+          "startY": 671.3483,
+          "endX": 1092.6172,
+          "endY": 507.3787,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      },
+      {
+        "header": {
+          "id": "3179d92ba1ec6d98",
+          "type": "LINE"
+        },
+        "after": {
+          "partitionId": "",
+          "groupId": 0,
+          "netName": "GND",
+          "layerId": 1,
+          "startX": 1092.6172,
+          "startY": 507.3787,
+          "endX": 1149.9971,
+          "endY": 449.9989,
+          "width": 5.98,
+          "locked": false,
+          "zIndex": -1
+        }
+      }
+    ],
+    "edited": [],
+    "removed": []
+  },
+  "changedOtherTypes": [
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE",
+    "LINE"
+  ],
+  "removedTypes": [],
+  "reopenedConnected": false,
+  "protectedRecords": false,
+  "sourceDesignHash": "6a392843423c88f084d03e33aafe5c0805ada97462d75a71719a4ac44ddd7355",
+  "postDesignHash": "1668bf28ab422a721dcc66cd23c997de4b59422e0d5818f8511b0704ff42cb59",
+  "wallSeconds": 63.802,
+  "board": "qwiic-twist",
+  "trial": 1,
+  "runnerRevision": "c594f8fa1a95ad6c83e3bdd314f910d99ef1dab3",
+  "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+  "sourceImportChecks": {
+    "original.layers": true,
+    "original.designators": true,
+    "original.netNames": true,
+    "original.netPadMembership": true,
+    "original.vias": true,
+    "original.targetCopperRecordCount": true,
+    "original.boardSilkTextCovered": null,
+    "masked.layers": true,
+    "masked.designators": true,
+    "masked.netNames": true,
+    "masked.netPadMembership": true,
+    "masked.vias": true,
+    "masked.targetCopperRecordCount": true,
+    "masked.boardSilkTextCovered": null
+  },
+  "nativeFidelity": false,
+  "unverifiedSourceFields": [
+    "complete stackup and materials",
+    "rule priorities and regional overrides",
+    "all copper, drawings and plated-hole dimensions"
+  ],
+  "noNewDrc": false,
+  "maskRestored": false,
+  "status": "failed"
+}

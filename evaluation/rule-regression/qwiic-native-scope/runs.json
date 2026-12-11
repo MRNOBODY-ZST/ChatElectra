@@ -1,0 +1,14 @@
+[
+  {
+    "board": "qwiic-twist",
+    "mode": "R0-native",
+    "trial": 1,
+    "status": "failed",
+    "wallSeconds": 63.802,
+    "maskedSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+    "evidenceFile": "qwiic-twist-R0-native-1.json",
+    "evidenceSha256": "3480b946a96089bf01edaeb0e864f30a6dc0f42f6770faa276f60af2fb7c9652",
+    "candidates": 1,
+    "replans": 0
+  }
+]
