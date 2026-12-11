@@ -26,6 +26,8 @@ node $audit compare --before './before.json' --after './after.json'
 
 说明“剩余几条飞线”时写明目标网或全板。要验收全板，分别在源板和副本用 `eda.pcb_Document.getRatlines({limit,cursor})` 翻完所有页，比较非目标网的名称、两端图元及坐标。目标网的 `inspectNet` 回读只覆盖该网。
 
+遇到多个地脚共用内层铜时，从原理图逐脚列出位号、脚号、网络与器件 UID。在保存的 PCB 上逐个确认焊盘实际铜形和层、支线两端、过孔上下层范围和内层铜环，再确认铜环落在同一连通铜区。负片、孔、开槽、挖空或缺失的回填数据会改变结论。报告能追到的最后一个接触面，以及尚缺的几何。四层接口案例 B 的三个重开 PCB 可直接用 `evaluation/check_bank_ground.py` 复核 J23、J24 的四条地回路；检查器支持的实心矩形和封装范围列在案例中。[B 的可重放命令与逐脚证据](../../../tests/cases/eco-4l/bank/README.md#从发布包逐脚复核-gnd)
+
 核对源板、副本的非目标铜、锁线、焊盘和器件。激活副本时以其 UUID 绑定后续读取。报告源/副本身份、目标端子、最终层/宽/长、飞线数、受保护对象的具体变化、DRC 残留或新增项，以及未覆盖的工程约束。已留存的报告可直接离线审查；缺少独立回读时，明确引用的是哪项已有证据。有关保护对象或宿主版本的依据可按需 [检索工程知识库](../lookup-pcb-knowledge/SKILL.md)。[单网实机验收样例](../../../tests/cases/locked-guard/README.md)
 ### 原理图端点与 PCB 副本
 
@@ -40,3 +42,5 @@ node $audit compare --before './before.json' --after './after.json'
 把写入回执中的源板和已保存副本 UUID 与快照一一核对。即便 PCB DRC 没有新增，也要报告检查范围和 `importChanges`。从配对源板到游离副本消失的 `Import Changes / Netlist Error` 计作上下文差异。若要判定网表设计一致，仍需逐脚核验，默认 `netlistConsistency` 为 `unverified`。Key-Gle 实例从 14 项降至 11 项，其中两项与修复的底层断口相符，一项因原理图检查上下文变化而不能归功于布线。[实板记录](../../../evaluation/native-holdout/direct-gap.md)
 
 使用 `copyScope=board-with-schematic` 后，对照回执与独立重开的工程树，逐页核对各自的父原理图、页 UUID、图形记录和网表。导入单个 PCB 时宿主可能生成有图框的模板页。若页网表的 `components` 为空，写明模板页归属、零电气器件和上游原理图的导入情况。未取得上游原理图时，将原理图电气保真度标为未知；DRC 中的 `Import Changes` 按实际增减单列。
+
+若另有上游原理图、符号库与 PCB，先固定同一修订。按端子集合比较源网表和焊盘归网，逐项保留同一逻辑脚映射的多个物理焊盘。回到宿主时，身份、脚号和归网分别取证。不同器件可能有完全相同的物理焊盘编号组合，此时单凭组合不能唯一确定位号。报出已定位和仍有歧义的数量，并注明原理图是否实际导入了当前工程。[TinyFPGA 同版源文件与宿主记录](../../../evaluation/rule-regression/tinyfpga-electrical/README.md)
