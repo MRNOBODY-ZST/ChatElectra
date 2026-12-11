@@ -6099,5 +6099,838 @@
       "us.p.multidrop-term",
       "us.p.multidrop-stub"
     ]
+  },
+  {
+    "id": "usmem.stackup-and-delay-scaling",
+    "scope": "ultrascale-memory",
+    "title": "第 2 章的线宽、间隔和长度都以表 2-1 基准叠层为前提",
+    "summary": "UG583 第 2 章的全部布线约束按表 2-1 的 16 层基准叠层（Isola 370HR，Er = 4.0）定义，内层信号传输时间为 169.5 ps/英寸。实际叠层不同时，线宽和间隔要调整到同样的阻抗和串扰目标；最大走线长度按“指定长度 × 169.5 ps ÷ 板子实际每英寸传输时间”换算。偏差表的 mil 列也是按 169.5 ps/英寸算出来的。原文没有给其他叠层下的线宽，要用场求解器自己算。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要板厂叠层表（介质厚度、Dk、铜厚）和实际传输延迟。只有线宽、没有叠层数据时不能判断阻抗。",
+    "keywords": [
+      "基准叠层",
+      "169.5 ps/英寸",
+      "传输时间",
+      "stack-up",
+      "propagation delay",
+      "表 2-1",
+      "Er 4.0",
+      "UG583"
+    ],
+    "evidence": [
+      "usmem.stackup-basis",
+      "usmem.item7-scaling"
+    ]
+  },
+  {
+    "id": "usmem.package-delay-included",
+    "scope": "ultrascale-memory",
+    "title": "FPGA 封装延迟必须计入总长和偏差，存储器封装延迟不计",
+    "summary": "UG583 第 2 章要求：FPGA（或 MPSoC）的封装飞行时间必须包含在总长约束和偏差约束里；封装延迟有最小值和最大值时取两者中间值。存储器器件的封装飞行时间不用计入，准则已考虑其变化。DDR4、DDR3、DIMM、LPDDR4、RLDRAM 3、QDR II+、QDR-IV 各节在偏差表后都重复了这段话。LPDDR3 一节只说封装布线长度必须计入，没有提存储器封装。封装延迟的具体数值不在本文档里。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要从 Vivado 导出的 FPGA 引脚封装延迟（最小、最大）和板上各网分段长度。",
+    "keywords": [
+      "封装延迟",
+      "封装飞行时间",
+      "package delay",
+      "flight time",
+      "P0",
+      "偏差",
+      "总长",
+      "中段值",
+      "封装",
+      "芯片封装",
+      "加进去",
+      "要不要",
+      "DQ",
+      "DQS",
+      "计入"
+    ],
+    "evidence": [
+      "usmem.item1-package",
+      "usmem.ddr4-package-note"
+    ]
+  },
+  {
+    "id": "usmem.ck-dqs-window",
+    "scope": "ultrascale-memory",
+    "title": "颗粒直贴 DDR3/DDR4 的 CK 到 DQS 偏差窗口为 -149 到 1796 ps",
+    "summary": "DDR3、DDR4 颗粒直贴时，CK 相对 DQS 的偏差允许 -149 ps 到 1796 ps（表 2-4、2-17、2-24，按 169.5 ps/英寸约 -879 mil 到 10.6 英寸）。到链上第一只器件不得小于 -149 ps，到最远一只不得大于 1796 ps，首尾满足即可完成写平衡。DIMM 的范围小得多，是 ±150 ps（±885 mil），只算到连接器。LPDDR3 同为 -149 到 1796 ps；LPDDR4（PS）为 -500 到 2500 ps。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要 CK 和每个 byte 的 DQS 到第一只、最后一只存储器的分段长度，加 FPGA 封装延迟，以及板子的传输延迟。",
+    "keywords": [
+      "CK 到 DQS",
+      "写平衡",
+      "write leveling",
+      "-149 ps",
+      "1796 ps",
+      "fly-by",
+      "飞越式",
+      "±150 ps"
+    ],
+    "evidence": [
+      "usmem.item5-ck-dqs",
+      "usmem.dimm-ck-dqs-tip"
+    ]
+  },
+  {
+    "id": "usmem.byte-same-layer-and-via-ground",
+    "scope": "ultrascale-memory",
+    "title": "同一字节组同层走线；换层过孔 50 mil 内要有接地过孔",
+    "summary": "通用准则第 9 项：同一字节组的 DQ 和 DQS 应在同一层从器件走到 DRAM 或 DIMM，引出线区域除外，DM 归入所属字节组。第 11 项：飞越式的地址、命令、控制可以走不同层但建议尽量少，任一信号不要走超过 2 层；任何换信号层的过孔，在 50 mil 范围内要有 1 个接地过孔。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要每个网各段所在的层、过孔坐标，以及附近地网过孔的坐标。",
+    "keywords": [
+      "字节组",
+      "同层",
+      "换层",
+      "接地过孔",
+      "50 mil",
+      "byte lane",
+      "return via",
+      "2 层"
+    ],
+    "evidence": [
+      "usmem.item9-same-layer",
+      "usmem.item11-layers-vias"
+    ]
+  },
+  {
+    "id": "usmem.reference-plane-rules",
+    "scope": "ultrascale-memory",
+    "title": "存储器走线必须在完整参考层上，离平面边缘和空洞至少 30 mil",
+    "summary": "通用准则第 15 至 17 项：信号线必须走在完整的参考层上方，不要走在空洞上方；不要跨参考平面的分割；走线到参考平面边缘和空洞的距离至少 30 mil，引出线区域除外。第 18 项另要求引出线区域内的走线走在过孔空隙中间。原文没有给允许跨分割的例外条件。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要走线所在层的相邻参考层铺铜形状。桥接可以读铺铜边界，读不到叠层介质数据。",
+    "keywords": [
+      "参考层",
+      "内电层分割",
+      "空洞",
+      "30 mil",
+      "reference plane",
+      "split",
+      "void",
+      "回流"
+    ],
+    "evidence": [
+      "usmem.item15-solid-plane",
+      "usmem.item17-30mil"
+    ]
+  },
+  {
+    "id": "usmem.vtt-termination-caps",
+    "scope": "ultrascale-memory",
+    "title": "VTT 端接每 4 只电阻配 1 只 0.1 µF，电容夹在电阻之间",
+    "summary": "通用准则第 21 项：地址/命令/控制的 VTT 端接，每 4 只端接电阻配 1 只 0.1 µF 电容，电容在物理上夹在电阻之间（图 2-14）。VTT 线路的噪声限值原文未给数值，要查存储器厂商数据手册。端接电阻值按接口不同：DDR4 地址 RTT 39 Ω，DDR3 地址 RTT 36 Ω，见各自拓扑图。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要 BOM、原理图，以及端接电阻和电容的板上坐标。",
+    "keywords": [
+      "VTT",
+      "端接电阻",
+      "0.1 µF",
+      "termination",
+      "去耦",
+      "RTT",
+      "每 4 个",
+      "fly-by"
+    ],
+    "evidence": [
+      "usmem.item21-vtt-caps"
+    ]
+  },
+  {
+    "id": "usmem.ddr4-flyby-segments",
+    "scope": "ultrascale-memory",
+    "title": "DDR4 地址/命令/控制飞越式各段的阻抗、长度和过孔数",
+    "summary": "DDR4 颗粒直贴的地址、命令、控制走飞越式并在远端端接到 VTT（RTT 39 Ω）。表 2-11 分段（均为带状线）：L0 引出线 50 Ω±10%、4.0 mil、0.0~1.5 英寸；L1 主 PCB 36 Ω±10%、7.0 mil、0.0~4.0 英寸；L2 DRAM 引出线 50 Ω、0.0~0.1 英寸；L3 器件之间 50 Ω、0.35~0.75 英寸；L4 到 RTT 39 Ω、6.0 mil、0~1 英寸。L1 组内间隔最小 8.0 mil，引出线区域需要超过 1.5 英寸时改为 12.0 mil；到时钟 20 mil，到其他组 30 mil。整条走线最多 7 个过孔。线宽只在表 2-1 叠层下对应这些阻抗。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要每个网按 L0 至 L4 分段的长度、线宽、层和过孔数，以及叠层和场求解结果才能判阻抗。",
+    "keywords": [
+      "DDR4",
+      "地址",
+      "命令",
+      "fly-by",
+      "飞越式",
+      "表 2-11",
+      "36 ohm",
+      "7 个过孔",
+      "L1 间隔"
+    ],
+    "evidence": [
+      "usmem.ddr4-flyby",
+      "usmem.ddr4-l1-spacing-note"
+    ]
+  },
+  {
+    "id": "usmem.ddr4-skew-limits",
+    "scope": "ultrascale-memory",
+    "title": "DDR4 颗粒直贴的偏差和总长限值（表 2-16 至 2-18）",
+    "summary": "DDR4 颗粒直贴：数据（dq 与 dm_n/dbi_n）到 DQS ±10 ps（±58 mil）；dqs_p 与 dqs_n 2 ps（12 mil）；地址/命令/控制到 CK ±8 ps（±47 mil），对器件到每只存储器分别成立；ck_p 与 ck_n 2 ps（12 mil）。reset_n 不受这些偏差约束。“X 到 Y”以 Y 为基准，Y 是差分对时取两线中点，总线里最短和最长的信号都要在范围内。总长：数据 P0+L0+L1+L2 最大 6.0 英寸（1017 ps）；地址/命令/控制含封装，1 至 9 只器件为 7.15 至 13.15 英寸（1211 至 2228 ps）。这些是最高数据率下的值，低速可按附录 A 表 A-3、A-4 放宽。DDR3 的偏差值相同，总长不同。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要每个网的长度（分层）、FPGA 封装延迟、引脚映射（哪些 DQ 属于哪个 DQS），以及板子的传输延迟。",
+    "keywords": [
+      "DDR4",
+      "偏差",
+      "skew",
+      "±10 ps",
+      "±8 ps",
+      "DQ 到 DQS",
+      "地址到 CK",
+      "表 2-17",
+      "表 2-18",
+      "6.0 英寸",
+      "字节",
+      "数据线",
+      "选通",
+      "皮秒",
+      "允许差",
+      "Kintex",
+      "ps"
+    ],
+    "evidence": [
+      "usmem.ddr4-data-group-notes",
+      "usmem.ddr4-reset-exempt",
+      "usmem.item3-notation"
+    ]
+  },
+  {
+    "id": "usmem.ddr4-alert-reset",
+    "scope": "ultrascale-memory",
+    "title": "DDR4 的 ALERT_N 与 reset_n 接法",
+    "summary": "reset_n 经 4.7 kΩ 接地，使它在 FPGA 上电和重配置期间为低；这期间需要自刷新时要另加电路保持为高。ALERT_N：MPSoC PS 接颗粒时，PS_DDR_ALERT_N 以飞越式连到各 DDR4 器件并用 50 Ω 上拉到 VDD；PS 接 DIMM 时接到连接器的 ALERT_N；PL 设计接颗粒时控制器没有这个引脚，但各器件的 ALERT_N 必须飞越式连在一起并经 50 Ω 上拉到 VDD；PL 设计接 DIMM 时连接器的 ALERT_N 悬空。ALERT_N 没有偏差或长度匹配要求。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要原理图，并确认接口在 PL 还是 PS、是颗粒还是 DIMM。",
+    "keywords": [
+      "ALERT_N",
+      "reset_n",
+      "4.7 kΩ",
+      "50 Ω 上拉",
+      "PS_DDR_ALERT_N",
+      "DDR4",
+      "VDD",
+      "自刷新"
+    ],
+    "evidence": [
+      "usmem.ddr4-alert",
+      "usmem.ddr4-reset"
+    ]
+  },
+  {
+    "id": "usmem.ddr4-clamshell",
+    "scope": "ultrascale-memory",
+    "title": "DDR4 蛤壳拓扑：只在 PL 可选，CS 分顶底两路",
+    "summary": "DDR4 支持飞越式和蛤壳两种拓扑。MIG 里蛤壳只能在 PL bank 选择；MPSoC 的 PS 没有蛤壳选项，但设成双 rank、第一 rank 在顶层、第二 rank 在底层镜像即可按蛤壳使用。蛤壳用 2 个独立 CS，一个给顶层 DRAM、一个给底层 DRAM，这两个 CS 按图 2-20 和表 2-11 的标准飞越式布线。其余地址/命令/控制按表 2-12：各段 50 Ω、4.0 mil，L2 = L3+0.2 英寸，L3 0.45~0.85 英寸，镜像时 L4 = L5，VTT 短截线 39 Ω、≤0.95 英寸。允许镜像的 12 个引脚见表 2-10。表 2-12 没有印阻抗公差和过孔数上限。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要各存储器所在面、CS 网的连接、每个网各段的层和长度，以及是否启用地址镜像。",
+    "keywords": [
+      "蛤壳",
+      "clamshell",
+      "地址镜像",
+      "mirror",
+      "CS",
+      "表 2-12",
+      "双面",
+      "DDR4",
+      "PG150",
+      "正反面",
+      "对贴",
+      "片选",
+      "怎么分",
+      "颗粒",
+      "镜像",
+      "cs_n"
+    ],
+    "evidence": [
+      "usmem.ddr4-clamshell-support",
+      "usmem.ddr4-clamshell-cs"
+    ]
+  },
+  {
+    "id": "usmem.ddr3-flyby-same-layer",
+    "scope": "ultrascale-memory",
+    "title": "DDR3 地址/命令/控制全程同层，端接值与 DDR4 不同",
+    "summary": "DDR3/3L 颗粒直贴：每个地址、命令、控制信号从器件引脚到远端端接，全程在同一层连续布线，引出线区域除外。表 2-20 的分段值与 DDR4 的表 2-11 相同（L1 36 Ω、7.0 mil，过孔最多 7 个，L4 为 0~1.0 英寸）。差别：地址端接 RTT 36 Ω（DDR4 为 39 Ω）；时钟端接每线 30 Ω 加 0.1 µF 到 VCCO（DDR4 为 36 Ω 加 0.01 µF）；数据 L1 上限 5.0 英寸、数据总长 7.0 英寸（1186 ps）；地址总长 1 至 9 只器件为 6.15 至 12.15 英寸。偏差：数据到 DQS ±10 ps，地址/命令/控制到 CK ±8 ps，差分对内 2 ps。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要每个网各段所在层、过孔、长度，以及端接电阻和电容的值。",
+    "keywords": [
+      "DDR3",
+      "DDR3L",
+      "fly-by",
+      "同一层",
+      "表 2-20",
+      "30 Ω",
+      "0.1 µF",
+      "7.0 英寸",
+      "RTT 36"
+    ],
+    "evidence": [
+      "usmem.ddr3-same-layer"
+    ]
+  },
+  {
+    "id": "usmem.dimm-rules",
+    "scope": "ultrascale-memory",
+    "title": "DIMM：PS 只能接一条，DIMM #0 放最远，连接器旁 4 只 1.0 µF",
+    "summary": "DDR3/DDR4 DIMM：处理器系统 (PS) 不支持多个 DIMM。多 DIMM 时 DIMM #0 始终放在离 FPGA 最远的连接器上，DIMM #1 放最近。连接器的 CMD/CTRL 引脚区域放 4 只 0402、1.0 µF 电容，从 VCCO 接到 GND。走线：时钟 L1 差分 66 Ω±10%、8.0/8.0/8.0 mil；单槽地址 L1 39 Ω、6.0 mil；数据 L1 39 Ω，DQS 差分 66 Ω；L0 0.0~1.5 英寸，L1 0.0~4.0 英寸，DIMM 到 DIMM 段 ≤0.5 英寸。偏差：数据到 DQS ±10 ps，地址到 CK ±8 ps，CK 到 DQS ±150 ps（只算到连接器）。总长：DDR4 DIMM 地址 7.15/7.65 英寸、数据 6.0 英寸；DDR3 DIMM 地址 6.15/6.65 英寸、数据 7.0 英寸。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要原理图（哪个连接器是 DIMM #0、接口在 PL 还是 PS）、连接器位置、各网到连接器焊盘的长度。",
+    "keywords": [
+      "DIMM",
+      "UDIMM",
+      "RDIMM",
+      "SODIMM",
+      "LRDIMM",
+      "DIMM #0",
+      "1.0 µF",
+      "66 ohm",
+      "±150 ps",
+      "双插槽"
+    ],
+    "evidence": [
+      "usmem.dimm-placement",
+      "usmem.dimm-caps",
+      "usmem.dimm-ck-dqs-tip"
+    ]
+  },
+  {
+    "id": "usmem.lpddr4-ps-connections",
+    "scope": "ultrascale-memory",
+    "title": "Zynq UltraScale+ PS 的 LPDDR4：ODT、ZQ、端接与地址复制",
+    "summary": "LPDDR4 只在 MPSoC 的 PS 上支持。MPSoC 的 ODT 引脚不连接；LPDDR4 每个 ZQ 各用 240 Ω 接 VDD2，MPSoC 的 ZQ 用 240 Ω 接 GND；RESET_n 用 4.7 kΩ 接 GND。不含 ECC：CK、CA、CS 无板上端接，ODT_CA 接 VDD2，CKE 用 80 Ω 到 VTT 或 160 Ω 到 VDDQ 加 160 Ω 到 GND。含 ECC：CK、CA、CS 远端各加 40 Ω 到 GND，ODT_CA 接 GND，ECC 器件未用输入可经 100 Ω 接地。A[5:0] 复制到 A[15:10] 分别驱动通道 A 和 B。走线各表：L0 50 Ω，L1 39 Ω、6.0 mil、≤4.0 英寸，L2 52 Ω、3.5 mil、≤0.3 英寸。偏差：CA 到 CK ±8 ps，DQ/DM 到 DQS ±5 ps，差分对内 2 ps，CK 到 DQS -500 到 2500 ps。原文要求表中所有规则都必须遵循。附录 A 没有 LPDDR4 降额表。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要原理图确认带不带 ECC、SDP 还是 DDP，以及各网分段长度和 FPGA 封装延迟。",
+    "keywords": [
+      "LPDDR4",
+      "Zynq UltraScale+",
+      "MPSoC",
+      "PS DDR",
+      "ODT_CA",
+      "ZQ 240",
+      "40 Ω",
+      "ECC",
+      "地址复制",
+      "VDD2"
+    ],
+    "evidence": [
+      "usmem.lpddr4-noecc-notes",
+      "usmem.lpddr4-ecc-notes",
+      "usmem.lpddr4-addr-copy",
+      "usmem.lpddr4-all-rules"
+    ]
+  },
+  {
+    "id": "usmem.lpddr3-x64-control",
+    "scope": "ultrascale-memory",
+    "title": "LPDDR3 x64 双颗：控制线飞越式，第 2 颗的时钟和地址多走 0.5 英寸",
+    "summary": "LPDDR3 的时钟、地址、命令、控制都用板上端接（39 Ω 到 VTT），没有片上端接。x64 双颗时 CS/CKE/ODT 用飞越式连到两只 SDRAM（表 2-65）：两只器件控制焊球之间的完整走线长度（含引出线）应在 2.0 到 2.4 英寸之间；第 2 只的时钟、地址、命令点对点走线要比控制走线多 0.5 英寸来补偿加倍的负载，即 L1 = L3，L2 = L3 + L4 + 0.5 英寸。球间距 0.65 mm，L2 段阻抗可能高到 60 Ω。偏差（表 2-69）：地址/命令/控制到时钟 ±4 ps，数据到 DQS ±5 ps，DQS 对内 2 ps。最大长度 x32 为 5.83 英寸；x64 的地址/控制和时钟为 9.00 英寸，数据 5.83 英寸。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要原理图确认 x32 还是 x64，以及各网分段长度。",
+    "keywords": [
+      "LPDDR3",
+      "x64",
+      "CKE",
+      "CS",
+      "ODT",
+      "0.5 英寸",
+      "2.0~2.4 英寸",
+      "39 Ω",
+      "±4 ps",
+      "5.83 英寸"
+    ],
+    "evidence": [
+      "usmem.lpddr3-x64-notes",
+      "usmem.lpddr3-l2-impedance"
+    ]
+  },
+  {
+    "id": "usmem.rldram3-qdr-limits",
+    "scope": "ultrascale-memory",
+    "title": "RLDRAM 3、QDR II+、QDR-IV 的偏差与总长限值",
+    "summary": "三种接口都只在 PL 上，数据和地址总延迟上限都是 1017 ps（QDR 表同时写 6.0 英寸）。RLDRAM 3（表 2-78，只有 ps）：dq/dm 到 dk、dq 到 qk、qvld 到 qk、dk 到 ck、addr/cmd 到 ck 各 ±5 ps，差分 p 到 n 2 ps。QDR II+（表 2-85）：d 到 k、q 到 cq ±6 ps；数据 ±5 ps；CMD/ADDR ±6 ps；CMD/ADDR 到 CLK 为 ±6 ps，但时钟 T 型分支加地址飞越式时为 ±34 ps；k 到 k_b 2 ps。QDR II+ 的地址和数据必须与各自对应的 SRAM 做长度匹配，最好给每只 SRAM 专用的 K/K_B。QDR-IV（表 2-90）：DQ 到 DK/QK ±5 ps，地址/命令到 CK ±6 ps，DQ 和地址各自最慢到最快 2 ps，CK 到 DK、CK 到 QK 50 ps。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要确认接口类型和时钟、地址各用的拓扑，以及各网长度和 FPGA 封装延迟。",
+    "keywords": [
+      "RLDRAM 3",
+      "QDR II+",
+      "QDR-IV",
+      "SRAM",
+      "±5 ps",
+      "±6 ps",
+      "±34 ps",
+      "1017 ps",
+      "T 型分支",
+      "K/K_B"
+    ],
+    "evidence": [
+      "usmem.qdr2-length-match",
+      "usmem.qdr2-dedicated-k",
+      "usmem.rldram3-all-rules"
+    ]
+  },
+  {
+    "id": "usmem.derating-appendix-a",
+    "scope": "ultrascale-memory",
+    "title": "附录 A：不跑最高速率时哪些偏差可以放宽",
+    "summary": "第 2 章的偏差值按最大数据率给出。附录 A 的表 A-1 至 A-15 按 FPGA 额定速率、存储器器件额定速率和实际运行速率给出放宽后的最大偏差（正负方向，单位 ps）。覆盖范围：DDR3 数据到 DQS、地址到 CK（A-1、A-2）；DDR4 同两项（A-3、A-4）；RLDRAM 3 四项（A-5 至 A-8）；QDR II+ 七项（A-9 至 A-15）。原文示例：FPGA 2133 Mb/s、存储器 1333 Mb/s 的 DDR3 以 1333 Mb/s 运行时，DQ 到 DQS 从 10 ps 放宽到 87 ps。LPDDR3、LPDDR4、QDR-IV 没有降额表；差分对内偏差、CK 到 DQS、总长也没有降额表。本条出自 UG583 v1.19（2020 年），只适用于 UltraScale、UltraScale+ 和 Zynq UltraScale+ 器件，签核前要对照 AMD 当前修订版复核。",
+    "requires": "需要三个速率：FPGA 速度等级对应的额定速率、存储器料号的额定速率、IP 配置的实际运行速率。缺一个就按原始限值判。",
+    "keywords": [
+      "降额",
+      "derating",
+      "附录 A",
+      "表 A-1",
+      "表 A-3",
+      "87 ps",
+      "放宽",
+      "运行速率",
+      "Mb/s",
+      "1600",
+      "松一点",
+      "等长",
+      "降速",
+      "只跑",
+      "速率"
+    ],
+    "evidence": [
+      "usmem.appendix-a-intro",
+      "usmem.item6-derating"
+    ]
+  },
+  {
+    "id": "versal.pds-decoupling-target-impedance",
+    "scope": "versal-pcb",
+    "title": "Versal 去耦电容数量来自 PDM，目标阻抗按纹波与阶跃电流计算",
+    "summary": "UG863 不给固定的电容数量表：核、辅助和 VCCO 电源轨的推荐去耦数量从 Power Design Manager（PDM）按实际设计取得。PDM 对 VCCINT 默认按 25% 阶跃负载，核电源轨按固定 17 mV 交流纹波和 1% 直流 VRM 容差确定去耦。目标阻抗 = 电压 × 纹波百分比 ÷ 阶跃电流；原文算例 0.80 V、2% 交流纹波、40 A 得 0.40 mΩ。原文未给各器件的电容数量、容值和适用频率范围，这些都在 PDM 里。",
+    "requires": "只适用于 Versal 自适应 SoC。需要 PDM 工程或导出、器件数据手册的电压范围、BOM 与板上电容位置。没有 PDM 结果时去耦数量只能判证据不足。",
+    "keywords": [
+      "去耦电容",
+      "目标阻抗",
+      "阶跃负载",
+      "PDM",
+      "Power Design Manager",
+      "target impedance",
+      "17mV",
+      "25%",
+      "0.40mΩ",
+      "VCCINT"
+    ],
+    "evidence": [
+      "versal.pds.pdm-decap",
+      "versal.pds.step-25",
+      "versal.pds.ripple-17mv",
+      "versal.pds.ztarget-example"
+    ]
+  },
+  {
+    "id": "versal.pds-plane-resistance",
+    "scope": "versal-pcb",
+    "title": "Versal 电源平面最大电阻：（典型电压 − 最小电压）÷ 总电流",
+    "summary": "每个电源层的目标压降应不大于建议典型电压与建议最小电压之差，这个压降除以总电流就是电源轨的最大电阻。原文示例：VCCINT 典型 0.80 V、最小 0.775 V、总电流 99 A 时为 0.252 mΩ。这是建议，且只考虑 IR 压降，未计散热，实际允许值可能更低。典型和最小电压取自数据手册，总电流取自 PDM，原文未给通用数值。",
+    "requires": "只适用于 Versal 自适应 SoC。需要数据手册的典型与最小电压、PDM 的总电流、叠层铜厚和平面几何或直流压降仿真。",
+    "keywords": [
+      "平面电阻",
+      "IR 压降",
+      "直流压降",
+      "plane resistance",
+      "IR drop",
+      "0.252mΩ",
+      "99A",
+      "VCCINT"
+    ],
+    "evidence": [
+      "versal.pds.rmax",
+      "versal.pds.rmax-example"
+    ]
+  },
+  {
+    "id": "versal.pds-remote-sense",
+    "scope": "versal-pcb",
+    "title": "Versal 远程感测线：靠近器件串 0 Ω，按 50 Ω 松耦合差分线布",
+    "summary": "建议的感测线布法：在靠近自适应 SoC 处放串联 0 Ω 电阻，保证感测线作为走线布出而不落到内电层；把感测线和地感测线作为 50 Ω 松散耦合的差分传输线来布。部分封装的保留感测管脚 RSVD_VCCINT_SENSE、RSVD_GND_SENSE 与裸片不连接，应保持浮空。原文未给 0 Ω 电阻到器件的距离、感测线线宽或最大长度；感测点位置建议用直流仿真确定。",
+    "requires": "只适用于 Versal 自适应 SoC。需要原理图、感测网的走线与 0 Ω 电阻位置、器件是否有专用感测管脚（查封装文件）、稳压器厂商对感测线的要求。阻抗需要叠层。",
+    "keywords": [
+      "感测线",
+      "远端采样",
+      "remote sense",
+      "Kelvin",
+      "0Ω",
+      "50Ω",
+      "VCCINT_SENSE",
+      "GND_SENSE",
+      "RSVD"
+    ],
+    "evidence": [
+      "versal.pds.sense-0r",
+      "versal.pds.sense-rsvd"
+    ]
+  },
+  {
+    "id": "versal.pds-vid",
+    "scope": "versal-pcb",
+    "title": "Versal Voltage ID：VID 电源轨不得合并，稳压器步长不大于 5 mV",
+    "summary": "使用 Voltage ID 的器件，VCC_AIE 和 VCC_FPD 两条 VID 轨不得与其他电源轨合并。稳压器必须支持 I²C 或 PMBus 数字设定输出电压，设定分辨率不大于 5 mV 步长，并能在 0.8 V 至 0.88 V（VCC_FPD）和 0.725 V 至 0.8 V（VCC_AIE）范围内供电。VID 只是特定 SKU 的功能，哪些器件带 VID 原文未列，要查数据手册。",
+    "requires": "只适用于带 VID 功能的 Versal 自适应 SoC SKU。需要器件料号、原理图电源树和稳压器数据手册。",
+    "keywords": [
+      "VID",
+      "Voltage ID",
+      "VCC_AIE",
+      "VCC_FPD",
+      "PMBus",
+      "5mV",
+      "0.725V",
+      "0.88V",
+      "稳压器"
+    ],
+    "evidence": [
+      "versal.pds.vid-nomerge",
+      "versal.pds.vid-step"
+    ]
+  },
+  {
+    "id": "versal.mem-common-routing",
+    "scope": "versal-pcb",
+    "title": "Versal 存储器通用布线：不走外层，换层 50 mil 内有缝合过孔，离平面边缘 30 mil",
+    "summary": "适用于 Versal 全部存储器接口的必需准则：数据、选通、命令地址控制和时钟信号不得布在板子最外层的顶层或底层；在参考电压相同的层间换层时，信号过孔 50 mil 半径内必须有一个缝合过孔，参考电压不同时必须在 300 mil 半径内放一只 0.1 µF 去耦电容；走线距参考平面边缘和空隙边缘至少 30 mil，出线区除外。原文未定义出线区允许的外层走线长度。",
+    "requires": "只适用于 Versal 自适应 SoC 的存储器接口。需要每个网的分层走线与过孔坐标、参考层铺铜、地过孔位置和叠层的参考平面分配。",
+    "keywords": [
+      "存储器布线",
+      "缝合过孔",
+      "回流过孔",
+      "参考平面",
+      "stitching via",
+      "50mil",
+      "300mil",
+      "30mil",
+      "0.1uF",
+      "外层"
+    ],
+    "evidence": [
+      "versal.mem.no-outer",
+      "versal.mem.stitch-50",
+      "versal.mem.edge-30"
+    ]
+  },
+  {
+    "id": "versal.mem-package-delay-backdrill",
+    "scope": "versal-pcb",
+    "title": "Versal 存储器等长必须计入封装延迟；LPDDR5/5X 必须盲孔或背钻",
+    "summary": "确定走线长度时布线约束里要包含封装延迟，有最小和最大值时取中点；封装延迟从 Vivado 导出 I/O 端口 CSV 取得。偏差约束的含义是组内每个信号相对目标的延迟落在最小值与最大值之间，例如 DDR4 每个 DQ 对 DQS 在 −100 ps 至 100 ps。盲孔或背钻对所有 LPDDR5/5X 接口是必需的，对 LPDDR4/4X 和 DDR5 是建议。原文未给 ps 与长度的换算系数，也未给背钻残桩长度上限。",
+    "requires": "只适用于 Versal 自适应 SoC。需要 Vivado 导出的管脚封装延迟、板上等长报告、本板 Dk、钻孔表和背钻表。",
+    "keywords": [
+      "封装延迟",
+      "飞行时间",
+      "等长",
+      "偏差",
+      "背钻",
+      "盲孔",
+      "package delay",
+      "skew",
+      "backdrill",
+      "LPDDR5",
+      "Vivado"
+    ],
+    "evidence": [
+      "versal.mem.pkg-delay",
+      "versal.mem.skew-form",
+      "versal.mem.backdrill"
+    ]
+  },
+  {
+    "id": "versal.ddr4-physical",
+    "scope": "versal-pcb",
+    "title": "Versal DDR4 物理规则：50/90 Ω，CAC 最长 11000 mil，数据最长 5500 mil",
+    "summary": "UG863 表 18：单端 50 Ω ±10%，差分 CK、DQS 90 Ω ±10%，器件下方最大 60 Ω 单端或 120 Ω 差分；CAC 最大 PCB 走线长度 11000 mil，数据/选通 5500 mil；CAC 与时钟过孔数不超过 2×器件数+2，数据与选通不超过 2 个；间距以到最近地层的距离 H 表示（如 CAC 之间 2 H，器件下方有例外值）。规则假设最大板厚 131 mil，更厚的板按表 19 降速。原文未说明间距是边到边还是中心距。",
+    "requires": "只适用于 Versal 自适应 SoC 的 DDR4 接口，不适用于 UltraScale 或 TI AM64x。需要叠层（H、板厚、阻抗计算）、每个网的长度与过孔数。",
+    "keywords": [
+      "DDR4",
+      "走线长度",
+      "阻抗",
+      "过孔数",
+      "板厚",
+      "50ohm",
+      "90ohm",
+      "11000mil",
+      "5500mil",
+      "131mil",
+      "CAC"
+    ],
+    "evidence": [
+      "versal.ddr4.len-cac",
+      "versal.ddr4.under-z",
+      "versal.ddr4.thick"
+    ]
+  },
+  {
+    "id": "versal.ddr4-skew",
+    "scope": "versal-pcb",
+    "title": "Versal DDR4 偏差：DQ 对 DQS ±100 ps，CK 到 DQS −149 至 +1796 ps，地址对时钟为负",
+    "summary": "UG863 表 20（组件）：地址/命令/控制对 CK_T 为 −34、−50 ps（两值皆负，时钟始终比地址长）；DQ、DM/DBI 对 DQS_T 为 −100 至 +100 ps；CK 与 DQS 各自的 P/N 之差不超过 2 ps；CK_T 到 DQS_T 为 −149 至 +1796 ps，逐器件判。表 21（DIMM）：地址对时钟 ±8 ps，时钟到 DQS ±150 ps，其余相同。所有偏差计算都包括自适应 SoC 封装延迟，每个组件或 DIMM、每个字节各有一套约束。原文未给 ps 到长度的换算系数。",
+    "requires": "只适用于 Versal 自适应 SoC 的 DDR4 接口。需要每个网的板上延时、Vivado 导出的封装延迟、组件还是 DIMM 架构、引脚到字节的映射。",
+    "keywords": [
+      "DDR4",
+      "偏差",
+      "等长",
+      "skew",
+      "DQS",
+      "CK",
+      "±100ps",
+      "-149ps",
+      "1796ps",
+      "-34ps",
+      "-50ps",
+      "±8ps",
+      "DIMM"
+    ],
+    "evidence": [
+      "versal.mem.skew-form",
+      "versal.ddr4.ck-dqs",
+      "versal.ddr4.addr-neg",
+      "versal.ddr4.pkg-note"
+    ]
+  },
+  {
+    "id": "versal.ddr4-termination",
+    "scope": "versal-pcb",
+    "title": "Versal DDR4 端接：仅组件接口需板上端接，每 4 只 VTT 电阻配 1 只 0.1 µF",
+    "summary": "DDR4 的时钟和地址/命令/控制信号只有组件接口需要 PCB 端接：CAC 在飞越链远端经 39 Ω 接 VTT，差分时钟按图 34 各经 36 Ω 接公共点再经 0.01 µF 接 VCCO (1.2V)。VTT 端接每 4 只电阻应配 1 只 0.1 µF 电容并夹在电阻之间。使用 DDP 的组件接口，负载超过 9 个且速率为 1866 Mb/s 或更高时需要 2 个 CK 对。DQ、DQS 点对点，用 ODT，无板上端接。VTT 噪声限值原文未给，指向存储器数据手册。",
+    "requires": "只适用于 Versal 自适应 SoC 的 DDR4 组件接口；DIMM 接口的端接在 DIMM 上。需要原理图、端接电阻与电容的位置、每对 CK 的负载数。",
+    "keywords": [
+      "DDR4",
+      "VTT",
+      "端接",
+      "fly-by",
+      "飞越式",
+      "39ohm",
+      "36ohm",
+      "0.1uF",
+      "0.01uF",
+      "CK 对",
+      "DDP"
+    ],
+    "evidence": [
+      "versal.ddr4.vtt-cap",
+      "versal.ddr4.term-note"
+    ]
+  },
+  {
+    "id": "versal.ddr5-rules",
+    "scope": "versal-pcb",
+    "title": "Versal DDR5：40/75 Ω，CAC 最长 10000 mil，数据 5000 mil（组件）或 4000 mil（DIMM），偏差 ±50 ps",
+    "summary": "UG863 表 8：单端 40 Ω ±10%，差分 75 Ω ±10%，器件下方最大 60 Ω 或 120 Ω；CAC 最大 PCB 走线长度 10000 mil，数据/选通 5000 mil（组件）或 4000 mil（DIMM）；数据与选通最多 2 个过孔；AMD 建议盲孔或背钻。表 10：CA、CS 对 CK_T 为 ±50 ps，DQ、DM 对 DQS_T 为 ±50 ps，P/N 之差不超过 2 ps，时钟到 DQS 组件为 −149 至 +1796 ps、DIMM 为 ±150 ps，均含封装延迟。CK、CA、CS 无板上端接，用 ODT 至 40 Ω。必须遵循全部准则才能达到数据手册最大速率，违例要用通道仿真评估。",
+    "requires": "只适用于 Versal 自适应 SoC 的 DDR5 接口。需要叠层、每个网的长度与过孔数、封装延迟、组件还是 DIMM。",
+    "keywords": [
+      "DDR5",
+      "走线长度",
+      "阻抗",
+      "偏差",
+      "40ohm",
+      "75ohm",
+      "10000mil",
+      "5000mil",
+      "4000mil",
+      "±50ps",
+      "ODT",
+      "DIMM"
+    ],
+    "evidence": [
+      "versal.ddr5.len",
+      "versal.ddr5.under-z",
+      "versal.ddr5.must"
+    ]
+  },
+  {
+    "id": "versal.lpddr5-rules",
+    "scope": "versal-pcb",
+    "title": "Versal LPDDR5/5x：40/75 Ω，所有信号最长 2000 mil，必须盲孔或背钻",
+    "summary": "UG863 表 13：单端 40 Ω ±10%，差分 75 Ω ±10%，器件下方最大 55 Ω 单端或 100 Ω 差分；CAC/CK 和数据信号的最大 PCB 走线长度都是 2000 mil；数据、WCK、RDQS 每个信号最多 2 个过孔；单秩和双秩 LPDDR5/5x 都要求盲孔或背钻。表 14：CA 对 CK ±50 ps，CS 对 CK ±20 ps，数据对 WCK ±50 ps，数据对 RDQS 为 0 至 +80 ps，WCK 对 CK ±50 ps，各差分对 P/N 不超过 2 ps。原文未给 CAC 和时钟的过孔数上限。",
+    "requires": "只适用于 Versal 自适应 SoC 的 LPDDR5/5x 接口。需要叠层、背钻表或盲孔结构、每个网的长度与过孔数、封装延迟。",
+    "keywords": [
+      "LPDDR5",
+      "LPDDR5x",
+      "走线长度",
+      "背钻",
+      "盲孔",
+      "WCK",
+      "RDQS",
+      "40ohm",
+      "75ohm",
+      "2000mil",
+      "55ohm",
+      "±50ps",
+      "+80ps"
+    ],
+    "evidence": [
+      "versal.lp5.len",
+      "versal.lp5.note",
+      "versal.mem.backdrill"
+    ]
+  },
+  {
+    "id": "versal.lpddr4-rules",
+    "scope": "versal-pcb",
+    "title": "Versal LPDDR4/4x：45/82 Ω，最长 3600 mil，CKE 端接到 VDDQ 时该轨要能灌电流",
+    "summary": "UG863 表 24：单端 45 Ω ±10%，差分 82 Ω ±10%；CAC 和数据的最大 PCB 走线长度都是 3600 mil，只在内层布线；CAC 与时钟每个信号 2 个过孔（连多个通道时 4 个），CKE 3 个，数据与选通 2 个。表 25：CA 对 CK ±100 ps，CKE、CS 对 CK ±20 ps，数据对 DQS ±100 ps，DQS 对 CK ±150 ps。为获得最大速度建议板厚小于 131 mil。CKE 端接到 VDDQ (0.6 V) 时 VDDQ 轨必须能灌电流。要在 SoC 保持供电时让 LPDDR4 掉电，两者的 1.1 V 电源应分开。原文未给器件下方的阻抗上限。",
+    "requires": "只适用于 Versal 自适应 SoC 的 LPDDR4/4x 接口。需要叠层与板厚、每个网的长度与过孔数、封装延迟、CKE 端接原理图和 VDDQ 稳压器能力。",
+    "keywords": [
+      "LPDDR4",
+      "LPDDR4x",
+      "CKE",
+      "VDDQ",
+      "45ohm",
+      "82ohm",
+      "3600mil",
+      "131mil",
+      "±100ps",
+      "±20ps",
+      "灌电流"
+    ],
+    "evidence": [
+      "versal.lp4.thick",
+      "versal.lp4.cke",
+      "versal.lp4.pwr"
+    ]
+  },
+  {
+    "id": "versal.rldram3-qdriv-rules",
+    "scope": "versal-pcb",
+    "title": "Versal RLDRAM3 与 QDR-IV：50/90 Ω，所有信号最长 5000 mil，QDR-IV 数据偏差仅 ±5 ps",
+    "summary": "UG863 表 27（RLDRAM3）和表 31（QDR-IV）：单端 50 Ω ±10%，差分时钟 90 Ω ±10%，器件下方最大 60 Ω 或 120 Ω；所有信号的最大 PCB 走线长度 5000 mil；同一字节的数据与其 DK、QK 须在同一层。RLDRAM3 偏差（表 28、29）：地址/命令对 CK ±8 ps，数据对 DK、QK ±100 ps，DK 对 CK ±110 ps，QK 对 CK ±85 ps。QDR-IV 偏差（表 32、33）：地址对 CK ±6 ps，数据对 DK、QK ±5 ps，DK、QK 对 CK 为 0 至 +50 ps。均含封装延迟。两张物理规则表都未给过孔数上限。",
+    "requires": "只适用于 Versal 自适应 SoC 的 RLDRAM3、QDR-IV 接口。需要叠层、每个网的长度与所在层、封装延迟、器件位宽（x18/x36 或 2x18/2x36）。",
+    "keywords": [
+      "RLDRAM3",
+      "QDR-IV",
+      "QDR4",
+      "DK",
+      "QK",
+      "50ohm",
+      "90ohm",
+      "5000mil",
+      "±5ps",
+      "±6ps",
+      "±8ps",
+      "同层"
+    ],
+    "evidence": [
+      "versal.rld3.len",
+      "versal.qdr.len",
+      "versal.qdr.under-z"
+    ]
+  },
+  {
+    "id": "versal.pmc-dedicated-pins",
+    "scope": "versal-pcb",
+    "title": "Versal PMC 专用管脚：DONE 等 4.7 kΩ 上拉到 VCCO_503，REF_CLK 27–60 MHz，RTC 走线不超过 1 英寸",
+    "summary": "DONE、ERROR_OUT、POR_B 各用 4.7 kΩ 上拉到 VCCO_503，电阻靠近器件；TMS、TCK、TDI 同样 4.7 kΩ 上拉；PUDC_B 不得浮空，用 1.0 kΩ 接 VCCO_503 或接地。REF_CLK 接 27–60 MHz（典型 33 MHz）的单端 LVCMOS 时钟，电平与 VCCO_503 相同；SSI 器件的多个 REF_CLK 管脚都必须被驱动。RTC 的 PADI、PADO 走线应不超过 1 英寸；不用 RTC 时 PADI 接地、PADO 浮空。原文未给上拉电阻到器件的距离数值和 REF_CLK 端接阻值。",
+    "requires": "只适用于 Versal 自适应 SoC。需要原理图、VCCO_503 电压、振荡器料号、RTC 网的线长；启动模式设置要查 AM011。",
+    "keywords": [
+      "PMC",
+      "DONE",
+      "POR_B",
+      "ERROR_OUT",
+      "PUDC_B",
+      "REF_CLK",
+      "JTAG",
+      "RTC",
+      "4.7kΩ",
+      "VCCO_503",
+      "27-60MHz",
+      "1 inch"
+    ],
+    "evidence": [
+      "versal.pmc.done",
+      "versal.pmc.refclk",
+      "versal.pmc.rtc"
+    ]
+  },
+  {
+    "id": "versal.mio-interface-skew",
+    "scope": "versal-pcb",
+    "title": "Versal MIO 接口偏差建议：RGMII、QSPI、SD、ULPI 对时钟 50 ps，QSPI 走线延迟 0.5 ns",
+    "summary": "UG863 第 4 章对 MIO 接口给的是建议值：RGMII 的 TX 数据/控制对 TX_CLK、RX 数据/控制对 RX_CLK 偏差在 50 ps 内（接可调内部延迟的 PHY 时）；QSPI 的 IO 和 CS 对 CLK 在 50 ps 内，走线延迟限制为 0.5 ns；SD 的 DATA/CMD 对 CLK 在 ±50 ps 内，走线延迟 1.0 ns；ULPI 数据对 CLK 50 ps，走线延迟 1.3 ns 以内。OSPI、eMMC 同为 50 ps，SelectMAP ±25 ps，SPI 100 ps。原文未说明这些偏差是否计入封装延迟；建立/保持公式里的时序参数全部在数据手册里，本指南未给。",
+    "requires": "只适用于 Versal 自适应 SoC 的 PS/PMC MIO 接口。需要各网线长与本板传播延迟、Versal 数据手册和外设数据手册的时序参数。",
+    "keywords": [
+      "MIO",
+      "RGMII",
+      "QSPI",
+      "OSPI",
+      "eMMC",
+      "SD",
+      "ULPI",
+      "SelectMAP",
+      "偏差",
+      "skew",
+      "50ps",
+      "0.5ns",
+      "1.3ns"
+    ],
+    "evidence": [
+      "versal.mio.rgmii",
+      "versal.mio.qspi",
+      "versal.mio.sd",
+      "versal.mio.ulpi"
+    ]
+  },
+  {
+    "id": "versal.mipi-phy-rules",
+    "scope": "versal-pcb",
+    "title": "Versal MIPI D-PHY 与 C-PHY：带状线，100 Ω ±10%，对内偏差 ±2 ps，含封装延迟",
+    "summary": "UG863 表 35（D-PHY）：带状线，差分 100 Ω ±10%，对内间距 2.5 倍线宽，与其他 MIPI 对 5 倍、与非 MIPI 信号 6 倍线宽，每对 P/N 偏差 ±2 ps，时钟对数据、数据对数据偏差 0.075 UI（表 36：2.5 Gb/s 为 ±30 ps，4.5 Gb/s 为 ±16.67 ps），接收端 100 Ω 差分。表 34（C-PHY）：带状线，三线各对间差分 100 Ω ±10%，三线内偏差 ±2 ps，通道间 160 ps，接收端 50 Ω 单端。偏差都要计入封装延迟；Versal 作接收器时用 DIFF_TERM 或 CPHY_TERM 属性启用片上端接。通道长度由 MIPI 规范的插入损耗分级决定，原文未给长度上限。",
+    "requires": "只适用于 Versal 自适应 SoC 的 MIPI 接口（C-PHY 在 X5IO bank）。需要叠层、走线分层与间距、封装延迟、线速率；插入损耗分级查 MIPI 规范，片上端接查 AM010。",
+    "keywords": [
+      "MIPI",
+      "D-PHY",
+      "C-PHY",
+      "CSI-2",
+      "DSI",
+      "带状线",
+      "100ohm",
+      "±2ps",
+      "0.075UI",
+      "160ps",
+      "DIFF_TERM",
+      "CPHY_TERM"
+    ],
+    "evidence": [
+      "versal.mipi.dphy-note",
+      "versal.mipi.cphy-note"
+    ]
+  },
+  {
+    "id": "versal.mmi-usb3-ufs",
+    "scope": "versal-pcb",
+    "title": "Versal MMI USB 3.2 与 UFS：100 Ω ±10%，奈奎斯特损耗小于 6 dB，对内 0.250 mm，最多两个过孔并背钻",
+    "summary": "第二代 Versal AI Edge（UFS 还包括第二代 Prime）的 MMI USB 3.2 和 bank 507 的 M-PHY/UFS 规则相同：所有差分对 100 Ω ±10%；PCB 插入损耗在奈奎斯特频率下应小于 6 dB，起伏 ±2 dB 以内；串扰累计小于 −30 dB；P 与 M 的长度匹配误差应小于 0.250 mm；每条走线最多两个过孔，每个信号过孔附近至少一个接地缝合过孔；发送对与接收对不应同层并排，否则间距大于 6 倍介质高度；信号走线使用背钻；RESREF 经 200 Ω 接地。原文未给交流耦合电容值和走线长度上限。",
+    "requires": "只适用于带 MMI 块或 bank 507 UFS 的第二代 Versal 器件。需要叠层、背钻表、差分对长度与过孔数、通道损耗仿真；参考时钟抖动要求查 DS1021。",
+    "keywords": [
+      "USB 3.2",
+      "UFS",
+      "M-PHY",
+      "MMI",
+      "背钻",
+      "插入损耗",
+      "100ohm",
+      "6dB",
+      "0.250mm",
+      "-30dB",
+      "200ohm",
+      "RESREF"
+    ],
+    "evidence": [
+      "versal.mmi.z",
+      "versal.mmi.ufs-via"
+    ]
+  },
+  {
+    "id": "versal.migration-checklist",
+    "scope": "versal-pcb",
+    "title": "Versal 封装移植：标识码相同才管脚兼容，封装飞行时间仍然不同",
+    "summary": "占板面积标识码（封装指示符加管脚数，如 A2197、C1760、D1760）相同的两个封装管脚兼容。即使管脚兼容，不同器件的封装飞行时间也不同，应计入以减小整体偏差；飞行时间在 Vivado 的 Package Pins 页查。移植还要核对 bank 与收发器数量、封装外形与突出、附加电源轨、XPIO 性能与互连访问限制、bank 编号、GT_RCAL/GT_RREF、去耦和保留感测管脚共 11 项。具体兼容表和各管脚飞行时间原文未列，在 AM013 和 Vivado 里。",
+    "requires": "只适用于在管脚兼容封装之间更换 Versal 器件的设计。需要两个目标器件的完整料号、AM013 的兼容与移植表、两个器件的 Vivado 管脚延迟。",
+    "keywords": [
+      "移植",
+      "管脚兼容",
+      "封装",
+      "飞行时间",
+      "migration",
+      "footprint",
+      "flight time",
+      "AM013",
+      "A2197",
+      "D1760",
+      "换装",
+      "另一颗",
+      "差异",
+      "先确认",
+      "同一块板",
+      "封装兼容"
+    ],
+    "evidence": [
+      "versal.mig.compat",
+      "versal.mig.flight"
+    ]
   }
 ]

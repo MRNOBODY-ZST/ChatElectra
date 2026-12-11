@@ -1648,5 +1648,185 @@
     "query": "Versal 器件的 VCCINT 去耦电容要放几只",
     "scope": "versal-pcb-unregistered",
     "expected": null
+  },
+  {
+    "query": "我的板子不是赛灵思那个 16 层叠层，存储器走线的长度上限怎么折算",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.stackup-and-delay-scaling"
+  },
+  {
+    "query": "算 DQ 对 DQS 的偏差时要不要把芯片封装里的那段也加进去",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.package-delay-included"
+  },
+  {
+    "query": "fly-by 时钟比数据选通长出多少还能做写平衡",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.ck-dqs-window"
+  },
+  {
+    "query": "地址线换层的过孔旁边要不要打回流地孔，离多远",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.byte-same-layer-and-via-ground"
+  },
+  {
+    "query": "DDR 走线离地平面挖空的边要留多少距离",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.reference-plane-rules"
+  },
+  {
+    "query": "VTT 上的端接电阻旁边要放多少电容",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.vtt-termination-caps"
+  },
+  {
+    "query": "UltraScale 接 DDR4 颗粒，地址线主干段该做多少欧，最多打几个孔",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.ddr4-flyby-segments"
+  },
+  {
+    "query": "Kintex UltraScale 的 DDR4 一个字节里数据线对选通允许差多少皮秒",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.ddr4-skew-limits"
+  },
+  {
+    "query": "PL 里跑 DDR4，内存颗粒的 ALERT 脚没有 FPGA 引脚可接，该怎么处理",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.ddr4-alert-reset"
+  },
+  {
+    "query": "内存颗粒正反面对贴的时候片选信号怎么分",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.ddr4-clamshell"
+  },
+  {
+    "query": "DDR3 的地址线中途能不能换到另一层继续走",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.ddr3-flyby-same-layer"
+  },
+  {
+    "query": "两条内存插槽，哪一条应该离 FPGA 更远",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.dimm-rules"
+  },
+  {
+    "query": "ZU+ 处理器侧接 LPDDR4 时内存的 ODT_CA 脚接哪里",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.lpddr4-ps-connections"
+  },
+  {
+    "query": "两片 LPDDR3 拼 64 位时第二片的地址线要不要故意绕长",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.lpddr3-x64-control"
+  },
+  {
+    "query": "QDR II+ 的地址线对 K 时钟允许差多少，T 型分支时有没有不同",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.rldram3-qdr-limits"
+  },
+  {
+    "query": "内存只跑 1600，等长要求能不能松一点",
+    "scope": "ultrascale-memory",
+    "expected": "usmem.derating-appendix-a"
+  },
+  {
+    "query": "Versal 器件的 DDR4 数据线对 DQS 允许多少偏差",
+    "scope": "versal-memory",
+    "expected": null
+  },
+  {
+    "query": "Versal 每条电源轨要放多少去耦电容，目标阻抗怎么定",
+    "scope": "versal-pcb",
+    "expected": "versal.pds-decoupling-target-impedance"
+  },
+  {
+    "query": "VCCINT 电源层允许的直流电阻上限怎么估",
+    "scope": "versal-pcb",
+    "expected": "versal.pds-plane-resistance"
+  },
+  {
+    "query": "稳压器的远端采样线接到 Versal 应该怎么走，要不要串电阻",
+    "scope": "versal-pcb",
+    "expected": "versal.pds-remote-sense"
+  },
+  {
+    "query": "带 Voltage ID 的 VCC_AIE 和 VCC_FPD 对稳压器有什么硬性条件",
+    "scope": "versal-pcb",
+    "expected": "versal.pds-vid"
+  },
+  {
+    "query": "Versal 的内存信号能不能走表层，换层时回流过孔要多近",
+    "scope": "versal-pcb",
+    "expected": "versal.mem-common-routing"
+  },
+  {
+    "query": "Versal 内存等长要不要把芯片封装里的延时算进去，哪种内存非背钻不可",
+    "scope": "versal-pcb",
+    "expected": "versal.mem-package-delay-backdrill"
+  },
+  {
+    "query": "Versal 接 DDR4 颗粒，地址线和数据线最长各能走多少，阻抗控多少",
+    "scope": "versal-pcb",
+    "expected": "versal.ddr4-physical"
+  },
+  {
+    "query": "Versal DDR4 的 DQ 和 DQS、地址和时钟之间允许差多少皮秒",
+    "scope": "versal-pcb",
+    "expected": "versal.ddr4-skew"
+  },
+  {
+    "query": "Versal DDR4 板载颗粒的 VTT 端接电阻和滤波电容怎么配",
+    "scope": "versal-pcb",
+    "expected": "versal.ddr4-termination"
+  },
+  {
+    "query": "Versal 上 DDR5 的走线阻抗、长度上限和等长窗口是多少",
+    "scope": "versal-pcb",
+    "expected": "versal.ddr5-rules"
+  },
+  {
+    "query": "Versal 接 LPDDR5 颗粒的走线长度上限和过孔工艺要求",
+    "scope": "versal-pcb",
+    "expected": "versal.lpddr5-rules"
+  },
+  {
+    "query": "Versal LPDDR4X 的阻抗和长度限制，CKE 接到 0.6V 要注意什么",
+    "scope": "versal-pcb",
+    "expected": "versal.lpddr4-rules"
+  },
+  {
+    "query": "Versal 接 QDR-IV 或 RLDRAM3 时数据对时钟的偏差要控到多少",
+    "scope": "versal-pcb",
+    "expected": "versal.rldram3-qdriv-rules"
+  },
+  {
+    "query": "Versal 的 DONE、POR_B、JTAG 和参考时钟管脚外围怎么接",
+    "scope": "versal-pcb",
+    "expected": "versal.pmc-dedicated-pins"
+  },
+  {
+    "query": "Versal PS 的 RGMII、QSPI、SD 卡这些接口数据线对时钟要等长到什么程度",
+    "scope": "versal-pcb",
+    "expected": "versal.mio-interface-skew"
+  },
+  {
+    "query": "Versal 上摄像头 MIPI 差分线的阻抗、间距和对内等长要求",
+    "scope": "versal-pcb",
+    "expected": "versal.mipi-phy-rules"
+  },
+  {
+    "query": "第二代 Versal AI Edge 的 USB 3.2 和 UFS 高速线怎么布，损耗预算多少",
+    "scope": "versal-pcb",
+    "expected": "versal.mmi-usb3-ufs"
+  },
+  {
+    "query": "同一块板想换装另一颗 Versal 器件，要先确认哪些差异",
+    "scope": "versal-pcb",
+    "expected": "versal.migration-checklist"
+  },
+  {
+    "query": "Zynq UltraScale+ 的 DDR4 数据线最长能走多少、等长窗口是多少",
+    "scope": "other-vendor-fpga-memory",
+    "expected": null
   }
 ]

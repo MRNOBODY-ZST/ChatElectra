@@ -782,6 +782,16 @@
       "upstream": "https://docs.amd.com/r/zh-CN/ug583-ultrascale-pcb-design",
       "retrieved": "2026-12-11",
       "sha256": "68ad50406415467b4b2c988958137bd8cbaa9855c3fc061f14583a2313bc6dc7"
+    },
+    "amd-ug863": {
+      "format": "pdf",
+      "title": "Versal 自适应 SoC PCB 设计用户指南",
+      "publisher": "Advanced Micro Devices, Inc.",
+      "revision": "UG863 (v1.12) 2026 年 6 月 16 日，简体中文版",
+      "url": "https://docs.amd.com/r/zh-CN/ug863-versal-pcb-design",
+      "upstream": "https://docs.amd.com/r/zh-CN/ug863-versal-pcb-design",
+      "retrieved": "2026-12-11",
+      "sha256": "ebb7b528662fc3f23e9a99c7765cd11117fadc04915599d5b3d503e0217d8b41"
     }
   },
   "passages": {
@@ -4738,6 +4748,498 @@
       "page": 242,
       "section": "第 10 章，单向多点拓扑图",
       "excerpt": "通常信号上升时间为 600 ps，应使用的短截线长度不超过 600 ps/4 = 150 ps 或 0.9 英寸 (22.86 mm)。"
+    },
+    "usmem.stackup-basis": {
+      "source": "amd-ug583",
+      "page": 46,
+      "section": "第 2 章，基准叠层",
+      "excerpt": "所有电子布线约束都是根据基准叠层 （表 2-1）定义的。实际叠层可能与此基准叠层不尽相同。相关约束 （如宽度和 间隔）应加以相应调整以达成基准叠层的设计指南中的阻抗和串扰目标。作为参考，此特定叠层生成的内部信号层传 输时间为 169.5 ps/英寸。"
+    },
+    "usmem.item7-scaling": {
+      "source": "amd-ug583",
+      "page": 51,
+      "section": "第 2 章，通用存储器布线准则第 7 项",
+      "excerpt": "基于表 2-1 中所示叠层，偏差和长度约束假定传输时间为 169.5 ps/英寸。根据开发板的实际传输时间，最大走线 长度可相应放宽或收紧。为便于转换，请将指定走线长度乘以 169.5 ps，然后除以开发板的实际传输时间。"
+    },
+    "usmem.item1-package": {
+      "source": "amd-ug583",
+      "page": 48,
+      "section": "第 2 章，通用存储器布线准则第 1 项",
+      "excerpt": "判定信号走线长度时，请在布线约束内包含封装延迟。如可设置封装延迟的最小值和最大值，请使用最小值与最 大值之间的中段值。"
+    },
+    "usmem.ddr4-package-note": {
+      "source": "amd-ug583",
+      "page": 71,
+      "section": "第 2 章，DDR4 SDRAM 布线约束，表 2-18 后的重要提示",
+      "excerpt": "FPGA 封装飞行时间必须包含在总长约束和偏差约束中。如可设置封装延迟的最小值和最大值，请使用最小 值与最大值之间的中段值。存储器器件封装飞行时间无需考虑在内，因为在这些准则中已考量了其变化。"
+    },
+    "usmem.item3-notation": {
+      "source": "amd-ug583",
+      "page": 49,
+      "section": "第 2 章，通用存储器布线准则第 3 项",
+      "excerpt": "本章中的信号到信号偏差约束以 X 到 Y 的形式来表示，其中 Y 信号为基准点。在指定约束内，信号 X 可能比信号 Y 更短或更长。如果信号 X 属于总线的一部分，那么总线内的最短信号和最长信号必须在列示的规范范围内。如 果 Y 信号为差分时钟或信号组，那么 Y 定义为信号对/信号组中的最短信号与最长信号之间的中点。"
+    },
+    "usmem.item5-ck-dqs": {
+      "source": "amd-ug583",
+      "page": 50,
+      "section": "第 2 章，通用存储器布线准则第 5 项，表 2-4",
+      "excerpt": "此规范会将 CK 和 DQS 行 （其中 CK 到 DQS 间偏差不小于 -149 ps）从 UltraScale 器件布线到器件链中的首个存储器器件，而将偏差不超过 1796 ps 的行布线到器件链中最远端的存储器器件，如图 2-6 中所示。只要器件链中的第一个存储器器件和最后一个存储器器件受到此约束的限制，所有存储器器件即可实 现写平衡。"
+    },
+    "usmem.item9-same-layer": {
+      "source": "amd-ug583",
+      "page": 51,
+      "section": "第 2 章，通用存储器布线准则第 9 项",
+      "excerpt": "相同字节组中的 DQ 和 DQS 信号应在相同层级内从 UltraScale 器件布线到 DRAM/DIMM （引出线区域内除外）。 按适当方式在字节组内包含数据掩码 (DM)。"
+    },
+    "usmem.item11-layers-vias": {
+      "source": "amd-ug583",
+      "page": 51,
+      "section": "第 2 章，通用存储器布线准则第 11 项",
+      "excerpt": "对于飞越式布线，可将地址信号、命令信号和控制信号布线于不同层级上，但建议尽可能少用此方法。请勿将任 一信号布线在 2 个以上层级上，这样可最大限度减少可能导致串扰问题的感应环路。任何跨信号层的过孔都需在 50 mil 周边范围存储器在 1 个接地过孔。"
+    },
+    "usmem.item15-solid-plane": {
+      "source": "amd-ug583",
+      "page": 53,
+      "section": "第 2 章，通用存储器布线准则第 15 项",
+      "excerpt": "信号线必须布线于实体基准层上。请勿布线在空处 （图 2-8）。"
+    },
+    "usmem.item17-30mil": {
+      "source": "amd-ug583",
+      "page": 54,
+      "section": "第 2 章，通用存储器布线准则第 17 项",
+      "excerpt": "请将布线置于距离基准内电层和空隙至少 30 mil 外，但引出线区域除外 （图 2-8）。"
+    },
+    "usmem.item21-vtt-caps": {
+      "source": "amd-ug583",
+      "page": 58,
+      "section": "第 2 章，通用存储器布线准则第 21 项",
+      "excerpt": "对于地址/命令/控制 VTT 终端，每 4 个终端电阻应随附 1 个 0.1 µF 电容器，并以物理方式夹在电阻间，如图 2-14 中所示。请参阅存储器供应商的数据手册，以了解地址/命令/控制 VTT 线路的噪声限制规格。"
+    },
+    "usmem.ddr4-flyby": {
+      "source": "amd-ug583",
+      "page": 65,
+      "section": "第 2 章，DDR4 地址、命令和控制飞越式拓扑，图 2-20",
+      "excerpt": "图 2-20 展示了地址信号、命令信号和控制信号的飞越式拓扑。每个 SDRAM 上的每个时钟管脚、地址管脚、命令管脚 和控制管脚均连接到一条走线并终止于远端。"
+    },
+    "usmem.ddr4-l1-spacing-note": {
+      "source": "amd-ug583",
+      "page": 67,
+      "section": "第 2 章，表 2-11 注释 2",
+      "excerpt": "如果引出线区域内需超过 1.5 英寸，请将 L1 间隔更改为 12.0。"
+    },
+    "usmem.ddr4-data-group-notes": {
+      "source": "amd-ug583",
+      "page": 71,
+      "section": "第 2 章，表 2-17 注释",
+      "excerpt": "数据组包含 dq 和 dm_n/dbi_n。 2. 延迟基于 169.5 ps/英寸。请参阅“通用存储器布线准则”中的第 8 项。 3. 如需了解有关偏差规格的更多信息，请参阅“通用存储器布线准则”中的第 3-8 项。"
+    },
+    "usmem.ddr4-reset-exempt": {
+      "source": "amd-ug583",
+      "page": 71,
+      "section": "第 2 章，表 2-18 注释 1",
+      "excerpt": "reset_n 信号对于满足该表中的偏差约束并非必需信号。"
+    },
+    "usmem.ddr4-alert": {
+      "source": "amd-ug583",
+      "page": 66,
+      "section": "第 2 章，DDR4 SDRAM，alert_n",
+      "excerpt": "对于含组件接口的 Zynq UltraScale+ MPSoC 设计，请将 PS_DDR_ALERT_N 管脚连接到飞越式布线中的 DDR4 器件的 ALERT_N 管脚，并端接到含 50Ω 上拉电阻的 VDD。对于含 DIMM 的 Zynq UltraScale+ MPSoC 设计，请将 PS_DDR_ALERT_N 管脚连接到连接器的 ALERT_N 管脚。对于基于 PL 的设计，控制器不会生成 ALERT_N 管脚，但 DDR4 组件 ALERT_N 信号必须通过飞越式布线连接在一起，并通过 50 Ω 上拉电阻端接至 VDD。对于含 DIMM 的基于 PL 的设计，请在连接器处使 ALERT_N 管脚保持浮动状态。 ALERT_N 信号没有任何偏差或长度匹配方面的要求。"
+    },
+    "usmem.ddr4-reset": {
+      "source": "amd-ug583",
+      "page": 65,
+      "section": "第 2 章，DDR4 SDRAM，reset_n，图 2-21",
+      "excerpt": "图 2-21 显示了 reset_n 的终端在 FPGA 上电和重配置期间，4.7 kΩ 接地的 reset_n 将保持为 Low。如果在 FPGA 掉电或 重配置期间需自动刷新，则需添加电路以确保在此期间 reset_n 保持为 High。"
+    },
+    "usmem.ddr4-clamshell-support": {
+      "source": "amd-ug583",
+      "page": 64,
+      "section": "第 2 章，飞越式拓扑和蛤壳拓扑",
+      "excerpt": "在 MIG 工具中，蛤壳拓扑属于受支持的 DDR4 SDRAM 拓扑，且仅限选择用于可编程逻辑 bank。 Zynq UltraScale+ MPSoC 中的 PS 不具有可选蛤壳配置选项。但是只要将 PS 设置为双列配置并且首个列位于顶层，此 二列在底层生成镜像，即可将 PS 配置为蛤壳。"
+    },
+    "usmem.ddr4-clamshell-cs": {
+      "source": "amd-ug583",
+      "page": 67,
+      "section": "第 2 章，DDR4 蛤壳地址/命令/控制，表 2-12 前",
+      "excerpt": "DDR4 SDRAM 蛤壳拓扑使用 2 个独立芯片选择 (CS) 信号，1 个用于顶层 DRAM，另一个用于底层 DRAM。这些信号应 按图 2-20 和表 2-11 中的定义作为标准飞越式拓扑来进行布线。"
+    },
+    "usmem.ddr3-same-layer": {
+      "source": "amd-ug583",
+      "page": 73,
+      "section": "第 2 章，DDR3 地址、命令和控制飞越式终端",
+      "excerpt": "每个地址信号、命令信号和控制信号本身都在同一层级内进行从相应的 UltraScale 器件管脚到远端终端的连 续布线 （引出线区域内除外）。换言之，任一地址信号、命令信号或控制信号布线都不会拆分到多个层上进行布线。"
+    },
+    "usmem.dimm-placement": {
+      "source": "amd-ug583",
+      "page": 79,
+      "section": "第 2 章，DDR3/DDR4 DIMM 布线准则",
+      "excerpt": "处理器系统 (PS) 不支持多个 DIMM。 重要提示：图 2-32、图 2-34 和图 2-35 显示了多个 DIMM 的配置。为降低 SI 反射的影响，请始终将 DIMM #0 置于距 离 FPGA 最远的连接器上。 DIMM #1 （如果存在）应置于距离 FPGA 最近的连接器上。"
+    },
+    "usmem.dimm-caps": {
+      "source": "amd-ug583",
+      "page": 80,
+      "section": "第 2 章，DDR3/DDR4 DIMM 控制、命令和地址布线",
+      "excerpt": "将 4 个 0402 1.0 µF 电容器置于 DIMM 连接器的 CMD/CTRL 管脚区域中。所有电容器都应从 VCCO 连接到 GND。"
+    },
+    "usmem.dimm-ck-dqs-tip": {
+      "source": "amd-ug583",
+      "page": 51,
+      "section": "第 2 章，通用存储器布线准则第 5 项后的提示",
+      "excerpt": "在 DIMM 准则中， CK 到 DQS 规范的范围要小得多，因为 PCB 仅从 UltraScale 器件布线到 DIMM 中的首个存储 器器件。从第一个存储器器件到最后一个存储器器件的布线由 DIMM 负责管理。"
+    },
+    "usmem.lpddr4-all-rules": {
+      "source": "amd-ug583",
+      "page": 90,
+      "section": "第 2 章，不含 ECC 的 LPDDR4 接口拓扑和布线准则",
+      "excerpt": "必须遵循表中的所有规则才能达到指定的性能。这包括但不限于走线类型、宽度、间隔、阻抗和过孔计数。"
+    },
+    "usmem.lpddr4-ecc-notes": {
+      "source": "amd-ug583",
+      "page": 97,
+      "section": "第 2 章，表 2-46 注释",
+      "excerpt": "FPGA ODT 管脚应保留不连接。存储器器件的 ODT 管脚应根据该表中指定方式直接连接。 2. 未使用的 LPDDR4 ECC 器件输入可通过通用 100Ω 电阻接地。 3. LPDDR4 器件上的每个 ZQ 管脚都应通过 240Ω 电阻单独绑定到 VDD2。 4. FPGA 上的 ZQ 管脚应通过 240Ω 电阻绑定到 GND。"
+    },
+    "usmem.lpddr4-noecc-notes": {
+      "source": "amd-ug583",
+      "page": 87,
+      "section": "第 2 章，表 2-36 注释",
+      "excerpt": "FPGA ODT 管脚应保留不连接。存储器器件的 ODT 管脚应根据该表中指定方式直接连接。 2. LPDDR4 器件上的 ZQ 管脚应通过 240Ω 电阻绑定到 VDD2。"
+    },
+    "usmem.lpddr4-addr-copy": {
+      "source": "amd-ug583",
+      "page": 89,
+      "section": "第 2 章，LPDDR4 地址复制，表 2-38",
+      "excerpt": "PS DDR 接口包含地址复制功能，可用于在 LPDDR4 模式下工作时降低地址/命令总线上的负载。 A[5:0] 将被复制到 A[15:10] 上，以降低 CA 总线上的负载 （表 2-38）。"
+    },
+    "usmem.lpddr3-x64-notes": {
+      "source": "amd-ug583",
+      "page": 115,
+      "section": "第 2 章，表 2-65 注释 2、3",
+      "excerpt": "2 个 SDRAM 控制信号球之间的完整走线长度 （包括引出线区域）应介于 2.0 英寸到 2.4 英寸之间。 3. 第 2 个 SDRAM 的时钟、地址和命令点对点走线需比控制走线额外增加 0.5 英寸，以补偿控制负载加倍。"
+    },
+    "usmem.lpddr3-l2-impedance": {
+      "source": "amd-ug583",
+      "page": 113,
+      "section": "第 2 章，LPDDR3 地址、命令和控制点对点终端",
+      "excerpt": "在 LPDDR3 DRAM 封装中，垂直间距仅为 0.65 mm。由于间隔有限， L2 中的走线阻抗可能高达 60Ω。"
+    },
+    "usmem.appendix-a-intro": {
+      "source": "amd-ug583",
+      "page": 284,
+      "section": "附录 A，存储器降额表",
+      "excerpt": "中所述的偏差值是为了使存储器接口按最大数据率运行而计算的。如果相应的存 储器接口无需按最大数据率运行，则可放宽部分偏差限制。本附录中的表格提供了根据 FPGA 速率、存储器组件速率 以及系统实际运行的速度，相应的偏差值可放宽的范围。 例如，对于使用额定速率为 2133 Mb/s 的 FPGA 和额定速率为 1333 Mb/s 的存储器组件的 DDR3 DQ 到 DQS （表 A-1），以 1333 Mb/s 速率运行时，其偏差可从 10 ps 放宽到 87 ps。"
+    },
+    "usmem.item6-derating": {
+      "source": "amd-ug583",
+      "page": 51,
+      "section": "第 2 章，通用存储器布线准则第 6 项",
+      "excerpt": "偏差约束假定采用最快接口速度。对于较慢的速度，可放宽某些偏差的限制。请参阅附录 A：存储器降额表，以 查看各种存储器接口的降额表。"
+    },
+    "usmem.qdr2-length-match": {
+      "source": "amd-ug583",
+      "page": 135,
+      "section": "第 2 章，QDR II+ SRAM 布线约束，表 2-84 后",
+      "excerpt": "地址信号和数据信号必须与每个相应的 QDR II+ SRAM 器件的长度相匹配。"
+    },
+    "usmem.qdr2-dedicated-k": {
+      "source": "amd-ug583",
+      "page": 133,
+      "section": "第 2 章，QDR II+ SRAM 时钟 T 型分支布线和终端",
+      "excerpt": "最好为每个 SRAM 提供专用 K 和 K_B，但如果不可行，则可选择 T 型分支拓扑。"
+    },
+    "usmem.rldram3-all-rules": {
+      "source": "amd-ug583",
+      "page": 119,
+      "section": "第 2 章，对应 RLDRAM 3 存储器的 PCB 准则，简介",
+      "excerpt": "必须遵循本节中的所有布线准则方可实现针对典型系统设计的 RLDRAM 3 存储器接口指定的最大数据率。 客户可能采用专用或特殊设计，其中存在部分规则违例。在此类情况下，必须在其它布线参数中权衡设计或布线取舍， 以降低风险。"
+    },
+    "versal.pds.pdm-decap": {
+      "source": "amd-ug863",
+      "page": 11,
+      "section": "第 2 章，针对 Versal 器件推荐的去耦电容数量",
+      "excerpt": "针对 Versal 器件中的核、辅助电源轨和 VCCO 电源轨推荐的去耦电容数量可通过 PDM 工具获得。PDM 工具提供了一 组基于设计的实际使用参数定制的去耦准则。"
+    },
+    "versal.pds.step-25": {
+      "source": "amd-ug863",
+      "page": 11,
+      "section": "第 2 章，电流阶跃负载假设",
+      "excerpt": "PDM 工具默认为 25% 阶跃负载，但您可以根据规划的应用按需进行调整。"
+    },
+    "versal.pds.ripple-17mv": {
+      "source": "amd-ug863",
+      "page": 12,
+      "section": "第 2 章，电压纹波假设",
+      "excerpt": "出于确定 PCB 去耦的目的，核电源轨（VCCINT、VCC_RAM、VCC_SOC、VCC_IO、 VCC_PSFP、VCC_PSLP 和 VCC_PMC）使用固定的 17 mV 交流纹波和 1% 的直流 VRM 容差。"
+    },
+    "versal.pds.ztarget-example": {
+      "source": "amd-ug863",
+      "page": 12,
+      "section": "第 2 章，目标阻抗，方程 2",
+      "excerpt": "以 0.80V 电源轨、额定容差为 ±3%（1% DC、2% AC）且所需阶跃电流为 40A 的情况为例，计算方式如下："
+    },
+    "versal.pds.rmax": {
+      "source": "amd-ug863",
+      "page": 12,
+      "section": "第 2 章，平面电阻建议",
+      "excerpt": "每个电源层的目标压降应不大于建议的电压差（典型值 – 最小值）。此压降除以总电流，就是电源轨的最大电阻。"
+    },
+    "versal.pds.rmax-example": {
+      "source": "amd-ug863",
+      "page": 13,
+      "section": "第 2 章，示例 1：VCCINT 的平面电阻",
+      "excerpt": "假设设计的 VCCINT 上有 99A 的总电流，则 RVCCINT = 0.025V/99A = 0.252 mΩ。"
+    },
+    "versal.pds.sense-0r": {
+      "source": "amd-ug863",
+      "page": 15,
+      "section": "第 2 章，具有专用感测管脚的自适应 SoC",
+      "excerpt": "将串联 0Ω 电阻器布局在靠近自适应 SoC 的位置： ○ 需电阻器方可确保感测线作为走线来布线，而不会掉落到内电层上。 • 将感测线作为 50Ω 松散耦合的差分传输线来进行布线"
+    },
+    "versal.pds.sense-rsvd": {
+      "source": "amd-ug863",
+      "page": 15,
+      "section": "第 2 章，具有专用感测管脚的自适应 SoC，重要提示",
+      "excerpt": "部分封装具有保留的感测管脚（例如，RSVD_VCCINT_SENSE 和 RSVD_GND_SENSE）。这些管脚 与裸片之间没有任何连接，应保持浮动"
+    },
+    "versal.pds.vid-step": {
+      "source": "amd-ug863",
+      "page": 9,
+      "section": "第 2 章，实现 VID 的硬件要求",
+      "excerpt": "电压调节器必须支持 ≤ 5 mV 步长的电压设定点分辨率。 • 电压调节器必须能够在 0.8V 至 0.88V (VCC_FPD) 和 0.725V 至 0.8V (VCC_AIE) 的范围内供电。"
+    },
+    "versal.pds.vid-nomerge": {
+      "source": "amd-ug863",
+      "page": 9,
+      "section": "第 2 章，实现 VID 的硬件要求",
+      "excerpt": "启用 VID 的供电轨不得与其他供电轨合并，因为每条 VID 供电轨都具有唯一的电压。"
+    },
+    "versal.mem.no-outer": {
+      "source": "amd-ug863",
+      "page": 22,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 5 条",
+      "excerpt": "请勿将任何数据信号、选通信号、CAC 信号或时钟信号布线在开发板最外层的顶层或底层上。"
+    },
+    "versal.mem.stitch-50": {
+      "source": "amd-ug863",
+      "page": 23,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 9 条",
+      "excerpt": "在具有公共基准内电层电压的各层之间进行切换时，信号过孔的 50 mil 半径范围内必须有一个缝合过孔。当信号 在源端和目标端具有不同基准内电层电压的各层之间进行切换时，必须在 300 mil 半径范围内布局一个 0.1 µF 小 型去耦电容器。"
+    },
+    "versal.mem.edge-30": {
+      "source": "amd-ug863",
+      "page": 28,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 16 条",
+      "excerpt": "请将布线置于距离基准内电层和空隙边缘至少 30 mil 外，但引出线区域除外"
+    },
+    "versal.mem.pkg-delay": {
+      "source": "amd-ug863",
+      "page": 22,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 1 条",
+      "excerpt": "判定信号走线长度时，请在布线约束中包含封装延迟，除非另行指定。当封装延迟的最小值和最大值可用时，请使 用最小值与最大值之间的中间点/平均值。"
+    },
+    "versal.mem.skew-form": {
+      "source": "amd-ug863",
+      "page": 23,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 11 条",
+      "excerpt": "组中的每个 DQ 信号相对于 DQS 目标的偏差必须在 –100 ps 至 100 ps 之间。"
+    },
+    "versal.mem.backdrill": {
+      "source": "amd-ug863",
+      "page": 22,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 6 条",
+      "excerpt": "盲孔或背钻孔对于所有 LPDDR5/5X 接口而言都是必需的。建议对所有 LPDDR4/4X 接口和 DDR5 接口使用盲孔 或背钻孔。"
+    },
+    "versal.ddr4.len-cac": {
+      "source": "amd-ug863",
+      "page": 56,
+      "section": "第 3 章，表 18：DDR4 信号的物理设计规则，CAC 信号的最大 PCB 走线长度一行的值（该表在文本层中行列错位，只引数值单元格）",
+      "excerpt": "11000 mil"
+    },
+    "versal.ddr4.under-z": {
+      "source": "amd-ug863",
+      "page": 57,
+      "section": "第 3 章，表 18 注 2",
+      "excerpt": "考虑 PCB 制造公差的前提下，自适应 SoC 或 DRAM 器件下最大为 60Ω（单端）或 120Ω（差分）。"
+    },
+    "versal.ddr4.thick": {
+      "source": "amd-ug863",
+      "page": 57,
+      "section": "第 3 章，较厚印刷电路板的布线规则变更",
+      "excerpt": "如果电路板厚度大于 131 mil，则最大接口速度可能需要下调。"
+    },
+    "versal.ddr4.ck-dqs": {
+      "source": "amd-ug863",
+      "page": 24,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 11 条",
+      "excerpt": "该规格规定，每个存储器器件的“CK 到 DQS”规格都在偏 差为 –149 ps 的 CK 到高达 +1,796 ps 的 DQS 范围之内。"
+    },
+    "versal.ddr4.addr-neg": {
+      "source": "amd-ug863",
+      "page": 23,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 11 条，图 12",
+      "excerpt": "该规格要求相对于时钟的最小和最 大偏差都必须为负数（即，时钟走线始终比地址走线长）。"
+    },
+    "versal.ddr4.pkg-note": {
+      "source": "amd-ug863",
+      "page": 59,
+      "section": "第 3 章，表 20 注 1",
+      "excerpt": "所有偏差计算都包括自适应 SoC 封装延迟。"
+    },
+    "versal.ddr4.vtt-cap": {
+      "source": "amd-ug863",
+      "page": 32,
+      "section": "第 3 章，所有接口的必需存储器布线准则，第 19 条",
+      "excerpt": "对于地址/命令/控制 VTT 端接（仅限 DDR4），每 4 个端接电阻应随附 1 个 0.1 µF 电容器，并以物理方式夹在电 阻间，如下图所示。"
+    },
+    "versal.ddr4.term-note": {
+      "source": "amd-ug863",
+      "page": 53,
+      "section": "第 3 章，表 15 注 1、注 2",
+      "excerpt": "对于时钟和地址/命令/控制信号，仅组件接口需要 PCB 端接。 2. 使用 DDP 宽度或 DDP 深度的组件接口时，为了降低 CK 上的负载，具有 9 个以上负载且数据速率为 1866 Mb/s 或更高的接 口需要 2 个 CK 对。"
+    },
+    "versal.ddr5.len": {
+      "source": "amd-ug863",
+      "page": 39,
+      "section": "第 3 章，表 8：DDR5 信号的物理设计规则",
+      "excerpt": "CAC 信号的最大 PCB 走线长度 10000 mil"
+    },
+    "versal.ddr5.under-z": {
+      "source": "amd-ug863",
+      "page": 39,
+      "section": "第 3 章，表 8 注 2",
+      "excerpt": "考虑 PCB 制造公差的前提下，自适应 SoC 或 DRAM 器件下最大为 60Ω（单端）或 120Ω（差分）。"
+    },
+    "versal.ddr5.must": {
+      "source": "amd-ug863",
+      "page": 37,
+      "section": "第 3 章，适用于 DDR5 接口的 PCB 布线准则，重要提示",
+      "excerpt": "必须遵循本节中的所有布线准则，方可实现 Versal 自适应 SoC 数据手册中指定的最大数据速率。"
+    },
+    "versal.lp5.note": {
+      "source": "amd-ug863",
+      "page": 50,
+      "section": "第 3 章，表 13 注 2、注 5",
+      "excerpt": "考虑 PCB 制造公差的前提下，自适应 SoC 或 DRAM 器件下最大为 55Ω（单端）或 100Ω（差分）。 3. 通道定义为 LPDDR5/5x 器件的“A”侧或“B”侧。 4. H 是与最近接地回路层的距离。 5. 对于单秩和双秩 LPDDR5/5x，AMD 要求使用盲孔或背钻孔。"
+    },
+    "versal.lp5.len": {
+      "source": "amd-ug863",
+      "page": 49,
+      "section": "第 3 章，表 13：LPDDR5/5x 信号的物理设计规则",
+      "excerpt": "CAC/CK 信号的最大 PCB 走线长度 2000 mil"
+    },
+    "versal.lp4.thick": {
+      "source": "amd-ug863",
+      "page": 60,
+      "section": "第 3 章，适用于 LPDDR4/4x 接口的 PCB 布线准则，注释",
+      "excerpt": "为获得最大 LPDDR4/4x 速度，建议电路板厚度小于 131 mil。"
+    },
+    "versal.lp4.cke": {
+      "source": "amd-ug863",
+      "page": 62,
+      "section": "第 3 章，图 38 下方注释",
+      "excerpt": "如果将 CKE 端接到 VDDQ (0.6V)，请确保 VDDQ 轨可以灌电流。"
+    },
+    "versal.lp4.pwr": {
+      "source": "amd-ug863",
+      "page": 62,
+      "section": "第 3 章，表 23 下方重要提示",
+      "excerpt": "如果希望在保持自适应 SoC 供电的同时将 LPDDR4 器件掉电，那么自适应 SoC VCCO 1.1V 电源和 1.1V LPDDR4 VDDQ 电源应分开并进行适当控制。"
+    },
+    "versal.rld3.len": {
+      "source": "amd-ug863",
+      "page": 74,
+      "section": "第 3 章，表 27：RLD3 信号的物理设计规则",
+      "excerpt": "所有信号的最大 PCB 走线长度 5000 mil"
+    },
+    "versal.qdr.len": {
+      "source": "amd-ug863",
+      "page": 79,
+      "section": "第 3 章，表 31：QDR-IV 信号的物理设计规则",
+      "excerpt": "所有信号的最大 PCB 走线长度 5000 mil"
+    },
+    "versal.qdr.under-z": {
+      "source": "amd-ug863",
+      "page": 79,
+      "section": "第 3 章，表 31 注 1",
+      "excerpt": "考虑 PCB 制造公差的前提下，自适应 SoC 或 DRAM 器件下最大为 60Ω（单端）或 120Ω（差分）。"
+    },
+    "versal.pmc.done": {
+      "source": "amd-ug863",
+      "page": 86,
+      "section": "第 4 章，PMC 专用管脚",
+      "excerpt": "将连接至 4.7 kΩ 上拉电阻器的 DONE 连接到 Versal 自适应 SoC 附近的 VCCO_503。"
+    },
+    "versal.pmc.refclk": {
+      "source": "amd-ug863",
+      "page": 86,
+      "section": "第 4 章，PMC 专用管脚",
+      "excerpt": "将 REF_CLK 连接到一个提供 27–60 MHz 时钟（典型值为 33 MHz）的时钟生成器。该时钟必须是单端 LVCMOS 信号，使用与 VCCO_503 相同的电压电平。"
+    },
+    "versal.pmc.rtc": {
+      "source": "amd-ug863",
+      "page": 87,
+      "section": "第 4 章，PMC 专用管脚",
+      "excerpt": "PADI 走线应保持在不超过 1 英寸，从而尽可能降低增加的电容。如果不使用实时时钟，请将 PADI 接地。"
+    },
+    "versal.mio.rgmii": {
+      "source": "amd-ug863",
+      "page": 87,
+      "section": "第 4 章，千兆以太网 MAC 10/100/1000 RGMII",
+      "excerpt": "为了与具有可调内部延迟的 PHY 对接，GEMx_TX_DATA[0:3]/GEMx_TX_CTRL 与 GEMx_TX_CLK 之间的偏差应在 50 ps 范围内。"
+    },
+    "versal.mio.qspi": {
+      "source": "amd-ug863",
+      "page": 96,
+      "section": "第 4 章，QSPI",
+      "excerpt": "QSPIx_IO[3:0] 与 QSPIx_CS_b 线路之间相对于 QSPIx_CLK 的 PCB 偏差应在 50 ps 范围内。 • 为实现最优性能，自适应 SoC 与 QSPI 器件之间的走线延迟应限制为 0.5 ns。"
+    },
+    "versal.mio.sd": {
+      "source": "amd-ug863",
+      "page": 99,
+      "section": "第 4 章，SD/SDIO",
+      "excerpt": "SDx_DATA[3:0]/SDx_CMD 与 SDx_CLK 之间的偏差应在 ±50 ps 范围内。"
+    },
+    "versal.mio.ulpi": {
+      "source": "amd-ug863",
+      "page": 104,
+      "section": "第 4 章，USB 2.0（处理器系统）",
+      "excerpt": "为实现最佳性能，应将自适应 SoC 与 ULPI PHY 器件之间的走线延迟限制在 1.3 ns 以内。"
+    },
+    "versal.mipi.dphy-note": {
+      "source": "amd-ug863",
+      "page": 91,
+      "section": "第 4 章，表 35 注 2、注 3",
+      "excerpt": "请在所有偏差计算中包含自适应 SoC 封装延迟。 3. 如果自适应 SoC/FPGA/MPSoC 作为接收器，则需要通过 DIFF_TERM 属性设置 100 Ω 片上端接。"
+    },
+    "versal.mipi.cphy-note": {
+      "source": "amd-ug863",
+      "page": 90,
+      "section": "第 4 章，表 34 注 3",
+      "excerpt": "如果以自适应 SoC/FPGA/MPSoC 作为接收器，则需要通过 CPHY_TERM 属性启用 50 Ω 片上端接。"
+    },
+    "versal.mmi.z": {
+      "source": "amd-ug863",
+      "page": 105,
+      "section": "第 4 章，USB 3.2（MMI 块）",
+      "excerpt": "所有差分对均需要 100 Ω 差分 (±10%) 的走线阻抗。 • PCB 插入损耗在奈奎斯特频率下应 < 6 dB，且在奈奎斯特频率范围内不应出现较大的插入损耗变化 (±2 dB)。 • 串扰应在奈奎斯特频率范围内最小化，且在所有干扰源同相位的情况下累积总量 < –30 dB。 • 所有差分信号的走线长度在 P/M 之间的匹配误差应 < 0.250 mm。"
+    },
+    "versal.mmi.ufs-via": {
+      "source": "amd-ug863",
+      "page": 92,
+      "section": "第 4 章，MIPI M-PHY/UFS",
+      "excerpt": "信号布线时每条走线最多使用两个过孔。 • 在每个信号过孔附近布局至少一个接地缝合过孔。 • TX 和 RX 对不应在同一信号层中并排布线。 ○ 如果这样做，间距应 > 6 倍 PCB 电介质高度，或满足 –30 dB 的串扰要求。 • 在 TXD 和 RXD 走线上使用背钻孔。"
+    },
+    "versal.mig.compat": {
+      "source": "amd-ug863",
+      "page": 109,
+      "section": "第 5 章，封装之间的管脚兼容性",
+      "excerpt": "含相同占板面积标识码的任意 2 个封装即为管脚兼容。占板面积标识码由封装指示符代码和 BGA 管脚计数信息组成 （如 A2197、C1760 或 D1760）。"
+    },
+    "versal.mig.flight": {
+      "source": "amd-ug863",
+      "page": 115,
+      "section": "第 5 章，封装飞行时间差异",
+      "excerpt": "即使从设计和 PCB 角度来看，给定封装中的两个器件管脚兼容，不同器件的封装飞行时间也会不同。应考虑封装飞行 时间的这种差异，以最大限度降低整体偏差。"
     }
   }
 }

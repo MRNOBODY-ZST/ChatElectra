@@ -50,6 +50,8 @@ SCOPES = {
     "stm32-emc": "ST AN1709 Rev 5 对 STM8、STM32 和旧款 ST 单片机应用的 EMC 设计建议：去耦、接地、未用 I/O、回路电感、叠层与高速走线，以及 ST 数据手册 EMC 数据的读法。是经验性建议，不是整机认证限值。",
     "amd-bga-breakout": "AMD/Xilinx BGA 器件（Versal、UltraScale、7 系列、6 系列；球距 1.0、0.92、0.8、0.5 mm）的出线与周边 PCB 设计推荐值，依据 UG1099 v2.0（2022）；不适用于其他厂家的 BGA 或其他球距，能否制造以板厂工艺能力和 IPC 等级为准。",
     "ultrascale-pcb": "AMD/Xilinx UG583 v1.19（2020 年，简体中文版）除存储器接口以外的全部内容：UltraScale、UltraScale+ FPGA 和 Zynq UltraScale+ MPSoC/RFSoC 的配电与去耦、RFSoC 模拟布线、PS 接口、MIPI D-PHY、移植、SelectIO 端接和高速过渡。只适用于指南点名的器件，数值需对照当前修订版复核。",
+    "ultrascale-memory": "AMD/Xilinx UG583 v1.19 第 2 章与附录 A：UltraScale、UltraScale+ FPGA 和 Zynq UltraScale+ MPSoC 的存储器接口（DDR4、DDR3/3L、DIMM、LPDDR4、LPDDR3、RLDRAM 3、QDR II+、QDR-IV）PCB 布线准则与降额表",
+    "versal-pcb": "AMD Versal 自适应 SoC 的板级设计规则（UG863 v1.12 中文版）：配电与去耦方法、存储器接口（DDR4/DDR5/LPDDR4/LPDDR5/RLDRAM3/QDR-IV）、PS/PMC/MIPI/MMI 接口、封装移植；只适用于 Versal，不适用于 UltraScale 或其他厂商器件。",
 }
 STOP = {"what", "the", "for", "and", "does", "with", "how", "of", "is", "a", "如何", "怎么", "什么", "是否", "请问"}
 WORDS = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*[+-]?|[\u3400-\u9fff]+|[ωΩ]", re.IGNORECASE)
