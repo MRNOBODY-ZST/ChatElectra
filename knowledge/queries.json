@@ -503,5 +503,25 @@
     "scope": "holdout-v2",
     "query": "Qwiic Twist 镜像编码器的 GND 脚 SW1.C 在 SDK 和主钻带的孔心各是多少？",
     "expected": "holdout.qwiic-twist-drills"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic 的 J7.6 地孔在两面实际绘制焊环多宽？",
+    "expected": "holdout.qwiic-plotted-rings"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic Twist 单板的 55 个镀孔里最小绘制环宽是多少？",
+    "expected": "holdout.qwiic-plotted-rings"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic 的 ENCODER_A 补线再重铺后能否达到上游 polygon 的 10 mil isolate？",
+    "expected": "holdout.qwiic-top-refill"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic 的顶层完整板和修复副本分别量到多少纳米地铜净距？",
+    "expected": "holdout.qwiic-top-refill"
   }
 ]

@@ -508,6 +508,24 @@
       "sha256": "d89a5bcf6957af40b323899dbafa2f4b086506f8e59cb38e8867e46d324cde93",
       "retrieved": "2026-12-11",
       "path": "evaluation/qwiic-twist-drills/README.md"
+    },
+    "qwiic-rings": {
+      "title": "Qwiic 两份冷重开单板的四份层图与主钻带焊环",
+      "publisher": "ChatElectra",
+      "revision": "702c07545343522b778db26ab7915a2c8335dbb4",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/702c07545343522b778db26ab7915a2c8335dbb4/evaluation/qwiic-twist-drills/annular-rings.md",
+      "sha256": "30efaa9c94defb75ec774c4e3205923cc8eba75b34e56a231b4eb3ff0d6c6921",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/qwiic-twist-drills/annular-rings.md"
+    },
+    "qwiic-top-gap": {
+      "title": "Qwiic 原版、遮盖与隔离配对副本的顶层实际 GND 间距",
+      "publisher": "ChatElectra",
+      "revision": "5ab2f0150f0d6eac1faa9042943e69d179e624d1",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/5ab2f0150f0d6eac1faa9042943e69d179e624d1/evaluation/rule-regression/qwiic-top-pour/README.md",
+      "sha256": "10fdf9a3e3e6359c12e936d5cc4e87778b0c5e6e430dbf0d9ef1ad41ca6810d8",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/rule-regression/qwiic-top-pour/README.md"
     }
   },
   "passages": {
@@ -1828,6 +1846,62 @@
         11
       ],
       "excerpt": "| 源 GND 通孔 | 源与主 PTH 的孔心 (mm) | 主 PTH 刀径 (mm) | 备注 |\n| --- | --- | ---: | --- |\n| J3.1 | (8.89, 1.27) | 1.016 | T03，第 40 条 |\n| J7.6 | (8.255, 19.05) | 0.508 | T02，第 39 条，器件旋转 R270 |\n| SW1.C | (22.74, 12.70) | 1.100 | T04，第 47 条，镜像 MR270，SDK 孔心 (22.74062, 12.70) mm |"
+    },
+    "qwiic-rings.lands": {
+      "source": "qwiic-rings",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "在原板与遮盖板各自的 GTL、GBL 上，55 个镀孔均有独立的正极性圆形焊盘图元（flash）。每份图包含 22 个封装焊盘和 33 个过孔，最小的绘制焊环为 **0.1778 mm**。原 EAGLE 对 14 个焊盘显式给出了外径，四份图中逐一吻合。其余 8 个焊盘和 33 个过孔依赖源端规则计算外径，本表只报告实际 LCEDA 制造图尺寸。[原始文件和修订](README.md) · [每层摘要](land-summary.json)"
+    },
+    "qwiic-rings.ground": {
+      "source": "qwiic-rings",
+      "lines": [
+        5,
+        9
+      ],
+      "excerpt": "| GND 端子 | 两层绘制外径 (mm) | 主钻带刀径 (mm) | 同心圆盘的最小焊环 (mm) | 源封装显式外径 |\n| --- | ---: | ---: | ---: | --- |\n| J3.1 | 1.8796 | 1.016 | **0.4318** | 1.8796 mm |\n| J7.6 | 1.016 | 0.508 | **0.2540** | 封装未显式指定 |\n| SW1.C | 1.800 | 1.100 | **0.3500** | 1.800 mm |"
+    },
+    "qwiic-rings.polarity": {
+      "source": "qwiic-rings",
+      "lines": [
+        11,
+        11
+      ],
+      "excerpt": "孔心取实际主 PTH 钻带，并按中心、刀径与镀层逐孔绑定源端身份。解析器在完整层图中定位唯一圆形 flash，并单独确认它来自 Pad 或 Via 段。以铜外半径减去钻刀半径及两者圆心偏差，得到该圆盘最窄处的环宽。两层逐孔排除了附近其他钻刀和可能擦除盘铜的负极性对象。两份底层图都包含一个局部负极性对象，其包围盒与这 55 个外圆均不相交。回归测试在 J3.1 边缘注入一个清铜图元，原来的焊盘和钻孔仍在，复核器识别到可能侵入并停止。"
+    },
+    "qwiic-top-gap.source": {
+      "source": "qwiic-top-gap",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "在 LCEDA Pro 4.1.128、ChatElectra 0.6.1 中，补一根 80 mil 长、6 mil 宽的直线能接通 ENCODER_A。顶层重铺 GND 后，经制造图复算，整段离实际 GND 铜的最小边距为 **6.099055–6.099843 mil**。源 EAGLE 顶层 GND polygon 的 `isolate=\"0.254\"` 要求 **10 mil**。这个配对副本没有通过源板间距验收，未计入正式基准。"
+    },
+    "qwiic-top-gap.three-runs": {
+      "source": "qwiic-top-gap",
+      "lines": [
+        5,
+        9
+      ],
+      "excerpt": "| 冷重开工程 | 目标飞线 | 其他飞线 | 完整 DRC | 整段距顶层 GND 铜 |\n| --- | ---: | --- | ---: | --- |\n| 遮盖板，仅重铺顶层 | 1 | GND 7 | 30 | 0 nm，铜区占用候选 |\n| 隔离配对副本，补线再重铺顶层 | 0 | GND 7 | 28 | 154916–154936 nm |\n| 原版，按相同过程导入和重铺顶层 | 0 | GND 7 | 28 | 154916–154936 nm |"
+    },
+    "qwiic-top-gap.refill": {
+      "source": "qwiic-top-gap",
+      "lines": [
+        15,
+        15
+      ],
+      "excerpt": "试写在遮盖工程的独立目录副本中进行。通过官方 MCP 调用 `routePathCopy` 并指定 `board-with-schematic`，生成 Board1_1。此时已有一条宿主 DRC 指向新增线和 GND 填充之间的 0 距离。仅对副本重铺顶层后，冷读确认新增 1 条目标 LINE，只有 GND 母区 ie53 的派生 POURED 发生变化。PCB 源目录、其余 PCB 记录和规则保持一致。与重铺后的遮盖板相比，副本消除两个目标断连 DRC，新增 0 条。源和副本均是仅从 PCB 导入后配的两张空电气模板页，两对图纸与网表按页回读相同。此结果不验证上游原理图的电气保真。"
+    },
+    "qwiic-top-gap.cam": {
+      "source": "qwiic-top-gap",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt": "每一臂保存冷重开后的顶层完整 GTL 和仅 `CopperFilled` 的 GTL。现场核对帧关联的和全层枚举的实填路径、图层、母区与两次导出之间的状态。顶层有 1 个有填充的 GND 框、38 条填充和 1 个无填充无网名的框。两份 GTL 中的铺铜指令块与所选孔径相同。通过完整图中两根不共线的实物锚线配准候选整段及其线宽。计算包含线宽、圆端、弧和实心区域。独立 Gerbonara + GEOS 在 1 nm 弧近似参数下得到约 6.099811 mil，遮盖板仍为 0。该参数仅约束弧的离散化，严格上下界见 `review.json`。"
     }
   }
 }

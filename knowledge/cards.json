@@ -1688,5 +1688,60 @@
       "qwiic-single-board-drills.sdk",
       "qwiic-single-board-drills.ground"
     ]
+  },
+  {
+    "id": "holdout.qwiic-plotted-rings",
+    "scope": "holdout-v2",
+    "title": "Qwiic Twist 顶底层的绘制焊环和实际 GND 孔盘",
+    "summary": "原版和遮盖版的 GTL/GBL 各有 55 个带镀孔的圆盘，最小绘制环宽 0.1778 mm。三处 GND 通孔 J3.1、J7.6、SW1.C 的最小环宽各为 0.4318、0.2540、0.3500 mm。四份图中的 14 个显式封装盘外径逐一与源文件一致。",
+    "requires": "冻结 Qwiic Twist 单板，导入态、无实填。对同一版主钻带与同原点的层图，检查盘径、镀孔刀径、偏心及可能剪铜的负极性图元、邻孔。热连接与成品环宽另取证。",
+    "keywords": [
+      "Qwiic Twist",
+      "焊环",
+      "孔盘",
+      "annular ring",
+      "圆形 flash",
+      "J3.1",
+      "J7.6",
+      "SW1.C",
+      "0.4318",
+      "0.2540",
+      "0.3500",
+      "0.1778"
+    ],
+    "evidence": [
+      "qwiic-rings.lands",
+      "qwiic-rings.ground",
+      "qwiic-rings.polarity"
+    ]
+  },
+  {
+    "id": "holdout.qwiic-top-refill",
+    "scope": "holdout-v2",
+    "title": "Qwiic Twist 顶层 ENCODER_A 补线重铺后距 GND 的制造间距",
+    "summary": "遮盖板仅重铺顶层后，GND 占候选路径，实测 0 nm。隔离副本在两条既有锚线之间补 80 mil 的 6 mil 宽铜并重铺 GND，目标飞线 1→0，全板 DRC 30→28，新增 0 项，另有 7 根 GND 飞线。同样重铺的原板和副本均读得 154916–154936 nm（6.099055–6.099843 mil），低于源 polygon 的 10 mil isolate。",
+    "requires": "限 Qwiic Twist 冻结单线遮盖、LCEDA Pro 4.1.128、0.6.1 此次模板原理图配对副本。用完整和过滤 GTL、两根已知锚线注册并测量整段胶囊到铜边，另查全板 DRC 与授权写集。",
+    "keywords": [
+      "ENCODER_A",
+      "Qwiic Twist",
+      "GND",
+      "isolate",
+      "重铺",
+      "顶层",
+      "缺口",
+      "GTL",
+      "10 mil",
+      "6.099055",
+      "154916",
+      "154936",
+      "净距",
+      "覆铜"
+    ],
+    "evidence": [
+      "qwiic-top-gap.source",
+      "qwiic-top-gap.three-runs",
+      "qwiic-top-gap.refill",
+      "qwiic-top-gap.cam"
+    ]
   }
 ]
