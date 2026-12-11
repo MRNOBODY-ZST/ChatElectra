@@ -21,7 +21,7 @@ claude
 
 接入器将三个服务加到项目的 `.codex/config.toml` 与 `.mcp.json`。官方 `lceda` 运行本机 LCEDA CLI 的 `--mcp stdio`。知识与工作台服务使用安装时的 Python 和 checkout 内脚本的绝对路径。LCEDA CLI 未加入 PATH 时，在 `plan` 和 `install` 后附 `--lceda 'C:\Program Files\lceda-pro\lceda-pro.exe'`。工作台启动子规划器时也使用这个可执行文件。
 
-接入器为每个仓库 Skill 生成两个轻量入口，分别放在工程的 `.agents/skills` 与 `.claude/skills`。入口指向 checkout 中的完整正文，指明脚本、相邻案例、用户输入与输出各自的根目录。可以在客户端中先提问「请用项目知识库查询 LCEDA Pro 网络类的线宽和间距，附出处」。知识检索可在 EDA 关闭时使用。首次读取实际 PCB 时，先在 EDA 激活目标 PCB，用 `lceda-pro session list` 核对其工程会话，向工作台 `inspect_active_board` 传该 `session`。后续工程调用使用返回的 `boardId`。Codex 要求信任项目才会加载工程设置，Claude Code 首次启用项目 MCP 时按客户端提示核对服务器命令。[Codex 项目配置](https://developers.openai.com/codex/config-basic) · [Codex Skills](https://developers.openai.com/codex/skills) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Claude Code Skills](https://code.claude.com/docs/en/skills)
+接入器为每个仓库 Skill 生成两个轻量入口，分别放在工程的 `.agents/skills` 与 `.claude/skills`。入口指向 checkout 中的完整正文，指明脚本、相邻案例、用户输入与输出各自的根目录。可以在客户端中先提问「请用项目知识库查询 LCEDA Pro 网络类的线宽和间距，附出处」。知识检索可在 EDA 关闭时使用。首次读取实际 PCB 时，可直接对 Codex 或 Claude Code 说「列出我打开的 EDA 窗口」。工作台调用 `list_visible_eda_sessions({})`，返回每个可见窗口的 `session`、`projectPath` 和 `title`。按工程路径或窗口标题辨认目标；多项匹配时由用户指定。将选定的 `session` 传给 `inspect_active_board`，后续工程调用绑定返回的 `boardId`。Codex 要求信任项目才会加载工程设置，Claude Code 首次启用项目 MCP 时按客户端提示核对服务器命令。[Codex 项目配置](https://developers.openai.com/codex/config-basic) · [Codex Skills](https://developers.openai.com/codex/skills) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Claude Code Skills](https://code.claude.com/docs/en/skills)
 
 更新 checkout 后再次运行 `install` 即可同步 Skill 列表与命令路径。配置含这台机器的绝对路径，团队其他成员应在各自的检出目录执行接入。同名但配置不同的服务、同名的私有 Skill 或被手工修改的受管理入口会在写入前报告所在文件。任一已存在的等价服务仍由用户管理。卸载时使用以下命令。
 
@@ -59,7 +59,7 @@ $runId = Read-Host '请输入要复核的运行 ID'
 python companion/chatelectra.py verify $runId
 ```
 
-- `doctor` 探测 Node、SQLite 知识索引与官方 MCP 传输。用 `lceda-pro session list | Out-String` 找到目标编辑器的 sessionId，再运行 `python companion/chatelectra.py doctor --session <sessionId>`，可只读检查该会话。结果的 `checks.eda.transport` 表示官方 MCP 能否执行查询，`plugin.actualVersion` 和 `expectedVersion` 分别来自运行中的插件和本次检出的扩展清单。遇到 `version-mismatch`，在该编辑器的扩展管理器中安装或启用对应版本的 EEXT。遇到 `pcb.status=NO_ACTIVE_PCB`，打开目标工程的 PCB 标签页并切到该页，再用相同的 sessionId 检查。插件版本与源码一致且成功读取活动板时退出码为 0，其他情况返回 1。若还要核对预期 PCB UUID，使用[绑定板号的 smoke 命令](../README.md#从安装到第一次调用)。
+- `doctor` 探测 Node、SQLite 知识索引与官方 MCP 传输。先让工作台 `list_visible_eda_sessions({})` 列出可见窗口。需要诊断传输或版本时，用已选会话运行 `python companion/chatelectra.py doctor --session <sessionId>`，可只读检查该会话。结果的 `checks.eda.transport` 表示官方 MCP 能否执行查询，`plugin.actualVersion` 和 `expectedVersion` 分别来自运行中的插件和本次检出的扩展清单。遇到 `version-mismatch`，在该编辑器的扩展管理器中安装或启用对应版本的 EEXT。遇到 `pcb.status=NO_ACTIVE_PCB`，打开目标工程的 PCB 标签页并切到该页，再用相同的 sessionId 检查。插件版本与源码一致且成功读取活动板时退出码为 0，其他情况返回 1。若还要核对预期 PCB UUID，使用[绑定板号的 smoke 命令](../README.md#从安装到第一次调用)。
 - `locked-guard` 验证单网绕开锁线与封堵窗口。 `shared-corridor` 在同一个副本上检查共享通道的两网，`--native` 额外建立一份原生路由对照副本。 `blocked-channel` 在双层 PCB 上验证锁定铜环的不可达证明与基线恢复。
 - `verify` 离线复核归档的验收字段、夹具摘要、报告以及已记录的截图哈希。重新测量实际 PCB 可以再次运行 `run`，每次都有独立工程和运行 ID。
 - 新运行在创建目录前采集 Git 修订、工作树是否干净，以及控制器目录中的 Python、JavaScript 和扩展 npm 清单的逐文件 SHA-256，随后将这些数据写入 `manifest.json`。用 `python companion/chatelectra.py verify $runId --compare-sources` 核对本机这些文件的实际字节，包括行尾。根文档的改动会影响工作树状态，只有被列入哈希范围的文件才影响逐文件核对。运行中工程师改文件、操作系统、模型服务和已安装的宿主包另查相应回执。早期运行可继续用普通 `verify`。
@@ -141,6 +141,7 @@ python companion/eir.py --db ./board.sqlite3 diff $before.snapshot $after.snapsh
 
 | 工具 | 输入与返回 |
 |---|---|
+| `list_visible_eda_sessions` | 无参数。返回 `{sessions:[{session,projectPath,title}]}`。通过官方 MCP 的 `session.list` 读取所有 `status=alive` 且 `headless=false` 的窗口，涵盖手工打开和由官方工具打开的可见窗口。无匹配窗口时数组为空，宿主未提供路径或标题时相应字段为 `null`。调用本身只读。 |
 | `inspect_active_board` | 首次传 `session`。返回当时的工程 UUID、PCB UUID、板名、铜层与计数、宿主和桥接版本。已知目标时加 `boardId`，若编辑器已切板则报错。两次宿主读取合并为一个官方 MCP 调用。 |
 | `inspect_placement_group` | `session, boardId, refs`。一次从活动 PCB 读取最多 32 个不同位号的原生 ID、位姿、锁定状态、各焊盘的实际网名与中心。坐标单位为 mil，X 向右增大，Y 向上增大。 |
 | `preview_routes` | `session, boardId, nets, layer, bounds, gridMil?, maxStates?, copyScope?`。nets 为 1–3 条普通网，bounds 为 mil 矩形。单网需连同原理图复制时，两步均传 `board-with-schematic`。其余默认 `pcb-only`。完整候选含 baselineId。 |

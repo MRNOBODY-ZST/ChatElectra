@@ -8,6 +8,21 @@ import workbench_mcp
 
 
 class Workbench(unittest.TestCase):
+    def test_visible_session_discovery_is_unbound_and_has_no_write_receipt(self):
+        name="list_visible_eda_sessions"
+        spec=next(t for t in workbench_mcp.TOOLS if t["name"]==name)
+        self.assertEqual(spec["inputSchema"]["properties"], {})
+        self.assertTrue(spec["annotations"]["readOnlyHint"])
+        with patch.object(workbench_mcp.subprocess,"run") as run:
+            with self.assertRaises(ValueError):
+                workbench_mcp.call_action(name, {"session":"other"})
+            with patch.object(workbench_mcp, "BINDING", {"session":"fixture"}), self.assertRaises(ValueError):
+                workbench_mcp.call_action(name, {})
+            run.assert_not_called()
+            run.return_value=subprocess.CompletedProcess([],0,'{"sessions":[]}','')
+            self.assertEqual(workbench_mcp.call_action(name, {}), {"sessions":[]})
+            self.assertEqual(Path(run.call_args.args[0][1]).name, "list-visible-eda-sessions.mjs")
+
     def test_first_board_read_remains_in_the_bound_fixture(self):
         binding={"session":"lab","boardId":"source","boards":{"source","copy"}}
         with patch.object(workbench_mcp,"BINDING",binding), patch.object(workbench_mcp.subprocess,"run") as run:

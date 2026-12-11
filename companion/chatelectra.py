@@ -443,7 +443,7 @@ def diagnose_session(session):
     if transport != "ready":
         actions.append("用 lceda-pro doctor 核对桌面连接，并确认终端可调用 lceda-pro。")
     elif not version:
-        actions.append("用 lceda-pro session list 核对目标会话，在该编辑器的扩展管理器检查 ChatElectra 是否已启用。")
+        actions.append("让工作台 list_visible_eda_sessions 列出可见窗口，核对目标会话后在该编辑器的扩展管理器检查 ChatElectra 是否已启用。")
     if plugin_status == "version-mismatch":
         actions.append(f"在目标编辑器的扩展管理器安装或启用与当前工程匹配的 ChatElectra {expected}，然后重新检查。")
     if pcb["status"] == "NO_ACTIVE_PCB":
