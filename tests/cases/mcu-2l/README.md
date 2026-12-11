@@ -30,6 +30,23 @@ node extension/scripts/mcu-2l-check.mjs --input ./mcu-input/case-input.json --ou
 
 本地结果目录还含原生导出的 `gerber.zip`、`pick-and-place.csv` 和 `eda-bom.csv`。本次归档记录了文件大小、SHA-256 与 Gerber 的 15 个成员，包含上下铜、板框、金属化通孔和非金属化通孔钻孔文件。宿主 BOM 与贴片表分别核对全部 25 个位号。交付给板厂前仍须按所选工艺复核叠层、用料和装配面。
 
+### 从终板制造图复算全部网络
+
+两次 Claude Code 改版留下了不同的最终铜形和独立导出的制造 ZIP。两份文件各有 84 个器件引脚。按顶、底层实际铜和钻孔形成的导体分组，71 个已归网引脚分别连入预定的 23 个网络，其中包括全部 7 个支撑网。另 13 个未使用的 MCU 引脚各自独立。在两个数值包络中均得到相同的 36 个分量，未见异网合并、应连网分裂或无端子铜岛。[第一次运行的逐网分组](../../../evaluation/claude-mcu/20261211-81580d73/fabrication-connectivity.json) · [第二次运行的逐网分组](../../../evaluation/claude-mcu/540eb29-1e8057ab/fabrication-connectivity.json)
+
+复算器读取 Gerber 圆笔线与实际闪孔焊盘形状，减去 28 个 PTH 和 4 个 NPTH，保守核对贯通孔周围两面至少 0.01 mm 的设计铜环后连接两面。另将 4 条过孔专用钻带记录与主钻带去重。终板飞针表的 108 行对应 84 个独立引脚。每个引脚都与源板 SDK 焊盘、实际器件移动和终板贴装位姿单独配准，最大单轴差 0.0012192 mm。飞针表将 6 个 MCU 信号改成了自动网名，可按相同的引脚集合追溯原名，例如第二次运行的 `NET_2` 对应 `UART_RX_MCU` 的 R2.1 与 U1.30。另 13 个自动网名是各自未用的单脚。
+
+从仓库根目录运行以下命令，可在独立 Python 环境复算其中一份归档。把运行目录改为 `20261211-81580d73` 可复算另一份。本检查覆盖这块双层无铣槽矩形板的名义制造几何。实物蚀刻、孔壁镀层和电气性能需另行量测。
+
+```powershell
+python -m pip install gerbonara==1.5.0 shapely==2.1.2
+$case = 'evaluation/claude-mcu/540eb29-1e8057ab'
+python evaluation/mcu_plot_connectivity.py $case --verify "$case/fabrication-connectivity.json"
+python -m unittest discover -s evaluation -p test_mcu_plot_connectivity_faults.py
+```
+
+反例直接改动临时制造文件。在 J1.1 与 J1.2 间加铜会暴露 UART_TX_IO 对地短路，移除 J1.1 首段会把两端分开。两次都保留原飞针表。其他反例覆盖主孔漏钻、过孔专档漏项、两个引脚复用一个孔和 GND/VCC 网名互换。[六项失败注入](../../../evaluation/test_mcu_plot_connectivity_faults.py)
+
 ### 同一输入上的基线
 
 运行 `node extension/scripts/mcu-2l-baselines.mjs --input ./mcu-input/case-input.json --report ./mcu-baselines.json`。两次运行均另建 PCB 副本。原布局直接交给原生引擎，16 网连通、零 DRC、目标线长 6789.24 mil，8 个串阻仍在原位。另一对照按固定目标列移动 8 个串阻，出现 1 项焊盘与保护铜间距违规，遂停在布局副本。上面的有界搜索经过两个失败位置后，找到符合约束的第三个位置。这三种运行给出这一个自制设计上的结果；候选决策由本地代码完成。[原生与固定列对照](baselines.json)

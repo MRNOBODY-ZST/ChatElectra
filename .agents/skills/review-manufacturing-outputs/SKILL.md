@@ -30,3 +30,5 @@ python knowledge/kb.py show holdout.esp32-poe-drills
 ```
 
 第一条示例的 0.00127 mm 对应英寸四位小数的半末位。LCEDA 的过孔专用清单可能与主 PTH 重叠，要逐孔证明相同位置与刀径，再汇报物理孔数。遇到 SDK 与钻带不一致时，沿同一图元 ID 核对原生 VIA 记录与制造刀号；同时保留 SDK 回读和实际 DRL 的结论。[ESP32-PoE Rev D 固定实测与重复钻孔复算](../../../evaluation/esp32-poe-drills/README.md)
+
+工程师要复核样板 A 的整板制造图连通时，在冻结运行目录上执行 `python evaluation/mcu_plot_connectivity.py <运行目录>`。查看 `actualGroups`、`orphanCopperComponents` 和 `probeAliases`，逐组区分已归网端子、未用单脚与飞针表自动网名。该入口需要随档的 A 板引脚规格、源板焊盘快照、移动回执和终板贴装位姿。[两份终板复算与故障注入](../../../tests/cases/mcu-2l/README.md#从终板制造图复算全部网络)

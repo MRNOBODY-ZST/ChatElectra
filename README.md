@@ -21,7 +21,7 @@ Claude Code 也在开发修订 `540eb29` 和同一款 0.6.0 安装包上完成�
 
 ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运行中的官方 stdio 进程退出后，第二个进程用相同请求标识继续同一原生作业，保存重开后 16 条目标网全通、全板 DRC 为零，编辑器与扩展实例没有重启。该证据不涵盖编辑器或插件重载恢复。详见[断线接管](docs/evidence/native-route-reconnect.md)。
 
-开源四层键盘 Key-Gle 的首次正式规划在圆角板框处停止。两次独立研究从遮盖板的实际飞线和两侧锚线生成 73.9815 mil 长、5 mil 宽的一段底层 KEY1 铜，分别用时 35.792、37.037 秒。两个副本重开均保留 659 项原有设计记录，飞线 1 → 0。第二个副本实测这条线到 GND 与 VUSB 铺铜并集的光绘净距为 **7.97319–7.97398 mil**，该板的线到铺铜标称间距约 7.874 mil。DRC 14 → 11 中可归因于补线的是两项断连。第二个 PCB 副本已脱离原理图，另一项网表提示的消失另列。正常自动规划入口在该板仍报告铺铜几何未建模。[公开板及原始试次](evaluation/native-holdout/masked-r1.md) · [两次研究与制造图复算](evaluation/native-holdout/direct-gap.md)
+开源四层键盘 Key-Gle 的标准工作台能从当前 KEY1 飞线生成一段 73.9815 mil 长、5 mil 宽的底层铜，并在带独立原理图的副本上补线。固定开发修订实测，预览用时 4.727 秒，写前重测、复制和保存用时 9.594 秒。源板 659 项设计记录完整保留，副本零飞线。保存后全板 DRC 14 → 12，重铺底层、保存并冷重开后为 11 项，与做了相同重铺的完整原板逐项相同。制造图上 KEY1 至 GND/VUSB 铺铜并集的净距为 **202519–202539 nm**，本板门限约 **199999.6 nm**。首次正式留出试次为 0/1，早期研究的 PCB 副本另有原理图归属差异。[正式试次](evaluation/native-holdout/masked-r1.md) · [常规入口的 17 项冷重开核验](evaluation/native-holdout/paired-workbench-refill-3/README.md)
 
 开发主线可搭配 0.6.0 安装包使用。TinyFPGA-BX 在读取 70 个网的规则后，已在 28.786 秒内保存一条顶层 LED 补线。重开后 LED 飞线 1 → 0，原有记录保留，新增 DRC 为零。另用带模板原理图的 Board 副本，通过标准工作台补回同一段铜。全板 3 → 2 条飞线，21 → 19 项 DRC，与未遮盖对照逐项一致。KiCad 导入仍有网名大小写差异，严格保真验收仍未通过。Key-Gle 新增写入前的只读检查，可从尚有飞线的源板测出 KEY1 候选到 GND/VUSB 现状铺铜的保守间距 202,518–202,540 nm，并用同一工程的六组标称规则复核。[TinyFPGA 现场回放](evaluation/rule-regression/tinyfpga-net-rule-scan.md) · [配对副本](evaluation/rule-regression/tinyfpga-paired-workbench/README.md) · [Key-Gle 现场及离线证据](evaluation/native-holdout/gap-pour-2/README.md)
 
