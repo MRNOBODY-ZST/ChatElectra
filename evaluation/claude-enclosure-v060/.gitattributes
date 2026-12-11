@@ -1,0 +1,2 @@
+# Companion hashes its original submitted bytes, including the manifest line endings.
+*.json -text whitespace=cr-at-eol
