@@ -179,6 +179,28 @@ function fourLayerGap() {
 }
 
 describe('one observed gap between existing traces', () => {
+  it('checks regional evidence before projecting the calibrated two-layer default bounds',async()=>{
+    const f=fourLayerGap();
+    f.board.copperLayers=f.board.copperLayers.slice(0,2);
+    f.board.projectId='project';
+    f.state.regionRulesAbsent=true;
+    f.rules.track.source.ruleKey='Default';
+    const region={id:'pour-keepout',layer:2,types:[7],gapLowerBoundMil:0};
+    const receipt={boardId:f.input.boardId,projectId:'project',checkedRegionSummaries:1,regions:[region]};
+    f.items.push({id:region.id,type:'Region',layer:2,bbox:{left:250,right:260,bottom:197,top:205},
+      detail:{kind:'region',ruleTypes:[7]}});
+    f.regions.mockReturnValue(receipt);
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'planned',ruleSources:{widthRegionCheck:receipt},
+      nonTrackRegions:[{id:region.id,layer:2,types:[7]}]});
+    f.items.at(-1).detail.ruleTypes=[5,7];
+    expect(await planSelectedNet(f.input)).toMatchObject({reason:'unmodeled-region-geometry',objectIds:[region.id]});
+    f.regions.mockReturnValue(null);
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'unsupported',ruleIssue:{field:'track.rows'}});
+    f.regions.mockClear();
+    f.state.regionRulesAbsent=false;
+    expect(await planSelectedNet(f.input)).toMatchObject({status:'unsupported',ruleIssue:{field:'track.rows'}});
+    expect(f.regions).not.toHaveBeenCalled();
+  });
   it('uses the measured anchors and the calibrated bounds of one native all-layer row', async()=>{
     const f=fourLayerGap();
     const plan=await planSelectedNet(f.input);

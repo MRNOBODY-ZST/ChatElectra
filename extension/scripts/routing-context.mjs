@@ -3,10 +3,11 @@
 export async function readRoutingRevision(boardId, net, sha256) {
   const doc = await eda.dmt_SelectControl.getCurrentDocumentInfo();
   if (!doc?.tabId || doc.documentType !== 3 || doc.uuid !== boardId) throw Error('[BOARD_CHANGED] 请激活指定的源 PCB。');
-  const [text, pairRules, config, netRules, equalLengthGroups, padPairGroups, differentialPairs] = await Promise.all([
+  const [text, pairRules, config, netRules, equalLengthGroups, padPairGroups, differentialPairs, regionRules] = await Promise.all([
     eda.sys_FileManager.getDocumentSource(), eda.pcb_Drc.getNetByNetRules(),
     eda.pcb_Drc.getCurrentRuleConfiguration(), eda.pcb_Drc.getNetRules(),
     eda.pcb_Drc.getAllEqualLengthNetGroups(), eda.pcb_Drc.getAllPadPairGroups(), eda.pcb_Drc.getAllDifferentialPairs(),
+    Promise.resolve().then(() => eda.pcb_Drc.getRegionRules()).catch(() => null),
   ]);
   if (!text || !config || !Array.isArray(netRules)) throw Error('[INCOMPLETE_SOURCE] 无法读取工程快照或规则。');
   const canonical = value => JSON.stringify(value, (_key, v) => {
@@ -29,7 +30,11 @@ export async function readRoutingRevision(boardId, net, sha256) {
     }
   }
   if (!pcbHeader || !records.length) throw Error('[INCOMPLETE_SOURCE] PCB 快照不完整。');
-  const normalized = canonical([doc.uuid, doc.parentProjectUuid, records.sort(), config, netRules, pairRules, equalLengthGroups, padPairGroups, differentialPairs]);
+  const regionRulesAbsent = Array.isArray(regionRules) && regionRules.length === 0;
+  // Preserve previous digests for boards with a confirmed empty region table.
+  // A populated or unreadable table must invalidate a preview relying on it.
+  const normalized = canonical([doc.uuid, doc.parentProjectUuid, records.sort(), config, netRules, pairRules, equalLengthGroups,
+    padPairGroups, differentialPairs, ...(regionRulesAbsent ? [] : [{regionRules}])]);
   const digest = sha256(normalized);
   const focused = await eda.dmt_SelectControl.getCurrentDocumentInfo();
   if (focused?.uuid !== doc.uuid || focused.tabId !== doc.tabId || focused.parentProjectUuid !== doc.parentProjectUuid) {
@@ -39,5 +44,5 @@ export async function readRoutingRevision(boardId, net, sha256) {
     Object.values(pairRules).some(list => !Array.isArray(list) || list.length > 0);
   const lengthControlled = !Array.isArray(equalLengthGroups) || equalLengthGroups.some(g => !Array.isArray(g.nets) || g.nets.includes(net)) ||
     !Array.isArray(padPairGroups) || padPairGroups.length > 0;
-  return { revision: digest, outlines, hasPairOverrides, lengthControlled };
+  return { revision: digest, outlines, hasPairOverrides, lengthControlled, regionRulesAbsent };
 }

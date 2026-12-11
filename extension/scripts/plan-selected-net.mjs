@@ -9,6 +9,7 @@ import { reviewBottomGap, guardBottomGap, projectedCopperBaseline } from './bott
 import { scanBoardNetRules } from './foreign-rule-scan.mjs';
 import { readCourtyardGraphics } from './footprint-courtyard.mjs';
 import { readRoutingRevision } from './routing-context.mjs';
+import { checkTwoLayerGapRegions } from './two-layer-gap-regions.mjs';
 import { boardOutline, insideOutline, edgeObstacles } from './board-outline.mjs';
 
 // Official MCP invoke exposes a restricted editor sandbox. Use the pinned
@@ -36,16 +37,24 @@ const unsupported = (reason, detail = {}) => ({ status: 'unsupported', reason, .
 const validBox = b => b && [b.left,b.right,b.bottom,b.top].every(Number.isFinite) && b.left < b.right && b.bottom < b.top;
 const overlaps = (a,b) => a.left <= b.right && a.right >= b.left && a.bottom <= b.top && a.top >= b.bottom;
 const eps = 0.0001;
-async function sharedGapLimits(invoke, board, bridge, rules, layer, anchorWidth) {
+async function sharedGapLimits(invoke, board, bridge, rules, layer, anchorWidth, state, outline, rat) {
   const track=rules.track, row=track?.rows?.[0], assignment=rules.assignments?.[0];
-  // Four active signal layers, a direct default assignment and only the all-layer
-  // row. The calibration covers existing trace limits, not new-track nominal widths.
+  // Native DRC calibrations cover width bounds at existing trace ends for two
+  // supported stack shapes. New routes still require their explicit layer row.
   if (!Number.isFinite(anchorWidth) || ![2,15,16].includes(layer) || bridge.hostVersion!=='4.1.128' ||
       track?.nativeStatus!==1 || track.state!=='resolved' || track.rows?.length!==1 ||
       row?.key!=='1' || row.layerId!==1 || track.source?.sourceUnit!=='mm' || track.source.reference!=='default' ||
       ![row.minMil,row.defaultMil,row.maxMil].every(Number.isFinite) || !(0<row.minMil && row.minMil<=row.defaultMil && row.defaultMil<=row.maxMil) ||
-      rules.assignments?.length!==1 || assignment?.scope!=='net' || assignment.name!==rules.net || assignment.references?.Track!=='default' ||
-      board.copperLayers.length!==4 || ![1,2,15,16].every(id=>board.copperLayers.some(l=>l.id===id && l.type==='SIGNAL'))) return;
+      rules.assignments?.length!==1 || assignment?.scope!=='net' || assignment.name!==rules.net || assignment.references?.Track!=='default') return;
+  if (board.copperLayers.length===2 && layer===2 && track.source.ruleKey==='Default' && state.regionRulesAbsent===true &&
+      board.projectId && [1,2].every(id=>board.copperLayers.some(l=>l.id===id && l.type==='SIGNAL'))) {
+    const checked = await invoke('return await (' + checkTwoLayerGapRegions.toString() + ')(__CLI__.args);',
+      {boardId:rules.boardId,projectId:board.projectId,outlineIds:[...outline.ids],rat,anchorWidth});
+    if (checked?.boardId===rules.boardId && checked.projectId===board.projectId)
+      return {...row,widthRegionCheck:checked};
+    return;
+  }
+  if (board.copperLayers.length!==4 || ![1,2,15,16].every(id=>board.copperLayers.some(l=>l.id===id && l.type==='SIGNAL'))) return;
   const clear=await invoke(`const id=__CLI__.args.boardId;
     const focused=async()=>{if((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==id)throw Error('[BOARD_CHANGED] wrong active board');};
     await focused();let regions;
@@ -99,6 +108,7 @@ function rulesForLayer(rules, layer, anchorWidth, sharedLimits) {
   return { widthMil, clearanceMil: Math.max(...spacings), edgeMil: edge,
     sources: { width: rules.track.source, ...(anchorWidth === undefined ? {} : { widthRangeMil:[width.minMil,width.maxMil] }),
       ...(sharedLimits ? {widthBoundsScope:'single-all-layer-row-for-existing-traces',widthBoundsRow:width.key} : {}),
+      ...(sharedLimits?.widthRegionCheck ? {widthRegionCheck:sharedLimits.widthRegionCheck} : {}),
       spacing: rules.spacing.source, table: tables[0].tableKey } };
 }
 
@@ -277,7 +287,7 @@ export async function loadRoutingProblem(options) {
       Object.values(target.traces).some(n => n !== 0))) return unsupported('requires-one-unrouted-two-pad-net');
   const anchorWidth = gap ? await readGapWidth(call, boardId, net, layer, targetRat) : undefined;
   if (gap && anchorWidth === undefined) return unsupported('unsupported-trace-gap-anchors');
-  const sharedLimits=await sharedGapLimits(invoke,board,bridge,rules,layer,anchorWidth);
+  const sharedLimits=await sharedGapLimits(invoke,board,bridge,rules,layer,anchorWidth,state,outline,targetRat);
   const settings = rulesForLayer(rules, layer, anchorWidth, sharedLimits);
   if (settings.status) return settings;
   const { widthMil, edgeMil } = settings;
@@ -317,11 +327,24 @@ export async function loadRoutingProblem(options) {
   if (!items) return { status: 'budget-exhausted', reason: 'region-page-budget' };
   const courtyardGraphics = await readCourtyardGraphics(invoke,board,items);
   const courtyardIds = new Set(courtyardGraphics.map(graphic=>graphic.id));
-  const candidates = items.filter(item=>!courtyardIds.has(item.id));
+  const assessedRegions = new Map((sharedLimits?.widthRegionCheck?.regions ?? []).map(r=>[r.id,r]));
+  const nonTrackRegions = [];
+  const candidates = items.filter(item=>{
+    if (courtyardIds.has(item.id)) return false;
+    const region = item.type==='Region' ? assessedRegions.get(item.id) : undefined;
+    if (region && region.layer===item.layer && item.detail?.kind==='region' &&
+        JSON.stringify(item.detail.ruleTypes)===JSON.stringify(region.types) &&
+        (region.layer!==layer || region.types.every(t=>t===7))) {
+      nonTrackRegions.push({id:item.id,layer:region.layer,types:region.types});
+      return false;
+    }
+    return true;
+  });
   const compile = (rows, limit) => compileGeometry(rows, rat, outline, layer, roi, net, board,gap,widthMil,clearanceMil,limit);
   const canReviewPour = options.reviewSingleGap === true && gap && layer===2 && bridge.hostVersion==='4.1.128';
   let geometry = compile(candidates, canReviewPour ? candidates.length : 12);
   const geometrySources = courtyardGraphics.length ? {courtyardGraphics} : {};
+  if (nonTrackRegions.length) geometrySources.nonTrackRegions=nonTrackRegions;
   if (canReviewPour && geometry.reason==='unmodeled-region-geometry') {
     try {
       const proof=await reviewBottomGap(invoke, input, board, rat, widthMil, clearanceMil, candidates, geometry);
