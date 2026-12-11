@@ -423,5 +423,30 @@
     "scope": "holdout-v2",
     "query": "Rev D 的 ie3779、ie3780 在哪些层禁布线，目标线宽和五种间距是多少？",
     "expected": "holdout.esp32-poe-bottom-row"
+  },
+  {
+    "scope": "mcu-2l",
+    "query": "两次 MCU A 板实际终板光绘复算时，23 网和 13 个未接脚分别形成多少导体分量？",
+    "expected": "mcu.fabrication-connectivity"
+  },
+  {
+    "scope": "mcu-2l",
+    "query": "A2 飞针表 NET_2 对应哪个 MCU 网及哪两个物理脚？",
+    "expected": "mcu.fabrication-connectivity"
+  },
+  {
+    "scope": "mcu-2l",
+    "query": "A 板光绘短接 J1.1 和 J1.2、飞针表不变，复算还能看到哪两个网误连？",
+    "expected": "mcu.fabrication-connectivity"
+  },
+  {
+    "scope": "key-gle",
+    "query": "Key-Gle 正式工作台给 KEY1 整板复制补线后，冷重填的 DRC 和成铜净距是多少？",
+    "expected": "keygle.paired-workbench-refill"
+  },
+  {
+    "scope": "key-gle",
+    "query": "KEY1 重填后 e1167 对 e37e7 的间距项消失，完整原版做相同重填是否也消失？",
+    "expected": "keygle.paired-workbench-refill"
   }
 ]

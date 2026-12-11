@@ -418,6 +418,24 @@
       "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/4d682518225230e20baf82957a3a5e0e6d7b9be4/evaluation/rule-regression/esp32-poe-r1-target/README.md",
       "retrieved": "2026-12-10",
       "sha256": "291a52e4fdb54a333bd877d3541b2684c3410eec78bbe9fee2b9659870db6af3"
+    },
+    "mcu-plot-allnets": {
+      "title": "从两份 MCU 终板制造图独立复算全部网络",
+      "publisher": "ChatElectra",
+      "revision": "d485cf7381de66097b080531dc58f01cf600e6ff",
+      "path": "tests/cases/mcu-2l/README.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/d485cf7381de66097b080531dc58f01cf600e6ff/tests/cases/mcu-2l/README.md",
+      "retrieved": "2026-12-10",
+      "sha256": "4f67ccc07f00c8f5ffaff0530278317a18f1013f0895dec06f12808100a1eafa"
+    },
+    "keygle-workbench-refill": {
+      "title": "Key-Gle 正式工作台配对补线与冷重填对照",
+      "publisher": "ChatElectra",
+      "revision": "4bf26f5fa2cb24266d8b240b8462f4432172751e",
+      "path": "evaluation/native-holdout/paired-workbench-refill-3/README.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/4bf26f5fa2cb24266d8b240b8462f4432172751e/evaluation/native-holdout/paired-workbench-refill-3/README.md",
+      "retrieved": "2026-12-10",
+      "sha256": "82aa9c4a495b23cac34a639b2f8b9ddd771f6ac09246a0a5e01cf95a287fa06d"
     }
   },
   "passages": {
@@ -1458,6 +1476,86 @@
         9
       ],
       "excerpt": "全板有 128 个器件、127 网、458 个已命名焊盘、234 个过孔。遮盖前后均能对齐目标焊盘和目标铜记录数，部分网名未能逐项对应。冻结评测的 `nativeFidelity` 为 false。源板来自 OLIMEX，遮盖前 SHA-256 为 `d20560f0fe9dc740e36e2766c746b77a24b763d13da69d43fd8aeac7f7f0bea6`，遮盖后为 `33d8c58022fecca0180ffb551b7f51e9eea32cda7037368cd67d037ee08aef21`。上游设计遵循 Apache-2.0，派生观测使用删去一条底层直线后的 PCB。[工程导入核对](../../holdout-native-import.json) · [上游固定版本](https://github.com/OLIMEX/ESP32-POE/tree/deb38a377d50eadb04ddc7118a17a5ae58b1ee53/HARDWARE/ESP32-PoE-hardware-revision-D) · [上游许可](https://github.com/OLIMEX/ESP32-POE/blob/deb38a377d50eadb04ddc7118a17a5ae58b1ee53/LICENSE)"
+    },
+    "mcu-plot-allnets.nets": {
+      "source": "mcu-plot-allnets",
+      "lines": [
+        35,
+        35
+      ],
+      "excerpt": "运行 `node extension/scripts/mcu-2l-baselines.mjs --input ./mcu-input/case-input.json --report ./mcu-baselines.json`。两次运行均另建 PCB 副本。原布局直接交给原生引擎，16 网连通、零 DRC、目标线长 6789.24 mil，8 个串阻仍在原位。另一对照按固定目标列移动 8 个串阻，出现 1 项焊盘与保护铜间距违规，遂停在布局副本。上面的有界搜索经过两个失败位置后，找到符合约束的第三个位置。这三种运行给出这一个自制设计上的结果；候选决策由本地代码完成。[原生与固定列对照](baselines.json)"
+    },
+    "mcu-plot-allnets.pins": {
+      "source": "mcu-plot-allnets",
+      "lines": [
+        37,
+        37
+      ],
+      "excerpt": "### 实际模型选择布局候选"
+    },
+    "mcu-plot-allnets.limits": {
+      "source": "mcu-plot-allnets",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt": "`mcu-2l-check.mjs` 的 `--model` 选项需要 Python 3.11+、已配置模型的 Codex CLI。助手读取 `place-interface-group` Skill、原始串阻位置、剩余可选偏移及前一次实体副本的 DRC 明细。每次模型输出一个候选偏移。控制器验证动作在许可列表中，然后用官方 MCP 执行位姿预览、副本写入、检查和后续布线。评测使用本项目的自制板，模型调用记录仅留本轮观测、数值动作、模型配置、时间和用量计数。"
+    },
+    "mcu-plot-allnets.faults": {
+      "source": "mcu-plot-allnets",
+      "lines": [
+        48,
+        48
+      ],
+      "excerpt": "node extension/scripts/mcu-2l-pair.mjs --out ./mcu-layout-pair"
+    },
+    "keygle-workbench-refill.entry": {
+      "source": "keygle-workbench-refill",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "在嘉立创 EDA Pro 4.1.128 打开 Key-Gle 的隔离遮盖工程后，工作台 `inspect_active_board` 返回活动板号，`inspect_route_net` 找到 KEY1 的一根待连飞线。操作者以飞线两端向外各 50 mil 选取范围，向 `preview_routes` 提交 session、板号、网名、底层 2、窗口与 `board-with-schematic`。`apply_route_copy` 使用相同参数和预览返回的基线，实际复制 PCB 与原理图并保存。写入进程重新测量源板。相同请求重试与 SQLite 查询均返回了原回执。[原始运行参数、三份写入回执与验收结果](report.json)"
+    },
+    "keygle-workbench-refill.preview": {
+      "source": "keygle-workbench-refill",
+      "lines": [
+        5,
+        5
+      ],
+      "excerpt": "规划器从现场的 `e276`、`e271` 两条等宽锚线得到 5 mil 宽、73.9815 mil 长的单段候选，端点为 (65, 60) 和 (138.9815, 60) mil。标称线宽允许范围为 5–100 mil，扫描覆盖 21 个网。底层铺铜包括 GND 和 VUSB，源板候选至两种铺铜并集的保守铜边距为 **202518–202540 nm**，当前标称矩阵门限约为 **199999.6 nm**。C3.2 是底层 45° 的 3V3 矩形贴片焊盘，制造图配准后的净距下界为 **158202 nm**，高于本次线对焊盘采用的 5.9843 mil。规划器另查了同网相接的既有直线以及封装外形、标识和引脚焊接层。[源板预览原始采集](captures/18792278e0ac49f2bbca5b0954cccec0/native.json) · [写前重测](captures/b23c35ff0f254049ae3924efa176a751/native.json) · [三类封装图形的实机对照](../footprint-roles-control-1/README.md)"
+    },
+    "keygle-workbench-refill.boards": {
+      "source": "keygle-workbench-refill",
+      "lines": [
+        7,
+        12
+      ],
+      "excerpt": "| 实测状态 | PCB UUID | PCB 规范化记录 | 全板飞线 | 全板 DRC |\n|---|---|---:|---:|---:|\n| 遮盖源板，及结束后独立重开源板 | `b1a12ccb16cd4299832d2f7785461795` | 659 | 1 | 14 |\n| 工作台配对副本，保存后重开 | `8dd89fee04088004` | 660 | 0 | 12 |\n| 同一副本底层重填，保存后再次冷重开 | `8dd89fee04088004` | 660 | 0 | 11 |\n| 独立导入的完整原版，执行相同底层重填后重开 | `b1a12ccb16cd4299832d2f7785461795`（另一工程） | 660 | 0 | 11 |"
+    },
+    "keygle-workbench-refill.schematic": {
+      "source": "keygle-workbench-refill",
+      "lines": [
+        14,
+        14
+      ],
+      "excerpt": "源工程的 659 条记录保留，保存的副本只多一条底层 KEY1 直铜 `d0fabc2648793533`。副本的 `Key Gle_1` 同时拥有原理图 `aea07be53d960db0` 和 P1 页 `69aa670485426238`。源图与副本各有 905 条图页绘图记录，包含 25 个器件、97 项引脚条目的规范化网表一致。"
+    },
+    "keygle-workbench-refill.refill": {
+      "source": "keygle-workbench-refill",
+      "lines": [
+        16,
+        16
+      ],
+      "excerpt": "复核程序在独立工程中的结果板上调用宿主 `rebuildCopperRegionsByLayer(2)` 并保存。三个底层母区 `e29`、`e58`、`e814` 均返回实际派生区域，再次重开后仅这三条 `POURED` 记录改变。两项断连随补线消失。完整原版执行相同重填时同样减少一项既有间距提示，位置是 `e1167` 对 `e37e7`。两份重填板的 11 项 DRC 逐项相同，含 10 项既有间距与 1 项原理图导入变更。重开结果板后，工作台用新铜图元 ID 运行 `review_pour_clearance`，两份新制造图测得铜边距 **202519–202539 nm**。重填后的净距和 DRC 均有独立回读。[重开后原生填充与板签名](captures/9c2b2de2209147ef847135294cc3b4d0/native.json) · [实际底层全铜](captures/9c2b2de2209147ef847135294cc3b4d0/bottom-full.gbl) · [仅实际铺铜](captures/9c2b2de2209147ef847135294cc3b4d0/bottom-copperfilled.gbl)"
+    },
+    "keygle-workbench-refill.history": {
+      "source": "keygle-workbench-refill",
+      "lines": [
+        37,
+        37
+      ],
+      "excerpt": "本项记录在原先冻结的 R1 试次之后。早期工作台预览曾通过铺铜测量，随后在同网续段和旋转焊盘处返回 `endpoint-obstructed`。加上实际续段和光绘焊盘判定后，开发中的首次配对写入成功，验收器跨路径重开时发现宿主分配了不同的本地工程 ID，终止于重填前。修正为在原工作路径打开结果板后，下一次运行和本页独立检出的复测均完成了重填与冷重开。原先的研究专用 `routePathCopy`、游离 PCB 和旧 R1 试次均有各自记录。[早期整板复制与研究案例](../whole-board.md)"
     }
   }
 }

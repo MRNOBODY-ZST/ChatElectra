@@ -1456,5 +1456,70 @@
       "esp32-poe-rule-row.regions",
       "esp32-poe-rule-row.import"
     ]
+  },
+  {
+    "id": "mcu.fabrication-connectivity",
+    "scope": "mcu-2l",
+    "title": "两份 MCU 终板光绘、钻带和飞针表如何复算全部 23 网与 13 个空脚",
+    "summary": "两次独立终板各 84 个实体引脚。71 个已归网脚形成预定的 23 网，另 13 个未用 MCU 脚各自独立，共 36 个导体分量；两次数值包络均未见异网合并、缺连和无端子铜岛。108 行飞针记录去重后对应 84 个引脚。第二次运行飞针的 NET_2 对应 UART_RX_MCU 的 R2.1 与 U1.30。保留飞针表并改动真实光绘时，J1.1 与 J1.2 加铜暴露 UART_TX_IO 对地短路，移除首段暴露断路。",
+    "requires": "限两个固定运行的双层无槽矩形 A 板、归档顶底铜 Gerber、钻带和同版位姿。这里的 36 是包含单脚的名义导体分量。实物蚀刻、孔壁镀层和电气性能需要实测。",
+    "keywords": [
+      "A 板",
+      "全板制造图",
+      "飞针表",
+      "终板光绘",
+      "导体分量",
+      "23 网",
+      "13 个未用脚",
+      "71",
+      "84",
+      "108",
+      "J1.1",
+      "J1.2",
+      "NET_2",
+      "UART_RX_MCU",
+      "R2.1",
+      "U1.30",
+      "故障注入"
+    ],
+    "evidence": [
+      "mcu-plot-allnets.nets",
+      "mcu-plot-allnets.pins",
+      "mcu-plot-allnets.limits",
+      "mcu-plot-allnets.faults"
+    ]
+  },
+  {
+    "id": "keygle.paired-workbench-refill",
+    "scope": "key-gle",
+    "title": "Key-Gle 工作台恢复 KEY1 后，冷重填的 DRC 与底层铜边距",
+    "summary": "4.1.128 的正式工作台预览并在配对副本写入一段 5 mil 宽、73.9815 mil 长的底层 KEY1。源板 1 根飞线、14 项 DRC，副本保存后为 0 根、12 项，冷重填重开后为 0 根、11 项。完整原版相同操作也剩同样的 11 项，包括 10 个既有间距项和 1 个原理图导入变更。源板候选至 GND/VUSB 并集为 202518–202540 nm，冷重填结果实铜为 202519–202539 nm。原版重填也消掉 e1167 对 e37e7 的那项间距。",
+    "requires": "限固定版本、KEY1 两个 5 mil 底层锚点和正式配对副本的实际重开。旋转焊盘 C3.2、源板覆盖窗、冷重填后的结果是三类不同测量。六板冻结 R1、早期研究工具和实际样板电测有各自的证据。",
+    "keywords": [
+      "Key-Gle",
+      "工作台",
+      "board-with-schematic",
+      "KEY1",
+      "冷重填",
+      "冷重开",
+      "11 项 DRC",
+      "GND",
+      "VUSB",
+      "e1167",
+      "e37e7",
+      "202519",
+      "202539",
+      "73.9815",
+      "C3.2",
+      "参考原版"
+    ],
+    "evidence": [
+      "keygle-workbench-refill.entry",
+      "keygle-workbench-refill.preview",
+      "keygle-workbench-refill.boards",
+      "keygle-workbench-refill.schematic",
+      "keygle-workbench-refill.refill",
+      "keygle-workbench-refill.history"
+    ]
   }
 ]
