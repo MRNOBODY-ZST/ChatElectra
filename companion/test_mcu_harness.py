@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("chatelectra_controller", ROOT / "companion/chatelectra.py")
 controller = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(controller)
+MODEL_SPEC = importlib.util.spec_from_file_location("mcu_model", ROOT / "extension/scripts/mcu-2l-model.py")
+mcu_model = importlib.util.module_from_spec(MODEL_SPEC)
+MODEL_SPEC.loader.exec_module(mcu_model)
 
 
 class McuHarnessReceiptTests(unittest.TestCase):
@@ -41,6 +44,49 @@ class McuHarnessReceiptTests(unittest.TestCase):
     def test_unrequested_decisions_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "unrequested"):
             controller.verify_mcu_model({"model": False}, self.report)
+
+
+class ClaudeDecisionProtocolTests(unittest.TestCase):
+    OBSERVATION = {"remaining": [0, 45], "sourceBoardId": "source", "tried": []}
+
+    def test_structured_output_is_preferred_and_identity_is_reported(self):
+        events = [{"type": "assistant", "message": {"model": "claude-test", "content": []}},
+                  {"type": "result", "subtype": "success", "is_error": False,
+                   "structured_output": {"offsetMil": 45}, "result": "ignored"}]
+        answer = mcu_model.claude_decision(events, self.OBSERVATION)
+        self.assertEqual(answer["offsetMil"], 45)
+        self.assertEqual(answer["answerSource"], "structured_output")
+        self.assertEqual(answer["reportedModel"], "claude-test")
+
+    def test_result_text_is_supported_as_fallback(self):
+        events = [{"type": "assistant", "message": {"model": "claude-test", "content": []}},
+                  {"type": "result", "subtype": "success", "is_error": False,
+                   "result": "```json\n{\"offsetMil\": 0}\n```"}]
+        self.assertEqual(mcu_model.claude_decision(events, self.OBSERVATION)["answerSource"], "result")
+
+    def test_tool_use_outside_structured_output_is_rejected(self):
+        events = [{"type": "assistant", "message": {"model": "claude-test", "content": [
+            {"type": "tool_use", "name": "Bash"}]}},
+                  {"type": "result", "subtype": "success", "is_error": False,
+                   "structured_output": {"offsetMil": 0}}]
+        with self.assertRaisesRegex(ValueError, "outside"):
+            mcu_model.claude_decision(events, self.OBSERVATION)
+
+    def test_failed_or_duplicate_result_is_rejected(self):
+        events = [{"type": "assistant", "message": {"model": "claude-test", "content": []}},
+                  {"type": "result", "subtype": "success", "is_error": False,
+                   "structured_output": {"offsetMil": 0}},
+                  {"type": "result", "subtype": "success", "is_error": False,
+                   "structured_output": {"offsetMil": 45}}]
+        with self.assertRaisesRegex(ValueError, "complete"):
+            mcu_model.claude_decision(events, self.OBSERVATION)
+
+    def test_boolean_offset_is_not_an_integer_action(self):
+        events = [{"type": "assistant", "message": {"model": "claude-test", "content": []}},
+                  {"type": "result", "subtype": "success", "is_error": False,
+                   "structured_output": {"offsetMil": True}}]
+        with self.assertRaisesRegex(ValueError, "unavailable"):
+            mcu_model.claude_decision(events, self.OBSERVATION)
 
 
 if __name__ == "__main__":
