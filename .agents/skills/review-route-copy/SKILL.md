@@ -5,6 +5,15 @@ description: 验收嘉立创 EDA 布线副本的连通、DRC 增量、原理图�
 
 # 验收布线副本
 
+## 原生求解副本在保存前检查写入范围
+
+1. 明确嘉立创会话、源 PCB、网络、允许的信号层与本次布线 `routeRequestId`。在原板仍活动时调用工作台 `capture_native_route_baseline({session,boardId:源PCB,routeRequestId,nets,layers})`，记录 `baselineId`。基线会绑定源板原生设计摘要、工程、原活动标签和当时工程中的 PCB 清单。
+2. 调用官方桥 `routeCopy({boardId:源PCB,requestId:routeRequestId,nets,layers})`，两步使用相同网和层，需让宿主选层时两步均省略 `layers`。按 `jobId` 查 `routeStatus`，求解中可用 `cancelRoute`。原请求重试复用同一 `requestId`。待作业明确完成且结果副本仍为活动 PCB，调用 `review_native_route_copy({session,boardId:副本PCB,jobId,baselineId})`。工具临时激活已打开的原板标签核对全板，再回到结果标签。用户切换到第三个标签时停止。
+3. 按 `audit.counts`、`audit.groups` 回报新增、修改、删除，及各网和类型的授权情况。图元详情的 `offset` 从 0 开始，`limit` 为 1 到 100，`hasMore` 为真时用同一组输入取下一页。已有原生对象的编辑或删除、异网新增和超出指定层的新增均超出本次 `keep` 求解范围。模型可识别新增的指定网直线、圆弧和普通贯通孔；贯通孔需要整套实际铜层在授权内。缺少完整记录、源板有变化、作业与输入不匹配或旧标签不可读，均按 `unknown` 处理。
+4. 用户要求保留结果，且 `status=in-scope`、`evidenceTiming=before-host-save` 时，使用 `save_reviewed_native_route_copy`，沿用同组 session、副本板号、jobId、baselineId，增加刚读到的 `reviewId` 和此次保存独立的 `requestId`。它在同一次宿主调用内重新比较两个 PCB 的完整记录，核验通过才调用保存并回读。写回执在原源板 UUID 下查询。遇到 `out-of-scope`、`unknown` 或 `outcome-unknown` 时，报告具体证据和宿主保存状态。重试复用本次保存请求 ID。
+
+通过写集检查后，继续按下面的方法验证飞线、DRC、规则和制造输出。直接调用低层 `saveRouteCopy` 只有作业和焦点检查。对已由旧入口保存的作业，工作台会报告 `after-host-save`。[三个工程工具及适用范围](../../../companion/README.md#原生路由保存前的写集检查)
+
 从用户任务和该次回执取得源板与副本 UUID、目标网与端子、允许修改的层和区域。读原板前取 `bridgeInfo`、`inspectBoard`，绑定 session 和板身份。核对授权写集、基线和当前版本；源板在改线后又被编辑过时，应使用当时留存的原板证据，并说明差异。
 
 ## 对同一次检查取全量明细

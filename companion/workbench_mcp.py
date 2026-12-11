@@ -9,6 +9,7 @@ import subprocess
 import sys
 import workbench_pour
 import workbench_refill
+import workbench_native_scope
 import write_receipts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +25,7 @@ PLAN = {"session":TEXT,"boardId":TEXT,"layer":{"type":"integer","minimum":1},"bo
         "gridMil":{"type":"number","exclusiveMinimum":0},"maxStates":{"type":"integer","minimum":1,"maximum":100000}}
 BINDING = None
 REFILL = {"session":TEXT,"boardId":TEXT,"sourceBoardId":TEXT,"routeRequestId":TEXT}
+NATIVE_REVIEW = {"session":TEXT,"boardId":TEXT,"jobId":TEXT,"baselineId":TEXT}
 
 
 def descriptor(name, description, properties, optional=(), read_only=True, destructive=False):
@@ -61,6 +63,13 @@ TOOLS = [
                {"session":TEXT,"boardId":TEXT,"refs":{"type":"array","items":TEXT,"uniqueItems":True,"minItems":1,"maxItems":32}}),
     descriptor("route_copy_receipt","按源板 ID 和 requestId 查询本机已持久化的写入回执，编辑器关闭时也能查看。",
                {"boardId":TEXT,"requestId":TEXT}),
+    descriptor("capture_native_route_baseline","原生 routeCopy 前，绑定活动源板的完整设计摘要、工程、打算提交的 requestId、网与层。本机保存只读基线。",{
+        "session":TEXT,"boardId":TEXT,"routeRequestId":TEXT,"nets":{"type":"array","items":TEXT,"minItems":1,"uniqueItems":True},
+        "layers":{"type":"array","items":{"type":"integer","minimum":1},"minItems":1,"uniqueItems":True}},("layers",)),
+    descriptor("review_native_route_copy","保存前核对已完成 routeCopy 作业。boardId 填活动副本 UUID，临时切换到原源板标签读取并恢复副本。返回整板写集判定、全部计数与分页明细。",{
+        **NATIVE_REVIEW,"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":100}},("offset","limit")),
+    descriptor("save_reviewed_native_route_copy","按指定 reviewId 重新核对真实作业、源板和副本的完整写集；核验通过才调用原生保存并回读，用本次独立 requestId 重试。",
+               {**NATIVE_REVIEW,"reviewId":TEXT,"requestId":TEXT},read_only=False,destructive=True),
 ]
 
 
@@ -73,7 +82,7 @@ def call_action(name, args):
     schema=tool["inputSchema"]
     if set(args)-set(schema["properties"]) or set(schema["required"])-set(args):
         raise ValueError("missing or unexpected arguments")
-    for field in ("session","boardId","sourceBoardId","routeRequestId","baselineId","requestId","net","cursor","ratlineCursor"):
+    for field in ("session","boardId","sourceBoardId","routeRequestId","baselineId","requestId","jobId","reviewId","net","cursor","ratlineCursor"):
         if field in args and not (isinstance(args[field],str) and args[field].strip()):
             raise ValueError("expected nonempty text for "+field)
     if BINDING and name=="inspect_active_board" and "boardId" not in args:
@@ -82,6 +91,11 @@ def call_action(name, args):
         raise ValueError("outside the test session")
     if name=="route_copy_receipt":
         return write_receipts.status(args["boardId"],args["requestId"])
+    native_actions={"capture_native_route_baseline":"capture","review_native_route_copy":"review","save_reviewed_native_route_copy":"save"}
+    if name in native_actions:
+        if BINDING:
+            raise ValueError("native routing is outside the bound deterministic fixture")
+        return workbench_native_scope.run(native_actions[name],args)
     if name in ("preview_route_copy_refill","apply_route_copy_refill"):
         if BINDING and (args["sourceBoardId"]!=BINDING["boardId"] or BINDING.get("copyScope")!="board-with-schematic"):
             raise ValueError("outside the test copy scope")
@@ -175,7 +189,7 @@ def serve():
         if method=="initialize":
             proposed=request.get("params",{}).get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.5.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.6.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

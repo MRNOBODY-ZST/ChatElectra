@@ -121,6 +121,20 @@ python companion/eir.py --db ./board.sqlite3 diff $before.snapshot $after.snapsh
 
 ## 从 Harness 直接调用工程工具
 
+### 原生路由保存前的写集检查
+
+对于宿主常规布线引擎，在源板调用 `capture_native_route_baseline`，再用同样的网与层执行官方 `routeCopy`。工作台 `review_native_route_copy` 检查求解作业和活动副本，短暂激活已打开的源板标签复核基线，再回到副本，逐个比较原生设计记录。基线内的 PCB 清单须显示该副本当时尚未存在。每次主动作业只需要一个基线，原始设计保存在 EDA 工程内。工作台仅在本机保存基线身份和摘要。
+
+| 工作台调用 | 输入与结果 |
+| --- | --- |
+| `capture_native_route_baseline` | `session, boardId:源板, routeRequestId, nets, layers?`。返回 `baselineId` 和源板完整设计摘要。 |
+| `review_native_route_copy` | `session, boardId:活动副本, jobId, baselineId, offset?, limit?`。返回 `in-scope`、`out-of-scope` 或 `unknown`，以及按网分组的完整计数、当前明细页和 `reviewId`。 |
+| `save_reviewed_native_route_copy` | `session, boardId:活动副本, jobId, baselineId, reviewId, requestId`。在官方 MCP 的同一次编辑器调用中重读原板和副本，新鲜且在授权范围内才调用原生保存并再次比对设计摘要。用源板 UUID 和本次保存 requestId 调用 `route_copy_receipt` 可离线查看回执。 |
+
+插件沿用已发布的 0.6.1。作业状态与取消继续使用原生桥的 `routeStatus`、`cancelRoute`。正常保存请用上表的工作台命令；低层 `saveRouteCopy` 仍执行旧的作业与焦点检查。图层未授权、既有记录变动或新增异网铜均会阻止工作台保存。贯通孔跨越的物理层要包含在本次授权内。单独的飞线、DRC、阻抗、与原理图的一致性及光绘各有独立验收。宿主没有原子的“比较摘要后保存”API；若保存期间出现编辑或焦点变化，回执会报告保存结果待核实。[分步操作与分页检查](../.agents/skills/review-route-copy/SKILL.md)
+
+### 工程观察与定向布线
+
 项目级 `chatelectra_workbench` 使用 stdio，板操作经本地规划器和嘉立创官方 MCP。需要跟踪网络结构时，`inspect_route_net` 支持独立的几何和飞线游标。
 
 | 工具 | 输入与返回 |
