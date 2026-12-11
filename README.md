@@ -19,7 +19,7 @@ ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 
 
 Claude Code 也在开发修订 `540eb29` 和同一款 0.6.0 安装包上完成了三个案例。A 依据两次真实冲突选择第三个串阻位置；B 查询四个位号，分别给出东北、东南两种改位；C 读取两层锁铜后停止。A、C 来自干净检出，B 在主工作树执行，运行时有并行的文档编辑。案例目录保留模型决策、宿主回执、B 的早期失败和离线重放命令。[Claude A 的布局与制造回执](evaluation/claude-mcu/540eb29-1e8057ab/README.md) · [Claude B 的改位与换线](tests/cases/eco-4l/bank/claude/README.md) · [Claude C 的工具观测与恢复](evaluation/claude-enclosure-v060/README.md)
 
-六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。例如 Qwiic 原生副本有一次把目标飞线从 1 降至 0，同时改变了保护范围内的旧铜。BMP280 的独立复验已修复底层线宽缺行，随后停在未建模区域。[底层规则实测](evaluation/rule-regression/README.md) · [首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
+六个公开板族另做了既有铜段修复。首次留出评测为 **0/54** 完整通过。看过失败后修正板框解析、线宽和孔径导入，第二轮同板工程回归仍为 **0/54**。第二轮有 26 项输入不支持、24 项超时和 4 项其他失败。冻结运行器把尚缺完整源板对照的 `nativeFidelity` 固定为 false；这个总分无法单独衡量能否补铜，需结合每板的连接、DRC、保护对象和恢复几何审阅。Qwiic 有两次把目标飞线从 1 降至 0。每次另报 84 项 LINE 差异，归档把原有记录变化和非目标 LINE 新增合并计数。单独提取的目标线宽 5.98 mil，也超出 6 mil 参考线的冻结容差。另一份 0.6.1 开发回执实际定位到 84 段额外新增的顶层 GND，修改和删除原记录均为 0，且一处新增断连位于其中一段铜。[历史差异复算](evaluation/holdout-v2/qwiic-twist-r0/protection.md) · [有逐项图元身份的新试次](evaluation/rule-regression/qwiic-native-scope/README.md)BMP280 的独立复验已修复底层线宽缺行，随后停在未建模区域。[底层规则实测](evaluation/rule-regression/README.md) · [首次评测](evaluation/README.md) · [第二轮逐槽记录](evaluation/holdout-v2/README.md) · [导入保真的判据和局限](evaluation/FIDELITY.md)
 
 ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运行中的官方 stdio 进程退出后，第二个进程用相同请求标识继续同一原生作业，保存重开后 16 条目标网全通、全板 DRC 为零，编辑器与扩展实例没有重启。该证据不涵盖编辑器或插件重载恢复。详见[断线接管](docs/evidence/native-route-reconnect.md)。
 
@@ -38,6 +38,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 | 改位后替换指定旧线，核对新增铜与受保护对象 | [ECO 支线替换](.agents/skills/replace-eco-traces/SKILL.md) |
 | 核对一个已保存的布线副本，逐项比较完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
 | 落铜前检查底层直线断口到异网铺铜的净距，或复核已保存直线的制造图间距 | [复核铺铜间距](.agents/skills/review-pour-clearance/SKILL.md) · [源板候选实测](evaluation/native-holdout/gap-pour-2/README.md) |
+| 核查导入原理图后的实际电气网表，定位缺脚、网名变化、拆网或空模板 | [逐脚比较导入前后网表](.agents/skills/review-imported-netlist/SKILL.md) |
 | 拿到 BOM、贴片表和钻孔文件后，核对实板位号、装配面、旋转与孔位 | [制造输出核查](.agents/skills/review-manufacturing-outputs/SKILL.md) |
 | 审查 ESP32-S3 原生 USB、外置晶振和支持电路的布局条件 | [ESP32-S3 布局审查](.agents/skills/review-esp32s3-layout/SKILL.md) |
 | 沿实际铜段查 AVR 去耦电容到供电引脚及地返回引脚的路径 | [AVR 去耦支路](.agents/skills/review-avr-decoupling/SKILL.md) · [案例 A 实测](tests/cases/mcu-2l/decoupling/README.md) |
@@ -46,7 +47,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
 
-知识库含 64 张卡、51 份有版本的来源和 152 处引文。BM25 与稀疏向量融合检索在 84 道开发题中首位命中 78 道、前五命中 84 道，另有 10 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
+开发主线提供 12 个任务 Skill。知识库含 65 张卡、53 份有版本的来源和 157 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 86 道开发题中首位命中 80 道、前五命中 86 道，另有 10 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
 工程配置提供三个 MCP 服务。
 
@@ -57,6 +58,8 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 | `chatelectra_knowledge` | 离线检索厂商原文、工程案例、Markdown 笔记及带文本层的 PDF。按文档 ID 与哈希可回读原始行或 PDF 物理页。在 EDA 关闭时也可查询。需要 Python 3.11+ 和 SQLite FTS5。[范围、导入与查询示例](knowledge/README.md) |
 
 用 `claude mcp get chatelectra_knowledge` 或 `codex mcp get chatelectra_knowledge --json` 核对知识服务。需要单次显式加载时，可在仓库根目录运行 `codex -c 'mcp_servers.chatelectra_knowledge.command="python"' -c 'mcp_servers.chatelectra_knowledge.args=["knowledge/mcp_server.py"]'`。
+
+开发主线的辅助程序也能核对指定窗口。用 `lceda-pro session list` 取得自己的会话，再运行 `python companion/chatelectra.py doctor --session <sessionId>`。输出分别列出官方传输、已启用插件版本、源码期望版本和当前 PCB 状态。[会话诊断](companion/README.md)
 
 ## 从安装到第一次调用
 
