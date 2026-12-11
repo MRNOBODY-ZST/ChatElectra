@@ -102,6 +102,8 @@ def verify(r):
     a,q=r["multi"],r["qwiic"]
     def require(condition,reason):
         if not condition: raise ValueError(reason)
+    frozen=next(b for b in json.loads((ROOT/"holdout-native-import.json").read_bytes())["boards"] if b["id"]=="qwiic-twist")
+    require(r["maskedSha256"]==frozen["maskedSha256"],"Qwiic mask differs from frozen input")
     for row in (a,q):
         job,review,save=row["job"],row["review"],row["save"]
         require(review["sourceUnchanged"] and row["sourceUnchanged"] and row["sourceDigestBefore"]==row["sourceDigestAfter"]
@@ -114,7 +116,8 @@ def verify(r):
         require(not delta["modified"] and not delta["removed"],"existing native record changed")
         actual={n["id"]:(n["net"],n["layer"]) for n in delta["sdkAddedLines"]}
         reported={i["id"]:(i["newNet"],i["newLayer"]) for i in row["reviewItems"] if i["type"]=="LINE" and i["change"]=="added"}
-        require(len(actual)==len(delta["added"])==len(row["reviewItems"])==len(reported)==review["audit"]["counts"]["added"] and actual==reported,
+        require(len(actual)==len(delta["sdkAddedLines"])==len(delta["added"])==len(row["reviewItems"])==len(reported)==review["audit"]["counts"]["added"]
+                and actual==reported and {(h["type"],h["id"]) for h in delta["added"]}=={("LINE",i) for i in reported},
                 "native record and independent SDK copper inventories differ")
         expected=Counter(("allowed" if net in row["expectedNets"] and layer==1 else "outside",net) for net,layer in actual.values())
         groups=Counter()
@@ -133,7 +136,9 @@ def verify(r):
             and q["save"]["state"]=="failed" and q["hostAfter"]["saved"] is False,"Qwiic result was not blocked")
     require(any(g["newNet"]=="GND" and g["type"]=="LINE" and g["scope"]=="outside" and g["count"]>0
                 for g in q["review"]["audit"]["groups"]),"missing identified GND additions")
-    if r.get("inspectTargetLine") is True:
+    if any(("inspectTargetLine" in r,"targetLine" in q["review"],"sourceGapObservations" in q)):
+        require(r.get("inspectTargetLine") is True and "targetLine" in q["review"] and "sourceGapObservations" in q,
+                "target-line evidence is incomplete")
         verify_target_line(q)
 
 
