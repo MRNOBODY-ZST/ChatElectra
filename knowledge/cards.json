@@ -1335,5 +1335,63 @@
       "mcu-a2-c2-top-copper.contact",
       "mcu-a2-c2-top-copper.plot"
     ]
+  },
+  {
+    "id": "holdout.tinyfpga-pin-identity",
+    "scope": "holdout-v2",
+    "title": "TinyFPGA-BX 两列 14 脚排针如何按 DRC 标记区分 J1 与 J2",
+    "summary": "四份快照共有同一组 14 个带物理脚 ID 的零距离 DRC 标记。ie5 的 5 个标记在 J1 对应脚的外边界上，ie105 的 9 个标记在 J2 对应脚的包络内，第 6 脚触及圆周，边界容差 0.0001 mil。先以位置排除另一候选，之后 28 个排针焊盘的网名与源 PCB 全部相符。231 个物理焊盘中，130 个凭唯一编号组合绑定，28 个由位置补充，73 个的位号仍不确定。",
+    "requires": "用于固定 TinyFPGA-BX 导入试次及原生 Other Spacing / otherClearance 的底层零距离违规。位置表示违规标记，可能落在孔中。焊盘外包络见证支持排针身份；原生 Designator 明文、实际铜导通和宿主原理图导入另需核对。",
+    "keywords": [
+      "TinyFPGA-BX",
+      "J1",
+      "J2",
+      "ie5",
+      "ie105",
+      "排针",
+      "位号还原",
+      "物理焊盘",
+      "DRC 标记",
+      "违规位置",
+      "焊盘外包络",
+      "PAD_NET",
+      "14 个标记",
+      "28 个焊盘",
+      "73 个未定位"
+    ],
+    "evidence": [
+      "tinyfpga-header-markers.method",
+      "tinyfpga-header-markers.candidates",
+      "tinyfpga-header-markers.coverage"
+    ]
+  },
+  {
+    "id": "mcu.host-locate-latency",
+    "scope": "mcu-2l",
+    "title": "已打开的 MCU A 板上，官方 stdio 定位图元的耗时与画布证据",
+    "summary": "从 685 个原生图元中固定种子无放回抽取 120 个不同 ID。同一已握手官方 stdio 连接串行调用 locateObject，120 次板号、对象 ID 与 located 均核对成功。客户端发起到响应解析的 p50 为 53.9738 ms，p95 为 55.7566 ms，最大 114.8002 ms。每次调用后的独立检查都读回原选区 U1。J5、J4 相隔 1664.33 mil，两次无界面截图完全相同，桌面实际居中时间仍未知。",
+    "requires": "用于 25 器件 MCU A 板、嘉立创 EDA Pro 4.1.128、扩展 0.6.0、已打开的隔离无界面会话。计时包括官方 MCP 传输、宿主执行和回包解析。工程冷启动、握手、模型、分页取 ID、后续选区检查及可见 GUI 都在区间之外。",
+    "keywords": [
+      "MCU A 板",
+      "A 类板",
+      "locateObject",
+      "zoomToRegion",
+      "定位图元",
+      "定位往返",
+      "已打开的板",
+      "对象 ID",
+      "原选区",
+      "宿主应答",
+      "定位延迟",
+      "p95",
+      "无界面截图",
+      "可见窗口居中"
+    ],
+    "evidence": [
+      "mcu-host-locate.timing",
+      "mcu-host-locate.sampling",
+      "mcu-host-locate.boundary",
+      "mcu-host-locate.screen"
+    ]
   }
 ]

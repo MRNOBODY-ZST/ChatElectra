@@ -382,6 +382,24 @@
       "sha256": "a500a06bb671f29e7f10dd127e876aab36a2397d1c555e7cf777fada45208cca",
       "path": "tests/cases/mcu-2l/decoupling/A2.md",
       "retrieved": "2026-12-10"
+    },
+    "tinyfpga-header-markers": {
+      "title": "TinyFPGA-BX 两列排针与宿主 DRC 几何位置",
+      "publisher": "ChatElectra",
+      "revision": "1e93d3ef47f53a863a5e26b8ff72d8c2e25fdd20",
+      "path": "evaluation/rule-regression/tinyfpga-electrical/README.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/1e93d3ef47f53a863a5e26b8ff72d8c2e25fdd20/evaluation/rule-regression/tinyfpga-electrical/README.md",
+      "retrieved": "2026-12-10",
+      "sha256": "cb0e9ba250da1ba473f09b0a89c32b3308d011837760742738a348aa283f20d7"
+    },
+    "mcu-host-locate": {
+      "title": "A 类板通过官方 MCP 定位图元的延迟",
+      "publisher": "ChatElectra",
+      "revision": "bf693baaa878f9863c0a5225a9e71010d350026e",
+      "path": "docs/evidence/a-locate-stdio.md",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/bf693baaa878f9863c0a5225a9e71010d350026e/docs/evidence/a-locate-stdio.md",
+      "retrieved": "2026-12-10",
+      "sha256": "e0df424f49564d1c5af2e291e8730ba649e6114f9761c9083d864a6e14e19ba1"
     }
   },
   "passages": {
@@ -1294,6 +1312,62 @@
         20
       ],
       "excerpt": "保存重开的布线副本为 `8d2aa12eced484e5`。在它导出的顶层 Gerber 中，可将八个同几何圆光圈笔画逐段对应至上表，位置和直径按制造图 10 nm 坐标栅格比较。八段在制造图的整数坐标中确实首尾相接，第 3/4 段共用 (23.804310, 14.722310) mm。按点到有限线段距离减去孔与线的半径复算，全部 32 条金属化和 4 条非金属化圆钻孔记录到这八段铜外缘的最小净距为 5.244149 mm。[原始制造压缩包](../../../../evaluation/claude-mcu/540eb29-1e8057ab/output/gerber.zip) · [A2 宿主运行回执](../../../../evaluation/claude-mcu/540eb29-1e8057ab/report.json)"
+    },
+    "tinyfpga-header-markers.method": {
+      "source": "tinyfpga-header-markers",
+      "lines": [
+        25,
+        25
+      ],
+      "excerpt": "4.1.128 宿主为两列 14 脚排针记录了 `Other Spacing / otherClearance` 的零距离违规。每项同时给出 Device、TH Pad 的物理 ID、底层编号和以 mil 表示的违规位置。用原生 `PAD_NET` 的组件 ID 与物理焊盘 ID 还原具体脚号，再把该位置投到源 PCB 上两个候选位号同脚号的几何轮廓。计算使用未旋转方形、圆形或等宽高椭圆通孔焊盘的**外边界**，保留包络内、包络外及到边界的有符号距离。违规位置可能位于孔中，不能用作实际焊盘中心或铜接触点。[四阶段实测与每个候选的距离](drc-pad-locations-v1.json)"
+    },
+    "tinyfpga-header-markers.candidates": {
+      "source": "tinyfpga-header-markers",
+      "lines": [
+        27,
+        30
+      ],
+      "excerpt": "| 原生元件 | 现场几何见证 | 区分的位号 |\n| --- | --- | --- |\n| `ie5` | 1–5 脚的 5 个标记全在 J1 对应焊盘的外边界上，差值小于 0.0001 mil；相对另一候选 J2 的对应脚至少距外包络 533.07 mil。 | J1 |\n| `ie105` | 6–14 脚的 9 个标记全在 J2 对应脚的包络内，第 6 脚距圆周小于 0.0001 mil；相对 J1 的对应脚至少距外包络 550.78 mil。 | J2 |"
+    },
+    "tinyfpga-header-markers.coverage": {
+      "source": "tinyfpga-header-markers",
+      "lines": [
+        32,
+        32
+      ],
+      "excerpt": "判定以两个不同脚上的观测为起点，要求至少一个标记触及外边界，且能用已建模几何排除其他候选。所有候选比较都在读取待核实网名之前完成。四个快照在上述 14 个标记上相同。以几何对应支持两列排针的身份后，28 个物理焊盘的原生网名与源 PCB 逐项吻合。至此有 **130 个**焊盘由唯一编号组合绑定，**28 个**由上述空间对应补充，余下 **73 个**仍缺少可区分位号的几何或明文属性。此处保存的是由 DRC 标记得到的排针对应证据，原生 `Designator` 属性原文、整板电气导入和真实导通须分别核对。"
+    },
+    "mcu-host-locate.timing": {
+      "source": "mcu-host-locate",
+      "lines": [
+        3,
+        7
+      ],
+      "excerpt": "在嘉立创 EDA Pro 4.1.128 的隔离无界面会话上，随机定位了 120 个不同的有效图元 ID。ChatElectra 0.6.0 的 `locateObject` 逐次返回预期板号、输入 ID 和 `located: true`。从本机客户端发起定位到收到并解析宿主应答，p50 为 **53.9738 ms**，p95 为 **55.7566 ms**，最大 **114.8002 ms**。120 次调用均低于 G5 的 1 秒定位应答目标。[全部 120 次输入、应答、耗时与选区回读](a-locate-stdio-1.json)\n\n| 统计项 | 样本数 | 最小 | p50 | p95 | p99 | 最大 |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| 单次官方 stdio 定位往返，ms | 120 | 52.9680 | 53.9738 | 55.7566 | 61.3583 | 114.8002 |"
+    },
+    "mcu-host-locate.sampling": {
+      "source": "mcu-host-locate",
+      "lines": [
+        9,
+        9
+      ],
+      "excerpt": "**板与抽样。** 在独立运行 `1e8057ab0d394c78b8582f67cf1951cd` 的已布线 A 板上制作临时工程副本，绑定该板 UUID `8d2aa12eced484e5`。宿主读回 25 器件、23 网、144 段走线、4 个过孔、2 个铜层。用同一官方连接确认桥接版本、板号和工作区，然后用 `inspectRegion` 在覆盖板框的窗口读满 7 页，得到 685 个不同的原生 ID。对 UTF-8 编码的固定种子、一个零字节和 ID 求 SHA-256，按摘要升序取前 120 个。抽到 30 条多段线、27 条直线、22 块填充、19 个属性、13 个器件焊盘和 9 个器件。未预先试调定位或按成功与否替换样本。脚本结束后按字节核对原运行的 PCB 文件 SHA-256，与复制前相同。[A2 原始运行回执](../../evaluation/claude-mcu/540eb29-1e8057ab/README.md)"
+    },
+    "mcu-host-locate.boundary": {
+      "source": "mcu-host-locate",
+      "lines": [
+        11,
+        11
+      ],
+      "excerpt": "**计时边界。** 每个样本是一条独立的 `lceda-pro.call` → `invoke` → `external.chatElectra.locateObject({boardId,id})` 消息。120 次串行复用同一个已完成握手的官方 stdio 进程和编辑器标签页。宿主读取目标边界框，按板号与标签页身份调用 `zoomToRegion`，成功后再次检查文档。样本含传输、宿主执行与响应解析耗时，预先打开工程、安装包加载、区域分页、后续选区检查、模型调用都不在该定时区间。使用单调时钟 `performance.now()`，每次保留 4 位小数。分位数取升序排列的第 `ceil(p × n)` 项，从 1 开始计数；本次 p95 对应第 114 项。[宿主定位实现](../../extension/src/host.ts) · [官方 stdio 客户端](../../extension/scripts/official-mcp.mjs)"
+    },
+    "mcu-host-locate.screen": {
+      "source": "mcu-host-locate",
+      "lines": [
+        13,
+        13
+      ],
+      "excerpt": "**选区与可见画面。** 定位操作按产品契约保留原选区。在临时工程先选中 U1，原生 ID 为 `3e29f1cb20fab506`。每次定位应答之后都另发一条 `inspectSelection`，120 次均只读回 U1。另选板上距离最远的 J5 和 J4，二者中心相距 1664.33 mil，分别定位并等待 300 ms 后以无 region 参数的 `captureBoard` 读取当前帧。两次 PNG 均为 737 × 608、110030 字节，文件 SHA-256 相同。这组无界面画面无法确认目标图元在用户可见窗口居中，实际 GUI 可见定位延迟仍待测量。[逐次选区与两份截图摘要](a-locate-stdio-1.json)"
     }
   }
 }

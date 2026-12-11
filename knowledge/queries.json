@@ -383,5 +383,25 @@
     "scope": "mcu-2l",
     "query": "A2 上 C2.2 到 U1.6 的 VCC 供电支路为什么非共端仍然连通，顶层有多长？",
     "expected": "mcu.a2-c2-finite-width-supply"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "TinyFPGA 密脚排针怎么凭违规位置区分 ie5、ie105？",
+    "expected": "holdout.tinyfpga-pin-identity"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "J1 和 J2 补上多少个焊盘的位号，剩多少个无法定位？",
+    "expected": "holdout.tinyfpga-pin-identity"
+  },
+  {
+    "scope": "mcu-2l",
+    "query": "打开 A 板后，定位随机图元的 p95 有多少毫秒？",
+    "expected": "mcu.host-locate-latency"
+  },
+  {
+    "scope": "mcu-2l",
+    "query": "locateObject 会换掉原选区吗？两帧截图能确定 GUI 居中时间吗？",
+    "expected": "mcu.host-locate-latency"
   }
 ]
