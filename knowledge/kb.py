@@ -21,7 +21,7 @@ SCOPES = {
     "key-gle": "Key-Gle 三键键盘的预登记单段遮盖、真实 KEY1 断口及各版本的修复回执。",
     "holdout-v2": "六个冻结工程家族的 54 次第二轮遮盖铜段回归、宿主与模型阶段、独立诊断。",
     "avr-decoupling": "Microchip AN2519 的 AVR 电源引脚对、ADC 模拟供电与 AREF 去耦。",
-    "am64x-am243x-ddr4": "TI SPRACU1A 的 AM64x / AM243x DDR4 同一 byte lane 走线审查。",
+    "am64x-am243x-ddr4": "TI SPRACU1A 第 2 章：AM64x / AM243x 的 DDR4 拓扑、VREF/VTT、禁布区、位交换与 byte 内走线。",
     "eco-4l-bank": "44 件、43 网、原理图关联的四层控制接口板，含两种 UART 局部改版。",
     "555-breather": "ChatElectra Type-C 充电呼吸灯练习，区分仿真、电气假设、工程检查与实测。",
     "esp32s3-crystal": "ESP32-S3 芯片外置主晶振的放置、铺铜和时钟走线。",
@@ -32,6 +32,10 @@ SCOPES = {
     "lceda-pro": "ChatElectra PCB 工作流，已测宿主 4.1.128。具体数值从目标板读取。",
     "locked-guard": "仅限 locked-guard rev1 自制样板，LCEDA Pro 4.1.128 的实机记录。",
     "esp32s3-native-usb": "仅限已核实端点为 ESP32-S3 原生 USB 的差分对。单独的 USB 转串口桥需要该收发器的资料。",
+    "esp32s3-layout": "乐鑫指南中 ESP32-S3 的叠层、电源与去耦、射频、Flash、SDIO、触摸和模组净空。USB、晶振、UART 另有专属范围。",
+    "am64x-am243x-ddr-board": "TI SPRACU1A 第 1 章：AM64x / AM243x 的 DDR4 与 LPDDR4 通用叠层和 VDDS_DDR 旁路电容。",
+    "am64x-am243x-lpddr4": "TI SPRACU1A 第 3 章：AM64x / AM243x 的 LPDDR4 端接、拓扑与交换限制。",
+    "avr-hardware": "Microchip AN2519 的 AVR RESET 电路、编程调试接口、晶体负载电容与布局。电源去耦见 avr-decoupling。",
 }
 STOP = {"what", "the", "for", "and", "does", "with", "how", "of", "is", "a", "如何", "怎么", "什么", "是否", "请问"}
 WORDS = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*[+-]?|[\u3400-\u9fff]+|[ωΩ]", re.IGNORECASE)

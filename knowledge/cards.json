@@ -1939,5 +1939,652 @@
       "qwiic-mask-openings.registration",
       "qwiic-mask-records.bound-inputs"
     ]
+  },
+  {
+    "id": "esp32s3.stackup",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 推荐的四层叠层",
+    "summary": "乐鑫推荐四层板：第 1 层走信号和放器件，第 2 层为完整地平面且不走信号，第 3 层走电源和少量信号并在射频、晶振下方保留完整地，第 4 层走少量信号且不建议放器件。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。需要板厂叠层表确认每层用途；两层板另有专门条目。",
+    "keywords": [
+      "叠层",
+      "四层板",
+      "层数",
+      "地平面",
+      "电源层",
+      "底层",
+      "stack-up",
+      "layer",
+      "GND plane"
+    ],
+    "evidence": [
+      "s3-stackup"
+    ]
+  },
+  {
+    "id": "esp32s3.power-trace-width",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 电源走线宽度",
+    "summary": "主电源走线不小于 25 mil；pin2、pin3 的 VDD3P3 走线不小于 20 mil；其他电源走线推荐 10 mil。电源尽量走内层并经过孔接到引脚，主电源换层至少两个过孔，其他电源线的钻孔直径不小于线宽，电源线周围包地。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。需要从板上读出各电源网的实际线宽、层和过孔，并按引脚号区分主电源与 VDD3P3。",
+    "keywords": [
+      "电源线宽",
+      "线宽",
+      "25mil",
+      "20mil",
+      "10mil",
+      "VDD3P3",
+      "3.3V",
+      "主电源",
+      "过孔",
+      "power trace",
+      "width"
+    ],
+    "evidence": [
+      "s3-power-params",
+      "s3-power-width"
+    ]
+  },
+  {
+    "id": "esp32s3.power-capacitors",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 电源入口与射频电源的电容",
+    "summary": "ESD 保护管靠近电源入口。电源进入芯片前放一只 10 µF 电容，可再并 0.1 µF 或 1 µF，之后按星形分支到各电源引脚。pin2、pin3 是射频相关电源，每个引脚各放一只 10 µF，可再并 0.1 µF 或 1 µF。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。需要原理图和 BOM 确认电容容值，并在板上核对它们相对电源入口和 pin2、pin3 的位置。",
+    "keywords": [
+      "去耦",
+      "电容",
+      "10uF",
+      "0.1uF",
+      "1uF",
+      "星形",
+      "ESD",
+      "电源入口",
+      "pin2",
+      "pin3",
+      "decoupling",
+      "star"
+    ],
+    "evidence": [
+      "s3-power-entry-cap",
+      "s3-power-rf-cap"
+    ]
+  },
+  {
+    "id": "esp32s3.epad-ground-vias",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 底部接地焊盘的过孔与其余电源脚去耦",
+    "summary": "芯片底部的接地焊盘至少通过 9 个接地过孔连到地平面。其余电源引脚各放合适的去耦电容，电容地焊盘旁边加接地过孔以缩短回流路径。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。需要读出芯片底部焊盘内的过孔数量及其网络。",
+    "keywords": [
+      "EPAD",
+      "散热焊盘",
+      "接地焊盘",
+      "底部焊盘",
+      "地过孔",
+      "九个",
+      "9个",
+      "ground pad",
+      "ground vias",
+      "thermal pad"
+    ],
+    "evidence": [
+      "s3-power-epad"
+    ]
+  },
+  {
+    "id": "esp32s3.rf-trace",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 射频走线的阻抗、层和拐角",
+    "summary": "射频走线特性阻抗 50 Ω，参考平面是紧邻芯片的那一层。线宽保持一致、不分叉、尽量短，周围密打地过孔。走在外层且不打过孔不换层，需要拐弯时用 135° 或圆弧。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。阻抗需要叠层参数和场求解，仅有线宽不能判定。",
+    "keywords": [
+      "射频",
+      "RF",
+      "天线",
+      "50欧",
+      "50Ω",
+      "特性阻抗",
+      "135度",
+      "圆弧",
+      "不换层",
+      "分叉",
+      "antenna",
+      "impedance"
+    ],
+    "evidence": [
+      "s3-rf-impedance",
+      "s3-rf-routing"
+    ]
+  },
+  {
+    "id": "esp32s3.rf-matching",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 射频匹配电路与接地短截线",
+    "summary": "需要一组 CLC 匹配电路，用 0201 器件靠近引脚按之字形摆放，两只电容朝向不同。在靠芯片侧的接地电容地焊盘上加一段短截线抑制二次谐波，长度建议 15 mil，宽度按叠层取特性阻抗 100 Ω ±10%，参考平面为第三层，第二层在其下方挖空。0402 及更大封装不需要短截线。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。短截线宽度需要叠层参数计算；需要核对匹配器件的封装。",
+    "keywords": [
+      "匹配电路",
+      "CLC",
+      "π型",
+      "0201",
+      "之字形",
+      "短截线",
+      "stub",
+      "二次谐波",
+      "15mil",
+      "100欧",
+      "matching",
+      "harmonic"
+    ],
+    "evidence": [
+      "s3-rf-params",
+      "s3-rf-matching",
+      "s3-rf-stub"
+    ]
+  },
+  {
+    "id": "esp32s3.octal-spi",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 的 Flash 走线与 Octal SPI 等长",
+    "summary": "SPI 走线尽量走内层（例如第三层），时钟线和数据线分别包地并打地过孔。Octal SPI 走线要等长。原文没有给出等长的数值容差。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。需要确认 Flash 或 PSRAM 是否为 Octal SPI 接口，并取得各线长度。",
+    "keywords": [
+      "Flash",
+      "PSRAM",
+      "SPI",
+      "Octal",
+      "八线",
+      "等长",
+      "内层",
+      "包地",
+      "matching lengths"
+    ],
+    "evidence": [
+      "s3-octal-spi"
+    ]
+  },
+  {
+    "id": "esp32s3.sdio",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 SDIO 走线的长度与阻抗",
+    "summary": "SDIO_CMD 和 SDIO_DATA0–3 的长度控制在 SDIO_CLK 长度的 ±50 mil 内，必要时绕蛇形线。单端阻抗 50 Ω ±10%。从 SDIO 引脚到主机接口的总长尽量短，最好在 2000 mil 内。SDIO 走线不换层，下方要有连续的参考平面，优先地平面。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。需要各 SDIO 网的长度和所在层；阻抗需要叠层参数。",
+    "keywords": [
+      "SDIO",
+      "SDIO_CLK",
+      "SDIO_CMD",
+      "SDIO_DATA",
+      "50mil",
+      "2000mil",
+      "等长",
+      "蛇形线",
+      "单端阻抗",
+      "serpentine"
+    ],
+    "evidence": [
+      "s3-sdio"
+    ]
+  },
+  {
+    "id": "esp32s3.touch",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 触摸传感器走线尺寸",
+    "summary": "触摸走线尽量短且不超过 300 mm；线宽不大于 0.18 mm（7 mil）；走线夹角不小于 90°；走线到地的间隙 0.5 mm 至 1 mm；电极直径 8 mm 至 15 mm；电极和走线周围加网格地。",
+    "requires": "已确认器件为 ESP32-S3 芯片或模组。需要触摸网的长度、线宽、到地铜的间隙和电极尺寸。",
+    "keywords": [
+      "触摸",
+      "触摸按键",
+      "电极",
+      "touch",
+      "300mm",
+      "0.18mm",
+      "7mil",
+      "网格地",
+      "间隙",
+      "electrode",
+      "hatched"
+    ],
+    "evidence": [
+      "s3-touch-routing"
+    ]
+  },
+  {
+    "id": "esp32s3.module-clearance",
+    "scope": "esp32s3-layout",
+    "title": "ESP32-S3 模组板载天线在整机里的净空",
+    "summary": "底板装入整机后要考虑外壳对天线的影响，PCB 天线在外壳内也要有足够净空，建议各个方向至少 15 mm。",
+    "requires": "已确认使用带 PCB 板载天线的 ESP32-S3 模组；需要整机结构尺寸，仅有 PCB 文件不能判定。",
+    "keywords": [
+      "模组",
+      "板载天线",
+      "PCB天线",
+      "净空",
+      "外壳",
+      "15mm",
+      "摆放",
+      "clearance",
+      "housing",
+      "module"
+    ],
+    "evidence": [
+      "s3-module-clearance"
+    ]
+  },
+  {
+    "id": "ti.ddr-stackup",
+    "scope": "am64x-am243x-ddr-board",
+    "title": "AM64x / AM243x DDR 的最少层数与相邻层走线",
+    "summary": "DDR 接口最少 6 层，且只在布线空间宽裕、有大片禁布区时可行；较密的板需要 10 层或更多。强烈建议所有 DDR 信号走带状线。相邻两层都走 DDR 时两层走线必须垂直，并且只允许偏置带状线：两个走线层的间距大于走线到各自参考平面距离的 3 倍。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。DDR4 和 LPDDR4 通用。需要板厂叠层表；表 1-1 的阻抗与线宽为典型值。",
+    "keywords": [
+      "叠层",
+      "层数",
+      "六层",
+      "6层",
+      "10层",
+      "带状线",
+      "相邻层",
+      "垂直",
+      "偏置带状线",
+      "stack-up",
+      "stripline",
+      "broadside"
+    ],
+    "evidence": [
+      "ti.board.six-layer",
+      "ti.board.ten-layer",
+      "ti.board.stripline",
+      "ti.board.offset-stripline"
+    ]
+  },
+  {
+    "id": "ti.ddr-bypass",
+    "scope": "am64x-am243x-ddr-board",
+    "title": "AM64x / AM243x VDDS_DDR 旁路电容的数量、位置与过孔共用",
+    "summary": "VDDS_DDR 大容量旁路总量不少于 22 µF。高速旁路电容中有 3 只应放在处理器正下方的 VDDS_DDR 球簇之间。同一面的高速电容不允许共用过孔，只有装在反面的才可以共用。高速电容可与同面的 DDR 器件共用过孔，但要用宽线，电容焊盘到 DDR 器件焊盘小于 150 mil。表 1-3 另给出：封装典型 0201 最大 0402，到处理器最远 400 mil，到 DDR 器件最远 150 mil，每只 DDR 器件至少 12 只、共 0.85 µF，每只电容至少 2 个过孔。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。DDR4 和 LPDDR4 通用。只覆盖处理器 DDR PHY 的需要，SDRAM 自身去耦另查存储器厂商资料。表格数值需打开第 4 页核对。",
+    "keywords": [
+      "旁路电容",
+      "去耦",
+      "VDDS_DDR",
+      "22uF",
+      "0201",
+      "0402",
+      "400mil",
+      "150mil",
+      "共用过孔",
+      "高速电容",
+      "bypass",
+      "bulk",
+      "via sharing"
+    ],
+    "evidence": [
+      "ti.board.bulk",
+      "ti.board.hs-under",
+      "ti.board.hs-via-share",
+      "ti.board.hs-ddr-share"
+    ]
+  },
+  {
+    "id": "ti.ddr4-flyby",
+    "scope": "am64x-am243x-ddr4",
+    "title": "DDR4 的 CK 与 ADDR_CTRL 必须用 fly-by",
+    "summary": "DDR4 布局必须用 fly-by 拓扑，不支持 Balanced-T。CK 和 ADDR_CTRL 从处理器依次走到每只 SDRAM 并在末端端接；每只 SDRAM 处的残桩要短且长度大致相同。不允许源端端接，驱动端不能串电阻。到第一只 SDRAM 的长度上限参考 CACLM：最远引脚（通常 A13）曼哈顿距离的 X、Y 分量之和再加 300 mil。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 DDR4。分段长度和偏斜限值见表 2-6（第 18 页）。",
+    "keywords": [
+      "fly-by",
+      "菊花链",
+      "拓扑",
+      "T型",
+      "Balanced-T",
+      "CK",
+      "ADDR_CTRL",
+      "地址线",
+      "时钟",
+      "残桩",
+      "stub",
+      "源端端接",
+      "串阻",
+      "CACLM"
+    ],
+    "evidence": [
+      "ti.ddr4.flyby",
+      "ti.ddr4.flyby-stub",
+      "ti.ddr4.source-term",
+      "ti.ddr4.caclm"
+    ]
+  },
+  {
+    "id": "ti.ddr4-vref-vtt",
+    "scope": "am64x-am243x-ddr4",
+    "title": "DDR4 的 VREFCA 走线与 VTT",
+    "summary": "VREFCA 必须在板上产生并送到每只 SDRAM，走线标称 20 mil 宽，每个器件连接点附近放 0.1 µF 旁路电容。VTT 位于地址、控制总线末端，按电源子平面走，端接电阻附近要旁路。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 DDR4。LPDDR4 不需要板上 VREF 和 VTT。",
+    "keywords": [
+      "VREF",
+      "VREFCA",
+      "VTT",
+      "参考电压",
+      "端接电压",
+      "20mil",
+      "0.1uF",
+      "电源子平面",
+      "termination"
+    ],
+    "evidence": [
+      "ti.ddr4.vrefca",
+      "ti.ddr4.vtt"
+    ]
+  },
+  {
+    "id": "ti.ddr4-unused-byte",
+    "scope": "am64x-am243x-ddr4",
+    "title": "DDR4 未使用（没用到）的 byte lane 的 DQS 引脚怎么接",
+    "summary": "处理器某个 byte lane 不用时，未用的 DDR_DQSxP 经 1 kΩ 电阻接地，未用的 DDR_DQSxN 经 1 kΩ 电阻接 VDDS_DDR。每个未用的 byte 都要这样处理。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 DDR4，且确有未使用的 byte lane。",
+    "keywords": [
+      "未使用",
+      "空闲",
+      "byte lane",
+      "DQS",
+      "DQSxP",
+      "DQSxN",
+      "1k",
+      "下拉",
+      "上拉",
+      "unused",
+      "tie off",
+      "没用到",
+      "未用引脚",
+      "怎么接",
+      "空置"
+    ],
+    "evidence": [
+      "ti.ddr4.unused-byte"
+    ]
+  },
+  {
+    "id": "ti.ddr4-keepout-vpp",
+    "scope": "am64x-am243x-ddr4",
+    "title": "DDR4 禁布区与 VPP 电源",
+    "summary": "DDR4 禁布区内的 DDR 信号层不走非 DDR4 信号；该区域的参考地层不允许断开，整个区域下要有完整的 VDDS_DDR 电源平面。VPP（2.5 V）的电源和去耦电容要能提供最高 60 mA 的短时脉冲电流。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 DDR4。禁布区范围见原文图 2-4。",
+    "keywords": [
+      "禁布区",
+      "隔离",
+      "keepout",
+      "非DDR信号",
+      "参考地",
+      "VDDS_DDR平面",
+      "VPP",
+      "2.5V",
+      "60mA",
+      "电源平面"
+    ],
+    "evidence": [
+      "ti.ddr4.keepout",
+      "ti.ddr4.keepout-plane",
+      "ti.ddr4.vpp"
+    ]
+  },
+  {
+    "id": "ti.ddr4-data-topology",
+    "scope": "am64x-am243x-ddr4",
+    "title": "DDR4 数据组的点对点走线与匹配范围",
+    "summary": "数据线始终点对点，没有板上端接，不允许任何残桩，测试探点必须串在线上。长度匹配只在每个 byte 内做，原文不要求也不建议跨 byte 匹配。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 DDR4。数值限值见表 2-7（第 20 页）。",
+    "keywords": [
+      "数据线",
+      "DQ",
+      "DQS",
+      "DM",
+      "点对点",
+      "残桩",
+      "测试点",
+      "跨字节",
+      "跨byte",
+      "等长",
+      "point-to-point",
+      "byte lane"
+    ],
+    "evidence": [
+      "ti.ddr4.point-to-point",
+      "ti.ddr4.data-no-stub",
+      "ti.ddr4.byte-only"
+    ]
+  },
+  {
+    "id": "ti.ddr4-bit-swap",
+    "scope": "am64x-am243x-ddr4",
+    "title": "DDR4 的位交换规则",
+    "summary": "数据位可以在同一个 byte 组内交换，前提是不使用 CRC。每个 byte 的最低位（bit 0 和 bit 8）必须一对一连接，DM 和 DQS 不能交换。地址和控制位不允许交换。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 DDR4。需要原理图引脚映射。",
+    "keywords": [
+      "位交换",
+      "交换",
+      "换位",
+      "bit swap",
+      "swapping",
+      "CRC",
+      "bit0",
+      "bit8",
+      "prime bit",
+      "DM",
+      "地址线"
+    ],
+    "evidence": [
+      "ti.ddr4.bit-swap",
+      "ti.ddr4.prime-bit",
+      "ti.ddr4.addr-swap"
+    ]
+  },
+  {
+    "id": "ti.lpddr4-no-board-termination",
+    "scope": "am64x-am243x-lpddr4",
+    "title": "LPDDR4 不需要板上端接、VREF 和 VTT",
+    "summary": "LPDDR4 的数据组和地址、控制组都由片内 ODT 端接，任何 DDR 信号都不需要板上端接。VREF 由 SDRAM 和 PHY 内部产生，板上不需要 VREF 走线。VTT 不适用。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 LPDDR4，单个 16 位通道。",
+    "keywords": [
+      "LPDDR4",
+      "端接",
+      "终端电阻",
+      "ODT",
+      "VREF",
+      "VTT",
+      "片内端接",
+      "termination",
+      "on-die"
+    ],
+    "evidence": [
+      "ti.lpddr4.termination",
+      "ti.lpddr4.vref",
+      "ti.lpddr4.vtt"
+    ]
+  },
+  {
+    "id": "ti.lpddr4-topology",
+    "scope": "am64x-am243x-lpddr4",
+    "title": "LPDDR4 的 CK 与 ADDR_CTRL 点对点",
+    "summary": "LPDDR4 的 CK 和 ADDR_CTRL 都是点对点拓扑，这些网上不允许残桩和端接，测试探点必须串在线上。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 LPDDR4。数值限值见表 3-6（第 27 页）和表 3-7（第 28 页）。",
+    "keywords": [
+      "LPDDR4",
+      "拓扑",
+      "点对点",
+      "CK",
+      "ADDR_CTRL",
+      "CA",
+      "残桩",
+      "stub",
+      "fly-by",
+      "point-to-point"
+    ],
+    "evidence": [
+      "ti.lpddr4.point-to-point",
+      "ti.lpddr4.no-stub"
+    ]
+  },
+  {
+    "id": "ti.lpddr4-no-swap",
+    "scope": "am64x-am243x-lpddr4",
+    "title": "LPDDR4 不允许任何交换",
+    "summary": "LPDDR4 的所有信号必须一对一连接。不允许跨通道或通道内交换 byte，也不允许跨 byte 或 byte 内交换数据位。这一点与 DDR4 不同。",
+    "requires": "已确认处理器为 AM64x 或 AM243x。存储器为 LPDDR4。需要原理图引脚映射。",
+    "keywords": [
+      "LPDDR4",
+      "位交换",
+      "字节交换",
+      "交换",
+      "换位",
+      "bit swap",
+      "byte swap",
+      "一对一"
+    ],
+    "evidence": [
+      "ti.lpddr4.no-swap"
+    ]
+  },
+  {
+    "id": "avr.reset-pullup",
+    "scope": "avr-hardware",
+    "title": "AVR 的 RESET 上拉电阻",
+    "summary": "用 STK600 编程时，RESET 上拉电阻建议 4.7 kΩ 或更大。要使用 debugWIRE 时，上拉不能小于 10 kΩ。",
+    "requires": "已确认器件为 Microchip AVR 单片机。具体引脚和阻值范围以该器件数据手册为准。需要确认本板使用的编程、调试接口。",
+    "keywords": [
+      "RESET",
+      "复位",
+      "上拉",
+      "4.7k",
+      "10k",
+      "debugWIRE",
+      "STK600",
+      "pull-up"
+    ],
+    "evidence": [
+      "avr.reset.pullup"
+    ]
+  },
+  {
+    "id": "avr.reset-switch",
+    "scope": "avr-hardware",
+    "title": "AVR 复位按键的串联电阻",
+    "summary": "RESET 上接按键时，要在按键与电容之间串一只电阻。按键按下会把电容短路，产生的大峰值电流会在走线和按键电感上感应出高压尖峰，可能超出 RESET 引脚规格。",
+    "requires": "已确认器件为 Microchip AVR 单片机。具体引脚和阻值范围以该器件数据手册为准。适用于 RESET 上同时有对地电容和按键的电路。原文示例图中的阻值需打开第 8 页核对。",
+    "keywords": [
+      "RESET",
+      "复位按键",
+      "按键",
+      "开关",
+      "串联电阻",
+      "串阻",
+      "尖峰",
+      "switch",
+      "series resistor"
+    ],
+    "evidence": [
+      "avr.reset.switch"
+    ]
+  },
+  {
+    "id": "avr.isp-shared-lines",
+    "scope": "avr-hardware",
+    "title": "AVR 的 ISP 线与其他器件共用时的保护",
+    "summary": "ISP 线上还接着其他器件时，在 SPI 线上串电阻保护编程器，典型值 330 Ω。多只 AVR 共用一个 ISP 接口时，MOSI、MISO 可以共用，SPI 时钟要分别提供，保证同一时刻只有一只 AVR 收到时钟。",
+    "requires": "已确认器件为 Microchip AVR 单片机。具体引脚和阻值范围以该器件数据手册为准。适用于 SPI ISP 编程接口。330 Ω 是典型值，随编程器和硬件变化。",
+    "keywords": [
+      "ISP",
+      "SPI",
+      "烧录",
+      "下载口",
+      "编程接口",
+      "330",
+      "串联电阻",
+      "SCK",
+      "MOSI",
+      "MISO",
+      "多个AVR",
+      "programmer"
+    ],
+    "evidence": [
+      "avr.isp.series",
+      "avr.isp.clock"
+    ]
+  },
+  {
+    "id": "avr.debug-line-load",
+    "scope": "avr-hardware",
+    "title": "AVR 的 JTAG 与 PDI 线上的电容负载",
+    "summary": "JTAG 引脚上有模拟滤波电容时，编程时必须去掉电容以保证负载是阻性的。PDI 用 RESET 线做时钟：实测 STK600 和 AVR Dragon 在容性负载不超过 1 nF 时可以编程；使用 Microchip 编程器时 RESET 上拉应至少 10 kΩ 或去掉。",
+    "requires": "已确认器件为 Microchip AVR 单片机。具体引脚和阻值范围以该器件数据手册为准。适用于使用 JTAG 或 PDI（AVR XMEGA）的设计。",
+    "keywords": [
+      "JTAG",
+      "PDI",
+      "XMEGA",
+      "滤波电容",
+      "容性负载",
+      "1nF",
+      "10k",
+      "阻性",
+      "capacitive load",
+      "filter capacitor"
+    ],
+    "evidence": [
+      "avr.jtag.filter",
+      "avr.pdi.load"
+    ]
+  },
+  {
+    "id": "avr.crystal-load-capacitors",
+    "scope": "avr-hardware",
+    "title": "AVR 晶体外接电容的计算与取值",
+    "summary": "布局对称时两只外接电容各为 C = 2 × CL − CS，CL 取自晶体数据手册，每个 XTAL 引脚的杂散电容 CS 可估计为 5 pF 至 10 pF。标准高频晶体的推荐电容范围是 22 pF 至 33 pF。不对称的电容会影响振荡占空比，不应使用。ATmega PB 系列另有总电容不超过 22 pF 的限制。",
+    "requires": "已确认器件为 Microchip AVR 单片机。具体引脚和阻值范围以该器件数据手册为准。需要晶体数据手册的 CL。CS 是估计值；公式本身是图片，见第 16 页。",
+    "keywords": [
+      "晶振",
+      "晶体",
+      "负载电容",
+      "匹配电容",
+      "CL",
+      "CS",
+      "杂散电容",
+      "22pF",
+      "33pF",
+      "不对称",
+      "crystal",
+      "load capacitance",
+      "XTAL"
+    ],
+    "evidence": [
+      "avr.xtal.cs",
+      "avr.xtal.range",
+      "avr.xtal.unbalanced",
+      "avr.xtal.pb"
+    ]
+  },
+  {
+    "id": "avr.crystal-layout",
+    "scope": "avr-hardware",
+    "title": "AVR 晶体的摆放与未用 XTAL 引脚",
+    "summary": "谐振器要尽可能靠近 AVR，并用地平面包围做屏蔽。XTAL 引脚不用时应接地，防止启动时出现意外行为。原文没有给出距离数值。",
+    "requires": "已确认器件为 Microchip AVR 单片机。具体引脚和阻值范围以该器件数据手册为准。需要晶体到 XTAL 引脚的走线和周围铺铜。",
+    "keywords": [
+      "晶振",
+      "晶体",
+      "谐振器",
+      "靠近",
+      "包地",
+      "地平面",
+      "屏蔽",
+      "XTAL",
+      "未使用",
+      "接地",
+      "resonator",
+      "unused"
+    ],
+    "evidence": [
+      "avr.xtal.layout",
+      "avr.xtal.unused"
+    ]
   }
 ]

@@ -2,3 +2,4 @@ extension/node_modules/
 extension/build/
 extension/coverage/
 __pycache__/
+knowledge/.source-cache/

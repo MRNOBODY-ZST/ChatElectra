@@ -618,5 +618,160 @@
     "scope": "holdout-v2",
     "query": "Qwiic 显式焊盘外径版全板顶底阻焊少开和多开面积是多少，是否覆盖原厂阻焊？",
     "expected": "holdout.qwiic-mask-openings"
+  },
+  {
+    "query": "ESP32-S3 四层板每一层应该怎么安排？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.stackup"
+  },
+  {
+    "query": "ESP32-S3 的 3.3V 主电源线最少要多宽？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.power-trace-width"
+  },
+  {
+    "query": "ESP32-S3 电源入口处要放多大的电容，之后怎么分支？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.power-capacitors"
+  },
+  {
+    "query": "芯片底部的接地焊盘至少要打几个地过孔？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.epad-ground-vias"
+  },
+  {
+    "query": "射频线能不能打过孔换层，拐弯用什么角度？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.rf-trace"
+  },
+  {
+    "query": "射频匹配电路用什么封装，短截线做多长？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.rf-matching"
+  },
+  {
+    "query": "Octal SPI Flash 的走线需要做等长吗？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.octal-spi"
+  },
+  {
+    "query": "SDIO 数据线相对时钟线的长度差允许多少？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.sdio"
+  },
+  {
+    "query": "触摸按键的走线最长多少，线宽上限多少？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.touch"
+  },
+  {
+    "query": "模组的 PCB 天线离外壳要留多少净空？",
+    "scope": "esp32s3-layout",
+    "expected": "esp32s3.module-clearance"
+  },
+  {
+    "query": "AM64x 的 DDR 最少要几层板？",
+    "scope": "am64x-am243x-ddr-board",
+    "expected": "ti.ddr-stackup"
+  },
+  {
+    "query": "两只高速旁路电容能不能共用一个过孔？",
+    "scope": "am64x-am243x-ddr-board",
+    "expected": "ti.ddr-bypass"
+  },
+  {
+    "query": "DDR4 地址线可以用 T 型拓扑吗？",
+    "scope": "am64x-am243x-ddr4",
+    "expected": "ti.ddr4-flyby"
+  },
+  {
+    "query": "VREFCA 走线要多宽，旁路电容放在哪里？",
+    "scope": "am64x-am243x-ddr4",
+    "expected": "ti.ddr4-vref-vtt"
+  },
+  {
+    "query": "没用到的 DQS 引脚应该怎么接？",
+    "scope": "am64x-am243x-ddr4",
+    "expected": "ti.ddr4-unused-byte"
+  },
+  {
+    "query": "DDR4 区域里能不能走别的信号线？",
+    "scope": "am64x-am243x-ddr4",
+    "expected": "ti.ddr4-keepout-vpp"
+  },
+  {
+    "query": "两个字节之间的数据线需要互相等长吗？",
+    "scope": "am64x-am243x-ddr4",
+    "expected": "ti.ddr4-data-topology"
+  },
+  {
+    "query": "DDR4 的数据位可以为了好走线而调换顺序吗？",
+    "scope": "am64x-am243x-ddr4",
+    "expected": "ti.ddr4-bit-swap"
+  },
+  {
+    "query": "LPDDR4 需要 VTT 端接电源吗？",
+    "scope": "am64x-am243x-lpddr4",
+    "expected": "ti.lpddr4-no-board-termination"
+  },
+  {
+    "query": "LPDDR4 的时钟和 CA 线用什么拓扑？",
+    "scope": "am64x-am243x-lpddr4",
+    "expected": "ti.lpddr4-topology"
+  },
+  {
+    "query": "LPDDR4 能不能在一个字节里调换数据位？",
+    "scope": "am64x-am243x-lpddr4",
+    "expected": "ti.lpddr4-no-swap"
+  },
+  {
+    "query": "用 debugWIRE 时复位脚的上拉最小多大？",
+    "scope": "avr-hardware",
+    "expected": "avr.reset-pullup"
+  },
+  {
+    "query": "复位按键和电容之间要不要加电阻？",
+    "scope": "avr-hardware",
+    "expected": "avr.reset-switch"
+  },
+  {
+    "query": "烧录口的 SPI 线还接了别的芯片，要怎么保护？",
+    "scope": "avr-hardware",
+    "expected": "avr.isp-shared-lines"
+  },
+  {
+    "query": "PDI 接口的复位线上最多能挂多大电容？",
+    "scope": "avr-hardware",
+    "expected": "avr.debug-line-load"
+  },
+  {
+    "query": "AVR 晶振两边的电容怎么算？",
+    "scope": "avr-hardware",
+    "expected": "avr.crystal-load-capacitors"
+  },
+  {
+    "query": "不用外部晶振时 XTAL 引脚怎么处理？",
+    "scope": "avr-hardware",
+    "expected": "avr.crystal-layout"
+  },
+  {
+    "scope": "esp32c3-layout",
+    "query": "ESP32-C3 的 3.3V 主电源线最少多宽？",
+    "expected": null
+  },
+  {
+    "scope": "am62x-ddr4",
+    "query": "AM62x 的 DDR4 地址线可以用 T 型拓扑吗？",
+    "expected": null
+  },
+  {
+    "scope": "am64x-am243x-ddr3",
+    "query": "DDR3 需要 VTT 吗？",
+    "expected": null
+  },
+  {
+    "scope": "stm32-hardware",
+    "query": "STM32 复位脚上拉电阻用多大？",
+    "expected": null
   }
 ]

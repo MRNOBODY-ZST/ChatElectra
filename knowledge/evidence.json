@@ -598,6 +598,30 @@
       "sha256": "b610dd1934f4108fa077f39f99a931b798ccb1d9b6abcf6fb4d97c1294e598a8",
       "retrieved": "2026-12-11",
       "path": "evaluation/qwiic-twist-drills/mask-review/results.json"
+    },
+    "espressif-power-4l": {
+      "title": "ESP Hardware Design Guidelines, Four-Layer PCB Power Layout",
+      "publisher": "Espressif Systems",
+      "revision": "170d5a258999e94495d0f8eb1a2e41196adc8d5c",
+      "url": "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/shared/pcb-power-layout-four-layer.inc",
+      "sha256": "8be96af6bf19bd143c8cad22e12c9876e83f1c90f9c6a8868af0bb77defb3b8d",
+      "retrieved": "2026-12-11",
+      "upstream": "https://api.github.com/repos/espressif/esp-hardware-design-guidelines/contents/docs/en/shared/pcb-power-layout-four-layer.inc?ref=170d5a258999e94495d0f8eb1a2e41196adc8d5c",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "保留英文原文与版本，中文摘要解释 ESP32-S3 的适用条件与板上审查所需字段。"
+    },
+    "espressif-touch": {
+      "title": "ESP Hardware Design Guidelines, Touch Sensor PCB Layout",
+      "publisher": "Espressif Systems",
+      "revision": "170d5a258999e94495d0f8eb1a2e41196adc8d5c",
+      "url": "https://github.com/espressif/esp-hardware-design-guidelines/blob/170d5a258999e94495d0f8eb1a2e41196adc8d5c/docs/en/esp32/esp32-touch-sensor-pcb-layout.inc",
+      "sha256": "816101ba317c97a93c8d28c800714183344acf0c55e71aa2bc410b17425d0b14",
+      "retrieved": "2026-12-11",
+      "upstream": "https://api.github.com/repos/espressif/esp-hardware-design-guidelines/contents/docs/en/esp32/esp32-touch-sensor-pcb-layout.inc?ref=170d5a258999e94495d0f8eb1a2e41196adc8d5c",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "保留英文原文与版本，中文摘要解释 ESP32-S3 的适用条件与板上审查所需字段。"
     }
   },
   "passages": {
@@ -2214,6 +2238,372 @@
         23
       ],
       "excerpt": "  \"panelMaskSource\": \"SparkFun f9bbde3fad9b549a7cbdb31b192a003f8ffae182, first drill-registered board in production panel\",\n  \"archives\": {\n    \"panel\": \"c8648c659818a3f192cf92016e0024fea2ead84b00d355eba3a214376bd5e74e\",\n    \"unmodified\": \"79fb7458dd9f51ee7245eec5723a08fd228c54b4cf9ab6374191c541b505bb49\",\n    \"explicit\": \"b26c5e46f65b22a985678a725d5a0fbfd46a0bf88f78edd54279d380a65f730f\"\n  },\n  \"panelOffsetMm\": [\n    7.302500000000001,\n    7.302500000000001\n  ],\n  \"panelHoles\": 826,\n  \"registeredDrills\": 59,\n  \"referenceCellMm\": [\n    0,\n    0,\n    30.48,\n    25.4\n  ],\n  \"arcSegmentsPerQuadrant\": 128,\n  \"panelCellPackagesMatched\": 60,\n  \"gerbonara\": \"1.5.0\",\n  \"shapely\": \"2.1.2\","
+    },
+    "s3-stackup": {
+      "source": "espressif",
+      "lines": [
+        20,
+        27
+      ],
+      "excerpt": "It is recommended to use a four-layer PCB design:\n\n.. only:: not esp32s31\n\n    - Layer 1 (TOP): Signal traces and components.\n    - Layer 2 (GND): No signal traces here to ensure a complete GND plane.\n    - Layer 3 (POWER): GND plane should be applied to better isolate the RF and crystal. Route power traces and a few signal traces on this layer, provided that there is a complete GND plane under the RF and crystal.\n    - Layer 4 (BOTTOM): Route a few signal traces here. It is not recommended to place any components on this layer."
+    },
+    "s3-rf-impedance": {
+      "source": "espressif",
+      "lines": [
+        164,
+        164
+      ],
+      "excerpt": "    :not esp32s31: - The RF trace should have a 50 Ω characteristic impedance. The reference plane is the layer next to the chip. For designing the RF trace at 50 Ω impedance, you could refer to the PCB stack-up design shown below."
+    },
+    "s3-rf-params": {
+      "source": "espressif",
+      "lines": [
+        142,
+        143
+      ],
+      "excerpt": "{IDF_TARGET_STUB_LENGTH:default=\"15\", esp32c5=\"10\"}\n{IDF_TARGET_RF_MATCHING_CIRCUIT:default=\"CLC\", esp32c61=\"CLCCL\", esp32c5=\"5G interface CLC\", esp32c6=\"CLCCL\", esp32s31=\"CLCCL\"}"
+    },
+    "s3-rf-matching": {
+      "source": "espressif",
+      "lines": [
+        198,
+        198
+      ],
+      "excerpt": "    :not esp32c5: - A {IDF_TARGET_RF_MATCHING_CIRCUIT} matching circuit is required for chip tuning. Please use 0201 components and place them close to the pin in a zigzag. In other words, the two capacitors should not be oriented in the same direction to minimize interference."
+    },
+    "s3-rf-stub": {
+      "source": "espressif",
+      "lines": [
+        200,
+        200
+      ],
+      "excerpt": "    :not esp32s2: - Add a stub on the ground pad of the grounding capacitor near the chip side in the matching circuit to suppress the second harmonics. It is preferable to keep the stub length {IDF_TARGET_STUB_LENGTH} mil, and determine the stub width according to the PCB stack-up so that the characteristic impedance of the stub is 100 Ω ± 10%. The reference plane is the third layer, so the area under the trace on the second layer should be cleared. The trace highlighted in Figure :ref:`fig-stub-layout` is the stub. Note that a stub is not required for package types of 0402 and above."
+    },
+    "s3-rf-routing": {
+      "source": "espressif",
+      "lines": [
+        224,
+        225
+      ],
+      "excerpt": "- The RF trace should have a consistent width and not branch out. It should be as short as possible with dense ground vias around for interference shielding.\n- The RF trace should be routed on the outer layer without vias, i.e., should not cross layers. The RF trace should be routed at a 135° angle, or with circular arcs if trace bends are required."
+    },
+    "s3-octal-spi": {
+      "source": "espressif",
+      "lines": [
+        252,
+        253
+      ],
+      "excerpt": "        - Route the SPI traces on the inner layer (e.g., the third layer) whenever possible, and add ground copper and ground vias around the clock and data traces of SPI separately.\n        :esp32s3: - Octal SPI traces should have matching lengths."
+    },
+    "s3-module-clearance": {
+      "source": "espressif",
+      "lines": [
+        375,
+        375
+      ],
+      "excerpt": "After the base board is placed in the end product, please consider the impact of the housing on the antenna during end-product design. Ensure that the PCB antenna on the base board also has a sufficiently large clearance area inside the housing. A clearance of at least 15 mm is recommended in all directions."
+    },
+    "s3-sdio": {
+      "source": "espressif",
+      "lines": [
+        419,
+        422
+      ],
+      "excerpt": "        - The trace lengths for SDIO_CMD and SDIO_DATA0 ~ SDIO_DATA3 should be within ± 50 mil of the SDIO_CLK trace length. Use serpentine routing if necessary.\n        - For SDIO routing, maintain a 50 Ω single-ended impedance with a tolerance of ±10%.\n        - Keep the total trace length from SDIO GPIOs to the master SDIO interface as short as possible, ideally within 2000 mil.\n        - Ensure that SDIO traces do not cross layers. Besides, a reference plane (preferably a ground plane) must be placed beneath the traces, and continuity of the reference plane must be ensured."
+    },
+    "s3-power-params": {
+      "source": "espressif-power-4l",
+      "lines": [
+        4,
+        10
+      ],
+      "excerpt": "{IDF_TARGET_POWER_TRACE_WIDTH:default=\"25\", esp32h2=\"20\", esp32c5=\"30\", esp32s31=\"30\"}\n\n{IDF_TARGET_POWER_TRACE_OTHER_WIDTH:default=\"10\", esp32=\"12 ~ 15\"}\n\n{IDF_TARGET_ANALOG_POWER_TRACE:default=\"VDD3P3\", esp32c6=\"VDDA3P3\", esp32c2=\"VDDA3P3\", esp32h2=\"VDD3P3 at pin1 and pin2\", esp32s2=\"VDD3P3 at pin3 and pin4\", esp32c5=\"VDDA6, VDDA7, VDDA1, and VDDA2 at pin1, pin3, pin40, and pin41\", esp32s3=\"VDD3P3 at pin2 and pin3\", esp32c61=\"VDDA3 and VDDA4 at pin2 and pin3\", esp32s31=\"VDDA3 and VDDA4\"}\n\n{IDF_TARGET_ANALOG_POWER_TRACE_WIDTH:default=\"20\", esp32h2=\"15\"}"
+    },
+    "s3-power-width": {
+      "source": "espressif-power-4l",
+      "lines": [
+        29,
+        30
+      ],
+      "excerpt": "    - A four-layer PCB design is recommended. Whenever possible, route the power traces on the inner layers (not the ground layer) and connect them to the chip pins through vias. There should be at least two vias if the main power traces need to cross layers. The drill diameter on other power traces should be no smaller than the width of the power traces.\n    :not esp32s31: - The yellow highlighted traces in Figure :ref:`fig-power-layout-four-layer` are the 3.3 V power traces. The width of the main power traces should be no less than {IDF_TARGET_POWER_TRACE_WIDTH} mil. The width of {IDF_TARGET_ANALOG_POWER_TRACE} power traces should be no less than {IDF_TARGET_ANALOG_POWER_TRACE_WIDTH} mil. The recommended width of other power traces is {IDF_TARGET_POWER_TRACE_OTHER_WIDTH} mil. Ensure the power traces are surrounded by ground copper."
+    },
+    "s3-power-entry-cap": {
+      "source": "espressif-power-4l",
+      "lines": [
+        32,
+        32
+      ],
+      "excerpt": "    :not esp32c5 and not esp32c61: - The red circles in :ref:`fig-power-layout-four-layer` show ESD protection diodes. Place them close to the power input. Add a 10 µF capacitor before the power trace enters the chip. You can also add a 0.1 µF or 1 µF capacitor in parallel. After that, the power trace can branch out in a star-shaped layout to reduce coupling between different power pins."
+    },
+    "s3-power-rf-cap": {
+      "source": "espressif-power-4l",
+      "lines": [
+        35,
+        35
+      ],
+      "excerpt": "    :not esp32c5: -  The power supply for {IDF_TARGET_RF_POWER_TRACE} is RF related, so please place a 10 µF capacitor for each pin. You can also add a 0.1 µF or 1 µF capacitor in parallel."
+    },
+    "s3-power-epad": {
+      "source": "espressif-power-4l",
+      "lines": [
+        74,
+        75
+      ],
+      "excerpt": "    - Place appropriate decoupling capacitors at the rest of the power pins. Ground vias should be added close to the capacitor's ground pad to ensure a short return path.\n    - The ground pad at the bottom of the chip should be connected to the ground plane through at least nine ground vias."
+    },
+    "s3-touch-routing": {
+      "source": "espressif-touch",
+      "lines": [
+        3,
+        8
+      ],
+      "excerpt": "- The trace should be as short as possible and no longer than 300 mm.\n- The trace width (W) can not be larger than 0.18 mm (7 mil).\n- The alignment angle (R) should not be less than 90°.\n- The trace-to-ground gap (S) should be in the range of 0.5 mm to 1 mm.\n- The electrode diameter (D) should be in the range of 8 mm to 15 mm.\n- Hatched ground should be added around the electrodes and traces."
+    },
+    "ti.board.six-layer": {
+      "source": "ti-spracu1a",
+      "page": 3,
+      "section": "§1.3, PCB stack-up",
+      "excerpt": "The minimum stack-up for routing the DDR interface is a six-layer stack up."
+    },
+    "ti.board.ten-layer": {
+      "source": "ti-spracu1a",
+      "page": 3,
+      "section": "§1.3, PCB stack-up",
+      "excerpt": "Board designs that are relatively dense require 10 or more layers to properly allow the DDR routing to be implemented such that all rules are met."
+    },
+    "ti.board.stripline": {
+      "source": "ti-spracu1a",
+      "page": 3,
+      "section": "§1.3, PCB stack-up",
+      "excerpt": "It is strongly recommended all DDR signals be routed as strip-line."
+    },
+    "ti.board.offset-stripline": {
+      "source": "ti-spracu1a",
+      "page": 3,
+      "section": "§1.3, PCB stack-up",
+      "excerpt": "DDR signal routing on two adjacent layers is only allowed when implementing offset stripline routing, where the distance between the adjacent routing layers is more than 3x the distance from the traces to their adjacent reference plane."
+    },
+    "ti.board.bulk": {
+      "source": "ti-spracu1a",
+      "page": 4,
+      "section": "§1.4.1, table 1-2",
+      "excerpt": "VDDS_DDR bulk bypass total capacitance 22"
+    },
+    "ti.board.hs-under": {
+      "source": "ti-spracu1a",
+      "page": 5,
+      "section": "table 1-3, note 4",
+      "excerpt": "Three of these capacitors should be located underneath the processor, among the cluster of VDDS_DDR balls."
+    },
+    "ti.board.hs-via-share": {
+      "source": "ti-spracu1a",
+      "page": 5,
+      "section": "table 1-3, note 7",
+      "excerpt": "No sharing of vias is permitted on the same side of the board."
+    },
+    "ti.board.hs-ddr-share": {
+      "source": "ti-spracu1a",
+      "page": 5,
+      "section": "table 1-3, note 8",
+      "excerpt": "the length from the capacitor pad to the DDR device pad should be less than 150 mils."
+    },
+    "ti.ddr4.flyby": {
+      "source": "ti-spracu1a",
+      "page": 13,
+      "section": "§2.13, note",
+      "excerpt": "Fly-by routing is required for DDR4 layouts. Balanced-T routing, previously used for DDR2 layouts, is not supported."
+    },
+    "ti.ddr4.flyby-stub": {
+      "source": "ti-spracu1a",
+      "page": 13,
+      "section": "§2.13",
+      "excerpt": "These stubs must be short and approximately the same length to manage the reflections."
+    },
+    "ti.ddr4.vrefca": {
+      "source": "ti-spracu1a",
+      "page": 12,
+      "section": "§2.10, VREF",
+      "excerpt": "It should be routed as a nominal 20-mil wide trace with 0.1-μF bypass capacitors near each device connection."
+    },
+    "ti.ddr4.vtt": {
+      "source": "ti-spracu1a",
+      "page": 12,
+      "section": "§2.11, VTT",
+      "excerpt": "VTT is needed at the end of the address and control bus and it should be routed as a power sub-plane. VTT must be bypassed near the terminator resistors."
+    },
+    "ti.ddr4.unused-byte": {
+      "source": "ti-spracu1a",
+      "page": 7,
+      "section": "§2.3",
+      "excerpt": "tie off the unused DDR_DQSxP pins to ground through a 1k-Ω resistor and to tie off the unused DDR_DQSxN pins to the VDDS_DDR supply, also referred to as the I/O supply VDDQ, through a 1k-Ω resistor."
+    },
+    "ti.ddr4.keepout": {
+      "source": "ti-spracu1a",
+      "page": 11,
+      "section": "§2.6, DDR4 keepout region",
+      "excerpt": "Non-DDR4 signals should not be routed on the DDR signal layers within the DDR4 keepout region."
+    },
+    "ti.ddr4.keepout-plane": {
+      "source": "ti-spracu1a",
+      "page": 11,
+      "section": "§2.6, DDR4 keepout region",
+      "excerpt": "No breaks are allowed in the reference ground layers in this region. In addition, a solid VDDS_DDR power plane should exist across the entire keepout region."
+    },
+    "ti.ddr4.vpp": {
+      "source": "ti-spracu1a",
+      "page": 11,
+      "section": "§2.7, VPP",
+      "excerpt": "VPP power supply and decoupling capacitors must be able to supply short bursts of current up to 60 mA during this time."
+    },
+    "ti.ddr4.data-no-stub": {
+      "source": "ti-spracu1a",
+      "page": 16,
+      "section": "§2.14",
+      "excerpt": "There are no stubs allowed on these nets of any kind. All test access probes must be in line without any branches or stubs."
+    },
+    "ti.ddr4.byte-only": {
+      "source": "ti-spracu1a",
+      "page": 19,
+      "section": "§2.16.1",
+      "excerpt": "It is not required nor recommended to match the lengths across all byte lanes. Length matching is only required within each byte."
+    },
+    "ti.ddr4.bit-swap": {
+      "source": "ti-spracu1a",
+      "page": 20,
+      "section": "§2.17.1, data bit swapping",
+      "excerpt": "Data bit swapping is allowed to simplify routing as long as the bits swapped are within the same byte group. This is only possible when not using CRC."
+    },
+    "ti.ddr4.prime-bit": {
+      "source": "ti-spracu1a",
+      "page": 20,
+      "section": "§2.17.1, data bit swapping",
+      "excerpt": "must be connected to the corresponding bit on the SDRAM without swapping. That is bit 0 and bit 8. Also, the DM and DQS bits must not be swapped."
+    },
+    "ti.ddr4.addr-swap": {
+      "source": "ti-spracu1a",
+      "page": 20,
+      "section": "§2.17.2, address and control bit swapping",
+      "excerpt": "Bit swapping of the address or control bits is not allowed, as this breaks functionality."
+    },
+    "ti.ddr4.source-term": {
+      "source": "ti-spracu1a",
+      "page": 19,
+      "section": "table 2-6, note 8",
+      "excerpt": "Source termination (series resistor at driver) is specifically not allowed."
+    },
+    "ti.ddr4.caclm": {
+      "source": "ti-spracu1a",
+      "page": 18,
+      "section": "§2.15.1, CACLM",
+      "excerpt": "CACLM as the sum of CACLMY(A13) + CACLMX(A13) + 300 mils."
+    },
+    "ti.lpddr4.termination": {
+      "source": "ti-spracu1a",
+      "page": 24,
+      "section": "§3.8, LPDDR4 board termination",
+      "excerpt": "Thus, termination is not required on any DDR signals for an LPDDR4 configuration."
+    },
+    "ti.lpddr4.vref": {
+      "source": "ti-spracu1a",
+      "page": 25,
+      "section": "§3.9, LPDDR4 VREF",
+      "excerpt": "VREF does not need to be generated on the board, and there is no required VREF routing for an LPDDR4 configuration."
+    },
+    "ti.lpddr4.vtt": {
+      "source": "ti-spracu1a",
+      "page": 25,
+      "section": "§3.10, LPDDR4 VTT",
+      "excerpt": "All termination is handled internally (on-die). Thus, VTT does not apply for LPDDR4."
+    },
+    "ti.lpddr4.point-to-point": {
+      "source": "ti-spracu1a",
+      "page": 25,
+      "section": "§3.11",
+      "excerpt": "The CK and ADDR_CTRL topologies are point-to-point."
+    },
+    "ti.lpddr4.no-stub": {
+      "source": "ti-spracu1a",
+      "page": 25,
+      "section": "§3.11",
+      "excerpt": "There are no stubs or terminations allowed on the nets of the CK and ADDR_CTRL routing group topologies."
+    },
+    "ti.lpddr4.no-swap": {
+      "source": "ti-spracu1a",
+      "page": 28,
+      "section": "§3.15, channel, byte, and bit swapping",
+      "excerpt": "Byte swapping across channels or within a channel is not allowed. Similarly, data bit swapping across byte lanes or within a byte is also not allowed."
+    },
+    "avr.reset.pullup": {
+      "source": "microchip-an2519",
+      "page": 7,
+      "section": "§3, Connection of RESET Pin",
+      "excerpt": "recommended pull-up resistor value is 4.7kΩ or larger when using STK®600 for programming. For DebugWIRE to function properly, the pull-up must not be less than 10kΩ."
+    },
+    "avr.reset.switch": {
+      "source": "microchip-an2519",
+      "page": 8,
+      "section": "§3.1, External RESET Switch",
+      "excerpt": "If an external switch is connected to the RESET pin, it is important to add a series resistance."
+    },
+    "avr.isp.series": {
+      "source": "microchip-an2519",
+      "page": 9,
+      "section": "§4.1, SPI Programming Interface",
+      "excerpt": "Typically, the resistor value R can be of 330Ω"
+    },
+    "avr.isp.clock": {
+      "source": "microchip-an2519",
+      "page": 10,
+      "section": "§4.1.1, Shared Use of SPI Programming Lines",
+      "excerpt": "so that only one AVR device at a time receives SPI clock. Other SPI lines (MOSI and MISO) can be shared."
+    },
+    "avr.jtag.filter": {
+      "source": "microchip-an2519",
+      "page": 11,
+      "section": "§4.2.1, Shared Use of JTAG Lines",
+      "excerpt": "In such cases, the filter capacitor must be removed while programming, to ensure that the load is resistive."
+    },
+    "avr.pdi.load": {
+      "source": "microchip-an2519",
+      "page": 12,
+      "section": "§4.3.1, External Reset Circuitry",
+      "excerpt": "capacitive loads up to 1nF have been tested to work with the STK600 and AVR Dragon during programming. Pull-up resistors should be at least 10kΩ, or removed from the Reset line, if a Microchip programmer is used."
+    },
+    "avr.xtal.cs": {
+      "source": "microchip-an2519",
+      "page": 16,
+      "section": "§5.2, equation 2",
+      "excerpt": "CL1S = CL2S = CS (CS can be estimated to be 5pF - 10pF), then the external capacitors can be determined by the following equation."
+    },
+    "avr.xtal.range": {
+      "source": "microchip-an2519",
+      "page": 16,
+      "section": "§5.3, Recommended Capacitor Values",
+      "excerpt": "For the standard high-frequency crystals, the recommended capacitor value range is in the range of 22pF - 33pF."
+    },
+    "avr.xtal.unbalanced": {
+      "source": "microchip-an2519",
+      "page": 16,
+      "section": "§5.4, Unbalanced External Capacitors",
+      "excerpt": "unbalanced capacitive loads will affect the duty cycle of the oscillation and should not be used."
+    },
+    "avr.xtal.layout": {
+      "source": "microchip-an2519",
+      "page": 17,
+      "section": "§5.6, PCB Layout",
+      "excerpt": "the resonator is placed as close as possible to the AVR device and shield the resonator by surrounding it with a ground plane."
+    },
+    "avr.xtal.unused": {
+      "source": "microchip-an2519",
+      "page": 18,
+      "section": "§6, Unused XTAL Pins",
+      "excerpt": "If XTAL pins are not in use, they should be tied to ground."
+    },
+    "avr.xtal.pb": {
+      "source": "microchip-an2519",
+      "page": 19,
+      "section": "§7, Example Layout, note",
+      "excerpt": "For ATmega PB devices, the total amount of capacitance must not exceed 22pF."
     }
   }
 }
