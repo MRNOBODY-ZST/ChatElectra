@@ -1,6 +1,6 @@
 # ChatElectra 本地 PCB 知识库
 
-这个目录收录 102 张工程知识卡。63 份 ChatElectra 冻结材料与 3 份厂商指南（乐鑫指南按 3 个源文件登记，TI 与 Microchip 各 1 份 PDF，共 5 份厂商来源），共提供 271 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
+这个目录收录 297 张工程知识卡。63 份 ChatElectra 冻结材料与 22 份厂商来源（乐鑫指南的 3 个源文件，加上 TI、Microchip、ST、Analog Devices、Infineon、AMD 的 19 份 PDF），共提供 687 处证据。源码和实测材料可定位到修订和行号，原厂 PDF 可定位到文档版次、页码和表格。每张卡写明适用范围、仍需采集的输入和出处。普通查阅只需 Python 3.11+ 和支持 FTS5 的标准库 SQLite。
 
 ```powershell
 python knowledge/kb.py scopes
@@ -105,7 +105,7 @@ python -m unittest discover -s knowledge
 
 增加条目时，在 [证据清单](evidence.json) 登记来源修订、版权归属、定位与少量必要原文；在 [知识卡](cards.json) 说明适用范围、限制和引用 ID。新增设备范围须在 `SCOPES` 注册，并为该范围添加正例及型号不匹配反例。第一条核验命令检查本地固定修订及工作树漂移，列出受影响卡片。第二条命令还会访问清单中固定修订的乐鑫源码，核对全文哈希与每段引文。浅克隆没有历史对象时，以工作树文件与固定哈希核对。
 
-当前的开发问题集含 138 个正例与 17 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 130/138 和 137/138，稀疏向量命中 132/138 和 138/138，两路融合命中 131/138 和 138/138。三种模式均正确返回 17 个空结果。仅使用 BM25 时，英文 “Retrying after timeout” 问题仍未召回重试卡。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
+当前的开发问题集含 333 个正例与 33 个无证据问题，每道正例指定一张应召回的卡。按首位和前五位统计，BM25 分别命中 297/333 和 332/333，稀疏向量命中 297/333 和 333/333，两路融合命中 297/333 和 333/333。三种模式均正确返回 33 个空结果。仅使用 BM25 时，英文 “Retrying after timeout” 问题仍未召回重试卡。评测脚本打印该机的内存索引热查询 p95，计时从索引就绪后开始。[开发问题集](queries.json)
 
 项目资料较多时，稀疏向量使用 SQLite 倒排表，按作用域和查询词取得相关行，选出候选后才读取卡片原文。既有 0.5.0 本地资料库仍可读，下一次有内容变更的导入会建立新索引。在单作用域的 3,200 段合成资料上，28 个查询各重复 3 次，混合查询 p95 从 32.016 ms 降至 2.168 ms。三种模式的前五个 ID、分数及余弦值各自与原实现完全一致。此处只计已建库的内存热查询。运行 `python knowledge/benchmark_search.py` 可重放，`--engine` 可指定旧检出的 knowledge 目录。[数据与口径](../docs/evidence/knowledge-search-performance.json)
 
@@ -120,6 +120,8 @@ ESP32-S3 的十七张卡（原生 USB、外置主晶振、UART0 七张，`esp32s
 案例 A、四器件 ECO、案例 C 的新记录分别使用 `mcu-2l`、`eco-4l` 和 `blocked-channel` 作用域。例如运行 `python knowledge/kb.py search "垂直过孔能绕过两层闭环吗" --scope blocked-channel --limit 1`。
 
 TI SPRACU1A 与 Microchip AN2519 按文档编号、版次和官方 PDF 字节的 SHA-256 固定；库内仅收录可搜索的简短引文与中文适用条件。使用 `python knowledge/verify_sources.py --fetch` 可重新下载核对。该维护命令使用 Poppler 的 `pdftotext` 验证页内引文；日常离线查询不需要 PDF 解析器。TI 的卡分三个范围：第 1 章通用叠层与旁路电容用 `am64x-am243x-ddr-board`，第 2 章 DDR4 用 `am64x-am243x-ddr4`，第 3 章 LPDDR4 用 `am64x-am243x-lpddr4`。AN2519 的电源去耦用 `avr-decoupling`，RESET、编程接口和晶体用 `avr-hardware`。两份 PDF 的完整中文检查表在对应审查 Skill 的 `references/` 下。DDR4 的 2 ps 对应指定控制器、同一 byte 的 DQSn 到 DQn 和表 2-7 的计量条件。AVR 的 100 nF 在 AN2519 模拟供电章节表述为典型值。[TI SPRACU1A，表 2-7](https://www.ti.com/lit/an/spracu1a/spracu1a.pdf#page=20) · [Microchip AN2519，第 6 页](https://ww1.microchip.com/downloads/en/Appnotes/00002519A.pdf#page=6)
+
+2026-12-11 增加的 17 份 PDF（TI SCAA082A、SNVA021C、SNLA387、SWRA640H；Analog Devices MT-031、MT-094、MT-101；ST AN4879、AN5373、AN2867、AN1709；Microchip DS00005358A；Infineon 栅极驱动笔记与 XDPS2201E 布局规则；AMD UG1099 v2.0、UG583 v1.19 中文版、UG863 v1.12 中文版）同样按版次和 SHA-256 固定，版权归各自厂商所有。库内只有中文转述、数值和简短引文，PDF 本身不在仓库里。AMD 三份由使用者本地提供；UG583 与 UG1099 不是最新修订版，对应 Skill 要求签核前对照现行版本复核数值。中文版 PDF 的引文是中文原文。
 
 `eco-4l-bank` 可查 44 件四层板的引脚身份和两轮改位。`555-breather` 可查前置练习的 SPICE 波形与重开结果。`mcu-2l` 的制造交付、进度用时和实际铜支路来自对应的真实运行。查询“C2 到 U1.5 的去耦返回支路”，可取得该板的中心线长度与几何方法所覆盖的范围。
 
