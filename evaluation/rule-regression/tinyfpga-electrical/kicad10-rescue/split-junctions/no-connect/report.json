@@ -1,0 +1,989 @@
+{
+  "host": "JLCEDA Pro 4.1.128.eafc08c8",
+  "splitSha256": "b053c61527a2f7e554d90b0853a8eb5ca0ba1b6e83a6165b7d25bc61d76a52c0",
+  "source": [
+    {
+      "ref": "J3",
+      "pin": "4",
+      "name": "ID",
+      "symbol": "USB_OTG",
+      "unit": 1,
+      "sourceMil": [
+        2500,
+        2200
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(J3-Pad4)",
+      "libraryTypeCode": "P",
+      "kicad10Net": "unconnected-(J3-ID-Pad4)",
+      "kicad10PinType": "passive"
+    },
+    {
+      "ref": "U1",
+      "pin": "C3",
+      "name": "IOL_7B",
+      "symbol": "iCE40-LP8K-CM81",
+      "unit": 4,
+      "sourceMil": [
+        14350,
+        6450
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U1-PadC3)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U1D-IOL_7B-PadC3)",
+      "kicad10PinType": "bidirectional"
+    },
+    {
+      "ref": "U1",
+      "pin": "C4",
+      "name": "IOT_198_GBIN0",
+      "symbol": "iCE40-LP8K-CM81",
+      "unit": 6,
+      "sourceMil": [
+        11850,
+        9300
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U1-PadC4)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U1F-IOT_198_GBIN0-PadC4)",
+      "kicad10PinType": "bidirectional"
+    },
+    {
+      "ref": "U1",
+      "pin": "C5",
+      "name": "IOT_197_GBIN1",
+      "symbol": "iCE40-LP8K-CM81",
+      "unit": 6,
+      "sourceMil": [
+        11850,
+        9400
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U1-PadC5)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U1F-IOT_197_GBIN1-PadC5)",
+      "kicad10PinType": "bidirectional"
+    },
+    {
+      "ref": "U1",
+      "pin": "D3",
+      "name": "IOL_13B_GBIN7",
+      "symbol": "iCE40-LP8K-CM81",
+      "unit": 4,
+      "sourceMil": [
+        14350,
+        6750
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U1-PadD3)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U1D-IOL_13B_GBIN7-PadD3)",
+      "kicad10PinType": "bidirectional"
+    },
+    {
+      "ref": "U1",
+      "pin": "D7",
+      "name": "IOR_117",
+      "symbol": "iCE40-LP8K-CM81",
+      "unit": 5,
+      "sourceMil": [
+        11850,
+        6500
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U1-PadD7)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U1E-IOR_117-PadD7)",
+      "kicad10PinType": "bidirectional"
+    },
+    {
+      "ref": "U1",
+      "pin": "E7",
+      "name": "IOR_118",
+      "symbol": "iCE40-LP8K-CM81",
+      "unit": 5,
+      "sourceMil": [
+        11850,
+        6800
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U1-PadE7)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U1E-IOR_118-PadE7)",
+      "kicad10PinType": "bidirectional"
+    },
+    {
+      "ref": "U1",
+      "pin": "F3",
+      "name": "IOL_22B",
+      "symbol": "iCE40-LP8K-CM81",
+      "unit": 4,
+      "sourceMil": [
+        14350,
+        7350
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U1-PadF3)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U1D-IOL_22B-PadF3)",
+      "kicad10PinType": "bidirectional"
+    },
+    {
+      "ref": "U1",
+      "pin": "G5",
+      "name": "IOB_103_CBSEL0",
+      "symbol": "iCE40-LP8K-CM81",
+      "unit": 1,
+      "sourceMil": [
+        11850,
+        4900
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U1-PadG5)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U1A-IOB_103_CBSEL0-PadG5)",
+      "kicad10PinType": "bidirectional"
+    },
+    {
+      "ref": "U4",
+      "pin": "4",
+      "name": "NC",
+      "symbol": "MIC5365-1.2YC5-TR",
+      "unit": 1,
+      "sourceMil": [
+        4100,
+        4400
+      ],
+      "sourceMarkers": [],
+      "sourceWires": [],
+      "legacyNet": "Net-(U4-Pad4)",
+      "libraryTypeCode": "B",
+      "kicad10Net": "unconnected-(U4-NC-Pad4)",
+      "kicad10PinType": "bidirectional"
+    }
+  ],
+  "baseline": {
+    "binding": {
+      "project": "ad6067a46b0116f6009a248068ae4e82a86c6b5c406fddbc21315f24dbae91aa",
+      "schematic": "240b9c508235f5e1",
+      "page": "30968987fbc1647d",
+      "source": {
+        "projectId": "ad6067a46b0116f6009a248068ae4e82a86c6b5c406fddbc21315f24dbae91aa",
+        "schematicName": "TinyFPGA-BX",
+        "pageName": "TinyFPGA-BX"
+      }
+    },
+    "session": "ffcc6e2d-3fb1-4b39-95bc-4c84c6d98127",
+    "before": {
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "4",
+          "name": "ID",
+          "pinType": "Passive",
+          "noConnected": false,
+          "primitiveId": "ie588",
+          "pinId": "ie588-ie27",
+          "subPart": "1",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C3",
+          "name": "IOL_7B",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie108",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C4",
+          "name": "IOT_198_GBIN0",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie502",
+          "pinId": "ie502-ie278",
+          "subPart": "6",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C5",
+          "name": "IOT_197_GBIN1",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie502",
+          "pinId": "ie502-ie282",
+          "subPart": "6",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "D3",
+          "name": "IOL_13B_GBIN7",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie120",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "D7",
+          "name": "IOR_117",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie492",
+          "pinId": "ie492-ie181",
+          "subPart": "5",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "E7",
+          "name": "IOR_118",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie492",
+          "pinId": "ie492-ie193",
+          "subPart": "5",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "F3",
+          "name": "IOL_22B",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie144",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "G5",
+          "name": "IOB_103_CBSEL0",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie452",
+          "pinId": "ie452-ie13",
+          "subPart": "1",
+          "net": ""
+        },
+        {
+          "ref": "U4",
+          "pin": "4",
+          "name": "NC",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie608",
+          "pinId": "ie608-ie13",
+          "subPart": "1",
+          "net": ""
+        }
+      ],
+      "totalEndpoints": 224,
+      "pinNetSha256": "92e0e3a6bf8427a1f33e8fe350f603cadb30c99e3c482a4d0be811d86edf2f13",
+      "drcRuleRecords": {
+        "CHECKFLOATPIN": 1,
+        "MISSFOOTPRINT": 51,
+        "SHOWDANDLING": 6
+      },
+      "otherDrcSha256": "93d67d9fc91c826ea4c4f295c356f63559b61a638804d2173f0d8d5ae411fe31",
+      "floatingPinEntries": [
+        [
+          "30968987fbc1647d",
+          "J3",
+          "4",
+          "ie588-ie27",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C3",
+          "ie482-ie108",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C4",
+          "ie502-ie278",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C5",
+          "ie502-ie282",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "D3",
+          "ie482-ie120",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "D7",
+          "ie492-ie181",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "E7",
+          "ie492-ie193",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "F3",
+          "ie482-ie144",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "G5",
+          "ie452-ie13",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U4",
+          "4",
+          "ie608-ie13",
+          "warn"
+        ]
+      ]
+    }
+  },
+  "control": {
+    "binding": {
+      "project": "7f7752feff83ea504fa13b394223a22e8f4dc1c52bad19e98e4659062c388be0",
+      "schematic": "240b9c508235f5e1",
+      "page": "30968987fbc1647d",
+      "source": {
+        "projectId": "7f7752feff83ea504fa13b394223a22e8f4dc1c52bad19e98e4659062c388be0",
+        "schematicName": "TinyFPGA-BX",
+        "pageName": "TinyFPGA-BX"
+      }
+    },
+    "session": "f97cb44f-bea5-4b07-9519-73734c54dfcc",
+    "before": {
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "4",
+          "name": "ID",
+          "pinType": "Passive",
+          "noConnected": false,
+          "primitiveId": "ie588",
+          "pinId": "ie588-ie27",
+          "subPart": "1",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C3",
+          "name": "IOL_7B",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie108",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C4",
+          "name": "IOT_198_GBIN0",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie502",
+          "pinId": "ie502-ie278",
+          "subPart": "6",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C5",
+          "name": "IOT_197_GBIN1",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie502",
+          "pinId": "ie502-ie282",
+          "subPart": "6",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "D3",
+          "name": "IOL_13B_GBIN7",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie120",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "D7",
+          "name": "IOR_117",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie492",
+          "pinId": "ie492-ie181",
+          "subPart": "5",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "E7",
+          "name": "IOR_118",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie492",
+          "pinId": "ie492-ie193",
+          "subPart": "5",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "F3",
+          "name": "IOL_22B",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie144",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "G5",
+          "name": "IOB_103_CBSEL0",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie452",
+          "pinId": "ie452-ie13",
+          "subPart": "1",
+          "net": ""
+        },
+        {
+          "ref": "U4",
+          "pin": "4",
+          "name": "NC",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie608",
+          "pinId": "ie608-ie13",
+          "subPart": "1",
+          "net": ""
+        }
+      ],
+      "totalEndpoints": 224,
+      "pinNetSha256": "92e0e3a6bf8427a1f33e8fe350f603cadb30c99e3c482a4d0be811d86edf2f13",
+      "drcRuleRecords": {
+        "CHECKFLOATPIN": 1,
+        "MISSFOOTPRINT": 51,
+        "SHOWDANDLING": 6
+      },
+      "otherDrcSha256": "93d67d9fc91c826ea4c4f295c356f63559b61a638804d2173f0d8d5ae411fe31",
+      "floatingPinEntries": [
+        [
+          "30968987fbc1647d",
+          "J3",
+          "4",
+          "ie588-ie27",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C3",
+          "ie482-ie108",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C4",
+          "ie502-ie278",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C5",
+          "ie502-ie282",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "D3",
+          "ie482-ie120",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "D7",
+          "ie492-ie181",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "E7",
+          "ie492-ie193",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "F3",
+          "ie482-ie144",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "G5",
+          "ie452-ie13",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U4",
+          "4",
+          "ie608-ie13",
+          "warn"
+        ]
+      ]
+    },
+    "write": {
+      "changed": {
+        "ok": true,
+        "value": {
+          "primitiveId": "ie588",
+          "pinId": "ie588-ie27",
+          "noConnect": true
+        }
+      },
+      "stable": {
+        "ok": true,
+        "timeout": false,
+        "startTime": 1796968086976,
+        "endTime": 1796968087203
+      },
+      "saved": true,
+      "persisted": {
+        "ok": true,
+        "value": {
+          "waitedMs": 152,
+          "pendingDocs": []
+        }
+      }
+    },
+    "after": {
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "4",
+          "name": "ID",
+          "pinType": "Passive",
+          "noConnected": true,
+          "primitiveId": "ie588",
+          "pinId": "ie588-ie27",
+          "subPart": "1",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C3",
+          "name": "IOL_7B",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie108",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C4",
+          "name": "IOT_198_GBIN0",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie502",
+          "pinId": "ie502-ie278",
+          "subPart": "6",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C5",
+          "name": "IOT_197_GBIN1",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie502",
+          "pinId": "ie502-ie282",
+          "subPart": "6",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "D3",
+          "name": "IOL_13B_GBIN7",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie120",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "D7",
+          "name": "IOR_117",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie492",
+          "pinId": "ie492-ie181",
+          "subPart": "5",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "E7",
+          "name": "IOR_118",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie492",
+          "pinId": "ie492-ie193",
+          "subPart": "5",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "F3",
+          "name": "IOL_22B",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie144",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "G5",
+          "name": "IOB_103_CBSEL0",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie452",
+          "pinId": "ie452-ie13",
+          "subPart": "1",
+          "net": ""
+        },
+        {
+          "ref": "U4",
+          "pin": "4",
+          "name": "NC",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie608",
+          "pinId": "ie608-ie13",
+          "subPart": "1",
+          "net": ""
+        }
+      ],
+      "totalEndpoints": 224,
+      "pinNetSha256": "92e0e3a6bf8427a1f33e8fe350f603cadb30c99e3c482a4d0be811d86edf2f13",
+      "drcRuleRecords": {
+        "CHECKFLOATPIN": 1,
+        "MISSFOOTPRINT": 51,
+        "SHOWDANDLING": 6
+      },
+      "otherDrcSha256": "93d67d9fc91c826ea4c4f295c356f63559b61a638804d2173f0d8d5ae411fe31",
+      "floatingPinEntries": [
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C3",
+          "ie482-ie108",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C4",
+          "ie502-ie278",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C5",
+          "ie502-ie282",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "D3",
+          "ie482-ie120",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "D7",
+          "ie492-ie181",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "E7",
+          "ie492-ie193",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "F3",
+          "ie482-ie144",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "G5",
+          "ie452-ie13",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U4",
+          "4",
+          "ie608-ie13",
+          "warn"
+        ]
+      ]
+    },
+    "coldSession": "cbf1314d-ac6a-4bef-9988-6df962c2d3a9",
+    "cold": {
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "4",
+          "name": "ID",
+          "pinType": "Passive",
+          "noConnected": true,
+          "primitiveId": "ie588",
+          "pinId": "ie588-ie27",
+          "subPart": "1",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C3",
+          "name": "IOL_7B",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie108",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C4",
+          "name": "IOT_198_GBIN0",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie502",
+          "pinId": "ie502-ie278",
+          "subPart": "6",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "C5",
+          "name": "IOT_197_GBIN1",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie502",
+          "pinId": "ie502-ie282",
+          "subPart": "6",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "D3",
+          "name": "IOL_13B_GBIN7",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie120",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "D7",
+          "name": "IOR_117",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie492",
+          "pinId": "ie492-ie181",
+          "subPart": "5",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "E7",
+          "name": "IOR_118",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie492",
+          "pinId": "ie492-ie193",
+          "subPart": "5",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "F3",
+          "name": "IOL_22B",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie482",
+          "pinId": "ie482-ie144",
+          "subPart": "4",
+          "net": ""
+        },
+        {
+          "ref": "U1",
+          "pin": "G5",
+          "name": "IOB_103_CBSEL0",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie452",
+          "pinId": "ie452-ie13",
+          "subPart": "1",
+          "net": ""
+        },
+        {
+          "ref": "U4",
+          "pin": "4",
+          "name": "NC",
+          "pinType": "BI",
+          "noConnected": false,
+          "primitiveId": "ie608",
+          "pinId": "ie608-ie13",
+          "subPart": "1",
+          "net": ""
+        }
+      ],
+      "totalEndpoints": 224,
+      "pinNetSha256": "92e0e3a6bf8427a1f33e8fe350f603cadb30c99e3c482a4d0be811d86edf2f13",
+      "drcRuleRecords": {
+        "CHECKFLOATPIN": 1,
+        "MISSFOOTPRINT": 51,
+        "SHOWDANDLING": 6
+      },
+      "otherDrcSha256": "93d67d9fc91c826ea4c4f295c356f63559b61a638804d2173f0d8d5ae411fe31",
+      "floatingPinEntries": [
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C3",
+          "ie482-ie108",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C4",
+          "ie502-ie278",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "C5",
+          "ie502-ie282",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "D3",
+          "ie482-ie120",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "D7",
+          "ie492-ie181",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "E7",
+          "ie492-ie193",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "F3",
+          "ie482-ie144",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U1",
+          "G5",
+          "ie452-ie13",
+          "warn"
+        ],
+        [
+          "30968987fbc1647d",
+          "U4",
+          "4",
+          "ie608-ie13",
+          "warn"
+        ]
+      ]
+    }
+  }
+}

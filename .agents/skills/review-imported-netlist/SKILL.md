@@ -36,3 +36,5 @@ python -B $check "$case/upstream-v1.json" "$case/kicad10-rescue/upgraded-sheet.j
 ```
 
 已定位拆网且有修改前后的独立页回执时，将两份宿主网表分别与同一源端表比较。TinyFPGA 的两个 GND 交点分段后，用 `$case/kicad10-rescue/split-junctions/report.json` 和 `--host-at /cold/electrical` 复算。35 个原 GND 脚全部同组，53 组同名同成员，7 组仅改名，10 个上游单脚逐脚留空。看 `unmatchedHostGroups` 是否还有实际端点组，另行核对源图有无显式 No Connect 标记。需要原图交点单位、线段身份与保存证据时，调用 `kb_show({id:"holdout.tinyfpga-ground-junctions"})`。[原生保存、冷重开与未分段对照](../../../evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/split-junctions/README.md)
+
+需要判定某脚的 No-Connect 时，先逐脚查源图的显式标记、线段和符号库电气类型。绑定目标宿主页，用 `sch_SourcePrimitiveComponent.get` 返回的 `pins[].pinId` 与画布组件引脚 ID、脚号和脚名对齐，包含多单元器件的全部单元。读取 `getState_NoConnected()` 的实际布尔值，缺值单列未知。按详细原理图 DRC 中 `CHECKFLOATPIN` 的 `primitives` 展开每个页和脚，再对照 `pinInfoMap.net`。TinyFPGA 的 U4.4 脚名为 NC，原库类型为双向，直接导入后的标记为 false。在隔离试验中，J3.4 显式加标后冷重开只少一项浮脚成员，写前写后的网表原文完全相同。对用户工程的只读审查应分别报告脚名、空网、标记和 DRC 成员。[十个孤脚和单脚标记的原生对照](../../../evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/split-junctions/no-connect/README.md)

@@ -34,7 +34,7 @@ return {project:project.uuid,boards:boards.map(b=>({name:b.name,pcb:b.pcb?.uuid,
   schematics:schematics.map(s=>({uuid:s.uuid,name:s.name,project:s.parentProjectUuid,
     pages:s.page.map(p=>({uuid:p.uuid,name:p.name,parent:p.parentSchematicUuid}))}))};
 """
-PAGE = """
+FOCUS_PAGE = """
 if(!await eda.dmt_Project.waitForReady(q.project,15000))throw Error('wrong project');
 const info=await eda.dmt_Schematic.getSchematicPageInfo(q.page);
 if(info?.parentSchematicUuid!==q.schematic)throw Error('wrong schematic');
@@ -46,6 +46,8 @@ async function guard(){
     throw Error('wrong active schematic page');
 }
 await guard();
+"""
+PAGE = FOCUS_PAGE + """
 const drawing=await eda.sys_FileManager.getDocumentSource();
 const netlist=await eda.sch_Netlist.getNetlist('JLCEDA');
 await guard();
