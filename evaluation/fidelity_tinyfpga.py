@@ -3,13 +3,15 @@
 import json
 
 from holdout import ROOT, digest
-from tinyfpga_electrical import HASHES, REV, review, review_native_pads
+from tinyfpga_electrical import HASHES, REV, read_paired_receipt, review, review_native_pads
+from tinyfpga_drc_pad_locations import review as review_markers
 
 
 ARCHIVE = ROOT / "rule-regression" / "tinyfpga-electrical"
 PINNED = {
     "upstream-v1.json": "7ab58700514a3dbf47fcef44238e77a336716ae40a618df53b77a59d820ee85f",
     "native-pads-v1.json": "b866f8e7c181cae96803d220500623e626d2e1a2f000a5e1ffe94fda5b1c7977",
+    "drc-pad-locations-v1.json": "d5db713baac7b6cd3f5770fa1b2721348ff6ee6d064beffba3498b1799f89dfd",
 }
 PCB = "TinyFPGA-BX.kicad_pcb"
 
@@ -85,6 +87,9 @@ def electrical_evidence(cache, original):
     ]
     source = native["stages"]["source"]
     pins = native["inventories"][source["inventorySha256"]]
+    markers, marker_report = archive("drc-pad-locations-v1.json")
+    if review_markers(original, read_paired_receipt(), native) != markers:
+        raise ValueError("DRC marker correspondence differs from the frozen report")
     return {
         "revision": REV,
         "sources": upstream["sources"],
@@ -110,6 +115,13 @@ def electrical_evidence(cache, original):
             "sameInventoryAcrossFourReads": len({row["inventorySha256"] for row in native["stages"].values()})
             == 1,
             "originalSchematicImported": native["originalSchematicImported"],
+            "drcMarkerCorrespondence": {
+                "report": marker_report,
+                "scope": markers["scope"],
+                "counts": markers["counts"],
+                "references": {k: v["reference"] for k, v in markers["witnesses"].items()},
+                "allFourMarkerInventoriesEqual": markers["allFourMarkerInventoriesEqual"],
+            },
         },
         "scopeLimit": "实际布铜连通、原理图在宿主中的逐脚导入结果和完整导入保真仍需独立核对。",
     }

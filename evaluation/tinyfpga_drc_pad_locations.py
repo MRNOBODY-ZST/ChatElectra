@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 from holdout import ROOT, digest, get_board
-from tinyfpga_electrical import BOARD, board_tree, children, one, read_board
+from tinyfpga_electrical import BOARD, board_tree, children, one, read_board, read_paired_receipt
 
 
 CASE = ROOT / "rule-regression"
@@ -186,10 +186,7 @@ def main():
     args = parser.parse_args()
     result = review(
         get_board(BOARD, args.cache, False),
-        read_frozen(
-            CASE / "tinyfpga-paired-workbench/trial-3.json",
-            "282f14ee2d1eb3c0b44f35ec95d9c1e91a20e828fc3abc3125794043b3381e7c",
-        ),
+        read_paired_receipt(),
         read_frozen(
             CASE / "tinyfpga-electrical/native-pads-v1.json",
             "b866f8e7c181cae96803d220500623e626d2e1a2f000a5e1ffe94fda5b1c7977",

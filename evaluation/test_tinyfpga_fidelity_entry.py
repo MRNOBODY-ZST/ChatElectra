@@ -50,6 +50,11 @@ class TinyFpgaFidelityEntry(unittest.TestCase):
         self.assertEqual(electrical["native"]["physicalPadRows"], 231)
         self.assertEqual(electrical["native"]["comparablePhysicalPads"], 130)
         self.assertEqual(electrical["native"]["counts"]["unverified-designator"], 101)
+        spatial = electrical["native"]["drcMarkerCorrespondence"]
+        self.assertEqual(spatial["counts"], {"priorUniqueNumbering": 130, "additionalSpatialRows": 28,
+                                             "spatialRowsMatchingSourceNet": 28, "unlocatedRows": 73})
+        self.assertEqual(spatial["references"], {"ie5": "J1", "ie105": "J2"})
+        self.assertTrue(spatial["allFourMarkerInventoriesEqual"])
         self.assertIs(electrical["native"]["originalSchematicImported"], False)
 
     def test_archive_is_available_without_supplementary_cache(self):

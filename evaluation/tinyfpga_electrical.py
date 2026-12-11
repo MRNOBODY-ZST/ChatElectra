@@ -18,6 +18,8 @@ from tinyfpga_legacy_schematic import read_connections
 
 BOARD = next(board for board in MANIFEST["boards"] if board["id"] == "tinyfpga-bx")
 REV = BOARD["revision"]
+PAIRED_RECEIPT = ROOT / "rule-regression" / "tinyfpga-paired-workbench" / "trial-3.json"
+PAIRED_SHA256_LF = "282f14ee2d1eb3c0b44f35ec95d9c1e91a20e828fc3abc3125794043b3381e7c"
 REPO = BOARD["repository"]
 HASHES = {
     "TinyFPGA-BX.kicad_pcb": BOARD["sourceSha256"],
@@ -312,18 +314,22 @@ def review(files):
     }
 
 
+def read_paired_receipt():
+    raw = PAIRED_RECEIPT.read_bytes().replace(b"\r\n", b"\n")
+    if digest(raw) != PAIRED_SHA256_LF:
+        raise ValueError("Unrecognized native paired-copy receipt")
+    host = json.loads(raw)
+    if host["sourceSha256"] != BOARD["sourceSha256"] or host["originalSchematicImported"] is not False:
+        raise ValueError("Unexpected host import identity")
+    return host
+
+
 def review_native_pads(files):
     from tinyfpga_native_pin_hashes import recover
 
     parts, _, _ = read_board(files["TinyFPGA-BX.kicad_pcb"])
     _, by_pin, _ = read_export(files["TinyFPGA-BX.net"])
-    receipt = ROOT / "rule-regression" / "tinyfpga-paired-workbench" / "trial-3.json"
-    raw = receipt.read_bytes().replace(b"\r\n", b"\n")
-    if digest(raw) != "282f14ee2d1eb3c0b44f35ec95d9c1e91a20e828fc3abc3125794043b3381e7c":
-        raise ValueError("Unrecognized native paired-copy receipt")
-    host = json.loads(raw)
-    if host["sourceSha256"] != BOARD["sourceSha256"] or host["originalSchematicImported"] is not False:
-        raise ValueError("Unexpected host import identity")
+    host = read_paired_receipt()
     stages, inventories = {}, {}
     for stage in ("original", "before", "source", "copy"):
         snapshot = host[stage]
@@ -344,8 +350,8 @@ def review_native_pads(files):
         "sourceRevision": REV,
         "sourcePcbSha256": BOARD["sourceSha256"],
         "sourceNetlistSha256": HASHES["TinyFPGA-BX.net"],
-        "receipt": receipt.relative_to(ROOT.parent).as_posix(),
-        "receiptSha256LF": digest(raw),
+        "receipt": PAIRED_RECEIPT.relative_to(ROOT.parent).as_posix(),
+        "receiptSha256LF": PAIRED_SHA256_LF,
         "originalSchematicImported": host["originalSchematicImported"],
         "stages": stages,
         "inventories": inventories,
