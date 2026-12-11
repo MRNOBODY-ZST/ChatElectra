@@ -20,6 +20,18 @@ const commands = new Map([
     return {...frame,location};`],
 ]);
 
+// The installed desktop plugin and the workspace checkout can have different
+// versions. Check the registered feature in the same round trip as the action.
+const features = new Map([
+  ['create_local_project',['createLocalProject','0.8.0']],
+  ['create_project_board',['createProjectBoard','0.8.0']],
+  ['list_project_boards',['listProjectBoards','0.7.0']],
+  ['open_project_board',['openProjectBoard','0.7.0']],
+  // Older builds expose locateObject, but only navigation builds implement
+  // the scaleRatio argument required for a point zoom.
+  ['show_board_object',['openProjectBoard','0.7.0']],
+]);
+
 export function decodeBoardImage(result, boardId) {
   const img = result?.image;
   if (result?.boardId !== boardId || !Number.isSafeInteger(img?.byteLength) ||
@@ -37,7 +49,11 @@ export function decodeBoardImage(result, boardId) {
 export async function boardView(invoke, action, args) {
   const code = commands.get(action);
   if (!code) throw Error('Unknown board view action');
-  const result = await invoke(code, args);
+  const feature = features.get(action);
+  const check = feature ? `const bridge = await external.chatElectra.bridgeInfo();
+    if (!bridge.tools?.includes(${JSON.stringify(feature[0])})) throw Error('[PLUGIN_FEATURE_UNAVAILABLE] 当前窗口的 ChatElectra '+
+      bridge.version+' 尚无此操作。请在扩展管理器导入并启用 ${feature[1]} 或更新版，再核对 bridgeInfo。');\n` : '';
+  const result = await invoke(check+code, args);
   if (action === 'create_local_project') {
     const expected = path.win32.join(args.folderPath,args.name,args.name+'.eprj3');
     if (!result.projectId || result.name !== args.name || typeof result.projectPath !== 'string' ||

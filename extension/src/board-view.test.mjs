@@ -24,4 +24,13 @@ describe('MCP canvas images', () => {
       'open_project_board',{projectId:'p',boardId:'other'})).rejects.toThrow();
     await expect(boardView(async()=>({projectId:'p',boards:[],pcbs:[]}), 'list_project_boards',{})).rejects.toThrow();
   });
+  it('identifies the installed version before attempting an unavailable project write or zoom',async()=>{
+    const calls=[];
+    const external={chatElectra:{bridgeInfo:async()=>({version:'0.6.1',tools:['locateObject','captureBoard']}),
+      locateObject:async()=>calls.push('zoom'),createProjectBoard:async()=>calls.push('write')}};
+    const evaluate=(code,args)=>new Function('external','__CLI__','return (async()=>{'+code+'})()')(external,{args});
+    await expect(boardView(evaluate,'create_project_board',{projectId:'p',requestId:'r'})).rejects.toThrow(/0\.6\.1.*0\.8\.0/);
+    await expect(boardView(evaluate,'show_board_object',{boardId:'b',id:'x',scaleRatio:32})).rejects.toThrow(/0\.6\.1.*0\.7\.0/);
+    expect(calls).toEqual([]);
+  });
 });
