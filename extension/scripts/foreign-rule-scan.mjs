@@ -3,6 +3,7 @@ const NET_PAGE_LIMIT = 100; // inspectBoard caps limit at 100 and sorts names be
 const MAX_RULE_SCAN_NETS = 256;
 const RULE_BATCH_SIZE = 8;
 const RULE_SCAN_MS = 45_000;
+const MIN_GROUPED_NETS = 32;
 
 // Run in Node for a single read and in the official editor invoke for a batch.
 // Each net keeps its own assignment, rule source and matrix resolution.
@@ -41,6 +42,67 @@ const batchRuleCode = `const summarize = (${foreignClearance.toString()});
   const after = await eda.dmt_SelectControl.getCurrentDocumentInfo();
   if (after?.tabId!==doc.tabId || after.uuid!==boardId || after.parentProjectUuid!==projectId) throw Error('[BOARD_CHANGED] PCB changed during rule scan');
   return {boardId,rows};`;
+
+// Runs in the editor. Reuse a normalized matrix only for identical direct
+// assignments in the same rule configuration. A fresh scan has no cache.
+async function readDirectGroups(args, summarize) {
+  const {boardId, projectId, names, net, remainingMs, maxGroups} = args;
+  const until = Date.now() + remainingMs;
+  const focused = async () => {
+    const doc = await eda.dmt_SelectControl.getCurrentDocumentInfo();
+    if (!doc?.tabId || doc.documentType !== 3 || doc.uuid !== boardId || doc.parentProjectUuid !== projectId)
+      throw Error('[BOARD_CHANGED] wrong PCB for grouped rule scan');
+    return doc.tabId;
+  };
+  const tab = await focused();
+  const snapshot = async () => {
+    try {
+      const [assignments, config, pairs, regions, regionRules] = await Promise.all([eda.pcb_Drc.getNetRules(),
+        eda.pcb_Drc.getCurrentRuleConfiguration(), eda.pcb_Drc.getNetByNetRules(),
+        eda.pcb_PrimitiveRegion.getAll(), eda.pcb_Drc.getRegionRules()]);
+      if (!Array.isArray(assignments) || !config?.config || !pairs || typeof pairs !== 'object' || Array.isArray(pairs) ||
+          !Object.values(pairs).every(list => Array.isArray(list) && !list.length) || !Array.isArray(regions) || regions.length ||
+          !Array.isArray(regionRules) || regionRules.length) return null;
+      return {assignments, signature:JSON.stringify([assignments,config,pairs])};
+    } catch { return null; }
+  };
+  const initial = await snapshot();
+  if (!initial || initial.assignments.length !== names.length) return {fallback:true};
+  const byName = new Map(), groups = new Map();
+  // Only the direct assignment schema captured from the editor is eligible.
+  const fields = new Set(['type','name','targetNet','Safe Spacing','Copper Safe Spacing','Plane Safe Spacing',
+    'Track','Net Length Range','Net Length Tolerance','Blind/Buried Via','Via Size','Plane Zone','Copper Zone',
+    'Solder Mask Expansion','Paste Mask Expansion','Creepage Distance']);
+  for (const assignment of initial.assignments) {
+    if (assignment?.type !== 'net' || typeof assignment.name !== 'string' || byName.has(assignment.name) ||
+        assignment.targetNet != null || typeof assignment['Safe Spacing'] !== 'string' || !assignment['Safe Spacing'].trim() ||
+        !Object.entries(assignment).every(([key,v]) => fields.has(key) && (v === null || typeof v === 'string'))) return {fallback:true};
+    byName.set(assignment.name,assignment);
+  }
+  for (const name of names) {
+    const assignment = byName.get(name);
+    if (!assignment) return {fallback:true};
+    if (name === net) continue;
+    const key = JSON.stringify(Object.keys(assignment).filter(k => k !== 'name').sort().map(k => [k,assignment[k]]));
+    if (!groups.has(key)) groups.set(key, {names:[], reference:assignment['Safe Spacing']});
+    groups.get(key).names.push(name);
+  }
+  if (groups.size > maxGroups) return {fallback:true};
+  const rows = [];
+  for (const group of groups.values()) {
+    if (Date.now() >= until) return {expired:true};
+    const name = group.names[0];
+    const rule = await external.chatElectra.inspectNetRules({boardId,net:name});
+    const row = summarize(rule,boardId,name);
+    if (!row || rule.assignments[0].scope !== 'net' || rule.assignments[0].name !== name ||
+        row.spacing.reference !== group.reference) return {boardId,unresolved:name};
+    rows.push({row,names:group.names});
+  }
+  const final = await snapshot();
+  if (await focused() !== tab || !final || final.signature !== initial.signature) return {changed:true};
+  return {boardId,groups:rows};
+}
+const groupedRuleCode = `return await (${readDirectGroups.toString()})(__CLI__.args, (${foreignClearance.toString()}));`;
 
 export async function scanBoardNetRules(invoke, board, net, targetClearance) {
   const { boardId } = board;
@@ -82,6 +144,35 @@ export async function scanBoardNetRules(invoke, board, net, targetClearance) {
     }
     if (!names.includes(net)) return incomplete();
     const foreign = names.filter(name => name !== net);
+    if (count >= MIN_GROUPED_NETS && board.projectId) {
+      const result = await call(groupedRuleCode,{boardId,projectId:board.projectId,names,net,
+        remainingMs:Math.ceil(end-performance.now()),maxGroups:RULE_BATCH_SIZE});
+      if (result === expired || result?.expired || performance.now() >= end) return budget('net-rule-scan-timeout');
+      if (result?.changed) return unsupported('source-rules-changed-during-scan');
+      if (!result?.fallback) {
+        if (result?.boardId !== boardId) return incomplete();
+        if (foreign.includes(result.unresolved)) return unresolved(result.unresolved);
+        if (!Array.isArray(result.groups) || !result.groups.length) return incomplete();
+        const members = new Map();
+        for (const {row,names:group} of result.groups) {
+          if (!Array.isArray(group) || !row || row.net !== group[0] || !row.spacing?.reference || !row.table ||
+              !Number.isFinite(row.clearanceMil) || row.clearanceMil < 0) return incomplete();
+          for (const name of group) {
+            if (members.has(name)) return incomplete();
+            members.set(name,row);
+          }
+        }
+        if (members.size !== foreign.length) return incomplete();
+        for (const name of foreign) {
+          const row = members.get(name);
+          if (!row) return incomplete();
+          if (row.clearanceMil > targetClearance) foreignSpacing.push({...row,net:name});
+          clearanceMil=Math.max(clearanceMil,row.clearanceMil);
+        }
+        return {clearanceMil,foreignSpacing,netScan:{nets:count,pages,checkedForeignNets:members.size,
+          strategy:'identical-direct-assignments',inspectedRepresentatives:result.groups.length}};
+      }
+    }
     // Preserve the low-latency single calls on small boards.
     const size = foreign.length < RULE_BATCH_SIZE ? 1 : RULE_BATCH_SIZE;
     for (let offset=0; offset<foreign.length; offset+=size) {
