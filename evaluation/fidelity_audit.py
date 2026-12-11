@@ -193,11 +193,15 @@ def audit(board, cache, trial=None):
     # Older receipts contain selective counts and comparisons. No complete raw
     # pre-run native snapshot is stored here. Never use an empty artifact in its place.
     remaining = [item(k, "unverified", v, {"reason":"complete-semantic-captures-unavailable"}) for k,v in DOMAINS.items()]
+    extra = {}
+    if board["id"] == "tinyfpga-bx":
+        from fidelity_tinyfpga import electrical_evidence
+        extra["tinyfpgaElectrical"] = electrical_evidence(cache, original)
     return {"board": board["id"], "sourceSha256": digest(original), "maskedSha256": digest(masked),
             "nativeFidelity": all(r["status"] == "verified" for r in remaining),
             "scope": "retrospective evidence audit; no score or matrix mutation",
             "importObservations": partial, "fullImportGates": remaining,
-            **({"trial": inspect_trial(trial, preflight, board)} if trial else {})}
+            **extra, **({"trial": inspect_trial(trial, preflight, board)} if trial else {})}
 
 
 if __name__ == "__main__":

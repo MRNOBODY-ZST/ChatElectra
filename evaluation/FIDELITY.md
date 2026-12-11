@@ -47,6 +47,18 @@ Qwiic 专项检查对照冻结 EAGLE 源、原生间距表和两份实机回执�
 
 ESP32-PoE 的板边绘图线宽在导入后确有差异。铣刀轨迹、加工补偿、成品尺寸及独立钻孔仍需相应制造证据。整板保真继续按下文的七个维度复核。[板源、许可与修订](holdout-v1.json)
 
+## TinyFPGA-BX 的原图归网与宿主焊盘
+
+`python evaluation/fidelity_audit.py --board tinyfpga-bx` 的 `tinyfpgaElectrical` 包含固定上游修订、五份输入的 URL 与 SHA-256、两份项目归档的路径与摘要。若本机仅有原有留出板 PCB 与许可证缓存，入口仍可离线核对归档并显示结果，`cacheReplay.status` 为 `not-cached`。按返回的 `fetchCommand` 在需要时获取补充源文件，再运行同一入口。两份结果都在本机逐字段复现后状态为 `replayed`。如果缓存摘要不符，`invalid-cache` 会列出涉事文件，此时所示数值来自固定归档。[完整逐脚数据与独立复算](rule-regression/tinyfpga-electrical/README.md)
+
+| 范围 | 归档中的实测结果 |
+| --- | --- |
+| 原理图、网表与 PCB | 从原图导线、符号与标签独立重建 70 个连通组，70/70 与网表端点集合一致，其中 17 个原图连通组无显式网名。224 个逻辑端点对应 231 个有号物理焊盘，每个焊盘的归网声明均匹配。|
+| 元件封装 | J3 原图指定 `Connectors:USB_Micro-B`，PCB 采用 Molex 47346-0001。U5 原图指定带 `1EP` 的 SOIC-8 封装，PCB 使用相同节距的 SOIC-8 封装。输出含双方完整库名。另外一个 PCB 虚拟 OSHW 标志没有焊盘。|
+| 宿主实体焊盘 | 四次原生回读的焊盘记录相同。231/231 个物理焊盘的网名得到指纹验证。按包含重复项的完整焊盘编号集合，7 个器件、130 个物理焊盘能唯一绑定到上游位号并逐脚核对；其余 101 项存在多个候选位号。|
+
+实际铜连通需查保存重开后的铜段、飞线与 DRC。导入输入只含 PCB，宿主生成的图页没有上游原理图的电气器件，`nativeFidelity` 和七项完整导入门槛继续按原有判据报告。[配对副本铜路与原理图模板对照](rule-regression/tinyfpga-paired-workbench/README.md)
+
 ## 历史门槛如何解读
 
 冻结的 `run_native.py` 对所有板发出 `nativeFidelity=false`，只在返回 `observed` 后计算走线结果。其中 `maskRestored` 要求正好一条新增线在原层匹配原始线宽和两端点，0.001 mil 容差，允许端点掉头。两段共线铜在物理上可能等效，但按冻结的单段要求不能计为恢复。原生作业完成或源网飞线为零均不足以替代这项复核。
