@@ -622,6 +622,166 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "保留英文原文与版本，中文摘要解释 ESP32-S3 的适用条件与板上审查所需字段。"
+    },
+    "ti-scaa082a": {
+      "format": "pdf",
+      "title": "High-Speed Layout Guidelines",
+      "publisher": "Texas Instruments",
+      "revision": "SCAA082A, November 2006, Revised August 2017",
+      "url": "https://www.ti.com/lit/an/scaa082a/scaa082a.pdf",
+      "upstream": "https://www.ti.com/lit/an/scaa082a/scaa082a.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "24681796ac36e50f9c6ef5e0b98945b6236ddb9fa620da97597ba62a85990206"
+    },
+    "adi-mt094": {
+      "format": "pdf",
+      "title": "MT-094 Tutorial: Microstrip and Stripline Design",
+      "publisher": "Analog Devices",
+      "revision": "MT-094, Rev.0, 01/09, WK",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-094.pdf",
+      "upstream": "https://www.analog.com/media/en/training-seminars/tutorials/MT-094.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "bc91bcd6abb465122cb3c68d1051385697c998b025128cd57f119660bae6b646"
+    },
+    "st-an4879": {
+      "format": "pdf",
+      "title": "AN4879 Introduction to USB hardware and PCB guidelines using STM32 MCUs",
+      "publisher": "STMicroelectronics",
+      "revision": "AN4879 Rev 13, October 2026",
+      "url": "https://www.st.com/resource/en/application_note/an4879-introduction-to-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf",
+      "upstream": "https://www.st.com/resource/en/application_note/an4879-introduction-to-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "a5fd13b823bcc1d60c118f5320aef16bc332fccdd9b8bc3f898c6096d2251959"
+    },
+    "ti-snla387": {
+      "format": "pdf",
+      "title": "Ethernet PHY PCB Design Layout Checklist",
+      "publisher": "Texas Instruments",
+      "revision": "SNLA387, June 2021",
+      "url": "https://www.ti.com/lit/an/snla387/snla387.pdf",
+      "upstream": "https://www.ti.com/lit/an/snla387/snla387.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "6c8682fdb4e3db76352a8d77abec00bcfe4d1b2b84553bf81194aa6f89162b12"
+    },
+    "microchip-lan969x": {
+      "format": "pdf",
+      "title": "LAN969x Hardware Design Checklist",
+      "publisher": "Microchip Technology",
+      "revision": "DS00005358A, initial release 04-05-24 (2024)",
+      "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DesignChecklist/LAN969x-Hardware-Design-Checklist-DS00005358.pdf",
+      "upstream": "https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DesignChecklist/LAN969x-Hardware-Design-Checklist-DS00005358.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "4987b738ec399fff3881c3745e346c8ee052ddb91f72233601fa0ee92b9f12da"
+    },
+    "ti-snva021c": {
+      "format": "pdf",
+      "title": "AN-1149 Layout Guidelines for Switching Power Supplies",
+      "publisher": "Texas Instruments",
+      "revision": "SNVA021C, October 1999, Revised April 2013",
+      "url": "https://www.ti.com/lit/an/snva021c/snva021c.pdf",
+      "upstream": "https://www.ti.com/lit/an/snva021c/snva021c.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "b094d3c5a7b7cdd9dbe58da06b9127970fe596643123d6663f30313ebc57ce73"
+    },
+    "infineon-gate-driver-layout": {
+      "format": "pdf",
+      "title": "PCB layout guidelines for MOSFET gate driver, Part I: 2EDN/1EDN family",
+      "publisher": "Infineon Technologies AG",
+      "revision": "AN_1801_PL52_1801_132230, V 1.0, 2018-01-31",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-applicationnote-gatedriver-mosfet-pcb-layout-guidelines-for-mosfet-gatedriver-applicationnotes-en.pdf",
+      "upstream": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-applicationnote-gatedriver-mosfet-pcb-layout-guidelines-for-mosfet-gatedriver-applicationnotes-en.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "584d3f5ebdf37af73e766b81e8e9d76d9bac9637251322201fe6268c9d1d2e45"
+    },
+    "infineon-xdps2201e-layout": {
+      "format": "pdf",
+      "title": "PCB Layout Rules - XDP digital power XDPS2201E",
+      "publisher": "Infineon Technologies AG",
+      "revision": "V1.0.0, 2026-11-02 (Doc ID field blank as printed)",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/57/infineon-xdps2201e-pcb-layout-rules-additionaltechnicalinformation-en.pdf",
+      "upstream": "https://www.infineon.com/assets/row/public/documents/24/57/infineon-xdps2201e-pcb-layout-rules-additionaltechnicalinformation-en.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "77c644e165fb915f8209784c44ac333df078c4f4bac14796b49656629fc1c5bc"
+    },
+    "ti-swra640h": {
+      "format": "pdf",
+      "title": "CC13xx/CC26xx Hardware Configuration and PCB Design Considerations",
+      "publisher": "Texas Instruments",
+      "revision": "SWRA640H – December 2018 – Revised May 2024",
+      "url": "https://www.ti.com/lit/an/swra640h/swra640h.pdf",
+      "upstream": "https://www.ti.com/lit/an/swra640h/swra640h.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "a2fcd2c4cb2074ea4e6eaac63f14c53d50b107d4fa2b2d0e60cfb452837ee6f6"
+    },
+    "adi-mt031": {
+      "format": "pdf",
+      "title": "MT-031 Tutorial: Grounding Data Converters and Solving the Mystery of \"AGND\" and \"DGND\"",
+      "publisher": "Analog Devices, Inc.",
+      "revision": "MT-031 Rev.A, 10/08",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf",
+      "upstream": "https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "9dd21b95f00a6d3b31648774e0fef4f456644dcf4a5f4bceccf821d4730f4128"
+    },
+    "adi-mt101": {
+      "format": "pdf",
+      "title": "MT-101 Tutorial: Decoupling Techniques",
+      "publisher": "Analog Devices, Inc.",
+      "revision": "MT-101 Rev.0, 03/09",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf",
+      "upstream": "https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "d7d7ab776638cd79a2934521adc37df1a9229e2538ee45255df32635d6a9d507"
+    },
+    "st-an5373": {
+      "format": "pdf",
+      "title": "Getting started with STM32U5 MCU hardware development",
+      "publisher": "STMicroelectronics",
+      "revision": "AN5373 Rev 7, November 2023",
+      "url": "https://www.st.com/resource/en/application_note/an5373-getting-started-with-stm32u575585-mcu-hardware-development-stmicroelectronics.pdf",
+      "upstream": "https://www.st.com/resource/en/application_note/an5373-getting-started-with-stm32u575585-mcu-hardware-development-stmicroelectronics.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "03d7110a104179d6ced7633ff3ed56d3445045181943c2df651d1c9dc4daa4b1"
+    },
+    "st-an2867": {
+      "format": "pdf",
+      "title": "Guidelines for oscillator design on STM8AF/AL/S and STM32 MCUs/MPUs",
+      "publisher": "STMicroelectronics",
+      "revision": "AN2867 Rev 25, October 2026",
+      "url": "https://www.st.com/resource/en/application_note/an2867-guidelines-for-oscillator-design-on-stm8afals-and-stm32-mcusmpus-stmicroelectronics.pdf",
+      "upstream": "https://www.st.com/resource/en/application_note/an2867-guidelines-for-oscillator-design-on-stm8afals-and-stm32-mcusmpus-stmicroelectronics.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "cc868fd2b301d422bb4f58c11c8d9f7214037ae4414a2da56ab9c55f78b5d578"
+    },
+    "st-an1709": {
+      "format": "pdf",
+      "title": "EMC design guide for STM8, STM32 and legacy MCUs",
+      "publisher": "STMicroelectronics",
+      "revision": "AN1709 Rev 5, May 2026",
+      "url": "https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-stm32-and-legacy-mcus-stmicroelectronics.pdf",
+      "upstream": "https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-stm32-and-legacy-mcus-stmicroelectronics.pdf",
+      "retrieved": "2026-12-11",
+      "sha256": "1ad74c7aad92364cd2f64b10dd6a8507aa1c9e6768d49df0809566cbfad3e9f0"
+    },
+    "amd-ug1099": {
+      "format": "pdf",
+      "title": "Recommended Design Rules and Strategies for BGA Devices User Guide",
+      "publisher": "AMD (Xilinx)",
+      "revision": "UG1099 (v2.0) November 23, 2022",
+      "url": "https://docs.amd.com/r/en-US/ug1099-bga-device-design-rules",
+      "upstream": "https://docs.amd.com/r/en-US/ug1099-bga-device-design-rules",
+      "retrieved": "2026-12-11",
+      "sha256": "9f486b9e2c6837edd2766db957172b432a88a71b72297207b15ea50829e4d026"
+    },
+    "amd-ug583": {
+      "format": "pdf",
+      "title": "UltraScale 架构 PCB 设计用户指南",
+      "publisher": "Xilinx, Inc.（现 AMD）",
+      "revision": "UG583 (v1.19) 2020 年 9 月 2 日",
+      "url": "https://docs.amd.com/r/zh-CN/ug583-ultrascale-pcb-design",
+      "upstream": "https://docs.amd.com/r/zh-CN/ug583-ultrascale-pcb-design",
+      "retrieved": "2026-12-11",
+      "sha256": "68ad50406415467b4b2c988958137bd8cbaa9855c3fc061f14583a2313bc6dc7"
     }
   },
   "passages": {
@@ -2604,6 +2764,1980 @@
       "page": 19,
       "section": "§7, Example Layout, note",
       "excerpt": "For ATmega PB devices, the total amount of capacitance must not exceed 22pF."
+    },
+    "hs.ti.crosstalk-2w": {
+      "source": "ti-scaa082a",
+      "page": 8,
+      "section": "§1.4 Crosstalk",
+      "excerpt": "To minimize the effects on crosstalk on adjacent traces, keep them at least 2 times the trace width apart."
+    },
+    "hs.ti.spacing-2-3w": {
+      "source": "ti-scaa082a",
+      "page": 17,
+      "section": "§2.5, tips for routing traces and the use of vias",
+      "excerpt": "To minimize crosstalk, the distance between two traces should be approximately 2 to 3 times the width of the trace."
+    },
+    "hs.ti.diff-length": {
+      "source": "ti-scaa082a",
+      "page": 8,
+      "section": "§1.5 Differential Signals",
+      "excerpt": "To achieve this, the traces for both signals must have the same length so that the propagation delay times are equal."
+    },
+    "hs.ti.diff-close": {
+      "source": "ti-scaa082a",
+      "page": 17,
+      "section": "§2.5, tips for routing traces and the use of vias",
+      "excerpt": "Differential traces should be routed as close as possible to get a high coupling factor."
+    },
+    "hs.ti.diff-via": {
+      "source": "ti-scaa082a",
+      "page": 14,
+      "section": "§2.5 Traces, Vias, and Other PCB Components",
+      "excerpt": "Avoid vias in differential traces. If it is impossible to avoid them, use vias in both traces or compensate the delay also in the other trace."
+    },
+    "hs.ti.return-under": {
+      "source": "ti-scaa082a",
+      "page": 9,
+      "section": "§1.6 Return Current and Loop Areas",
+      "excerpt": "The designer has to make sure that the return current can flow directly underneath the signal trace."
+    },
+    "hs.ti.no-slots": {
+      "source": "ti-scaa082a",
+      "page": 9,
+      "section": "§1.6 Return Current and Loop Areas",
+      "excerpt": "The best solution is to avoid any slots in the ground reference plane."
+    },
+    "hs.ti.gap": {
+      "source": "ti-scaa082a",
+      "page": 12,
+      "section": "§2.3 Power and Ground Planes, if split ground planes are essential",
+      "excerpt": "Do not route signals over a gap. Always strive for the return current flow with the smallest loop area."
+    },
+    "hs.ti.single-point": {
+      "source": "ti-scaa082a",
+      "page": 12,
+      "section": "§2.3 Power and Ground Planes, if split ground planes are essential",
+      "excerpt": "Connect split ground planes only at one point. More common ground connections can create ground loops, and this increases radiation."
+    },
+    "hs.ti.stackup-4l": {
+      "source": "ti-scaa082a",
+      "page": 9,
+      "section": "§2.2 Board Stackup",
+      "excerpt": "Generally, the use of microstrip traces needs at least two layers, whereas one of them must be a GND plane. Better is the use of a four-layer PCB, with a GND and a VCC plane and two signal layers."
+    },
+    "hs.ti.ground-plane": {
+      "source": "ti-scaa082a",
+      "page": 10,
+      "section": "§2.2 Board Stackup",
+      "excerpt": "It is necessary in high-speed designs to have at least one complete ground plane as a reference for microstrip traces for sensitive signals."
+    },
+    "hs.ti.decap-close": {
+      "source": "ti-scaa082a",
+      "page": 13,
+      "section": "§2.4 Decoupling Capacitors, general rules for placing capacitors",
+      "excerpt": "Place the lowest valued capacitor as close as possible to the device to minimize the inductive influence of the trace."
+    },
+    "hs.ti.decap-vias": {
+      "source": "ti-scaa082a",
+      "page": 13,
+      "section": "§2.4 Decoupling Capacitors, general rules for placing capacitors",
+      "excerpt": "Connect the pad of the capacitor directly with a via to the ground plane. Use two or three vias to get a low-impedance connection to ground."
+    },
+    "hs.ti.bends": {
+      "source": "ti-scaa082a",
+      "page": 14,
+      "section": "§2.5 Traces, Vias, and Other PCB Components",
+      "excerpt": "Avoid right-angle bends in a trace and try to route them at least with two 45° corners."
+    },
+    "hs.ti.orthogonal": {
+      "source": "ti-scaa082a",
+      "page": 17,
+      "section": "§2.5, tips for routing traces and the use of vias",
+      "excerpt": "Route the traces orthogonally to each other on adjacent layers to avoid coupling."
+    },
+    "hs.ti.via-ground": {
+      "source": "ti-scaa082a",
+      "page": 17,
+      "section": "§2.5, tips for routing traces and the use of vias",
+      "excerpt": "Be careful with the return current when changing the layers. Use ground vias around the signal via to make sure that the return current can flow as close as possible to the signal (see Figure 14)."
+    },
+    "hs.ti.via-stub": {
+      "source": "ti-scaa082a",
+      "page": 17,
+      "section": "§2.5, tips for routing traces and the use of vias",
+      "excerpt": "Consider stubs created by vias. If necessary, use blind vias or buried vias (see Figure 16)."
+    },
+    "hs.ti.clock-length": {
+      "source": "ti-scaa082a",
+      "page": 18,
+      "section": "§2.6 Clock Distribution",
+      "excerpt": "Be careful with trace length in a clock distribution layout. Consider the delay for each trace. The best solution is to route these signals with the same length."
+    },
+    "hs.ti.clock-branch": {
+      "source": "ti-scaa082a",
+      "page": 18,
+      "section": "§2.6 Clock Distribution",
+      "excerpt": "Avoid branches to reduce reflections. Use a clock driver to distribute the signal to every device and consider a proper termination."
+    },
+    "hs.adi.terminate-half-rise": {
+      "source": "adi-mt094",
+      "page": 1,
+      "section": "Introduction",
+      "excerpt": "Terminate the transmission line in its characteristic impedance when the one-way propagation delay of the PCB track is equal to or greater than one-half the applied signal rise/fall time (whichever edge is faster)."
+    },
+    "hs.adi.two-inch-per-ns": {
+      "source": "adi-mt094",
+      "page": 1,
+      "section": "Introduction",
+      "excerpt": "A more conservative rule is to use a 2 inch (PCB track length)/nanosecond (rise/fall time) rule. If the signal trace exceeds this trace-length/speed criterion, then termination should be used."
+    },
+    "hs.adi.equations-approximate": {
+      "source": "adi-mt094",
+      "page": 2,
+      "section": "Designing Controlled Impedances Traces on PCBs",
+      "excerpt": "All of the existing equations are approximations, and thus accurate to varying degrees, depending upon specifics. The best known and most widely quoted equations are those of Reference 1, but even these come with application caveats."
+    },
+    "hs.adi.starting-point": {
+      "source": "adi-mt094",
+      "page": 2,
+      "section": "Designing Controlled Impedances Traces on PCBs",
+      "excerpt": "The equations quoted below are from Reference 1, and are offered here as a starting point for a design, subject to further analysis, testing and design verification."
+    },
+    "hs.adi.microstrip-units": {
+      "source": "adi-mt094",
+      "page": 3,
+      "section": "Microstrip PCB Transmission Lines, Eq. 3",
+      "excerpt": "Note that in these expressions, measurements are in common dimensions (mils)."
+    },
+    "hs.adi.microstrip-example": {
+      "source": "adi-mt094",
+      "page": 3,
+      "section": "Microstrip PCB Transmission Lines, Eq. 3 and Eq. 4",
+      "excerpt": "As an example including these calculations, a 2-layer board might use 20-mil wide (W), 1 ounce (T=1.4) copper traces separated by 10-mil (H) FR-4 (εr = 4.0) dielectric material."
+    },
+    "hs.adi.microstrip-accuracy": {
+      "source": "adi-mt094",
+      "page": 4,
+      "section": "Some Microstrip Guidelines",
+      "excerpt": "Careful readers will note that Eq. 3 predicts Zo to be about 46 Ω, generally consistent with accuracy quoted in Reference 2 (>5%). The IPC microstrip equation is most accurate between 50 and 100 Ω, but is substantially less so for lower (or higher) impedances."
+    },
+    "hs.adi.microstrip-delay": {
+      "source": "adi-mt094",
+      "page": 4,
+      "section": "Some Microstrip Guidelines, Eq. 5 and Eq. 6",
+      "excerpt": "Thus for an example PCB dielectric constant of 4.0, it can be noted that a microstrip's delay constant is about 1.63 ns/ft, or 136 ps/in."
+    },
+    "hs.adi.delay-er-only": {
+      "source": "adi-mt094",
+      "page": 4,
+      "section": "Some Microstrip Guidelines, Eq. 5",
+      "excerpt": "Interestingly, for a given geometry model, the delay constant in ns/ft is a function only of the dielectric constant, and not the trace dimensions (see Reference 6)."
+    },
+    "hs.adi.stripline-units": {
+      "source": "adi-mt094",
+      "page": 5,
+      "section": "Symmetric Stripline PCB Transmission Lines, Eq. 7",
+      "excerpt": "Here, all dimensions are again in mils, and B is the spacing between the two planes. In this symmetric geometry, note that B is also equal to 2H + T. Reference 2 indicates that the accuracy of this Reference 1 equation is typically on the order of 6%."
+    },
+    "hs.adi.stripline-ratio": {
+      "source": "adi-mt094",
+      "page": 5,
+      "section": "Symmetric Stripline PCB Transmission Lines",
+      "excerpt": "Another handy guideline for the symmetric stripline in an εr = 4.0 case is to make B a multiple of W, in the range of 2 to 2.2. This will result in an stripline impedance of about 50 Ω. Of course this rule is based on a further approximation, by neglecting T."
+    },
+    "hs.adi.stripline-delay": {
+      "source": "adi-mt094",
+      "page": 6,
+      "section": "Symmetric Stripline PCB Transmission Lines, Eq. 9 and Eq. 10",
+      "excerpt": "For a PCB dielectric constant of 4.0, it can be noted that the symmetric stripline's delay constant is almost exactly 2 ns/ft, or 170 ps/in."
+    },
+    "hs.adi.embedded-return": {
+      "source": "adi-mt094",
+      "page": 4,
+      "section": "Symmetric Stripline PCB Transmission Lines",
+      "excerpt": "As can be noted from the figure, the return current path for a high frequency signal trace is located directly above and below the signal trace on the ground/power planes. The high frequency signal is thus contained entirely inside the PCB, minimizing emissions, and providing natural shielding against incoming spurious signals."
+    },
+    "hs.adi.embedded-tradeoff": {
+      "source": "adi-mt094",
+      "page": 6,
+      "section": "Some Pros and Cons of Embedding Traces",
+      "excerpt": "As in many other engineering efforts, the decision of embedded vs. not- embedded for the PCB design becomes a tradeoff, in this case one of reduced emissions vs. ease of testing."
+    },
+    "stm32usb.pa9-abs-max": {
+      "source": "st-an4879",
+      "page": 11,
+      "section": "§2.6",
+      "excerpt": "The user must avoid the situation when the MCU is not powered, and a 5 V VBUS is connected to PA9: this violates the condition on absolute maximum ratings, and can result in permanent damage to the device. For this purpose, it is mandatory to reduce the voltage on PA9 below 4 V."
+    },
+    "stm32usb.vbus-self-powered": {
+      "source": "st-an4879",
+      "page": 11,
+      "section": "§2.6",
+      "excerpt": "The device is self-powered. VBUS sensing is mandatory."
+    },
+    "stm32usb.divider-values": {
+      "source": "st-an4879",
+      "page": 12,
+      "section": "§2.6.1",
+      "excerpt": "The recommended resistor divider values for VBUS detection are the following: • For VDD in the 3.0-3.6 V range: 82 kΩ (to GND), 33 kΩ (to VBUS). • For VDD in the 1.65-2.0 V range: 68 kΩ (to GND), 82 kΩ (to VBUS)."
+    },
+    "stm32usb.divider-tolerance": {
+      "source": "st-an4879",
+      "page": 12,
+      "section": "§2.6.1",
+      "excerpt": "Resistor values have been assessed assuming a ± 1% tolerance. They are checked against VIL/VIH across the different STM32 families, to guarantee switching when VBUS is between 0.8 and 3.67 V."
+    },
+    "stm32usb.divider-condition": {
+      "source": "st-an4879",
+      "page": 12,
+      "section": "§2.6.1, note",
+      "excerpt": "This solution works well as long as GPIO maximum operating conditions are >= VDD+ 3.6 V"
+    },
+    "stm32usb.mosfet": {
+      "source": "st-an4879",
+      "page": 13,
+      "section": "§2.6.2",
+      "excerpt": "When the GPIO input tolerance is lower, a simple resistor divider is no longer electrically compatible. A simple and cheap way to detect VBUS presence in this case is to resort to an N-channel MOSFET, the recommended device is a 2N7002. Note that this scheme inverts the detection compared with a resistor divider (low level when VBUS is present)."
+    },
+    "stm32usb.mosfet-condition": {
+      "source": "st-an4879",
+      "page": 13,
+      "section": "§2.6.2, note",
+      "excerpt": "This solution is recommended when GPIO maximum operating conditions are < VDD+ 3.6 V"
+    },
+    "stm32usb.dp-pullup": {
+      "source": "st-an4879",
+      "page": 14,
+      "section": "§3.1.1",
+      "excerpt": "To be compliant with the USB 2.0 full-speed electrical specification, the USB_DP (D+) pin must be pulled up with a 1.5 kΩ resistor to a voltage in the 3.0 to 3.6 V range."
+    },
+    "stm32usb.dp-pullup-embedded": {
+      "source": "st-an4879",
+      "page": 14,
+      "section": "§3.1.1",
+      "excerpt": "In several STM32 MCUs, the pull-up resistor is already implemented. The user must add this resistor in other STM32 MCUs"
+    },
+    "stm32usb.dp-pullup-gated": {
+      "source": "st-an4879",
+      "page": 15,
+      "section": "§3.1.1, below figure 8",
+      "excerpt": "A DP pull-up must be connected only when VBUS is plugged. A GPIO from the MCU is used to drive it after the VBUS detection."
+    },
+    "stm32usb.vddusb-caps": {
+      "source": "st-an4879",
+      "page": 11,
+      "section": "§2.5",
+      "excerpt": "The VDDUSB pin must be connected to two external decoupling capacitors (100 nF ceramic + 1 μF tantalum or ceramic)"
+    },
+    "stm32usb.vddusb-sequence": {
+      "source": "st-an4879",
+      "page": 11,
+      "section": "§2.5",
+      "excerpt": "When the VDDUSB is connected to a separated power supply, it is independent from VDD or VDDA, but it must be the last supply to be provided and the first to be removed."
+    },
+    "stm32usb.usb-voltage": {
+      "source": "st-an4879",
+      "page": 11,
+      "section": "§2.5",
+      "excerpt": "For USB transceivers, the operating voltage ranges between 3.0 and 3.6 V."
+    },
+    "stm32usb.clock-48mhz": {
+      "source": "st-an4879",
+      "page": 10,
+      "section": "§2.4",
+      "excerpt": "The FS USB device/OTG requires a precise 48 MHz clock. This frequency can be generated from the internal main PLL, or by the internal 48 MHz oscillator."
+    },
+    "stm32usb.clock-crystal-less": {
+      "source": "st-an4879",
+      "page": 10,
+      "section": "§2.4",
+      "excerpt": "The USB data stream itself (SOF signalization), no external resonator/ crystal is needed (this feature is only available for devices embedding a crystal-less USB 2.0 FS device interface)"
+    },
+    "stm32usb.clock-hsi": {
+      "source": "st-an4879",
+      "page": 22,
+      "section": "§4 FAQ",
+      "excerpt": "Yes, this is possible. HSE ON with an external crystal or HSE in bypass mode are required, but HSI cannot be used."
+    },
+    "stm32usb.esd-standards": {
+      "source": "st-an4879",
+      "page": 8,
+      "section": "§2.3",
+      "excerpt": "Protection against ESD and EMI is needed. The system must comply with both the JESD22-A114D (also known as HBM) and the IEC 61000-4-2 standards."
+    },
+    "stm32usb.esd-placement": {
+      "source": "st-an4879",
+      "page": 10,
+      "section": "§2.3",
+      "excerpt": "To improve the protection against high ESD surges (and then to meet the conditions requested by the standards), dedicated components have to be placed as close as possible to the receptacle (see the table below)."
+    },
+    "stm32usb.otg-vbus-cap": {
+      "source": "st-an4879",
+      "page": 17,
+      "section": "§3.3",
+      "excerpt": "The OTG specification requires the use of a capacitor (maximum value 4.7 μF) on VBUS."
+    },
+    "stm32usb.otg-vbus-route": {
+      "source": "st-an4879",
+      "page": 17,
+      "section": "§3.3",
+      "excerpt": "When an overcurrent is detected, the information is sent to the STM32 software, which alerts the user about the issue (it is recommended to route VBUS far from DP/DM)."
+    },
+    "stm32usb.otg-power-switch": {
+      "source": "st-an4879",
+      "page": 17,
+      "section": "§3.3",
+      "excerpt": "A power switch (such as STMPS2151STR) is required."
+    },
+    "stm32usb.hs-phy-cap": {
+      "source": "st-an4879",
+      "page": 19,
+      "section": "§3.5",
+      "excerpt": "An external capacitor of 2.2 μF must be connected on the VDD12OTGHS pin."
+    },
+    "stm32usb.hs-phy-rext": {
+      "source": "st-an4879",
+      "page": 19,
+      "section": "§3.5",
+      "excerpt": "The HS PHY has an OTG_HS_REXT pin needed for calibration. This pin must be connected to GND via an external precision resistor (3 KΩ ± 1%)."
+    },
+    "stm32usb.hs-routing-ref": {
+      "source": "st-an4879",
+      "page": 17,
+      "section": "§3.4",
+      "excerpt": "The USB standards propose routing guidelines for high-speed USB platforms in the High Speed USB Platform Design Guidelines document available on the USB-IF website."
+    },
+    "stm32usb.hs-driver-impedance": {
+      "source": "st-an4879",
+      "page": 17,
+      "section": "§3.4, note",
+      "excerpt": "For a full-speed driver that is part of a high-speed driver, the impedance is 45 Ω ± 10%."
+    },
+    "stm32usb.ulpi-crystal": {
+      "source": "st-an4879",
+      "page": 18,
+      "section": "§3.4",
+      "excerpt": "Because the ULPI PHY is the controller of an ULPI CLK, a crystal oscillator is required to guarantee clock precision for the ULPI sampling and for the USB HS data sampling."
+    },
+    "stm32usb.no-series-resistor": {
+      "source": "st-an4879",
+      "page": 22,
+      "section": "§4 FAQ",
+      "excerpt": "Yes. On the internal USB PHYs, the matching output impedance is already embedded in the pad transceiver and is in line with the USB specification. No external resistors are needed."
+    },
+    "tieth.clock": {
+      "source": "ti-snla387",
+      "page": 2,
+      "section": "§2 PHY Design Checklist, Clock Source",
+      "excerpt": "The oscillator should be placed close to the PHY."
+    },
+    "tieth.crystal-one-device": {
+      "source": "ti-snla387",
+      "page": 2,
+      "section": "§2 PHY Design Checklist, Clock Source",
+      "excerpt": "A crystal should never be driving more than one device."
+    },
+    "tieth.rbias": {
+      "source": "ti-snla387",
+      "page": 2,
+      "section": "§2 PHY Design Checklist, RBIAS Resistor",
+      "excerpt": "The RBIAS Resistor should also be placed close to the PHY."
+    },
+    "tieth.decoupling": {
+      "source": "ti-snla387",
+      "page": 2,
+      "section": "§2 PHY Design Checklist, Decoupling Capacitors",
+      "excerpt": "Decoupling capacitors should be placed as close to the PHY as possible."
+    },
+    "tieth.mdi-length": {
+      "source": "ti-snla387",
+      "page": 2,
+      "section": "§2 PHY Design Checklist, MDI Traces",
+      "excerpt": "The total length of each MDI trace should be less than 2 inches, or 2000 mils. The traces should be length- matched within 20 mils for 1G transmissions and within 50 mils for 100M or 10M transmissions."
+    },
+    "tieth.mdi-impedance": {
+      "source": "ti-snla387",
+      "page": 2,
+      "section": "§2 PHY Design Checklist, MDI Traces",
+      "excerpt": "The typical impedance should be a 100 Ohm differential with a +/- 10% control."
+    },
+    "tieth.mdi-cable": {
+      "source": "ti-snla387",
+      "page": 2,
+      "section": "§2 PHY Design Checklist, MDI Traces",
+      "excerpt": "The impedance on the MDI traces may need to be adjusted to match the impedance of the cable."
+    },
+    "tieth.mdi-ground-spacing": {
+      "source": "ti-snla387",
+      "page": 2,
+      "section": "§2 PHY Design Checklist, MDI Traces",
+      "excerpt": "If w equals the width of the MDI trace, ground planes on the same layer should be distanced at least 3*w from the MDI trace. The preferred distance is 5*w from the MDI trace."
+    },
+    "tieth.mdi-continuous-ground": {
+      "source": "ti-snla387",
+      "page": 3,
+      "section": "§2 PHY Design Checklist, MDI Traces",
+      "excerpt": "Continuous ground is recommended on the layer under the MDI traces. The ground plane should be cut, or void, only under the components on the trace."
+    },
+    "tieth.mdi-void-layers": {
+      "source": "ti-snla387",
+      "page": 3,
+      "section": "§2 PHY Design Checklist, MDI Traces",
+      "excerpt": "For automotive applications, an all-layer void is recommended, but a two-layer void is the minimum requirement."
+    },
+    "tieth.mdi-void-distance": {
+      "source": "ti-snla387",
+      "page": 3,
+      "section": "§2 PHY Design Checklist, MDI Traces",
+      "excerpt": "The distance between the edge of the component and the edge of the void should be about 20 mils for most applications."
+    },
+    "tieth.mii-length": {
+      "source": "ti-snla387",
+      "page": 3,
+      "section": "§2 PHY Design Checklist, MII Traces",
+      "excerpt": "The total length of each MII trace should be less than 6 inches, or 6000 mils."
+    },
+    "tieth.mii-groups": {
+      "source": "ti-snla387",
+      "page": 3,
+      "section": "§2 PHY Design Checklist, MII Traces",
+      "excerpt": "RX traces must be length-matched to the other RX traces, and TX traces must be length-matched to the other TX traces."
+    },
+    "tieth.mii-impedance": {
+      "source": "ti-snla387",
+      "page": 3,
+      "section": "§2 PHY Design Checklist, MII Traces",
+      "excerpt": "The single ended impedance should be 50 Ohms +/- 10%."
+    },
+    "tieth.pair-separation": {
+      "source": "ti-snla387",
+      "page": 3,
+      "section": "§2 PHY Design Checklist, Signal Routing",
+      "excerpt": "No signals should cross unless properly separated by a ground layer. Additionally, different differential pairs must have at least 30 mils of separation between the pairs."
+    },
+    "tieth.magnetics": {
+      "source": "ti-snla387",
+      "page": 4,
+      "section": "§2 PHY Design Checklist, Magnetic Isolation",
+      "excerpt": "No metal should be under the magnetics on any layer. If metal is needed under the magnetics, it must be separated by a ground plane at the least."
+    },
+    "tieth.magnetics-rj45": {
+      "source": "ti-snla387",
+      "page": 4,
+      "section": "§2 PHY Design Checklist, Magnetic Isolation",
+      "excerpt": "Metal under the RJ45 connector with integrated magnetic is allowed."
+    },
+    "tieth.esd-side": {
+      "source": "ti-snla387",
+      "page": 4,
+      "section": "§2 PHY Design Checklist, ESD Device Selection and Layout",
+      "excerpt": "The Ethernet-specific app note recommends that the protection device be placed on the PHY side of the magnetics, rather than the connector side."
+    },
+    "tieth.earth-keepout": {
+      "source": "ti-snla387",
+      "page": 5,
+      "section": "§2 PHY Design Checklist, Earth Ground Isolation",
+      "excerpt": "Earth ground should be isolated from the rest of the board by at least 20 mil keep out on all layers."
+    },
+    "tieth.earth-resistor": {
+      "source": "ti-snla387",
+      "page": 5,
+      "section": "§2 PHY Design Checklist, Earth Ground Isolation",
+      "excerpt": "earth ground and normal ground should be connected with a capacitor and a high value resistor. A resistor of 1 MΩ or more is recommended."
+    },
+    "lan969x.decoupling": {
+      "source": "microchip-lan969x",
+      "page": 4,
+      "section": "§3.1 Power Supplies",
+      "excerpt": "Each power supply voltage should have both bulk and high-frequency decoupling capacitors. The recommended bulk capacitors are 10 μF and high frequency decoupling capacitors are 0.1 μF."
+    },
+    "lan969x.ferrite": {
+      "source": "microchip-lan969x",
+      "page": 4,
+      "section": "§3.1 Power Supplies",
+      "excerpt": "Analog supplies must be isolated from the remaining board supplies using ferrite beads."
+    },
+    "lan969x.pcie-rails": {
+      "source": "microchip-lan969x",
+      "page": 4,
+      "section": "§3.1 Power Supplies",
+      "excerpt": "Even if the PCIe is not used, the VDDHS_PCIE and VDDHV_PCIE rails must be powered."
+    },
+    "lan969x.sequence": {
+      "source": "microchip-lan969x",
+      "page": 4,
+      "section": "§3.2 Power Supply Sequencing",
+      "excerpt": "Therefore, the general power sequence is: 0.9V -> 1.2V/1.35V/1.5V -> 1.8V"
+    },
+    "lan969x.sequence-500ms": {
+      "source": "microchip-lan969x",
+      "page": 4,
+      "section": "§3.2 Power Supply Sequencing",
+      "excerpt": "Maximum of 500 ms from 0.9V to 1.8V."
+    },
+    "lan969x.reset-hold": {
+      "source": "microchip-lan969x",
+      "page": 4,
+      "section": "§3.2 Power Supply Sequencing",
+      "excerpt": "The nRESET and JTAG_nTRST input pins must be held low until all power supply voltages have reached their recommended operating condition values."
+    },
+    "lan969x.vsspll": {
+      "source": "microchip-lan969x",
+      "page": 4,
+      "section": "§3.3 Ground",
+      "excerpt": "VSSPLL must not be connected to system ground."
+    },
+    "lan969x.refclk0": {
+      "source": "microchip-lan969x",
+      "page": 5,
+      "section": "§4.0 Reference Clocks, table 4-1",
+      "excerpt": "The frequency of REFCLK0_P/N is fixed at 156.25 MHz. A quality oscillator is therefore recommended. Check P/N must be AC-coupled."
+    },
+    "lan969x.refclk-term": {
+      "source": "microchip-lan969x",
+      "page": 5,
+      "section": "§4.1 Differential Clock",
+      "excerpt": "REFCLK0_P/N and REFCLKPCIE_P/N have a common-mode input voltage of 0.9V."
+    },
+    "lan969x.serdes-ac": {
+      "source": "microchip-lan969x",
+      "page": 13,
+      "section": "§6.1 SerDes Interface",
+      "excerpt": "When the SerDes interfaces are used to connect to an external PHY, AC coupling is recommended between the switch and the external PHY."
+    },
+    "lan969x.serdes-10g": {
+      "source": "microchip-lan969x",
+      "page": 13,
+      "section": "§6.1 SerDes Interface",
+      "excerpt": "It is highly recommended to simulate all 10G traces and route them on the top or bottom layer to avoid reflections from stubs when using vias and connectors. Trace bends of 90 degrees should not be made."
+    },
+    "lan969x.serdes-unused": {
+      "source": "microchip-lan969x",
+      "page": 15,
+      "section": "§6.3 MAC-to-MAC Connections",
+      "excerpt": "Unused SerDes interfaces must be left floating."
+    },
+    "lan969x.diffpair-impedance": {
+      "source": "microchip-lan969x",
+      "page": 33,
+      "section": "§15.0 Layout Considerations",
+      "excerpt": "Must be routed as 100Ω differential traces."
+    },
+    "lan969x.diffpair-3w": {
+      "source": "microchip-lan969x",
+      "page": 33,
+      "section": "§15.0 Layout Considerations",
+      "excerpt": "The well-known rule-of-thumb of “3*W” (W = width of trace) is the absolute minimum. Allow for 5*W or even 10*W clearance wherever possible to minimize crosstalk."
+    },
+    "lan969x.diffpair-skew": {
+      "source": "microchip-lan969x",
+      "page": 33,
+      "section": "§15.0 Layout Considerations",
+      "excerpt": "Intra-pair skew (delta between lengths of P and N traces) must be as low as possible. As an example, for a 10 Gbit/sec trace, an intra-pair skew of 3 mm translates into 20 ps or 20% of a bit"
+    },
+    "lan969x.rgmii-match": {
+      "source": "microchip-lan969x",
+      "page": 16,
+      "section": "§7.1 RGMII Interface",
+      "excerpt": "Match the signal traces within 7 mm (300 mils) for best performance. All transmit signals should be matched and all receive signals should be matched. The transmit and receive signal groups do not need to be matched with each other."
+    },
+    "lan969x.rgmii-delay": {
+      "source": "microchip-lan969x",
+      "page": 16,
+      "section": "§7.1 RGMII Interface",
+      "excerpt": "If internal delay is not enabled by either LAN969x or the link partner sides, a PCB trace delay of approximately 2.0 ns is required."
+    },
+    "lan969x.rgmii-voltage": {
+      "source": "microchip-lan969x",
+      "page": 16,
+      "section": "§7.1 RGMII Interface",
+      "excerpt": "Both devices should use the same I/O supply voltage. The LAN969x has fixed 1.8V on the RGMII interfaces."
+    },
+    "lan969x.ddr-skew": {
+      "source": "microchip-lan969x",
+      "page": 8,
+      "section": "§5.3 DDR3/3L/4 Memory Controller–SDRAM Interface",
+      "excerpt": "Command lane signals must use midpoint termination at the end of the trace. The trace lengths between each DDR RAM must also match in length. The maximum skew is 1 mm."
+    },
+    "lan969x.ddr-impedance-p8": {
+      "source": "microchip-lan969x",
+      "page": 8,
+      "section": "§5.3 DDR3/3L/4 Memory Controller–SDRAM Interface",
+      "excerpt": "Trace impedance for the DDR traces should be within the range of 40Ω to 80Ω."
+    },
+    "lan969x.ddr-35mm": {
+      "source": "microchip-lan969x",
+      "page": 8,
+      "section": "§5.3 DDR3/3L/4 Memory Controller–SDRAM Interface",
+      "excerpt": "Termination resistors may not be needed. If the DDR RAM is placed close enough to the switch, trace lengths can be at a maximum of 35 mm."
+    },
+    "lan969x.ddr-impedance-p33": {
+      "source": "microchip-lan969x",
+      "page": 33,
+      "section": "§15.0 Layout Considerations, DDR SDRAM Interface",
+      "excerpt": "Trace impedance for the DDR traces should be within the 6Ω to 120Ω range."
+    },
+    "lan969x.ddr-unused": {
+      "source": "microchip-lan969x",
+      "page": 9,
+      "section": "§5.3 DDR3/3L/4 Memory Controller–SDRAM Interface",
+      "excerpt": "In that case, the VDDIODDR can be connected to VSS. VDDPLLDDR must still be connected to 1.8V."
+    },
+    "lan969x.ddr-unused-rzq": {
+      "source": "microchip-lan969x",
+      "page": 9,
+      "section": "§5.3 DDR3/3L/4 Memory Controller–SDRAM Interface",
+      "excerpt": "R77 does not need to be 240Ω. It may be any value from 200Ω to 1 kΩ."
+    },
+    "lan969x.mdio-pullup": {
+      "source": "microchip-lan969x",
+      "page": 25,
+      "section": "§11.0 MII Management Interface",
+      "excerpt": "Because the MDIO is an open-drain output, the MDIO should be pulled high with a resistor of around 1.5 kΩ. When connecting MDC/MDIO to multiple PHYs, the layout scheme in Figure 11-1 with split end termination 330Ω on MDC is recommended."
+    },
+    "lan969x.mdio-clock": {
+      "source": "microchip-lan969x",
+      "page": 25,
+      "section": "§11.0 MII Management Interface",
+      "excerpt": "The maximum clock frequency is 25 MHz."
+    },
+    "lan969x.ct-chip": {
+      "source": "microchip-lan969x",
+      "page": 30,
+      "section": "§14.0 CAT5 Media Interface",
+      "excerpt": "All chip-side transformer center taps should be independently connected to signal ground through 0.1 μF capacitors because the common-mode voltage on each pair might be different."
+    },
+    "lan969x.ct-supply": {
+      "source": "microchip-lan969x",
+      "page": 30,
+      "section": "§14.0 CAT5 Media Interface",
+      "excerpt": "Also, do not connect the center taps to a supply voltage."
+    },
+    "lan969x.ct-line": {
+      "source": "microchip-lan969x",
+      "page": 30,
+      "section": "§14.0 CAT5 Media Interface",
+      "excerpt": "The common node is then connected to chassis ground through a 1000 pF, 2 kV capacitor."
+    },
+    "lan969x.chassis-signal-ground": {
+      "source": "microchip-lan969x",
+      "page": 31,
+      "section": "§14.2 Chassis Ground",
+      "excerpt": "The signal ground should extend only to the edge of the magnetics, and there should be no signal ground under the magnetics, the connector, and the area in between."
+    },
+    "lan969x.chassis-keepout": {
+      "source": "microchip-lan969x",
+      "page": 31,
+      "section": "§14.2 Chassis Ground",
+      "excerpt": "No other voltage plane, signal trace, or com- ponent should be within 0.250 inches of this chassis ground."
+    },
+    "lan969x.pcie-ac": {
+      "source": "microchip-lan969x",
+      "page": 12,
+      "section": "§5.5.2 PCIe Gen2 End Point Interface",
+      "excerpt": "AC coupling is recommended on the PCIe link between the switch and the external CPU and also the differential PCIe reference clock."
+    },
+    "lan969x.usb-phy": {
+      "source": "microchip-lan969x",
+      "page": 21,
+      "section": "§9.0 USB Device and Host ULPI Interface",
+      "excerpt": "External USB PHY (e.g., the USB3343) is needed to provide a USB host/device interface."
+    },
+    "lan969x.usb-oc": {
+      "source": "microchip-lan969x",
+      "page": 21,
+      "section": "§9.0 USB Device and Host ULPI Interface",
+      "excerpt": "Check that the input to USB_OC_DET (USB over current detection) matches the VDDIO supply of 1.8V or need a resistor divider."
+    },
+    "smps.scope.topologies": {
+      "source": "ti-snva021c",
+      "page": 3,
+      "section": "第 3 页，适用范围段落",
+      "excerpt": "These guidelines apply for any inductive switching power supply. These include step-down (Buck), step-up (Boost), Flyback, inverting Buck/Boost, and SEPIC among others."
+    },
+    "smps.inductor.core": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§1 Inductor",
+      "excerpt": "Always try to use a low EMI inductor with a ferrite type closed core. Some examples would be toroid and encased E core inductors."
+    },
+    "smps.inductor.open-core": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§1 Inductor",
+      "excerpt": "Open core can be used if they have low EMI characteristics and are located a bit more away from the low power traces and components."
+    },
+    "smps.feedback.away": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§2 Feedback",
+      "excerpt": "Try to run the feedback trace as far from the inductor and noisy power traces as possible. You would also like the feedback trace to be as direct as possible and somewhat thick."
+    },
+    "smps.feedback.opposite-side": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§2 Feedback",
+      "excerpt": "It is often a good idea to run the feedback trace on the side of the PCB opposite of the inductor with a ground plane separating the two."
+    },
+    "smps.cap.vin": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§3 Filter Capacitors",
+      "excerpt": "When using a low value ceramic input filter capacitor, it should be located as close to the VIN pin of the IC as possible."
+    },
+    "smps.cap.feedforward": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§3 Filter Capacitors",
+      "excerpt": "Some designs require the use of a feed-forward capacitor connected from the output to the feedback pin as well, usually for stability reasons. In this case it should also be positioned as close to the IC as possible."
+    },
+    "smps.comp.close": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§4 Compensation",
+      "excerpt": "If external compensation components are needed for stability, they should also be placed closed to the IC."
+    },
+    "smps.comp.not-near-inductor": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§4 Compensation",
+      "excerpt": "These should not be located very close to the inductor as well."
+    },
+    "smps.trace.width": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§5 Traces and Ground Plane",
+      "excerpt": "Make all of the power (high current) traces as short, direct, and thick as possible. It is a good practice on a standard PCB board to make the traces an absolute minimum of 15 mils (0.381mm) per Ampere."
+    },
+    "smps.trace.grouping": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§5 Traces and Ground Plane",
+      "excerpt": "The inductor, output capacitors, and output diode should be as close to each other possible."
+    },
+    "smps.trace.grounds": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§5 Traces and Ground Plane",
+      "excerpt": "The grounds of the IC, input capacitors, output capacitors, and output diode (if applicable) should be connected close together directly to a ground plane."
+    },
+    "smps.trace.via": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§5 Traces and Ground Plane",
+      "excerpt": "It is good practice to use one standard via per 200 mA of current if the trace will need to conduct a significant amount of current from one plane to the other."
+    },
+    "smps.loop.direction": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§5 Traces and Ground Plane",
+      "excerpt": "Arrange the components so that the switching current loops curl in the same direction."
+    },
+    "smps.loop.two-states": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§5 Traces and Ground Plane",
+      "excerpt": "During each state there will be a current loop made by the power components that are currently conducting. Place the power components so that during each of the two states the current loop is conducting in the same direction."
+    },
+    "smps.heat.datasheet": {
+      "source": "ti-snva021c",
+      "page": 2,
+      "section": "§6 Heat Sinking",
+      "excerpt": "For information on using the PCB as a heatsink for that particular device, see the device-specific data sheet."
+    },
+    "gatedrv.scope.family": {
+      "source": "infineon-gate-driver-layout",
+      "page": 1,
+      "section": "About this document, Scope and purpose",
+      "excerpt": "As the 2EDN/1EDN EiceDRIVERTM family of gate drivers has powerful output stages that are capable of delivering large current peaks with fast rise and fall times at the gate of the power MOSFET to facilitate very fast voltage transitions, several guidelines must be followed when designing the PCB."
+    },
+    "gatedrv.scope.parts": {
+      "source": "infineon-gate-driver-layout",
+      "page": 2,
+      "section": "§1 Introduction",
+      "excerpt": "Non-isolated gate driver EiceDRIVERTM 2EDN7524F is applied to drive the PFC, the low-side of the primary-side LLC resonant converter, and the SR, while the EiceDRIVERTM galvanic isolated gate driver 1EDI20N12AF is applied to drive the high-side of the primary-side LLC resonant converter and Or-ing."
+    },
+    "gatedrv.gnd.plane": {
+      "source": "infineon-gate-driver-layout",
+      "page": 5,
+      "section": "§2 Create a ground plane",
+      "excerpt": "If traces are used to route the ground signal, their resistance will create voltage drops that will make different “grounds” in the PCB. To avoid that, a ground plane needs to be created with a large area of copper or even a layer for the plane reserved."
+    },
+    "gatedrv.bypass.close": {
+      "source": "infineon-gate-driver-layout",
+      "page": 6,
+      "section": "§3 Bypass capacitor for gate driver",
+      "excerpt": "The VDD bypass capacitor should be placed as close as possible to the gate driver to improve the AC noise filtering performance and reduce the lead inductance, as shown in yellow in Figure 6."
+    },
+    "gatedrv.bypass.traces": {
+      "source": "infineon-gate-driver-layout",
+      "page": 6,
+      "section": "§3 Bypass capacitor for gate driver",
+      "excerpt": "The bypass capacitor is put at the end of the gate driver package (and no further), as shown in Figure 7. The traces of VDD in purple and ground in black should be run under the package and lie very close to one another."
+    },
+    "gatedrv.bypass.ratio": {
+      "source": "infineon-gate-driver-layout",
+      "page": 7,
+      "section": "§3 Bypass capacitor for gate driver",
+      "excerpt": "As a rule of thumb, if 5 percent ripple on VDD is demanded, the value of a bypass capacitor has to be 20 times bigger than the value of the load capacitance on"
+    },
+    "gatedrv.bypass.200nf": {
+      "source": "infineon-gate-driver-layout",
+      "page": 7,
+      "section": "§3 Bypass capacitor for gate driver",
+      "excerpt": "In order to ensure the reliability of the circuit, for example with a 10 nF load, a block capacitor of at least 200 nF should be used. SMD components are highly recommended to maintain low inductances."
+    },
+    "gatedrv.bypass.10nf": {
+      "source": "infineon-gate-driver-layout",
+      "page": 7,
+      "section": "§3 Bypass capacitor for gate driver",
+      "excerpt": "If a bypass capacitor with 10 nF is used in case of the load capacitance being 10 nF, VDD fluctuates from 6 V to 15.5 V."
+    },
+    "gatedrv.gate.heading": {
+      "source": "infineon-gate-driver-layout",
+      "page": 1,
+      "section": "Table of contents, §4.1 标题（正文在第 9 页）",
+      "excerpt": "Shorten the trace between gate and driver output"
+    },
+    "gatedrv.vcc.resistor": {
+      "source": "infineon-gate-driver-layout",
+      "page": 10,
+      "section": "§4.3 Resistor at VCC",
+      "excerpt": "In order to prevent noise or peak current from the VCC pin to the VCC supply pin, a resistor valued between 4 Ω and 10 Ω can be placed between the VCC pin of the gate driver and the VCC supply pin."
+    },
+    "gatedrv.vcc.bead": {
+      "source": "infineon-gate-driver-layout",
+      "page": 10,
+      "section": "§4.3 Resistor at VCC",
+      "excerpt": "It is also recommended to place an SMD ferrite bead with a resistance around ~ 1k Ω at 100 MHz"
+    },
+    "xdps.dvdt.sources": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 5,
+      "section": "Switching noise sources - Capacitive coupling",
+      "excerpt": "VSW: due to floating HS gate driver domain ‒ VSR: drain voltage transient ‒ HFB transformer: parasitic capacitor"
+    },
+    "xdps.didt.loops": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 6,
+      "section": "Switching noise sources - Inductive coupling",
+      "excerpt": "Loop L1: HFB high-side (HS) switch turn-on ‒ Loop L2: HFB low-side (LS) switch turn-on ‒ Loop L3: SR switch turn-on ‒ Loops of the gate driver circuit ‒ Loop of the VCC supply rectifier with pulse current"
+    },
+    "xdps.gnd.tracks": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 7,
+      "section": "Switching noise sources - Resistive/inductive coupling",
+      "excerpt": "To the ground star-connection from ‒ Trace T1: bus capacitor ‒ Trace T2: HFB shunt resistor ‒ Trace T3: IC GND pin"
+    },
+    "xdps.dvdt.no-overlap": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 8,
+      "section": "General layout rules - Traces / components with high dv/dt",
+      "excerpt": "No overlapping of the HS driver domain and the IC ground, including the boost strap circuit"
+    },
+    "xdps.dvdt.short": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 8,
+      "section": "General layout rules - Traces / components with high dv/dt",
+      "excerpt": "Short PCB trace for high dv/dt signals"
+    },
+    "xdps.didt.small": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 9,
+      "section": "General layout rules - Loops with high di/dt",
+      "excerpt": "Loop area with high di/dt as small as possible"
+    },
+    "xdps.didt.which": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 9,
+      "section": "General layout rules - Loops with high di/dt",
+      "excerpt": "Loops L1 to L3 with high current ‒ Loops of the gate driver circuit ‒ Loop of the VCC supply rectifier, especially with charge pump"
+    },
+    "xdps.didt.parallel-caps": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 9,
+      "section": "General layout rules - Loops with high di/dt",
+      "excerpt": "Additional ceramic or film capacitors in parallel to the electrolytic capacitor, i.e.: bus, VCC and output capacitor"
+    },
+    "xdps.didt.film-cap": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 9,
+      "section": "General layout rules - Loops with high di/dt",
+      "excerpt": "Keep the film capacitor after the rectifier bridge close to the Cbus"
+    },
+    "xdps.didt.ic-outside": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 9,
+      "section": "General layout rules - Loops with high di/dt",
+      "excerpt": "IC and its small signal components NOT inside these current loops"
+    },
+    "xdps.gnd.star": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 10,
+      "section": "General layout rules - Resistive coupling/Grounding",
+      "excerpt": "Star-connection for ground traces"
+    },
+    "xdps.gnd.ic-only": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 10,
+      "section": "General layout rules - Resistive coupling/Grounding",
+      "excerpt": "Only connected to the IC ground"
+    },
+    "xdps.gnd.sp": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 10,
+      "section": "General layout rules - Resistive coupling/Grounding",
+      "excerpt": "SP connected to bus ground directly"
+    },
+    "xdps.vs.filter": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 12,
+      "section": "Pins requiring attention - VS pin",
+      "excerpt": "RC filter with a corner frequency around 1/10 of the minimal switching frequency"
+    },
+    "xdps.vs.shield": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 12,
+      "section": "Pins requiring attention - VS pin",
+      "excerpt": "GND shielding around this signal PCB"
+    },
+    "xdps.zcd.no-cap": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 13,
+      "section": "Pins requiring attention - ZCD pin",
+      "excerpt": "No filter capacitor, or very low value of that, to avoid additional delay to the ZCD signal"
+    },
+    "xdps.zcd.divider": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 13,
+      "section": "Pins requiring attention - ZCD pin",
+      "excerpt": "Divider resistors close to the IC ‒ Short and shielded PCB trace"
+    },
+    "xdps.fb.ground": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 14,
+      "section": "Pins requiring attention - FB pin",
+      "excerpt": "Using IC ground connection for the opto- coupler and filter elements"
+    },
+    "xdps.fb.shield": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 14,
+      "section": "Pins requiring attention - FB pin",
+      "excerpt": "Shield the feedback trace with GND plane"
+    },
+    "xdps.cs.ground": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 15,
+      "section": "Pins requiring attention - CS pin",
+      "excerpt": "Using IC ground connection for the filter elements"
+    },
+    "xdps.cs.rc": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 15,
+      "section": "Pins requiring attention - CS pin",
+      "excerpt": "with low time constant just to filter out the high frequency disturbance ‒ RC filter components close to the pin"
+    },
+    "xdps.sr.controller": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 16,
+      "section": "Other consideration - Synchronous rectification (SR)",
+      "excerpt": "SR controller close to the SR MOSFET and short PCB traces for the sensing paths – Big influence of the PCB trace inductance for the SR turn-off determination"
+    },
+    "xdps.sr.loop": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 16,
+      "section": "Other consideration - Synchronous rectification (SR)",
+      "excerpt": "Small area for the loop L3, i.e.: via a ceramic capacitor electrically in parallel to the output electrolytic capacitors"
+    },
+    "xdps.sec.ground": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 17,
+      "section": "Other consideration - Secondary side control circuit",
+      "excerpt": "Separated regulator ground polygon – For the entire to the secondary side regulator circuitry – Single line connection to the output electrolytic capacitor ground"
+    },
+    "xdps.sec.distance": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 17,
+      "section": "Other consideration - Secondary side control circuit",
+      "excerpt": "Keep distance of the entire secondary side regulator circuitry from the SR MOSFET drain and HFB transformer core"
+    },
+    "xdps.example.overlap": {
+      "source": "infineon-xdps2201e-layout",
+      "page": 21,
+      "section": "Design example - 170 W BPA board, Bottom 2-D",
+      "excerpt": "There is some overlap and coupling from the HS domain to GND, but it is not that critical in the single stage application."
+    },
+    "ccrf.p6-follow": {
+      "source": "ti-swra640h",
+      "page": 6,
+      "section": "§1.4 Reference Design Overview",
+      "excerpt": "When designing a custom board the reference design should be closely followed. Not all combinations of CC13xx/CC26xx devices and ISM bands are covered by any one reference design, but it is possible to use an RF front-end from one reference design and combine it with a compatible CC13xx/CC26xx device."
+    },
+    "ccrf.p31-follow": {
+      "source": "ti-swra640h",
+      "page": 31,
+      "section": "§9 Optimum Load Impedance",
+      "excerpt": "Due to the number of parameters that must be considered and amount of testing required for a robust design, it is strongly recommended to follow the reference design."
+    },
+    "ccrf.p17-24g-length": {
+      "source": "ti-swra640h",
+      "page": 17,
+      "section": "§4.3 Balun - 2.4GHz",
+      "excerpt": "We recommend following the reference design closely as some designs require the use of a longer path length from the RF port and the balun is optimized based on this extended length. Any attempts to shorten the extended length requires the balun and matching circuit to be re-tuned."
+    },
+    "ccrf.p16-balun": {
+      "source": "ti-swra640h",
+      "page": 16,
+      "section": "§4.2 Balun - Sub-1GHz",
+      "excerpt": "It is important to keep the balun as close and symmetrical as possible with regard to the RF ports. Therefore, the trace length from the single ended port to each of the RF pins should be equal to achieve best amplitude and phase balance."
+    },
+    "ccrf.p16-imbalance": {
+      "source": "ti-swra640h",
+      "page": 16,
+      "section": "§4.2 Balun - Sub-1GHz",
+      "excerpt": "Amplitude imbalance should be a maximum of 1.5dB and the phase imbalance a maximum of 10°."
+    },
+    "ccrf.p16-same-layout": {
+      "source": "ti-swra640h",
+      "page": 16,
+      "section": "§4.2 Balun - Sub-1GHz",
+      "excerpt": "To ensure optimal performance it is important to implement the same layout of the balun, match, and filter as in the reference design. Changing the placement of these parts might require tuning on the component values to obtain the desired performance. Tuning requires advanced RF skills and the proper equipment."
+    },
+    "ccrf.p16-ground": {
+      "source": "ti-swra640h",
+      "page": 16,
+      "section": "§4.2 Balun - Sub-1GHz",
+      "excerpt": "There must be an uninterrupted and solid ground plane under all the RF components, stretching from the antenna and all the way back to the ground vias in the chip exposed ground pad (EGP). There must not be any traces under the RF path."
+    },
+    "ccrf.p18-emsim": {
+      "source": "ti-swra640h",
+      "page": 18,
+      "section": "§4.4 LC Filter",
+      "excerpt": "If the design cannot use the reference design as-is (for example, use of a different component size) the filter balun will most likely have to be re-tuned. Simulate both the TI reference design and the custom design using an electromagnetic simulator. The two designs should have the same S21/S22."
+    },
+    "ccrf.p20-emsim": {
+      "source": "ti-swra640h",
+      "page": 20,
+      "section": "§4.11 Electromagnetic Simulation",
+      "excerpt": "If the design does not follow the reference design (for example, different filter balun component placement or component size), it is recommended to use Advanced Design System (ADS) or similar to simulate and then compare the impedances and S-parameters of the custom design with the reference design."
+    },
+    "ccrf.p15-stackup": {
+      "source": "ti-swra640h",
+      "page": 15,
+      "section": "§4.1 Board Stack-Up",
+      "excerpt": "It is important that the distance from the top layer to the ground layer matches the reference design. Deviating from the recommended board stack-up can change the parasitics and can in some cases lead to a re-design of the filter balun."
+    },
+    "ccrf.p18-lcfilter": {
+      "source": "ti-swra640h",
+      "page": 18,
+      "section": "§4.4 LC Filter",
+      "excerpt": "The LC filter should be laid out so that crosstalk between the shunt components is minimized. Figure 4-4 shows three different layouts from worse to best."
+    },
+    "ccrf.p18-lcfilter-fig": {
+      "source": "ti-swra640h",
+      "page": 18,
+      "section": "§4.4 LC Filter, figure 4-4",
+      "excerpt": "The advantage with the layout to the right is that the parasitic inductance in the PCB track (in black) between the shunt capacitor and the series inductor is in series with the inductor. In the middle figure, the parasitic inductance is in series with the shunt capacitor forming a series LC circuit."
+    },
+    "ccrf.p19-decap-via": {
+      "source": "ti-swra640h",
+      "page": 19,
+      "section": "§4.5 Decoupling Capacitors",
+      "excerpt": "Each decoupling capacitor should have a separate via to ground to minimize noise coupling (see Figure 4-5)."
+    },
+    "ccrf.p19-decap-fig": {
+      "source": "ti-swra640h",
+      "page": 19,
+      "section": "§4.5 Decoupling Capacitors, figure 4-5",
+      "excerpt": "The right side of Figure 4-5 that uses separate vias to ground has less noise coupling."
+    },
+    "ccrf.p19-decap-order": {
+      "source": "ti-swra640h",
+      "page": 19,
+      "section": "§4.5 Decoupling Capacitors",
+      "excerpt": "Ensure decoupling capacitors are on same layer as the active component for best results. • Route power into the decoupling capacitor and then into the active component."
+    },
+    "ccrf.p19-xtal": {
+      "source": "ti-swra640h",
+      "page": 19,
+      "section": "§4.6 Placement of Crystal Load Capacitors",
+      "excerpt": "Keep this signal path (crystal to CL1 to CL2 to crystal) as short as possible and use a symmetrical layout. Hence, both the capacitors' ground connections should always be as close as possible. Never route the ground connection between the capacitors or all around the crystal, because this long ground trace is sensitive to crosstalk and EMI."
+    },
+    "ccrf.p19-return": {
+      "source": "ti-swra640h",
+      "page": 19,
+      "section": "§4.7 Current Return Path",
+      "excerpt": "There needs to be a solid ground plane from the capacitor ground pad back to the chip. Figure 4-6 illustrates this. In the bad example, notice the break in ground plane on layer 2 causing a longer return path while the good example has no breaks. Failure to follow this can lead to reduced RF performance and higher spurious emissions."
+    },
+    "ccrf.p20-dcdc": {
+      "source": "ti-swra640h",
+      "page": 20,
+      "section": "§4.8 DC/DC Regulator",
+      "excerpt": "The DCDC components must be placed close to the DCDC_SW pin. The capacitor at the DC/DC regulator output (DCDC_SW pin) must have a short and direct ground connection to the chip (low impedance)."
+    },
+    "ccrf.p40-dcdc": {
+      "source": "ti-swra640h",
+      "page": 40,
+      "section": "§12.5.5 Poor Sensitivity: DCDC Layout",
+      "excerpt": "The shunt capacitor following the series inductor from the DCDC_SW pin has to have a short return path to chip ground from the ground pad (see Section 4.8). A poor DCDC layout could cause more than 5dB loss in sensitivity."
+    },
+    "ccrf.p20-tline": {
+      "source": "ti-swra640h",
+      "page": 20,
+      "section": "§4.10 Transmission Lines",
+      "excerpt": "Traces in the balun and LC filter are too short to be considered transmission lines, but longer traces, such as from the LC filter, towards the antenna should have a 50Ω impedance."
+    },
+    "ccrf.p20-antmatch": {
+      "source": "ti-swra640h",
+      "page": 20,
+      "section": "§4.9 Antenna Matching Components",
+      "excerpt": "A pi-network is recommended for antenna impedance matching. The antenna matching components should be placed as close to the antenna as possible."
+    },
+    "ccrf.p25-casing": {
+      "source": "ti-swra640h",
+      "page": 25,
+      "section": "§5.2.2 Dual-Band Antenna Match",
+      "excerpt": "Matching the antenna should be performed in the final casing of the product including all surrounding components such as batteries, displays, and so forth. Casing can affect the antenna’s resonance even if the material choice is plastic."
+    },
+    "ccrf.p33-rails": {
+      "source": "ti-swra640h",
+      "page": 33,
+      "section": "§11.1 Introduction",
+      "excerpt": "VDDS is the main power source for the wireless microcontroller and must be supplied externally with 1.8V to 3.8V."
+    },
+    "ccrf.p33-dcoupl": {
+      "source": "ti-swra640h",
+      "page": 33,
+      "section": "§11.1 Introduction",
+      "excerpt": "In boost mode, a minimum VDDS voltage of 2.1V is required. DCOUPL is supplied internally by either Digital LDO or Micro LDO depending on the power state. This power rail is trimmed to approximately 1.28V and requires an external decoupling capacitor of 1µF."
+    },
+    "ccrf.p11-xtalcaps": {
+      "source": "ti-swra640h",
+      "page": 11,
+      "section": "§3.1.1 24/48MHz Crystal",
+      "excerpt": "The internal capacitor array can be used in most use cases, but it is recommended to use external crystal loading capacitors and setting the internal XOSC tuning capacitors to zero for systems targeting compliance with ARIB STD T-108 and Chinese regulations in 470 – 510MHz frequency band as well as when using the +20dBm PA."
+    },
+    "ccrf.p35-gldo": {
+      "source": "ti-swra640h",
+      "page": 35,
+      "section": "§11.3 Global LDO Mode",
+      "excerpt": "In this mode a bulk capacitor on VDDR is still required and should be placed close to the VDDR pin. The VDDS_DCDC-pin must be connected to VDDS and the DCDC_SW should be left floating to avoid short circuiting VDDS if the DC/DC converter is mistakenly enabled from software."
+    },
+    "adignd.low-current-analog-plane": {
+      "source": "adi-mt031",
+      "page": 7,
+      "section": "Grounding and Decoupling Mixed-Signal ICs with Low Digital Currents",
+      "excerpt": "The ADCs and DACs (and other mixed-signal ICs) with low digital currents should generally be treated as analog components and also grounded and decoupled to the analog ground plane."
+    },
+    "adignd.dgnd-name": {
+      "source": "adi-mt031",
+      "page": 8,
+      "section": "Grounding and Decoupling Mixed-Signal ICs with Low Digital Currents",
+      "excerpt": "The name \"DGND\" on an IC tells us that this pin connects to the digital ground of the IC. This does not imply that this pin must be connected to the digital ground of the system."
+    },
+    "adignd.vnoise-disaster": {
+      "source": "adi-mt031",
+      "page": 8,
+      "section": "Grounding and Decoupling Mixed-Signal ICs with Low Digital Currents, Figure 5",
+      "excerpt": "Note that connecting DGND to the digital ground plane applies VNOISE across the AGND and DGND pins and invites disaster!"
+    },
+    "adignd.300mv-limit": {
+      "source": "adi-mt031",
+      "page": 9,
+      "section": "Treat the ADC Digital Outputs with Care",
+      "excerpt": "Under no circumstances should the voltage between the two ground planes exceed 300 mV, or the ICs may be damaged."
+    },
+    "adignd.300mv-latchup": {
+      "source": "adi-mt031",
+      "page": 7,
+      "section": "Separating Analog and Digital Ground Planes",
+      "excerpt": "DC or ac voltages of more than 300 mV between the two ground planes can not only damage ICs but cause false triggering of logic gates and possible latchup."
+    },
+    "adignd.one-layer-mandatory": {
+      "source": "adi-mt031",
+      "page": 15,
+      "section": "Grounding Summary",
+      "excerpt": "It is mandatory that at least one layer of the PC board be dedicated to ground plane!"
+    },
+    "adignd.75-percent": {
+      "source": "adi-mt031",
+      "page": 4,
+      "section": "Double-Sided vs. Multilayer Printed Circuit Boards",
+      "excerpt": "Nevertheless, as much area as possible should be preserved, and at least 75% should remain."
+    },
+    "adignd.islands": {
+      "source": "adi-mt031",
+      "page": 4,
+      "section": "Double-Sided vs. Multilayer Printed Circuit Boards",
+      "excerpt": "After completing an initial layout, the ground layer should be checked carefully to make sure there are no isolated ground \"islands,\" because IC ground pins located in a ground \"island\" have no current return path to the ground plane."
+    },
+    "adignd.no-single-method": {
+      "source": "adi-mt031",
+      "page": 14,
+      "section": "Grounding Summary",
+      "excerpt": "There is no single grounding method which will guarantee optimum performance 100% of the time!"
+    },
+    "adignd.hard-to-predict": {
+      "source": "adi-mt031",
+      "page": 15,
+      "section": "Grounding Summary",
+      "excerpt": "It is difficult to predict whether the \"multi-point\" (single ground plane) or the \"star\" ground (separate analog and digital ground planes) method will give best overall system performance; therefore, some experimentation with the final PC board using the jumpers may be required."
+    },
+    "adignd.start-split": {
+      "source": "adi-mt031",
+      "page": 15,
+      "section": "Grounding Summary",
+      "excerpt": "When in doubt, it is always better to start out with a split analog and digital ground plane and later connect them with jumpers, rather than to start out with a single ground plane and try and later try and split it!"
+    },
+    "adignd.several-converters": {
+      "source": "adi-mt031",
+      "page": 12,
+      "section": "The Origins of the Confusion about Mixed-Signal Grounding, Figure 8",
+      "excerpt": "In systems having several ADCs or DACs on different PCBs (or on the same PCB, for that matter), the analog and digital ground planes become connected at several points, creating the possibility of ground loops and making a single-point \"star\" ground system impossible."
+    },
+    "adignd.not-recommended-multicard": {
+      "source": "adi-mt031",
+      "page": 12,
+      "section": "The Origins of the Confusion about Mixed-Signal Grounding, Figure 8",
+      "excerpt": "For these reasons, this grounding approach is not recommended for multicard systems, and the approach previously discussed should be used for mixed signal ICs with low digital currents."
+    },
+    "adignd.high-current-alt": {
+      "source": "adi-mt031",
+      "page": 13,
+      "section": "Summary: Grounding Mixed Signal Devices with High Digital Currents in a Multicard System, Figure 10",
+      "excerpt": "The AGND of the mixed signal device is connected to the analog ground plane, and the DGND of the device is connected to the digital ground plane. The digital currents are isolated from the analog ground plane, but the noise between the two ground planes is applied directly between the AGND and DGND pins of the device."
+    },
+    "adignd.high-current-jumpers": {
+      "source": "adi-mt031",
+      "page": 14,
+      "section": "Summary: Grounding Mixed Signal Devices with High Digital Currents in a Multicard System",
+      "excerpt": "Whenever AGND and DGND pins are separated in the special case of ICs with high digital currents, provisions should be made to connect them together if necessary. Jumpers and/or strap options allow both methods to be tried to verify which gives the best overall performance in the system."
+    },
+    "adignd.clock-analog": {
+      "source": "adi-mt031",
+      "page": 10,
+      "section": "Treat the ADC Digital Outputs with Care (text before Sampling Clock Considerations)",
+      "excerpt": "The sampling clock generation circuitry should be treated like analog circuitry and also be grounded and heavily-decoupled to the analog ground plane."
+    },
+    "adignd.clock-master": {
+      "source": "adi-mt031",
+      "page": 11,
+      "section": "Sampling Clock Considerations, Figure 7",
+      "excerpt": "In either case, the original master system clock must be generated from a low phase noise oscillator, and not the clock output of a DSP, microprocessor, or microcontroller."
+    },
+    "adignd.clock-cross-plane": {
+      "source": "adi-mt031",
+      "page": 10,
+      "section": "Sampling Clock Considerations",
+      "excerpt": "Ground noise between the two planes adds directly to the clock signal and will produce excess jitter."
+    },
+    "adignd.supply-pins-decouple": {
+      "source": "adi-mt031",
+      "page": 9,
+      "section": "Treat the ADC Digital Outputs with Care, Figure 6",
+      "excerpt": "All converter power pins should be decoupled to the analog ground plane, and all logic circuit power pins should be decoupled to the digital ground plane as shown in Figure 6."
+    },
+    "adignd.vd-supply": {
+      "source": "adi-mt031",
+      "page": 9,
+      "section": "Treat the ADC Digital Outputs with Care, Figure 6",
+      "excerpt": "If the converter has a pin designated as a digital supply pin (VD), it should either be powered from a separate analog supply, or filtered as shown in the diagram."
+    },
+    "adignd.series-resistors": {
+      "source": "adi-mt031",
+      "page": 8,
+      "section": "Treat the ADC Digital Outputs with Care",
+      "excerpt": "The series resistors (labeled \"R\" in Figure 5) between the ADC output and the buffer register input help to minimize the digital transient currents which may affect converter performance."
+    },
+    "adignd.buffer-register": {
+      "source": "adi-mt031",
+      "page": 8,
+      "section": "Treat the ADC Digital Outputs with Care",
+      "excerpt": "It is always a good idea (as shown in Figure 5) to place a buffer register adjacent to the converter to isolate the converter's digital lines from noise on the data bus."
+    },
+    "adignd.no-overlap": {
+      "source": "adi-mt031",
+      "page": 6,
+      "section": "Separating Analog and Digital Ground Planes",
+      "excerpt": "These planes should not overlap in order to minimize capacitive coupling between the two."
+    },
+    "adignd.schottky": {
+      "source": "adi-mt031",
+      "page": 6,
+      "section": "Separating Analog and Digital Ground Planes, Figure 4",
+      "excerpt": "The back-to-back Schottky diodes on each PCB are inserted to prevent accidental dc voltage from developing between the two ground systems when cards are plugged and unplugged. This voltage should be kept less than 300 mV to prevent damage to ICs which have connections to both the analog and digital ground planes."
+    },
+    "adignd.connector-pins": {
+      "source": "adi-mt031",
+      "page": 5,
+      "section": "Multicard Mixed-Signal Systems",
+      "excerpt": "The PCB connector should have at least 30-40% of its pins devoted to ground, and these pins should be connected to the ground plane on the backplane motherboard."
+    },
+    "adidec.follow-datasheet": {
+      "source": "adi-mt101",
+      "page": 1,
+      "section": "What Is Proper Decoupling and Why Is It Necessary?",
+      "excerpt": "These recommendations should always be followed in order to ensure proper operation of the device."
+    },
+    "adidec.psr-not-specified": {
+      "source": "adi-mt101",
+      "page": 1,
+      "section": "What Is Proper Decoupling and Why Is It Necessary?",
+      "excerpt": "Power supply rejection of data converters and other analog and mixed-signal circuits may or may not be specified on the data sheet."
+    },
+    "adidec.bulk-cap": {
+      "source": "adi-mt101",
+      "page": 2,
+      "section": "Figure 2: What Is Proper Decoupling?",
+      "excerpt": "A large electrolytic capacitor (typically 10 µF – 100 µF) no more than 2 in. away from the chip."
+    },
+    "adidec.hf-cap": {
+      "source": "adi-mt101",
+      "page": 2,
+      "section": "Figure 2: What Is Proper Decoupling?",
+      "excerpt": "A smaller cap (typ. 0.01 µF – 0.1 µF) as physically close to the power pins of the chip as is possible."
+    },
+    "adidec.ground-plane": {
+      "source": "adi-mt101",
+      "page": 2,
+      "section": "What Is Proper Decoupling and Why Is It Necessary?",
+      "excerpt": "All decoupling capacitors must connect directly to a low impedance ground plane in order to be effective. Short traces or vias are required for this connection to minimize additional series inductance."
+    },
+    "adidec.x7r": {
+      "source": "adi-mt101",
+      "page": 6,
+      "section": "Types of Decoupling Capacitors",
+      "excerpt": "The X7R-type is preferred because it has less capacitance change as a function of dc bias voltage than the Z5U and Y5V types."
+    },
+    "adidec.resonance-16khz": {
+      "source": "adi-mt101",
+      "page": 7,
+      "section": "Resonant Circuits Formed by LC Decoupling Networks",
+      "excerpt": "However, a decoupling network composed of a 100 µF capacitor and a 1 µH inductor resonates at 16 kHz. Left unchecked, this can present a resonance problem if this frequency appears on the power line."
+    },
+    "adidec.damping-resistor": {
+      "source": "adi-mt101",
+      "page": 7,
+      "section": "Resonant Circuits Formed by LC Decoupling Networks, Figure 7",
+      "excerpt": "This is most easily done by inserting a small resistance (~10 Ω) in the power line close to the IC, as shown in the right case. The resistance should be kept as low as possible to minimize the IR drop across the resistor."
+    },
+    "adidec.ferrite-saturate": {
+      "source": "adi-mt101",
+      "page": 2,
+      "section": "What Is Proper Decoupling and Why Is It Necessary?",
+      "excerpt": "Possible caveats here would be to verify that the beads never saturate, especially when op amps are driving high output currents. When a ferrite saturates it becomes nonlinear and loses its filtering properties."
+    },
+    "adidec.ferrite-q": {
+      "source": "adi-mt101",
+      "page": 8,
+      "section": "Resonant Circuits Formed by LC Decoupling Networks, Figure 8",
+      "excerpt": "The use of a ferrite bead rather than an inductor minimizes resonance problems because the ferrite bead appears resistive above 100 kHz and will therefore lower the effective Q of the circuit."
+    },
+    "adidec.self-resonant": {
+      "source": "adi-mt101",
+      "page": 6,
+      "section": "Types of Decoupling Capacitors",
+      "excerpt": "For these and other capacitors for high frequency applications, a useful value can be ensured by selecting a capacitor which has a self-resonant frequency above the highest frequency of interest."
+    },
+    "adidec.general-purpose-electrolytic": {
+      "source": "adi-mt101",
+      "page": 5,
+      "section": "Types of Decoupling Capacitors",
+      "excerpt": "\"General purpose\" aluminum electrolytic capacitors are not recommended for most decoupling applications."
+    },
+    "adidec.close-to-chip": {
+      "source": "adi-mt101",
+      "page": 6,
+      "section": "Localized High Frequency Decoupling Recommendations, Figure 6",
+      "excerpt": "Figure 6 shows how the high frequency decoupling capacitor must be as close to the chip as possible. If it is not, the inductance of the connecting trace will have a negative impact on the effectiveness of the decoupling."
+    },
+    "adidec.trace-loop": {
+      "source": "adi-mt101",
+      "page": 7,
+      "section": "Localized High Frequency Decoupling Recommendations, Figure 6",
+      "excerpt": "In the figure on the right, however, the extra inductance and resistance in the PCB trace will cause a decrease in the effectiveness of the decoupling scheme and may cause interference problems by increasing the enclosed loop."
+    },
+    "stm32u5.p13-vdd-decoupling": {
+      "source": "st-an5373",
+      "page": 13,
+      "section": "§2.2 Power supply schemes",
+      "excerpt": "VDD pins must be connected to VDD with external decoupling capacitors: a 10 μF (typical value, 4.7 µF minimum) single tantalum or ceramic capacitor for the package, and a 100 nF ceramic capacitor for each VDD pin."
+    },
+    "stm32u5.p34-decoupling-placement": {
+      "source": "st-an5373",
+      "page": 34,
+      "section": "§7.4 Decoupling",
+      "excerpt": "These capacitors must be placed as close as possible to, or below the appropriate pins on the underside of the PCB. Typical values are 10 to 100 nF, but exact values depend on the application needs."
+    },
+    "stm32u5.p13-smps-coil": {
+      "source": "st-an5373",
+      "page": 13,
+      "section": "§2.2 Power supply schemes",
+      "excerpt": "The SMPS step-down converter requires a 2.2 μH (typical) external ceramic coil connected between VLXSMPS and VDD11 pins. In addition, two 2.2 μF capacitors on VDD11 pins are connected to the VSSSMPS pin."
+    },
+    "stm32u5.p13-vcap": {
+      "source": "st-an5373",
+      "page": 13,
+      "section": "§2.2 Power supply schemes",
+      "excerpt": "It requires a 4.7 µF (typical) external decoupling capacitor connected to VSS. If there are two VCAP pins (UFBGA169 package), each VCAP pin must be connected to a 2.2 µF (typical) capacitor (for a total around 4.4 µF)."
+    },
+    "stm32u5.p13-vdda": {
+      "source": "st-an5373",
+      "page": 13,
+      "section": "§2.2 Power supply schemes",
+      "excerpt": "The VDDA pin must be connected to two external decoupling capacitors: 100 nF ceramic and 1 μF tantalum or ceramic."
+    },
+    "stm32u5.p13-vref": {
+      "source": "st-an5373",
+      "page": 13,
+      "section": "§2.2 Power supply schemes",
+      "excerpt": "In this case, an external 100 nF + 1 μF tantalum or ceramic capacitor must be connected on this pin."
+    },
+    "stm32u5.p18-sequence-up": {
+      "source": "st-an5373",
+      "page": 18,
+      "section": "§2.3.2 General requirements",
+      "excerpt": "When VDD is below 1 V, other power supplies (VDDA, VDDIO2, and VDDUSB) must remain below VDD + 300 mV."
+    },
+    "stm32u5.p18-sequence-down": {
+      "source": "st-an5373",
+      "page": 18,
+      "section": "§2.3.3 Particular conditions during the power-down phase",
+      "excerpt": "VDDX (VDDA, VDDIO2, or VDDUSB) power rails must be switched off before VDD."
+    },
+    "stm32u5.p3-smps-unused": {
+      "source": "st-an5373",
+      "page": 3,
+      "section": "§2.1 Power supplies",
+      "excerpt": "When the SMPS is not used, it is recommended to connect both VDDSMPS and VLXSMPS to ground."
+    },
+    "stm32u5.p10-smps-unused-vdd11": {
+      "source": "st-an5373",
+      "page": 10,
+      "section": "§2.1 Power supplies, note after figure 6",
+      "excerpt": "VDD11 pins connected to VSS through two 2.2 µF capacitors as in normal mode"
+    },
+    "stm32u5.p11-vbat": {
+      "source": "st-an5373",
+      "page": 11,
+      "section": "§2.1.4 Battery backup domain",
+      "excerpt": "If no external battery is used in the application, it is recommended to connect the VBAT pin externally to VDD with a 100 nF external ceramic decoupling capacitor."
+    },
+    "stm32u5.p28-boot0": {
+      "source": "st-an5373",
+      "page": 28,
+      "section": "§5.1 Boot mode selection",
+      "excerpt": "The BOOT0 value may come from the PH3-BOOT0 pin or from an option bit depending on the value of a user option bit to free the GPIO pad if needed."
+    },
+    "stm32u5.p36-boot-standby": {
+      "source": "st-an5373",
+      "page": 36,
+      "section": "§8.1 Description, Boot mode",
+      "excerpt": "When waking up from Standby mode, the BOOT pin is sampled and the user must pay attention to its value."
+    },
+    "stm32u5.p31-jtag-floating": {
+      "source": "st-an5373",
+      "page": 31,
+      "section": "§6.2.3 Internal pull-up and pull-down resistors on JTAG pins",
+      "excerpt": "The JTAG input pins must not be floating since they are directly connected to flip-flops that control the debug mode features."
+    },
+    "stm32u5.p32-swd-pulls": {
+      "source": "st-an5373",
+      "page": 32,
+      "section": "§6.3.1 Internal pull-up and pull-down on SWD pins",
+      "excerpt": "Having embedded pull-up and pull-down resistors removes the need to add external resistors."
+    },
+    "stm32u5.p24-smps-package": {
+      "source": "st-an5373",
+      "page": 24,
+      "section": "§3.3 Pinout summary, caution after table 2",
+      "excerpt": "Packages with and without SMPS are not compatible, in almost all power supply pins of Table 2."
+    },
+    "stm32osc.p12-load-capacitance": {
+      "source": "st-an2867",
+      "page": 12,
+      "section": "§3.3 Load capacitance",
+      "excerpt": "This value is determined by the external capacitors CL1 and CL2, and the stray capacitance of the printed circuit board and connections (Cs)."
+    },
+    "stm32osc.p13-load-example": {
+      "source": "st-an2867",
+      "page": 13,
+      "section": "§3.3 Load capacitance, example",
+      "excerpt": "hence CL1 = CL2 = 20 pF."
+    },
+    "stm32osc.p13-gmcrit": {
+      "source": "st-an2867",
+      "page": 13,
+      "section": "§3.4 Oscillator transconductance",
+      "excerpt": "Assuming CL1 = CL2, and that the crystal sees the same CL on its pads as the value given by the crystal manufacturer, gmcrit is expressed as follows: gmcrit = 4 × ESR × (2πF)2 × (C0 + CL)2"
+    },
+    "stm32osc.p13-gain-margin": {
+      "source": "st-an2867",
+      "page": 13,
+      "section": "§3.4 Oscillator transconductance",
+      "excerpt": "If the oscillator transconductance parameter (gm) is specified, make sure that the gain margin ratio (gainmargin) is bigger than 5."
+    },
+    "stm32osc.p14-gm-conversion": {
+      "source": "st-an2867",
+      "page": 14,
+      "section": "§3.4 Oscillator transconductance",
+      "excerpt": "The conversion between the oscillator transconductance (gm) and the oscillation loop maximal critical transconductance (Gm_crit_max) is given by Gm_crit_max = gm / 5."
+    },
+    "stm32osc.p14-drive-level": {
+      "source": "st-an2867",
+      "page": 14,
+      "section": "§3.5.1 Calculating the drive level",
+      "excerpt": "The drive level is the power dissipated in the crystal. It must be limited, otherwise the quartz crystal can fail because of excessive mechanical vibrations."
+    },
+    "stm32osc.p16-drive-level-limit": {
+      "source": "st-an2867",
+      "page": 16,
+      "section": "§3.5.2 Another drive level measurement method",
+      "excerpt": "This value must not exceed the drive level specified by the crystal manufacturer."
+    },
+    "stm32osc.p16-rext": {
+      "source": "st-an2867",
+      "page": 16,
+      "section": "§3.5.3 Calculating the external resistor",
+      "excerpt": "Therefore, RExt = 1 / (2 π F CL2), and so, with an oscillation frequency of 8 MHz and CL2 = 15 pF, we have RExt = 1326 Ω."
+    },
+    "stm32osc.p16-rext-zero": {
+      "source": "st-an2867",
+      "page": 16,
+      "section": "§3.5.3 Calculating the external resistor",
+      "excerpt": "If the power dissipated in the selected quartz is lower than the drive level specified by the crystal manufacturer, the insertion of RExt is not recommended, and its value is then 0 Ω."
+    },
+    "stm32osc.p19-safety-factor": {
+      "source": "st-an2867",
+      "page": 19,
+      "section": "§3.8.3 Safety factor for STM32 and STM8 oscillators",
+      "excerpt": "For the LSE oscillator, the oscillation is considered safe for Sf ≥ 3, while for the HSE oscillator this is true when Sf ≥ 5."
+    },
+    "stm32osc.p22-fundamental": {
+      "source": "st-an2867",
+      "page": 22,
+      "section": "§3.9.3 Considerations for crystals interfaced with STM32 products",
+      "excerpt": "The oscillators integrated in the STM32 products have been validated for use in the fundamental mode, respecting the implementation of Figure 5."
+    },
+    "stm32osc.p45-guard-ring": {
+      "source": "st-an2867",
+      "page": 45,
+      "section": "§7.1 PCB design guidelines",
+      "excerpt": "Mount the crystal as close as possible to the MCU/MPU, to keep tracks short, and to reduce inductive and capacitive effects. A guard ring around these connections, connected to the ground, is essential to avoid capturing unwanted noise, which can affect oscillation stability."
+    },
+    "stm32osc.p45-local-ground": {
+      "source": "st-an2867",
+      "page": 45,
+      "section": "§7.1 PCB design guidelines",
+      "excerpt": "The oscillator PCB must be underlined with a dedicated underneath ground plane, distinct from the application PCB ground plane. The oscillator ground plane should be connected to the nearest MCU/MPU ground."
+    },
+    "stm32osc.p55-lse-no-rext": {
+      "source": "st-an2867",
+      "page": 55,
+      "section": "§10 Conclusion",
+      "excerpt": "In the 32 kHz oscillator part, however, it is not recommended to use an external resistor."
+    },
+    "stm32emc.p24-decoupling-close": {
+      "source": "st-an1709",
+      "page": 24,
+      "section": "§5.1.2 Power supply filtering",
+      "excerpt": "The decoupling capacitance must be placed very close to the MCU supply pins to minimize the resultant loop."
+    },
+    "stm32emc.p24-ceramic": {
+      "source": "st-an1709",
+      "page": 24,
+      "section": "§5.1.2 Power supply filtering",
+      "excerpt": "A ceramic capacitance of, for instance, 0.1 μF to 1 μF must be used as high-frequency supply decoupling for critical chips operating at high frequency."
+    },
+    "stm32emc.p25-ground-plane": {
+      "source": "st-an1709",
+      "page": 25,
+      "section": "§5.1.3 Ground connections",
+      "excerpt": "The ground plane must be solid without slots or holes, which may cause an increase of the ground plane impedance. The split of analog and digital ground is not recommended."
+    },
+    "stm32emc.p25-vss-vias": {
+      "source": "st-an1709",
+      "page": 25,
+      "section": "§5.1.3 Ground connections",
+      "excerpt": "The best practice is to connect the VSS lines to the ground plane through the vias placed as close as possible to the device VSS pins."
+    },
+    "stm32emc.p25-unused-io": {
+      "source": "st-an1709",
+      "page": 25,
+      "section": "§5.1.4 I/O configuration",
+      "excerpt": "It is recommended that I/O pins not used in the application be configured in output push-pull low state."
+    },
+    "stm32emc.p27-stackup": {
+      "source": "st-an1709",
+      "page": 27,
+      "section": "§5.1.7 High-speed signal tracks",
+      "excerpt": "One major consideration to improve EMI is to use four (or more) layers PCB with the external layers (top and bottom) being for signals and the internal for GND and power planes."
+    },
+    "stm32emc.p27-plane-gap": {
+      "source": "st-an1709",
+      "page": 27,
+      "section": "§5.1.7 High-speed signal tracks",
+      "excerpt": "Never route over plane gap and in case that it is unavoidable use stitching caps."
+    },
+    "stm32emc.p27-termination": {
+      "source": "st-an1709",
+      "page": 27,
+      "section": "§5.1.7 High-speed signal tracks",
+      "excerpt": "For very long tracks (>30 cm) and very high-speed signals (>50 MHz) a termination resistance can be added to reduce the signal reflection (resistance range between 30 Ω ~ 50 Ω)."
+    },
+    "stm32emc.p23-loop-inductance": {
+      "source": "st-an1709",
+      "page": 23,
+      "section": "§5.1.1 Optimized PCB layout",
+      "excerpt": "The ratio in order of magnitude relating to the inductance value and the area defined by the wire loop is around 10 nH/cm2."
+    },
+    "stm32emc.p24-vias": {
+      "source": "st-an1709",
+      "page": 24,
+      "section": "§5.1.1 Optimized PCB layout, note",
+      "excerpt": "Board vias are inductances. Try to avoid them. If required, use multivias."
+    },
+    "stm32emc.p23-oscillator-loop": {
+      "source": "st-an1709",
+      "page": 23,
+      "section": "§5.1.1 Optimized PCB layout",
+      "excerpt": "The oscillator loop must be especially small since it operates at high frequency (see Figure 17)."
+    },
+    "stm32emc.p19-io-protection": {
+      "source": "st-an1709",
+      "page": 19,
+      "section": "§4.1.3 I/O features and properties, Protective interface",
+      "excerpt": "However, for applications and systems where microcontroller pins are exposed to illegal voltages and high-current injections, it is strongly recommended to implement hardware solutions."
+    },
+    "bga.consult-fab": {
+      "source": "amd-ug1099",
+      "page": 3,
+      "section": "Chapter 1: Introduction, Note",
+      "excerpt": "As PCB manufacturing technology is constantly advancing, it is highly advised to consult with your PCB manufacturer to fully understand their capabilities regarding the information presented here."
+    },
+    "bga.nsmd-recommend": {
+      "source": "amd-ug1099",
+      "page": 5,
+      "section": "Chapter 2, BGA Landing Pads",
+      "excerpt": "Xilinx recommends using non-solder mask-defined (NSMD) copper BGA landing pads for optimum board design."
+    },
+    "bga.nsmd-definition": {
+      "source": "amd-ug1099",
+      "page": 5,
+      "section": "Chapter 2, BGA Landing Pads",
+      "excerpt": "NSMD pads are pads that are not covered by any solder mask, as opposed to Solder Mask Defined (SMD) pads in which a small amount of solder mask covers the pad landing."
+    },
+    "bga.layers-signals-60": {
+      "source": "amd-ug1099",
+      "page": 6,
+      "section": "Chapter 3, Layer Count Estimation",
+      "excerpt": "For Xilinx® FPGAs, MPSoCs/RFSoCs, and ACAPs, the quantity of signals is approximately 60% of the number of BGA balls. The other 40% are power and ground signals that are most often routed directly down to their own dedicated planes by vias."
+    },
+    "bga.layers-channels": {
+      "source": "amd-ug1099",
+      "page": 6,
+      "section": "Chapter 3, Layer Count Estimation",
+      "excerpt": "Routing channels are the number of available routing paths out of the BGA area (the number of BGA pins on one side minus one, times four sides)."
+    },
+    "bga.layers-routes-per-channel": {
+      "source": "amd-ug1099",
+      "page": 7,
+      "section": "Chapter 3, Layer Count Estimation, before Table 1",
+      "excerpt": "Routes per channel is either one or two, depending on whether one or two signals are routed between BGA pads."
+    },
+    "bga.rows-one-per-layer": {
+      "source": "amd-ug1099",
+      "page": 9,
+      "section": "Chapter 3, Layer Count Optimization, Pad Size, Pad Pitch, and Trace Width",
+      "excerpt": "If one signal escapes between adjacent pads, then one signal row can be routed on a single metal layer. The exception to this is the outermost row, which allows two routes per layer."
+    },
+    "bga.neck-down": {
+      "source": "amd-ug1099",
+      "page": 10,
+      "section": "Chapter 3, Layer Count Optimization, Pad Size, Pad Pitch, and Trace Width",
+      "excerpt": "To facilitate routing in the ball grid area, necking down the trace width in the critical space between the BGA pads/vias (the breakout area) is allowable. This then allows for two signal rows to be routed on a single metal layer (or three if routing the outermost row)."
+    },
+    "bga.neck-down-impedance": {
+      "source": "amd-ug1099",
+      "page": 10,
+      "section": "Chapter 3, Layer Count Optimization, Pad Size, Pad Pitch, and Trace Width",
+      "excerpt": "Changes in width over very short distances can cause small impedance changes. Validate these issues with the board vendor and signal integrity engineers responsible for the design."
+    },
+    "bga.backdrill-one-route": {
+      "source": "amd-ug1099",
+      "page": 10,
+      "section": "Chapter 3, Layer Count Optimization, Back Drilling",
+      "excerpt": "Typically, back drilling can prevent the ability to route more than one signal in-between pads and vias due to manufacturability concerns."
+    },
+    "bga.fab-blind-cost": {
+      "source": "amd-ug1099",
+      "page": 10,
+      "section": "Chapter 3, Fabrication Technologies",
+      "excerpt": "Blind Vias (+20% to +40% fabrication cost)"
+    },
+    "bga.fab-buried-cost": {
+      "source": "amd-ug1099",
+      "page": 10,
+      "section": "Chapter 3, Fabrication Technologies",
+      "excerpt": "Buried Vias (+25% to +60% fabrication cost)"
+    },
+    "bga.fab-vip-cost": {
+      "source": "amd-ug1099",
+      "page": 11,
+      "section": "Chapter 3, Fabrication Technologies",
+      "excerpt": "Via-in-Pad (+10% to +20% fabrication cost)"
+    },
+    "bga.fab-vip-escape": {
+      "source": "amd-ug1099",
+      "page": 11,
+      "section": "Chapter 3, Fabrication Technologies, Via-in-Pad",
+      "excerpt": "This allows for easier escape routing under the BGA as the signal can travel directly down to another layer from the pad."
+    },
+    "bga.aspect-typical": {
+      "source": "amd-ug1099",
+      "page": 11,
+      "section": "Chapter 3, Maximum Board Thickness and Aspect Ratio",
+      "excerpt": "A typical aspect ratio of 15:1 indicates that the board can be no thicker than fifteen times the drill diameter. A drill diameter of 10 mils, for example, would lead to a maximum board thickness of 150 mils."
+    },
+    "bga.drill-finished": {
+      "source": "amd-ug1099",
+      "page": 11,
+      "section": "Chapter 3, Maximum Board Thickness and Aspect Ratio",
+      "excerpt": "Apart from the CP package, Xilinx recommends finished drill diameters to be 10-15 mils, which translates to an actual drill diameter of about 13-18 mils (plating typically reduces the diameter by about 3 mils)."
+    },
+    "bga.dims-dogbone-note": {
+      "source": "amd-ug1099",
+      "page": 12,
+      "section": "Chapter 4, Note",
+      "excerpt": "The figures in this chapter assume that signals are routed from the BGA ball to a via in a dog-bone configuration where the signal from the BGA routes diagonally from the pad to a via on the same routing layer."
+    },
+    "bga.dims-table2-mask-row": {
+      "source": "amd-ug1099",
+      "page": 13,
+      "section": "Chapter 4, Table 2: BGA Ball and Via Dimensions, first row (mil)",
+      "excerpt": "Solder Mask Opening Diameter (M) 20.9 mil 20.9 mil 15.7 mil 11.0 mil"
+    },
+    "bga.trace-process-limits": {
+      "source": "amd-ug1099",
+      "page": 14,
+      "section": "Chapter 4, Recommended Trace Routing between Pads and Vias",
+      "excerpt": "Standard PCB processes can allow for as low as 3.5 mil trace widths with 3.5 mil spacing. Advanced processes can allow for as low as 2 mil trace widths with 2 mil spacing."
+    },
+    "bga.trace-3mil-note": {
+      "source": "amd-ug1099",
+      "page": 15,
+      "section": "Chapter 4, Table 3 note 1",
+      "excerpt": "3 mil pad-to-trace is not supported by all manufacturers."
+    },
+    "bga.between-vias": {
+      "source": "amd-ug1099",
+      "page": 15,
+      "section": "Chapter 4, Recommended Trace Routing between Vias",
+      "excerpt": "One or two traces can be routed in-between vias for 1.0 mm, 0.92 mm, and 0.80 mm pitch devices. It is not practical to route traces in-between vias spaced 0.5 mm apart due to the tight spacing and trace widths required."
+    },
+    "bga.between-vias-vip": {
+      "source": "amd-ug1099",
+      "page": 15,
+      "section": "Chapter 4, Recommended Trace Routing between Vias",
+      "excerpt": "For those situations, it is recommended to use Via-in-Pad technology for added pitch between vias."
+    },
+    "bga.power-amps-per-mil": {
+      "source": "amd-ug1099",
+      "page": 17,
+      "section": "Chapter 5: Power Delivery to the FPGA",
+      "excerpt": "The space between vias can conservatively carry about 0.05A per mil of trace width (for 0.5 oz copper). The trace width between vias is defined by the pitch of the vias (usually the same as the pitch of the BGA), the via drill diameter, and drill-to-copper specification as defined by the fabrication house."
+    },
+    "bga.power-drill-to-copper": {
+      "source": "amd-ug1099",
+      "page": 18,
+      "section": "Chapter 5, Table 5 note 1",
+      "excerpt": "Drill-to-Copper of 8 mils is considered standard. Between 6.5 and 8 mil are considered advanced processes."
+    },
+    "bga.power-05-microvia": {
+      "source": "amd-ug1099",
+      "page": 18,
+      "section": "Chapter 5, before Table 5",
+      "excerpt": "Because of the very fine pitch of 0.5 mm devices, it is not possible to route in-between standard vias. Micro-vias under the BGA pads are recommended for 0.5 mm devices in order to reach the power planes"
+    },
+    "bga.sense-resistors": {
+      "source": "amd-ug1099",
+      "page": 21,
+      "section": "Chapter 5, ACAPS without Dedicated Sense Pins",
+      "excerpt": "Resistors are required to ensure sense lines are routed as traces and not dropped to the plane."
+    },
+    "bga.sense-50ohm": {
+      "source": "amd-ug1099",
+      "page": 21,
+      "section": "Chapter 5, ACAPS without Dedicated Sense Pins",
+      "excerpt": "Route sense lines as 50Ω loosely coupled differential transmission lines:"
+    },
+    "bga.sense-placement": {
+      "source": "amd-ug1099",
+      "page": 21,
+      "section": "Chapter 5, ACAPS without Dedicated Sense Pins",
+      "excerpt": "If the point-of-load cannot be estimated, placing the sense connections towards the center of the BGA pin field is recommended. Placing at the ball furthest from the regulator is also an option, though less preferred."
+    },
+    "bga.sense-vrm-vendor": {
+      "source": "amd-ug1099",
+      "page": 18,
+      "section": "Chapter 5, PCB Routing for Remote Voltage Sense Lines, Note",
+      "excerpt": "Be sure to always follow the sense line recommendations from the VRM vendors because regulator designs, pinouts, and requirements vary."
+    },
+    "bga.sample-large-pitch": {
+      "source": "amd-ug1099",
+      "page": 25,
+      "section": "Chapter 6: Sample Breakouts for 1.0 mm, 0.92, and 0.8mm Pitch Devices",
+      "excerpt": "The following figures show two example layouts showing the BGA routing breakout areas of a representative 1.0 mm/0.92 mm/0.80 mm pitch Xilinx® device."
+    },
+    "bga.sample-05": {
+      "source": "amd-ug1099",
+      "page": 34,
+      "section": "Chapter 7: Sample Breakout for 0.5 mm Pitch Devices",
+      "excerpt": "The footprint is for a UBVA530 “InFO” device."
+    },
+    "us.p.decap-band": {
+      "source": "amd-ug583",
+      "page": 16,
+      "section": "第 1 章，按器件推荐的 PCB 电容",
+      "excerpt": "去耦推荐是为了实现约 100 kHz 和 10-20 MHz 之间的最优化性能而设计的。"
+    },
+    "us.p.decap-per-bank": {
+      "source": "amd-ug583",
+      "page": 17,
+      "section": "第 1 章，等式 1-1 之后",
+      "excerpt": "VCCINT、 VCCAUX 和 VCCBRAM 电容器列为每个器件的数量，而 VCCO 电容器则列为每个 I/O bank 的数量。"
+    },
+    "us.p.vccaux-plane": {
+      "source": "amd-ug583",
+      "page": 25,
+      "section": "第 1 章，表 1-9 注 3",
+      "excerpt": "VCCAUX 与 VCCAUX_IO 在 PCB 上必须共享同一个内电层。"
+    },
+    "us.p.cap-0402": {
+      "source": "amd-ug583",
+      "page": 26,
+      "section": "第 1 章，表 1-11 注 2",
+      "excerpt": "赛灵思建议将 0402 电容器直接布局到开发板反面的 FPGA 占板面积下。这样可最大限度减少扩散电感，从而最大限度提升效率。"
+    },
+    "us.p.psddr-pll-filter": {
+      "source": "amd-ug583",
+      "page": 26,
+      "section": "第 1 章，VCC_PSDDR_PLL 电源",
+      "excerpt": "如果由 VCC_PSAUX 供电，则 VCC_PSDDR_PLL 必须通过 120Ω @ 100 MHz 且大小为 0603 的铁氧体磁珠以及不低于 10 µF 且大小为 0603 的去耦电容进行滤波。"
+    },
+    "us.p.psddr-pll-trace": {
+      "source": "amd-ug583",
+      "page": 26,
+      "section": "第 1 章，VCC_PSDDR_PLL 电源",
+      "excerpt": "0603 电容器与 VCC_PSDDR_PLL BGA 球之间的推荐连接方式为小平面，最 小宽度为 80 mil (2 mm)，长度小于 3,000 mil (76 mm)。如果无法使用小平面，则必须使用最大阻抗为 40Ω 且长度小于 2,000 mil (50.8 mm) 的走线。"
+    },
+    "us.p.vcu-rail": {
+      "source": "amd-ug583",
+      "page": 27,
+      "section": "第 1 章，视频编解码单元（仅限 MPSoC EV 器件）",
+      "excerpt": "VCCINT_VCU 必须 通过独立电源轨供电，不得与任何其它电源轨组合。"
+    },
+    "us.p.vcu-plane": {
+      "source": "amd-ug583",
+      "page": 28,
+      "section": "第 1 章，VCCINT_VCU 内电层设计和供电",
+      "excerpt": "VCCINT_VCU 内电层或小平面上最窄的点之间的宽度应足以容纳最高 3A 电流 （因过孔和其它禁区导致的减宽也应一并考 量在内）。"
+    },
+    "us.p.vccint-max": {
+      "source": "amd-ug583",
+      "page": 41,
+      "section": "第 1 章，UltraScale+ 器件中 VCCINT 的最大电流汲取",
+      "excerpt": "下表提供了 UltraScale+ 器件的 VCCINT 电源轨上保证按恒定 100°C 结温保持 10 年可靠运行的前提下，可持续的最大电 流汲取相关指南。"
+    },
+    "us.p.rf-impedance": {
+      "source": "amd-ug583",
+      "page": 152,
+      "section": "第 3 章，走线布线阻抗建议",
+      "excerpt": "模拟对应松散耦合，并以差分方式布线到 100Ω ± 7%。"
+    },
+    "us.p.rf-skew": {
+      "source": "amd-ug583",
+      "page": 155,
+      "section": "第 3 章，P 和 N 偏差规格",
+      "excerpt": "P 到 N 的偏差总量不应超过 2000 fs (2.0 ps)。"
+    },
+    "us.p.rf-gnd-vias": {
+      "source": "amd-ug583",
+      "page": 157,
+      "section": "第 3 章，模拟和时钟对布线",
+      "excerpt": "当 P/N 走线经过传输事务层时，必须针对每个信号添加 2 个接地过孔以便进行阻抗控制、噪声隔离和 P/N 偏差控制。 接地过孔必须在信号过孔的 1 mm 范围内。"
+    },
+    "us.p.rf-il": {
+      "source": "amd-ug583",
+      "page": 158,
+      "section": "第 3 章，插入损耗建议",
+      "excerpt": "建议从 BGA 球到其平衡转换器（或类似的连接组件）之间的插入损耗优于 -1.5 dB。"
+    },
+    "us.p.psgtr-noise": {
+      "source": "amd-ug583",
+      "page": 184,
+      "section": "第 4 章，电源噪声",
+      "excerpt": "PS-GTR 收发器电源 PS_MGTRAVCC 和 PS_MGTRAVTT 的噪声不得高于 10 mVPP （10 kHz 到 80 MHz 范围内）。"
+    },
+    "us.p.psgtr-usb": {
+      "source": "amd-ug583",
+      "page": 186,
+      "section": "第 4 章，表 4-2 注 1",
+      "excerpt": "USB 3.0/SuperSpeed 规格要求差分走线布线为 90Ω ±15Ω 。"
+    },
+    "us.p.psgtr-rref": {
+      "source": "amd-ug583",
+      "page": 185,
+      "section": "第 4 章，表 4-2 PS_MGTRREF",
+      "excerpt": "请将 500Ω 0.5% 电阻器连接到此管脚，将该电阻器的另一端接地。"
+    },
+    "us.p.qspi-skew": {
+      "source": "amd-ug583",
+      "page": 179,
+      "section": "第 4 章，QSPI",
+      "excerpt": "CLK 相关的 I/O[3:0] 与 SS 线路之间的 PCB 和封装延迟偏差应在 ±50 ps 范围内。"
+    },
+    "us.p.qspi-mio6": {
+      "source": "amd-ug583",
+      "page": 179,
+      "section": "第 4 章，QSPI",
+      "excerpt": "对于较高的 FQSPICLK1 或 FQSPICLK2 工作频率 (>40 MHz)，请保持 MIO[6] 处于未连接状态。这样才能使环回功 能正常工作。"
+    },
+    "us.p.rgmii-skew": {
+      "source": "amd-ug583",
+      "page": 177,
+      "section": "第 4 章，以太网 MAC RGMII",
+      "excerpt": "TXD/RXD[3:0] 和 CTL 到时钟延迟的延迟偏差应在 ±50 ps 范围内 （包括封装时间）。"
+    },
+    "us.p.ulpi-skew": {
+      "source": "amd-ug583",
+      "page": 180,
+      "section": "第 4 章，USB 2.0",
+      "excerpt": "DATA[7:0]/DIR/NXT/STP 与 CLK 的 PCB 和封装延迟偏差应在 ±100 ps 范围内。"
+    },
+    "us.p.mipi-ctle": {
+      "source": "amd-ug583",
+      "page": 188,
+      "section": "第 5 章，表 5-1 注 1",
+      "excerpt": "如果距离大于 4 英寸，则必须使用接收器均衡 (CTLE)。"
+    },
+    "us.p.vccint-io": {
+      "source": "amd-ug583",
+      "page": 208,
+      "section": "第 7 章，3. 电源电压电平和 VCCINT_IO 连接",
+      "excerpt": "对于 -3、-2 或 -1 速度等级下的 UltraScale 和 UltraScale+ FPGA，需将 VCCINT_IO 连接到 VCCINT。但对于 UltraScale+ -2L 和 -1L FPGA，需将 VCCINT_IO 连接到 VCCBRAM。"
+    },
+    "us.p.multidrop-term": {
+      "source": "amd-ug583",
+      "page": 242,
+      "section": "第 10 章，单向多点拓扑图",
+      "excerpt": "不得在驱动器或受控阻抗驱动器上使用串联终端。 并联终端是唯一适用于此拓扑图的终端类型。"
+    },
+    "us.p.multidrop-stub": {
+      "source": "amd-ug583",
+      "page": 242,
+      "section": "第 10 章，单向多点拓扑图",
+      "excerpt": "通常信号上升时间为 600 ps，应使用的短截线长度不超过 600 ps/4 = 150 ps 或 0.9 英寸 (22.86 mm)。"
     }
   }
 }

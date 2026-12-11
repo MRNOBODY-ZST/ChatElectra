@@ -3,3 +3,4 @@ extension/build/
 extension/coverage/
 __pycache__/
 knowledge/.source-cache/
+docs/amd/

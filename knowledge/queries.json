@@ -773,5 +773,880 @@
     "scope": "stm32-hardware",
     "query": "STM32 复位脚上拉电阻用多大？",
     "expected": null
+  },
+  {
+    "query": "没有专用指南的板子，两根平行信号线之间留多大距离能压住串扰",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-trace-spacing"
+  },
+  {
+    "query": "一对差分线的 P 和 N 长度和过孔应该怎么处理",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-diff-pair"
+  },
+  {
+    "query": "高速线下面的地铜被挖了一条槽会怎样，怎么补救",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-return-path"
+  },
+  {
+    "query": "模拟地和数字地分开铺了，信号能不能从缝上走，两块地在哪里接",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-split-ground"
+  },
+  {
+    "query": "高速设计最少要几层板，地层有什么要求",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-stackup"
+  },
+  {
+    "query": "几只不同容值的旁路电容哪只放得离芯片最近，地端打几个孔",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-decoupling"
+  },
+  {
+    "query": "走线能不能拐 90 度，上下两层的线平行走行不行",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-bends-orthogonal"
+  },
+  {
+    "query": "信号打孔换层时回流怎么办，通孔多出来的那一截要不要处理",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-vias"
+  },
+  {
+    "query": "一个时钟要送给好几个芯片，走线拓扑怎么排",
+    "scope": "highspeed-general",
+    "expected": "hs.ti-clock-distribution"
+  },
+  {
+    "query": "走线多长、边沿多快时必须加匹配电阻",
+    "scope": "highspeed-general",
+    "expected": "hs.adi-when-terminate"
+  },
+  {
+    "query": "外层线宽和介质厚度已知，怎么手算这条线大概多少欧",
+    "scope": "highspeed-general",
+    "expected": "hs.adi-microstrip-z0"
+  },
+  {
+    "query": "表层走线每英寸延时多少皮秒",
+    "scope": "highspeed-general",
+    "expected": "hs.adi-microstrip-delay"
+  },
+  {
+    "query": "夹在两个平面中间的内层线阻抗怎么估",
+    "scope": "highspeed-general",
+    "expected": "hs.adi-stripline-z0"
+  },
+  {
+    "query": "内层走线每英寸延时多少",
+    "scope": "highspeed-general",
+    "expected": "hs.adi-stripline-delay"
+  },
+  {
+    "query": "手算出来的阻抗能信到什么程度，能不能直接拿去投板",
+    "scope": "highspeed-general",
+    "expected": "hs.adi-formula-accuracy"
+  },
+  {
+    "query": "高速信号走内层还是走表层，各有什么好处和坏处",
+    "scope": "highspeed-general",
+    "expected": "hs.adi-embedded-tradeoff"
+  },
+  {
+    "query": "Xilinx 7 系列收发器的差分对间距和阻抗要求是多少",
+    "scope": "other-vendor-highspeed",
+    "expected": null
+  },
+  {
+    "query": "板子没上电时插上 USB，5V 直接进 PA9 会不会烧",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.vbus-pa9-limit"
+  },
+  {
+    "query": "3.3V 供电的 STM32 检测 VBUS，分压用多大的电阻",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.vbus-divider-values"
+  },
+  {
+    "query": "GPIO 不耐压，不能用分压检测 VBUS 时怎么办",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.vbus-mosfet-detector"
+  },
+  {
+    "query": "STM32F103 的 D+ 要不要自己加上拉电阻",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.dp-pullup"
+  },
+  {
+    "query": "VDDUSB 引脚旁边要放哪几只电容，上电先后有没有讲究",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.vddusb-supply"
+  },
+  {
+    "query": "STM32 做 USB 设备能不能不焊外部晶振",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.clock-48mhz"
+  },
+  {
+    "query": "USB 接口的 TVS 应该放在哪里，用什么型号",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.esd-placement"
+  },
+  {
+    "query": "OTG 口 VBUS 上最多能挂多大电容",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.otg-vbus"
+  },
+  {
+    "query": "F723 用内置高速 PHY，REXT 接多大电阻",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.embedded-hs-phy-f7x3"
+  },
+  {
+    "query": "STM32 的 USB 差分线要控多少欧，ST 的应用笔记有没有给",
+    "scope": "stm32-usb",
+    "expected": "stm32usb.hs-routing-impedance"
+  },
+  {
+    "query": "NXP i.MX RT 的 USB 差分线阻抗和 VBUS 检测怎么做",
+    "scope": "other-vendor-usb",
+    "expected": null
+  },
+  {
+    "query": "千兆口 PHY 到变压器的线最长能走多少，P 和 N 差多少算合格",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.mdi-length-match"
+  },
+  {
+    "query": "网口线路侧差分线阻抗做多少欧",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.mdi-impedance"
+  },
+  {
+    "query": "网口差分线旁边同一层的地铜要离多远",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.mdi-ground-spacing"
+  },
+  {
+    "query": "共模电感和耦合电容下面的地平面要不要掏空，掏几层",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.mdi-reference-void"
+  },
+  {
+    "query": "PHY 到 MAC 的 TXD RXD 走线长度上限和阻抗",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.mii-traces"
+  },
+  {
+    "query": "两组不同的差分线之间至少留多宽",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.pair-separation"
+  },
+  {
+    "query": "网络变压器底下能不能铺铜走线",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.magnetics-keepout"
+  },
+  {
+    "query": "RJ45 外壳地和数字地之间隔多远，用什么元件连",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.earth-ground"
+  },
+  {
+    "query": "一个晶体能不能同时给两颗 PHY 用，偏置电阻放哪",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.clock-rbias-decoupling"
+  },
+  {
+    "query": "TVS 管应该放在变压器靠 PHY 一边还是靠网口一边",
+    "scope": "ti-ethernet-phy",
+    "expected": "tieth.esd-placement"
+  },
+  {
+    "query": "交换芯片各路电源配多大电容，PLL 电源要不要加磁珠",
+    "scope": "lan969x",
+    "expected": "lan969x.power-decoupling-ferrite"
+  },
+  {
+    "query": "0.9V 和 1.8V 哪个先上电，间隔最长多久",
+    "scope": "lan969x",
+    "expected": "lan969x.power-sequence"
+  },
+  {
+    "query": "SerDes 的参考时钟用多少兆，要不要串电容",
+    "scope": "lan969x",
+    "expected": "lan969x.reference-clock"
+  },
+  {
+    "query": "SGMII QSGMII 差分线之间留几倍线宽，P N 长度差有没有上限",
+    "scope": "lan969x",
+    "expected": "lan969x.diffpair-layout"
+  },
+  {
+    "query": "10G 的线走内层行不行，没用到的 SerDes 引脚怎么处理",
+    "scope": "lan969x",
+    "expected": "lan969x.serdes-connection"
+  },
+  {
+    "query": "RGMII 发送和接收的线要等长到多少，时钟要不要绕 2ns",
+    "scope": "lan969x",
+    "expected": "lan969x.rgmii"
+  },
+  {
+    "query": "内存走线偏斜允许多少毫米，地址线要不要 VTT 端接",
+    "scope": "lan969x",
+    "expected": "lan969x.ddr-routing"
+  },
+  {
+    "query": "外部 CPU 管理、不接内存时 DDR 电源和 RZQ 怎么接",
+    "scope": "lan969x",
+    "expected": "lan969x.ddr-unused"
+  },
+  {
+    "query": "MDIO 上拉用多大，挂多颗 PHY 时 MDC 怎么端接",
+    "scope": "lan969x",
+    "expected": "lan969x.mdio"
+  },
+  {
+    "query": "变压器中心抽头接电容还是接电源，线路侧 75 欧怎么接",
+    "scope": "lan969x",
+    "expected": "lan969x.magnetics-center-tap"
+  },
+  {
+    "query": "网口周围机壳地离其他走线和器件要多远",
+    "scope": "lan969x",
+    "expected": "lan969x.chassis-ground"
+  },
+  {
+    "query": "不用 PCIe 时它的电源能不能不接，USB 要不要外接 PHY",
+    "scope": "lan969x",
+    "expected": "lan969x.pcie-usb"
+  },
+  {
+    "query": "RTL8211F 的 MDI 差分线等长要求",
+    "scope": "realtek-ethernet-phy",
+    "expected": null
+  },
+  {
+    "query": "KSZ9477 交换芯片的 RGMII 等长和上电顺序",
+    "scope": "microchip-ksz-switch",
+    "expected": null
+  },
+  {
+    "query": "这份 TI 开关电源布局笔记对反激和降压都能用吗？",
+    "scope": "switching-power-layout",
+    "expected": "smps.applicable-topologies"
+  },
+  {
+    "query": "3 A 的电源线在板上至少画多宽？",
+    "scope": "switching-power-layout",
+    "expected": "smps.power-trace-width"
+  },
+  {
+    "query": "大电流从顶层换到底层要打几个孔？",
+    "scope": "switching-power-layout",
+    "expected": "smps.via-per-200ma"
+  },
+  {
+    "query": "输入端的小陶瓷电容应该摆在哪里？",
+    "scope": "switching-power-layout",
+    "expected": "smps.input-capacitor"
+  },
+  {
+    "query": "FB 线能不能从电感旁边走？",
+    "scope": "switching-power-layout",
+    "expected": "smps.feedback-routing"
+  },
+  {
+    "query": "COMP 脚的阻容放哪儿合适？",
+    "scope": "switching-power-layout",
+    "expected": "smps.compensation-placement"
+  },
+  {
+    "query": "续流二极管、输出电容和电感之间要怎么摆，地怎么接？",
+    "scope": "switching-power-layout",
+    "expected": "smps.power-stage-grouping"
+  },
+  {
+    "query": "开关开和关两个状态的电流回路方向有什么讲究？",
+    "scope": "switching-power-layout",
+    "expected": "smps.current-loop-direction"
+  },
+  {
+    "query": "用什么磁芯的电感辐射小？",
+    "scope": "switching-power-layout",
+    "expected": "smps.inductor-core"
+  },
+  {
+    "query": "这份栅极驱动布局笔记是按哪几颗驱动芯片写的？",
+    "scope": "mosfet-gate-driver",
+    "expected": "gatedrv.applicable-drivers"
+  },
+  {
+    "query": "驱动芯片的地可以只拉一根线吗？",
+    "scope": "mosfet-gate-driver",
+    "expected": "gatedrv.ground-plane"
+  },
+  {
+    "query": "驱动器供电的去耦电容放多近？",
+    "scope": "mosfet-gate-driver",
+    "expected": "gatedrv.bypass-placement"
+  },
+  {
+    "query": "去耦电容到驱动器的电源线和地线怎么走能抵消磁场？",
+    "scope": "mosfet-gate-driver",
+    "expected": "gatedrv.vdd-gnd-trace-pair"
+  },
+  {
+    "query": "驱动 10 nF 栅极电容，VDD 上要配多大的电容？",
+    "scope": "mosfet-gate-driver",
+    "expected": "gatedrv.bypass-value"
+  },
+  {
+    "query": "驱动输出到 MOS 管栅极的线有什么要求？",
+    "scope": "mosfet-gate-driver",
+    "expected": "gatedrv.gate-trace"
+  },
+  {
+    "query": "驱动器电源脚前面串多大的电阻或磁珠？",
+    "scope": "mosfet-gate-driver",
+    "expected": "gatedrv.vcc-series-resistor"
+  },
+  {
+    "query": "自举电路下面能不能铺控制器的地？",
+    "scope": "xdps2201e",
+    "expected": "xdps.high-side-domain-overlap"
+  },
+  {
+    "query": "L1、L2、L3 这几个回路分别指什么，要怎么处理？",
+    "scope": "xdps2201e",
+    "expected": "xdps.high-didt-loops"
+  },
+  {
+    "query": "母线电解电容旁边还要不要并小电容？",
+    "scope": "xdps2201e",
+    "expected": "xdps.parallel-capacitors"
+  },
+  {
+    "query": "控制芯片可以摆在功率回路中间吗？",
+    "scope": "xdps2201e",
+    "expected": "xdps.ic-outside-loops"
+  },
+  {
+    "query": "原边的地线应该怎么汇到一点？",
+    "scope": "xdps2201e",
+    "expected": "xdps.star-ground"
+  },
+  {
+    "query": "母线电压采样脚的滤波截止频率取多少？",
+    "scope": "xdps2201e",
+    "expected": "xdps.vs-pin"
+  },
+  {
+    "query": "过零检测脚上能挂电容吗？",
+    "scope": "xdps2201e",
+    "expected": "xdps.zcd-pin"
+  },
+  {
+    "query": "光耦和电流采样滤波的地接到哪里？",
+    "scope": "xdps2201e",
+    "expected": "xdps.fb-cs-pins"
+  },
+  {
+    "query": "同步整流控制器离整流管要多近？",
+    "scope": "xdps2201e",
+    "expected": "xdps.sr-layout"
+  },
+  {
+    "query": "副边稳压那部分电路的地怎么接？",
+    "scope": "xdps2201e",
+    "expected": "xdps.secondary-regulator-ground"
+  },
+  {
+    "query": "LM5146 降压控制器的功率走线每安培要多宽？",
+    "scope": "lm5146-buck-layout",
+    "expected": null
+  },
+  {
+    "query": "UCC27524 驱动器的旁路电容要比栅极电容大多少倍？",
+    "scope": "ucc27524-gate-driver",
+    "expected": null
+  },
+  {
+    "query": "NCP1342 反激控制器的 ZCD 引脚能不能加滤波电容？",
+    "scope": "ncp1342-flyback",
+    "expected": null
+  },
+  {
+    "query": "自己画 CC1352 的板子，射频部分能不能不按 LaunchPad 来",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.follow-reference-design"
+  },
+  {
+    "query": "CC1312R 巴伦两路不平衡最多允许多少 dB 多少度",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.balun-symmetry-imbalance"
+  },
+  {
+    "query": "巴伦和滤波器正下方那层能不能穿信号线",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.rf-ground-plane-no-traces"
+  },
+  {
+    "query": "滤波器从 0402 换成 0201 之后要做什么验证",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.deviation-needs-em-simulation"
+  },
+  {
+    "query": "板厚和 PP 厚度跟 TI 参考板不一样有没有影响",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.stackup-top-to-ground"
+  },
+  {
+    "query": "谐波滤波器的两只对地电容怎么摆才不互相耦合",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.lc-filter-shunt-crosstalk"
+  },
+  {
+    "query": "两只电源旁路电容能不能共用一个接地孔",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.decoupling-separate-vias"
+  },
+  {
+    "query": "晶振两只匹配电容的地怎么接",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.crystal-load-cap-placement"
+  },
+  {
+    "query": "开了 DCDC 之后接收灵敏度变差，布局上查什么",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.dcdc-layout"
+  },
+  {
+    "query": "滤波器出来到天线那段线要不要控阻抗",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.antenna-feed-50ohm"
+  },
+  {
+    "query": "CC26xx 供电电压范围和 DCOUPL 引脚接多大电容",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.power-rails-dcoupl"
+  },
+  {
+    "query": "用 20dBm 功放时 48M 晶体要不要外接电容",
+    "scope": "cc13xx-cc26xx-rf",
+    "expected": "ccrf.hf-crystal-external-caps"
+  },
+  {
+    "query": "nRF52840 的巴伦失衡上限和射频下方地平面要求",
+    "scope": "nordic-nrf52-rf",
+    "expected": null
+  },
+  {
+    "query": "ADC 上标着 DGND 的引脚是不是应该连到板子的数字地",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.agnd-dgnd-low-digital-current"
+  },
+  {
+    "query": "模拟地和数字地之间的压差超过多少会损坏芯片",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.ground-plane-voltage-300mv"
+  },
+  {
+    "query": "两层的混合信号板，铺地那一面被走线切掉多少还算可以接受",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.dedicated-ground-layer"
+  },
+  {
+    "query": "混合信号板到底该不该把地切成两块",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.split-or-single-plane"
+  },
+  {
+    "query": "板上有两片 ADC，每片下面都把 AGND 和 DGND 短接一次有什么问题",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.multi-converter-ground-join"
+  },
+  {
+    "query": "Σ-Δ ADC 内部数字滤波器电流很大，它的两个地引脚可以分别接两块地吗",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.high-digital-current-device"
+  },
+  {
+    "query": "能不能直接用单片机输出的时钟给高速 ADC 当采样时钟",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.sampling-clock"
+  },
+  {
+    "query": "ADC 的数字供电脚旁边那只电容，地端该落在哪块地上",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.converter-supply-decoupling"
+  },
+  {
+    "query": "ADC 的并行数据线直接挂到总线上行不行，要不要串电阻",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.digital-output-buffer"
+  },
+  {
+    "query": "模拟地铺铜和数字地铺铜在不同层上下叠在一起有没有影响",
+    "scope": "mixed-signal-grounding",
+    "expected": "adignd.split-planes-overlap-schottky"
+  },
+  {
+    "query": "教程给的去耦电容值和芯片手册给的不一样，听谁的",
+    "scope": "mixed-signal-grounding",
+    "expected": "adidec.follow-datasheet"
+  },
+  {
+    "query": "大容量储能电容最远可以放在离芯片多远的地方",
+    "scope": "mixed-signal-grounding",
+    "expected": "adidec.bulk-and-hf-capacitor-values"
+  },
+  {
+    "query": "旁路电容的地焊盘拉了一段线才打孔，会有什么影响",
+    "scope": "mixed-signal-grounding",
+    "expected": "adidec.capacitor-to-ground-plane"
+  },
+  {
+    "query": "去耦用的贴片电容用 Y5V 材质可以吗",
+    "scope": "mixed-signal-grounding",
+    "expected": "adidec.ceramic-dielectric-x7r"
+  },
+  {
+    "query": "电源上串 1 µH 电感再接 100 µF 电容滤波，会不会出现峰值",
+    "scope": "mixed-signal-grounding",
+    "expected": "adidec.lc-resonance-damping"
+  },
+  {
+    "query": "电源脚上串的磁珠通过大电流时要注意什么",
+    "scope": "mixed-signal-grounding",
+    "expected": "adidec.ferrite-bead-caveats"
+  },
+  {
+    "query": "普通的铝电解电容拿来给模拟芯片做电源旁路合适吗",
+    "scope": "mixed-signal-grounding",
+    "expected": "adidec.capacitor-type-selection"
+  },
+  {
+    "query": "TI 的 ADS 系列 ADC 数据手册对 AGND 和 DGND 怎么接有什么硬性规定",
+    "scope": "ti-ads-adc-datasheet",
+    "expected": null
+  },
+  {
+    "query": "U5 每个 VDD 引脚要配多大的去耦电容，整包大电容最小能用多少",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.vdd-decoupling"
+  },
+  {
+    "query": "带 SMPS 的 U5 内核电源那只电感用多大，电容的地该回到哪个引脚",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.smps-vdd11"
+  },
+  {
+    "query": "U5 没有 SMPS 的封装 VCAP 上放多大电容",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.vcap"
+  },
+  {
+    "query": "U5 模拟电源和参考电压引脚旁边各放哪两只电容",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.vdda-vref-decoupling"
+  },
+  {
+    "query": "U5 的模拟电源能不能比主电源先上电，允许高出多少",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.power-sequence"
+  },
+  {
+    "query": "U5 买的是带 SMPS 的封装但只想用 LDO，SMPS 那几个脚怎么接",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.smps-unused"
+  },
+  {
+    "query": "U5 板上不放纽扣电池，VBAT 脚怎么处理",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.vbat-no-battery"
+  },
+  {
+    "query": "U5 的启动选择脚是哪一个，能不能当普通 GPIO 用",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.boot0-pin"
+  },
+  {
+    "query": "U5 的 SWDIO 和 SWCLK 还要不要在板上加上拉下拉电阻",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.debug-pin-pulls"
+  },
+  {
+    "query": "U5 同一封装带 Q 和不带 Q 的料能不能直接互换焊到同一块板上",
+    "scope": "stm32u5-hardware",
+    "expected": "stm32u5.smps-package-incompatible"
+  },
+  {
+    "query": "STM32 外部晶体两边的匹配电容怎么由晶体的 CL 推出来",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.load-capacitance"
+  },
+  {
+    "query": "晶体的临界跨导怎么算",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.gm-crit"
+  },
+  {
+    "query": "怎么判断一只晶体在 STM32 上起振裕量够不够",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.gain-margin"
+  },
+  {
+    "query": "晶体被过驱动怎么测量和判定",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.drive-level"
+  },
+  {
+    "query": "OSC_OUT 上要不要串电阻，阻值初步取多少",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.external-resistor"
+  },
+  {
+    "query": "负阻测试里串多大电阻还能起振才算安全",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.safety-factor"
+  },
+  {
+    "query": "STM32 的 HSE 能不能直接接三次泛音的高频晶体",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.fundamental-mode"
+  },
+  {
+    "query": "晶体周围要不要包一圈地，离单片机多远合适",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.guard-ring"
+  },
+  {
+    "query": "晶体正下方的地铜要不要和整板的地隔开，隔开后接到哪里",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.local-ground-plane"
+  },
+  {
+    "query": "32.768 kHz 晶体电路里能不能也串一只限流电阻",
+    "scope": "stm32-oscillator",
+    "expected": "stm32osc.lse-no-external-resistor"
+  },
+  {
+    "query": "从 EMC 角度看单片机电源脚的旁路电容该放哪里，用什么类型",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.decoupling-placement"
+  },
+  {
+    "query": "模拟地和数字地要不要分开",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.ground-plane"
+  },
+  {
+    "query": "单片机的地脚是拉线汇到一起还是各自就近打孔下地",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.vss-vias"
+  },
+  {
+    "query": "没用到的 GPIO 软件里配置成什么状态对抗干扰最好",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.unused-io"
+  },
+  {
+    "query": "做 EMI 的话板子至少几层，各层怎么分配",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.four-layer-stackup"
+  },
+  {
+    "query": "SPI 时钟线下面的参考层有一条缝，走线能不能跨过去",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.plane-gap-routing"
+  },
+  {
+    "query": "多长多快的信号线才需要加匹配电阻，阻值大概多少",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.series-termination"
+  },
+  {
+    "query": "走线围出的面积大概对应多少寄生电感",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.loop-inductance"
+  },
+  {
+    "query": "从辐射角度看晶体那一圈走线有什么要求",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.oscillator-loop"
+  },
+  {
+    "query": "接到板外的 MCU 引脚要加什么保护电路",
+    "scope": "stm32-emc",
+    "expected": "stm32emc.io-protection"
+  },
+  {
+    "query": "STM32F103 每个 VDD 引脚配多大的去耦电容",
+    "scope": "stm32f1-hardware",
+    "expected": null
+  },
+  {
+    "query": "nRF52840 的 32 MHz 晶体负载电容和增益裕量怎么算",
+    "scope": "nordic-oscillator",
+    "expected": null
+  },
+  {
+    "query": "NXP i.MX RT 的 EMC 布局要不要分割模拟地和数字地",
+    "scope": "nxp-mcu-emc",
+    "expected": null
+  },
+  {
+    "query": "Xilinx 的 BGA 封装焊盘该做成阻焊定义还是非阻焊定义",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.nsmd-pad"
+  },
+  {
+    "query": "一颗 676 球的 FPGA 全部 I/O 引出大概要几个信号层，怎么算",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.layer-count-estimate"
+  },
+  {
+    "query": "BGA 下面走线能不能临时变细，一层最多逃出几排球",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.rows-per-layer-neckdown"
+  },
+  {
+    "query": "做背钻的话过孔之间还能并排走两根线吗",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.backdrill-limits-routes"
+  },
+  {
+    "query": "用盲孔埋孔或盘中孔会让板子贵多少",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.fab-tech-cost"
+  },
+  {
+    "query": "10 mil 的孔板子最厚能做到多少，厚径比一般取多少",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.aspect-ratio-drill"
+  },
+  {
+    "query": "1.0 mm 球距的 BGA 焊盘和狗骨过孔推荐多大",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.pad-via-dimensions"
+  },
+  {
+    "query": "0.8 mm 球距两个焊盘中间走两根线要多细的线和间距",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.trace-between-pads"
+  },
+  {
+    "query": "0.5 mm 球距内层能从相邻过孔中间穿线吗",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.trace-between-vias"
+  },
+  {
+    "query": "BGA 过孔阵列中间的电源铜每个缝能过多少安培",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.power-channel-current"
+  },
+  {
+    "query": "稳压器的 sense 线应该接到 BGA 的哪个球，要不要串电阻",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.remote-sense-lines"
+  },
+  {
+    "query": "UG1099 里的扇出示例图用了几层、是什么样子",
+    "scope": "amd-bga-breakout",
+    "expected": "bga.sample-breakouts"
+  },
+  {
+    "query": "Intel Agilex 0.65 mm 球距 BGA 的焊盘和过孔推荐尺寸",
+    "scope": "intel-bga-breakout",
+    "expected": null
+  },
+  {
+    "query": "Zynq UltraScale+ 的 VCCO 电容是按器件数还是按 bank 数",
+    "scope": "ultrascale-pcb",
+    "expected": "us.decap-table-basis"
+  },
+  {
+    "query": "10 µF 小电容应该放在 FPGA 多远以内",
+    "scope": "ultrascale-pcb",
+    "expected": "us.decap-placement"
+  },
+  {
+    "query": "PS DDR 的 PLL 电源从 PSAUX 取电要加什么滤波",
+    "scope": "ultrascale-pcb",
+    "expected": "us.psddr-pll-filter"
+  },
+  {
+    "query": "不用视频编解码器时 VCU 电源脚怎么处理",
+    "scope": "ultrascale-pcb",
+    "expected": "us.vccint-vcu"
+  },
+  {
+    "query": "XCVU9P 的核电压轨最多能持续走多少安",
+    "scope": "ultrascale-pcb",
+    "expected": "us.vccint-max-current"
+  },
+  {
+    "query": "RFSoC 的 ADC 输入差分线阻抗做多少",
+    "scope": "ultrascale-pcb",
+    "expected": "us.rfsoc-analog-impedance"
+  },
+  {
+    "query": "RFSoC 射频差分对正负线允许差多少皮秒",
+    "scope": "ultrascale-pcb",
+    "expected": "us.rfsoc-pn-skew"
+  },
+  {
+    "query": "RFSoC 模拟线打孔换层要配几个地孔、离多远",
+    "scope": "ultrascale-pcb",
+    "expected": "us.rfsoc-gnd-vias"
+  },
+  {
+    "query": "PS_MGTRAVCC 上允许多大的纹波噪声",
+    "scope": "ultrascale-pcb",
+    "expected": "us.psgtr-supply-noise"
+  },
+  {
+    "query": "MPSoC PS 侧 USB3 差分线阻抗是不是 100 欧",
+    "scope": "ultrascale-pcb",
+    "expected": "us.psgtr-usb3-impedance"
+  },
+  {
+    "query": "QSPI Flash 数据线和时钟要匹配到多少",
+    "scope": "ultrascale-pcb",
+    "expected": "us.qspi-skew"
+  },
+  {
+    "query": "MPSoC 的 RGMII 数据线对时钟等长容差",
+    "scope": "ultrascale-pcb",
+    "expected": "us.rgmii-skew"
+  },
+  {
+    "query": "ULPI PHY 的数据线和 60M 时钟偏差限值",
+    "scope": "ultrascale-pcb",
+    "expected": "us.ulpi-skew"
+  },
+  {
+    "query": "UltraScale+ 上 MIPI 摄像头走线最长多少、间距多少",
+    "scope": "ultrascale-pcb",
+    "expected": "us.mipi-dphy"
+  },
+  {
+    "query": "-2L 器件的 VCCINT_IO 该接哪条电源",
+    "scope": "ultrascale-pcb",
+    "expected": "us.vccint-io-connection"
+  },
+  {
+    "query": "HP bank 一拖多的单端信号在哪一端端接、分支多长",
+    "scope": "ultrascale-pcb",
+    "expected": "us.selectio-multidrop"
+  },
+  {
+    "query": "Versal 器件的 VCCINT 去耦电容要放几只",
+    "scope": "versal-pcb-unregistered",
+    "expected": null
   }
 ]

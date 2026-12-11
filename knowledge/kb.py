@@ -36,6 +36,20 @@ SCOPES = {
     "am64x-am243x-ddr-board": "TI SPRACU1A 第 1 章：AM64x / AM243x 的 DDR4 与 LPDDR4 通用叠层和 VDDS_DDR 旁路电容。",
     "am64x-am243x-lpddr4": "TI SPRACU1A 第 3 章：AM64x / AM243x 的 LPDDR4 端接、拓扑与交换限制。",
     "avr-hardware": "Microchip AN2519 的 AVR RESET 电路、编程调试接口、晶体负载电容与布局。电源去耦见 avr-decoupling。",
+    "highspeed-general": "通用高速 PCB 布局原则与微带线、对称带状线的阻抗和延时估算（TI SCAA082A、ADI MT-094）；不针对任何器件或接口，有器件专用指南时以器件指南为准。",
+    "stm32-usb": "ST AN4879 Rev 13：带 USB 外设的 STM32 微控制器的 USB 硬件要求（FS、OTG、内置 HS PHY、ULPI 外接 PHY），以原理图层面为主；不含差分走线阻抗数值和 Type-C，不适用于其他厂商的器件。",
+    "ti-ethernet-phy": "TI SNLA387 以太网 PHY 布局检查表：MDI 差分对、MAC 侧 MII 走线、时钟源、RBIAS、变压器与 RJ45、ESD、大地隔离。本库只用于 TI 以太网 PHY，并让位于该 PHY 的数据手册；原文未列具体型号。",
+    "lan969x": "Microchip LAN969x 系列以太网交换芯片（LAN9691/2/3/4/6/8）硬件检查表 DS00005358A：电源与地、参考时钟、DDR、SerDes、PCIe、RGMII/RMII、USB ULPI、MDIO、外接 VSC/LAN88xx PHY 的变压器与机壳地、布局通则。其他交换芯片不适用。",
+    "switching-power-layout": "TI SNVA021C（AN-1149）的开关电源通用布局建议，适用于 Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等电感式开关电源；不含具体芯片的限值。",
+    "mosfet-gate-driver": "Infineon AN_1801_PL52_1801_132230 的栅极驱动布局建议，针对 EiceDRIVER 2EDN/1EDN 系列（文中料号 2EDN7524F、1EDI20N12AF）。",
+    "xdps2201e": "Infineon XDPS2201E 控制器的器件专用 PCB 布局规则（高 dv/dt 走线、高 di/dt 回路、星形接地、VS/ZCD/FB/CS 引脚、副边）。",
+    "cc13xx-cc26xx-rf": "TI SWRA640H：CC13xx/CC26xx 无线 MCU 的参考设计选择、射频前端、巴伦与滤波器布局、叠层、去耦、晶体、DC/DC、天线匹配与电源配置；不适用于其他厂商或 TI 其他系列的射频芯片。",
+    "mixed-signal-grounding": "带 ADC、DAC 等混合信号器件的板子的接地与电源去耦通用做法，出自 Analog Devices 教程 MT-031 和 MT-101；是教程不是器件规范，具体器件以其数据手册为准。",
+    "stm32u5-hardware": "ST AN5373 Rev 7 对 STM32U5 系列（U535/545、U575/585、U59x/5Ax/5Fx/5Gx）的硬件入门要求：供电引脚与去耦、SMPS 与 LDO、上电顺序、复位、BOOT0、SWD/JTAG、基本布局。不适用于其他 STM32 系列。",
+    "stm32-oscillator": "ST AN2867 Rev 25 对 STM8AF/AL/S 和 STM32 MCU、MPU 内置 Pierce 振荡器（HSE、LSE）的晶体选型与设计：负载电容、gm_crit 与增益裕量、驱动功率、外接电阻、安全系数、PCB 布局。HSE 部分不适用于 STM32WB、WB0、WBA、WL。",
+    "stm32-emc": "ST AN1709 Rev 5 对 STM8、STM32 和旧款 ST 单片机应用的 EMC 设计建议：去耦、接地、未用 I/O、回路电感、叠层与高速走线，以及 ST 数据手册 EMC 数据的读法。是经验性建议，不是整机认证限值。",
+    "amd-bga-breakout": "AMD/Xilinx BGA 器件（Versal、UltraScale、7 系列、6 系列；球距 1.0、0.92、0.8、0.5 mm）的出线与周边 PCB 设计推荐值，依据 UG1099 v2.0（2022）；不适用于其他厂家的 BGA 或其他球距，能否制造以板厂工艺能力和 IPC 等级为准。",
+    "ultrascale-pcb": "AMD/Xilinx UG583 v1.19（2020 年，简体中文版）除存储器接口以外的全部内容：UltraScale、UltraScale+ FPGA 和 Zynq UltraScale+ MPSoC/RFSoC 的配电与去耦、RFSoC 模拟布线、PS 接口、MIPI D-PHY、移植、SelectIO 端接和高速过渡。只适用于指南点名的器件，数值需对照当前修订版复核。",
 }
 STOP = {"what", "the", "for", "and", "does", "with", "how", "of", "is", "a", "如何", "怎么", "什么", "是否", "请问"}
 WORDS = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*[+-]?|[\u3400-\u9fff]+|[ωΩ]", re.IGNORECASE)

@@ -2586,5 +2586,3518 @@
       "avr.xtal.layout",
       "avr.xtal.unused"
     ]
+  },
+  {
+    "id": "hs.ti-trace-spacing",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：相邻走线间距 2 到 3 倍线宽",
+    "summary": "TI SCAA082A 给了两处说法：第 8 页说相邻走线至少隔开 2 倍线宽，第 17 页说两条走线的距离应约为线宽的 2 到 3 倍。两处都是建议。原文未说明是边到边还是中心到中心，未给平行长度上限，也未给串扰幅度。",
+    "requires": "没有器件专用布局指南时才用。需要两条走线的线宽、间距和所在层；回报时写明按边到边还是中心距量的。",
+    "keywords": [
+      "串扰",
+      "线间距",
+      "线宽倍数",
+      "crosstalk",
+      "spacing",
+      "2W",
+      "3W",
+      "aggressor"
+    ],
+    "evidence": [
+      "hs.ti.crosstalk-2w",
+      "hs.ti.spacing-2-3w"
+    ]
+  },
+  {
+    "id": "hs.ti-diff-pair",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：差分对等长、靠近、过孔成对",
+    "summary": "SCAA082A：差分对两条线必须等长，使传播延时相等（第 8 页）；应尽可能靠近走以获得高耦合系数（第 17 页，建议）；差分线上避免过孔，避不开时两条线都打过孔或在另一条线上补偿延时（第 14 页，建议）。原文未给对内长度差容差、对内间距和差分阻抗。",
+    "requires": "没有器件专用指南时才用。需要 P、N 两个网各自的长度、过孔数和对内间距；容差必须来自接收器数据手册或接口规范。",
+    "keywords": [
+      "差分对",
+      "等长",
+      "对内偏斜",
+      "differential",
+      "pair",
+      "skew",
+      "coupling",
+      "LVDS"
+    ],
+    "evidence": [
+      "hs.ti.diff-length",
+      "hs.ti.diff-close",
+      "hs.ti.diff-via"
+    ]
+  },
+  {
+    "id": "hs.ti-return-path",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：回流走信号线正下方，参考地不要开槽",
+    "summary": "SCAA082A 第 9 页：设计者必须确保回流能在信号线正下方流过；参考地平面上有开槽时回流绕路形成环路面积，面积越大辐射越多。补救办法是在槽上跨 0 Ω 电阻或让信号沿回流路径走，最好的办法是参考地平面上没有任何开槽。原文未给允许的槽宽或环路面积。",
+    "requires": "需要信号线沿途参考层的铺铜轮廓和开槽位置；要知道哪一层是该信号的参考层，这来自叠层表。",
+    "keywords": [
+      "回流",
+      "参考平面",
+      "开槽",
+      "环路面积",
+      "return current",
+      "slot",
+      "loop area",
+      "0ohm"
+    ],
+    "evidence": [
+      "hs.ti.return-under",
+      "hs.ti.no-slots"
+    ]
+  },
+  {
+    "id": "hs.ti-split-ground",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：分割地时信号不跨缝，地只在一点相连",
+    "summary": "SCAA082A 第 12 页，仅在必须分割地平面时适用：不要让信号线跨过缝隙，始终让回流环路面积最小；分割的地平面只在一点连接，多点连接会形成地环路并增加辐射。原文首选是不分割、用连续地平面并按功能分区摆放。原文未给缝宽和连接点的尺寸。",
+    "requires": "板上确实有分割的地平面时才适用。需要各地网的铺铜轮廓、缝隙位置、地与地之间的连接点数量，以及跨区信号的走线。",
+    "keywords": [
+      "分割地",
+      "模拟地",
+      "数字地",
+      "单点接地",
+      "split ground",
+      "gap",
+      "AGND",
+      "ground loop"
+    ],
+    "evidence": [
+      "hs.ti.gap",
+      "hs.ti.single-point"
+    ]
+  },
+  {
+    "id": "hs.ti-stackup",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：至少一个完整地平面，四层板优于两层",
+    "summary": "SCAA082A 第 9–10 页：用微带线至少要两层，其中一层必须是 GND 平面；更好的是四层板（GND 平面、VCC 平面、两个信号层）；高速设计中必须至少有一个完整的地平面作为敏感信号微带线的参考。需要走带状线的复杂电路应使用六层。表 3、表 4 列出的四层、六层叠层评级引自杂志文章，只有 Good/Satisfaction/Bad 评语，没有判据和介质厚度。原文未给层间介质厚度。",
+    "requires": "需要层清单和每层用途，并确认地层是否完整。介质厚度来自板厂叠层表，桥接读不到。",
+    "keywords": [
+      "叠层",
+      "层数",
+      "地平面",
+      "四层板",
+      "六层板",
+      "stackup",
+      "ground plane",
+      "microstrip",
+      "4-layer"
+    ],
+    "evidence": [
+      "hs.ti.stackup-4l",
+      "hs.ti.ground-plane"
+    ]
+  },
+  {
+    "id": "hs.ti-decoupling",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：最小容值电容最靠近器件，接地用两到三个过孔",
+    "summary": "SCAA082A 第 13 页的摆放规则（均为建议）：容值最小的电容尽可能靠近器件，以减小走线电感的影响；电容焊盘直接用过孔接到地平面，用两到三个过孔得到低阻抗接地，离器件地引脚足够近时可直接连。要在宽频带内保持低阻抗必须并联多种容值。原文未给容值组合、到引脚的最大距离或焊盘到过孔的线长。",
+    "requires": "需要每个电源引脚配的电容位号和容值（原理图、BOM）、电容与引脚的位置、电容地端的过孔数。器件数据手册另有去耦要求时以数据手册为准。",
+    "keywords": [
+      "去耦电容",
+      "旁路电容",
+      "接地过孔",
+      "自谐振",
+      "decoupling",
+      "bypass",
+      "SRF",
+      "ESL"
+    ],
+    "evidence": [
+      "hs.ti.decap-close",
+      "hs.ti.decap-vias"
+    ]
+  },
+  {
+    "id": "hs.ti-bends-orthogonal",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：避免直角拐弯，相邻层走线正交",
+    "summary": "SCAA082A：避免直角拐弯，至少用两个 45° 拐角，圆弧最好（第 14 页，建议）；相邻层的走线互相正交以避免耦合（第 17 页，建议）。原文说直角处电容增大、特性阻抗变化并引起反射。原文未给拐角尺寸的文字要求，也未给相邻层平行走线的长度上限。",
+    "requires": "需要高速网的线段端点以计算夹角，以及相邻两个信号层同一区域的走线方向。",
+    "keywords": [
+      "直角",
+      "拐角",
+      "45度",
+      "相邻层",
+      "正交",
+      "right angle",
+      "bend",
+      "orthogonal",
+      "45deg"
+    ],
+    "evidence": [
+      "hs.ti.bends",
+      "hs.ti.orthogonal"
+    ]
+  },
+  {
+    "id": "hs.ti-vias",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：换层加地过孔，注意过孔残桩",
+    "summary": "SCAA082A 第 17 页（建议）：信号换层时在信号过孔周围放地过孔，让回流尽量贴近信号；考虑过孔残桩，必要时用盲孔或埋孔。同页增补段落说，贯穿整板而只在一端接线的过孔留下残桩，这种过孔必须背钻。原文未给地过孔的数量和距离，未给允许的残桩长度。",
+    "requires": "需要信号过孔的起止层、信号实际进出的层、周围地过孔的位置。残桩长度要用叠层厚度算；背钻信息来自板厂文件。",
+    "keywords": [
+      "过孔",
+      "换层",
+      "地过孔",
+      "残桩",
+      "背钻",
+      "via",
+      "stub",
+      "back drill",
+      "blind via"
+    ],
+    "evidence": [
+      "hs.ti.via-ground",
+      "hs.ti.via-stub"
+    ]
+  },
+  {
+    "id": "hs.ti-clock-distribution",
+    "scope": "highspeed-general",
+    "title": "通用高速布局：时钟不分叉，用时钟驱动器星形分配并等长",
+    "summary": "SCAA082A 第 18 页（建议）：时钟分配要考虑每条线的延时，最好把各路时钟走成相同长度；避免分支以减小反射，用时钟驱动器把信号分给每个器件并考虑合适的端接。图 17 给了树形分支（差）、链式、星形（好）和多级驱动器四种画法。原文未给长度差或偏斜的允许值，也未给端接阻值的选法。",
+    "requires": "需要时钟网的拓扑（连到几个焊盘、有无分叉）、各路线长和端接器件。偏斜预算必须来自系统时序和器件数据手册。",
+    "keywords": [
+      "时钟",
+      "时钟分配",
+      "分支",
+      "星形",
+      "偏斜",
+      "clock",
+      "skew",
+      "branch",
+      "clock driver",
+      "termination"
+    ],
+    "evidence": [
+      "hs.ti.clock-length",
+      "hs.ti.clock-branch"
+    ]
+  },
+  {
+    "id": "hs.adi-when-terminate",
+    "scope": "highspeed-general",
+    "title": "MT-094：什么时候要按传输线端接",
+    "summary": "ADI MT-094 第 1 页给了两条准则（均为指导性建议）：一、走线单程传播延时大于或等于信号上升或下降时间（取较快边沿）的一半时，用特性阻抗端接；二、更保守的 2 inch/ns 规则，走线长度超过 2 inch 乘以上升时间（ns）就应端接。例：5 ns 边沿对应 10 inch，长度含蛇形绕线。模拟信号用 tr = 0.35/fmax 换算。原文未讲端接阻值和位置。",
+    "requires": "需要走线长度（含绕线）、驱动器最快边沿时间；用第一条准则时还要有延时估算，即 εr 和走线在内层还是外层。",
+    "keywords": [
+      "端接",
+      "传输线",
+      "上升时间",
+      "走线长度",
+      "termination",
+      "rise time",
+      "2inch/ns",
+      "0.35/fmax"
+    ],
+    "evidence": [
+      "hs.adi.terminate-half-rise",
+      "hs.adi.two-inch-per-ns"
+    ]
+  },
+  {
+    "id": "hs.adi-microstrip-z0",
+    "scope": "highspeed-general",
+    "title": "MT-094：表面微带线特性阻抗估算（公式 3）",
+    "summary": "MT-094 第 3 页公式 3：Zo(Ω) = 87/sqrt(εr+1.41) × ln(5.98H/(0.8W+T))，W 线宽、T 铜厚、H 到参考平面的介质厚度，单位都是 mil。原文算例：W=20 mil、T=1.4（1 盎司）、H=10 mil、εr=4.0，文中称约 50 Ω，第 4 页指出代入公式得约 46 Ω；75 Ω 时 W 约 8.3 mil。分布电容见公式 4。原文未给 W/H 的适用范围，未说明是否计入阻焊。结果是估计值，定稿需要板厂叠层和场求解器。",
+    "requires": "需要 W、T、H 和 εr。W 可以读板，H、εr、T 必须来自板厂叠层表。只适用于单端表面微带线，不适用于差分对、埋入式微带线或共面波导。",
+    "keywords": [
+      "微带线",
+      "特性阻抗",
+      "阻抗估算",
+      "线宽",
+      "microstrip",
+      "impedance",
+      "IPC-2141A",
+      "50ohm",
+      "75ohm"
+    ],
+    "evidence": [
+      "hs.adi.microstrip-units",
+      "hs.adi.microstrip-example"
+    ]
+  },
+  {
+    "id": "hs.adi-microstrip-delay",
+    "scope": "highspeed-general",
+    "title": "MT-094：微带线传播延时（公式 5、6）",
+    "summary": "MT-094 第 4 页：tpd(ns/ft) = 1.017 × sqrt(0.475εr + 0.67)，即 tpd(ps/in) = 85 × sqrt(0.475εr + 0.67)。εr = 4.0 时约 1.63 ns/ft，即 136 ps/in。原文说在这个模型里延时常数只取决于介电常数，与走线尺寸无关。这是近似：TI SCAA082A 表 2 的求解结果显示微带线延时随线宽略有变化。",
+    "requires": "需要 εr 和外层走线长度。走线有内层段时，内层段要用带状线公式分开算。做偏斜预算应以 EDA 或求解器的结果为准。",
+    "keywords": [
+      "微带线",
+      "传播延时",
+      "每英寸延时",
+      "外层",
+      "microstrip",
+      "propagation delay",
+      "136ps/in",
+      "1.63ns/ft"
+    ],
+    "evidence": [
+      "hs.adi.microstrip-delay",
+      "hs.adi.delay-er-only"
+    ]
+  },
+  {
+    "id": "hs.adi-stripline-z0",
+    "scope": "highspeed-general",
+    "title": "MT-094：对称带状线特性阻抗估算（公式 7）",
+    "summary": "MT-094 第 5 页公式 7：Zo(Ω) = 60/sqrt(εr) × ln(1.9B/(0.8W+T))，B 是两个平面的间距，对称结构里 B = 2H + T，单位都是 mil。原文引的准确度约 6%。经验规则：εr = 4.0 时 B 取 W 的 2 到 2.2 倍，阻抗约 50 Ω，这条忽略了 T。分布电容见公式 8。原文未给 W/B 的适用范围。结果是估计值，定稿需要板厂叠层和场求解器。",
+    "requires": "需要 W、T、B（或上下相等的 H）和 εr；走线必须在两个平面正中。不适用于非对称带状线和差分对。B、H、εr、T 必须来自板厂叠层表。",
+    "keywords": [
+      "带状线",
+      "对称带状线",
+      "特性阻抗",
+      "内层",
+      "stripline",
+      "impedance",
+      "B=2H+T",
+      "50ohm"
+    ],
+    "evidence": [
+      "hs.adi.stripline-units",
+      "hs.adi.stripline-ratio"
+    ]
+  },
+  {
+    "id": "hs.adi-stripline-delay",
+    "scope": "highspeed-general",
+    "title": "MT-094：对称带状线传播延时（公式 9、10）",
+    "summary": "MT-094 第 5–6 页：tpd(ns/ft) = 1.017 × sqrt(εr)，即 tpd(ps/in) = 85 × sqrt(εr)。εr = 4.0 时几乎正好 2 ns/ft，即 170 ps/in。同样介质下带状线比微带线慢（微带线为 136 ps/in）。",
+    "requires": "需要 εr 和内层走线长度。εr 来自板厂叠层表；板材的 εr 随频率和树脂含量变化，原文未讨论。",
+    "keywords": [
+      "带状线",
+      "传播延时",
+      "每英寸延时",
+      "内层",
+      "stripline",
+      "propagation delay",
+      "170ps/in",
+      "2ns/ft"
+    ],
+    "evidence": [
+      "hs.adi.stripline-delay"
+    ]
+  },
+  {
+    "id": "hs.adi-formula-accuracy",
+    "scope": "highspeed-general",
+    "title": "MT-094：阻抗公式只是近似，准确度与适用范围",
+    "summary": "MT-094 第 2、4 页：所有现成的阻抗公式都是近似，没有一个完全准确；文中公式引自 IPC-2141A，只作为设计起点，还要进一步分析、测试和设计验证。IPC 微带线公式在 50 Ω 到 100 Ω 之间最准确，更低或更高时明显变差；原文算例的公式结果约 46 Ω，与文中引的准确度（>5%）一致。带状线公式准确度约 6%。",
+    "requires": "用公式 3 或公式 7 给出阻抗数字时必须同时引用这一条。签核需要板厂的叠层、场求解结果和阻抗条实测。",
+    "keywords": [
+      "公式精度",
+      "近似",
+      "误差",
+      "适用范围",
+      "accuracy",
+      "approximation",
+      "field solver",
+      "IPC-2141A",
+      "50-100ohm"
+    ],
+    "evidence": [
+      "hs.adi.equations-approximate",
+      "hs.adi.starting-point",
+      "hs.adi.microstrip-accuracy"
+    ]
+  },
+  {
+    "id": "hs.adi-embedded-tradeoff",
+    "scope": "highspeed-general",
+    "title": "MT-094：信号埋在平面之间的利弊",
+    "summary": "MT-094 第 4、6 页：带状线的高频回流在走线正上方和正下方的平面上，信号限制在板内，发射最小并有天然屏蔽。图 4 列的优点：走线被屏蔽、阻抗较低因而发射和串扰较低、50 MHz 以上改善明显；缺点：样机和排查困难、去耦可能更难、阻抗可能太低不易匹配。原文的结论是取舍，在降低发射与便于测试之间选，不规定用哪一种。",
+    "requires": "需要层清单，确认信号层上下是否都是平面层。",
+    "keywords": [
+      "内层走线",
+      "埋入",
+      "屏蔽",
+      "外层走线",
+      "embedded",
+      "stripline",
+      "emissions",
+      "50MHz",
+      "troubleshooting",
+      "内层",
+      "表层",
+      "走内层",
+      "走表层",
+      "好处",
+      "坏处",
+      "高速信号"
+    ],
+    "evidence": [
+      "hs.adi.embedded-return",
+      "hs.adi.embedded-tradeoff"
+    ]
+  },
+  {
+    "id": "stm32usb.vbus-pa9-limit",
+    "scope": "stm32-usb",
+    "title": "PA9 做 VBUS 检测时，单片机未上电也不能超过 4 V",
+    "summary": "AN4879 说明 5 V 容忍引脚的绝对最大额定值是 VDD + 4 V。单片机没上电而 5 V 的 VBUS 接在 PA9 上会超限并可能永久损坏器件，所以必须把 PA9 上的电压降到 4 V 以下，原文建议用分压器。自供电的 device 必须做 VBUS 检测；总线供电的不强制。具体引脚的限值要查该器件的数据手册。",
+    "requires": "需要原理图上 VBUS 到 PA9 或检测 GPIO 的电路、供电方式（自供电或总线供电）、该器件数据手册的绝对最大额定值。",
+    "keywords": [
+      "VBUS 检测",
+      "PA9",
+      "5V 容忍",
+      "VDD+4V",
+      "4V",
+      "自供电",
+      "VBUS sensing",
+      "absolute maximum ratings"
+    ],
+    "evidence": [
+      "stm32usb.pa9-abs-max",
+      "stm32usb.vbus-self-powered"
+    ]
+  },
+  {
+    "id": "stm32usb.vbus-divider-values",
+    "scope": "stm32-usb",
+    "title": "VBUS 检测分压电阻的推荐值",
+    "summary": "AN4879 推荐：VDD 在 3.0–3.6 V 时，82 kΩ 到 GND、33 kΩ 到 VBUS；VDD 在 1.65–2.0 V 时，68 kΩ 到 GND、82 kΩ 到 VBUS。阻值按 ±1% 容差评估，保证 VBUS 在 0.8 V 到 3.67 V 之间时翻转。这个方案适用于 GPIO 最大工作条件不低于 VDD + 3.6 V 的器件。这些是推荐值不是硬性要求；原文没有给 2.0–3.0 V 之间的 VDD 对应的阻值。",
+    "requires": "需要 VDD 的范围、两只电阻的阻值和精度及各自接哪一端、该 GPIO 的输入最大工作条件（数据手册）。",
+    "keywords": [
+      "分压电阻",
+      "VBUS 检测",
+      "82k",
+      "33k",
+      "68k",
+      "1%",
+      "resistor divider",
+      "0.8V",
+      "3.67V"
+    ],
+    "evidence": [
+      "stm32usb.divider-values",
+      "stm32usb.divider-tolerance",
+      "stm32usb.divider-condition"
+    ]
+  },
+  {
+    "id": "stm32usb.vbus-mosfet-detector",
+    "scope": "stm32-usb",
+    "title": "GPIO 输入容限低时用 MOSFET 检测 VBUS",
+    "summary": "GPIO 最大工作条件低于 VDD + 3.6 V 时，电阻分压在电气上不再兼容，AN4879 推荐用 N 沟道 MOSFET 检测 VBUS，推荐器件 2N7002。这种电路极性相反：VBUS 存在时 GPIO 为低电平。图 6 的示例值是栅极串 10 kΩ、栅极对地 1 MΩ，GPIO 设为输入并打开上拉。",
+    "requires": "需要该 GPIO 的输入最大工作条件（数据手册）和原理图上的检测电路；固件的检测极性要问工程师。",
+    "keywords": [
+      "MOSFET",
+      "2N7002",
+      "VBUS 检测",
+      "极性相反",
+      "低电平",
+      "VDD+3.6V",
+      "GPIO 容限"
+    ],
+    "evidence": [
+      "stm32usb.mosfet",
+      "stm32usb.mosfet-condition"
+    ]
+  },
+  {
+    "id": "stm32usb.dp-pullup",
+    "scope": "stm32-usb",
+    "title": "D+ 的 1.5 kΩ 上拉：哪些型号要外加，什么时候接通",
+    "summary": "USB 2.0 FS 要求 USB_DP 用 1.5 kΩ 上拉到 3.0–3.6 V。多数 STM32 已内置；AN4879 表 3 标明 STM32F102/F103、F302、F303、F373 必须外加（图中标 1.5 kΩ ± 1%）。自供电且外加上拉时，上拉只能在 VBUS 插入后接通，由一个 GPIO 在检测到 VBUS 后驱动。已内置上拉的型号不需要外加。",
+    "requires": "需要 STM32 的具体型号（查 AN4879 表 3 到表 6 的上拉一行）、原理图上 D+ 上拉的阻值和接法、供电方式。",
+    "keywords": [
+      "D+ 上拉",
+      "USB_DP",
+      "1.5k",
+      "pull-up",
+      "STM32F103",
+      "内置上拉",
+      "全速",
+      "3.0V 3.6V"
+    ],
+    "evidence": [
+      "stm32usb.dp-pullup",
+      "stm32usb.dp-pullup-embedded",
+      "stm32usb.dp-pullup-gated"
+    ]
+  },
+  {
+    "id": "stm32usb.vddusb-supply",
+    "scope": "stm32-usb",
+    "title": "VDDUSB 的电压、去耦电容和上下电顺序",
+    "summary": "USB 收发器的工作电压为 3.0–3.6 V，来自 VDD 或独立的 VDDUSB。VDDUSB 引脚必须接两只外部去耦电容：100 nF 陶瓷加 1 μF 钽或陶瓷。VDDUSB 接独立电源时必须最后上电、最先断电。不是所有型号和封装都有 VDDUSB 引脚。原文未给电容到引脚的距离。",
+    "requires": "需要确认该型号和封装有 VDDUSB 引脚（AN4879 表 4、表 5 和数据手册）、原理图与 BOM 的电容值；上下电顺序需要电源使能链或实测波形。",
+    "keywords": [
+      "VDDUSB",
+      "去耦电容",
+      "100nF",
+      "1uF",
+      "上电顺序",
+      "3.0V",
+      "3.6V",
+      "decoupling"
+    ],
+    "evidence": [
+      "stm32usb.vddusb-caps",
+      "stm32usb.vddusb-sequence",
+      "stm32usb.usb-voltage"
+    ]
+  },
+  {
+    "id": "stm32usb.clock-48mhz",
+    "scope": "stm32-usb",
+    "title": "USB 的 48 MHz 时钟来源与免晶体条件",
+    "summary": "FS USB device/OTG 需要精确的 48 MHz 时钟，由内部主 PLL 或内部 48 MHz 振荡器产生。用主 PLL 时时钟源必须是 HSE（接晶体或旁路模式），HSI 不能用。免晶体方式是内部 48 MHz 振荡器用 USB 数据流的 SOF 同步，只在带免晶体 USB 2.0 FS device 接口的型号上可用，按 AN4879 表 3 到表 6 的“Crystal-less USB”一行查型号。原文未给精度的数值。",
+    "requires": "需要 STM32 的具体型号、角色（device 或 host）、原理图上是否有 HSE 晶体、时钟树配置。",
+    "keywords": [
+      "48MHz",
+      "免晶体",
+      "crystal-less",
+      "HSE",
+      "HSI",
+      "SOF",
+      "时钟",
+      "无晶振"
+    ],
+    "evidence": [
+      "stm32usb.clock-48mhz",
+      "stm32usb.clock-crystal-less",
+      "stm32usb.clock-hsi"
+    ]
+  },
+  {
+    "id": "stm32usb.esd-placement",
+    "scope": "stm32-usb",
+    "title": "USB 口的 ESD 防护与摆放",
+    "summary": "AN4879 要求有 ESD 和 EMI 防护，系统必须同时满足 JESD22-A114D（HBM）和 IEC 61000-4-2。专用防护器件要尽可能靠近插座放置。表 11、表 12 按接口和供电方式给了 ST 的示例器件，例如 USBLC6-2SC6、USBLC6-4SC6、ESDA6V1-5SC6、ECMF02-2AMX6。原文未给到连接器的距离数值。",
+    "requires": "需要原理图和 BOM 的防护器件型号、连接器与防护器件的位置、DP/DM/VBUS 从连接器到防护器件的线段。",
+    "keywords": [
+      "ESD",
+      "静电防护",
+      "TVS",
+      "靠近连接器",
+      "USBLC6",
+      "IEC 61000-4-2",
+      "HBM",
+      "EMI"
+    ],
+    "evidence": [
+      "stm32usb.esd-standards",
+      "stm32usb.esd-placement"
+    ]
+  },
+  {
+    "id": "stm32usb.otg-vbus",
+    "scope": "stm32-usb",
+    "title": "OTG 口的 VBUS 电容上限、电源开关和 VBUS 走线",
+    "summary": "AN4879 第 3.3 节：OTG 规范要求 VBUS 上有电容，最大 4.7 μF；需要电源开关（示例 STMPS2151STR），过流信息送给 STM32；建议 VBUS 走线远离 DP/DM。原文未给 VBUS 与 DP/DM 的间距数值，也未给限流值。",
+    "requires": "需要原理图与 BOM 上 VBUS 网的全部电容、电源开关的连接、板上 VBUS 与 DP/DM 的线段位置。",
+    "keywords": [
+      "OTG",
+      "VBUS 电容",
+      "4.7uF",
+      "电源开关",
+      "限流",
+      "STMPS2151",
+      "VBUS 远离 DP DM",
+      "Micro-AB"
+    ],
+    "evidence": [
+      "stm32usb.otg-vbus-cap",
+      "stm32usb.otg-power-switch",
+      "stm32usb.otg-vbus-route"
+    ]
+  },
+  {
+    "id": "stm32usb.embedded-hs-phy-f7x3",
+    "scope": "stm32-usb",
+    "title": "STM32F7x3 内置 HS PHY 的两只外部器件",
+    "summary": "AN4879 第 3.5 节针对 STM32F7x3：VDD12OTGHS 引脚必须外接一只 2.2 μF 电容；校准引脚 OTG_HS_REXT 必须经一只 3 kΩ ± 1% 的精密电阻接地。原文只点名 F7x3，其他内置 HS PHY 的系列要查各自的数据手册。原文未给这两只器件到引脚的距离。",
+    "requires": "需要确认器件是 STM32F7x3（或 F730Z/I）并使用内置 HS PHY，以及原理图与 BOM 上这两只器件的值和精度。",
+    "keywords": [
+      "内置 HS PHY",
+      "STM32F723",
+      "VDD12OTGHS",
+      "2.2uF",
+      "OTG_HS_REXT",
+      "3k",
+      "1%",
+      "高速 USB"
+    ],
+    "evidence": [
+      "stm32usb.hs-phy-cap",
+      "stm32usb.hs-phy-rext"
+    ]
+  },
+  {
+    "id": "stm32usb.hs-routing-impedance",
+    "scope": "stm32-usb",
+    "title": "AN4879 对 USB 差分走线阻抗和高速布线给了什么",
+    "summary": "AN4879 Rev 13 不给 DP/DM 的差分走线阻抗、线宽线距、等长或最大长度数值。高速布线它指向 USB-IF 的《High Speed USB Platform Design Guidelines》。文中的 45 Ω ± 10% 是高速驱动器内全速驱动器的输出阻抗，不是 PCB 走线阻抗；内置 PHY 已带匹配阻抗，不需要外部电阻。经 ULPI 外接 PHY 时，PHY 需要晶体振荡器来保证 ULPI 和 HS 数据采样的时钟精度。",
+    "requires": "走线阻抗的判断需要叠层参数和场求解结果，目标值要来自 USB 规范或 USB-IF 指南，不能引 AN4879。",
+    "keywords": [
+      "差分阻抗",
+      "90ohm",
+      "45ohm",
+      "走线阻抗",
+      "等长",
+      "ULPI",
+      "高速布线",
+      "串联电阻",
+      "impedance"
+    ],
+    "evidence": [
+      "stm32usb.hs-routing-ref",
+      "stm32usb.hs-driver-impedance",
+      "stm32usb.no-series-resistor",
+      "stm32usb.ulpi-crystal"
+    ]
+  },
+  {
+    "id": "tieth.mdi-length-match",
+    "scope": "ti-ethernet-phy",
+    "title": "MDI 走线总长与等长",
+    "summary": "TI SNLA387 建议每条 MDI 走线总长小于 2 inch（2000 mil）；长度匹配 1G 时在 20 mil 内，100M 或 10M 时在 50 mil 内；过孔和残桩尽量少。这些是建议（should），不是硬性要求。原文未说明总长是否跨变压器累计，也未写明等长是对内还是对间，按图示理解为同一差分对的两条线。",
+    "requires": "TI 以太网 PHY 的设计；已知端口速率（1G 或 100M/10M）；能逐网读出 MDI 各线段长度。PHY 数据手册另有要求时以数据手册为准。",
+    "keywords": [
+      "MDI",
+      "差分对",
+      "等长",
+      "长度匹配",
+      "2000 mil",
+      "20 mil",
+      "50 mil",
+      "length matching",
+      "千兆"
+    ],
+    "evidence": [
+      "tieth.mdi-length"
+    ]
+  },
+  {
+    "id": "tieth.mdi-impedance",
+    "scope": "ti-ethernet-phy",
+    "title": "MDI 差分阻抗",
+    "summary": "MDI 走线的阻抗典型值是差分 100 Ω，控制在 ±10%。原文说明阻抗可能需要调整到与线缆阻抗匹配，线缆阻抗以线缆数据手册为准。原文未给线宽、线距或叠层。",
+    "requires": "需要板厂叠层表（介质厚度、Dk、铜厚）和场求解器结果。只有线宽线距时无法判断，结论为证据不足。",
+    "keywords": [
+      "MDI",
+      "差分阻抗",
+      "100 ohm",
+      "100Ω",
+      "±10%",
+      "impedance",
+      "线缆阻抗"
+    ],
+    "evidence": [
+      "tieth.mdi-impedance",
+      "tieth.mdi-cable"
+    ]
+  },
+  {
+    "id": "tieth.mdi-ground-spacing",
+    "scope": "ti-ethernet-phy",
+    "title": "MDI 走线与同层地铜的间距",
+    "summary": "设 w 为 MDI 线宽，同层地铜到 MDI 走线的距离至少 3*w，优选 5*w，目的是避免多余的容性负载。量的是同层地铜到走线，不是差分对之间的距离。",
+    "requires": "已知 MDI 线宽；能读出走线所在层沿线的铺铜边界。",
+    "keywords": [
+      "MDI",
+      "地铜",
+      "间距",
+      "3w",
+      "5w",
+      "同层铺铜",
+      "keepout",
+      "coplanar ground"
+    ],
+    "evidence": [
+      "tieth.mdi-ground-spacing"
+    ]
+  },
+  {
+    "id": "tieth.mdi-reference-void",
+    "scope": "ti-ethernet-phy",
+    "title": "MDI 下方的地与元件下方的挖空",
+    "summary": "MDI 走线下方一层建议是连续的地，只在走线上的元件（变压器、共模扼流圈、交流耦合电容、ESD 二极管）下方挖空。汽车应用建议全层挖空，最低要求两层挖空（元件所在层和下一层）；标准应用建议两层挖空。元件边缘到挖空边缘多数应用约 20 mil，按 EMC 要求调整。",
+    "requires": "已知应用类别（汽车或标准）；能逐层读出元件投影范围内的铜。",
+    "keywords": [
+      "MDI",
+      "参考地",
+      "挖空",
+      "void",
+      "两层挖空",
+      "汽车",
+      "automotive",
+      "20 mil",
+      "共模扼流圈"
+    ],
+    "evidence": [
+      "tieth.mdi-continuous-ground",
+      "tieth.mdi-void-layers",
+      "tieth.mdi-void-distance"
+    ]
+  },
+  {
+    "id": "tieth.mii-traces",
+    "scope": "ti-ethernet-phy",
+    "title": "MAC 侧 MII 走线的长度、等长与阻抗",
+    "summary": "TI SNLA387 建议每条 MII 走线总长小于 6 inch（6000 mil）；1G 时等长在 20 mil 内，100M/10M 时在 50 mil 内。RX 线必须与其他 RX 线等长，TX 线必须与其他 TX 线等长，未要求 RX 组与 TX 组互相等长。单端阻抗 50 Ω ±10%。原文把 MAC 侧接口统称 MII，没有给 RGMII 时钟延时等接口专属数值。",
+    "requires": "TI 以太网 PHY 的设计；已知速率；已按 TX、RX 分组；阻抗判断需要叠层表和场求解器。",
+    "keywords": [
+      "MII",
+      "RGMII",
+      "RMII",
+      "MAC 接口",
+      "6000 mil",
+      "50 ohm",
+      "50Ω",
+      "等长",
+      "TX RX 分组"
+    ],
+    "evidence": [
+      "tieth.mii-length",
+      "tieth.mii-groups",
+      "tieth.mii-impedance"
+    ]
+  },
+  {
+    "id": "tieth.pair-separation",
+    "scope": "ti-ethernet-phy",
+    "title": "差分对之间的间距与信号交叉",
+    "summary": "必须避免串扰：信号不应交叉，除非中间有地层隔开；不同差分对之间必须至少隔开 30 mil。原文未说明 30 mil 是边到边还是中心到中心。",
+    "requires": "能读出相邻差分对的走线坐标和所在层；报告时写明量法。",
+    "keywords": [
+      "差分对间距",
+      "串扰",
+      "30 mil",
+      "crosstalk",
+      "交叉",
+      "地层隔离"
+    ],
+    "evidence": [
+      "tieth.pair-separation"
+    ]
+  },
+  {
+    "id": "tieth.magnetics-keepout",
+    "scope": "ti-ethernet-phy",
+    "title": "变压器下方禁止金属",
+    "summary": "变压器下方任何层都不应有金属。确需走金属时必须至少用一层地平面隔开。集成变压器的 RJ45 连接器下方允许有金属。",
+    "requires": "已知变压器是分立的还是集成在 RJ45 内；能逐层读出变压器投影范围内的铜、走线和过孔。",
+    "keywords": [
+      "变压器",
+      "magnetics",
+      "网络变压器",
+      "禁布",
+      "keep-out",
+      "RJ45",
+      "铺铜"
+    ],
+    "evidence": [
+      "tieth.magnetics",
+      "tieth.magnetics-rj45"
+    ]
+  },
+  {
+    "id": "tieth.earth-ground",
+    "scope": "ti-ethernet-phy",
+    "title": "大地与板内地的隔离",
+    "summary": "大地（earth ground）应与板上其余部分隔开，所有层至少留 20 mil 禁布带。例外：大地与普通地之间用一只电容和一只高阻值电阻连接，电阻建议 1 MΩ 或更大。原文未给电容容值和耐压。",
+    "requires": "能逐层读出大地铜皮周围的图元；跨接元件来自原理图和 BOM。",
+    "keywords": [
+      "大地",
+      "earth ground",
+      "机壳地",
+      "20 mil",
+      "1MΩ",
+      "1 Mohm",
+      "隔离",
+      "跨接电阻"
+    ],
+    "evidence": [
+      "tieth.earth-keepout",
+      "tieth.earth-resistor"
+    ]
+  },
+  {
+    "id": "tieth.clock-rbias-decoupling",
+    "scope": "ti-ethernet-phy",
+    "title": "时钟源、RBIAS 电阻和去耦电容的摆放",
+    "summary": "振荡器应靠近 PHY，离得越远越容易出现 PLL 噪声；一只晶体绝不能驱动多于一个器件。RBIAS 电阻应靠近 PHY。去耦电容应尽可能靠近 PHY，通常最小容值最近，但以器件数据手册为准。原文未给任何距离数值、容值或 RBIAS 阻值。",
+    "requires": "TI 以太网 PHY 的设计；需要 PHY 数据手册确认 RBIAS 阻值和去耦要求；报告实测距离，原文无阈值。",
+    "keywords": [
+      "晶振",
+      "晶体",
+      "oscillator",
+      "crystal",
+      "RBIAS",
+      "偏置电阻",
+      "去耦电容",
+      "decoupling",
+      "摆放"
+    ],
+    "evidence": [
+      "tieth.clock",
+      "tieth.crystal-one-device",
+      "tieth.rbias",
+      "tieth.decoupling"
+    ]
+  },
+  {
+    "id": "tieth.esd-placement",
+    "scope": "ti-ethernet-phy",
+    "title": "ESD 保护器件放在变压器哪一侧",
+    "summary": "SNLA387 转述以太网专用 ESD 应用笔记的建议：保护器件放在变压器的 PHY 侧，不放在连接器侧，因为连接器侧可能有很高的共模电压摆动。ESD 二极管的工作电压范围要对照 PHY 数据手册。被引用的应用笔记在 PDF 中文档名为空白，本库未收录。",
+    "requires": "用了 ESD 二极管的设计；需要 ESD 器件和 PHY 的数据手册。",
+    "keywords": [
+      "ESD",
+      "TVS",
+      "保护二极管",
+      "变压器 PHY 侧",
+      "共模电压",
+      "placement"
+    ],
+    "evidence": [
+      "tieth.esd-side"
+    ]
+  },
+  {
+    "id": "lan969x.power-decoupling-ferrite",
+    "scope": "lan969x",
+    "title": "LAN969x 电源去耦与模拟电源隔离",
+    "summary": "每一路电源电压都应有大容量和高频去耦电容，推荐大容量 10 µF、高频 0.1 µF，贴片去耦电容尽可能靠近电源引脚。模拟电源必须用铁氧体磁珠与其余电源隔离。VSSPLL 不能接系统地。原文未给每路电容数量、磁珠型号和距离数值。",
+    "requires": "LAN969x 交换芯片；原理图和 BOM；哪些电源算模拟电源需对照数据手册和参考设计。",
+    "keywords": [
+      "去耦",
+      "decoupling",
+      "10uF",
+      "0.1uF",
+      "磁珠",
+      "ferrite bead",
+      "模拟电源",
+      "VSSPLL",
+      "VDDPLL"
+    ],
+    "evidence": [
+      "lan969x.decoupling",
+      "lan969x.ferrite",
+      "lan969x.vsspll"
+    ]
+  },
+  {
+    "id": "lan969x.power-sequence",
+    "scope": "lan969x",
+    "title": "LAN969x 上电顺序",
+    "summary": "一般上电顺序是 0.9 V → 1.2 V/1.35 V/1.5 V → 1.8 V，从 0.9 V 到 1.8 V 最长 500 ms。所有电源达到推荐工作条件之前，nRESET 和 JTAG_nTRST 必须保持低电平。原则是不让较高电压的电源通过内部保护二极管给较低电压的网络供电。",
+    "requires": "LAN969x 交换芯片；电源时序设计或上电波形。",
+    "keywords": [
+      "上电顺序",
+      "power sequencing",
+      "500 ms",
+      "0.9V",
+      "1.8V",
+      "nRESET",
+      "JTAG_nTRST",
+      "时序"
+    ],
+    "evidence": [
+      "lan969x.sequence",
+      "lan969x.sequence-500ms",
+      "lan969x.reset-hold"
+    ]
+  },
+  {
+    "id": "lan969x.reference-clock",
+    "scope": "lan969x",
+    "title": "LAN969x 参考时钟",
+    "summary": "REFCLK0_P/N 是 SerDes 参考时钟（可选作内核时钟），频率固定 156.25 MHz，P/N 必须交流耦合，建议 LVPECL 或 CML。REFCLK1 是 25 MHz、1.8 V LVCMOS 单端内核时钟，REFCLK_SEL 为低时使用。REFCLKPCIE_P/N 为 100 MHz ±300 ppm。差分时钟输入共模电压 0.9 V，内部每端 50 Ω 端接，差分摆幅 600 mV 到 1600 mV。抖动限值在数据手册，原文未给。",
+    "requires": "LAN969x 交换芯片；原理图、振荡器料号和数据手册；REFCLK_SEL 的配置。",
+    "keywords": [
+      "参考时钟",
+      "REFCLK0",
+      "REFCLK1",
+      "156.25 MHz",
+      "25 MHz",
+      "100 MHz",
+      "交流耦合",
+      "AC coupling",
+      "CML",
+      "LVPECL"
+    ],
+    "evidence": [
+      "lan969x.refclk0",
+      "lan969x.refclk-term"
+    ]
+  },
+  {
+    "id": "lan969x.diffpair-layout",
+    "scope": "lan969x",
+    "title": "LAN969x 高速差分对布局（XFI/SFI/QSGMII/SGMII/PCIe）",
+    "summary": "这些差分对必须按 100 Ω 差分走线。差分对之间的间距 3*W（W 为线宽）是绝对下限，条件允许留 5*W 或 10*W。对内偏斜必须尽量小；原文举例 10 Gbit/s 时 3 mm 偏斜相当于 20 ps、一个比特的 20%，这是示例不是限值。原文未给偏斜上限、最大长度和过孔数。",
+    "requires": "LAN969x 交换芯片；阻抗需要叠层表和场求解器；能读出 P、N 长度和相邻差分对的距离。",
+    "keywords": [
+      "差分对",
+      "SGMII",
+      "QSGMII",
+      "XFI",
+      "SFI",
+      "PCIe",
+      "100Ω",
+      "100 ohm",
+      "3W",
+      "5W",
+      "对内偏斜",
+      "intra-pair skew"
+    ],
+    "evidence": [
+      "lan969x.diffpair-impedance",
+      "lan969x.diffpair-3w",
+      "lan969x.diffpair-skew"
+    ]
+  },
+  {
+    "id": "lan969x.serdes-connection",
+    "scope": "lan969x",
+    "title": "LAN969x SerDes 的交流耦合、10G 走线层和未用通道",
+    "summary": "SerDes 接外部 PHY 时建议在交换芯片与 PHY 之间交流耦合。强烈建议仿真所有 10G 走线并走在顶层或底层，避免过孔和连接器残桩反射；不应有 90 度拐角。不用的 SerDes 接口必须悬空。SerDes 内部已有 100 Ω 端接。原文未给交流耦合电容容值。",
+    "requires": "LAN969x 交换芯片；原理图；能读出 10G 网的所在层和过孔。",
+    "keywords": [
+      "SerDes",
+      "交流耦合",
+      "AC coupling",
+      "10G",
+      "顶层",
+      "底层",
+      "残桩",
+      "stub",
+      "未用 SerDes",
+      "悬空",
+      "90 度"
+    ],
+    "evidence": [
+      "lan969x.serdes-ac",
+      "lan969x.serdes-10g",
+      "lan969x.serdes-unused"
+    ]
+  },
+  {
+    "id": "lan969x.rgmii",
+    "scope": "lan969x",
+    "title": "LAN969x RGMII 走线等长、延时与电平",
+    "summary": "RGMII 信号走在连续地平面上方做 50 Ω 阻抗控制。走线匹配在 7 mm（原文括注 300 mil）以内以获得最佳性能，发送组内匹配、接收组内匹配，两组之间不需要匹配。LAN969x 和对端都没有启用内部延时时，需要约 2.0 ns 的 PCB 走线延时。RGMII 接口固定 1.8 V，两端应使用相同 I/O 电压。",
+    "requires": "LAN969x 交换芯片；已按 TX、RX 分组；已知两端的内部延时配置；对端 I/O 电压。",
+    "keywords": [
+      "RGMII",
+      "等长",
+      "7 mm",
+      "300 mil",
+      "2.0 ns",
+      "内部延时",
+      "RGMII-ID",
+      "1.8V",
+      "50Ω"
+    ],
+    "evidence": [
+      "lan969x.rgmii-match",
+      "lan969x.rgmii-delay",
+      "lan969x.rgmii-voltage"
+    ]
+  },
+  {
+    "id": "lan969x.ddr-routing",
+    "scope": "lan969x",
+    "title": "LAN969x DDR 的偏斜、端接与阻抗",
+    "summary": "命令通道信号必须在走线末端用中点端接；到每只 DDR RAM 的走线长度必须匹配，最大偏斜 1 mm；字节通道内等长约束也是 1 mm。RAM 足够近时走线最长 35 mm，原文同时说端接电阻可能不需要。走线阻抗原文三处不一致：第 8 页 40 Ω 到 80 Ω，第 33 页印作 6 Ω 到 120 Ω，表 17-1 写单端 40 Ω ~60 Ω；CK 和 DQS 差分 100 Ω。数值不能与其他处理器的 DDR 指南互换。",
+    "requires": "LAN969x 交换芯片使用内部 CPU 并外接 DDR3/DDR3L/DDR4；能逐网读出长度；阻抗以数据手册和参考设计为准。",
+    "keywords": [
+      "DDR",
+      "DDR4",
+      "DDR3",
+      "偏斜",
+      "skew",
+      "1 mm",
+      "35 mm",
+      "中点端接",
+      "VTT",
+      "阻抗",
+      "40Ω",
+      "80Ω"
+    ],
+    "evidence": [
+      "lan969x.ddr-skew",
+      "lan969x.ddr-impedance-p8",
+      "lan969x.ddr-35mm",
+      "lan969x.ddr-impedance-p33"
+    ]
+  },
+  {
+    "id": "lan969x.ddr-unused",
+    "scope": "lan969x",
+    "title": "LAN969x 不用 DDR 时的接法",
+    "summary": "由外部 CPU 管理，或 LAN9691/2/3 在内部 CPU 上运行 LMStaX 时不需要 DDR。这时 VDDIODDR 可以接 VSS，但 VDDPLLDDR 仍必须接 1.8 V；DDR_RZQ 仍要通过电阻接 VSS，阻值不必是 240 Ω，200 Ω 到 1 kΩ 之间均可。",
+    "requires": "LAN969x 交换芯片；已确认设计确实不用 DDR；原理图。",
+    "keywords": [
+      "不用 DDR",
+      "unused DDR",
+      "VDDIODDR",
+      "VDDPLLDDR",
+      "DDR_RZQ",
+      "240Ω",
+      "200Ω",
+      "1kΩ"
+    ],
+    "evidence": [
+      "lan969x.ddr-unused",
+      "lan969x.ddr-unused-rzq"
+    ]
+  },
+  {
+    "id": "lan969x.mdio",
+    "scope": "lan969x",
+    "title": "LAN969x MDC/MDIO 的上拉与端接",
+    "summary": "MDIO 是开漏输出，应通过约 1.5 kΩ 电阻上拉。MDC/MDIO 接多只 PHY 时建议按图 11-1 布局，并在 MDC 上用 330 Ω 分压式末端端接。MIIM 主机最高时钟频率 25 MHz，支持 Clause 22 和 Clause 45。",
+    "requires": "LAN969x 交换芯片；原理图和 BOM；多只 PHY 时还要看 MDC 的走线拓扑。",
+    "keywords": [
+      "MDIO",
+      "MDC",
+      "MIIM",
+      "上拉",
+      "1.5kΩ",
+      "330Ω",
+      "端接",
+      "split termination",
+      "25 MHz"
+    ],
+    "evidence": [
+      "lan969x.mdio-pullup",
+      "lan969x.mdio-clock"
+    ]
+  },
+  {
+    "id": "lan969x.magnetics-center-tap",
+    "scope": "lan969x",
+    "title": "LAN969x 外接 PHY 的变压器中心抽头接法",
+    "summary": "针对 VSC 和 LAN88xx 电压模式 PHY：芯片侧每个中心抽头各自独立通过 0.1 µF 电容接信号地，不要接电源电压，也不宜在变压器内部连在一起。线路侧每个中心抽头各经 75 Ω 电阻到公共节点，公共节点再经 1000 pF、2 kV 电容接机壳地。",
+    "requires": "LAN969x 设计中外接的是 VSC 或 LAN88xx 系列 PHY；原理图、BOM 和变压器内部电路。别家 PHY 不适用。",
+    "keywords": [
+      "变压器",
+      "中心抽头",
+      "center tap",
+      "0.1uF",
+      "75Ω",
+      "1000pF",
+      "2kV",
+      "电压模式"
+    ],
+    "evidence": [
+      "lan969x.ct-chip",
+      "lan969x.ct-supply",
+      "lan969x.ct-line"
+    ]
+  },
+  {
+    "id": "lan969x.chassis-ground",
+    "scope": "lan969x",
+    "title": "LAN969x 设计的机壳地与 RJ45 区域",
+    "summary": "信号地只延伸到变压器边缘，变压器下方、连接器下方及两者之间不应有信号地。建议在 RJ45 周围做独立的机壳地平面并在所有层镜像；其他电压平面、信号走线、元件都不应在这块机壳地 0.250 inch 以内。建议留一个 SMD_1210 封装跨接机壳地与数字地。",
+    "requires": "LAN969x 设计且有 RJ45 铜缆口；能逐层读出变压器到 RJ45 区域的铜和机壳地周围的图元。",
+    "keywords": [
+      "机壳地",
+      "chassis ground",
+      "0.250 inch",
+      "250 mil",
+      "RJ45",
+      "信号地",
+      "变压器下方",
+      "1210"
+    ],
+    "evidence": [
+      "lan969x.chassis-signal-ground",
+      "lan969x.chassis-keepout"
+    ]
+  },
+  {
+    "id": "lan969x.pcie-usb",
+    "scope": "lan969x",
+    "title": "LAN969x 的 PCIe 与 USB 接口检查项",
+    "summary": "PCIe：交换芯片与外部 CPU 之间的 PCIe 链路和差分参考时钟都建议交流耦合；即使不用 PCIe，VDDHS_PCIE 和 VDDHV_PCIE 也必须上电。USB：需要外接 ULPI USB PHY（原文举例 USB3343）；过流检测输入要与 1.8 V 的 VDDIO 匹配，否则加电阻分压。原文未给 PCIe 和 ULPI 的长度、等长或电容容值，也未给 USB D+/D− 的布局规则。",
+    "requires": "LAN969x 交换芯片；原理图。USB D+/D− 的布局按外接 USB PHY 的数据手册审查。",
+    "keywords": [
+      "PCIe",
+      "USB",
+      "ULPI",
+      "USB3343",
+      "交流耦合",
+      "VDDHS_PCIE",
+      "VDDHV_PCIE",
+      "过流检测",
+      "1.8V"
+    ],
+    "evidence": [
+      "lan969x.pcie-ac",
+      "lan969x.pcie-rails",
+      "lan969x.usb-phy",
+      "lan969x.usb-oc"
+    ]
+  },
+  {
+    "id": "smps.applicable-topologies",
+    "scope": "switching-power-layout",
+    "title": "SNVA021C 适用于哪些开关电源拓扑",
+    "summary": "TI SNVA021C（AN-1149）写明其布局准则适用于任何电感式开关电源，点名 Buck、Boost、Flyback、反相 Buck/Boost 和 SEPIC。散热所需的 PCB 铜面积原文不给数值，指向具体器件的数据手册。文中的示例布局是一只 LM2585S-12 升压稳压器，不是降压电路。原文没有使用“热回路”一词，也没有回路电感或面积的数值。",
+    "requires": "需要先确认被审电路的拓扑。本卡只说明文档的适用范围，不提供任何限值。",
+    "keywords": [
+      "适用范围",
+      "拓扑",
+      "Buck",
+      "Boost",
+      "Flyback",
+      "SEPIC",
+      "降压",
+      "升压",
+      "反激",
+      "SNVA021C",
+      "AN-1149",
+      "散热",
+      "heatsink"
+    ],
+    "evidence": [
+      "smps.scope.topologies",
+      "smps.heat.datasheet"
+    ]
+  },
+  {
+    "id": "smps.power-trace-width",
+    "scope": "switching-power-layout",
+    "title": "功率走线：短、直、粗，每安培不小于 15 mil",
+    "summary": "所有功率（大电流）走线尽量短、直、粗。原文称在标准 PCB 上，走线宽度的绝对最小值按每安培 15 mil（0.381 mm）取是好做法。这是经验下限，属于建议。原文没有给铜厚、温升、内外层条件，不能代替载流与温升计算。",
+    "requires": "被审电路是电感式开关电源（Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等）。这是 TI SNVA021C 的通用建议，具体芯片以其数据手册的布局章节为准。需要该走线的设计电流和 inspectNet 读到的线宽；用铺铜代替走线时线宽不代表有效截面。",
+    "keywords": [
+      "线宽",
+      "功率走线",
+      "大电流",
+      "载流",
+      "每安培",
+      "15mil",
+      "0.381mm",
+      "trace width",
+      "per Ampere",
+      "电流",
+      "电源线",
+      "画多宽",
+      "至少",
+      "3 A"
+    ],
+    "evidence": [
+      "smps.trace.width"
+    ]
+  },
+  {
+    "id": "smps.via-per-200ma",
+    "scope": "switching-power-layout",
+    "title": "大电流换层：每 200 mA 一个标准过孔",
+    "summary": "多层板上走线需要在层间传导较大电流时，原文的好做法是每 200 mA 电流用一个标准过孔。属于建议和经验值。原文没有定义“标准过孔”的孔径和镀铜厚度。",
+    "requires": "被审电路是电感式开关电源（Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等）。这是 TI SNVA021C 的通用建议，具体芯片以其数据手册的布局章节为准。需要换层处的设计电流和 inspectNet 读到的过孔数量。",
+    "keywords": [
+      "过孔",
+      "换层",
+      "过孔数量",
+      "载流",
+      "200mA",
+      "via",
+      "大电流",
+      "层间"
+    ],
+    "evidence": [
+      "smps.trace.via"
+    ]
+  },
+  {
+    "id": "smps.input-capacitor",
+    "scope": "switching-power-layout",
+    "title": "陶瓷输入电容贴近 VIN 引脚，前馈电容贴近芯片",
+    "summary": "使用小容量陶瓷输入滤波电容时，它应尽可能靠近 IC 的 VIN 引脚，以减小走线电感的影响。有前馈电容（输出到反馈引脚）的设计，这只电容也应尽可能靠近 IC。两条都是建议。原文没有给最大距离和容值。",
+    "requires": "被审电路是电感式开关电源（Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等）。这是 TI SNVA021C 的通用建议，具体芯片以其数据手册的布局章节为准。需要原理图确认哪只是输入陶瓷电容和前馈电容，以及电容到引脚的实际铜路径。",
+    "keywords": [
+      "输入电容",
+      "VIN",
+      "陶瓷电容",
+      "去耦",
+      "前馈电容",
+      "feed-forward",
+      "靠近",
+      "走线电感",
+      "input capacitor"
+    ],
+    "evidence": [
+      "smps.cap.vin",
+      "smps.cap.feedforward"
+    ]
+  },
+  {
+    "id": "smps.feedback-routing",
+    "scope": "switching-power-layout",
+    "title": "反馈走线远离电感和功率走线",
+    "summary": "反馈走线尽量远离电感和有噪声的功率走线，同时尽量直接、稍粗。两者冲突时，原文说远离电感 EMI 和其他噪声源更重要。常见的好做法是把反馈线放在与电感相对的一面，中间隔一层地平面。全部是建议，原文没有给间距和线宽数值。",
+    "requires": "被审电路是电感式开关电源（Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等）。这是 TI SNVA021C 的通用建议，具体芯片以其数据手册的布局章节为准。需要反馈网的线段、所在层，电感位置，以及两者之间有无地铜。",
+    "keywords": [
+      "反馈",
+      "FB",
+      "feedback",
+      "电感",
+      "噪声",
+      "远离",
+      "地平面",
+      "隔离",
+      "对面",
+      "走线"
+    ],
+    "evidence": [
+      "smps.feedback.away",
+      "smps.feedback.opposite-side"
+    ]
+  },
+  {
+    "id": "smps.compensation-placement",
+    "scope": "switching-power-layout",
+    "title": "补偿元件靠近芯片，不要贴着电感",
+    "summary": "需要外部补偿元件时，它们应靠近 IC 放置，建议用贴片器件，并且不应放得离电感很近。属于建议，原文没有给距离数值。",
+    "requires": "被审电路是电感式开关电源（Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等）。这是 TI SNVA021C 的通用建议，具体芯片以其数据手册的布局章节为准。需要原理图确认补偿网络的器件位号，以及它们与芯片、电感的位置。",
+    "keywords": [
+      "补偿",
+      "COMP",
+      "compensation",
+      "环路",
+      "靠近",
+      "电感",
+      "贴片",
+      "稳定性"
+    ],
+    "evidence": [
+      "smps.comp.close",
+      "smps.comp.not-near-inductor"
+    ]
+  },
+  {
+    "id": "smps.power-stage-grouping",
+    "scope": "switching-power-layout",
+    "title": "电感、输出电容、二极管互相靠近，各功率器件的地就近接地平面",
+    "summary": "电感、输出电容和输出二极管应尽量互相靠近，以减少功率走线的 EMI、引线电感和电阻。IC、输入电容、输出电容、输出二极管（如果有）的地应彼此靠近并直接接到地平面。属于建议，原文没有给距离数值。",
+    "requires": "被审电路是电感式开关电源（Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等）。这是 TI SNVA021C 的通用建议，具体芯片以其数据手册的布局章节为准。需要这些器件的位置，以及它们的地焊盘到地平面的过孔和线段。",
+    "keywords": [
+      "电感",
+      "输出电容",
+      "二极管",
+      "摆放",
+      "靠近",
+      "接地",
+      "地平面",
+      "功率地",
+      "ground plane",
+      "布局"
+    ],
+    "evidence": [
+      "smps.trace.grouping",
+      "smps.trace.grounds"
+    ]
+  },
+  {
+    "id": "smps.current-loop-direction",
+    "scope": "switching-power-layout",
+    "title": "开关导通与关断两个电流环要同向",
+    "summary": "开关稳压器有开关导通和关断两种功率状态，每种状态下导通的功率器件各构成一个电流环。原文建议摆放功率器件时让两个状态的电流环绕向相同，避免两个半周期之间磁场反向，减少辐射 EMI。原文没有使用“热回路”一词，也没有给回路面积或电感数值。回路电感不能只从走线长度推出。",
+    "requires": "被审电路是电感式开关电源（Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等）。这是 TI SNVA021C 的通用建议，具体芯片以其数据手册的布局章节为准。需要先在原理图上画出两种状态各自的电流路径，再对照器件位置和铜路径。",
+    "keywords": [
+      "电流环",
+      "回路",
+      "热回路",
+      "hot loop",
+      "同向",
+      "开关状态",
+      "磁场",
+      "EMI",
+      "current loop",
+      "绕向"
+    ],
+    "evidence": [
+      "smps.loop.direction",
+      "smps.loop.two-states"
+    ]
+  },
+  {
+    "id": "smps.inductor-core",
+    "scope": "switching-power-layout",
+    "title": "优先用闭合磁芯的低 EMI 电感",
+    "summary": "原文建议尽量用铁氧体闭合磁芯的低 EMI 电感，例如环形和带外壳的 E 型磁芯。开放磁芯在 EMI 特性低、并且离小功率走线和器件远一些时可以用。属于建议，原文没有给距离数值。磁芯类型要看电感数据手册。",
+    "requires": "被审电路是电感式开关电源（Buck、Boost、Flyback、反相 Buck/Boost、SEPIC 等）。这是 TI SNVA021C 的通用建议，具体芯片以其数据手册的布局章节为准。需要 BOM 和电感数据手册确认磁芯结构。",
+    "keywords": [
+      "电感",
+      "磁芯",
+      "屏蔽电感",
+      "闭合磁芯",
+      "开放磁芯",
+      "toroid",
+      "E core",
+      "EMI",
+      "选型"
+    ],
+    "evidence": [
+      "smps.inductor.core",
+      "smps.inductor.open-core"
+    ]
+  },
+  {
+    "id": "gatedrv.applicable-drivers",
+    "scope": "mosfet-gate-driver",
+    "title": "Infineon 栅极驱动布局笔记针对哪些驱动器",
+    "summary": "Infineon AN_1801_PL52_1801_132230（Part I: 2EDN/1EDN family）围绕 EiceDRIVER 2EDN/1EDN 系列写成。文中料号是非隔离驱动器 2EDN7524F（用于 PFC、LLC 原边低边、同步整流）和电气隔离驱动器 1EDI20N12AF（用于 LLC 原边高边、Or-ing），示例板是一块 800 W 服务器电源。全部布局图画的是 2EDN7524F。原文没有栅极电阻取值或摆放的规则。",
+    "requires": "需要被审板子上驱动器的完整料号。料号不属于该系列时只能借用定性做法。",
+    "keywords": [
+      "适用范围",
+      "2EDN7524F",
+      "1EDI20N12AF",
+      "2EDN",
+      "1EDN",
+      "EiceDRIVER",
+      "栅极驱动器",
+      "料号",
+      "栅极电阻"
+    ],
+    "evidence": [
+      "gatedrv.scope.family",
+      "gatedrv.scope.parts"
+    ]
+  },
+  {
+    "id": "gatedrv.ground-plane",
+    "scope": "mosfet-gate-driver",
+    "title": "驱动器周围要有地平面，不要用走线走地",
+    "summary": "用走线走地时，走线电阻上的压降会让板上出现多个电位不同的地。原文说为避免这种情况，需要用大面积铜或专门一层建立地平面（原文措辞 needs to）。地平面还能帮助散热。原文没有给面积数值。",
+    "requires": "驱动器属于 Infineon EiceDRIVER 2EDN/1EDN 系列（原文料号 2EDN7524F、1EDI20N12AF）。其他系列或其他厂家的驱动器不能套用数值。需要驱动器周围各层的铺铜和驱动器 GND 引脚的连接方式。",
+    "keywords": [
+      "地平面",
+      "接地",
+      "ground plane",
+      "GND",
+      "铺铜",
+      "压降",
+      "屏蔽",
+      "散热"
+    ],
+    "evidence": [
+      "gatedrv.gnd.plane"
+    ]
+  },
+  {
+    "id": "gatedrv.bypass-placement",
+    "scope": "mosfet-gate-driver",
+    "title": "VDD 旁路电容尽可能靠近驱动器",
+    "summary": "VDD 旁路电容应尽可能靠近栅极驱动器，以改善交流噪声滤波并减小引线电感。示例板把电容放在驱动器封装的端部，不更远。属于建议（原文用 should，并以 Attention 重复强调）。原文没有给最大距离。",
+    "requires": "驱动器属于 Infineon EiceDRIVER 2EDN/1EDN 系列（原文料号 2EDN7524F、1EDI20N12AF）。其他系列或其他厂家的驱动器不能套用数值。需要旁路电容与驱动器的位置，以及 VDD、地在两者之间的铜路径。",
+    "keywords": [
+      "旁路电容",
+      "去耦",
+      "VDD",
+      "bypass",
+      "靠近",
+      "驱动器",
+      "引线电感",
+      "摆放"
+    ],
+    "evidence": [
+      "gatedrv.bypass.close"
+    ]
+  },
+  {
+    "id": "gatedrv.vdd-gnd-trace-pair",
+    "scope": "mosfet-gate-driver",
+    "title": "VDD 与地走线从封装下方并行贴近",
+    "summary": "原文建议 VDD 走线和地走线从驱动器封装下方走，并且彼此贴得很近，这样有助于抵消两条线之间的磁场。属于建议，原文没有给间距数值，具体走法见原文图 7。",
+    "requires": "驱动器属于 Infineon EiceDRIVER 2EDN/1EDN 系列（原文料号 2EDN7524F、1EDI20N12AF）。其他系列或其他厂家的驱动器不能套用数值。需要 VDD 网和地网在旁路电容到驱动器引脚之间的线段坐标。",
+    "keywords": [
+      "VDD",
+      "地线",
+      "并行",
+      "磁场抵消",
+      "封装下方",
+      "回路",
+      "走线间距",
+      "bypass loop"
+    ],
+    "evidence": [
+      "gatedrv.bypass.traces"
+    ]
+  },
+  {
+    "id": "gatedrv.bypass-value",
+    "scope": "mosfet-gate-driver",
+    "title": "旁路电容容值：5% 纹波时为负载电容的 20 倍",
+    "summary": "经验法则：要求 VDD 纹波为 5% 时，旁路电容要比该通道的负载电容大 20 倍，负载电容通常取 MOSFET 的输入电容 Ciss。例如 10 nF 负载应使用至少 200 nF；10 nF 负载只配 10 nF 时，仿真中 VDD 在 6 V 到 15.5 V 之间波动。强烈推荐贴片器件。20 倍只对应 5% 纹波这个前提，属于典型值。",
+    "requires": "驱动器属于 Infineon EiceDRIVER 2EDN/1EDN 系列（原文料号 2EDN7524F、1EDI20N12AF）。其他系列或其他厂家的驱动器不能套用数值。需要 BOM 的旁路电容容值、MOSFET 数据手册的 Ciss 和 VDD 纹波要求，桥接读不到这些。",
+    "keywords": [
+      "旁路电容",
+      "容值",
+      "20倍",
+      "Ciss",
+      "输入电容",
+      "纹波",
+      "5%",
+      "200nF",
+      "10nF",
+      "bypass",
+      "栅极电容"
+    ],
+    "evidence": [
+      "gatedrv.bypass.ratio",
+      "gatedrv.bypass.200nf",
+      "gatedrv.bypass.10nf"
+    ]
+  },
+  {
+    "id": "gatedrv.gate-trace",
+    "scope": "mosfet-gate-driver",
+    "title": "驱动输出到栅极的走线要缩短",
+    "summary": "原文第 4.1 节的标题就是这条规则：缩短栅极与驱动器输出之间的走线。正文在第 9 页，内容是驱动器尽可能靠近 MOSFET 以缩短这段大电流走线、减小电感，并且走线尽可能宽以减小电阻，属于建议。第 9 页的文本抽取含无效字符，知识库无法机器核对该页的句子，所以本卡的证据只引了目录里的节标题；细节请打开第 9 页核对。原文没有给最大长度、最小线宽，也没有讨论栅极回路的返回路径。回路电感不能只从走线长度推出。",
+    "requires": "驱动器属于 Infineon EiceDRIVER 2EDN/1EDN 系列（原文料号 2EDN7524F、1EDI20N12AF）。其他系列或其他厂家的驱动器不能套用数值。需要驱动器与 MOSFET 的位置，以及栅极网的线段长度、线宽和过孔。引用细节前先打开原文第 9 页。",
+    "keywords": [
+      "栅极走线",
+      "gate",
+      "驱动输出",
+      "MOSFET",
+      "靠近",
+      "线宽",
+      "电感",
+      "栅极回路",
+      "OUTA",
+      "OUTB"
+    ],
+    "evidence": [
+      "gatedrv.gate.heading"
+    ]
+  },
+  {
+    "id": "gatedrv.vcc-series-resistor",
+    "scope": "mosfet-gate-driver",
+    "title": "驱动器电源脚可串 4 Ω–10 Ω 电阻或磁珠",
+    "summary": "为阻止噪声或峰值电流从驱动器 VCC 引脚传到 VCC 电源端，可以在两者之间串一只 4 Ω 到 10 Ω 的电阻；原文还建议放一只 100 MHz 时阻抗约 1 kΩ 的贴片磁珠。两者都是可选的建议。原文没有说明它们相对旁路电容放在哪一侧，也没有说是二选一还是同时用。",
+    "requires": "驱动器属于 Infineon EiceDRIVER 2EDN/1EDN 系列（原文料号 2EDN7524F、1EDI20N12AF）。其他系列或其他厂家的驱动器不能套用数值。需要原理图和 BOM。",
+    "keywords": [
+      "VCC",
+      "串联电阻",
+      "磁珠",
+      "ferrite bead",
+      "4ohm",
+      "10ohm",
+      "1kohm",
+      "100MHz",
+      "电源噪声",
+      "驱动器供电"
+    ],
+    "evidence": [
+      "gatedrv.vcc.resistor",
+      "gatedrv.vcc.bead"
+    ]
+  },
+  {
+    "id": "xdps.high-side-domain-overlap",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：高边驱动域不要与 IC 地重叠",
+    "summary": "原文规则：高边驱动域（包括自举电路）不能与 IC 地重叠，这是该页唯一加粗的一条；高 dv/dt 信号走线要短。板上的高 dv/dt 源是 VSW、VSR 和 HFB 变压器。设计示例的底层图注承认高边域与 GND 有一些重叠，在单级应用中不那么关键。原文没有给间距或可接受重叠量的数值。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要逐层取高边驱动域和 IC 地铜的范围。",
+    "keywords": [
+      "高边",
+      "HS",
+      "驱动域",
+      "自举",
+      "bootstrap",
+      "重叠",
+      "dv/dt",
+      "VSW",
+      "开关节点",
+      "IC 地"
+    ],
+    "evidence": [
+      "xdps.dvdt.no-overlap",
+      "xdps.dvdt.short",
+      "xdps.dvdt.sources",
+      "xdps.example.overlap"
+    ]
+  },
+  {
+    "id": "xdps.high-didt-loops",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：高 di/dt 回路 L1–L3 面积尽量小",
+    "summary": "原文定义的高 di/dt 回路：L1（HFB 高边开关开通）、L2（HFB 低边开关开通）、L3（SR 开关开通）、栅极驱动电路的回路、VCC 供电整流回路。规则是这些回路的面积尽可能小，VCC 整流回路带电荷泵时尤其要注意。原文没有给面积或电感数值；回路经过哪些器件只在第 6 页电路图上画出。回路电感不能只从走线长度推出。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要对照原文第 6 页电路图在原理图上认出各回路的器件，再读板上的铜路径。",
+    "keywords": [
+      "回路",
+      "di/dt",
+      "L1",
+      "L2",
+      "L3",
+      "回路面积",
+      "热回路",
+      "栅极驱动回路",
+      "电荷泵",
+      "loop area"
+    ],
+    "evidence": [
+      "xdps.didt.loops",
+      "xdps.didt.small",
+      "xdps.didt.which"
+    ]
+  },
+  {
+    "id": "xdps.parallel-capacitors",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：电解电容并联陶瓷或薄膜电容",
+    "summary": "原文建议在母线电容、VCC 电容和输出电容这几处电解电容上并联陶瓷或薄膜电容，以降低等效阻抗并旁路高频电流。整流桥后的薄膜电容要靠近母线电容 Cbus。原文没有给容值和距离数值。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要原理图、BOM 和这些电容的位置。",
+    "keywords": [
+      "电解电容",
+      "陶瓷电容",
+      "薄膜电容",
+      "并联",
+      "母线电容",
+      "Cbus",
+      "高频旁路",
+      "整流桥",
+      "输出电容"
+    ],
+    "evidence": [
+      "xdps.didt.parallel-caps",
+      "xdps.didt.film-cap"
+    ]
+  },
+  {
+    "id": "xdps.ic-outside-loops",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：控制器和小信号器件不放在功率回路里",
+    "summary": "原文规则：IC 及其小信号器件不能位于高 di/dt 电流回路内部（原文把 NOT 写成大写）。IC 周围的小信号器件要靠近对应引脚，并且只接到 IC 地。原文没有给距离数值。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要各回路铜路径围出的区域，以及 IC 和小信号器件的坐标与接地支路。",
+    "keywords": [
+      "控制器位置",
+      "小信号",
+      "回路内部",
+      "摆放",
+      "IC 地",
+      "靠近引脚",
+      "耦合",
+      "placement"
+    ],
+    "evidence": [
+      "xdps.didt.ic-outside",
+      "xdps.gnd.ic-only"
+    ]
+  },
+  {
+    "id": "xdps.star-ground",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：原边地用星形连接，T1–T3 短而粗",
+    "summary": "原文规则：地走线用星形连接，可以用带切缝的地铜皮或分开的走线实现。通往星形点的三条关键走线是 T1（母线电容）、T2（HFB 采样电阻）、T3（IC 的 GND 引脚），它们和 VCC 供电绕组的地都要短而粗。星形点 SP 直接接到母线地。原文没有给线宽和长度数值。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要原边地网的分支拓扑和地铺铜的外形。网名相同不能证明是同一支路。",
+    "keywords": [
+      "星形接地",
+      "单点接地",
+      "地弹",
+      "T1",
+      "T2",
+      "T3",
+      "SP",
+      "母线地",
+      "切缝",
+      "star ground"
+    ],
+    "evidence": [
+      "xdps.gnd.tracks",
+      "xdps.gnd.star",
+      "xdps.gnd.sp"
+    ]
+  },
+  {
+    "id": "xdps.vs-pin",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：VS 引脚的屏蔽与 RC 滤波",
+    "summary": "VS 引脚采样母线电压。原文规则：远离高 dv/dt 噪声源（半桥开关节点、VDS 节点、HV 引脚、变压器磁芯）；信号线周围用 GND 屏蔽；上臂电阻至少一只靠近下臂器件再到 IC；RC 滤波器的转折频率约为最低开关频率的 1/10。原文没有给最低开关频率和距离的数值。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要 VS 分压和滤波的取值、设计的最低开关频率，以及 VS 网周围的铜。",
+    "keywords": [
+      "VS",
+      "母线电压采样",
+      "分压",
+      "RC 滤波",
+      "转折频率",
+      "1/10",
+      "开关频率",
+      "屏蔽",
+      "corner frequency"
+    ],
+    "evidence": [
+      "xdps.vs.filter",
+      "xdps.vs.shield"
+    ]
+  },
+  {
+    "id": "xdps.zcd-pin",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：ZCD 引脚不加或只加很小的滤波电容",
+    "summary": "原文规则：ZCD 的分压电阻靠近 IC，走线短并加屏蔽；不加滤波电容，或只用容值很低的电容，以免给 ZCD 信号带来额外延时。原文没有给“很低”的数值。这一点与 FB、CS 引脚建议加 RC 滤波不同。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要原理图确认 ZCD 引脚上有无电容及其容值，以及分压电阻位置。",
+    "keywords": [
+      "ZCD",
+      "过零检测",
+      "谷底",
+      "滤波电容",
+      "延时",
+      "分压电阻",
+      "辅助绕组",
+      "Vaux"
+    ],
+    "evidence": [
+      "xdps.zcd.no-cap",
+      "xdps.zcd.divider"
+    ]
+  },
+  {
+    "id": "xdps.fb-cs-pins",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：FB 与 CS 引脚的走线、接地和滤波",
+    "summary": "FB 与 CS 两个引脚的规则相同：走线短，远离有噪声的走线和器件，用 GND 平面屏蔽；滤波元件（FB 还包括光耦）的地接到 IC 地；加一级时间常数小的 RC 滤波，只滤高频干扰，RC 器件靠近引脚。原文没有给时间常数和距离的数值。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要 FB、CS 网的线段和周围铜，以及光耦、滤波元件地焊盘所接的地支路。",
+    "keywords": [
+      "FB",
+      "CS",
+      "电流采样",
+      "光耦",
+      "反馈",
+      "RC 滤波",
+      "时间常数",
+      "IC 地",
+      "屏蔽"
+    ],
+    "evidence": [
+      "xdps.fb.ground",
+      "xdps.fb.shield",
+      "xdps.cs.ground",
+      "xdps.cs.rc"
+    ]
+  },
+  {
+    "id": "xdps.sr-layout",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：同步整流管与 SR 控制器的布局",
+    "summary": "原文规则：SR MOSFET 的漏极和源极连接用短而粗的走线；回路 L3 的面积要小，做法是在输出电解电容上并联陶瓷电容；SR 控制器靠近 SR MOSFET，采样路径走线要短，因为走线电感对 SR 关断判定影响很大。原文没有给数值。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要 SR MOSFET、SR 控制器、输出电容的位置和相关网的铜路径。",
+    "keywords": [
+      "同步整流",
+      "SR",
+      "SR 控制器",
+      "副边",
+      "L3",
+      "采样走线",
+      "关断",
+      "漏极",
+      "源极"
+    ],
+    "evidence": [
+      "xdps.sr.controller",
+      "xdps.sr.loop"
+    ]
+  },
+  {
+    "id": "xdps.secondary-regulator-ground",
+    "scope": "xdps2201e",
+    "title": "XDPS2201E：副边稳压电路用单独地铜并单点接回",
+    "summary": "原文规则：整个副边稳压电路与 SR MOSFET 漏极、HFB 变压器磁芯保持距离；它使用单独的地铜皮，并只用一条线接到输出电解电容的地。原文建议整个副边稳压电路做得紧凑。没有给距离数值。",
+    "requires": "控制器是 Infineon XDPS2201E。本规则是器件专用的，引脚名和回路编号不适用于其他控制器。安规间距不在原文范围内。需要副边稳压电路的器件位置、其地铜皮外形以及与输出电容地的连接点数量。",
+    "keywords": [
+      "副边",
+      "稳压电路",
+      "电压基准",
+      "地铜皮",
+      "单点连接",
+      "输出电容地",
+      "secondary",
+      "regulator"
+    ],
+    "evidence": [
+      "xdps.sec.ground",
+      "xdps.sec.distance"
+    ]
+  },
+  {
+    "id": "ccrf.follow-reference-design",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "CC13xx/CC26xx 自定义板应紧密跟随 TI 参考设计",
+    "summary": "SWRA640H 的立场是照抄参考设计：自定义板应紧密跟随参考设计（第 6 页，should）；因参数多、测试量大而强烈建议跟随参考设计（第 31 页）。2.4 GHz 的某些参考设计把 RF 端口到巴伦的走线特意加长，缩短它就要重新调巴伦和匹配（第 17 页）。原文未给“允许偏离多少”的数值。只凭几何尺寸不能判定改过的射频布局合格。",
+    "requires": "需要知道器件料号、频段和所依据的参考设计名称，并拿到该参考设计的原理图、Gerber 和叠层才能比对。",
+    "keywords": [
+      "参考设计",
+      "照抄",
+      "LaunchPad",
+      "reference design",
+      "偏离",
+      "2.4GHz 巴伦走线长度",
+      "re-tuned"
+    ],
+    "evidence": [
+      "ccrf.p6-follow",
+      "ccrf.p31-follow",
+      "ccrf.p17-24g-length"
+    ]
+  },
+  {
+    "id": "ccrf.balun-symmetry-imbalance",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "巴伦要靠近 RF 端口且对称，幅度失衡最大 1.5 dB、相位失衡最大 10°",
+    "summary": "Sub-1 GHz 巴伦要尽量靠近并对称于 RF 端口；从单端口到两个 RF 引脚的走线长度应相等。幅度失衡应不超过 1.5 dB，相位失衡应不超过 10°（原文用 should）。不平衡会抬高二次、四次谐波并降低单端侧输出功率。失衡是电气量，要靠网络分析仪或电磁仿真得到；线长相等不能推出失衡达标。原文未给线长差的数值。",
+    "requires": "需要巴伦各元件位置、RF_P 与 RF_N 支路线长；判断 1.5 dB 和 10° 需要测量或仿真数据。",
+    "keywords": [
+      "巴伦",
+      "balun",
+      "对称",
+      "幅度失衡",
+      "相位失衡",
+      "1.5dB",
+      "10°",
+      "RF_P",
+      "RF_N",
+      "谐波"
+    ],
+    "evidence": [
+      "ccrf.p16-balun",
+      "ccrf.p16-imbalance"
+    ]
+  },
+  {
+    "id": "ccrf.rf-ground-plane-no-traces",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "射频元件下方必须是不间断的完整地平面，射频通路下方不得走线",
+    "summary": "所有射频元件下方必须有不间断的完整地平面，从天线一直延伸到芯片裸露地焊盘（EGP）里的地过孔；射频通路下方不得有任何走线（第 16 页，must）。原文未给地平面的最小宽度或净空数值。",
+    "requires": "需要射频通路的范围，以及其下方各层的铺铜、切缝和走线。",
+    "keywords": [
+      "地平面",
+      "ground plane",
+      "EGP",
+      "射频通路下方走线",
+      "切缝",
+      "must not",
+      "巴伦下方"
+    ],
+    "evidence": [
+      "ccrf.p16-ground"
+    ]
+  },
+  {
+    "id": "ccrf.deviation-needs-em-simulation",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "偏离参考设计的滤波巴伦要用电磁仿真与参考设计比较 S 参数",
+    "summary": "不能原样使用参考设计时（例如元件封装尺寸不同、摆放不同），滤波巴伦很可能要重新调。原文要求把 TI 参考设计和自定义设计都用电磁仿真器仿一遍，两者的 S21、S22 应相同（第 18 页）；并建议用 ADS 或同类工具比较阻抗和 S 参数（第 20 页）。改动元件位置后可能要重调元件值，调谐需要射频技能和仪器（第 16 页）。原文未给 S 参数允许的偏差数值。",
+    "requires": "需要列出与参考设计的差异，并提供两份仿真结果或实测调谐记录；没有这些记录时结论是证据不足。",
+    "keywords": [
+      "电磁仿真",
+      "EM simulation",
+      "ADS",
+      "S21",
+      "S22",
+      "S 参数",
+      "重新调谐",
+      "元件封装",
+      "0201",
+      "filter balun"
+    ],
+    "evidence": [
+      "ccrf.p18-emsim",
+      "ccrf.p20-emsim",
+      "ccrf.p16-same-layout"
+    ]
+  },
+  {
+    "id": "ccrf.stackup-top-to-ground",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "顶层到地层的距离要与参考设计的叠层一致",
+    "summary": "顶层到地层的距离要与参考设计一致；偏离推荐叠层会改变寄生参数，有时会导致滤波巴伦重新设计（第 15 页）。原文给的示例是 LAUNCHXL-CC2640R2 的四层叠层：总厚 1.6 mm，顶层到第 2 层介质 0.175 mm FR-4（图 4-1，典型值）。原文未给介电常数和容差。",
+    "requires": "需要板厂叠层表和所依据参考设计的叠层；桥接读不到介质厚度。",
+    "keywords": [
+      "叠层",
+      "stack-up",
+      "顶层到地层",
+      "介质厚度",
+      "0.175mm",
+      "1.6mm",
+      "寄生"
+    ],
+    "evidence": [
+      "ccrf.p15-stackup"
+    ]
+  },
+  {
+    "id": "ccrf.lc-filter-shunt-crosstalk",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "LC 滤波器的并联元件之间串扰要最小，走线寄生电感应与串联电感串联",
+    "summary": "LC 滤波器布局应让并联元件之间的串扰最小。图 4-4 给了由差到好三种画法：最差是两只并联电容并排在同一侧；中间的画法里走线寄生电感与并联电容串联，形成串联 LC；最好的画法里信号线直穿焊盘，并联电容与串联电感之间走线的寄生电感与电感串联（第 18 页）。原文未给间距数值。",
+    "requires": "需要滤波器各元件的位置、朝向和连接走线；与参考设计不同的摆放还要仿真或实测。",
+    "keywords": [
+      "LC 滤波器",
+      "LC filter",
+      "并联电容",
+      "shunt",
+      "串扰",
+      "crosstalk",
+      "寄生电感",
+      "谐波滤波"
+    ],
+    "evidence": [
+      "ccrf.p18-lcfilter",
+      "ccrf.p18-lcfilter-fig"
+    ]
+  },
+  {
+    "id": "ccrf.decoupling-separate-vias",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "去耦电容与芯片同层，电源先过电容，每只电容单独的地过孔",
+    "summary": "去耦电容的一般规则（第 19 页，均为建议）：与有源器件放在同一层；电源先进电容再进器件；每只电容应有单独的接地过孔以减小噪声耦合；靠近它负责的引脚；到芯片的地回流短而直接。图 4-5 的结论是各用各的过孔比共用过孔噪声耦合小。原文未给距离数值。",
+    "requires": "需要每只去耦电容对应的电源引脚、所在层、地过孔位置和电源走线顺序。",
+    "keywords": [
+      "去耦电容",
+      "decoupling",
+      "地过孔",
+      "via to ground",
+      "共用过孔",
+      "同层",
+      "VDDS",
+      "VDDR"
+    ],
+    "evidence": [
+      "ccrf.p19-decap-via",
+      "ccrf.p19-decap-fig",
+      "ccrf.p19-decap-order"
+    ]
+  },
+  {
+    "id": "ccrf.crystal-load-cap-placement",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "晶体与负载电容的回路要短且对称，两只电容的地端靠近，地线不得绕晶体",
+    "summary": "晶体到 CL1 到 CL2 再回晶体的回路要尽可能短，并采用对称布局；两只电容的接地端应尽量靠近。绝不要让两只电容之间的地连线绕远或绕晶体一圈，这样的长地线对串扰和 EMI 敏感（第 19 页）。原文未给长度数值。",
+    "requires": "需要晶体、两只负载电容的位置，以及晶体两个网和附近地线的走线。",
+    "keywords": [
+      "晶体",
+      "crystal",
+      "负载电容",
+      "load capacitor",
+      "CL1",
+      "CL2",
+      "地线绕晶体",
+      "32.768kHz",
+      "48MHz"
+    ],
+    "evidence": [
+      "ccrf.p19-xtal"
+    ]
+  },
+  {
+    "id": "ccrf.dcdc-layout",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "DC/DC 元件必须靠近 DCDC_SW，输出电容要有短而直接的地回流",
+    "summary": "DC/DC 的元件必须靠近 DCDC_SW 引脚；DC/DC 输出端电容必须有短而直接、低阻抗的地连接回到芯片，并保持从该电容地焊盘到芯片的完整地平面（第 20 页，must）。DC/DC 布局不好可能造成超过 5 dB 的灵敏度损失；排查方法是在 CCFG 里关掉 DC/DC 再测（第 40 页）。从电容地焊盘回芯片的地平面有断口会降低射频性能并升高杂散（第 19 页）。原文未给距离数值。",
+    "requires": "需要电源模式为 DC/DC，以及电感、输出电容的位置和该电容地焊盘到芯片地的铜路径。",
+    "keywords": [
+      "DCDC",
+      "DC/DC",
+      "DCDC_SW",
+      "电感",
+      "输出电容",
+      "回流路径",
+      "return path",
+      "灵敏度",
+      "5dB",
+      "C331",
+      "L331"
+    ],
+    "evidence": [
+      "ccrf.p20-dcdc",
+      "ccrf.p40-dcdc",
+      "ccrf.p19-return"
+    ]
+  },
+  {
+    "id": "ccrf.antenna-feed-50ohm",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "LC 滤波器到天线的较长走线应为 50 Ω，匹配元件靠近天线",
+    "summary": "巴伦和 LC 滤波器内部的走线太短，不算传输线；较长的走线，例如从 LC 滤波器到天线的那一段，应为 50 Ω（第 20 页，should）。天线匹配建议用 π 形网络，匹配元件应尽量靠近天线。天线匹配应在产品最终外壳里进行（第 25 页）。原文未给线宽、容差和“多长算较长”的阈值。",
+    "requires": "需要该走线的线宽、所在层、两侧地间距，以及板厂叠层的介质厚度和介电常数；只有线宽时结论是证据不足。",
+    "keywords": [
+      "50Ω",
+      "50ohm",
+      "传输线",
+      "transmission line",
+      "天线",
+      "pi 匹配",
+      "π 形网络",
+      "阻抗",
+      "TXLine"
+    ],
+    "evidence": [
+      "ccrf.p20-tline",
+      "ccrf.p20-antmatch",
+      "ccrf.p25-casing"
+    ]
+  },
+  {
+    "id": "ccrf.power-rails-dcoupl",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "VDDS 1.8 V 到 3.8 V，boost 模式 VDDS 至少 2.1 V，DCOUPL 需要 1 µF",
+    "summary": "VDDS 是主电源，必须由外部提供 1.8 V 到 3.8 V。VDDR 稳压到约 1.68 V，Sub-1 GHz 最大输出功率的 boost 模式下为 1.95 V，此时 VDDS 最低需要 2.1 V。DCOUPL 修调到约 1.28 V，需要一只 1 µF 的外部去耦电容（第 33 页）。Global LDO 模式下 VDDR 仍需大容量电容，VDDS_DCDC 必须接 VDDS，DCDC_SW 应悬空（第 35 页）。电感和电容的具体值原文让看各器件参考设计。",
+    "requires": "需要电源模式（DC/DC、Global LDO 或外部稳压器）、VDDS 工作范围和原理图上各电源引脚的接法。",
+    "keywords": [
+      "VDDS",
+      "VDDR",
+      "DCOUPL",
+      "1uF",
+      "1.8V",
+      "3.8V",
+      "2.1V",
+      "boost",
+      "Global LDO",
+      "VDDS_DCDC",
+      "电源"
+    ],
+    "evidence": [
+      "ccrf.p33-rails",
+      "ccrf.p33-dcoupl",
+      "ccrf.p35-gldo"
+    ]
+  },
+  {
+    "id": "ccrf.hf-crystal-external-caps",
+    "scope": "cc13xx-cc26xx-rf",
+    "title": "三种情况建议给 24/48 MHz 晶体用外部负载电容并把内部电容阵列设为零",
+    "summary": "多数场合可用芯片内部电容阵列。目标是符合 ARIB STD T-108、符合中国 470–510 MHz 频段法规，或使用 +20 dBm PA 时，原文建议改用外部晶体负载电容，并把内部 XOSC 调谐电容设为零（第 11 页，recommended）。背景是 CC26x2/CC13x2 在载波两侧 N × 48 MHz 处有杂散，内部电容设零后最大杂散约低 5 dB。外部电容的取值原文只在 CC1312R 原理图上标了 7.5 pF 示例。",
+    "requires": "需要目标法规、输出功率档、器件系列，以及原理图上晶体两端有没有电容位和固件 CCFG 设置。",
+    "keywords": [
+      "48MHz 晶体",
+      "外部负载电容",
+      "XOSC",
+      "cap-array",
+      "ARIB T-108",
+      "470-510MHz",
+      "+20dBm",
+      "杂散",
+      "spur"
+    ],
+    "evidence": [
+      "ccrf.p11-xtalcaps"
+    ]
+  },
+  {
+    "id": "adignd.agnd-dgnd-low-digital-current",
+    "scope": "mixed-signal-grounding",
+    "title": "低数字电流转换器的 AGND 与 DGND 都接模拟地平面",
+    "summary": "MT-031 第 7–8 页：数字电流小的 ADC、DAC 和其他混合信号 IC 一般应当作模拟器件，接到模拟地平面并对模拟地平面去耦；AGND 和 DGND 引脚在外部以最短引线一起接模拟地平面。引脚名 DGND 只表示它接芯片内部的数字地，不意味着必须接系统数字地。把 DGND 接到数字地平面会把两地之间的噪声电压加在 AGND 与 DGND 引脚之间。这是教程的一般做法，取决于器件数字电流大小；原文未给“数字电流小”的分界数值，也未给引线长度数值。器件数据手册另有规定时以数据手册为准。",
+    "requires": "需要转换器数据手册的引脚表和数字电源电流；需要知道板上模拟地、数字地的网名和铺铜范围。只适用于数字电流小的混合信号器件。",
+    "keywords": [
+      "AGND",
+      "DGND",
+      "模拟地",
+      "数字地",
+      "ADC",
+      "DAC",
+      "接地",
+      "low digital currents",
+      "analog ground plane",
+      "MT-031"
+    ],
+    "evidence": [
+      "adignd.low-current-analog-plane",
+      "adignd.dgnd-name",
+      "adignd.vnoise-disaster"
+    ]
+  },
+  {
+    "id": "adignd.ground-plane-voltage-300mv",
+    "scope": "mixed-signal-grounding",
+    "title": "两个地平面之间的电压不能超过 300 mV",
+    "summary": "MT-031 第 7、9 页：模拟地平面与数字地平面之间的直流或交流电压任何情况下都不能超过 300 mV，否则同时连接两个地的 IC 可能损坏，还可能使逻辑门误触发并可能引发闩锁。300 mV 是损坏界限，不是模拟性能指标。数字地相对模拟地的噪声超过几百毫伏时，原文建议降低数字地平面阻抗。这个电压要实测，板图只能核对有没有限幅元件。",
+    "requires": "只在采用分开的模拟地、数字地时适用。需要实测地间电压；板图和原理图只能给出肖特基二极管或磁珠是否存在。",
+    "keywords": [
+      "300mV",
+      "300 mV",
+      "地平面电压",
+      "地间压差",
+      "闩锁",
+      "latchup",
+      "ground planes",
+      "损坏",
+      "MT-031"
+    ],
+    "evidence": [
+      "adignd.300mv-limit",
+      "adignd.300mv-latchup"
+    ]
+  },
+  {
+    "id": "adignd.dedicated-ground-layer",
+    "scope": "mixed-signal-grounding",
+    "title": "至少一整层专用于地平面，双面板地铜至少保留 75%",
+    "summary": "MT-031 第 4、15 页：PCB 至少一层专用于地平面，原文用 mandatory。双面板的地面会被走线、过孔挖掉一部分，应尽量保留，至少保留 75%（建议）。布局完成后检查地层有没有孤立的地岛和相邻大块之间的细颈连接；落在地岛里的 IC 地引脚没有回到地平面的电流路径。原文未给细颈的宽度阈值。",
+    "requires": "需要 PCB 的铜层清单和地层的铺铜、挖空情况。75% 针对双面板的地面。面积比例桥接不直接给出，需要另行估算。",
+    "keywords": [
+      "地平面",
+      "专用地层",
+      "75%",
+      "地岛",
+      "细颈",
+      "双面板",
+      "ground plane",
+      "islands",
+      "mandatory",
+      "MT-031"
+    ],
+    "evidence": [
+      "adignd.one-layer-mandatory",
+      "adignd.75-percent",
+      "adignd.islands"
+    ]
+  },
+  {
+    "id": "adignd.split-or-single-plane",
+    "scope": "mixed-signal-grounding",
+    "title": "单一地平面还是分割地平面：原文不下定论，建议先分割并预留跳线",
+    "summary": "MT-031 第 14–15 页：没有任何单一接地方法能保证每次最优。很难预测多点接地（单一地平面）还是星形接地（分开的模拟、数字地平面）整体性能更好，可能要在最终 PCB 上用跳线试验。拿不准时先做成分割的两个地平面，以后再用跳线连起来，这比先做单一地平面以后再分割好。初版应预留肖特基二极管、磁珠和跳线的焊盘与过孔。原文没有说单一地平面更好，也没有说分割一定更好。",
+    "requires": "通用建议，不依赖具体器件。需要知道板上地的方案以及有没有预留跳线、0 Ω、磁珠或二极管位。",
+    "keywords": [
+      "分割地",
+      "单一地平面",
+      "星形接地",
+      "多点接地",
+      "跳线",
+      "split ground plane",
+      "star ground",
+      "multi-point",
+      "MT-031",
+      "切成两块",
+      "该不该",
+      "地切开",
+      "混合信号板"
+    ],
+    "evidence": [
+      "adignd.no-single-method",
+      "adignd.hard-to-predict",
+      "adignd.start-split"
+    ]
+  },
+  {
+    "id": "adignd.multi-converter-ground-join",
+    "scope": "mixed-signal-grounding",
+    "title": "多只转换器或多卡系统里不要在每只转换器处连接两个地平面",
+    "summary": "MT-031 第 11–12 页：数据手册和评估板常建议在转换器处把 AGND、DGND 连在一起，并在同一点连接模拟地平面和数字地平面，这相当于把系统星形地放在器件处。单块 PCB、单只 ADC 或 DAC 的简单系统里一般可行。有多只转换器时（在不同 PCB 上，或在同一块 PCB 上），两个地平面会在多点相连，带来地环路的可能，单点星形地无法实现。原文不推荐在多卡系统里这样做，低数字电流器件改用 AGND、DGND 都接模拟地平面的做法。",
+    "requires": "需要知道板上转换器的数量、系统是单板还是多卡，以及模拟地与数字地之间每一处连接的位置。",
+    "keywords": [
+      "多个 ADC",
+      "多卡",
+      "地环路",
+      "星形地",
+      "评估板",
+      "ground loops",
+      "multicard",
+      "single-point",
+      "MT-031"
+    ],
+    "evidence": [
+      "adignd.several-converters",
+      "adignd.not-recommended-multicard"
+    ]
+  },
+  {
+    "id": "adignd.high-digital-current-device",
+    "scope": "mixed-signal-grounding",
+    "title": "高数字电流器件的替代接法：AGND 接模拟地、DGND 接数字地（慎用）",
+    "summary": "MT-031 第 13–14 页：Σ-Δ ADC、codec、带片上模拟功能的 DSP 等数字电流大的器件，可以把 AGND 接模拟地平面、DGND 接数字地平面。数字电流与模拟地隔离，但两地之间的噪声直接加在 AGND 与 DGND 引脚之间，所以器件内部的模拟和数字电路必须隔离良好。原文标题注明慎用。这样分开时应预留跳线或短接选项，以便两种接法都能试。两地之间可选背靠背肖特基或磁珠，压差超过 300 mV 可能损坏器件。原文未给“数字电流大”的分界数值。",
+    "requires": "需要器件数据手册的数字电源电流，以及数据手册是否允许 AGND 与 DGND 分开。只适用于数字电流大的器件。",
+    "keywords": [
+      "高数字电流",
+      "sigma-delta",
+      "codec",
+      "AGND",
+      "DGND",
+      "跳线",
+      "肖特基",
+      "high digital currents",
+      "MT-031"
+    ],
+    "evidence": [
+      "adignd.high-current-alt",
+      "adignd.high-current-jumpers"
+    ]
+  },
+  {
+    "id": "adignd.sampling-clock",
+    "scope": "mixed-signal-grounding",
+    "title": "采样时钟电路接模拟地，主时钟不能来自处理器的时钟输出",
+    "summary": "MT-031 第 10–11 页：采样时钟产生电路应按模拟电路对待，接模拟地平面并充分去耦。时钟从数字地平面传到模拟地平面上的 ADC 时，两地之间的地噪声直接叠加到时钟上，产生额外抖动；补救办法是用小型 RF 变压器或 ECL、LVDS 差分驱动接收器做差分传输。主系统时钟必须来自低相位噪声振荡器，不能用 DSP、微处理器或微控制器的时钟输出。抖动对信噪比的影响：SNR = 20 log10[1/(2π f tj)]，f 是模拟输入频率，算例 tj = 50 ps rms、f = 100 kHz 时为 90 dB。原文未给时钟走线的长度、间距或阻抗数值。",
+    "requires": "需要原理图上采样时钟的来源和路径、时钟器件的抖动数据。抖动要查数据手册或实测，板图读不到。",
+    "keywords": [
+      "采样时钟",
+      "抖动",
+      "相位噪声",
+      "jitter",
+      "SNR",
+      "LVDS",
+      "变压器",
+      "sampling clock",
+      "50ps",
+      "MT-031"
+    ],
+    "evidence": [
+      "adignd.clock-analog",
+      "adignd.clock-master",
+      "adignd.clock-cross-plane"
+    ]
+  },
+  {
+    "id": "adignd.converter-supply-decoupling",
+    "scope": "mixed-signal-grounding",
+    "title": "转换器所有电源引脚对模拟地去耦，VD 由模拟电源或经磁珠供电",
+    "summary": "MT-031 第 8–10 页：转换器应由模拟电源供电。有数字电源引脚 VD 时，要么由单独的模拟电源供电，要么经铁氧体磁珠滤波。转换器的所有电源引脚对模拟地平面去耦，逻辑电路的电源引脚对数字地平面去耦（图 6）。VD 去耦电容尽量靠近转换器，用低电感陶瓷电容，典型 0.01 µF 到 0.1 µF。VD 必须接数字逻辑电源时（例如模拟 +5 V、数字接口 +3 V），该引脚直接对模拟地去耦，并建议在电源走线上串磁珠。针对低数字电流器件；容值是典型值。",
+    "requires": "需要转换器的电源引脚表、原理图的电源树，以及每只去耦电容地端所在的地网。",
+    "keywords": [
+      "VD",
+      "DVDD",
+      "数字电源引脚",
+      "去耦",
+      "磁珠",
+      "0.01uF",
+      "0.1uF",
+      "ferrite bead",
+      "analog ground plane",
+      "MT-031"
+    ],
+    "evidence": [
+      "adignd.supply-pins-decouple",
+      "adignd.vd-supply"
+    ]
+  },
+  {
+    "id": "adignd.digital-output-buffer",
+    "scope": "mixed-signal-grounding",
+    "title": "转换器数字输出加缓冲寄存器和串联电阻",
+    "summary": "MT-031 第 8–9 页：在转换器旁放一只缓冲寄存器，把转换器数字线与数据总线噪声隔开并减小输出负载；即使转换器有三态输出，原文仍认为这是好的做法。ADC 输出与寄存器输入之间串电阻，减小数字瞬态电流。算例：10 pF 负载、1 V/ns 摆率、无电阻时动态电流 10 mA；500 Ω 串阻配 10 pF 时上升下降时间约 11 ns（tr = 2.2RC）。500 Ω 是算例，不是推荐值。应避免 TTL 寄存器。缓冲寄存器接数字地平面并对数字地去耦。",
+    "requires": "需要原理图上转换器输出到后级的连接、串阻阻值和每个输出网的负载数量。",
+    "keywords": [
+      "缓冲寄存器",
+      "串联电阻",
+      "数字输出",
+      "扇出",
+      "500ohm",
+      "10pF",
+      "11ns",
+      "buffer register",
+      "series resistors",
+      "MT-031"
+    ],
+    "evidence": [
+      "adignd.buffer-register",
+      "adignd.series-resistors"
+    ]
+  },
+  {
+    "id": "adignd.split-planes-overlap-schottky",
+    "scope": "mixed-signal-grounding",
+    "title": "分开的地平面不应重叠，板卡上用背靠背肖特基限制地间电压",
+    "summary": "MT-031 第 5–6 页：分开的模拟地平面和数字地平面不应重叠，以减小两者之间的电容耦合。多卡系统里每块 PCB 上在两个地之间放背靠背肖特基二极管，防止插拔板卡时出现直流压差，压差应小于 300 mV；选肖特基是因为电容小、正向压降低，约 300 mV 开始导通。磁珠有时可以代替，但会引入直流地环路，精密系统里可能有问题。连接器应有至少 30–40% 的引脚接地。原文未给分割缝宽度。",
+    "requires": "只在采用分开的模拟地、数字地时适用；肖特基和连接器引脚比例针对多卡、带背板的系统。",
+    "keywords": [
+      "地平面重叠",
+      "肖特基",
+      "背靠背",
+      "连接器地引脚",
+      "30-40%",
+      "Schottky",
+      "overlap",
+      "backplane",
+      "MT-031",
+      "铺铜",
+      "不同层",
+      "上下叠",
+      "叠在一起",
+      "重叠",
+      "模拟地",
+      "数字地"
+    ],
+    "evidence": [
+      "adignd.no-overlap",
+      "adignd.schottky",
+      "adignd.connector-pins"
+    ]
+  },
+  {
+    "id": "adidec.follow-datasheet",
+    "scope": "mixed-signal-grounding",
+    "title": "器件数据手册推荐的去耦电路应始终遵循",
+    "summary": "MT-101 第 1 页：数据转换器等模拟和混合信号器件的数据手册不一定给出电源抑制指标，但几乎所有线性和混合信号 IC 的数据手册应用章节都会给出推荐的电源去耦电路，原文说这些推荐应始终遵循。所以 MT-101 里的容值范围和摆放做法都排在器件数据手册之后。",
+    "requires": "需要该器件数据手册的应用章节。教程本身不提供任何具体器件的去耦电路。",
+    "keywords": [
+      "数据手册",
+      "推荐去耦电路",
+      "PSRR",
+      "优先级",
+      "data sheet",
+      "recommended",
+      "MT-101"
+    ],
+    "evidence": [
+      "adidec.follow-datasheet",
+      "adidec.psr-not-specified"
+    ]
+  },
+  {
+    "id": "adidec.bulk-and-hf-capacitor-values",
+    "scope": "mixed-signal-grounding",
+    "title": "去耦要点：10–100 µF 电解离芯片不超过 2 in.，0.01–0.1 µF 小电容紧贴电源引脚",
+    "summary": "MT-101 第 2 页图 2：一只大电解电容，典型 10 µF – 100 µF，离芯片不超过 2 in.，作本地电荷储备；一只小电容，典型 0.01 µF – 0.1 µF，在物理上尽可能靠近芯片电源引脚，旁路高频噪声；所有去耦电容经过孔或短走线接到大面积低阻抗地平面；可选在电源引脚上串小磁珠。容值是典型值。原文未说明 2 in. 的量法，未给小电容到引脚的距离数值。",
+    "requires": "需要 BOM 的容值和电容类型、器件坐标。器件数据手册另有推荐时以数据手册为准。",
+    "keywords": [
+      "去耦电容",
+      "10uF",
+      "100uF",
+      "0.01uF",
+      "0.1uF",
+      "2in",
+      "2000mil",
+      "电解电容",
+      "decoupling",
+      "MT-101"
+    ],
+    "evidence": [
+      "adidec.bulk-cap",
+      "adidec.hf-cap"
+    ]
+  },
+  {
+    "id": "adidec.capacitor-to-ground-plane",
+    "scope": "mixed-signal-grounding",
+    "title": "去耦电容必须用短走线或过孔直接接低阻抗地平面",
+    "summary": "MT-101 第 2、6–7 页：所有去耦电容都必须直接接到低阻抗地平面才有效，连接要用短走线或过孔以减小串联电感。高频去耦电容必须尽可能靠近芯片。图 6 的反例是电容地端经一段 PCB 走线才到地过孔，额外的电感和电阻降低去耦效果，并因回路面积增大可能造成干扰。原文未给走线长度、过孔数量或回路面积的数值。",
+    "requires": "需要电容地焊盘到地过孔的线段长度、地过孔是否落在地平面上、电容与 IC 的相对位置。",
+    "keywords": [
+      "去耦电容接地",
+      "过孔",
+      "短走线",
+      "回路面积",
+      "串联电感",
+      "ground plane",
+      "via",
+      "enclosed loop",
+      "MT-101"
+    ],
+    "evidence": [
+      "adidec.ground-plane",
+      "adidec.close-to-chip",
+      "adidec.trace-loop"
+    ]
+  },
+  {
+    "id": "adidec.ceramic-dielectric-x7r",
+    "scope": "mixed-signal-grounding",
+    "title": "陶瓷去耦电容优先选 X7R，不选 Z5U、Y5V",
+    "summary": "MT-101 第 6 页：高介电常数陶瓷电容（X7R、Z5U、Y5V）容值可到几 µF、额定电压可到 200 V。X7R 更可取，因为它的电容量随直流偏置电压的变化比 Z5U 和 Y5V 小。NP0（COG）温度系数标称为零、电压系数低，但容值限于 0.1 µF 以下，0.01 µF 是更实际的上限。原文未给各介质的容量衰减百分比。",
+    "requires": "需要 BOM 中每只陶瓷去耦电容的介质代码和额定电压。",
+    "keywords": [
+      "X7R",
+      "Y5V",
+      "Z5U",
+      "NP0",
+      "COG",
+      "MLCC",
+      "直流偏置",
+      "dc bias",
+      "陶瓷电容",
+      "MT-101"
+    ],
+    "evidence": [
+      "adidec.x7r"
+    ]
+  },
+  {
+    "id": "adidec.lc-resonance-damping",
+    "scope": "mixed-signal-grounding",
+    "title": "磁珠或电感配去耦电容会谐振，用约 10 Ω 小电阻或磁珠降低 Q",
+    "summary": "MT-101 第 7–8 页：电感或磁珠与去耦电容构成谐振回路，f = 1/(2π√(LC))，Q = 2πfL/R。走线电感配 0.01–0.1 µF 的谐振远在几 MHz 以上（0.1 µF 与 1 nH 为 16 MHz）。100 µF 与 1 µH 在 16 kHz 谐振，电源线上有这个频率成分时会出问题。降低 Q 最简单的办法是在靠近 IC 的电源线上串一只小电阻（约 10 Ω），阻值尽量小以减小 IR 压降；或用小磁珠，它在谐振频率处主要呈阻性。约 10 Ω 是典型值。",
+    "requires": "需要原理图上串联电感或磁珠的 L 值、对地电容值、有无阻尼电阻；是否有害还取决于电源上的噪声频率。",
+    "keywords": [
+      "LC 谐振",
+      "磁珠",
+      "电感",
+      "阻尼电阻",
+      "10ohm",
+      "16kHz",
+      "16MHz",
+      "Q 值",
+      "resonance",
+      "MT-101"
+    ],
+    "evidence": [
+      "adidec.resonance-16khz",
+      "adidec.damping-resistor"
+    ]
+  },
+  {
+    "id": "adidec.ferrite-bead-caveats",
+    "scope": "mixed-signal-grounding",
+    "title": "铁氧体磁珠：100 kHz 以上呈阻性，要确认不饱和",
+    "summary": "MT-101 第 2、8 页：磁珠是可选的，它提供额外的高频隔离。使用时要确认磁珠不会饱和，运放驱动大输出电流时尤其要注意；饱和后磁珠变成非线性并失去滤波作用，有些磁珠在完全饱和前就已非线性。用磁珠代替电感可以减轻谐振，因为磁珠在 100 kHz 以上呈阻性，降低回路有效 Q。原文未给磁珠阻抗或额定电流的选型数值。",
+    "requires": "需要磁珠的数据手册（阻抗曲线、额定电流）和该路电源的最大电流。",
+    "keywords": [
+      "磁珠",
+      "铁氧体",
+      "饱和",
+      "非线性",
+      "100kHz",
+      "ferrite bead",
+      "saturate",
+      "resistive",
+      "MT-101"
+    ],
+    "evidence": [
+      "adidec.ferrite-saturate",
+      "adidec.ferrite-q"
+    ]
+  },
+  {
+    "id": "adidec.capacitor-type-selection",
+    "scope": "mixed-signal-grounding",
+    "title": "去耦电容选型：不用通用型铝电解，自谐振频率要高于关心的最高频率",
+    "summary": "MT-101 第 5–6 页：通用型铝电解电容不推荐用于多数去耦应用，应选为几百 kHz 以内大脉冲电流设计的开关型。高频应用的电容应选自谐振频率高于所关心最高频率的电容；自谐振频率 f = 1/(2π√(ESL·C))。薄膜电容一般不适合电源去耦，因为卷绕结构电感较大。固体钽电容一般限于 50 V、500 µF 以下，在浪涌和纹波电流方面必须谨慎应用。",
+    "requires": "需要 BOM 中电解电容的系列和料号、电容数据手册的 ESL 或自谐振频率，以及工程师给出的最高关心频率。",
+    "keywords": [
+      "铝电解",
+      "开关型",
+      "通用型",
+      "自谐振频率",
+      "ESL",
+      "钽电容",
+      "薄膜电容",
+      "self-resonant",
+      "general purpose",
+      "MT-101"
+    ],
+    "evidence": [
+      "adidec.general-purpose-electrolytic",
+      "adidec.self-resonant"
+    ]
+  },
+  {
+    "id": "stm32u5.vdd-decoupling",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 的 VDD 去耦：每个引脚 100 nF，整包 10 µF（下限 4.7 µF）",
+    "summary": "AN5373 §2.2 要求 VDD 引脚带外部去耦电容：整个封装一只 10 µF 钽或陶瓷电容（10 µF 是典型值，原文给的最小值是 4.7 µF），每个 VDD 引脚一只 100 nF 陶瓷电容。§7.4 要求这些电容尽量靠近对应引脚，或放在 PCB 背面引脚正下方，并说典型值 10 到 100 nF。原文未给电容到引脚的最大距离、耐压和介质类型。",
+    "requires": "器件属于 STM32U5 系列；有该封装的 VDD、VSS 引脚表；有原理图和 BOM；查位置时有 PCB 器件坐标。",
+    "keywords": [
+      "VDD 去耦",
+      "去耦电容",
+      "decoupling",
+      "100nF",
+      "10uF",
+      "4.7uF",
+      "STM32U5",
+      "AN5373"
+    ],
+    "evidence": [
+      "stm32u5.p13-vdd-decoupling",
+      "stm32u5.p34-decoupling-placement"
+    ]
+  },
+  {
+    "id": "stm32u5.smps-vdd11",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 带 SMPS 封装：VLXSMPS 到 VDD11 接 2.2 µH，VDD11 上两只 2.2 µF 回 VSSSMPS",
+    "summary": "AN5373 §2.2：VDD11 引脚只在带 SMPS 的封装上有。SMPS 降压转换器需要一只 2.2 µH（典型）外部电感接在 VLXSMPS 与 VDD11 引脚之间，另有两只 2.2 µF 电容接在 VDD11 引脚上，电容另一端接 VSSSMPS 引脚。第 17 页的注说建议每个 VDD11 引脚旁再加 100 nF，但不是强制。原文未给电感的饱和电流和直流电阻；参考设计图 18 的 L1 标 2.2 µH、1.5 A，是示例。",
+    "requires": "器件是 STM32U5 且封装带 SMPS；有原理图、BOM；核对电容地端时要有 VSSSMPS 引脚号和 PCB 地网走线。",
+    "keywords": [
+      "SMPS",
+      "VDD11",
+      "VLXSMPS",
+      "VSSSMPS",
+      "电感",
+      "2.2uH",
+      "2.2uF",
+      "STM32U5"
+    ],
+    "evidence": [
+      "stm32u5.p13-smps-coil"
+    ]
+  },
+  {
+    "id": "stm32u5.vcap",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 不带 SMPS 封装：VCAP 接 4.7 µF，两个 VCAP 引脚时各 2.2 µF",
+    "summary": "AN5373 §2.2：VCAP 引脚只在不带 SMPS 的标准封装上有，需要一只 4.7 µF（典型）外部去耦电容接到 VSS。有两个 VCAP 引脚时（UFBGA169 封装），每个 VCAP 引脚必须接一只 2.2 µF（典型）电容，合计约 4.4 µF。原文未给电容的 ESR 范围和位置距离。",
+    "requires": "器件是 STM32U5 且封装不带 SMPS；知道该封装的 VCAP 引脚数；有原理图和 BOM。",
+    "keywords": [
+      "VCAP",
+      "LDO",
+      "内核电容",
+      "4.7uF",
+      "2.2uF",
+      "UFBGA169",
+      "STM32U5"
+    ],
+    "evidence": [
+      "stm32u5.p13-vcap"
+    ]
+  },
+  {
+    "id": "stm32u5.vdda-vref-decoupling",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 的 VDDA 与 VREF+ 去耦：100 nF 加 1 µF",
+    "summary": "AN5373 §2.2：VDDA 引脚必须接两只外部去耦电容，100 nF 陶瓷和 1 µF 钽或陶瓷；可以再经铁氧体磁珠接到 VDD 以滤除数字噪声。VREF+ 用外部参考时，这个引脚上必须接 100 nF 加 1 µF；用内部 VREFBUF 时必须接一只 1 µF（典型）电容。原文未给磁珠的阻抗值。",
+    "requires": "器件是 STM32U5；知道 VREF+ 用外部参考还是内部 VREFBUF，以及该封装上 VREF+ 是否与 VDDA 内部绑定；有原理图和 BOM。",
+    "keywords": [
+      "VDDA",
+      "VREF+",
+      "VREFBUF",
+      "模拟电源",
+      "100nF",
+      "1uF",
+      "磁珠",
+      "STM32U5"
+    ],
+    "evidence": [
+      "stm32u5.p13-vdda",
+      "stm32u5.p13-vref"
+    ]
+  },
+  {
+    "id": "stm32u5.power-sequence",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 上电顺序：VDD 低于 1 V 时其他电源不得高于 VDD + 300 mV",
+    "summary": "AN5373 §2.3：上电和掉电过程中，VDD 低于 1 V 时，VDDA、VDDIO2、VDDUSB 必须保持低于 VDD + 300 mV；VDD 高于 1 V 后各路电源互相独立。掉电时这些电源必须先于 VDD 关断。掉电瞬态里 VDD 可以暂时低于其他电源，条件是提供给 MCU 的能量低于 1 mJ；原文算例是 10 µF、3.3 V 对应 0.05 mJ。VBAT 相对 VDD 没有约束。",
+    "requires": "器件是 STM32U5；有电源树和各路电源的使能关系；判断瞬态时要有各路去耦电容总量或实测波形。",
+    "keywords": [
+      "上电顺序",
+      "掉电",
+      "power sequence",
+      "300mV",
+      "1V",
+      "1mJ",
+      "VDDA",
+      "VDDUSB",
+      "VDDIO2"
+    ],
+    "evidence": [
+      "stm32u5.p18-sequence-up",
+      "stm32u5.p18-sequence-down"
+    ]
+  },
+  {
+    "id": "stm32u5.smps-unused",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 带 SMPS 封装但不用 SMPS：VDDSMPS、VLXSMPS 接地，VDD11 仍接两只 2.2 µF",
+    "summary": "AN5373 §2.1（第 3 页）建议不用 SMPS 时把 VDDSMPS 和 VLXSMPS 都接地。第 10 页的注把这种情况写成必须的引脚设置：VDDSMPS 和 VLXSMPS 接 VSS，VDD11 引脚像正常模式一样经两只 2.2 µF 电容接 VSS。两处措辞强度不同，引用时写明页码。",
+    "requires": "器件是 STM32U5，封装带 SMPS 引脚，应用只用内部 LDO；有原理图。",
+    "keywords": [
+      "不用 SMPS",
+      "VDDSMPS",
+      "VLXSMPS",
+      "接地",
+      "VDD11",
+      "LDO",
+      "2.2uF",
+      "STM32U5"
+    ],
+    "evidence": [
+      "stm32u5.p3-smps-unused",
+      "stm32u5.p10-smps-unused-vdd11"
+    ]
+  },
+  {
+    "id": "stm32u5.vbat-no-battery",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 不用电池时 VBAT 接 VDD 并加 100 nF",
+    "summary": "AN5373 §2.1.4 和 §2.2：应用里不用外部电池时，建议把 VBAT 引脚外接到 VDD，并加一只 100 nF 陶瓷去耦电容。这是建议，不是要求。VBAT 的电压范围正文写 1.55 V 到 3.6 V，图 7、图 8、图 10 标 1.65 V 到 3.6 V，两处不一致，以数据手册为准。",
+    "requires": "器件是 STM32U5；应用不接备份电池；有原理图。",
+    "keywords": [
+      "VBAT",
+      "备份域",
+      "电池",
+      "100nF",
+      "接 VDD",
+      "STM32U5"
+    ],
+    "evidence": [
+      "stm32u5.p11-vbat"
+    ]
+  },
+  {
+    "id": "stm32u5.boot0-pin",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 的 BOOT0 在 PH3，可改由选项位决定；Standby 唤醒时会采样",
+    "summary": "AN5373 §5.1：BOOT0 的值可以来自 PH3-BOOT0 引脚，也可以来自选项位，由一个用户选项位决定，这样可把该引脚腾出来做 GPIO。表 4（TZEN = 0）：nSWBOOT0 = 1 时 PH3 = 0 从 NSBOOTADD0（出厂默认 Flash 0x0800 0000）启动，PH3 = 1 从 NSBOOTADD1（出厂默认 Bootloader 0x0BF9 0000）启动。§8.1 提醒从 Standby 唤醒时会采样 BOOT 引脚。参考设计用 10 kΩ 经开关接 VDD 或地，是示例；原文未给上下拉阻值限值。",
+    "requires": "器件是 STM32U5；知道选项字节 nSWBOOT0、nBOOT0、TZEN 的配置；有原理图上 PH3 的连接。",
+    "keywords": [
+      "BOOT0",
+      "PH3",
+      "启动模式",
+      "nSWBOOT0",
+      "bootloader",
+      "选项字节",
+      "Standby",
+      "STM32U5"
+    ],
+    "evidence": [
+      "stm32u5.p28-boot0",
+      "stm32u5.p36-boot-standby"
+    ]
+  },
+  {
+    "id": "stm32u5.debug-pin-pulls",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 调试引脚内部已有上下拉，不需要外加电阻",
+    "summary": "AN5373 §6.2.3、§6.3.1：JTAG 输入引脚不能悬空。器件内部已有电阻：JNTRST、JTDI、JTMS/SWDIO 上拉，TCK/SWCLK 下拉。原文说有了内部上下拉就不需要外加电阻。引脚分配是 SWDIO PA13、SWCLK PA14、JTDI PA15、JTDO PB3、JNTRST PB4。图 15 里的三只 10 kΩ 接在 20 针连接器的 RTCK、DBGRQ、DBGACK 上，不在 MCU 的 JTAG 信号上。原文未给内部电阻阻值。",
+    "requires": "器件是 STM32U5；有原理图上 PA13、PA14、PA15、PB3、PB4 的连接和外加上下拉的方向。",
+    "keywords": [
+      "SWD",
+      "JTAG",
+      "SWDIO",
+      "SWCLK",
+      "PA13",
+      "PA14",
+      "上拉",
+      "下拉",
+      "调试接口"
+    ],
+    "evidence": [
+      "stm32u5.p31-jtag-floating",
+      "stm32u5.p32-swd-pulls"
+    ]
+  },
+  {
+    "id": "stm32u5.smps-package-incompatible",
+    "scope": "stm32u5-hardware",
+    "title": "STM32U5 带 SMPS 与不带 SMPS 的封装电源引脚不兼容",
+    "summary": "AN5373 §3.3 表 2 后的警告：带 SMPS 和不带 SMPS 的封装在几乎所有电源引脚上都不兼容。原文举例，带 SMPS 的封装 130 脚是 VDDIO2，不带 SMPS 的封装 130 脚是 VSS，装错会短路。审查时要核对料号、封装库和原理图符号是同一种版本。逐封装的引脚存在情况在表 2（第 23 到 24 页）。",
+    "requires": "器件是 STM32U5；有完整料号、所用封装库和原理图符号。",
+    "keywords": [
+      "SMPS 封装",
+      "引脚不兼容",
+      "料号后缀",
+      "VDDIO2",
+      "短路",
+      "封装",
+      "STM32U5"
+    ],
+    "evidence": [
+      "stm32u5.p24-smps-package"
+    ]
+  },
+  {
+    "id": "stm32osc.load-capacitance",
+    "scope": "stm32-oscillator",
+    "title": "STM32 晶体负载电容：CL = CL1×CL2/(CL1+CL2) + Cs",
+    "summary": "AN2867 §3.3：负载电容 CL 由外接电容 CL1、CL2 和 PCB 与连接的杂散电容 Cs 决定，公式是 CL = (CL1 × CL2) ÷ (CL1 + CL2) + Cs。CL 取晶体厂给的标称值。原文算例：CL = 15 pF、Cs = 5 pF，得 CL1 = CL2 = 20 pF。这里的 Cs 是从晶体两端看的合计杂散电容，原文没有给通用数值，只在算例里用 5 pF。算出的值只是起点，§4.2 要求再用实测频率迭代微调。",
+    "requires": "有晶体数据手册的 CL；有 Cs 的估计或实测；有原理图上 CL1、CL2 的值。",
+    "keywords": [
+      "负载电容",
+      "load capacitance",
+      "CL1",
+      "CL2",
+      "杂散电容",
+      "Cs",
+      "晶体",
+      "20pF"
+    ],
+    "evidence": [
+      "stm32osc.p12-load-capacitance",
+      "stm32osc.p13-load-example"
+    ]
+  },
+  {
+    "id": "stm32osc.gm-crit",
+    "scope": "stm32-oscillator",
+    "title": "晶体临界跨导：gm_crit = 4 × ESR × (2πF)² × (C0 + CL)²",
+    "summary": "AN2867 §3.4：gm_crit 是维持稳定振荡所需的最小跨导，gm_crit = 4 × ESR × (2πF)² × (C0 + CL)²，前提是 CL1 = CL2 且晶体看到的负载等于标称 CL。ESR 是晶体等效串联电阻，F 是标称频率，C0 是并联电容，CL 是标称负载电容。原文算例：8 MHz、C0 = 7 pF、CL = 10 pF、ESR = 80 Ω，得 0.23 mA/V。加了外接电阻 RExt 后，公式里的 ESR 要换成 ESR + RExt。",
+    "requires": "有晶体数据手册的最大 ESR、C0、CL 和频率；代入时用 Ω、Hz、F。",
+    "keywords": [
+      "gm_crit",
+      "临界跨导",
+      "transconductance",
+      "ESR",
+      "C0",
+      "起振",
+      "0.23mA/V"
+    ],
+    "evidence": [
+      "stm32osc.p13-gmcrit"
+    ]
+  },
+  {
+    "id": "stm32osc.gain-margin",
+    "scope": "stm32-oscillator",
+    "title": "增益裕量 gm/gm_crit 要大于 5，或 gm_crit 小于 Gm_crit_max",
+    "summary": "AN2867 §3.4：数据手册给振荡器跨导 gm 时，增益裕量 gm ÷ gm_crit 要大于 5；数据手册给环路最大临界跨导 Gm_crit_max 时，要保证 gm_crit 小于它。两者的换算是 Gm_crit_max = gm ÷ 5。裕量小于 5 时样机可能起振，但不保证在工作条件下起振，原文强烈建议换 ESR 更低或 CL 更低的晶体。表 5（LSE，第 25 页）和表 6（HSE，第 29 页）按系列列出 gm 最小值和 Gm_crit_max，最终以器件数据手册为准。",
+    "requires": "已按公式算出 gm_crit；有 MCU 数据手册的 gm 或 Gm_crit_max；LSE 还要知道软件选的驱动档。",
+    "keywords": [
+      "增益裕量",
+      "gain margin",
+      "Gm_crit_max",
+      "gm",
+      "大于 5",
+      "起振裕量",
+      "LSE 驱动档"
+    ],
+    "evidence": [
+      "stm32osc.p13-gain-margin",
+      "stm32osc.p14-gm-conversion"
+    ]
+  },
+  {
+    "id": "stm32osc.drive-level",
+    "scope": "stm32-oscillator",
+    "title": "晶体驱动功率 DL 不得超过晶体厂规定值",
+    "summary": "AN2867 §3.5：驱动功率是晶体上耗散的功率，必须受限，否则晶体会因机械振动过大而失效。DL = ESR × IQ²，IQ 是流过晶体的电流有效值。另一种测法是用不超过 1 pF 的探头测 CL1 上的峰峰电压 Vpp，DL = ESR × (π × F × Ctot)² × Vpp² ÷ 2，Ctot = CL1 + Cs ÷ 2 + Cprobe。算出或测出的值不得超过晶体数据手册的最大驱动功率。这是实测项，只有原理图时无法判定。",
+    "requires": "有晶体数据手册的最大驱动功率和 ESR；有电流探头或低电容电压探头的实测数据。",
+    "keywords": [
+      "驱动功率",
+      "drive level",
+      "DL",
+      "过驱动",
+      "ESR",
+      "Vpp",
+      "探头",
+      "µW"
+    ],
+    "evidence": [
+      "stm32osc.p14-drive-level",
+      "stm32osc.p16-drive-level-limit"
+    ]
+  },
+  {
+    "id": "stm32osc.external-resistor",
+    "scope": "stm32-oscillator",
+    "title": "外接电阻 RExt：初值取 CL2 的容抗，驱动功率不超标时不加",
+    "summary": "AN2867 §3.5.3：RExt 用来限制晶体驱动功率，并与 CL2 组成低通，使振荡器在基频起振。晶体耗散功率高于规定值时必须加；低于规定值时不建议加，值为 0 Ω。初值 RExt = 1 ÷ (2π × F × CL2)，原文算例 8 MHz、15 pF 得 1326 Ω。加了以后必须把 RExt 加到 gm_crit 的 ESR 上重算增益裕量。RExt 太小晶体功耗明显增大，太大则不振荡。",
+    "requires": "有实测或估算的驱动功率与晶体规格的比较结果；有 CL2 和频率；有 gm 或 Gm_crit_max 用于重算。",
+    "keywords": [
+      "RExt",
+      "外接电阻",
+      "串联电阻",
+      "OSC_OUT",
+      "1326ohm",
+      "容抗",
+      "0ohm"
+    ],
+    "evidence": [
+      "stm32osc.p16-rext",
+      "stm32osc.p16-rext-zero"
+    ]
+  },
+  {
+    "id": "stm32osc.safety-factor",
+    "scope": "stm32-oscillator",
+    "title": "振荡器安全系数：LSE 不小于 3，HSE 不小于 5",
+    "summary": "AN2867 §3.8：安全系数 Sf = 振荡器负阻 ÷ 晶体 ESR = (RADD + 晶体 ESR) ÷ 晶体 ESR。测法是在晶体上串电阻 RADD 并逐次加大，直到振荡器不能正常起振。LSE 在 Sf ≥ 3 时视为安全，HSE 在 Sf ≥ 5 时视为安全。这是台架实测项，原理图和 PCB 数据判断不了。晶体厂可按需出具配对验证报告。",
+    "requires": "有串电阻起振试验的结果，或晶体厂的配对验证报告；有晶体 ESR。",
+    "keywords": [
+      "安全系数",
+      "safety factor",
+      "Sf",
+      "负阻",
+      "negative resistance",
+      "RADD",
+      "起振试验"
+    ],
+    "evidence": [
+      "stm32osc.p19-safety-factor"
+    ]
+  },
+  {
+    "id": "stm32osc.fundamental-mode",
+    "scope": "stm32-oscillator",
+    "title": "STM32 振荡器只验证过基频模式晶体",
+    "summary": "AN2867 §3.9.3、§4.2 第 0 步：STM32 内置振荡器只在基频模式下、按图 5 的 Pierce 电路验证过。把三次泛音晶体接到这个电路上，理论上会振在基频而不是标称的三次谐波频率上。选晶体时第一步是确认它是为基频模式设计的。原文说高于 50 MHz 的晶体实际上很难做成基频。",
+    "requires": "有晶体数据手册上的振动模式（fundamental 或 3rd overtone）。",
+    "keywords": [
+      "基频",
+      "fundamental",
+      "三次泛音",
+      "overtone",
+      "高频晶体",
+      "50MHz",
+      "振动模式"
+    ],
+    "evidence": [
+      "stm32osc.p22-fundamental"
+    ]
+  },
+  {
+    "id": "stm32osc.guard-ring",
+    "scope": "stm32-oscillator",
+    "title": "晶体尽量靠近 MCU，走线短，周围加接地保护环",
+    "summary": "AN2867 §7.1：晶体尽量靠近 MCU 或 MPU 安装，走线要短，以减小感性和容性效应。这些连接周围要有一圈接地的保护环，原文说这是必不可少的。任何高频信号走线必须远离振荡器的走线和器件。原文的反面例子还列出两只负载电容不对称、测试点太多。原文未给晶体到引脚的最大距离、保护环宽度和过孔间距，只有图例。",
+    "requires": "有 PCB 上晶体、负载电容、MCU 的位置，OSC 两个网的线段，以及晶体区域同层的地铜和过孔。",
+    "keywords": [
+      "保护环",
+      "guard ring",
+      "晶体布局",
+      "走线短",
+      "OSC_IN",
+      "OSC_OUT",
+      "包地",
+      "对称"
+    ],
+    "evidence": [
+      "stm32osc.p45-guard-ring"
+    ]
+  },
+  {
+    "id": "stm32osc.local-ground-plane",
+    "scope": "stm32-oscillator",
+    "title": "振荡器下方用专用局部地平面，接到最近的 MCU 地",
+    "summary": "AN2867 §7.1：振荡器下方必须有一块专用地平面，与应用板的地平面分开；这块地应接到最近的 MCU 或 MPU 地。用金属外壳晶体时，不要把外壳接到振荡器的地。例 1（图 14、图 15）里局部地用一圈隔离缝与其余地平面分开。原文未给局部地的尺寸和隔离缝宽度。AN1709 另外不建议分割模拟地和数字地，两条分别引用。",
+    "requires": "有晶体正下方相邻层的铺铜和隔离缝、局部地与主地的连接点位置；有晶体外壳焊盘所接的网。",
+    "keywords": [
+      "局部地",
+      "地平面",
+      "ground plane",
+      "隔离缝",
+      "金属外壳",
+      "晶体下方",
+      "MCU 地"
+    ],
+    "evidence": [
+      "stm32osc.p45-local-ground"
+    ]
+  },
+  {
+    "id": "stm32osc.lse-no-external-resistor",
+    "scope": "stm32-oscillator",
+    "title": "32 kHz 振荡器不建议加外接电阻",
+    "summary": "AN2867 结论一节：限制驱动功率的外接电阻是第三个设计参数，但在 32 kHz 振荡器部分不建议使用外接电阻。另外 §7.4 指出 OSC32_IN 对 PC13 的翻转敏感，在可重映射的产品上建议把 RTC_OUT 从 PC13 改到其他引脚（例如 PB2）。原文未说明 LSE 驱动功率超标时的替代做法，只在 §3.5.2 建议用 0.1 pF 探头测量。",
+    "requires": "有 LSE 电路的原理图；核对 PC13 时要有该引脚的用途。",
+    "keywords": [
+      "LSE",
+      "32.768kHz",
+      "32kHz",
+      "外接电阻",
+      "RExt",
+      "PC13",
+      "RTC_OUT"
+    ],
+    "evidence": [
+      "stm32osc.p55-lse-no-rext"
+    ]
+  },
+  {
+    "id": "stm32emc.decoupling-placement",
+    "scope": "stm32-emc",
+    "title": "去耦电容紧贴 MCU 电源引脚，高频去耦用 0.1 µF 到 1 µF 陶瓷电容",
+    "summary": "AN1709 §5.1.2：去耦电容必须非常靠近 MCU 的电源引脚，使回路最小；还应足够大，能吸收经输入保护二极管流出的寄生电流。板级去耦可用电解电容，典型 10 µF 到 100 µF，但它在约 10 MHz 以上表现为电感。工作在高频的关键芯片必须用陶瓷电容做高频去耦，原文举例 0.1 µF 到 1 µF。图 19 的正例是电源、地先到电容再到引脚。原文未给距离阈值。",
+    "requires": "有原理图和 BOM；有 PCB 上电容位置和电容到电源、地引脚的走线。",
+    "keywords": [
+      "去耦",
+      "decoupling",
+      "陶瓷电容",
+      "0.1uF",
+      "1uF",
+      "电解电容",
+      "电源引脚",
+      "回路"
+    ],
+    "evidence": [
+      "stm32emc.p24-decoupling-close",
+      "stm32emc.p24-ceramic"
+    ]
+  },
+  {
+    "id": "stm32emc.ground-plane",
+    "scope": "stm32-emc",
+    "title": "地平面要完整无槽，不建议分割模拟地和数字地",
+    "summary": "AN1709 §5.1.3：地平面必须完整，不能有会增大地平面阻抗的槽或孔。原文不建议分割模拟地和数字地，理由是分割对噪声分布的影响存疑，而 EMC 表现总是更差。前一句是要求，后一句是建议。AN5373 §7.3 要求各模块单独接地并回到一点，AN2867 要求振荡器下方有局部地，三处说法不同，分别引用。原文未给槽的允许尺寸。",
+    "requires": "有地层的铺铜和其中的非地图元；有地网的数量和连接关系。",
+    "keywords": [
+      "地平面",
+      "ground plane",
+      "分割地",
+      "模拟地",
+      "数字地",
+      "AGND",
+      "开槽",
+      "完整"
+    ],
+    "evidence": [
+      "stm32emc.p25-ground-plane"
+    ]
+  },
+  {
+    "id": "stm32emc.vss-vias",
+    "scope": "stm32-emc",
+    "title": "VSS 引脚就近打孔接地平面，所有 VSS 用最短路径连在一起",
+    "summary": "AN1709 §5.1.3：建议用尽量短的路径把所有 VSS 引脚连在一起，降低外部干扰在 VSS 引脚之间造成超过绝对最大额定值的电压差的风险，并降低地回路阻抗。最佳做法是 VSS 经过孔接到地平面，过孔尽量靠近器件的 VSS 引脚。这两条都是建议。原文未给引脚到过孔的最大距离。",
+    "requires": "有该封装的 VSS 引脚表；有 PCB 上每个 VSS 引脚到最近地过孔的线段。",
+    "keywords": [
+      "VSS",
+      "地过孔",
+      "via",
+      "接地",
+      "地引脚",
+      "回路阻抗",
+      "最短路径"
+    ],
+    "evidence": [
+      "stm32emc.p25-vss-vias"
+    ]
+  },
+  {
+    "id": "stm32emc.unused-io",
+    "scope": "stm32-emc",
+    "title": "未用 I/O 建议配置成推挽输出低，或接地的模拟输入",
+    "summary": "AN1709 §5.1.4：浮空的数字输入对电路是潜在危害。建议把应用里不用的 I/O 引脚配置成推挽输出低以提高 EMC 鲁棒性，或配置成接地的模拟输入以降低电流消耗。这是建议。AN5373 §7.6 对 STM32U5 的写法不同（模拟输入并接到固定电平，或配置成输出），两条分别引用。",
+    "requires": "有原理图上未用引脚的硬件处理；有软件的 GPIO 配置。",
+    "keywords": [
+      "未用引脚",
+      "unused I/O",
+      "浮空",
+      "推挽输出",
+      "模拟输入",
+      "GPIO 配置"
+    ],
+    "evidence": [
+      "stm32emc.p25-unused-io"
+    ]
+  },
+  {
+    "id": "stm32emc.four-layer-stackup",
+    "scope": "stm32-emc",
+    "title": "建议 4 层或更多层：外层走信号，内层作地和电源平面",
+    "summary": "AN1709 §5.1.7：改善 EMI 的一项主要考虑是用 4 层或更多层的板，顶、底外层走信号，内层作地平面和电源平面。完整平面有助于控制外层信号的阻抗，地与电源平面之间的层间电容改善高频性能。特别吵的信号可走在两个完整平面之间，这需要 8 层或更多层。这是建议。原文未给阻抗目标值和介质厚度。",
+    "requires": "有板的铜层清单和每层用途；判断阻抗需要叠层参数和场求解。",
+    "keywords": [
+      "叠层",
+      "stackup",
+      "四层板",
+      "4 层",
+      "8 层",
+      "电源平面",
+      "地平面",
+      "两层板"
+    ],
+    "evidence": [
+      "stm32emc.p27-stackup"
+    ]
+  },
+  {
+    "id": "stm32emc.plane-gap-routing",
+    "scope": "stm32-emc",
+    "title": "高速信号不要跨平面缺口，避不开时加跨接电容",
+    "summary": "AN1709 §5.1.7：不要跨平面缺口走线，无法避免时使用跨接电容（stitching caps）。平面上的缺口和靠近板边的走线可以表现为天线。高速信号不建议过孔，必须过孔时回流路径的环路面积要保持最小。还要避免与噪声信号长距离平行走线。原文未给跨接电容的容值、数量和到走线的距离。",
+    "requires": "有高速网的线段和所在层；有相邻平面层的铺铜和分割缝。",
+    "keywords": [
+      "跨分割",
+      "plane gap",
+      "参考平面",
+      "stitching cap",
+      "跨接电容",
+      "回流路径",
+      "过孔"
+    ],
+    "evidence": [
+      "stm32emc.p27-plane-gap"
+    ]
+  },
+  {
+    "id": "stm32emc.series-termination",
+    "scope": "stm32-emc",
+    "title": "走线超过 30 cm 且信号高于 50 MHz 时可加 30 Ω 到 50 Ω 端接",
+    "summary": "AN1709 §5.1.7：走线很长（大于 30 cm）并且信号速度很高（大于 50 MHz）时，可以加端接电阻减小反射，阻值范围 30 Ω 到 50 Ω。原文用的是 can，是可选措施，不是要求。原文没有说电阻放在源端还是末端，也没有给阻值的选取方法。30 cm 约合 11811 mil。",
+    "requires": "有走线总长和信号的最高频率或边沿速率；有原理图上的串联电阻。",
+    "keywords": [
+      "端接",
+      "termination",
+      "串阻",
+      "反射",
+      "30cm",
+      "50MHz",
+      "30ohm",
+      "50ohm"
+    ],
+    "evidence": [
+      "stm32emc.p27-termination"
+    ]
+  },
+  {
+    "id": "stm32emc.loop-inductance",
+    "scope": "stm32-emc",
+    "title": "回路电感量级约 10 nH/cm²，过孔是电感，必须用时用多个",
+    "summary": "AN1709 §5.1.1：电感与导线回路面积的量级关系约为 10 nH/cm²。减小电感的办法是缩短走线、缩小回路面积，把去线和回线在同一层靠近走或上下层重叠走。原文的注说过孔是电感，尽量避免，必须用时用多个过孔。图 18 在一块 65 × 200 mm、绝缘层 1.5 mm 的双面板上给出 110 nH 降到 14 nH 的对比例子。这些是量级和示例，不是限值。",
+    "requires": "有电源、地或关键信号回路的走线几何和过孔数。",
+    "keywords": [
+      "回路电感",
+      "loop inductance",
+      "10nH/cm2",
+      "回路面积",
+      "过孔电感",
+      "多过孔"
+    ],
+    "evidence": [
+      "stm32emc.p23-loop-inductance",
+      "stm32emc.p24-vias"
+    ]
+  },
+  {
+    "id": "stm32emc.oscillator-loop",
+    "scope": "stm32-emc",
+    "title": "振荡器回路必须特别小",
+    "summary": "AN1709 §5.1.1：接到 MCU 的电源、振荡器、I/O 回路都要特别注意，其中振荡器回路必须特别小，因为它工作在高频。图 17 的正例里晶体和两只负载电容紧贴 OSCIN、OSCOUT 引脚，电容的地就近接到 MCU 旁的地；反例里它们离 MCU 远，走线和地回路绕成大环。原文未给回路面积数值。负载电容的算法和更细的布局要求在 AN2867。",
+    "requires": "有 PCB 上晶体、负载电容和 OSC 引脚之间的走线与地回路。",
+    "keywords": [
+      "振荡器回路",
+      "晶体回路",
+      "oscillator loop",
+      "OSCIN",
+      "OSCOUT",
+      "天线",
+      "EMI"
+    ],
+    "evidence": [
+      "stm32emc.p23-oscillator-loop"
+    ]
+  },
+  {
+    "id": "stm32emc.io-protection",
+    "scope": "stm32-emc",
+    "title": "对外引脚可能承受越限电压时，强烈建议加低通滤波和钳位二极管",
+    "summary": "AN1709 §4.1.3：引脚可能暴露在非法电压和大电流注入下的应用里，强烈建议加硬件措施，原文说这种情况下低通滤波器和钳位二极管通常就够了。来自系统外部的信号风险更大。配置成开漏输出时，引脚到 VDD 的二极管仍在，MCU 断电而外部线保持高电平会经它注入电流。§5.1.6 另外提醒 ESD 能量会经键合线耦合到相邻引脚。原文未给滤波器和钳位器件的参数。",
+    "requires": "有原理图上对外接口引脚的保护器件；有数据手册的注入电流和绝对最大额定值。",
+    "keywords": [
+      "ESD 保护",
+      "钳位二极管",
+      "低通滤波",
+      "电流注入",
+      "开漏",
+      "对外引脚",
+      "TVS"
+    ],
+    "evidence": [
+      "stm32emc.p19-io-protection"
+    ]
+  },
+  {
+    "id": "bga.nsmd-pad",
+    "scope": "amd-bga-breakout",
+    "title": "AMD BGA 焊盘推荐用 NSMD（非阻焊定义）",
+    "summary": "UG1099 推荐 BGA 焊盘用 NSMD 铜焊盘：焊盘上没有阻焊覆盖；SMD 焊盘则有少量阻焊压在焊盘边缘。这是建议，不是要求。原文没有单独给出阻焊开窗比焊盘大多少，只能从第 13 页表 2 读每种球距的一对数值（例如 1.0 mm：阻焊开窗 20.9 mil / 0.53 mm，焊盘 19.7 mil / 0.50 mm）；0.8 mm 一列两者印的是同一个数 15.7 mil，原文未解释。",
+    "requires": "器件是 AMD/Xilinx BGA；需要封装库或 Gerber 中的铜焊盘直径和阻焊开窗直径，桥接读不到阻焊层时由工程师提供；最终以板厂工艺和 IPC 等级为准。",
+    "keywords": [
+      "NSMD",
+      "SMD",
+      "阻焊定义",
+      "非阻焊定义",
+      "焊盘",
+      "阻焊开窗",
+      "solder mask",
+      "landing pad",
+      "BGA"
+    ],
+    "evidence": [
+      "bga.nsmd-recommend",
+      "bga.nsmd-definition"
+    ]
+  },
+  {
+    "id": "bga.layer-count-estimate",
+    "scope": "amd-bga-breakout",
+    "title": "BGA 出线所需信号层数的估算公式",
+    "summary": "Layers = Signals /（Routing Channels × Routes Per Channel）。Signals 约为球数的 60%（其余约 40% 是电源和地，多数直接打孔下平面）；Routing Channels =（每边球数 − 1）× 4；Routes Per Channel 取 1 或 2。公式假设 I/O 全部用上，只算信号层，不含电源层和地层。算例（示意）：676 球 1.0 mm，0.6 × 676 = 405.6，通道 100，一根线 4.06 层、两根线 2.03 层，表 1 印 4 和 2。原文未给取整规则；表 1 与四舍五入一致，个别行偏小。固定引脚和背钻会让实际层数更多。",
+    "requires": "需要器件球数、每边球数、实际引出的信号数（引脚文件和原理图），以及板厂能否做每通道两根线所需的线宽线距；60% 只是原文对自家器件的经验比例。",
+    "keywords": [
+      "层数估算",
+      "信号层",
+      "routing channels",
+      "routes per channel",
+      "60%",
+      "表 1",
+      "layer count",
+      "通道数",
+      "BGA"
+    ],
+    "evidence": [
+      "bga.layers-signals-60",
+      "bga.layers-channels",
+      "bga.layers-routes-per-channel"
+    ]
+  },
+  {
+    "id": "bga.rows-per-layer-neckdown",
+    "scope": "amd-bga-breakout",
+    "title": "每层能引出几排球，以及出线区收窄线宽",
+    "summary": "相邻焊盘之间走一根线时，一层金属可引出一排信号，最外一排例外，每层可引出两排。原文允许在焊盘或过孔之间的出线区把线宽收窄，这样一层可引出两排（含最外一排时三排），走出出线区后再加宽。很短距离内的线宽变化会引起小的阻抗变化，要与板厂和信号完整性工程师确认。原文未给收窄段的最大长度和阻抗偏差限值。",
+    "requires": "需要逐层的 BGA 区域线段宽度和被引出的球所在圈数；判断阻抗影响需要叠层参数和场求解，只有线宽时证据不足。",
+    "keywords": [
+      "neck down",
+      "收窄线宽",
+      "颈缩",
+      "出线区",
+      "breakout area",
+      "每层几排",
+      "signal row",
+      "逃线",
+      "阻抗变化"
+    ],
+    "evidence": [
+      "bga.rows-one-per-layer",
+      "bga.neck-down",
+      "bga.neck-down-impedance"
+    ]
+  },
+  {
+    "id": "bga.backdrill-limits-routes",
+    "scope": "amd-bga-breakout",
+    "title": "背钻通常使焊盘或过孔之间只能走一根线",
+    "summary": "原文说，出于可制造性的考虑，背钻通常会使焊盘和过孔之间无法走多于一根线，因此会增加所需信号层数。原文还要求开始布局前务必向板厂确认背钻能力。原文未给背钻孔径、残桩长度、背钻孔到走线的间距。",
+    "requires": "需要知道哪些网做背钻（钻孔文件）和板厂的背钻规则；由工程师提供。",
+    "keywords": [
+      "背钻",
+      "back drill",
+      "backdrilling",
+      "残桩",
+      "stub",
+      "两根线",
+      "可制造性"
+    ],
+    "evidence": [
+      "bga.backdrill-one-route"
+    ]
+  },
+  {
+    "id": "bga.fab-tech-cost",
+    "scope": "amd-bga-breakout",
+    "title": "盲孔、埋孔、盘中孔可减少层数及其成本增幅",
+    "summary": "原文列出三种可减少所需层数的工艺及制板成本增幅：盲孔 +20% 到 +40%，埋孔 +25% 到 +60%，盘中孔 +10% 到 +20%。盘中孔把过孔直接打在 BGA 焊盘上，信号从焊盘直下别的层，不需要在顶层或底层做狗骨。成本数字是 2022 年版的估计，原文提醒以板厂为准。原文未给盘中孔的填孔、盖帽电镀要求。",
+    "requires": "需要板厂确认支持哪种工艺及实际报价；板上取证为 BGA 区域过孔的起止层和过孔中心是否与焊盘中心重合。",
+    "keywords": [
+      "盲孔",
+      "埋孔",
+      "盘中孔",
+      "via-in-pad",
+      "VIP",
+      "blind via",
+      "buried via",
+      "成本",
+      "狗骨",
+      "dog-bone",
+      "HDI"
+    ],
+    "evidence": [
+      "bga.fab-blind-cost",
+      "bga.fab-buried-cost",
+      "bga.fab-vip-cost",
+      "bga.fab-vip-escape",
+      "bga.consult-fab"
+    ]
+  },
+  {
+    "id": "bga.aspect-ratio-drill",
+    "scope": "amd-bga-breakout",
+    "title": "最大板厚、厚径比与推荐成品孔径",
+    "summary": "最大板厚 = 最小钻孔直径 × 厚径比，两者由板厂给出。典型厚径比 15:1：10 mil 钻孔对应最大板厚 150 mil（10:1 时 100 mil）；先进工艺可到 17:1 至 22:1，成本更高。除 CP 封装外，推荐成品孔径 10–15 mil，对应实际钻孔约 13–18 mil（电镀通常使孔径减小约 3 mil）。换算：1 mil = 0.0254 mm，150 mil = 3.81 mm。原文未解释 CP 封装。",
+    "requires": "需要板厚（叠层表）、BGA 区域最小孔径以及该孔径是成品孔径还是钻头直径、板厂的厚径比能力。",
+    "keywords": [
+      "厚径比",
+      "aspect ratio",
+      "板厚",
+      "钻孔直径",
+      "成品孔径",
+      "15:1",
+      "10 mil",
+      "150 mil",
+      "finished drill"
+    ],
+    "evidence": [
+      "bga.aspect-typical",
+      "bga.drill-finished"
+    ]
+  },
+  {
+    "id": "bga.pad-via-dimensions",
+    "scope": "amd-bga-breakout",
+    "title": "表 2：各球距的 BGA 焊盘与狗骨过孔推荐尺寸",
+    "summary": "第 13 页表 2（按 1.0 / 0.92 / 0.8 / 0.5 mm）：阻焊开窗 20.9 / 20.9 / 15.7 / 11.0 mil（0.53 / 0.53 / 0.40 / 0.28 mm）；焊盘直径 19.7 / 20.0 / 15.7 / 10.2 mil（0.50 / 0.51 / 0.40 / 0.26 mm）；过孔镀层直径 19 / 19 / 19 / 10 mil（0.48 / 0.48 / 0.48 / 0.254 mm）；过孔成品孔径 10 / 10 / 10 / 4 mil（0.25 / 0.25 / 0.25 / 0.10 mm）；焊盘到过孔距离 27.83 / 25.61 / 22.27 / 13.92 mil（0.70 / 0.65 / 0.56 / 0.35 mm）。前提是狗骨出线。都是推荐值。注意图 5 与表 2 的 M、L 符号对调；0.5 mm 焊盘直径在表 3 印 10.63 mil。",
+    "requires": "先确认球距属于这四种且器件是 AMD/Xilinx BGA；需要 BGA 区域的焊盘直径、过孔外径和孔径；能否制造以板厂能力表和 IPC 等级为准。",
+    "keywords": [
+      "表 2",
+      "焊盘直径",
+      "过孔直径",
+      "成品孔径",
+      "19.7 mil",
+      "0.50 mm",
+      "19 mil",
+      "10 mil",
+      "1.0mm",
+      "0.92mm",
+      "0.8mm",
+      "0.5mm",
+      "dog-bone",
+      "狗骨"
+    ],
+    "evidence": [
+      "bga.dims-table2-mask-row",
+      "bga.dims-dogbone-note",
+      "bga.consult-fab"
+    ]
+  },
+  {
+    "id": "bga.trace-between-pads",
+    "scope": "amd-bga-breakout",
+    "title": "表 3：焊盘之间走一根或两根线的线宽与间距",
+    "summary": "第 14–15 页表 3（1.0 / 0.92 / 0.8 / 0.5 mm）：焊盘间可用宽度 R 19 / 16 / 15 / 9 mil；走一根线时间距 S1 7.5 / 6 / 5 / 3 mil（0.19 / 0.15 / 0.13 / 0.08 mm），线宽 W1 0.10 / 0.10 / 0.10 / 0.08 mm（表中印 4、4、4、3，未印单位）；走两根线时间距 S2 4 / 3 / 3 mil、线宽 W2 3 / 3 / 3 mil，0.5 mm 为 N/A。标准工艺最小 3.5 mil 线宽和间距，先进工艺 2 mil。注 1：3 mil 的焊盘到线间距不是所有板厂都支持。1.0 mm 列 R 的 mm 值印 0.33 mm，与 19 mil 对不上。",
+    "requires": "需要顶层 BGA 区域的线宽、线到焊盘间距（inspectRegion、inspectNetRules）和板厂的最小线宽线距；球距必须是表中四种之一。",
+    "keywords": [
+      "表 3",
+      "线宽",
+      "线距",
+      "焊盘之间",
+      "两根线",
+      "一根线",
+      "3.5 mil",
+      "3 mil",
+      "4 mil",
+      "0.10 mm",
+      "trace width",
+      "spacing"
+    ],
+    "evidence": [
+      "bga.trace-process-limits",
+      "bga.trace-3mil-note"
+    ]
+  },
+  {
+    "id": "bga.trace-between-vias",
+    "scope": "amd-bga-breakout",
+    "title": "表 4：过孔之间走线，0.5 mm 时不实际、建议盘中孔",
+    "summary": "1.0、0.92、0.80 mm 球距的过孔之间可走一根或两根线；过孔间距 0.5 mm 时走线不实际，建议用盘中孔加大过孔间距。第 15–16 页表 4（1.0 / 0.92 / 0.8 / 0.5 mm）：钻孔直径 10 / 10 / 10 / 4 mil；可用宽度 R 29 / 26 / 21 / 15 mil；一根线 S1 12 / 11 / 8 / 5 mil、W1 均 4 mil；两根线 S2 10 / 6 / 5 / 3 mil、W2 4 / 4 / 3 / 3 mil。R 等于过孔中心距减钻孔直径，不是减过孔焊盘；1.0 mm 列 S2 = 10 mil 与 R 加不起来。原文未说明内层是否去掉过孔焊盘。",
+    "requires": "需要各内层信号层 BGA 区域的线段和过孔（inspectRegion），板厂的钻孔到铜规则和是否去除内层无功能焊盘；0.5 mm 球距还需过孔类型和起止层。",
+    "keywords": [
+      "表 4",
+      "过孔之间",
+      "0.5 mm",
+      "盘中孔",
+      "via-in-pad",
+      "钻孔直径",
+      "29 mil",
+      "12 mil",
+      "内层走线",
+      "between vias"
+    ],
+    "evidence": [
+      "bga.between-vias",
+      "bga.between-vias-vip"
+    ]
+  },
+  {
+    "id": "bga.power-channel-current",
+    "scope": "amd-bga-breakout",
+    "title": "BGA 区域内过孔通道的载流估算（表 5）",
+    "summary": "每通道电流 =（过孔中心距 − 钻孔直径 − 2 × 钻孔到铜间距）× 每 mil 电流。保守值 0.5 oz 铜 0.05 A/mil，1.0 oz 铜 0.075 A/mil。表 5（钻孔 10 mil、钻孔到铜 8 mil）：0.8 mm 为 0.27 A / 0.41 A，0.92 mm 为 0.51 A / 0.77 A，1.0 mm 为 0.67 A / 1.00 A（0.5 oz / 1.0 oz）。钻孔到铜 8 mil 算标准，6.5–8 mil 算先进工艺。0.5 mm 器件标准过孔之间无法走铜，建议焊盘下用微孔接电源平面。原文未给温升条件，不能代替压降和温升仿真。",
+    "requires": "需要电源层铜厚（叠层表）、板厂钻孔到铜间距、过孔中心距和孔径、通向电源球的通道数、该电源轨电流；缺铜厚或电流时证据不足。",
+    "keywords": [
+      "载流",
+      "0.05A",
+      "0.075 A",
+      "每 mil",
+      "过孔通道",
+      "current per channel",
+      "drill to copper",
+      "钻孔到铜",
+      "电源平面",
+      "微孔",
+      "表 5",
+      "VCCINT"
+    ],
+    "evidence": [
+      "bga.power-amps-per-mil",
+      "bga.power-drill-to-copper",
+      "bga.power-05-microvia"
+    ]
+  },
+  {
+    "id": "bga.remote-sense-lines",
+    "scope": "amd-bga-breakout",
+    "title": "VRM 远端电压检测线在 BGA 引脚区的接法",
+    "summary": "检测线在靠近 ACAP 处串 0 Ω 电阻，原文说需要它来保证检测线作为走线布出而不是落到平面；按 50 Ω 松耦合差分传输线走。没有专用检测引脚时，检测点接到尽量靠近主要负载点的球；估计不出时建议放在 BGA 引脚区中心，放在离稳压器最远的球次之。接检测线的球仍要完整接到各自平面。始终先遵循 VRM 厂家的检测线建议。原文未给线宽、长度、0 Ω 电阻到器件的距离阈值。",
+    "requires": "需要原理图和 BOM（0 Ω 电阻、检测网接到的球）、VRM 数据手册、器件引脚文件；50 Ω 需要叠层和场求解，只有线宽时证据不足。",
+    "keywords": [
+      "sense line",
+      "检测线",
+      "远端检测",
+      "remote sense",
+      "0Ω",
+      "0 ohm",
+      "50ohm",
+      "VRM",
+      "VCCINT",
+      "spy hole",
+      "routing tunnel",
+      "负载点"
+    ],
+    "evidence": [
+      "bga.sense-resistors",
+      "bga.sense-50ohm",
+      "bga.sense-placement",
+      "bga.sense-vrm-vendor"
+    ]
+  },
+  {
+    "id": "bga.sample-breakouts",
+    "scope": "amd-bga-breakout",
+    "title": "UG1099 的出线样例图画了哪些层",
+    "summary": "第 6 章是一颗代表性 1.0 / 0.92 / 0.80 mm 器件的两种示例：一根线方案画了顶层和内层信号层一、二、三、五（图 16–20，没有层四的图）；两根线方案画了顶层和内层信号层一、二（图 21–23）。顶层是四象限对角狗骨，中间留十字通道。第 7 章是 0.5 mm 的 UBVA530 InFO 器件，画了顶层和两个内层信号层（图 24–26）。这些图没有尺寸，也没有文字说明每层引出几排或过孔是通孔还是盲埋孔，只能作形态参考，不能当规格。",
+    "requires": "需要打开原文第 26–36 页看图；板上对比用 capture_board_view 截图和 inspectRegion 逐层线段统计；样例器件的球数原文未给。",
+    "keywords": [
+      "样例",
+      "sample breakout",
+      "出线图",
+      "狗骨",
+      "十字通道",
+      "UBVA530",
+      "InFO",
+      "图 16",
+      "图 24",
+      "fanout",
+      "扇出"
+    ],
+    "evidence": [
+      "bga.sample-large-pitch",
+      "bga.sample-05",
+      "bga.dims-dogbone-note"
+    ]
+  },
+  {
+    "id": "us.decap-table-basis",
+    "scope": "ultrascale-pcb",
+    "title": "去耦电容表的前提和计数方式",
+    "summary": "UG583 第 1 章表 1-2 到表 1-9（第 18–25 页）按器件和封装给出推荐去耦电容数量，针对约 100 kHz 到 10–20 MHz 优化，按高利用率假设推导。VCCINT、VCCAUX、VCCBRAM 的数量按每个器件计，VCCO 按每个 I/O bank 计。VCCAUX 与 VCCAUX_IO 在 PCB 上必须共享同一个内电层。表中不含 GTH、GTY 收发器电源的去耦，也不含调节器自身的输出电容。数量是推荐值，原文允许用仿真确定更多或更少。",
+    "requires": "需要完整器件料号和封装、BOM、原理图上每条电源轨的电容清单。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "去耦电容",
+      "decoupling",
+      "VCCINT",
+      "VCCO",
+      "每个 bank",
+      "VCCAUX_IO",
+      "100 kHz",
+      "表 1-2",
+      "表 1-9"
+    ],
+    "evidence": [
+      "us.p.decap-band",
+      "us.p.decap-per-bank",
+      "us.p.vccaux-plane"
+    ]
+  },
+  {
+    "id": "us.decap-placement",
+    "scope": "ultrascale-pcb",
+    "title": "去耦电容的规格和到 FPGA 的摆放距离",
+    "summary": "表 1-11（第 26 页）的理想位置：330 µF 1210 距器件 1–4 英寸，100 µF 0805 距 0.5–3 英寸，47 µF 0603 距 0.5–2 英寸，10 µF 0402 距 0–1 英寸，均为 X6S。建议把 0402 电容放在板背面 FPGA 占位区正下方。这些是建议的理想布局，不是硬上限；换料要用仿真确认。",
+    "requires": "需要电容和 FPGA 的坐标与所在面，来自 inspectBoard。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "电容位置",
+      "0402",
+      "背面",
+      "1 英寸",
+      "X6S",
+      "扩散电感",
+      "placement",
+      "表 1-11"
+    ],
+    "evidence": [
+      "us.p.cap-0402"
+    ]
+  },
+  {
+    "id": "us.psddr-pll-filter",
+    "scope": "ultrascale-pcb",
+    "title": "VCC_PSDDR_PLL 由 VCC_PSAUX 供电时的滤波和连接",
+    "summary": "VCC_PSDDR_PLL（1.8 V）由 VCC_PSAUX 供电时，必须经 120 Ω @ 100 MHz 的 0603 磁珠和不低于 10 µF 的 0603 电容滤波；无论哪种供电方式，BGA 过孔附近都必须有 1.0 µF 0201 或 10 µF 0402。0603 电容到 BGA 球推荐用小平面：最小宽 80 mil (2 mm)，长度小于 3000 mil (76 mm)。不能用小平面时必须用最大 40 Ω、长度小于 2000 mil (50.8 mm) 的走线。“附近”原文未给数值。",
+    "requires": "需要原理图、BOM 和该网的铜（inspectNet、inspectRegion）。40 Ω 需要叠层和场求解。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "VCC_PSDDR_PLL",
+      "磁珠",
+      "ferrite",
+      "120ohm",
+      "80 mil",
+      "3000 mil",
+      "2000 mil",
+      "40ohm",
+      "MPSoC"
+    ],
+    "evidence": [
+      "us.p.psddr-pll-filter",
+      "us.p.psddr-pll-trace"
+    ]
+  },
+  {
+    "id": "us.vccint-vcu",
+    "scope": "ultrascale-pcb",
+    "title": "VCCINT_VCU 的供电、去耦和平面宽度（EV 器件）",
+    "summary": "VCCINT_VCU 是 0.90 V 轨，必须独立供电，不得与其他电源轨合并；不用 VCU 时管脚可接地。用 VCU 时按表 1-12 去耦：10 µF 0402 × 3（BGA 下），47 µF 0603 × 5，100 µF 0805 × 1，330 µF 1210 × 2，470 µF D 壳 × 3。平面最窄处应能承载 3 A；建议宽度 BGA 外 500–800 mil、BGA 下 400 mil，并在相邻层放地层。",
+    "requires": "只适用于 Zynq UltraScale+ MPSoC EV 器件。需要原理图、BOM、该网铺铜和叠层铜厚。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "VCCINT_VCU",
+      "VCU",
+      "EV",
+      "0.9V",
+      "3A",
+      "500-800 mil",
+      "400 mil",
+      "视频编解码"
+    ],
+    "evidence": [
+      "us.p.vcu-rail",
+      "us.p.vcu-plane"
+    ]
+  },
+  {
+    "id": "us.vccint-max-current",
+    "scope": "ultrascale-pcb",
+    "title": "UltraScale+ 器件 VCCINT 的最大持续电流",
+    "summary": "表 1-21（Kintex UltraScale+）、表 1-22（Virtex UltraScale+）、表 1-23（Zynq UltraScale+ MPSoC）在第 41–45 页按器件-封装给出 VCCINT 在恒定 100°C 结温、10 年可靠运行前提下可持续的最大电流，例如 XCKU5P-FFVB676 为 52 A、XCVU9P-FLGA2104 为 99 A、XCZU9EG-FFVB1156 为 62 A。原文称之为指南。Kintex/Virtex UltraScale 非“+”器件原文未给数值。",
+    "requires": "需要 XPE 估算的 VCCINT 电流和完全一致的器件-封装。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "VCCINT 最大电流",
+      "电迁移",
+      "100°C",
+      "10 年",
+      "XPE",
+      "表 1-21",
+      "表 1-22",
+      "表 1-23"
+    ],
+    "evidence": [
+      "us.p.vccint-max"
+    ]
+  },
+  {
+    "id": "us.rfsoc-analog-impedance",
+    "scope": "ultrascale-pcb",
+    "title": "RFSoC ADC/DAC 模拟对的阻抗和插入损耗",
+    "summary": "RFSoC 的模拟差分对应松耦合，差分阻抗 100 Ω ±7%。原文建议 BGA 球到平衡转换器（balun）之间的插入损耗优于 −1.5 dB（表 3-7 另印 −2.0 dB，两处不一致，引用时写明用的是哪一处）。阻抗和损耗都无法只凭线宽判断。",
+    "requires": "只适用于 Zynq UltraScale+ RFSoC。需要叠层表、场求解或 S 参数仿真。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "RFSoC",
+      "ADC",
+      "DAC",
+      "100ohm",
+      "±7%",
+      "插入损耗",
+      "balun",
+      "-1.5 dB",
+      "模拟对"
+    ],
+    "evidence": [
+      "us.p.rf-impedance",
+      "us.p.rf-il"
+    ]
+  },
+  {
+    "id": "us.rfsoc-pn-skew",
+    "scope": "ultrascale-pcb",
+    "title": "RFSoC 模拟和时钟对的 P/N 偏差",
+    "summary": "RFSoC 模拟对和时钟对 P 到 N 的总偏差不应超过 2000 fs (2.0 ps)。细分预算和表 3-8 的长度匹配值见 ug583-rfsoc.md。把长度差换成时间需要叠层给出的传播速度。",
+    "requires": "只适用于 Zynq UltraScale+ RFSoC。需要 P、N 的分段长度和叠层。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "RFSoC",
+      "P/N 偏差",
+      "skew",
+      "2.0 ps",
+      "2000 fs",
+      "差分对"
+    ],
+    "evidence": [
+      "us.p.rf-skew"
+    ]
+  },
+  {
+    "id": "us.rfsoc-gnd-vias",
+    "scope": "ultrascale-pcb",
+    "title": "RFSoC 模拟对换层处的接地过孔",
+    "summary": "RFSoC 的 P/N 走线换层时，每个信号过孔必须配 2 个接地过孔，接地过孔必须在信号过孔 1 mm 范围内（约 39 mil）。",
+    "requires": "只适用于 Zynq UltraScale+ RFSoC。需要信号过孔和地过孔的坐标，来自 inspectNet 和 inspectRegion。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "RFSoC",
+      "接地过孔",
+      "换层",
+      "1 mm",
+      "回流过孔",
+      "ground via"
+    ],
+    "evidence": [
+      "us.p.rf-gnd-vias"
+    ]
+  },
+  {
+    "id": "us.psgtr-supply-noise",
+    "scope": "ultrascale-pcb",
+    "title": "PS-GTR 电源噪声和校准电阻",
+    "summary": "PS-GTR 收发器电源 PS_MGTRAVCC、PS_MGTRAVTT 的噪声不得高于 10 mVpp（10 kHz 到 80 MHz）。PS_MGTRREF 经 500 Ω 0.5% 电阻接地。两路电源各配 1 只 10 µF 电容（表 1-10 注 2）。噪声只能靠测量或仿真判断。",
+    "requires": "适用于 Zynq UltraScale+ MPSoC / RFSoC 的 PS-GTR。需要原理图、BOM 和电源噪声测量。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "PS-GTR",
+      "PS_MGTRAVCC",
+      "PS_MGTRAVTT",
+      "10 mVpp",
+      "PS_MGTRREF",
+      "500ohm",
+      "0.5%"
+    ],
+    "evidence": [
+      "us.p.psgtr-noise",
+      "us.p.psgtr-rref"
+    ]
+  },
+  {
+    "id": "us.psgtr-usb3-impedance",
+    "scope": "ultrascale-pcb",
+    "title": "PS-GTR 走线阻抗与 USB 3.0 例外",
+    "summary": "PS-GTR 差分走线按 50 Ω 单端、100 Ω 差分设计，USB 3.0 例外：规格要求 90 Ω ±15 Ω。交流耦合电容 100 nF，PCIe 为 176–265 nF（表 4-2）。阻抗需要叠层和场求解，只有线宽时证据不足。",
+    "requires": "适用于 Zynq UltraScale+ MPSoC 的 PS-GTR（USB 3.0、PCIe、SATA、DisplayPort、SGMII）。需要协议类型和叠层。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "PS-GTR",
+      "USB 3.0",
+      "90ohm",
+      "100ohm",
+      "PCIe",
+      "176-265 nF",
+      "SATA",
+      "DisplayPort",
+      "差分阻抗"
+    ],
+    "evidence": [
+      "us.p.psgtr-usb"
+    ]
+  },
+  {
+    "id": "us.qspi-skew",
+    "scope": "ultrascale-pcb",
+    "title": "PS QSPI 的偏差、MIO[6] 和上拉",
+    "summary": "QSPI 的 I/O[3:0]、SS 相对 CLK 的 PCB 加封装延迟偏差应在 ±50 ps 内。QSPI 时钟高于 40 MHz 时 MIO[6] 保持不连接，供环回使用。其余走线延时和上拉值见 ug583-ps-interfaces.md。偏差含封装延时，只量 PCB 长度不够。",
+    "requires": "适用于 Zynq UltraScale+ MPSoC PS。需要走线长度、封装管脚延时、叠层传播速度和 QSPI 时钟频率。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "QSPI",
+      "±50 ps",
+      "MIO[6]",
+      "40 MHz",
+      "环回",
+      "loopback",
+      "flash"
+    ],
+    "evidence": [
+      "us.p.qspi-skew",
+      "us.p.qspi-mio6"
+    ]
+  },
+  {
+    "id": "us.rgmii-skew",
+    "scope": "ultrascale-pcb",
+    "title": "PS 以太网 RGMII 的数据对时钟偏差",
+    "summary": "PS GEM 的 RGMII：TXD/RXD[3:0] 和 CTL 相对各自时钟的延迟偏差应在 ±50 ps 内，包含封装延时。原文未给 RGMII 走线阻抗。",
+    "requires": "适用于 Zynq UltraScale+ MPSoC PS。需要走线长度、封装管脚延时和叠层传播速度。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "RGMII",
+      "以太网",
+      "Ethernet",
+      "GEM",
+      "±50 ps",
+      "TXD",
+      "RXD",
+      "CTL"
+    ],
+    "evidence": [
+      "us.p.rgmii-skew"
+    ]
+  },
+  {
+    "id": "us.ulpi-skew",
+    "scope": "ultrascale-pcb",
+    "title": "PS USB 2.0 ULPI 的偏差",
+    "summary": "USB 2.0 ULPI：DATA[7:0]、DIR、NXT、STP 相对 CLK 的 PCB 加封装延迟偏差应在 ±100 ps 内。总延时上限和串联电阻见 ug583-ps-interfaces.md。",
+    "requires": "适用于 Zynq UltraScale+ MPSoC PS。需要走线长度、封装管脚延时和叠层传播速度。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "USB 2.0",
+      "ULPI",
+      "±100 ps",
+      "DIR",
+      "NXT",
+      "STP",
+      "PHY"
+    ],
+    "evidence": [
+      "us.p.ulpi-skew"
+    ]
+  },
+  {
+    "id": "us.mipi-dphy",
+    "scope": "ultrascale-pcb",
+    "title": "MIPI D-PHY 的走线和偏差准则",
+    "summary": "表 5-1（第 187–188 页）：带状线，差分 95 Ω ±10%，长度 ≤ 10.0 英寸；对内间距 2 倍线宽，对其他 MIPI 对 5 倍，对非 MIPI 信号 6 倍；P/N 偏差 ±2 ps，时钟对数据、数据对数据 ±8 ps；接收端 100 Ω 差分。长度大于 4 英寸必须使用接收器均衡 (CTLE)。信道损耗低于 9 dB 可支持 2.5 Gb/s，原文未给对应频率。",
+    "requires": "只适用于 Kintex/Virtex UltraScale+ 和 Zynq UltraScale+ MPSoC 的 MIPI D-PHY。需要走线长度、层、叠层。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "MIPI",
+      "D-PHY",
+      "95ohm",
+      "10 英寸",
+      "4 英寸",
+      "CTLE",
+      "±2 ps",
+      "±8 ps",
+      "CSI",
+      "DSI"
+    ],
+    "evidence": [
+      "us.p.mipi-ctle"
+    ]
+  },
+  {
+    "id": "us.vccint-io-connection",
+    "scope": "ultrascale-pcb",
+    "title": "VCCINT_IO 随速度等级的接法（移植）",
+    "summary": "-3、-2、-1 速度等级的 UltraScale 和 UltraScale+ FPGA 把 VCCINT_IO 接 VCCINT；UltraScale+ 的 -2L、-1L 把 VCCINT_IO 接 VCCBRAM。一块板要兼容两种接法时，用表 7-3 的电阻选装矩阵。MPSoC 的接法见表 8-1 的注，不要套用 FPGA 的规则。",
+    "requires": "需要器件料号、速度等级和原理图电源连接。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "VCCINT_IO",
+      "VCCBRAM",
+      "速度等级",
+      "-2L",
+      "-1L",
+      "移植",
+      "migration"
+    ],
+    "evidence": [
+      "us.p.vccint-io"
+    ]
+  },
+  {
+    "id": "us.selectio-multidrop",
+    "scope": "ultrascale-pcb",
+    "title": "SelectIO 单向多点（飞越式）的端接和残桩",
+    "summary": "单向多点拓扑只能在远端并联端接，不得在驱动端串联端接，也不得用受控阻抗驱动器。残桩长度不超过上升时间的四分之一：原文算例上升时间 600 ps 时为 150 ps，即 0.9 英寸 (22.86 mm)。这是算例，要按实际边沿速率重算。",
+    "requires": "需要拓扑、端接电阻位置和阻值（原理图）、残桩长度（inspectNet）、驱动器上升时间（IBIS）。器件属于 UG583 v1.19 点名的 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 或 RFSoC。本地副本是 2020 年的 v1.19，签核前要对照 AMD 当前修订版复核数值。",
+    "keywords": [
+      "SelectIO",
+      "多点",
+      "fly-by",
+      "并联端接",
+      "残桩",
+      "stub",
+      "0.9 英寸",
+      "600 ps"
+    ],
+    "evidence": [
+      "us.p.multidrop-term",
+      "us.p.multidrop-stub"
+    ]
   }
 ]
