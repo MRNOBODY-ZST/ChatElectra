@@ -19,6 +19,8 @@ node extension/scripts/eco-4l-bank.mjs --export ./control-breakout
 
 ## 用中文改变台架条件
 
+Claude Code 的同板双方向试验使用同一工作台读取与宿主验收路径。两次均通过结构化终答提供绝对位姿和网络清单，重开三块板验证连接、DRC 与四个 GND 焊盘的实际铜路。[Claude 双方向实机回执与离线复核](claude/README.md)
+
 需要已登录并能调用模型的 Codex CLI。在仓库根目录运行第一条命令，复制返回的运行 ID 替换第二条中的占位符。本机运行记录和原生工程位于 `%LOCALAPPDATA%\ChatElectra\runs\<运行ID>`。第一条命令会创建并关闭生成会话，再从独立目录重开工程。第二条离线核对这次运行归档的工程、报告、图像及验收字段。
 
 ```powershell

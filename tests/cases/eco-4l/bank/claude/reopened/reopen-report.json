@@ -1,0 +1,115 @@
+{
+  "bridge": {
+    "source": "packaged-entry",
+    "version": "0.6.0",
+    "host": "4.1.128",
+    "packageSha256": "2acd11c69c395eae1ad71041cfc5b6692eca040936ca32da198c5858a9038e7d"
+  },
+  "sourceBoardId": "21fd448f4f195ca0",
+  "boardIds": [
+    "21fd448f4f195ca0",
+    "b2a05968076bfc7d",
+    "be60f8c6c50f27b1",
+    "faebf024fada0081",
+    "fc0d1bae92eaea61"
+  ],
+  "schematicDrc": [],
+  "boards": [
+    {
+      "boardId": "21fd448f4f195ca0",
+      "positions": [
+        [
+          "J2",
+          1160,
+          380,
+          90
+        ],
+        [
+          "R1",
+          690,
+          330,
+          0
+        ],
+        [
+          "R2",
+          690,
+          430,
+          0
+        ]
+      ],
+      "connectedDoubleEndedNets": 42,
+      "comparedParts": 44,
+      "checkedGroundVias": 4,
+      "protectedTracks": 42,
+      "checkedPlane": 1,
+      "mappedPads": 88,
+      "zeroRatlineNets": 43,
+      "drc": "passed",
+      "violations": 0
+    },
+    {
+      "boardId": "b2a05968076bfc7d",
+      "positions": [
+        [
+          "J2",
+          1200,
+          490,
+          90
+        ],
+        [
+          "R1",
+          730,
+          440,
+          0
+        ],
+        [
+          "R2",
+          730,
+          540,
+          0
+        ]
+      ],
+      "connectedDoubleEndedNets": 42,
+      "comparedParts": 44,
+      "checkedGroundVias": 4,
+      "protectedTracks": 42,
+      "checkedPlane": 1,
+      "mappedPads": 88,
+      "zeroRatlineNets": 43,
+      "drc": "passed",
+      "violations": 0
+    },
+    {
+      "boardId": "faebf024fada0081",
+      "positions": [
+        [
+          "J2",
+          1200,
+          270,
+          90
+        ],
+        [
+          "R1",
+          730,
+          220,
+          0
+        ],
+        [
+          "R2",
+          730,
+          320,
+          0
+        ]
+      ],
+      "connectedDoubleEndedNets": 42,
+      "comparedParts": 44,
+      "checkedGroundVias": 4,
+      "protectedTracks": 42,
+      "checkedPlane": 1,
+      "mappedPads": 88,
+      "zeroRatlineNets": 43,
+      "drc": "passed",
+      "violations": 0
+    }
+  ]
+}

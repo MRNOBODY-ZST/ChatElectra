@@ -1,0 +1,11 @@
+{
+  "id": "1de9c3ef6d46488bb5ac2473fefade8c",
+  "fixture": "eco-4l-bank",
+  "fixtureSha256": "7ec3bce1001ce7b66495b07a9f21cada8a4c6f5d5901b1ebbe8b8a88480ed702",
+  "gitCommit": "540eb29c5654f80f77a64b54da5fc5daf3456b29",
+  "native": false,
+  "model": true,
+  "started": "2026-12-11T03:23:10.163144+00:00",
+  "bridgeVersion": "0.6.0",
+  "harness": "claude"
+}
