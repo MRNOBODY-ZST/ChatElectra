@@ -1,4 +1,4 @@
-"""Compare a legacy KiCad PCB with one complete PTH + NPTH Excellon pair in board or auxiliary coordinates."""
+"""Compare a KiCad legacy PCB or two-layer EAGLE XML board with a primary PTH + NPTH Excellon pair."""
 import argparse
 import json
 import math
@@ -7,6 +7,7 @@ import sys
 
 from drill_excellon import read_drills
 from drill_match import compare_holes
+from drill_source_eagle import extract_holes as eagle_holes
 from drill_source_kicad import extract_holes
 from holdout import digest
 
@@ -23,13 +24,16 @@ def audit(board, programs, origin, tolerance):
     if not math.isfinite(tolerance) or tolerance < 0:
         raise ValueError("Tolerance must be finite and nonnegative")
     raw = board.read_bytes()
-    source = extract_holes(raw)
+    eagle = board.suffix.lower() == ".brd"
+    if eagle and origin != "board":
+        raise ValueError("EAGLE requires the board-space CAM origin for this comparison")
+    source = eagle_holes(raw) if eagle else extract_holes(raw)
     if source["status"] != "observed":
         raise ValueError("Unsupported PCB drill geometry: "+str(source["unmodeled"]))
     offset = [0.0,0.0] if origin == "board" else source["auxOriginMm"]
     if offset is None:
         raise ValueError("Board has no declared auxiliary origin")
-    expected = source_to_cam(source["rows"], offset)
+    expected = source["rows"] if eagle else source_to_cam(source["rows"], offset)
     observed, files = [], []
     for file in programs:
         payload = file.read_bytes()

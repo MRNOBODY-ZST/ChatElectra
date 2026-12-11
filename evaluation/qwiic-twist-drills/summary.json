@@ -1,0 +1,403 @@
+{
+  "schema": "chatelectra.qwiic-drills/1",
+  "revision": "f9bbde3fad9b549a7cbdb31b192a003f8ffae182",
+  "archiveSha256": "79fb7458dd9f51ee7245eec5723a08fd228c54b4cf9ab6374191c541b505bb49",
+  "stages": {
+    "original": {
+      "inputSha256": "dfed45e9931decad58f1f23342074318c8881930a878545e39d298638c7c0551",
+      "projectId": "3bf6f81df4a111e57404d9f9049afb648243b32e01c77b31d4be06c1d1833dc0",
+      "boardId": "52caa9452ee66dee",
+      "hostVersion": "4.1.128",
+      "bridgeVersion": "0.6.1",
+      "sourceCounts": {
+        "hole": 4,
+        "pad": 22,
+        "via": 33
+      },
+      "rawDrillHits": 92,
+      "primaryHits": 59,
+      "supplementHits": 33,
+      "sdkPadRowsBothViews": 44,
+      "sdkPadIdentitiesMatched": 22,
+      "groundThroughPads": [
+        {
+          "id": "J3/pad/1",
+          "ref": "J3",
+          "pin": "1",
+          "net": "GND",
+          "source": {
+            "id": "J3/pad/1",
+            "source": "pad",
+            "ref": "J3",
+            "pin": "1",
+            "net": "GND",
+            "pointMm": [
+              8.89,
+              1.27
+            ],
+            "diameterMm": 1.016,
+            "plating": "PTH"
+          },
+          "sdk": {
+            "id": "ie308ie2",
+            "ref": "J3",
+            "pointMm": [
+              8.889999999999999,
+              1.27
+            ],
+            "plating": "PTH",
+            "diameterMm": 1.016
+          },
+          "sdkNet": "GND",
+          "sdkIdentityMatches": true,
+          "primary": {
+            "id": "Drill_PTH_Through.DRL#40",
+            "pointMm": [
+              8.89,
+              1.27
+            ],
+            "diameterMm": 1.016,
+            "plating": "PTH",
+            "tool": 3
+          }
+        },
+        {
+          "id": "J7/pad/6",
+          "ref": "J7",
+          "pin": "6",
+          "net": "GND",
+          "source": {
+            "id": "J7/pad/6",
+            "source": "pad",
+            "ref": "J7",
+            "pin": "6",
+            "net": "GND",
+            "pointMm": [
+              8.254999999999999,
+              19.05
+            ],
+            "diameterMm": 0.508,
+            "plating": "PTH"
+          },
+          "sdk": {
+            "id": "ie416ie7",
+            "ref": "J7",
+            "pointMm": [
+              8.254999999999999,
+              19.05
+            ],
+            "plating": "PTH",
+            "diameterMm": 0.508
+          },
+          "sdkNet": "GND",
+          "sdkIdentityMatches": true,
+          "primary": {
+            "id": "Drill_PTH_Through.DRL#39",
+            "pointMm": [
+              8.255,
+              19.05
+            ],
+            "diameterMm": 0.508,
+            "plating": "PTH",
+            "tool": 2
+          }
+        },
+        {
+          "id": "SW1/pad/C",
+          "ref": "SW1",
+          "pin": "C",
+          "net": "GND",
+          "source": {
+            "id": "SW1/pad/C",
+            "source": "pad",
+            "ref": "SW1",
+            "pin": "C",
+            "net": "GND",
+            "pointMm": [
+              22.740000000000002,
+              12.700000000000001
+            ],
+            "diameterMm": 1.1,
+            "plating": "PTH"
+          },
+          "sdk": {
+            "id": "ie466ie20",
+            "ref": "SW1",
+            "pointMm": [
+              22.740619999999996,
+              12.7
+            ],
+            "plating": "PTH",
+            "diameterMm": 1.100000086
+          },
+          "sdkNet": "GND",
+          "sdkIdentityMatches": true,
+          "primary": {
+            "id": "Drill_PTH_Through.DRL#47",
+            "pointMm": [
+              22.74,
+              12.7
+            ],
+            "diameterMm": 1.1,
+            "plating": "PTH",
+            "tool": 4
+          }
+        }
+      ],
+      "checks": {
+        "sourceToPrimary": {
+          "status": "matched",
+          "expectedCount": 59,
+          "observedCount": 59,
+          "matchedCount": 59,
+          "maxMatchedCoordinateDeltaMm": 1.25e-06,
+          "maxMatchedDiameterDeltaMm": 0.0,
+          "axisAndDiameterToleranceMm": 1e-05
+        },
+        "sourceViasToSupplement": {
+          "status": "matched",
+          "expectedCount": 33,
+          "observedCount": 33,
+          "matchedCount": 33,
+          "maxMatchedCoordinateDeltaMm": 1.25e-06,
+          "maxMatchedDiameterDeltaMm": 0.0,
+          "axisAndDiameterToleranceMm": 1e-05
+        },
+        "sourceViasToDocument": {
+          "status": "matched",
+          "expectedCount": 33,
+          "observedCount": 33,
+          "matchedCount": 33,
+          "maxMatchedCoordinateDeltaMm": 1.390000001e-06,
+          "maxMatchedDiameterDeltaMm": 4e-17,
+          "axisAndDiameterToleranceMm": 1e-05
+        },
+        "sdkPadsAndViasAtCamDigit": {
+          "status": "discrepancies",
+          "expectedCount": 55,
+          "observedCount": 55,
+          "matchedCount": 45,
+          "maxMatchedCoordinateDeltaMm": 1.20000002e-07,
+          "maxMatchedDiameterDeltaMm": 4e-17,
+          "axisAndDiameterToleranceMm": 1e-05
+        },
+        "sdkPadsAndViasAtHalfTenthMil": {
+          "status": "matched",
+          "expectedCount": 55,
+          "observedCount": 55,
+          "matchedCount": 55,
+          "maxMatchedCoordinateDeltaMm": 0.001020000000002,
+          "maxMatchedDiameterDeltaMm": 1.180000005e-07,
+          "axisAndDiameterToleranceMm": 0.00127
+        },
+        "primaryViasToSupplementExact": {
+          "status": "matched",
+          "expectedCount": 33,
+          "observedCount": 33,
+          "matchedCount": 33,
+          "maxMatchedCoordinateDeltaMm": 0.0,
+          "maxMatchedDiameterDeltaMm": 0.0,
+          "axisAndDiameterToleranceMm": 0
+        }
+      }
+    },
+    "masked": {
+      "inputSha256": "ed7317f39ed63c10a2ed3ec7375ac58b3f8d4f8285d01446854ea5c1db3f7115",
+      "projectId": "66c02deb1481eb0daa72f9540e4b3172ae2ff8c07ffa341be4c373cce96d59ef",
+      "boardId": "52caa9452ee66dee",
+      "hostVersion": "4.1.128",
+      "bridgeVersion": "0.6.1",
+      "sourceCounts": {
+        "hole": 4,
+        "pad": 22,
+        "via": 33
+      },
+      "rawDrillHits": 92,
+      "primaryHits": 59,
+      "supplementHits": 33,
+      "sdkPadRowsBothViews": 44,
+      "sdkPadIdentitiesMatched": 22,
+      "groundThroughPads": [
+        {
+          "id": "J3/pad/1",
+          "ref": "J3",
+          "pin": "1",
+          "net": "GND",
+          "source": {
+            "id": "J3/pad/1",
+            "source": "pad",
+            "ref": "J3",
+            "pin": "1",
+            "net": "GND",
+            "pointMm": [
+              8.89,
+              1.27
+            ],
+            "diameterMm": 1.016,
+            "plating": "PTH"
+          },
+          "sdk": {
+            "id": "ie307ie2",
+            "ref": "J3",
+            "pointMm": [
+              8.889999999999999,
+              1.27
+            ],
+            "plating": "PTH",
+            "diameterMm": 1.016
+          },
+          "sdkNet": "GND",
+          "sdkIdentityMatches": true,
+          "primary": {
+            "id": "Drill_PTH_Through.DRL#40",
+            "pointMm": [
+              8.89,
+              1.27
+            ],
+            "diameterMm": 1.016,
+            "plating": "PTH",
+            "tool": 3
+          }
+        },
+        {
+          "id": "J7/pad/6",
+          "ref": "J7",
+          "pin": "6",
+          "net": "GND",
+          "source": {
+            "id": "J7/pad/6",
+            "source": "pad",
+            "ref": "J7",
+            "pin": "6",
+            "net": "GND",
+            "pointMm": [
+              8.254999999999999,
+              19.05
+            ],
+            "diameterMm": 0.508,
+            "plating": "PTH"
+          },
+          "sdk": {
+            "id": "ie415ie7",
+            "ref": "J7",
+            "pointMm": [
+              8.254999999999999,
+              19.05
+            ],
+            "plating": "PTH",
+            "diameterMm": 0.508
+          },
+          "sdkNet": "GND",
+          "sdkIdentityMatches": true,
+          "primary": {
+            "id": "Drill_PTH_Through.DRL#39",
+            "pointMm": [
+              8.255,
+              19.05
+            ],
+            "diameterMm": 0.508,
+            "plating": "PTH",
+            "tool": 2
+          }
+        },
+        {
+          "id": "SW1/pad/C",
+          "ref": "SW1",
+          "pin": "C",
+          "net": "GND",
+          "source": {
+            "id": "SW1/pad/C",
+            "source": "pad",
+            "ref": "SW1",
+            "pin": "C",
+            "net": "GND",
+            "pointMm": [
+              22.740000000000002,
+              12.700000000000001
+            ],
+            "diameterMm": 1.1,
+            "plating": "PTH"
+          },
+          "sdk": {
+            "id": "ie465ie20",
+            "ref": "SW1",
+            "pointMm": [
+              22.740619999999996,
+              12.7
+            ],
+            "plating": "PTH",
+            "diameterMm": 1.100000086
+          },
+          "sdkNet": "GND",
+          "sdkIdentityMatches": true,
+          "primary": {
+            "id": "Drill_PTH_Through.DRL#47",
+            "pointMm": [
+              22.74,
+              12.7
+            ],
+            "diameterMm": 1.1,
+            "plating": "PTH",
+            "tool": 4
+          }
+        }
+      ],
+      "checks": {
+        "sourceToPrimary": {
+          "status": "matched",
+          "expectedCount": 59,
+          "observedCount": 59,
+          "matchedCount": 59,
+          "maxMatchedCoordinateDeltaMm": 1.25e-06,
+          "maxMatchedDiameterDeltaMm": 0.0,
+          "axisAndDiameterToleranceMm": 1e-05
+        },
+        "sourceViasToSupplement": {
+          "status": "matched",
+          "expectedCount": 33,
+          "observedCount": 33,
+          "matchedCount": 33,
+          "maxMatchedCoordinateDeltaMm": 1.25e-06,
+          "maxMatchedDiameterDeltaMm": 0.0,
+          "axisAndDiameterToleranceMm": 1e-05
+        },
+        "sourceViasToDocument": {
+          "status": "matched",
+          "expectedCount": 33,
+          "observedCount": 33,
+          "matchedCount": 33,
+          "maxMatchedCoordinateDeltaMm": 1.390000001e-06,
+          "maxMatchedDiameterDeltaMm": 4e-17,
+          "axisAndDiameterToleranceMm": 1e-05
+        },
+        "sdkPadsAndViasAtCamDigit": {
+          "status": "discrepancies",
+          "expectedCount": 55,
+          "observedCount": 55,
+          "matchedCount": 45,
+          "maxMatchedCoordinateDeltaMm": 1.20000002e-07,
+          "maxMatchedDiameterDeltaMm": 4e-17,
+          "axisAndDiameterToleranceMm": 1e-05
+        },
+        "sdkPadsAndViasAtHalfTenthMil": {
+          "status": "matched",
+          "expectedCount": 55,
+          "observedCount": 55,
+          "matchedCount": 55,
+          "maxMatchedCoordinateDeltaMm": 0.001020000000002,
+          "maxMatchedDiameterDeltaMm": 1.180000005e-07,
+          "axisAndDiameterToleranceMm": 0.00127
+        },
+        "primaryViasToSupplementExact": {
+          "status": "matched",
+          "expectedCount": 33,
+          "observedCount": 33,
+          "matchedCount": 33,
+          "maxMatchedCoordinateDeltaMm": 0.0,
+          "maxMatchedDiameterDeltaMm": 0.0,
+          "axisAndDiameterToleranceMm": 0
+        }
+      }
+    }
+  }
+}

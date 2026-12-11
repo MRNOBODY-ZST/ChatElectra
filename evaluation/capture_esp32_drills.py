@@ -1,4 +1,4 @@
-"""Import only the frozen ESP32-PoE source and export drills in a disposable LCEDA project."""
+"""Export manufacturing drills from a frozen single-board input in a disposable LCEDA project."""
 import argparse
 import base64
 import io
@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 from zipfile import ZipFile
 
-from holdout import MANIFEST, ROOT, digest, get_board
+from holdout import MANIFEST, ROOT, digest, get_board, inspect_eagle
 from import_live import hidden, import_project, invoke
 from probe_poured import focus_import
 
@@ -40,7 +40,7 @@ return {components,pads,vias};
 """
 
 EXPORT = """
-const file=await eda.pcb_ManufactureData.getGerberFile('esp32-poe-drills',false,'mm',
+const file=await eda.pcb_ManufactureData.getGerberFile(archiveName,false,'mm',
   {integerNumber:4,decimalNumber:5},
   {metallicDrillingInformation:true,nonMetallicDrillingInformation:true,drillTable:false,flyingProbeTestingFile:false});
 if(!file || file.size>16*1024*1024) throw Error('invalid manufacturing archive');
@@ -50,17 +50,21 @@ return btoa(str);
 """
 
 
-def capture(out, cache):
-    board = next(b for b in MANIFEST["boards"] if b["id"] == "esp32-poe")
+def capture(out, cache, board_id="esp32-poe", masked=False):
+    board = next(b for b in MANIFEST["boards"] if b["id"] == board_id)
     raw = get_board(board, cache, False)
+    if masked:
+        if board_id != "qwiic-twist":
+            raise ValueError("Masked capture is supported for Qwiic Twist")
+        raw = inspect_eagle(raw, board["targetNet"])[2].encode("utf8")
     if out.exists():
         raise ValueError("Output must be a new directory")
-    with tempfile.TemporaryDirectory(prefix="ce-esp32-drills-") as td:
+    with tempfile.TemporaryDirectory(prefix="ce-board-drills-") as td:
         directory = Path(td)
         seed = json.loads(subprocess.check_output(["node", str(ROOT.parent/"extension/scripts/routing-benchmark.mjs"),
                                                    "--export", str(directory/"seed")], encoding="utf8"))
         with hidden(Path(seed["projectPath"])) as session:
-            project = import_project(directory, session, directory/"esp32-poe", raw, ".kicad_pcb")
+            project = import_project(directory, session, directory/board_id, raw, Path(board["path"]).suffix)
         with hidden(project) as session:
             ids = focus_import(directory, session)
             pcb = ids["source"]
@@ -71,7 +75,8 @@ def capture(out, cache):
             guard = ("if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== "
                      + json.dumps(pcb) + ") throw Error('unexpected PCB');\n")
             native = invoke(directory, session, guard+SNAPSHOT)
-            archive = base64.b64decode(invoke(directory, session, guard+EXPORT), validate=True)
+            export = "const archiveName="+json.dumps(board_id+"-drills")+";\n"+EXPORT
+            archive = base64.b64decode(invoke(directory, session, guard+export), validate=True)
             if native != invoke(directory, session, guard+SNAPSHOT):
                 raise ValueError("Native hole inventory changed during export")
             document = invoke(directory, session, guard+"return await eda.sys_FileManager.getDocumentSource();")
@@ -104,6 +109,8 @@ def capture(out, cache):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--board", choices=["esp32-poe","qwiic-twist"], default="esp32-poe")
+    parser.add_argument("--masked", action="store_true", help="import the frozen single-wire Qwiic mask")
     parser.add_argument("--cache", type=Path, default=Path(os.environ.get("LOCALAPPDATA",Path.home()/".cache"))/"ChatElectra/holdout-v1")
     args = parser.parse_args()
-    print(json.dumps(capture(args.out, args.cache)))
+    print(json.dumps(capture(args.out, args.cache, args.board, args.masked)))
