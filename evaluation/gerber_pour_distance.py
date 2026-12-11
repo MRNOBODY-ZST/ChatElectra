@@ -345,13 +345,14 @@ def pour_geometry(contents):
     block=copper_block(filtered)
     check(copper_block(full)==block,"full-vs-filtered-copper-block-differs")
     begin, end = filtered.index("G04 Copper Start*"), filtered.index("G04 Copper End*")
-    # sourceLine is one-based. Check drawing and state as well: an outside polarity,
-    # move or tool selection could change an otherwise byte-identical copper block.
+    # A leading state change can alter an otherwise identical block. A defined
+    # aperture selected after all drawn copper cannot alter any earlier stroke.
+    # parse_bottom_pour checks definitions, drawing commands and final M02.
     check(all(begin + 1 < o["sourceLine"] < end + 1 for o in geometry["objects"]),
           "filtered-geometry-outside-copper-block")
     check(all(not l.strip() or l.startswith(("G04 ", "%ADD")) or l in ("%MOMM*%", "%FSLAX45Y45*%", "G75*", "%LPD*%")
               for l in filtered[:begin]) and
-          all(not l.strip() or l.startswith("G04 ") or l == "M02*" for l in filtered[end+1:]),
+          all(not l.strip() or l.startswith("G04 ") or l == "M02*" or SELECT.fullmatch(l) for l in filtered[end+1:]),
           "filtered-graphics-state-outside-copper-block")
     tools = {m[1] for line in block if (m := SELECT.fullmatch(line))}
     def selected_definitions(lines):

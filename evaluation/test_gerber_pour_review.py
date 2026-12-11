@@ -176,6 +176,17 @@ M02*
         self.assertEqual(result["status"],"unknown")
         self.assertEqual(result["reason"],"filtered-geometry-outside-copper-block")
 
+    def test_final_defined_aperture_selection_does_not_change_plotted_copper(self):
+        selected = "G54D10*"
+        expected = self.review()
+        actual = self.review(filtered=self.filtered.replace("M02*",selected+"\nM02*"))
+        self.assertEqual((actual["status"],actual["lowerNm"],actual["upperNm"]),
+                         (expected["status"],expected["lowerNm"],expected["upperNm"]))
+        for bad in (self.filtered.replace("M02*","G54D9999*\nM02*"),
+                    self.filtered.replace("G04 Copper Start*",selected+"\nG04 Copper Start*"),
+                    self.filtered.replace("M02*","%LPC*%\nM02*")):
+            self.assertEqual(self.review(filtered=bad)["status"],"unknown")
+
     def test_supported_plot_net_attributes_must_agree_with_sdk_identities(self):
         def pour_attribute(plot, net):
             return plot.replace("G04 Copper Start*", "G04 Copper Start*\n%TO.N," + net + "*%").replace(
