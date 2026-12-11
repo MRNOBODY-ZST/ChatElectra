@@ -12,6 +12,12 @@ A 的 33 项源板 DRC 含 32 项 `Common / No Connection` 和 1 项 `Import Cha
 
 本组模型为 Codex CLI 0.175.0、配置模型 `gpt-6.2-astra`。三案各运行一次，三个运行 ID、每次模型行动、PCB UUID、DRC 与报告哈希见同目录机器回执。
 
+Codex CLI 在这五次决策中返回了 token 用量。A 的两次决策合计输入 37,302、输出 100；B 的两次决策合计输入 112,458（其中缓存命中 107,264）、输出 652；C 的一次决策输入 18,078、输出 295。保留 CLI 的原始字段，缓存命中包含在输入计数内，推理输出包含在输出计数内。订阅或 API 的实际扣款需以账户账单为准。以下命令从仓库根目录读取下载的 ZIP，以已发布的资格记录、每次报告的哈希及 B 的子报告哈希绑定各回合。[每次决策及按案例小计](model-usage-v060.json)
+
+```powershell
+python evaluation/replay_model_usage.py ./ChatElectra-0.6.0-native-evidence.zip docs/evidence/qualification-v060.json
+```
+
 ## 离线核对发布证据
 
 解压 `ChatElectra-0.6.0-native-evidence.zip`，在解压根目录打开 PowerShell。另准备干净的产品 Git 检出，切到上述冻结提交，把发布的 `chatelectra-bridge-0.6.0.eext` 放进其 `extension/build/`。下方核验只读取证据与该检出，运行需要 Git 和 Python 3.11+。
