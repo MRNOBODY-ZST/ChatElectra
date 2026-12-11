@@ -56,12 +56,14 @@ def verify(directory, revision, expected_sha):
             if skill_tests:
                 checks.append(("skill-scripts", ["node", "--test", *skill_tests]))
             checks.extend((name, [sys.executable, "-m", "unittest", "discover", "-s", name]) for name in suites)
+            if any((checkout / "extension/scripts").glob("test_*.py")):
+                checks.append(("harness-scripts", [sys.executable, "-m", "unittest", "discover", "-s", "extension/scripts"]))
             for name, command in checks:
                 log = directory / (name + ".log")
                 print(f"Checking {name}", file=sys.stderr, flush=True)
                 start = monotonic()
                 with log.open("xb") as stream:
-                    result = subprocess.run(command, cwd=checkout, env=test_env if name in suites else None,
+                    result = subprocess.run(command, cwd=checkout, env=test_env if name in (*suites, "harness-scripts") else None,
                                             stdout=stream, stderr=subprocess.STDOUT)
                 report["checks"].append({"name": name, "exitCode": result.returncode, "log": log.name,
                                          "seconds": round(monotonic() - start, 3),
