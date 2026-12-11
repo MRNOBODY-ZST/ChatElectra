@@ -526,6 +526,24 @@
       "sha256": "10fdf9a3e3e6359c12e936d5cc4e87778b0c5e6e430dbf0d9ef1ad41ca6810d8",
       "retrieved": "2026-12-11",
       "path": "evaluation/rule-regression/qwiic-top-pour/README.md"
+    },
+    "qwiic-top-pair": {
+      "title": "Qwiic Twist 单个网对分层规则实机对照及铜边回读",
+      "publisher": "ChatElectra",
+      "revision": "b218ce3f7f2b60ee5b57c05e0947d5bcd37cd341",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/b218ce3f7f2b60ee5b57c05e0947d5bcd37cd341/evaluation/rule-regression/qwiic-top-pair-rule/README.md",
+      "sha256": "f94c259170b6ab4319b8d2ce83ea6d263b3d334b4097e41b56494303f8563f48",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/rule-regression/qwiic-top-pair-rule/README.md"
+    },
+    "qwiic-pair-fill-overlay": {
+      "title": "Qwiic Twist 配对修复前后顶层 GND 制造铜数值叠图",
+      "publisher": "ChatElectra",
+      "revision": "b218ce3f7f2b60ee5b57c05e0947d5bcd37cd341",
+      "url": "https://github.com/MRNOBODY-ZST/ChatElectra/blob/b218ce3f7f2b60ee5b57c05e0947d5bcd37cd341/evaluation/rule-regression/qwiic-top-pair-rule/fill-difference.json",
+      "sha256": "8b2b67d48f01e8ea6fdcaa76b29f4b894a5f14e5b22dff4fe6833a3ad4e4ffcf",
+      "retrieved": "2026-12-11",
+      "path": "evaluation/rule-regression/qwiic-top-pair-rule/fill-difference.json"
     }
   },
   "passages": {
@@ -1902,6 +1920,62 @@
         17
       ],
       "excerpt": "每一臂保存冷重开后的顶层完整 GTL 和仅 `CopperFilled` 的 GTL。现场核对帧关联的和全层枚举的实填路径、图层、母区与两次导出之间的状态。顶层有 1 个有填充的 GND 框、38 条填充和 1 个无填充无网名的框。两份 GTL 中的铺铜指令块与所选孔径相同。通过完整图中两根不共线的实物锚线配准候选整段及其线宽。计算包含线宽、圆端、弧和实心区域。独立 Gerbonara + GEOS 在 1 nm 弧近似参数下得到约 6.099811 mil，遮盖板仍为 0。该参数仅约束弧的离散化，严格上下界见 `review.json`。"
+    },
+    "qwiic-top-pair.control": {
+      "source": "qwiic-top-pair",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "LCEDA Pro 4.1.128 在覆铜计算时使用了指定网对的铺铜间距。按该规则修复的配对副本上，ENCODER_A 的 6 mil 直线距顶层 GND 实铜 **10.099213–10.100000 mil**。独立 Gerbonara + GEOS 复算为 10.099990 mil。未投影规则的同条件副本只有 6.099055–6.099843 mil。[未校准三臂对照](../qwiic-top-pour/README.md)"
+    },
+    "qwiic-top-pair.runs": {
+      "source": "qwiic-top-pair",
+      "lines": [
+        5,
+        9
+      ],
+      "excerpt": "| 顶层真实重铺后，关闭进程再重开 | ENCODER_A 飞线 | GND 飞线 | 完整 DRC | 80 mil 候选或实线距顶层 GND |\n| --- | ---: | ---: | ---: | --- |\n| 遮盖板 | 1 | 7 | 30 | 0 nm，GND 占用未补的缺口 |\n| 从遮盖板生成的配对副本 | 0 | 7 | 28 | 256520–256540 nm |\n| 独立导入的原版控制 | 0 | 7 | 28 | 256520–256540 nm |"
+    },
+    "qwiic-top-pair.selector": {
+      "source": "qwiic-top-pair",
+      "lines": [
+        15,
+        18
+      ],
+      "excerpt": "1. 从当前 `safeClearance` 复制到 `Qwiic_GND_ENCODER_A_top`，使用原单位 mm，关闭默认标志，选择分层。\n2. 两个物理铜层先复制同一份原矩阵。顶层仅改 `Copper/Plane Zone` 行、`Track` 列，从 0.1524 改为 0.254。底层及所有其余单元逐项与原矩阵相等。\n3. `getNetByNetRules` 冷读到唯一的 Safe Spacing 网对，端点为 GND 与 ENCODER_A，各为单个 net。一般间距选择 `safeClearance`，铺铜间距 `copperRuleName` 选择新规则，内电层字段为空。既有规则配置、各网络赋值与区域规则均回读相等。\n4. 仅重铺顶层，重新导出全层及 CopperFilled 两种制造图。三臂经配准的目标宽度均为 152400 nm。约束按网对、层和图元类别生效；添加同名顶层 GND 母区后须重新审视适用范围。"
+    },
+    "qwiic-top-pair.write": {
+      "source": "qwiic-top-pair",
+      "lines": [
+        24,
+        25
+      ],
+      "excerpt": "- 源遮盖板先提供活动飞线和两根等宽线端。新规则在该源上保存并冷读后，配对写入通过 `routePathCopy` 在独立的 Board1_1 上完成。对照前后的物理记录，只新增 1 条 ENCODER_A LINE，顶层重铺只更新原 GND 母区的派生 POURED。源与副本各有两张相同内容的空电气模板页；原上游原理图未导入。\n- 对每一臂，分别和未投影规则的同类板核对全部制造图。按实际孔径定义解析工具选择后，GND 填充块以外的 Pad、Via、Track 绘制指令和所选几何完全相同。宿主可能重新编号孔径或增加未使用的孔径定义。"
+    },
+    "qwiic-top-pair.scope": {
+      "source": "qwiic-top-pair",
+      "lines": [
+        26,
+        28
+      ],
+      "excerpt": "- 覆铜形状有整体变化。独立 GEOS 叠图估算，修复臂的顶层 GND 减少 **0.821755 mm²**，其中 **0.105099 mm²** 位于距任意 ENCODER_A 顶层导线边缘 25 mil 以外。遮盖臂减少 **0.883628 mm²**。实际导体变化的范围须从制造铜量取。\n- 三臂各有 **162 条**其他有名且非 GND 的顶层直线。独立配准全部线段并与拓宽规则前的同类板对比，这些线到顶层 GND 铜的最小边距没有出现超过 **100 nm** 的变化。此检查只涵盖列出的直线与顶层 GND 之间的几何距离。GND 连通、回流质量、底层制造铜和整板制造资格需要各自的证据。\n- 与配对源相比，副本消除两条目标断连 DRC，新增 0 条；最终仍有 28 条原有 DRC 和 7 条 GND 飞线。这是一项有额外规则投影的研发对照，冻结测试集的正式分数沿用原结果。"
+    },
+    "qwiic-top-pair.all-lines": {
+      "source": "qwiic-top-pair",
+      "lines": [
+        32,
+        32
+      ],
+      "excerpt": "`review.json` 也逐根给出完整 ENCODER_A 顶层直线至 GND 填充的严格上下界。遮盖板的 7 根已有线和原版、修复副本各 8 根线均唯一配准到实际 GTL。修复板 8 根线中，最小的下界为 256517 nm，即约 10.09909 mil；80 mil 补线本身的下界为 256520 nm。此处计入所有已画直线的端帽，未把焊盘作为待量对象。"
+    },
+    "qwiic-pair-fill-overlay.limits": {
+      "source": "qwiic-pair-fill-overlay",
+      "lines": [
+        118,
+        128
+      ],
+      "excerpt": "      \"unregisteredOtherTraceRecords\": [],\n      \"otherStraightTraceGapChangesOver100Nm\": [],\n      \"addedGroundAreaMm2\": 0.0,\n      \"removedGroundAreaMm2\": 0.8217546137556925,\n      \"changedAreaOutsideDistanceFromTargetCopperMm2\": {\n        \"10\": 0.38227258723039964,\n        \"11\": 0.35126750242453664,\n        \"15\": 0.2795863172808778,\n        \"25\": 0.1050994931080568\n      },\n      \"totalChangedGroundAreaMm2\": 0.8217546137556918"
     }
   }
 }

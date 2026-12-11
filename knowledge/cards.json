@@ -1743,5 +1743,37 @@
       "qwiic-top-gap.refill",
       "qwiic-top-gap.cam"
     ]
+  },
+  {
+    "id": "holdout.qwiic-top-pair-isolation",
+    "scope": "holdout-v2",
+    "title": "Qwiic Twist 按网对分层恢复 GND 对 ENCODER_A 的铺铜隔离",
+    "summary": "在双层 Qwiic Twist 上，给 GND↔ENCODER_A 网对的 copperRuleName 分配命名规则。顶层仅把 Track 对 Copper/Plane Zone 的 0.1524 mm 改为 0.254 mm，底层原表原样保留。重铺后原版与修复副本均为 256520–256540 nm（10.099213–10.100000 mil），未校准同板对照约 6.099 mil。副本目标飞线 1→0，DRC 30→28，仍有 7 条 GND 飞线。修复臂地铜面积减少约 0.821755 mm²，距任意目标顶层导线边缘 25 mil 以外仍减少约 0.105099 mm²；三臂各 162 条其他具名非 GND 顶层直线的最小对地铜边距变化均未超过 100 nm。",
+    "requires": "限冻结 Qwiic Twist 遮盖、LCEDA Pro 4.1.128、0.6.1、唯一顶层 GND 母区 ie53。查明确切网对、两物理层矩阵及铜类别，按同一板与未校准组配对复核制造图。连通、模板页、全板 DRC 和铜区面积分别验收。其他母区、网络、图元、底层制造铜及回流质量需独立证据。",
+    "keywords": [
+      "网对校准",
+      "分层规则",
+      "Qwiic_GND_ENCODER_A_top",
+      "copperRuleName",
+      "铜面积",
+      "远处填充",
+      "25 mil 以外",
+      "0.821755",
+      "0.105099",
+      "256520",
+      "256540",
+      "10.099213",
+      "100 nm",
+      "162 条直线"
+    ],
+    "evidence": [
+      "qwiic-top-pair.control",
+      "qwiic-top-pair.runs",
+      "qwiic-top-pair.selector",
+      "qwiic-top-pair.write",
+      "qwiic-top-pair.scope",
+      "qwiic-top-pair.all-lines",
+      "qwiic-pair-fill-overlay.limits"
+    ]
   }
 ]

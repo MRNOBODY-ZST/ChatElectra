@@ -523,5 +523,20 @@
     "scope": "holdout-v2",
     "query": "Qwiic 的顶层完整板和修复副本分别量到多少纳米地铜净距？",
     "expected": "holdout.qwiic-top-refill"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic 的 GND 和编码器 A 做网对校准后，上下层的哪个间距单元有改动，修复净距多少？",
+    "expected": "holdout.qwiic-top-pair-isolation"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "用 copperRuleName 给 ENCODER_A 配分层规则后，为什么距目标走线 25 mil 外的地铜面积也会变？",
+    "expected": "holdout.qwiic-top-pair-isolation"
+  },
+  {
+    "scope": "holdout-v2",
+    "query": "Qwiic_GND_ENCODER_A_top 这道对照里，其他 162 条直线的对地边距变化超过 100 nm 了吗？",
+    "expected": "holdout.qwiic-top-pair-isolation"
   }
 ]
