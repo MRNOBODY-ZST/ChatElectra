@@ -16,6 +16,13 @@ NAME = "chatelectra_workbench"
 TOOL = "inspect_placement_group"
 CLAUDE_TOOL = f"mcp__{NAME}__{TOOL}"
 REFS = ["J1", "J2", "R1", "R2"]
+MOVE_FIELDS = {"ref": {"type": "string", "enum": ["J2", "R1", "R2"]}, "id": {"type": "string"},
+               "x": {"type": "number"}, "y": {"type": "number"}, "rotation": {"type": "number"}}
+ANSWER_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["boardId", "moves", "nets"],
+                 "properties": {"boardId": {"type": "string"},
+                                "moves": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                                          "required": list(MOVE_FIELDS), "properties": MOVE_FIELDS}},
+                                "nets": {"type": "array", "items": {"type": "string"}}}}
 QUESTIONS = {
     "north-east": "台架北面的夹具调整了出口。请以源板为准，把 UART 的 RACK 端向右 40 mil、向上 110 mil 平移，同步移动两只 330 Ω 串阻。",
     "south-east": "条件变了，台架的出线口现在在南面。请从同一块原始板重新取值，把 UART 的 RACK 端和两个串阻向右 40 mil、向下 110 mil 平移。"
@@ -198,13 +205,13 @@ def _claude_decide(session, board_id, question, skill):
         with events_path.open("wb") as stream:
             result = subprocess.run([command, "-p", "--verbose", "--output-format", "stream-json",
                 "--strict-mcp-config", "--mcp-config", str(config), "--no-session-persistence", "--tools", "",
-                "--allowedTools", CLAUDE_TOOL], input=prompt,
+                "--allowedTools", CLAUDE_TOOL, "--json-schema", json.dumps(ANSWER_SCHEMA)], input=prompt,
                 stdout=stream, stderr=subprocess.DEVNULL, text=True, encoding="utf8", cwd=directory, timeout=180,
                 env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"})
         events = [json.loads(line) for line in events_path.read_text(encoding="utf8").splitlines() if line.strip()]
         if result.returncode:
-            types = [e.get("type") for e in events][-8:]
-            raise ValueError(f"Claude Code exit {result.returncode}, last event types {types}")
+            subtype = next((e.get("subtype") for e in events if e.get("type") == "result"), "no-result")
+            raise ValueError(f"Claude Code exit {result.returncode}, terminal status {subtype}")
         trace_rows = [json.loads(line) for line in trace.read_text(encoding="utf8").splitlines() if line.strip()] if trace.exists() else []
         evidence = _claude_answer(events, trace_rows, session, board_id)
         evidence.update(cli=version, seconds=round(perf_counter() - start, 3))
