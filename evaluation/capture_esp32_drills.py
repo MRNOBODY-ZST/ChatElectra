@@ -57,6 +57,11 @@ def capture(out, cache, board_id="esp32-poe", masked=False):
         if board_id != "qwiic-twist":
             raise ValueError("Masked capture is supported for Qwiic Twist")
         raw = inspect_eagle(raw, board["targetNet"])[2].encode("utf8")
+    return capture_input(out, board_id, raw, Path(board["path"]).suffix)
+
+
+def capture_input(out, board_id, raw, extension):
+    """Import these exact board bytes, then read drills after closing and reopening the project."""
     if out.exists():
         raise ValueError("Output must be a new directory")
     with tempfile.TemporaryDirectory(prefix="ce-board-drills-") as td:
@@ -64,7 +69,7 @@ def capture(out, cache, board_id="esp32-poe", masked=False):
         seed = json.loads(subprocess.check_output(["node", str(ROOT.parent/"extension/scripts/routing-benchmark.mjs"),
                                                    "--export", str(directory/"seed")], encoding="utf8"))
         with hidden(Path(seed["projectPath"])) as session:
-            project = import_project(directory, session, directory/board_id, raw, Path(board["path"]).suffix)
+            project = import_project(directory, session, directory/board_id, raw, extension)
         with hidden(project) as session:
             ids = focus_import(directory, session)
             pcb = ids["source"]
