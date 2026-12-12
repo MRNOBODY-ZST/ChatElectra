@@ -1,0 +1,9 @@
+﻿Board,LCSC,Qty,Ref,Manufacturer,MPN,Package,Library description,Datasheet
+L8-SATCOM-Ka-RX,C14663,16,C2901 C2902 C2904 C2907 C2908 C2909 C2910 C2911 C2912 C2913 C2914 C2915 C2916 C2917 C2918 C2919,YAGEO(国巨),CC0603KRX7R9BB104,C0603,容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+L8-SATCOM-Ka-RX,C14858,16,C901 C902 C903 C904 C905 C906 C907 C908 C909 C910 C911 C912 C913 C914 C915 C916,SAMSUNG(三星),CL10C101JB8NNNC,C0603,容值:100pF;精度:±5%;额定电压:50V;温度系数:C0G;,https://item.szlcsc.com/datasheet/CL10C101JB8NNNC/15530.html
+L8-SATCOM-Ka-RX,C15849,2,C2903 C2906,SAMSUNG(三星),CL10A105KB8NNNC,C0603,容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+L8-SATCOM-Ka-RX,C19666,1,C2905,SAMSUNG(三星),CL10A475KO8NNNC,C0603,容值:4.7uF;精度:±10%;额定电压:16V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL10A475KO8NNNC/20375.html
+L8-SATCOM-Ka-RX,C25804,1,R2901,UNI-ROYAL(厚声),0603WAF1002T5E,R0603,电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html
+L8-SATCOM-Ka-RX,C54876670,1,J2901,SHOU HAN(首韩),PZ2.54-1x5PZZ-L11.5,HDR-TH_PZ2.54-1X5PZZ-L11.5,插针结构:1x5P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:5P;额定电流:3A;额定电压:250V;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/PZ2.54-1x5PZZ-L11.5/58389785.html
+L8-SATCOM-Ka-RX,C605660,16,U901 U902 U903 U904 U905 U906 U907 U908 U909 U910 U911 U912 U913 U914 U915 U916,ADI(亚德诺),HMC773ALC3B,LCC-12_L2.9-W2.9-P0.50-TL-EP1.5,增益/损耗:-9dB;噪声系数:10dB;,https://item.szlcsc.com/datasheet/HMC773ALC3B/634991.html
+L8-SATCOM-Ka-RX,C654704,1,U2901,ADI(亚德诺),ADF4371BCCZ,LGA-48_L7.0-W7.0-P0.50-TL-EP5.0,接口类型:三线式接口;最大输出频率:32GHz;输出通道数:8;,https://item.szlcsc.com/datasheet/ADF4371BCCZ/684258.html

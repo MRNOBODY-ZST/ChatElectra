@@ -1,0 +1,134 @@
+[
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "f534ed4089425806",
+        "sheet": "191594c47c007393",
+        "name": "$1N15"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "3404aa908c6c4e9b",
+        "sheet": "191594c47c007393",
+        "name": "$1N14"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "130ae9a0029db253",
+        "sheet": "191594c47c007393",
+        "name": "$1N21"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "015d8f1f3bf70679",
+        "sheet": "191594c47c007393",
+        "name": "$1N20"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "db962f04af3d60ce",
+        "sheet": "191594c47c007393",
+        "name": "$1N17"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "8b1472492b95a14a",
+        "sheet": "191594c47c007393",
+        "name": "$1N16"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "317b0d8cea767069",
+        "sheet": "191594c47c007393",
+        "name": "$1N9"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "0c0bae4dd2b2af5b",
+        "sheet": "191594c47c007393",
+        "name": "$1N8"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "2604986caceae38d",
+        "sheet": "191594c47c007393",
+        "name": "$1N19"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "50daa31b52f4aa56",
+        "sheet": "191594c47c007393",
+        "name": "$1N18"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "2f96e5da9ea04a0d",
+        "sheet": "191594c47c007393",
+        "name": "$1N13"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "e57ace68f6e10ce8",
+        "sheet": "191594c47c007393",
+        "name": "$1N12"
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+﻿Board,LCSC,Qty,Ref,Manufacturer,MPN,Package,Library description,Datasheet
+L8-SATCOM-Ka-DIGITAL,C14663,6,C701 C703 C704 C2702 C2704 C2705,YAGEO(国巨),CC0603KRX7R9BB104,C0603,容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+L8-SATCOM-Ka-DIGITAL,C15849,1,C702,SAMSUNG(三星),CL10A105KB8NNNC,C0603,容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+L8-SATCOM-Ka-DIGITAL,C15850,2,C2701 C2703,SAMSUNG(三星),CL21A106KAYNNNE,C0805,容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html
+L8-SATCOM-Ka-DIGITAL,C21189,2,R2709 R2710,UNI-ROYAL(厚声),0603WAF0000T5E,R0603,电阻类型:厚膜电阻;阻值:0Ω;精度:±1%;功率:100mW;工作电压:75V;温度系数:-;,https://item.szlcsc.com/datasheet/0603WAF0000T5E/21903.html
+L8-SATCOM-Ka-DIGITAL,C23162,8,R704 R705 R2701 R2702 R2703 R2704 R2705 R2706,UNI-ROYAL(厚声),0603WAF4701T5E,R0603,电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html
+L8-SATCOM-Ka-DIGITAL,C25804,8,R701 R702 R703 R706 R707 R2707 R2708 R2711,UNI-ROYAL(厚声),0603WAF1002T5E,R0603,电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html
+L8-SATCOM-Ka-DIGITAL,C2870545,1,U2701,TI(德州仪器),TPS3430WDRCR,VSON-10_L3.0-W3.0-P0.50-TL-EP,频率:-;是否可编程:是;,https://www.ti.com/cn/lit/ds/symlink/tps3430.pdf
+L8-SATCOM-Ka-DIGITAL,C49352222,1,J2701,HanElectricity(瀚源),SFP-20P,CONN-SMD_20P-P0.80_SFP20P,SFP-20P连接器,https://item.szlcsc.com/datasheet/SFP-20P/51852993.html
+L8-SATCOM-Ka-DIGITAL,C54876668,1,J2703,SHOU HAN(首韩),PZ2.54-1x3PZZ-L11.5,HDR-TH_PZ2.54-1X3PZZ-L11.5,插针结构:1x3P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:3P;额定电流:3A;额定电压:250V;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/PZ2.54-1x3PZZ-L11.5/58389783.html
+L8-SATCOM-Ka-DIGITAL,C54876670,1,J2702,SHOU HAN(首韩),PZ2.54-1x5PZZ-L11.5,HDR-TH_PZ2.54-1X5PZZ-L11.5,插针结构:1x5P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:5P;额定电流:3A;额定电压:250V;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/PZ2.54-1x5PZZ-L11.5/58389785.html
+L8-SATCOM-Ka-DIGITAL,C55020595,2,J701 J702,BXCONN(宝讯),AZ-PZ2.54-V11-1*16P,HDR-TH_AZ-PZ2.54-V11-1X16P,插针结构:1x16P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:16P;额定电流:3A;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/AZ-PZ2.54-V11-1*16P/58613885.html
+L8-SATCOM-Ka-DIGITAL,C720477,1,S701,XUNPU(讯普),TS-1088-AR02016,SW-SMD_L3.9-W3.0-P4.45,电路结构:单刀单掷;按钮形状:圆形按钮;作用力:1.6N;安装方式:立贴;开关长度:3.9mm;开关宽度:3mm;开关高度:2mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:-;工作寿命:10万次;,https://item.szlcsc.com/datasheet/TS-1088-AR02016/763484.html
+L8-SATCOM-Ka-DIGITAL,C97521,1,U701,Winbond(华邦),W25Q128JVSIQ,SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL,接口类型:SPI;存储容量:128Mbit;时钟频率(fc):133MHz;,https://item.szlcsc.com/datasheet/W25Q128JVSIQ/98729.html
+L8-SATCOM-Ka-DIGITAL,C99269,1,U702,TI(德州仪器),TMP102AIDRLR,SC-89-6_L1.6-W1.2-P0.50-LS1.6-BL,检测温度:-40℃~+125℃;精度:±0.5℃;接口类型:I2C;,https://www.ti.com/cn/lit/ds/symlink/tmp102.pdf
