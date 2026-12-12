@@ -1,0 +1,112 @@
+[
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "19a2a29d39261436",
+        "sheet": "045a309f55d9268d",
+        "name": "$3N21"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "1bbac460c0ba1e3d",
+        "sheet": "045a309f55d9268d",
+        "name": "$3N20"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "d15e74b3fa2608cc",
+        "sheet": "b9c28dee31b83c25",
+        "name": "$1N7"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "1512ec1390edc129",
+        "sheet": "b9c28dee31b83c25",
+        "name": "$1N6"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "205d5c3c37de9834",
+        "sheet": "b9c28dee31b83c25",
+        "name": "$1N12"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "ccd36fb031069da5",
+        "sheet": "045a309f55d9268d",
+        "name": "$3N26"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "307df3c1ca164b74",
+        "sheet": "045a309f55d9268d",
+        "name": "$3N25"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "38fa41cc766a21b3",
+        "sheet": "045a309f55d9268d",
+        "name": "$3N88"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "c0faa713437161ec",
+        "sheet": "045a309f55d9268d",
+        "name": "$3N86"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "30203f2bd39ba9b4",
+        "sheet": "045a309f55d9268d",
+        "name": "$3N58"
+      }
+    ]
+  }
+]

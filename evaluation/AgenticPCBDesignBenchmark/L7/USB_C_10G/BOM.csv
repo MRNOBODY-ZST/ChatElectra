@@ -1,0 +1,25 @@
+﻿Board,LCSC,Qty,Ref,Manufacturer,MPN,Package,Library description,Datasheet
+L7-USB-C-10G,C106794,2,U2802 U2803,TI(德州仪器),TPD4E02B04DQAR,USON-10_L2.5-W1.0-P0.50-BL,极性:双向;反向截止电压(Vrwm):3.6V;钳位电压:8.8V;峰值脉冲电流(Ipp):2A@8/20us;峰值脉冲功率(Ppp):17W@8/20us;击穿电压(VBR):7.5V;,https://www.ti.com/cn/lit/ds/symlink/tpd4e02b04.pdf
+L7-USB-C-10G,C1350393,1,U801,MICROCHIP(美国微芯),24LC02B-I/ST,TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL,接口类型:I2C;存储容量:2Kbit;时钟频率(fc):400kHz;,https://item.szlcsc.com/datasheet/24LC02B-I%252FST/1440676.html
+L7-USB-C-10G,C14663,5,C801 C805 C806 C2801 C2803,YAGEO(国巨),CC0603KRX7R9BB104,C0603,容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+L7-USB-C-10G,C15849,3,C810 C2802 C2804,SAMSUNG(三星),CL10A105KB8NNNC,C0603,容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+L7-USB-C-10G,C165155,1,U2801,TI(德州仪器),HD3SS3220RNHR,WQFN-30_L4.5-W2.5-P0.4-BL-EP,HD3SS3220 带 DRP 控制器的 10Gbps USB 3.1 Type-C 2:1 多路复用器,https://www.ti.com/cn/lit/ds/symlink/hd3ss3220.pdf
+L7-USB-C-10G,C19191686,1,L801,Coilcraft(线艺),XAL7030-222MEC,IND-SMD_L7.5-W7.5_XAL7030,电感值:2.2uH;精度:±20%;额定电流:12.9A;饱和电流(Isat):18A;,https://www.coilcraft.com/getmedia/0d05a05e-d55d-4a0c-911d-46bd73686633/xal7030.pdf
+L7-USB-C-10G,C21189,1,R801,UNI-ROYAL(厚声),0603WAF0000T5E,R0603,电阻类型:厚膜电阻;阻值:0Ω;精度:±1%;功率:100mW;工作电压:75V;温度系数:-;,https://item.szlcsc.com/datasheet/0603WAF0000T5E/21903.html
+L7-USB-C-10G,C22961,1,R805,UNI-ROYAL(厚声),0603WAF2203T5E,R0603,电阻类型:厚膜电阻;阻值:220kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF2203T5E/23688.html
+L7-USB-C-10G,C22984,1,R806,UNI-ROYAL(厚声),0603WAF3002T5E,R0603,电阻类型:厚膜电阻;阻值:30kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF3002T5E/23711.html
+L7-USB-C-10G,C23356,1,R803,UNI-ROYAL(厚声),0603WAF2612T5E,R0603,电阻类型:厚膜电阻;阻值:26.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF2612T5E/24089.html
+L7-USB-C-10G,C25803,1,R802,UNI-ROYAL(厚声),0603WAF1003T5E,R0603,电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html
+L7-USB-C-10G,C25804,3,R804 R2802 R2804,UNI-ROYAL(厚声),0603WAF1002T5E,R0603,电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html
+L7-USB-C-10G,C25811,1,R2803,UNI-ROYAL(厚声),0603WAF2003T5E,R0603,电阻类型:厚膜电阻;阻值:200kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;,https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+L7-USB-C-10G,C2833309,1,C802,KNSCHA(科尼盛),RVT220UF10V67RV0037,CAP-SMD_BD6.3-L6.6-W6.6-FD,容值:220uF;精度:±20%;额定电压:10V;纹波电流:70mA@120Hz;等效串联电阻(ESR):-;,https://item.szlcsc.com/datasheet/RVT220UF10V67RV0037/2993504.html
+L7-USB-C-10G,C2870135,1,U803,TI(德州仪器),TPS566231RQFR,VQFN-HR-9_2.0-W1.5-P0.5-TL_TI_RQF0009A,功能类型:降压型;工作电压:3V~18V;输出电压:600mV~7V;输出电流:6A;输出类型:可调;,https://www.ti.com/cn/lit/ds/symlink/tps566231.pdf
+L7-USB-C-10G,C354513,1,U802,TI(德州仪器),TPS2552DBVT,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR,类型:高侧开关;通道数:1;输入控制逻辑:低电平有效;最大连续电流:1.5A;工作电压:2.5V~6.5V;导通电阻:85mΩ;,https://www.ti.com/cn/lit/gpn/tps2552-1
+L7-USB-C-10G,C407504,1,R2801,UNI-ROYAL(厚声),0603WAF9003T5E,R0603,电阻类型:厚膜电阻;阻值:900kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;,https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+L7-USB-C-10G,C424136,2,C803 C804,muRata(村田),GRM32ER71E226ME15L,C1210,容值:22uF;精度:±20%;额定电压:25V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM32ER71E226ME15L/417293.html
+L7-USB-C-10G,C5157862,1,J2801,TBD,TYPEC-1105-ARP24,USB-TYPE-C-SMD_USB-307HE-B-SU,,
+L7-USB-C-10G,C55020595,1,J801,BXCONN(宝讯),AZ-PZ2.54-V11-1*16P,HDR-TH_AZ-PZ2.54-V11-1X16P,插针结构:1x16P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:16P;额定电流:3A;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/AZ-PZ2.54-V11-1*16P/58613885.html
+L7-USB-C-10G,C57112,1,C811,FH(风华),0603B103K500NT,C0603,容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/0603B103K500NT/58143.html
+L7-USB-C-10G,C84494,3,C807 C808 C809,muRata(村田),GRM32ER71A476KE15L,C1210,容值:47uF;精度:±10%;额定电压:10V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM32ER71A476KE15L/85664.html
+L7-USB-C-10G,C91368,1,C812,FH(风华),0603CG330J500NT,C0603,容值:33pF;精度:±5%;额定电压:50V;温度系数:C0G;,https://item.szlcsc.com/datasheet/0603CG330J500NT/92557.html
+L7-USB-C-10G,C915089,2,U2804 U2805,TI(德州仪器),TPD2E2U06QDCKRQ1,SC-70-3_L2.0-W1.3-P0.65-LS2.1-BR,反向工作电压(Vrwm):5.5V;钳位电压:12.4V;峰值脉冲电流(Ipp):5.5A@8/20us;峰值脉冲功率(Ppp):75W@8/20us;击穿电压(VBR):8.5V;,https://www.ti.com/cn/lit/ds/symlink/tpd2e2u06-q1.pdf

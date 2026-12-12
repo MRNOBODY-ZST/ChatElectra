@@ -1,0 +1,18 @@
+﻿Board,LCSC,Qty,Ref,Manufacturer,MPN,Package,Library description,Datasheet
+L7-POWER-XT60,C129187,1,U2202,TI(德州仪器),TMP302BDRLR,SOT-563_L1.6-W1.2-P0.50-LS1.6-BL,检测温度:-;精度:±0.2℃;接口类型:-;,https://www.ti.com/cn/lit/ds/symlink/tmp302.pdf
+L7-POWER-XT60,C1350393,1,U201,MICROCHIP(美国微芯),24LC02B-I/ST,TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL,接口类型:I2C;存储容量:2Kbit;时钟频率(fc):400kHz;,https://item.szlcsc.com/datasheet/24LC02B-I%252FST/1440676.html
+L7-POWER-XT60,C14663,5,C201 C202 C2201 C2204 C2205,YAGEO(国巨),CC0603KRX7R9BB104,C0603,容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+L7-POWER-XT60,C206030,1,Q2201,TI(德州仪器),CSD19536KCS,TO-220-3_L10.0-W4.5-P2.54-L,数量:1个N沟道;漏源电压(Vdss):100V;连续漏极电流(Id):150A;导通电阻(RDS(on)):3.2mΩ@6V;耗散功率(Pd):375W;阈值电压(Vgs(th)):3.2V;,https://www.ti.com/cn/lit/ds/symlink/csd19536kcs.pdf
+L7-POWER-XT60,C2095452,1,R2201,VISHAY(威世),WSLF25122L000FEB,RES-SMD_L6.4-W3.0,电阻类型:采样电阻;阻值:2mΩ;精度:±1%;最大工作电压:-;功率:5W;温度系数:±70ppm/℃;安装方式:贴片;,https://item.szlcsc.com/datasheet/WSLF25122L000FEB/2187043.html
+L7-POWER-XT60,C21189,1,R201,UNI-ROYAL(厚声),0603WAF0000T5E,R0603,电阻类型:厚膜电阻;阻值:0Ω;精度:±1%;功率:100mW;工作电压:75V;温度系数:-;,https://item.szlcsc.com/datasheet/0603WAF0000T5E/21903.html
+L7-POWER-XT60,C22809,1,R2202,UNI-ROYAL(厚声),0603WAF1502T5E,R0603,电阻类型:厚膜电阻;阻值:15kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1502T5E/23536.html
+L7-POWER-XT60,C25803,2,R202 R2208,UNI-ROYAL(厚声),0603WAF1003T5E,R0603,电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html
+L7-POWER-XT60,C25804,3,R2203 R2205 R2207,UNI-ROYAL(厚声),0603WAF1002T5E,R0603,电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html
+L7-POWER-XT60,C25819,1,R2206,UNI-ROYAL(厚声),0603WAF4702T5E,R0603,电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF4702T5E/26562.html
+L7-POWER-XT60,C2887910,1,U202,TI(德州仪器),INA228AIDGSR,VSSOP-10_L3.0-W3.0-P0.50-LS4.9-BL,共模电压:-300mV~85V;,https://www.ti.com/cn/lit/ds/symlink/ina228.pdf
+L7-POWER-XT60,C4216,1,R2204,UNI-ROYAL(厚声),0603WAF3302T5E,R0603,电阻类型:厚膜电阻;阻值:33kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF3302T5E/4623.html
+L7-POWER-XT60,C424136,2,C2202 C2203,muRata(村田),GRM32ER71E226ME15L,C1210,容值:22uF;精度:±20%;额定电压:25V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM32ER71E226ME15L/417293.html
+L7-POWER-XT60,C428722,1,J2201,AMASS(艾迈斯),XT60PW-F,TH_2P-XT60PW-F,,https://item.szlcsc.com/datasheet/XT60PW-F/423834.html
+L7-POWER-XT60,C486026,1,U2201,TI(德州仪器),LM5069MM-1/NOPB,TSSOP-10_L3.0-W3.0-P0.50-LS4.9-BL,放大器数:-;共模电压:-;增益:-;带宽(-3db):-;,https://www.ti.com/cn/lit/ds/symlink/lm5069.pdf
+L7-POWER-XT60,C55020595,1,J201,BXCONN(宝讯),AZ-PZ2.54-V11-1*16P,HDR-TH_AZ-PZ2.54-V11-1X16P,插针结构:1x16P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:16P;额定电流:3A;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/AZ-PZ2.54-V11-1*16P/58613885.html
+L7-POWER-XT60,C727149,2,Q2202 Q2203,TWGMC(迪嘉),2N7002,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):7.5Ω@10V;耗散功率(Pd):200mW;阈值电压(Vgs(th)):2.5V;,https://item.szlcsc.com/datasheet/2N7002/774254.html

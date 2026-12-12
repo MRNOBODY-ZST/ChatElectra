@@ -1,0 +1,20 @@
+﻿Board,LCSC,Qty,Ref,Manufacturer,MPN,Package,Library description,Datasheet
+L7-MCU-MGMT,C14663,4,C301 C304 C2301 C2303,YAGEO(国巨),CC0603KRX7R9BB104,C0603,容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+L7-MCU-MGMT,C15849,1,C305,SAMSUNG(三星),CL10A105KB8NNNC,C0603,容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+L7-MCU-MGMT,C165948,1,USB1,韩国韩荣,TYPE-C-31-M-12,USB-C_SMD-TYPE-C-31-M-12_1,连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:5A;工作温度:-30℃~+80℃;,https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html
+L7-MCU-MGMT,C187604,1,F2301,Littelfuse(美国力特),0467001.NR,F0603,类型:贴片式保险丝;额定电流:1A;额定电压:32V;分断能力:50A;,https://item.szlcsc.com/datasheet/0467001.NR/199009.html
+L7-MCU-MGMT,C19666,1,C303,SAMSUNG(三星),CL10A475KO8NNNC,C0603,容值:4.7uF;精度:±10%;额定电压:16V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL10A475KO8NNNC/20375.html
+L7-MCU-MGMT,C21190,1,R307,UNI-ROYAL(厚声),0603WAF1001T5E,R0603,电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html
+L7-MCU-MGMT,C23162,2,R301 R302,UNI-ROYAL(厚声),0603WAF4701T5E,R0603,电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html
+L7-MCU-MGMT,C23186,2,R2301 R2302,UNI-ROYAL(厚声),0603WAF5101T5E,R0603,电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html
+L7-MCU-MGMT,C25803,2,R308 R2303,UNI-ROYAL(厚声),0603WAF1003T5E,R0603,电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html
+L7-MCU-MGMT,C25804,6,R303 R304 R305 R306 R2304 R2305,UNI-ROYAL(厚声),0603WAF1002T5E,R0603,电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html
+L7-MCU-MGMT,C424136,1,C2302,muRata(村田),GRM32ER71E226ME15L,C1210,容值:22uF;精度:±20%;额定电压:25V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM32ER71E226ME15L/417293.html
+L7-MCU-MGMT,C54876670,1,J2301,SHOU HAN(首韩),PZ2.54-1x5PZZ-L11.5,HDR-TH_PZ2.54-1X5PZZ-L11.5,插针结构:1x5P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:5P;额定电流:3A;额定电压:250V;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/PZ2.54-1x5PZZ-L11.5/58389785.html
+L7-MCU-MGMT,C55020595,2,J301 J302,BXCONN(宝讯),AZ-PZ2.54-V11-1*16P,HDR-TH_AZ-PZ2.54-V11-1X16P,插针结构:1x16P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:16P;额定电流:3A;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/AZ-PZ2.54-V11-1*16P/58613885.html
+L7-MCU-MGMT,C6034714,1,U302,ESPRESSIF(乐鑫),ESP32-C6-WROOM-1-N4,WIRELM-SMD_ESP32-C6-WROOM-1,核心芯片:ESP32-C6芯片;频率:2.4GHz;天线形式:板载PCB天线;发射功率:20.5dBm;接收灵敏度:-99.2dBm;,https://item.szlcsc.com/datasheet/ESP32-C6-WROOM-1-N4/6973442.html
+L7-MCU-MGMT,C619683,1,U301,Microchip,24LC32A-I/ST,TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL,,
+L7-MCU-MGMT,C720477,2,S301 S302,XUNPU(讯普),TS-1088-AR02016,SW-SMD_L3.9-W3.0-P4.45,电路结构:单刀单掷;按钮形状:圆形按钮;作用力:1.6N;安装方式:立贴;开关长度:3.9mm;开关宽度:3mm;开关高度:2mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:-;工作寿命:10万次;,https://item.szlcsc.com/datasheet/TS-1088-AR02016/763484.html
+L7-MCU-MGMT,C727149,1,Q301,TWGMC(迪嘉),2N7002,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):7.5Ω@10V;耗散功率(Pd):200mW;阈值电压(Vgs(th)):2.5V;,https://item.szlcsc.com/datasheet/2N7002/774254.html
+L7-MCU-MGMT,C84494,1,C302,muRata(村田),GRM32ER71A476KE15L,C1210,容值:47uF;精度:±10%;额定电压:10V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM32ER71A476KE15L/85664.html
+L7-MCU-MGMT,C915089,2,U2301 U2302,TI(德州仪器),TPD2E2U06QDCKRQ1,SC-70-3_L2.0-W1.3-P0.65-LS2.1-BR,反向工作电压(Vrwm):5.5V;钳位电压:12.4V;峰值脉冲电流(Ipp):5.5A@8/20us;峰值脉冲功率(Ppp):75W@8/20us;击穿电压(VBR):8.5V;,https://www.ti.com/cn/lit/ds/symlink/tpd2e2u06-q1.pdf

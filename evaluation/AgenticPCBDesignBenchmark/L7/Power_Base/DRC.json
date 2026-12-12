@@ -1,0 +1,46 @@
+[
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "c5ab0fd74b1811e8",
+        "sheet": "3f34bd4264509657",
+        "name": "$1N7"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "43ee8c33a6474697",
+        "sheet": "3f34bd4264509657",
+        "name": "$1N6"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "da3b374ad955f4c4",
+        "sheet": "3f34bd4264509657",
+        "name": "$1N12"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "e6572369154db58d",
+        "sheet": "3f34bd4264509657",
+        "name": "$1N30"
+      }
+    ]
+  }
+]

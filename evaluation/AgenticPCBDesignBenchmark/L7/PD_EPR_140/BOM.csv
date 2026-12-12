@@ -1,0 +1,48 @@
+﻿Board,LCSC,Qty,Ref,Manufacturer,MPN,Package,Library description,Datasheet
+L7-PD-EPR-140,C129187,1,U2502,TI(德州仪器),TMP302BDRLR,SOT-563_L1.6-W1.2-P0.50-LS1.6-BL,检测温度:-;精度:±0.2℃;接口类型:-;,https://www.ti.com/cn/lit/ds/symlink/tmp302.pdf
+L7-PD-EPR-140,C1350393,1,U501,MICROCHIP(美国微芯),24LC02B-I/ST,TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL,接口类型:I2C;存储容量:2Kbit;时钟频率(fc):400kHz;,https://item.szlcsc.com/datasheet/24LC02B-I%252FST/1440676.html
+L7-PD-EPR-140,C136279,2,C6501 C6503,PANASONIC(松下),25SVPF100M,CAP-SMD_BD8.0-L8.3-W8.3-FD,容值:100uF;精度:±20%;额定电压:25V;纹波电流:3.2A@100kHz;等效串联电阻(ESR):24mΩ@100kHz;类型:聚合物;,https://item.szlcsc.com/datasheet/25SVPF100M/147594.html
+L7-PD-EPR-140,C14663,12,C501 C502 C2501 C2504 C2505 C4501 C4503 C4504 C6506 C6507 C8509 C8510,YAGEO(国巨),CC0603KRX7R9BB104,C0603,容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+L7-PD-EPR-140,C15849,1,C8514,SAMSUNG(三星),CL10A105KB8NNNC,C0603,容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+L7-PD-EPR-140,C15850,3,C4502 C4505 C4506,SAMSUNG(三星),CL21A106KAYNNNE,C0805,容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html
+L7-PD-EPR-140,C16195147,1,C8505,SAMSUNG(三星),CL21B474KCYVPNE,C0805,容值:470nF;精度:±10%;额定电压:100V;温度系数:X7R;,https://item.szlcsc.com/datasheet/CL21B474KCYVPNE/17320224.html
+L7-PD-EPR-140,C190577,2,C4507 C4508,FH(风华),0603CG331J500NT,C0603,容值:330pF;精度:±5%;额定电压:50V;温度系数:C0G;,https://item.szlcsc.com/datasheet/0603CG331J500NT/211108.html
+L7-PD-EPR-140,C19191686,1,L8501,Coilcraft(线艺),XAL7030-222MEC,IND-SMD_L7.5-W7.5_XAL7030,电感值:2.2uH;精度:±20%;额定电流:12.9A;饱和电流(Isat):18A;,https://www.coilcraft.com/getmedia/0d05a05e-d55d-4a0c-911d-46bd73686633/xal7030.pdf
+L7-PD-EPR-140,C19272232,1,U6501,TI(德州仪器),BQ25756RRVR,TQFN-36_L6.0-W5.0-P0.50-BL-EP-1,工作电压:4.2V~70V;最大充电电流:20A;电池类型:磷酸铁锂电池；锂电池;电池节数:1~14;,https://item.szlcsc.com/datasheet/BQ25756RRVR/20548969.html
+L7-PD-EPR-140,C19666,2,C6508 C6509,SAMSUNG(三星),CL10A475KO8NNNC,C0603,容值:4.7uF;精度:±10%;额定电压:16V;温度系数:X5R;,https://item.szlcsc.com/datasheet/CL10A475KO8NNNC/20375.html
+L7-PD-EPR-140,C206030,1,Q2501,TI(德州仪器),CSD19536KCS,TO-220-3_L10.0-W4.5-P2.54-L,数量:1个N沟道;漏源电压(Vdss):100V;连续漏极电流(Id):150A;导通电阻(RDS(on)):3.2mΩ@6V;耗散功率(Pd):375W;阈值电压(Vgs(th)):3.2V;,https://www.ti.com/cn/lit/ds/symlink/csd19536kcs.pdf
+L7-PD-EPR-140,C2095452,1,R2501,VISHAY(威世),WSLF25122L000FEB,RES-SMD_L6.4-W3.0,电阻类型:采样电阻;阻值:2mΩ;精度:±1%;最大工作电压:-;功率:5W;温度系数:±70ppm/℃;安装方式:贴片;,https://item.szlcsc.com/datasheet/WSLF25122L000FEB/2187043.html
+L7-PD-EPR-140,C21189,1,R501,UNI-ROYAL(厚声),0603WAF0000T5E,R0603,电阻类型:厚膜电阻;阻值:0Ω;精度:±1%;功率:100mW;工作电压:75V;温度系数:-;,https://item.szlcsc.com/datasheet/0603WAF0000T5E/21903.html
+L7-PD-EPR-140,C22809,1,R2502,UNI-ROYAL(厚声),0603WAF1502T5E,R0603,电阻类型:厚膜电阻;阻值:15kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1502T5E/23536.html
+L7-PD-EPR-140,C22859,5,R6504 R8501 R8502 R8503 R8504,UNI-ROYAL(厚声),0603WAF100JT5E,R0603,电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:100mW;工作电压:75V;温度系数:±400ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF100JT5E/23586.html
+L7-PD-EPR-140,C22870,1,R6503,UNI-ROYAL(厚声),0603WAF1333T5E,R0603,电阻类型:厚膜电阻;阻值:133kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1333T5E/23597.html
+L7-PD-EPR-140,C22918,1,R6505,UNI-ROYAL(厚声),0603WAF2493T5E,R0603,电阻类型:厚膜电阻;阻值:249kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF2493T5E/23645.html
+L7-PD-EPR-140,C22961,1,R8508,UNI-ROYAL(厚声),0603WAF2203T5E,R0603,电阻类型:厚膜电阻;阻值:220kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF2203T5E/23688.html
+L7-PD-EPR-140,C22984,1,R8509,UNI-ROYAL(厚声),0603WAF3002T5E,R0603,电阻类型:厚膜电阻;阻值:30kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF3002T5E/23711.html
+L7-PD-EPR-140,C23000,1,R8506,UNI-ROYAL(厚声),0603WAF3012T5E,R0603,电阻类型:厚膜电阻;阻值:30.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF3012T5E/23727.html
+L7-PD-EPR-140,C23068,1,R8505,UNI-ROYAL(厚声),0603WAF5231T5E,R0603,电阻类型:厚膜电阻;阻值:5.23kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF5231T5E/23795.html
+L7-PD-EPR-140,C23162,2,R4501 R4502,UNI-ROYAL(厚声),0603WAF4701T5E,R0603,电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html
+L7-PD-EPR-140,C25803,2,R502 R2508,UNI-ROYAL(厚声),0603WAF1003T5E,R0603,电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html
+L7-PD-EPR-140,C25804,8,R2503 R2505 R2507 R4503 R4504 R6507 R6508 R6509,UNI-ROYAL(厚声),0603WAF1002T5E,R0603,电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html
+L7-PD-EPR-140,C25819,1,R2506,UNI-ROYAL(厚声),0603WAF4702T5E,R0603,电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF4702T5E/26562.html
+L7-PD-EPR-140,C25962,1,R6506,UNI-ROYAL(厚声),0603WAF2492T5E,R0603,电阻类型:厚膜电阻;阻值:24.9kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF2492T5E/26705.html
+L7-PD-EPR-140,C28233,4,C8501 C8502 C8503 C8504,SAMSUNG(三星),CL21B104KCFNNNE,C0805,容值:100nF;精度:±10%;额定电压:100V;温度系数:X7R;,https://item.szlcsc.com/datasheet/CL21B104KCFNNNE/28983.html
+L7-PD-EPR-140,C2870135,1,U8501,TI(德州仪器),TPS566231RQFR,VQFN-HR-9_2.0-W1.5-P0.5-TL_TI_RQF0009A,功能类型:降压型;工作电压:3V~18V;输出电压:600mV~7V;输出电流:6A;输出类型:可调;,https://www.ti.com/cn/lit/ds/symlink/tps566231.pdf
+L7-PD-EPR-140,C2887910,1,U502,TI(德州仪器),INA228AIDGSR,VSSOP-10_L3.0-W3.0-P0.50-LS4.9-BL,共模电压:-300mV~85V;,https://www.ti.com/cn/lit/ds/symlink/ina228.pdf
+L7-PD-EPR-140,C3911452,1,L6501,Coilcraft(线艺),XAL1510-472MED,IND-SMD_L16.2-W15.2,电感值:4.7uH;精度:±20%;额定电流:29A;饱和电流(Isat):39A;类型:磁胶屏蔽电感;,https://www.coilcraft.com/getmedia/cd1cef27-13f0-4568-8894-f7311475209b/xal1510.pdf
+L7-PD-EPR-140,C4216,1,R2504,UNI-ROYAL(厚声),0603WAF3302T5E,R0603,电阻类型:厚膜电阻;阻值:33kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;,https://item.szlcsc.com/datasheet/0603WAF3302T5E/4623.html
+L7-PD-EPR-140,C42166327,1,U4501,TI(德州仪器),TPS26750SRSMR,QFN-32_L4.0-W4.0-P0.40-BL-EP2.8,TPS26750 是一款高度集成的独立式 USB Type-C 和电力输送 (PD) 控制器，针对支持 USB-C PD 电源的应用进行了优化。TPS26750 集成了完全管理的电源路径与强大的保护功能，可提供完整的 USB-C PD 解决方案。TPS26750 还集成了对外部电池充电器 IC 的控制功能，可提高易用性并缩短产品面市时间。基于网络的直观 GUI 会使用清晰的方框图和简单的多选题，通过一些简单问题了解用户的应用需求。最后，GUI 将为用户的应用创建配置映像，从而显著降低竞争性 USBPD 解,https://www.ti.com.cn/cn/lit/ds/symlink/tps26750.pdf
+L7-PD-EPR-140,C424136,6,C2502 C2503 C6502 C6504 C8507 C8508,muRata(村田),GRM32ER71E226ME15L,C1210,容值:22uF;精度:±20%;额定电压:25V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM32ER71E226ME15L/417293.html
+L7-PD-EPR-140,C43131250,1,U4502,TI(德州仪器),TPD4S480RUKR,WQFN-20_L3.0-W3.0-P0.40-BL-EP1.7,,https://www.ti.com/lit/ds/symlink/tpd4s480.pdf
+L7-PD-EPR-140,C473333,4,Q6501 Q6502 Q6503 Q6504,TI(德州仪器),CSD19532Q5B,SON-8_L5.0-W6.0-P1.27-BL-1,数量:1个N沟道;漏源电压(Vdss):100V;连续漏极电流(Id):100A;导通电阻(RDS(on)):4.6mΩ@6V;耗散功率(Pd):195W;阈值电压(Vgs(th)):2.6V;,https://www.ti.com/cn/lit/ds/symlink/csd19532q5b.pdf
+L7-PD-EPR-140,C486026,1,U2501,TI(德州仪器),LM5069MM-1/NOPB,TSSOP-10_L3.0-W3.0-P0.50-LS4.9-BL,放大器数:-;共模电压:-;增益:-;带宽(-3db):-;,https://www.ti.com/cn/lit/ds/symlink/lm5069.pdf
+L7-PD-EPR-140,C488407,2,D6501 D6502,Slkor(萨科微),SS110,PMDS_L4.5-W2.6-LS5.0-RD,二极管配置:1个独立式;正向压降(Vf):850mV@1A;直流反向耐压(Vr):100V;整流电流:1A;,https://item.szlcsc.com/datasheet/SS110/498142.html
+L7-PD-EPR-140,C5346323,1,R8507,semitec(石冢),103AT-2,TH-2_103AT-2,,https://item.szlcsc.com/datasheet/103AT-2/6127580.html
+L7-PD-EPR-140,C55020595,1,J501,BXCONN(宝讯),AZ-PZ2.54-V11-1*16P,HDR-TH_AZ-PZ2.54-V11-1X16P,插针结构:1x16P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:16P;额定电流:3A;配合针长度:6mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;,https://item.szlcsc.com/datasheet/AZ-PZ2.54-V11-1*16P/58613885.html
+L7-PD-EPR-140,C57112,1,C8515,FH(风华),0603B103K500NT,C0603,容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/0603B103K500NT/58143.html
+L7-PD-EPR-140,C727149,2,Q2502 Q2503,TWGMC(迪嘉),2N7002,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):7.5Ω@10V;耗散功率(Pd):200mW;阈值电压(Vgs(th)):2.5V;,https://item.szlcsc.com/datasheet/2N7002/774254.html
+L7-PD-EPR-140,C77097,1,C6505,muRata(村田),GRM31CR72A105KA01L,C1206,容值:1uF;精度:±10%;额定电压:100V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM31CR72A105KA01L/78224.html
+L7-PD-EPR-140,C844913,2,R6501 R6502,VISHAY(威世),WSLP25125L000FEA,R2512,电阻类型:-;阻值:5mΩ;精度:±1%;功率:3W;温度系数:±110ppm/℃;,https://item.szlcsc.com/datasheet/WSLP25125L000FEA/904487.html
+L7-PD-EPR-140,C84494,8,C4509 C4510 C4511 C4512 C4513 C8511 C8512 C8513,muRata(村田),GRM32ER71A476KE15L,C1210,容值:47uF;精度:±10%;额定电压:10V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM32ER71A476KE15L/85664.html
+L7-PD-EPR-140,C86043,1,C8506,muRata(村田),GRM21BR71H474KA88L,C0805,容值:470nF;精度:±10%;额定电压:50V;温度系数:X7R;,https://item.szlcsc.com/datasheet/GRM21BR71H474KA88L/87219.html
+L7-PD-EPR-140,C91368,1,C8516,FH(风华),0603CG330J500NT,C0603,容值:33pF;精度:±5%;额定电压:50V;温度系数:C0G;,https://item.szlcsc.com/datasheet/0603CG330J500NT/92557.html

@@ -1,0 +1,24 @@
+[
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "c7b3026452ae7693",
+        "sheet": "6ac7228da32240f9",
+        "name": "$1N7"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "43fca021037adc3e",
+        "sheet": "6ac7228da32240f9",
+        "name": "$1N6"
+      }
+    ]
+  }
+]
