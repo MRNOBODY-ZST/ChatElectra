@@ -1,5 +1,7 @@
 # ChatElectra
 
+**在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
+
 继续开发请从 [Agent 开发交接（2026-12-11）](docs/Agent_Handoff_2026-12-11.md) 开始。文中列出已发布版本、可复算的实机证据、未提交工作及下一项整板实验。
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。

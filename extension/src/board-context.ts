@@ -21,7 +21,7 @@ export async function activeBoard(api: EDA, expectedBoardId?: string) {
   // EDMT_EditorDocumentType.PCB is wire value 3. The editor SDK declares
   // ambient enums, but a CLI or iframe need not have a runtime enum binding.
   if (!doc?.uuid || !doc.tabId || doc.documentType !== 3) {
-    throw new BoardAccessError('NO_ACTIVE_PCB', '请打开 PCB 编辑页并将焦点切到目标 PCB。');
+    throw new BoardAccessError('NO_ACTIVE_PCB', '请激活 PCB 标签。工程首页可先调用 listProjectBoards，再用 projectId 和 boardId 调用 openProjectBoard。');
   }
   if (expectedBoardId !== undefined && doc.uuid !== expectedBoardId) {
     throw new BoardAccessError('BOARD_CHANGED', '当前 PCB 与请求的工程不一致，请重新读取目标板。');

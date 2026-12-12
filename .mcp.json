@@ -15,6 +15,11 @@
         "knowledge/mcp_server.py"
       ]
     },
+    "chatelectra_online": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["companion/online_mcp.py", "--board-only"]
+    },
     "chatelectra_workbench": {
       "type": "stdio",
       "command": "python",

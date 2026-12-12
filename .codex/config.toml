@@ -11,3 +11,8 @@ args = ["knowledge/mcp_server.py"]
 command = "python"
 args = ["companion/workbench_mcp.py"]
 tool_timeout_sec = 250
+
+[mcp_servers.chatelectra_online]
+command = "python"
+args = ["companion/online_mcp.py", "--board-only"]
+tool_timeout_sec = 200

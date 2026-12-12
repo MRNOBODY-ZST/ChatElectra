@@ -14,6 +14,7 @@ import { diagnoseConnection, inspectRegion } from './region';
 import { createPathWriter } from './route-path';
 import { createRouting } from './routing';
 import { createBoardReview } from './review';
+import { createOnline, type OnlineMethods } from './online';
 
 type Fields = Record<string, unknown>;
 type Parameter = [name: string, type: string, description: string, required?: boolean];
@@ -63,7 +64,7 @@ const paging: Parameter[] = [
 ];
 const job: Parameter[] = [['jobId', 'string', '本次扩展激活期间创建的作业 ID', true]];
 
-export function registerBridge(api: EDA, review = createBoardReview(api)) {
+export function registerBridge(api: EDA, review = createBoardReview(api), methods?: OnlineMethods) {
   const host = createHost(api);
   const gate = createBoardWriteGate();
   const creation = projectCreation(api,gate);
@@ -77,7 +78,7 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
                     call: (fields: Fields) => unknown) {
     const keys = params.map(([key]) => key);
     const example = `return await external.chatElectra.${name}(${exampleArgs});`;
-    api.sys_ExternalApi.register('chatElectra', name, async (input?: unknown) => {
+    const invoke = async (input?: unknown) => {
       try {
         const fields = readFields(input, keys);
         for (const [key, type, , required] of params) {
@@ -89,12 +90,14 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
         if (error instanceof BoardAccessError) throw new Error(`[${error.code}] ${error.message}`);
         throw error;
       }
-    }, {
+    };
+    if (api.sys_ExternalApi) api.sys_ExternalApi.register('chatElectra', name, invoke, {
       title: name, description,
       params: params.map(([key, type, desc, required = false]) => ({ name: key, type, description: desc, required })),
       returns: { type: 'object', description: 'JSON 工程结果。写操作检查 state、返回的副本标识和回读字段。' },
       example
     });
+    methods?.set(name, {invoke, description, params});
     names.push(name);
   }
   try {
@@ -199,25 +202,43 @@ export function registerBridge(api: EDA, review = createBoardReview(api)) {
         ['requestId','string','本次重铺独立的幂等键',true]], '__CLI__.args', refill.applyRouteCopyRefill);
     register('cancelRoute', '请求取消本会话已知作业，保留 PCB 副本。', job, '__CLI__.args', routing.cancelRoute);
   } catch (error) {
-    for (const name of names) api.sys_ExternalApi.unregister('chatElectra', name);
+    methods?.clear();
+    for (const name of names) api.sys_ExternalApi?.unregister('chatElectra', name);
     throw error;
   }
   return names;
 }
 
 let installed: string[] | undefined;
+const methods: OnlineMethods = new Map();
+let online: ReturnType<typeof createOnline>;
 let reviewMenu: ReturnType<typeof createBoardReview> | undefined;
 export function activate() {
   reviewMenu ??= createBoardReview(eda);
-  installed ??= registerBridge(eda, reviewMenu);
+  installed ??= registerBridge(eda, reviewMenu, methods);
+  online ??= createOnline(eda, methods);
 }
+function pair(write: boolean) {
+  activate();
+  eda.sys_Dialog.showInputDialog('粘贴 online_pair 返回的本机配对码',
+    write ? '允许读取工程和在工程内写入副本，可能同步到云端。' : '允许读取工程、切换 PCB、定位、截图和预览。',
+    write ? '连接 MCP · 允许副本写入' : '连接 MCP · 只读', 'password', '', {}, value => {
+      if (!value) return;
+      try { online.connect(value, write); }
+      catch (error) { eda.sys_Dialog.showInformationMessage(String(error) + '。请检查配对码和外部交互权限。'); }
+    });
+}
+export function pairReadOnly() { pair(false); }
+export function pairCopies() { pair(true); }
+export function disconnectOnline() { online?.close(); }
+export function deactivate() { disconnectOnline(); }
 export function pinReviewSource() { activate(); return reviewMenu!.pinMenu(); }
 export function compareReviewBoard() { activate(); return reviewMenu!.compareMenu(); }
 
 export function showStatus() {
   activate();
   eda.sys_Dialog.showInformationMessage(
-    `ChatElectra ${manifest.version} · ${installed!.length} 个工程接口\n\n从 Codex 或 Claude Code 使用嘉立创官方 MCP 连接本编辑器。\n命名空间：external.chatElectra`,
+    `ChatElectra ${manifest.version} · ${installed!.length} 个工程接口\n本机 WebSocket：${online.status()}\n可用 online_sessions 核对连接。\n官方 MCP：external.chatElectra\n读板前请激活 PCB 标签，或先列出工程目录。`,
     'ChatElectra 桥接状态'
   );
 }
