@@ -1,5 +1,7 @@
 # ChatElectra
 
+[L0–L8 硬件设计 Benchmark](evaluation/AgenticPCBDesignBenchmark/README.md) 收录 36 块板的可编辑原理图、出题 Prompt、逐板评分表和本地计分工具。
+
 **在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
 
 继续开发请从 [Agent 开发交接（2026-12-11）](docs/Agent_Handoff_2026-12-11.md) 开始。文中列出已发布版本、可复算的实机证据、未提交工作及下一项整板实验。

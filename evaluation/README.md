@@ -1,5 +1,7 @@
 # ChatElectra 工程评测
 
+[L0–L8 硬件设计 Benchmark](AgenticPCBDesignBenchmark/README.md) 支持从题面复现原理图，也可从工程副本开始测试 PCB 设计。按板选题请查看[评分细则](AgenticPCBDesignBenchmark/Scoring.md)。临时成绩和运行记录可放在 `AgenticPCBDesignBenchmark/runs/`，该目录已由 Git 忽略。
+
 [本地基线和人工打分](BENCH.md)可一次运行检索、DDR4 合成判例和几何微任务，并用历史板图生成两套新盲码。
 
 20 个几何微任务和六个上游板族的输入、预算、预期断言先于运行冻结在提交 `21802e1`。数据分成合成几何回归、源板导入准备、完整 LCEDA 原生验证三种证据，分别统计。
