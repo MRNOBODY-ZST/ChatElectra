@@ -21,6 +21,12 @@
 
 每板同目录含 BOM、Pin-to-Net、Netlist、Open-nets、DRC 及 Review。Ku 和 Ka 子目录下分别有阵元、转换器、片选、频率窗口、杂散和功率表，可运行 `python tables.py` 重建这六类 CSV。表中目标和规划连接单独验收，不能视为电气连通证明。
 
+## A1 参测任务 · 封装自建
+
+[第 27.4 节](writing-block.md) 定义交付物。每板提交封装清单，按器件列出位号、完整料号、封装代号、来源、库版本、复用或自建、检查报告与 HOLD。两版完全相同的料号和封装可以共用一份库文件，但需分别验证工程绑定。当前 A0 工程不含参测者的自建答案。
+
+对圆形焊盘 BGA，可运行 `python check_bga.py reference.csv readback.csv`。两个 UTF-8 CSV 表头均为 `Ball,X_mm,Y_mm,Diameter_mm`，列出全部实体球对应的 PCB 铜焊盘。统一到器件本体中心、PCB 顶视、向右为正 X、向上为正 Y。裁判从原厂图及核定焊盘规则独立建立 reference，参测者从保存后的 EDA 库对象导出 readback。不得用同一生成表充当两份输入。默认精确比较，仅在有工具舍入依据时指定 `--tolerance-mm`。返回码 0 表示几何一致，1 表示存在差异，2 表示输入无效。阻焊、钢网、装配及电气映射仍要单独审查。
+
 ## 按信号路径审查
 
 1. **DIGITAL** 的 P1 为 3.3 V 维护域，含 QSPI 候选、调试排针、复位和温度采样。P2 为 SFP+ 插座与 [TPS3430](https://www.ti.com/lit/ds/symlink/tps3430.pdf) 看门狗，禁发默认拉高。看门狗输出与复位链还需按 POR 条件组合。GT、模块电源滤波、启动容量、eMMC、第二组 TX 控制器及电平转换未定。严禁将维护排针直接接到未知 Bank。

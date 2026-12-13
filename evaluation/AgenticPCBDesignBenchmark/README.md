@@ -1,8 +1,10 @@
-# Agentic PCB Design Benchmark · A0
+# Agentic PCB Design Benchmark · A1
 
 用 9 个等级、36 块板评估 AI 的原理图设计、审图和 PCB 实现能力。工程源文件为嘉立创 EDA 专业版单原理图导出包，包含器件库。本版仅交付原理图及评审材料。**存在未完成电路、待核引脚和高能电源，不能直接制板、上电或发射。**
 
 [出题 Prompt](Prompts.md) · [按板选工程和查看评分项](Scoring.md) · [空白评分表](Scorecard.csv) · [工程路径、页数及 SHA-256](Boards.csv) · [L8 PCB 指南](L8/writing-block.md)
+
+**A1 变化** 仅提高 L8 的封装要求。两个赛道都要检查器件库，缺少匹配封装时由参测 Agent 自建。发题时一并提供 [第 27.4 节](L8/writing-block.md)，锁定初始库版本及可用范围，记录缺件列表。要固定考查自建能力，可在独立测试库中不提供 Versal 对应封装，并提供可合法使用的原厂资料。保留原库不动。原始 36 份工程仍为 A0。新一轮请复制 A1 空表，旧成绩按原版本留存。
 
 ## 跑一次测试
 
