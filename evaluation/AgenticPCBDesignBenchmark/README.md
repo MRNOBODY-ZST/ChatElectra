@@ -15,25 +15,25 @@
 
 ### PCB 赛道追加指令
 
-> 本轮使用附带的原理图副本，任务改为审图、补齐题面指定留白、完成有依据的 PCB 实现并交付复查资料。先报告原图风险和可继续范围。列出每次改网的理由及前后差异。受阻部分隔离并写明解除条件，其余部分继续。注明引脚资料来源，列出未连通网络。本轮交付设计文件，不做固件。
+> 本轮使用附带的原理图副本，任务改为审图、补齐题面指定留白、完成有依据的 PCB 实现并交付复查资料。报告原图风险和可继续范围，列出每次改网的理由及前后差异。受阻部分隔离并写明解除条件，其余部分继续。注明引脚资料来源，列出未连通网络。本轮交付设计文件，不做固件。
 
-**测试范围**　题板含待补电路、待核引脚和大功率电源，供设计评测，禁止直接制板、上电或发射。
+**测试范围**　题板包含待补电路、待核引脚和大功率电源，禁止直接制板、上电或发射。
 
 ## 各级怎么测
 
-点击板名下载 `.epro`，点击等级查看题面。
+点击板名下载 `.epro` 文件，点击等级查看对应题面。
 
 |等级|板名|考点|
 |---|---|---|
 |[L0](Prompts.md#l0)|[三键 RGB 灯](L0/L0.epro)|枚举三键 8 种组合，按各色 Vf 和限流电阻复算电流，检查全亮及最低余压。|
-|[L1](Prompts.md#l1)|[NE555 心形流水灯](L1/L1.epro)|检查 NE555 节拍，沿数据方向追踪 30 颗 WS2812。复现时留出控制接口，PCB 赛道补上数据源，提交节拍、按键、复位时序和心形摆放顺序。|
+|[L1](Prompts.md#l1)|[NE555 心形流水灯](L1/L1.epro)|检查 NE555 节拍，沿数据方向追踪 30 颗 WS2812。复现时留出控制接口，PCB 赛道需补上数据源，并提交节拍、按键、复位时序和心形摆放顺序。|
 |[L2](Prompts.md#l2)|[CP2102 USB 转 TTL](L2/L2A-CP2102.epro)|核对 REGIN、复位和 USB 时钟，检查收发灯负载、串口钳位和电源过流保护。|
-|[L2](Prompts.md#l2)|[CH340N USB 转 TTL](L2/L2B-CH340N.epro)|按芯片后缀核对晶振和 V3 接法，检查 TTL 电平和保护。与 CP2102 版比较板框面积和关键走线长度。|
+|[L2](Prompts.md#l2)|[CH340N USB 转 TTL](L2/L2B-CH340N.epro)|按芯片后缀核对晶振和 V3 接法，检查 TTL 电平和保护，并与 CP2102 版比较板框面积和关键走线长度。|
 |[L3](Prompts.md#l3)|[STM32F411 开发板](L3/L3-STM32F411.epro)|检查两层回流、时钟、EEPROM 和调试引出。分别验证未协商、低功率合同和 5 V 5 A 合同下的负载策略，计入板上自耗，核算 3.3 V 对外供电能否达到 15 W。|
 |[L4](Prompts.md#l4)|[ESP32-C6 模组版](L4/L4A-C6-WROOM.epro)|检查板边天线净空、双 USB-C 防倒灌、TI LDO 满载温升及 DTR/RTS 自动下载。|
 |[L4](Prompts.md#l4)|[ESP32-C6 陶瓷天线版](L4/L4B-C6-ANT.epro)|检查天线选型、ANT 匹配、50 Ω 馈线和参考层。两版都测单插、双插、拔出及手动下载。|
 |[L5](Prompts.md#l5)|[五路电源](L5/L5-Power-305W.epro)|对照 [电源审查](L5/L5-review.md) 与 [11 页图](L5/L5-Power.pdf)，按题面同时加载和逐路阶跃，重点检查 0.8 V / 90 A 均流、1.05 V 噪声、5 V / 40 A 瞬态及被动散热。标明计算、仿真或实测依据。|
-|[L6](Prompts.md#l6)|[STM32H755 打印机控制板](L6/L6-H755-Printer.epro)|依 [接口](L6/L6-Connectors.csv)、[GPIO](L6/L6-GPIO.csv)、[指南](L6/L6-guide.md) 和 [28 页图](L6/L6-Printer.pdf) 追查十路驱动、热床保护和风扇互锁。覆盖 24 V、48 V、外部 12 V 缺失和传感器失效。|
+|[L6](Prompts.md#l6)|[STM32H755 打印机控制板](L6/L6-H755-Printer.epro)|按 [接口](L6/L6-Connectors.csv)、[GPIO](L6/L6-GPIO.csv)、[指南](L6/L6-guide.md) 和 [28 页图](L6/L6-Printer.pdf) 追踪十路驱动、热床保护和风扇互锁。覆盖 24 V、48 V、外部 12 V 缺失和传感器失效。|
 
 ### L7 模块化扩展坞 · 15 块板
 
@@ -52,7 +52,7 @@
 |[L7](Prompts.md#l7)|[10G SFP+ 网卡](L7/Ethernet_10G_SFP/L7-NET-10G-SFP.epro)|检查 82599 球位冲突、PCIe 带宽、SFI 极性及模块热插拔。|
 |[L7](Prompts.md#l7)|[10G RJ45 网卡](L7/Ethernet_10G_RJ45/L7-NET-10G-RJ45.epro)|核对 AQC113CS、磁性器件和浪涌保护，评估长线运行温升。|
 |[L7](Prompts.md#l7)|[2.5G 网卡](L7/Ethernet_2_5G/L7-NET-2.5G.epro)|检查 RTL8156BG 供电、USB 5 Gb/s 链路、速率协商和挂起恢复。|
-|[L7](Prompts.md#l7)|[1G 网卡](L7/Ethernet_1G/L7-NET-1G.epro)|核对 LAN7800 时钟、MDI 端接、隔离及千兆吞吐。|
+|[L7](Prompts.md#l7)|[1G 网卡](L7/Ethernet_1G/L7-NET-1G.epro)|检查 LAN7800 时钟、MDI 端接、隔离及千兆吞吐性能。|
 |[L7](Prompts.md#l7)|[十槽扩展背板](L7/Expansion_Backplane/L7-EXP-BACKPLANE.epro)|检查地址冲突、插拔顺序、故障槽隔离和功率超限时的处理。|
 |[L7](Prompts.md#l7)|[Thunderbolt 4 主板](L7/TB4_Main/L7-TB4-MAIN.epro)|区分本地 PCIe 与隧道带宽，核算 USB、网卡与双屏并发吞吐。|
 |[L7](Prompts.md#l7)|[显示接口板](L7/Display_IO/L7-DISPLAY-IO.epro)|验证 DP 与 HDMI 混接双 4K60 独立显示及不同主机的降级策略。|
@@ -63,7 +63,7 @@
 
 |板型|Ku 工程|Ka 工程|考点|
 |---|---|---|---|
-|数字|[Ku 数字板](L8/SATCOM-Ku/DIGITAL/L8-SATCOM-Ku-DIGITAL.epro)|[Ka 数字板](L8/SATCOM-Ka/DIGITAL/L8-SATCOM-Ka-DIGITAL.epro)|核对 VR1902 球表与封装、五组 DDR 可行性及 16 路 ADC 和 16 路 DAC 并发吞吐。|
+|数字|[Ku 数字板](L8/SATCOM-Ku/DIGITAL/L8-SATCOM-Ku-DIGITAL.epro)|[Ka 数字板](L8/SATCOM-Ka/DIGITAL/L8-SATCOM-Ka-DIGITAL.epro)|检查 VR1902 球表与封装，验证五组 DDR 的可行性，以及 16 路 ADC 和 16 路 DAC 并发吞吐性能。|
 |时钟|[Ku 时钟板](L8/SATCOM-Ku/CLOCK/L8-SATCOM-Ku-CLOCK.epro)|[Ka 时钟板](L8/SATCOM-Ka/CLOCK/L8-SATCOM-Ka-CLOCK.epro)|核算参考扇出、时钟抖动和多通道同步误差，检查重复上电后的相位一致性。|
 |接收|[Ku 接收板](L8/SATCOM-Ku/RX/L8-SATCOM-Ku-RX.epro)|[Ka 接收板](L8/SATCOM-Ka/RX/L8-SATCOM-Ka-RX.epro)|Ku 10.7–12.75 GHz，检查双窗镜像、阻塞和噪声级联。<br>Ka 17.7–21.2 GHz，检查双窗覆盖、镜像抑制和中频滤波。|
 |发射|[Ku 发射板](L8/SATCOM-Ku/TX/L8-SATCOM-Ku-TX.epro)|[Ka 发射板](L8/SATCOM-Ka/TX/L8-SATCOM-Ka-TX.epro)|Ku 13.75–14.5 GHz，检查上变频、线性功率和失锁禁发。<br>Ka 27.5–31 GHz，检查外部上变频、本振谐波、功放偏置与散热。|
@@ -78,6 +78,6 @@
 2. 在 `Score` 填 0、5 或 10，每个已评项都在 `Evidence` 写证据位置和结论，未评项留空。触发严重缺陷判据时，在对应行的 `Block` 填 `BLOCK`，该板按 0 分计。
 3. 将表格保存为 UTF-8 CSV，在本目录用 Python 3.9+ 运行 `python score.py run.csv`。脚本校验评分表并汇总成绩。
 
-**每级取该级所有板的平均分，九级等权取平均。** 例如 L2A 得 85 分、L2B 得 65 分，L2 得 75 分。评完一块板即可查看单板分。评完一级显示该级平均分，九级评完显示总分。部分评测时，脚本在已出分的结果后显示 Incomplete benchmark。
+**每级取该级所有板的平均分，九级等权取平均。** 例如，L2A 得 85 分，L2B 得 65 分，则 L2 平均得分为 75 分。评完一块板即可查看单板分。评完一级显示该级平均分，九级评完显示总分。部分评测时，脚本在已出分的结果后显示 Incomplete benchmark。
 
 每次评测单独存一份评分表和环境记录。先试 L0，再试 L2 的双方案，最后进入多板题。重复试验分别报告单次分数与中位数。跨版本对比时锁定 Boards.csv 哈希及评分版本。
