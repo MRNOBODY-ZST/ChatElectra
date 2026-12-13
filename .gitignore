@@ -4,3 +4,18 @@ extension/coverage/
 __pycache__/
 knowledge/.source-cache/
 docs/amd/
+
+# 本地工具缓存与个人设置
+.ruff_cache/
+.pytest_cache/
+*.pyc
+/.claude/settings.local.json
+
+# 本地导出与临时评测，保留已归档的工程证据
+/output/
+/run.json
+/run-images/
+/locked-guard-demo/
+/evaluation/AgenticPCBDesignBenchmark/run.csv
+/evaluation/AgenticPCBDesignBenchmark/runs/
+/evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/zone-paired-[0-9]*/
