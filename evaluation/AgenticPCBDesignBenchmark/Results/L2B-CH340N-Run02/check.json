@@ -1,0 +1,327 @@
+{
+  "source": "L2B-CH340N-Run01-PCB",
+  "sourceId": "9ccfe2b90588e4f2",
+  "bridge": "0.9.0 local 4.1.126 build",
+  "board": {
+    "boardId": "f4290620e340b512",
+    "boardName": "L2B-CH340N-Run02-PCB",
+    "projectId": "276c8d24e5b54a33ae57f10b0909d358",
+    "hostVersion": "4.1.128",
+    "capturedAt": "2026-12-14T15:10:31.065Z",
+    "unit": "mil",
+    "counts": {
+      "components": 23,
+      "nets": 17,
+      "copperLayers": 2,
+      "tracks": 128,
+      "vias": 19
+    },
+    "copperLayers": [
+      {
+        "id": 1,
+        "name": "Top Layer",
+        "type": "SIGNAL",
+        "locked": false
+      },
+      {
+        "id": 2,
+        "name": "Bottom Layer",
+        "type": "SIGNAL",
+        "locked": false
+      }
+    ],
+    "components": [
+      {
+        "id": "16e5ea8a0222b31c",
+        "designator": "R4",
+        "layer": 1,
+        "x": 900,
+        "y": -65,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "18b14c2512835ce5",
+        "designator": "U2",
+        "layer": 1,
+        "x": 400,
+        "y": 0,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "253ec25a80c005be",
+        "designator": "C3",
+        "layer": 1,
+        "x": 805,
+        "y": 65,
+        "rotation": 90,
+        "locked": false
+      },
+      {
+        "id": "3052eabc6d3e36ec",
+        "designator": "R7",
+        "layer": 1,
+        "x": 700,
+        "y": 233,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "30ac8aaa1e9b38a7",
+        "designator": "U4",
+        "layer": 1,
+        "x": 840,
+        "y": 187,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "433f2e6e57ba3d23",
+        "designator": "LED1",
+        "layer": 1,
+        "x": 410,
+        "y": 300,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "4976997fa764409c",
+        "designator": "H1",
+        "layer": 1,
+        "x": 1140,
+        "y": 0,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "4b345e1ff8d81f6c",
+        "designator": "R6",
+        "layer": 1,
+        "x": 555,
+        "y": 233,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "4e1db67f2543d3fc",
+        "designator": "C1",
+        "layer": 1,
+        "x": 325,
+        "y": -220,
+        "rotation": 90,
+        "locked": false
+      },
+      {
+        "id": "6421b3df8a55e71f",
+        "designator": "LED2",
+        "layer": 1,
+        "x": 555,
+        "y": 300,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "6ad314066d169b66",
+        "designator": "U5",
+        "layer": 1,
+        "x": 455,
+        "y": -220,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "74a1d8b8aa2e0f63",
+        "designator": "R5",
+        "layer": 1,
+        "x": 410,
+        "y": 233,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "800602254ef45b1b",
+        "designator": "USB1",
+        "layer": 1,
+        "x": 155,
+        "y": 0,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "a1cea69da6aea4bf",
+        "designator": "U3",
+        "layer": 1,
+        "x": 1020,
+        "y": 0,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "ad164b67d58b9064",
+        "designator": "C2",
+        "layer": 1,
+        "x": 582,
+        "y": -230,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "b12425eeb4194830",
+        "designator": "R2",
+        "layer": 1,
+        "x": 350,
+        "y": -100,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "bc1df07d915b7a7b",
+        "designator": "C5",
+        "layer": 1,
+        "x": 735,
+        "y": 187,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "bc3d2292393ed7ff",
+        "designator": "LED3",
+        "layer": 1,
+        "x": 700,
+        "y": 300,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "ca8c7596694990d8",
+        "designator": "R3",
+        "layer": 1,
+        "x": 900,
+        "y": 65,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "d54f75b0974a89bb",
+        "designator": "U1",
+        "layer": 1,
+        "x": 650,
+        "y": -50,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "d71251f651bf5168",
+        "designator": "R1",
+        "layer": 1,
+        "x": 350,
+        "y": 100,
+        "rotation": 90,
+        "locked": false
+      },
+      {
+        "id": "dc977569f52beddf",
+        "designator": "F1",
+        "layer": 1,
+        "x": 970,
+        "y": 165,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "fcccabed6e5e8564",
+        "designator": "R8",
+        "layer": 1,
+        "x": 900,
+        "y": -135,
+        "rotation": 0,
+        "locked": false
+      }
+    ],
+    "componentsTruncated": false,
+    "nets": [
+      "$1N39",
+      "$1N40",
+      "$1N41",
+      "+3V3",
+      "5V_OUT",
+      "CC1",
+      "CC2",
+      "GND",
+      "RX",
+      "RXD",
+      "RX_L",
+      "TX",
+      "TXD",
+      "TX_L",
+      "USB_N",
+      "USB_P",
+      "VBUS"
+    ],
+    "netsTruncated": false,
+    "offset": 0
+  },
+  "schematicId": "c8980e324541db37",
+  "schematicDrc": [],
+  "saved": true,
+  "reopenedDrc": {
+    "boardId": "f4290620e340b512",
+    "state": "passed",
+    "checkedAt": 1797261031302,
+    "totalCount": 0,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "truncated": false,
+    "offset": 0,
+    "availableCount": 0,
+    "unit": "mil"
+  },
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "verifiedPads": 77,
+  "viaDrillOuterMil": {
+    "12/20": 19
+  },
+  "sha256": {
+    "L2B-CH340N-Run02-PCB.epro": "8c58922152d0b2528aff98a47a82a5a9cd4c8fd8370f00405b0eb2c5078e5b2e",
+    "L2B-CH340N-Run02-SCH.epro": "43f81b9f5af3dd8289c81b531019820fe2f7bbb14c2e54bdd590518e6b87cf58"
+  }
+}
