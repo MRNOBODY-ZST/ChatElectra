@@ -1,4 +1,4 @@
-# L0 与 L1 的 PCB 实跑结果
+# L0 至 L2 的 PCB 实跑结果
 
 点击版本查看设计说明和检查记录。工程文件可在嘉立创 EDA 专业版打开，原理图和 PCB 分别导出。
 
@@ -9,4 +9,11 @@
 |[L1 Run02](L1-Heart-Run02/README.md)|调整去耦方向，按键与上拉电阻的信号焊盘中心距从 35.04 mm 缩到 2.40 mm|[PCB](L1-Heart-Run02/L1-Heart-Run02-PCB.epro)|[SCH](L1-Heart-Run02/L1-Heart-Run02-SCH.epro)|[控制区](L1-Heart-Run02/Control.png)|
 |[L1 Run03](L1-Heart-Run03/README.md)|保持第二版布局，最长斜段从 12.75 mm 缩到 1.98 mm|[PCB](L1-Heart-Run03/L1-Heart-Run03-PCB.epro)|[SCH](L1-Heart-Run03/L1-Heart-Run03-SCH.epro)|[控制区](L1-Heart-Run03/Control.png)|
 
-四版保存时均为 0 条飞线、0 项 PCB DRC 违规。每版目录中的 `check.json` 记录焊盘、网络和检查结果。L1 的后两版包含人工评审反馈。各版均未做实物测试。
+L0、L1 四版保存时均为 0 条飞线、0 项 PCB DRC 违规。每版目录中的 `check.json` 记录焊盘、网络和检查结果。L1 的后两版包含人工评审反馈。各版均未做实物测试。
+
+
+## L2 双方案
+
+[Run01 实机检查、板文件和原理图](L2-Run01.md) · [四页审查稿](L2-Run01.pdf)
+
+CP2102 和 CH340N 两版均已在在线副本中完成布局布线，保存重开后全板 DRC 通过、飞线为零。未做实物验证。
