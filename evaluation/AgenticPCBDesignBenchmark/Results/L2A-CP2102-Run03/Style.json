@@ -1,0 +1,517 @@
+{
+  "Run02": {
+    "file": "L2A-CP2102-Run02-PCB.epro",
+    "pcb": "PCB/f4d5059896fdec32c2be941c861a2654.epcb",
+    "longAboveMm": 2.0,
+    "nets": [
+      "$1N39",
+      "$1N40",
+      "$1N41",
+      "+3V3",
+      "5V_OUT",
+      "CC1",
+      "CC2",
+      "GND",
+      "RST_N",
+      "RX",
+      "RXD",
+      "RX_L",
+      "TX",
+      "TXD",
+      "TX_L",
+      "USB_N",
+      "USB_P",
+      "VBUS"
+    ],
+    "specialNets": [
+      "USB_N",
+      "USB_P"
+    ],
+    "general": {
+      "lines": 129,
+      "arcsNotMeasured": 0,
+      "directions": {
+        "horizontal": 40,
+        "vertical": 26,
+        "diagonal45": 53,
+        "other": 10,
+        "zero": 0
+      },
+      "totalMm": 165.63057912820662,
+      "diagonalMm": 76.09532512820661,
+      "longest": {
+        "id": "e158",
+        "net": "VBUS",
+        "layer": 2,
+        "startMil": [
+          910,
+          195
+        ],
+        "endMil": [
+          815,
+          290
+        ],
+        "lengthMm": 3.4124973260062785,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      "longCount": 8,
+      "review": [
+        {
+          "id": "e158",
+          "net": "VBUS",
+          "layer": 2,
+          "startMil": [
+            910,
+            195
+          ],
+          "endMil": [
+            815,
+            290
+          ],
+          "lengthMm": 3.4124973260062785,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e118",
+          "net": "+3V3",
+          "layer": 1,
+          "startMil": [
+            785,
+            -30
+          ],
+          "endMil": [
+            870,
+            -115
+          ],
+          "lengthMm": 3.053287081163512,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e67",
+          "net": "RXD",
+          "layer": 1,
+          "startMil": [
+            885,
+            250
+          ],
+          "endMil": [
+            805,
+            330
+          ],
+          "lengthMm": 2.873681958742129,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e132",
+          "net": "VBUS",
+          "layer": 1,
+          "startMil": [
+            230,
+            95
+          ],
+          "endMil": [
+            155,
+            20
+          ],
+          "lengthMm": 2.694076836320746,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e108",
+          "net": "+3V3",
+          "layer": 1,
+          "startMil": [
+            870,
+            -135
+          ],
+          "endMil": [
+            800,
+            -205
+          ],
+          "lengthMm": 2.514471713899363,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e77",
+          "net": "RXD",
+          "layer": 1,
+          "startMil": [
+            930,
+            -135
+          ],
+          "endMil": [
+            870,
+            -75
+          ],
+          "lengthMm": 2.155261469056597,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e133",
+          "net": "VBUS",
+          "layer": 1,
+          "startMil": [
+            380,
+            235
+          ],
+          "endMil": [
+            320,
+            175
+          ],
+          "lengthMm": 2.155261469056597,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e146",
+          "net": "VBUS",
+          "layer": 1,
+          "startMil": [
+            595,
+            -170
+          ],
+          "endMil": [
+            535,
+            -230
+          ],
+          "lengthMm": 2.155261469056597,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e39",
+          "net": "$1N39",
+          "layer": 1,
+          "startMil": [
+            439.66,
+            233
+          ],
+          "endMil": [
+            439.488,
+            300.005
+          ],
+          "lengthMm": 1.7019326072857406,
+          "kind": "other",
+          "deviationMil": 0.172,
+          "angleDeg": 89.85292,
+          "long": false
+        },
+        {
+          "id": "e41",
+          "net": "$1N41",
+          "layer": 1,
+          "startMil": [
+            729.66,
+            233
+          ],
+          "endMil": [
+            729.567,
+            300
+          ],
+          "lengthMm": 1.7018016394365236,
+          "kind": "other",
+          "deviationMil": 0.093,
+          "angleDeg": 89.92047,
+          "long": false
+        },
+        {
+          "id": "e40",
+          "net": "$1N40",
+          "layer": 1,
+          "startMil": [
+            584.66,
+            233
+          ],
+          "endMil": [
+            584.532,
+            299.998
+          ],
+          "lengthMm": 1.7017523057137542,
+          "kind": "other",
+          "deviationMil": 0.128,
+          "angleDeg": 89.89054,
+          "long": false
+        },
+        {
+          "id": "e46",
+          "net": "TX",
+          "layer": 1,
+          "startMil": [
+            943,
+            65
+          ],
+          "endMil": [
+            982.6,
+            25.59
+          ],
+          "lengthMm": 1.4190641753620592,
+          "kind": "other",
+          "deviationMil": 0.13435,
+          "angleDeg": 44.86222,
+          "long": false
+        },
+        {
+          "id": "e51",
+          "net": "RX",
+          "layer": 1,
+          "startMil": [
+            943,
+            -65
+          ],
+          "endMil": [
+            982.6,
+            -25.59
+          ],
+          "lengthMm": 1.4190641753620592,
+          "kind": "other",
+          "deviationMil": 0.13435,
+          "angleDeg": 44.86222,
+          "long": false
+        },
+        {
+          "id": "e174",
+          "net": "GND",
+          "layer": 1,
+          "startMil": [
+            350,
+            -129.66
+          ],
+          "endMil": [
+            380,
+            -100
+          ],
+          "lengthMm": 1.0715415607880079,
+          "kind": "other",
+          "deviationMil": 0.240416,
+          "angleDeg": 44.67348,
+          "long": false
+        },
+        {
+          "id": "e60",
+          "net": "GND",
+          "layer": 1,
+          "startMil": [
+            707.44,
+            187
+          ],
+          "endMil": [
+            707,
+            145
+          ],
+          "lengthMm": 1.0668585393462435,
+          "kind": "other",
+          "deviationMil": 0.44,
+          "angleDeg": 89.39978,
+          "long": false
+        },
+        {
+          "id": "e168",
+          "net": "GND",
+          "layer": 1,
+          "startMil": [
+            507.44,
+            -200
+          ],
+          "endMil": [
+            535,
+            -170
+          ],
+          "lengthMm": 1.034735522042227,
+          "kind": "other",
+          "deviationMil": 1.725341,
+          "angleDeg": 47.42735,
+          "long": false
+        },
+        {
+          "id": "e176",
+          "net": "GND",
+          "layer": 1,
+          "startMil": [
+            380.512,
+            299.995
+          ],
+          "endMil": [
+            380,
+            330
+          ],
+          "lengthMm": 0.7622379477250131,
+          "kind": "other",
+          "deviationMil": 0.512,
+          "angleDeg": 89.02241,
+          "long": false
+        },
+        {
+          "id": "e162",
+          "net": "GND",
+          "layer": 1,
+          "startMil": [
+            1057.4,
+            0
+          ],
+          "endMil": [
+            1055,
+            25
+          ],
+          "lengthMm": 0.637919369199588,
+          "kind": "other",
+          "deviationMil": 2.4,
+          "angleDeg": 84.51641,
+          "long": false
+        }
+      ]
+    },
+    "special": {
+      "lines": 21,
+      "arcsNotMeasured": 0,
+      "directions": {
+        "horizontal": 12,
+        "vertical": 2,
+        "diagonal45": 7,
+        "other": 0,
+        "zero": 0
+      },
+      "totalMm": 24.296850468654956,
+      "diagonalMm": 4.2379624686549535,
+      "longest": {
+        "id": "e23",
+        "net": "USB_N",
+        "layer": 1,
+        "startMil": [
+          193,
+          29.53
+        ],
+        "endMil": [
+          174,
+          10.53
+        ],
+        "lengthMm": 0.6824994652012556,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": false
+      },
+      "longCount": 0,
+      "review": []
+    }
+  },
+  "Run03": {
+    "file": "L2A-CP2102-Run03-PCB.epro",
+    "pcb": "PCB/2b0e97c51707848851861778a056ea53.epcb",
+    "longAboveMm": 2.0,
+    "nets": [
+      "$1N39",
+      "$1N40",
+      "$1N41",
+      "+3V3",
+      "5V_OUT",
+      "CC1",
+      "CC2",
+      "GND",
+      "RST_N",
+      "RX",
+      "RXD",
+      "RX_L",
+      "TX",
+      "TXD",
+      "TX_L",
+      "USB_N",
+      "USB_P",
+      "VBUS"
+    ],
+    "specialNets": [
+      "USB_N",
+      "USB_P"
+    ],
+    "general": {
+      "lines": 141,
+      "arcsNotMeasured": 0,
+      "directions": {
+        "horizontal": 45,
+        "vertical": 36,
+        "diagonal45": 60,
+        "other": 0,
+        "zero": 0
+      },
+      "totalMm": 172.11118679670176,
+      "diagonalMm": 55.202352796701774,
+      "longest": {
+        "id": "e94",
+        "net": "VBUS",
+        "layer": 1,
+        "startMil": [
+          320,
+          -135
+        ],
+        "endMil": [
+          280,
+          -95
+        ],
+        "lengthMm": 1.4368409793710646,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": false
+      },
+      "longCount": 0,
+      "review": []
+    },
+    "special": {
+      "lines": 21,
+      "arcsNotMeasured": 0,
+      "directions": {
+        "horizontal": 12,
+        "vertical": 2,
+        "diagonal45": 7,
+        "other": 0,
+        "zero": 0
+      },
+      "totalMm": 24.296850468654956,
+      "diagonalMm": 4.2379624686549535,
+      "longest": {
+        "id": "e18",
+        "net": "USB_N",
+        "layer": 1,
+        "startMil": [
+          193,
+          29.53
+        ],
+        "endMil": [
+          174,
+          10.53
+        ],
+        "lengthMm": 0.6824994652012556,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": false
+      },
+      "longCount": 0,
+      "review": []
+    }
+  }
+}
