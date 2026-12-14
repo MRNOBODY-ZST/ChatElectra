@@ -20,6 +20,8 @@ description: 只读复核 USB Type-C / USB-C 的 ESD 顺序、后焊空间、正
 
 **本 Skill 只审不布。** ChatElectra 的布线流程 [route-selected-nets](../route-selected-nets/SKILL.md) 不布差分对、时钟、受控阻抗网和等长网。这里审的正是这些网；发现问题后回报给工程师，不要尝试用它改线。
 
+混合网络整板审查时，按[通用布线风格](../pcb-routing-style/SKILL.md)另查普通支路。专项网络按实际电气要求评估，不套用普通网的长斜线参考值。
+
 ## USB Type-C 接口专项检查
 
 遇到 Type-C 母座或 USB-C 转串口板，先读 [Type-C 接口检查表](references/usb-type-c.md)。按实际引脚区分 USB 2.0 与全功能接口，用厂商指南确定限值。仅审接口时，聚焦保护链、后焊间隙、CC 和正反插路径。

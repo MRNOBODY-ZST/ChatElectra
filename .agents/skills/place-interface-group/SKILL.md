@@ -18,6 +18,8 @@ description: 在嘉立创 EDA Pro 的既有 PCB 中预览和调整一组普通�
 | BGA 扇出、RF 匹配、电源回路 | 这些的关键几何要对应的设计资料，先[按用途查资料](../lookup-pcb-knowledge/SKILL.md) |
 | 移完之后要换走线 | [replace-eco-traces](../replace-eco-traces/SKILL.md) 或 [route-selected-nets](../route-selected-nets/SKILL.md) |
 
+为布线安排位姿时，先读[通用布线风格](../pcb-routing-style/SKILL.md)。比较各方案的出线方向、相邻焊盘队列和可用通道，给后续布线保留直出空间。
+
 ## 第 1 步：先记下不能动的东西
 
 工程意图决定位姿。动手前记录：

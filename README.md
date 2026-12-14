@@ -45,6 +45,8 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 | 工程师要做什么 | 入口 |
 |---|---|
+| 整板布线或改线前选择走线方向，交付时检查横平竖直、长斜线和非标准角度 | [通用布线风格与几何复核](.agents/skills/pcb-routing-style/SKILL.md) · [离线统计脚本](.agents/skills/pcb-routing-style/scripts/trace_style.py) |
+| 复核 USB-C 正反插、保护链、后焊间隙和差分回流 | [Type-C 接口检查表](.agents/skills/review-highspeed-layout/references/usb-type-c.md) |
 | 查一个规则的出处、适用型号或工具行为 | [查阅 PCB 知识](.agents/skills/lookup-pcb-knowledge/SKILL.md) · [离线知识库及检索示例](knowledge/README.md) |
 | 看飞线被哪个对象挡住，或查验全部可走层是否形成闭合锁铜环 | [诊断飞线](.agents/skills/diagnose-ratline/SKILL.md) |
 | 为 1–3 条普通双焊盘信号规划候选，并在一个副本中应用 | [布线 Skill](.agents/skills/route-selected-nets/SKILL.md) · [多网共享通道实测](tests/cases/shared-corridor/README.md) |
@@ -75,7 +77,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
 
-开发主线提供 26 个任务 Skill，其中 16 个按原厂文档做只读审查。知识库含 297 张卡、85 份有版本的来源和 687 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 333 道有证据开发题中首位命中 297 道、前五命中 333 道，另有 33 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
+开发主线提供 27 个任务 Skill，其中 16 个按原厂文档做只读审查。知识库含 297 张卡、85 份有版本的来源和 687 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 333 道有证据开发题中首位命中 297 道、前五命中 333 道，另有 33 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
 工程配置提供三个 MCP 服务。
 

@@ -27,6 +27,8 @@ description: 在嘉立创 EDA Pro 布局改位后，为已有明确旧线的普�
 - 新路径是连续的八向线段（水平、垂直、45°）。
 - 要替换的旧铜是该层上**同层、未锁的直线**。
 
+先按[通用布线风格](../pcb-routing-style/SKILL.md)比较旧线与候选的方向、转角和通道占用。只替换已授权的图元，回读时使用相同网络范围复查。
+
 ## 第 1 步：确认能力和身份
 
 1. 读 `bridgeInfo` 的方法表，确认有 `previewEcoRoute` 和 `applyEcoRouteCopy`。

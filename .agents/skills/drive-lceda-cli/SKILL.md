@@ -11,6 +11,8 @@ description: 通过嘉立创 EDA 专业版官方 CLI 或其 stdio MCP 操作编�
 
 完整的命令、API 分类、等待接口、文件格式和故障表在 [references/lceda-cli.md](references/lceda-cli.md)。本文件只讲必须先知道的规则和固定流程。
 
+通过 CLI 规划或验收 PCB 走线时，先读[通用布线风格](../pcb-routing-style/SKILL.md)。按坐标直接创建铜线和整板批量绘制也要复查实际几何。
+
 ## 什么时候用，什么时候不用
 
 | 要做的事 | 用什么 |

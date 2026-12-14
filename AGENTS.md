@@ -4,6 +4,12 @@
 
 每个提交聚焦一个目的，提交说明写清改了什么。只暂存与本次改动有关的文件。
 
+## PCB 布线约定
+
+整板设计、为走线安排布局、自动布线、手工指定路径、局部改线和验收都先读 [pcb-routing-style](.agents/skills/pcb-routing-style/SKILL.md)。普通走线尽量横平竖直，主干平行，转角用短 45° 过渡。高速、高频、射频及其他受约束网络优先保证信号完整性和关键回路。Type-C 接口同时查[专项检查表](.agents/skills/review-highspeed-layout/references/usb-type-c.md)。
+
+预览时比较焊盘直出和斜出。交付前按实际回读单列最长斜段、长斜段数量、非标准角度和保留原因，与 DRC 和飞线结果分开。整板任务不能只查正在优化的接口，局部任务不扩大改线范围。
+
 ## 通过 ChatElectra 操作嘉立创 EDA
 
 Codex 和 Claude Code 是 AI 入口。在可信工程内使用项目的官方 LCEDA stdio MCP 配置。工具发现、调用示例和参数见 [工程桥接使用说明](README.md)。
