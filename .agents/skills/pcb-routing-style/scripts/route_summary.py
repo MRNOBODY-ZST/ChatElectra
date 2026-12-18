@@ -15,7 +15,7 @@ LABELS = {
     "mixed-width": "线宽变化",
     "ambiguous-cut": "拆线后连接不确定",
     "below-threshold": "未达节省门槛",
-    "no-shorter-found": "未找到更短走法",
+    "no-shorter-found": "未找到更短同层走法",
     "budget-exhausted": "搜索预算不足",
     "shorter-candidate": "存在同层候选",
     "two-via-candidate": "存在双孔捷径",
@@ -27,7 +27,7 @@ LABELS = {
     "project": "原位回层",
     "reroute": "同层重走",
     "with-placement": "器件改位",
-    "with-neighbor": "邻线重排",
+    "with-neighbor": "联动重排",
 }
 
 
@@ -49,13 +49,27 @@ def markdown(report):
         "",
         (
             f"报告范围含 {totals['nets']} 网、{totals['lines']} 条直线、{totals['vias']} 颗过孔。"
-            f"搜索步长 {settings['gridMil']:g} mil，同层节省参考值 {settings['minSavingMm']:g} mm，"
+            f"搜索步长 {settings['gridMil']:g} mil，窗口向外扩展 {settings['marginMil']:g} mil，"
+            f"每次最多搜索 {settings['maxStates']} 个状态，每支路最多比较 {settings['maxAttachments']} 个接入组合。"
+            f"同层节省参考值 {settings['minSavingMm']:g} mm，"
             f"长斜线复核参考值 {settings['longMm']:g} mm。"
         ),
         "",
         f"- 支路 {counts(totals['branchStatus'])}",
         f"- 过孔 {counts(totals['viaStatus'])}",
     ]
+    for key, label in (
+        ("signalNets", "指定普通信号"),
+        ("specialNets", "指定专项保护"),
+        ("neighborNets", "允许联动的邻网"),
+    ):
+        if settings[key]:
+            lines.append(f"- {label} " + "、".join(map(code, settings[key])))
+    if board["rulesMil"]:
+        rules = board["rulesMil"]
+        lines.append(
+            f"- 间距筛查下限（mil）　线间 {rules['track']:g}，焊盘与孔 {rules['other']:g}，板边 {rules['edge']:g}"
+        )
     if settings["bridgeMil"]:
         size = settings["bridgeMil"]
         lines.append(
@@ -100,15 +114,24 @@ def markdown(report):
             keys = code(", ".join(pair["viaIds"]))
             hits = pair.get("projection", {}).get("blockers", [])
             why = "，原位回层受阻于 " + "、".join(code(h["id"]) for h in hits) if hits else ""
-            notes.append(f"  - {keys} {LABELS[pair['status']]}{why}")
-            for a in pair["alternatives"]:
+            notes.append(
+                f"  - {keys} 跨层段 {pair['excursion']['lengthMm']:.3f} mm，{LABELS[pair['status']]}{why}"
+            )
+            short_options = {
+                t["optionIndex"]
+                for t in pair.get("localTrials", [])
+                if t.get("style") == "short-corners" and "optionIndex" in t
+            }
+            for index, a in enumerate(pair["alternatives"]):
                 change = a["changes"]
                 label = LABELS[a["kind"]]
                 if "pose" in a:
                     pose = a["pose"]
                     label += f" {code(pose['ref'])} ({pose['dx']:g}, {pose['dy']:g}) mil，{pose['angle']}°"
                 if len(change) > 1:
-                    label += " 与 " + code(change[1]["net"])
+                    label += " " + code(change[1]["net"])
+                if index in short_options:
+                    label += "（短转角）"
                 before = sum(c["beforeMm"] for c in change)
                 after = sum(c["route"]["lengthMm"] for c in change)
                 longest = max(c["route"]["longestDiagonalMm"] for c in change)
