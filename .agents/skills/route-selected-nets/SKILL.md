@@ -47,6 +47,8 @@ description: 在嘉立创 EDA 专业版为指定普通双焊盘网规划避障�
 
 按[通用布线风格](../pcb-routing-style/SKILL.md)比较焊盘直出和斜出、主干方向与短 45° 转角。预览后检查实际候选的长斜线、碎线和绕行。专项网络仍按上面的适用范围分流。
 
+已有布线需诊断绕路或多余过孔时，用[离线路线复核](../pcb-routing-style/references/route-audit.md)比较现有支路和替代路径。其输出只供评审，不能充当本流程的 `baselineId` 或写入请求。
+
 两种等价入口，任选其一。
 
 **工作台工具**（`chatelectra_workbench`）：
