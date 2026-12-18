@@ -4,7 +4,7 @@
 
 **在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
 
-继续开发请从 [Agent 开发交接（2026-12-11）](docs/Agent_Handoff_2026-12-11.md) 开始。文中列出已发布版本、可复算的实机证据、未提交工作及下一项整板实验。
+**当前进度**　[2026-12-19 开发交接](docs/Agent_Handoff_2026-12-19.md) 记录 L0 至 L2 的回归结果，以及绕行检测器和过孔必要性分析器的用法。可直接看 [L2A 同层、换层和邻线重排对照](docs/evidence/route-audit/L2A-options.md)。已发布版本与历史实机证据见[前次交接](docs/Agent_Handoff_2026-12-11.md)。
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 
@@ -46,6 +46,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 | 工程师要做什么 | 入口 |
 |---|---|
 | 整板布线或改线前选择走线方向，交付时检查横平竖直、长斜线和非标准角度 | [通用布线风格与几何复核](.agents/skills/pcb-routing-style/SKILL.md) · [离线统计脚本](.agents/skills/pcb-routing-style/scripts/trace_style.py) |
+| 找出绕远的支路，检查哪些过孔有同层替代，比较重排邻线和器件改位的代价 | [绕行检测与过孔必要性分析](.agents/skills/pcb-routing-style/references/route-audit.md) · [只读脚本](.agents/skills/pcb-routing-style/scripts/route_audit.py) |
 | 复核 USB-C 正反插、保护链、后焊间隙和差分回流 | [Type-C 接口检查表](.agents/skills/review-highspeed-layout/references/usb-type-c.md) |
 | 查一个规则的出处、适用型号或工具行为 | [查阅 PCB 知识](.agents/skills/lookup-pcb-knowledge/SKILL.md) · [离线知识库及检索示例](knowledge/README.md) |
 | 看飞线被哪个对象挡住，或查验全部可走层是否形成闭合锁铜环 | [诊断飞线](.agents/skills/diagnose-ratline/SKILL.md) |

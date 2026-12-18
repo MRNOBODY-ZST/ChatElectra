@@ -21,3 +21,5 @@ CP2102 和 CH340N 两版均已在在线副本中完成布局布线，保存重�
 [Run02 Type-C 修订与正反插路径](L2-Run02.md) 保留 Run01 的器件摆放，调整 ESD 附近的差分走线并加宽 CC1、CC2。两版保存重开后均为 0 条飞线、0 项 PCB DRC 违规。
 
 [Run03 全板走线修订与几何统计](L2-Run03.md) · [四页审查稿](L2-Run03.pdf)。两版普通走线均无超过 2 mm 的斜段，保存重开后飞线和 DRC 违规均为零。
+
+**Run03 绕行与过孔复核**　[L2A 整板](../../../docs/evidence/route-audit/L2A.md) · [L2B 整板](../../../docs/evidence/route-audit/L2B.md) · [RXD 和 RX_L 方案对照](../../../docs/evidence/route-audit/L2A-options.md) · [复算命令](../../../docs/Agent_Handoff_2026-12-19.md#复算)。这些离线候选未写入原板，也未继承原板的 DRC 结论。
