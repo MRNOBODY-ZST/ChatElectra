@@ -1,4 +1,4 @@
-"""Screen exported PCB branches for shorter octilinear routes. Read-only, never edits a board."""
+"""只读复核 PCB 绕行和成对过孔，输出离线几何候选 JSON，不写入工程。"""
 
 import argparse
 import json
@@ -25,6 +25,7 @@ try:
     )
     from route_topology import Network
     from shapely.errors import GEOSException
+    from via_audit import review_vias
 except ImportError as exc:
     if exc.name and exc.name.startswith("shapely"):
         sys.exit("布线复核需要 Shapely 2，安装命令为 python3 -m pip install shapely==2.1.2")
@@ -145,9 +146,12 @@ def analyze(board, *, signals=(), special=(), nets=(), budget=None):
     networks = {name: Network(board, name) for name in selected}
     results = []
     statuses = Counter()
+    via_status = Counter()
     for name, net in networks.items():
         reason = veto(net, signals, special)
         paths = [search_branch(net, b, budget, reason) for b in net.branches]
+        vias, reviews = review_vias(net, budget, reason)
+        via_status.update(v["status"] for v in vias)
         results.append(
             {
                 "net": name,
@@ -156,6 +160,8 @@ def analyze(board, *, signals=(), special=(), nets=(), budget=None):
                 "viaCount": len(net.vias),
                 "totalMm": mm(net.total),
                 "branches": paths,
+                "vias": vias,
+                "viaPairs": reviews,
             }
         )
         statuses.update(p["status"] for p in paths)
@@ -185,6 +191,9 @@ def analyze(board, *, signals=(), special=(), nets=(), budget=None):
             "lines": sum(len(n.lines) for n in networks.values()),
             "branches": sum(statuses.values()),
             "branchStatus": dict(statuses),
+            "vias": sum(via_status.values()),
+            "viaStatus": dict(via_status),
+            "viaPairs": sum(len(row["viaPairs"]) for row in results),
         },
         "networks": results,
     }
