@@ -167,3 +167,30 @@ class DetourTests(unittest.TestCase):
         self.assertEqual(c["shortCorners"]["longCount"], 0)
         self.assertGreater(c["shortCorners"]["savedMm"], 0.5)
         self.assertEqual(sha, hashlib.sha256(L2A.read_bytes()).digest())
+
+    def test_markdown_cli_flags_partial_input_and_unconfirmed_roles(self):
+        script = ROOT / ".agents/skills/pcb-routing-style/scripts/route_audit.py"
+
+        def call(*args):
+            return subprocess.run(
+                [sys.executable, str(script), *map(str, args), "--format", "markdown"],
+                capture_output=True,
+                encoding="utf-8",
+                check=False,
+            )
+
+        report = call(L2A, "--net", "RX_L", "--signal-net", "RX_L", "--neighbor-net", "RXD")
+        self.assertEqual(report.returncode, 0, report.stderr)
+        self.assertIn("e317", report.stdout)
+        self.assertIn("-0.338", report.stdout)
+        self.assertIn("+0.703", report.stdout)
+        self.assertIn("e70, e72", report.stdout)
+        self.assertNotIn("e64, e67", report.stdout)
+        inventory = call(L2A)
+        self.assertIn("--signal-net", inventory.stdout)
+        self.assertNotIn("## 候选比较", inventory.stdout)
+        with tempfile.TemporaryDirectory() as tmp:
+            partial = call(fixture(tmp, *loop()), "--signal-net", "S")
+            self.assertNotEqual(partial.returncode, 0)
+            self.assertIn("missing-clearance-or-edge-rule", partial.stdout)
+            self.assertNotIn("## 候选比较", partial.stdout)

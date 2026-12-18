@@ -1,4 +1,4 @@
-"""只读复核 PCB 绕行和成对过孔，输出离线几何候选 JSON，不写入工程。"""
+"""只读复核 PCB 绕行和成对过孔，输出离线几何候选，不写入工程。"""
 
 import argparse
 import json
@@ -33,6 +33,7 @@ except ImportError as exc:
         sys.exit("布线复核需要 Shapely 2，安装命令为 python3 -m pip install shapely==2.1.2")
     raise
 
+from route_summary import markdown
 from trace_style import MM_PER_MIL
 
 # Never infer permission from a name. These are additional vetoes, not a classifier.
@@ -223,6 +224,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path, help="PCB 1.8 .epro 或 .epcb")
     parser.add_argument("--pcb", help="多板包的 PCB/xxx.epcb 路径")
+    parser.add_argument(
+        "--format", choices=("json", "markdown"), default="json", help="详细 JSON 或中文 Markdown 摘要"
+    )
     parser.add_argument("--net", action="append", default=[], help="仅报告这个网，仍保留全板障碍。可重复")
     parser.add_argument("--signal-net", action="append", default=[], help="允许试算的普通信号网，可重复")
     parser.add_argument("--special-net", action="append", default=[], help="保护的专项网络，可重复")
@@ -273,7 +277,11 @@ def main():
             poses=[Pose.parse(t) for t in args.try_pose],
             bridge=ViaSize.parse(args.bridge_mil) if args.bridge_mil else None,
         )
-        print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+        print(
+            markdown(report)
+            if args.format == "markdown"
+            else json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)
+        )
     except (OSError, ValueError, BadZipFile, GEOSException, TypeError, IndexError, KeyError) as error:
         parser.error(f"无法复核 {error}")
     if board.issues:
