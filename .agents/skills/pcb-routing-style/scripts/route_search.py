@@ -149,9 +149,13 @@ class Space:
         self.obstacles = []
         nearby = board.nearby(box(*window), self.radius + board.rules.other)
         for item in [*nearby, *extra]:
-            if item.id in removed or item.layer not in (layer, ALL):
+            if item.id in removed or (layer != ALL and item.layer not in (layer, ALL)):
                 continue
-            if item.net == net:
+            if layer == ALL:
+                # A new through via must avoid pads and holes on both sides,
+                # including same-net pads. No via-in-pad assumptions.
+                gap = board.rules.other
+            elif item.net == net:
                 # Keep other branches intact. Do not let a new wire short-cut
                 # through an unrelated same-net terminal along the way.
                 if any(item.at(p) for p in anchors):

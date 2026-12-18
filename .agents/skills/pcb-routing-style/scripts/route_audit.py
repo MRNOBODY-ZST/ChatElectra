@@ -10,6 +10,7 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 try:
+    from bridge_trial import ViaSize, bridge_trial
     from local_reroute import Pose
     from pcb_geometry import EPS, read_layout
     from route_search import (
@@ -57,7 +58,7 @@ def labels(net, layer, points):
     return [sorted(net.terminals.get((layer, p), ())) for p in points]
 
 
-def search_branch(net, branch, budget, reason):
+def search_branch(net, branch, budget, reason, bridge):
     start, end = branch.ends
     ideal = octile(start, end)
     info = path_info(branch.points, branch.layer, branch.width, budget.long_mm)
@@ -122,6 +123,8 @@ def search_branch(net, branch, budget, reason):
                 best["shortCorners"] = style
         limit = size - EPS * 2
     info.update(trials=trials)
+    if bridge and trials:
+        info["bridge"] = bridge_trial(net, branch, pairs, bridge, budget, limit)
     if best:
         return dict(info, status="shorter-candidate", candidate=best)
     if not trials:
@@ -131,7 +134,7 @@ def search_branch(net, branch, budget, reason):
     return dict(info, status="no-shorter-found")
 
 
-def analyze(board, *, signals=(), special=(), nets=(), budget=None, neighbors=(), poses=()):
+def analyze(board, *, signals=(), special=(), nets=(), budget=None, neighbors=(), poses=(), bridge=None):
     """Only engineer-confirmed ordinary signals get speculative reroutes."""
     budget = budget or Budget()
     signals, special, nets = map(set, (signals, special, nets))
@@ -158,9 +161,11 @@ def analyze(board, *, signals=(), special=(), nets=(), budget=None, neighbors=()
     results = []
     statuses = Counter()
     via_status = Counter()
+    bridge_status = Counter()
     for name, net in networks.items():
         reason = veto(net, signals, special)
-        paths = [search_branch(net, b, budget, reason) for b in net.branches]
+        paths = [search_branch(net, b, budget, reason, bridge) for b in net.branches]
+        bridge_status.update(p["bridge"]["status"] for p in paths if "bridge" in p)
         vias, reviews = review_vias(net, budget, reason, helpers, poses)
         via_status.update(v["status"] for v in vias)
         results.append(
@@ -198,6 +203,7 @@ def analyze(board, *, signals=(), special=(), nets=(), budget=None, neighbors=()
             "specialNets": sorted(special),
             "neighborNets": sorted(neighbors),
             "poses": [vars(p) for p in poses],
+            "bridgeMil": vars(bridge) if bridge else None,
         },
         "totals": {
             "nets": len(results),
@@ -206,6 +212,7 @@ def analyze(board, *, signals=(), special=(), nets=(), budget=None, neighbors=()
             "branchStatus": dict(statuses),
             "vias": sum(via_status.values()),
             "viaStatus": dict(via_status),
+            "bridgeStatus": dict(bridge_status),
             "viaPairs": sum(len(row["viaPairs"]) for row in results),
         },
         "networks": results,
@@ -242,6 +249,9 @@ def main():
     )
     parser.add_argument("--clearance-mil", type=float, help="显式净距下限")
     parser.add_argument("--edge-mil", type=float, help="板边间距下限")
+    parser.add_argument(
+        "--bridge-mil", metavar="DRILL,OUTER", help="可选，按指定孔径和外径 mil 对比增加两孔的跨层捷径"
+    )
     args = parser.parse_args()
     try:
         board = read_layout(args.file, args.pcb, args.clearance_mil, args.edge_mil)
@@ -261,6 +271,7 @@ def main():
             budget=budget,
             neighbors=args.neighbor_net,
             poses=[Pose.parse(t) for t in args.try_pose],
+            bridge=ViaSize.parse(args.bridge_mil) if args.bridge_mil else None,
         )
         print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
     except (OSError, ValueError, BadZipFile, GEOSException, TypeError, IndexError, KeyError) as error:
