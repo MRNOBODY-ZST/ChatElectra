@@ -115,9 +115,14 @@ export function reviewSnapshots(before, after) {
   const drc = compareSnapshots(before, after);
   const summary = [before,after].map(({boardId,projectId,projectLinkWindow}) => ({boardId,projectId,projectLinkWindow}));
   const script = fileURLToPath(new URL('../../../../evaluation/drc_schematic_context.py', import.meta.url));
-  const result = spawnSync('python', ['-B', script], {
+  const configured = process.env.CHATELECTRA_PYTHON;
+  const verify = executable => spawnSync(executable, ['-B', script], {
     input:JSON.stringify(summary), encoding:'utf8', windowsHide:true, timeout:15000, maxBuffer:2*1024*1024,
   });
+  let result = verify(configured || 'python');
+  // A python3-only installation is common on macOS. Never hide a verifier
+  // failure, a timeout, or a broken explicitly configured interpreter.
+  if (!configured && result.error?.code === 'ENOENT') result = verify('python3');
   const context = result.status === 0 ? JSON.parse(result.stdout) : {
     source:{status:'unknown'}, copy:{status:'unknown'}, comparison:'unknown',
     reason:'schematic-context-verifier-unavailable', netlistConsistency:'unverified',

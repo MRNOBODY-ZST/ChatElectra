@@ -125,6 +125,12 @@ test('actual Key-Gle geometry and contacts stay distinct from the missing schema
       {cwd:work,encoding:'utf8',windowsHide:true});
     assert.equal(cli.status,0,cli.stderr);
     assert.deepEqual(JSON.parse(cli.stdout),result);
+    const unavailable = spawnSync(process.execPath,[script,'compare','--before','source.json','--after','copy.json'],
+      {cwd:work,encoding:'utf8',windowsHide:true,env:{...process.env,CHATELECTRA_PYTHON:join(work,'missing-python')}});
+    const missing = JSON.parse(unavailable.stdout);
+    assert.equal(missing.schematicContext.reason,'schematic-context-verifier-unavailable');
+    assert.equal(missing.schematicContext.comparison,'unknown');
+    assert.equal(missing.schematicContext.netlistConsistency,'unverified');
   } finally {
     await Promise.all(['source.json','copy.json'].map(file=>rm(join(work,file),{force:true})));
     await rmdir(work);

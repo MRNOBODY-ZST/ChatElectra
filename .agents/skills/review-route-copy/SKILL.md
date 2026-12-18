@@ -161,6 +161,8 @@ node $audit compare --before './before.json' --after './after.json'
 
 B 节的 `capture` 命令在 DRC 开始前和末页读完后各读一次活动 PCB、Physical Board、原理图和图页（已装 0.5.1 扩展即可）。离线 `compare` 通过 Python 3.11+ 复用项目的双向配对核验器。
 
+可用 `CHATELECTRA_PYTHON` 指定解释器路径。未指定时先用 `python`，找不到这个命令才尝试 `python3`。若返回 `schematic-context-verifier-unavailable`，保留配对状态为未知，修复解释器后用相同快照重跑。
+
 `schematicContext.source` 和 `.copy` 分别是两块板的状态：
 
 | 状态 | 含义 |
