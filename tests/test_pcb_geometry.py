@@ -1,0 +1,102 @@
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from importlib.util import find_spec
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "evaluation/AgenticPCBDesignBenchmark/Results"
+L2A = next(RESULTS.glob("L2A*Run03/*PCB.epro"))
+sys.path.insert(0, str(ROOT / ".agents/skills/pcb-routing-style/scripts"))
+HAS_GEOMETRY = find_spec("shapely") is not None
+if HAS_GEOMETRY:
+    from pcb_geometry import Item, LineString, Point, read_layout
+
+
+def fixture(directory, *rows):
+    path = Path(directory) / "test.epcb"
+    data = [
+        ["DOCTYPE", "PCB", "1.8"],
+        ["LAYER", 1, "TOP"],
+        ["LAYER", 2, "BOTTOM"],
+        ["LAYER", 11, "OUTLINE"],
+        ["LAYER", 12, "MULTI"],
+        ["POLY", "frame", 0, "", 11, 1, [-30, -100, "L", 250, -100, 250, 150, -30, 150, -30, -100]],
+        *rows,
+    ]
+    path.write_text("\n".join(map(json.dumps, data)), encoding="utf-8")
+    return path
+
+
+@unittest.skipUnless(HAS_GEOMETRY, "install shapely==2.1.2 for route audits")
+class Geometry(unittest.TestCase):
+    def test_saved_pin_maps_and_transforms(self):
+        for f in sorted(RESULTS.glob("*/*-PCB.epro")):
+            with self.subTest(file=f.name):
+                board = read_layout(f)
+                self.assertEqual(board.issues, [])
+                self.assertTrue(board.outline.is_valid)
+                self.assertEqual(board.rules.track, 4.0157)
+                self.assertEqual(board.rules.edge, 11.811)
+                pins = f.parent / "Pins.csv"
+                if not pins.exists():
+                    continue
+                with pins.open(encoding="utf-8-sig", newline="") as fh:
+                    entries = list(csv.DictReader(fh))
+                self.assertEqual(len(entries), board.counts["pad"])
+                for row in entries:
+                    pad = board.by_id[row["Ref"] + "." + row["Pin"]]
+                    self.assertEqual(pad.net, row["Net"])
+                    expected = Point(float(row["X_mil"]), float(row["Y_mil"]))
+                    # The saved pin tables are rounded to 0.1 mil on each axis.
+                    self.assertLess(pad.geom.centroid.distance(expected), 0.072, pad.id)
+
+    def test_drill_polygon_and_copper_layers(self):
+        b = read_layout(L2A, clearance=8, edge=16)
+        self.assertEqual((b.rules.track, b.rules.other, b.rules.edge), (8, 8, 16))
+        self.assertEqual((b.counts["line"], b.counts["via"], b.counts["hole"]), (162, 27, 2))
+        self.assertEqual(b.by_id["USB1.A1B12"].geom.geom_type, "Polygon")
+        self.assertEqual(b.by_id["USB1.1"].layer, 0)
+        self.assertAlmostEqual(b.by_id["U1.25"].geom.centroid.y, 108.425)
+        self.assertEqual(b.by_id["e70"].drill, 12)
+        self.assertEqual(b.pours, {"GND"})
+        self.assertFalse(b.by_id["e71"].touches(b.by_id["e317"]))
+        self.assertTrue(b.by_id["e70"].touches(b.by_id["e71"]))
+
+    def test_distance_includes_radii(self):
+        wire = Item("a", "line", "S", 1, LineString([(0, 0), (100, 0)]), 4)
+        self.assertTrue(wire.touches(Item("v", "via", "S", 0, Point(30, 14), 10)))
+        self.assertFalse(wire.touches(Item("v", "via", "S", 0, Point(30, 14.1), 10)))
+
+    def test_missing_rules_library_and_unknown_geometry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = fixture(
+                tmp, ["COMPONENT", "U", 0, 1, 0, 0, 0], ["ARC", "curve", 0, "S", 1], ["KEEPOUT", "k"]
+            )
+            b = read_layout(f)
+            self.assertIn("missing-footprint-library", b.issues)
+            self.assertIn("missing-clearance-or-edge-rule", b.issues)
+            self.assertIn("unsupported-copper/curve", b.issues)
+            self.assertIn("unsupported-object/KEEPOUT", b.issues)
+            self.assertEqual(read_layout(f, clearance=6, edge=10).rules.other, 6)
+            z = Path(tmp) / "many.epro"
+            with ZipFile(z, "w") as archive:
+                archive.write(f, "PCB/a.epcb")
+                archive.write(f, "PCB/b.epcb")
+            with self.assertRaises(ValueError):
+                read_layout(z)
+            self.assertIn("missing-or-bottom-footprint/U", read_layout(z, "PCB/b.epcb").issues)
+
+    def test_bad_ids_and_dimensions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            via = ["VIA", "v", 0, "S", "", 20, 20, 12, 24]
+            for rows in [
+                [via, via],
+                [via[:-1] + [float("nan")]],
+                [["LINE", "s", 0, "S", 1, 10, 20, 30, 40, -5]],
+            ]:
+                with self.assertRaises(ValueError):
+                    read_layout(fixture(tmp, *rows))
