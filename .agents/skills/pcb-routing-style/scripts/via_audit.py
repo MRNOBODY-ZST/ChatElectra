@@ -3,6 +3,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 
+from local_reroute import comparisons
 from route_search import Space, bounds, find_path, length, mm, path_info, wire
 from route_topology import Branch
 
@@ -104,7 +105,7 @@ def option(kind, changes):
     }
 
 
-def review_pair(net, pair, budget):
+def review_pair(net, pair, budget, helpers, poses):
     mid = pair.middle
     data = {
         "viaIds": list(pair.vias),
@@ -147,10 +148,28 @@ def review_pair(net, pair, budget):
         if mode == "budget-exhausted"
         else "no-single-layer-found"
     )
+    if helpers:
+        data["localTrials"] = []
+        for trial, solution in comparisons(net, pair, helpers, poses, budget):
+            data["localTrials"].append(trial)
+            if not solution:
+                continue
+            jobs, routes = solution
+            changes = [
+                replacement(n, span.ids, routes[n.net], span.layer, span.width, budget) for n, span in jobs
+            ]
+            candidate = option("with-placement" if "pose" in trial else "with-neighbor", changes)
+            if "pose" in trial:
+                candidate["pose"] = trial["pose"]
+            if candidate not in data["alternatives"]:
+                data["alternatives"].append(candidate)
+            trial["optionIndex"] = data["alternatives"].index(candidate)
+            if data["status"] != "single-layer-candidate":
+                data["status"] = "conditional-candidate"
     return data
 
 
-def review_vias(net, budget, guard):
+def review_vias(net, budget, guard, helpers=(), poses=()):
     rows = {}
     for key in sorted(net.vias):
         v = net.items[key]
@@ -168,7 +187,7 @@ def review_vias(net, budget, guard):
     reviews = []
     if rows and not guard:
         for pair in pairs(net):
-            report = review_pair(net, pair, budget)
+            report = review_pair(net, pair, budget, helpers, poses)
             for via in pair.vias:
                 rows[via].update(pairIndex=len(reviews), status=report["status"])
             reviews.append(report)

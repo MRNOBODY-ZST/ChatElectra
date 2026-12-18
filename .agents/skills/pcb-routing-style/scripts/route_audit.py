@@ -10,6 +10,7 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 try:
+    from local_reroute import Pose
     from pcb_geometry import EPS, read_layout
     from route_search import (
         Budget,
@@ -130,27 +131,37 @@ def search_branch(net, branch, budget, reason):
     return dict(info, status="no-shorter-found")
 
 
-def analyze(board, *, signals=(), special=(), nets=(), budget=None):
+def analyze(board, *, signals=(), special=(), nets=(), budget=None, neighbors=(), poses=()):
     """Only engineer-confirmed ordinary signals get speculative reroutes."""
     budget = budget or Budget()
     signals, special, nets = map(set, (signals, special, nets))
     known = {name for name in board.by_net if name}
-    missing = (signals | special | nets) - known
+    neighbors = set(neighbors)
+    missing = (signals | special | nets | neighbors) - known
     if not known:
         raise ValueError("没有可复核的具名铜网")
-    if missing or "" in (signals | special | nets):
+    if missing or "" in (signals | special | nets | neighbors):
         raise ValueError(f"未找到指定网络 {sorted(missing)}")
     if signals & special:
         raise ValueError(f"普通与专项网络名单重叠 {sorted(signals & special)}")
     selected = sorted(nets or known)
     networks = {name: Network(board, name) for name in selected}
+    if poses and (not neighbors or any(p.ref not in board.origins for p in poses)):
+        raise ValueError("--try-pose 需要指定 --neighbor-net 和板上存在的位号")
+    helpers = []
+    for name in sorted(neighbors):
+        helper = networks.get(name) or Network(board, name)
+        reason = veto(helper, neighbors, special)
+        if reason:
+            raise ValueError(f"不可参与重排的邻网 {name} ({reason})")
+        helpers.append(helper)
     results = []
     statuses = Counter()
     via_status = Counter()
     for name, net in networks.items():
         reason = veto(net, signals, special)
         paths = [search_branch(net, b, budget, reason) for b in net.branches]
-        vias, reviews = review_vias(net, budget, reason)
+        vias, reviews = review_vias(net, budget, reason, helpers, poses)
         via_status.update(v["status"] for v in vias)
         results.append(
             {
@@ -185,6 +196,8 @@ def analyze(board, *, signals=(), special=(), nets=(), budget=None):
             "longMm": budget.long_mm,
             "signalNets": sorted(signals),
             "specialNets": sorted(special),
+            "neighborNets": sorted(neighbors),
+            "poses": [vars(p) for p in poses],
         },
         "totals": {
             "nets": len(results),
@@ -206,6 +219,19 @@ def main():
     parser.add_argument("--net", action="append", default=[], help="仅报告这个网，仍保留全板障碍。可重复")
     parser.add_argument("--signal-net", action="append", default=[], help="允许试算的普通信号网，可重复")
     parser.add_argument("--special-net", action="append", default=[], help="保护的专项网络，可重复")
+    parser.add_argument(
+        "--neighbor-net",
+        action="append",
+        default=[],
+        help="去孔试算允许一起重排的普通邻网，每次一条支路，可重复",
+    )
+    parser.add_argument(
+        "--try-pose",
+        action="append",
+        default=[],
+        metavar="REF,DX,DY,DEG",
+        help="去孔试算时双焊盘器件的相对位移 mil 和旋转增量，可重复",
+    )
     parser.add_argument("--min-saving-mm", type=float, default=0.5, help="绕行候选至少缩短的 mm 数")
     parser.add_argument("--long-mm", type=float, default=2, help="长斜线的复查参考值")
     parser.add_argument("--grid-mil", type=float, default=5)
@@ -228,7 +254,13 @@ def main():
             args.long_mm,
         )
         report = analyze(
-            board, signals=args.signal_net, special=args.special_net, nets=args.net, budget=budget
+            board,
+            signals=args.signal_net,
+            special=args.special_net,
+            nets=args.net,
+            budget=budget,
+            neighbors=args.neighbor_net,
+            poses=[Pose.parse(t) for t in args.try_pose],
         )
         print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
     except (OSError, ValueError, BadZipFile, GEOSException, TypeError, IndexError, KeyError) as error:
