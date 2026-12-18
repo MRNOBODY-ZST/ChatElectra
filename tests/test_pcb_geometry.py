@@ -9,7 +9,12 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "evaluation/AgenticPCBDesignBenchmark/Results"
-L2A = next(RESULTS.glob("L2A*Run03/*PCB.epro"))
+ARCHIVE = [
+    RESULTS / name / (name + "-PCB.epro")
+    for design, revisions in (("L0-RGB", 1), ("L1-Heart", 3), ("L2A-CP2102", 3), ("L2B-CH340N", 3))
+    for name in (f"{design}-Run{revision:02}" for revision in range(1, revisions + 1))
+]
+L2A = next(path for path in ARCHIVE if path.stem == "L2A-CP2102-Run03-PCB")
 sys.path.insert(0, str(ROOT / ".agents/skills/pcb-routing-style/scripts"))
 HAS_GEOMETRY = find_spec("shapely") is not None
 if HAS_GEOMETRY:
@@ -34,7 +39,7 @@ def fixture(directory, *rows):
 @unittest.skipUnless(HAS_GEOMETRY, "install shapely==2.1.2 for route audits")
 class Geometry(unittest.TestCase):
     def test_saved_pin_maps_and_transforms(self):
-        for f in sorted(RESULTS.glob("*/*-PCB.epro")):
+        for f in ARCHIVE:
             with self.subTest(file=f.name):
                 board = read_layout(f)
                 self.assertEqual(board.issues, [])

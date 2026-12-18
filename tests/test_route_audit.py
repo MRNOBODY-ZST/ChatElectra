@@ -6,13 +6,14 @@ import sys
 import tempfile
 import unittest
 
-from test_pcb_geometry import HAS_GEOMETRY, L2A, ROOT, fixture
+from test_pcb_geometry import ARCHIVE, HAS_GEOMETRY, L2A, ROOT, fixture
 
 if HAS_GEOMETRY:
     from pcb_geometry import read_layout
     from route_audit import analyze
     from route_search import Budget, Space, bounds, find_path, length
     from route_topology import Network
+    from trace_style import read_board, records
 
 
 def pad(key, x, y, net="S", layer=1, width=12, height=12):
@@ -46,6 +47,24 @@ def paths(board, **options):
 
 @unittest.skipUnless(HAS_GEOMETRY, "install shapely==2.1.2 for route audits")
 class DetourTests(unittest.TestCase):
+    def test_archive_inventory_accounts_for_each_id_once(self):
+        for f in ARCHIVE:
+            with self.subTest(board=f.stem):
+                _, text = read_board(f, None)
+                original_lines = [r[1] for r in records(text) if r[0] == "LINE"]
+                original_vias = [
+                    r[1] for line in text.splitlines() if line and (r := json.loads(line))[0] == "VIA"
+                ]
+                inventory = analyze(read_layout(f))
+                nets = inventory["networks"]
+                self.assertCountEqual(
+                    [i for n in nets for b in n["branches"] for i in b["ids"]], original_lines
+                )
+                self.assertCountEqual([v["id"] for n in nets for v in n["vias"]], original_vias)
+                self.assertEqual(inventory["totals"]["lines"], len(original_lines))
+                self.assertEqual(inventory["totals"]["vias"], len(original_vias))
+                self.assertFalse(any("candidate" in p for n in nets for p in n["branches"]))
+
     def test_split_lines_and_other_layer_do_not_inflate_or_block(self):
         b = layout(*loop(), *chain("hidden", [(90, -100), (90, 100)], net="Q", layer=2))
         (row,) = paths(b)
