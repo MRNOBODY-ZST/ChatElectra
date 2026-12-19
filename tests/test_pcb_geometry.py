@@ -15,6 +15,8 @@ ARCHIVE = [
     for name in (f"{design}-Run{revision:02}" for revision in range(1, revisions + 1))
 ]
 L2A = next(path for path in ARCHIVE if path.stem == "L2A-CP2102-Run03-PCB")
+L3 = RESULTS / "L3-STM32F411-Run01" / "L3-STM32F411-Run01.epro"
+ARCHIVE.append(L3)
 sys.path.insert(0, str(ROOT / ".agents/skills/pcb-routing-style/scripts"))
 HAS_GEOMETRY = find_spec("shapely") is not None
 if HAS_GEOMETRY:

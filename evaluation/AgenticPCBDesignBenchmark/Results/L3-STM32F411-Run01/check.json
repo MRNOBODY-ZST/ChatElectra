@@ -1,0 +1,896 @@
+{
+  "design": "L3-STM32F411-Run01",
+  "hostVersion": "4.1.128",
+  "bridgeVersion": "0.8.0",
+  "capturedUTC": "2026-12-19T05:00:17.898Z",
+  "online": {
+    "project": "AgenticPCBDesignBenchmark",
+    "source": {
+      "name": "L3-STM32F411",
+      "schematic": "d2a98d3f69e3a5fc",
+      "pcb": "ffb83b2e1f5b73c4",
+      "changed": false
+    },
+    "saved": {
+      "name": "L3-STM32F411-Run01",
+      "schematic": "3750139d694d71dc",
+      "pcb": "f60f8d1526646751",
+      "pages": [
+        {
+          "uuid": "64a8c4c4d14825f9",
+          "id": 1,
+          "name": "P1",
+          "display_title": "P1"
+        },
+        {
+          "uuid": "8439476ead4b599f",
+          "id": 2,
+          "name": "P2",
+          "display_title": "P2"
+        }
+      ]
+    },
+    "method": "paired project copy, schematic-based placement, explicit copper and local routing, pours, save, reopen and inspect every net"
+  },
+  "package": {
+    "path": "L3-STM32F411-Run01.epro",
+    "sha256": "bc8adb759d86102f84aa5c9bfadc237246a68f1af2b087517aae25d016151084",
+    "epcb": "PCB/e3f8a41681be2061ef900c19749eb458.epcb",
+    "epcbSHA256": "dd80a1272110073012c6518a33d47331b609b6d4e39d714b16376d791da73e4c",
+    "nativePCBpayloadUnchanged": true,
+    "schematicPages": {
+      "P1": 30,
+      "P2": 36
+    },
+    "checkedChannelIds": 66,
+    "checkedUniqueIds": 66,
+    "nativeReimport": "not exercised: current LCEDA client in online mode cannot use Offline Client Local Path. ZIP, manifest, page payloads, channels, unique IDs, parts, pads and copper checked separately."
+  },
+  "layout": {
+    "widthMm": 56.388,
+    "heightMm": 31.242,
+    "areaMm2": 1761.673896,
+    "copperLayers": 2,
+    "stackupMil": [
+      [
+        5,
+        "",
+        0.394,
+        3.3,
+        0.02
+      ],
+      [
+        1,
+        "",
+        1.379,
+        0,
+        0
+      ],
+      [
+        361,
+        "FR4",
+        59.449,
+        4.5,
+        0
+      ],
+      [
+        2,
+        "",
+        1.378,
+        0,
+        0
+      ],
+      [
+        6,
+        "",
+        0.394,
+        3.3,
+        0.02
+      ]
+    ],
+    "topMount": 66,
+    "nativeCounts": {
+      "components": 66,
+      "nets": 60,
+      "copperLayers": 2,
+      "tracks": 859,
+      "vias": 108
+    },
+    "layersByLineCount": {
+      "1": 599,
+      "2": 260
+    },
+    "groundVias": 59,
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "net": "GND",
+        "layer": 2
+      },
+      {
+        "net": "VBUS",
+        "layer": 1
+      },
+      {
+        "net": "$2N52",
+        "layer": 1
+      },
+      {
+        "net": "PD_5V",
+        "layer": 1
+      },
+      {
+        "net": "$2N74",
+        "layer": 1
+      },
+      {
+        "net": "3V3_HP",
+        "layer": 1
+      },
+      {
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "net": "GND",
+        "layer": 2
+      }
+    ],
+    "headerPitchMm": 2.54,
+    "headerRowsMm": 27.94,
+    "silkByLayer": {
+      "3": 18,
+      "4": 49
+    }
+  },
+  "schematic": {
+    "drcViolationsByPage": {
+      "P1": 0,
+      "P2": 0
+    },
+    "consistentNetlistsFromBothPages": true,
+    "pinCount": 277,
+    "physicalPadCount": 279,
+    "nc": [
+      "U3.16",
+      "U3.17",
+      "U3.20",
+      "U3.21",
+      "U3.4",
+      "U3.7",
+      "U3.8",
+      "U3.9",
+      "U5.4",
+      "U6.3",
+      "USB1.A8",
+      "USB1.B8"
+    ],
+    "duplicatedLands": [
+      "Q1.8@e34",
+      "Q1.8@e42",
+      "Q2.8@e34",
+      "Q2.8@e42"
+    ],
+    "changed0603To0402": [
+      "C1",
+      "C2",
+      "C3",
+      "C5",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C13",
+      "C14",
+      "C18",
+      "C19",
+      "C25",
+      "C26",
+      "C27",
+      "C29",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R14"
+    ],
+    "netOrValueChanges": [],
+    "uidChanges": []
+  },
+  "readback": {
+    "paginationComplete": true,
+    "pages": 65,
+    "nets": 60,
+    "ratlines": 0,
+    "activeRatlineCalculations": 60,
+    "distinctLineAndViaIds": 967,
+    "pinsWithoutNet": 12,
+    "maxPadCenterDeltaMil": 0.0565685,
+    "netLengthToleranceMil": 0.05,
+    "issues": []
+  },
+  "drc": {
+    "state": "passed",
+    "boardId": "f60f8d1526646751",
+    "totalCount": 0,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "truncated": false,
+    "violations": []
+  },
+  "assembly": {
+    "checkedBOM": 66,
+    "checkedPositions": 66,
+    "edaSMDField": {
+      "Yes": 60,
+      "No": 6
+    },
+    "positionToleranceMm": 0.001,
+    "minSmdPadToViaDrillMil": [
+      10.19,
+      "Y1.1",
+      "e698"
+    ],
+    "npthWallToPrimitiveMil": [
+      11.9537,
+      "USB1.e37",
+      "e38"
+    ],
+    "bodyEnvelopeMinimaMm": [
+      [
+        0.2291,
+        "U5",
+        "USB1"
+      ],
+      [
+        0.3647,
+        "J1",
+        "L1"
+      ],
+      [
+        0.4131,
+        "J2",
+        "U3"
+      ],
+      [
+        0.4917,
+        "C27",
+        "L1"
+      ],
+      [
+        0.5842,
+        "J2",
+        "J4"
+      ],
+      [
+        0.6233,
+        "C29",
+        "Q1"
+      ]
+    ],
+    "bodyModel": "Library body or estimated rectangular envelope. USB1 and headers include the footprint outline and pads. Does not check 3D fit or assembly tolerances.",
+    "usb1ToU4estimatedMm": 2.44833
+  },
+  "cam": {
+    "flyingProbe": {
+      "unit": "mil",
+      "partCount": 66,
+      "testRows": 325,
+      "uniqueLands": 279,
+      "duplicateDIPRows": 46,
+      "ncAliases": {
+        "U3.4": "NET_1",
+        "U3.7": "NET_2",
+        "U3.8": "NET_3",
+        "U3.9": "NET_4",
+        "U3.16": "NET_5",
+        "U3.17": "NET_6",
+        "U3.20": "NET_7",
+        "U3.21": "NET_8",
+        "U5.4": "NET_9",
+        "U6.3": "NET_10",
+        "USB1.A8": "NET_11",
+        "USB1.B8": "NET_12"
+      },
+      "maxDeltaMil": 0.0068007
+    },
+    "mask": {
+      "T": {
+        "padCentersOpen": 279,
+        "silkOnMaskOpeningsMm2": 0.0,
+        "silkOffboardMm2": 2.8516,
+        "silkToOpeningMm": 0.03392,
+        "viaCentersOpen": 0
+      },
+      "B": {
+        "padCentersOpen": 46,
+        "silkOnMaskOpeningsMm2": 0.0,
+        "silkOffboardMm2": 0.0,
+        "silkToOpeningMm": 0.37094,
+        "viaCentersOpen": 0
+      },
+      "paste": {
+        "smdCenterMissing": [],
+        "dipCenterPresent": [
+          "USB1.2",
+          "USB1.1",
+          "USB1.4",
+          "USB1.3"
+        ]
+      }
+    },
+    "outlineMm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        31.242
+      ],
+      [
+        56.388,
+        31.242
+      ],
+      [
+        56.388,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "sha256": {
+      "Gerber_TopLayer.GTL": "76bd4378e18a0d45e871b030c9c2027c08a02066365f41fd5bce879afa232294",
+      "Gerber_BottomLayer.GBL": "85e3ec6f8e3f7e8ee453a451ce9206d27d2781c741be8dcb1110d933389eefbb",
+      "Gerber_TopSilkscreenLayer.GTO": "237c048825174b1d508d60a1822e0dc686b927a3bcbb6ceb34057128dcf43157",
+      "Gerber_BottomSilkscreenLayer.GBO": "38b41c9481571a118b37465d8d3f2b17a13fc85e3df4a38f3d0204cf729b36ae",
+      "Gerber_TopSolderMaskLayer.GTS": "36fdc615c2b414067e0d6257b069ae642d77dfe03e316dc616116b0f1cf7e10c",
+      "Gerber_BottomSolderMaskLayer.GBS": "629e0e4f4f2fc80a5015c919c3723a33eeb20b6c062eaf61f7a2a29d35eee34e",
+      "Gerber_TopPasteMaskLayer.GTP": "c634dc0575ff821d6c0adde2e40fe47d1bf0e38095855540047dd778848b39ed",
+      "Gerber_BoardOutlineLayer.GKO": "f8919cd17a062d64b986e013d23ba41752ad693f925deca663b2db0e0b8d8371",
+      "Drill_PTH_Through.DRL": "b6e4aba690e4379b063db7227915c5bd84ef92f13f401727911f3cf235851cae",
+      "Drill_NPTH_Through.DRL": "997646ea7564bae651ceca43ceafd9e6391d0c8e5849d300f626e3df11aad4dc",
+      "Drill_PTH_Through_Via.DRL": "b68b9314b34615838caef50cb7af6d00374413b9fba4313b58d118e2df5af6e1",
+      "FlyingProbeTesting.json": "76e4423c682507666ac01565afdf7e36fa6f53778cac7f34246d5c435be114be"
+    },
+    "connectivityAfterDrilling": [
+      {
+        "marginMm": 0,
+        "plots": [
+          "GTL",
+          "GBL"
+        ],
+        "testedPads": 279,
+        "copperNets": 60,
+        "unassignedPads": 12,
+        "connectedGroups": 72,
+        "splitNets": [],
+        "shortedNets": [],
+        "copperIslandsGe0_0001mm2": 0,
+        "pth": 154,
+        "npth": 2,
+        "viaDrills": 108,
+        "slots": 4,
+        "maxDrillCenterDeltaMm": 0.0002341
+      },
+      {
+        "marginMm": -0.002,
+        "plots": [
+          "GTL",
+          "GBL"
+        ],
+        "testedPads": 279,
+        "copperNets": 60,
+        "unassignedPads": 12,
+        "connectedGroups": 72,
+        "splitNets": [],
+        "shortedNets": [],
+        "copperIslandsGe0_0001mm2": 0,
+        "pth": 154,
+        "npth": 2,
+        "viaDrills": 108,
+        "slots": 4,
+        "maxDrillCenterDeltaMm": 0.0002341
+      },
+      {
+        "marginMm": 0.002,
+        "plots": [
+          "GTL",
+          "GBL"
+        ],
+        "testedPads": 279,
+        "copperNets": 60,
+        "unassignedPads": 12,
+        "connectedGroups": 72,
+        "splitNets": [],
+        "shortedNets": [],
+        "copperIslandsGe0_0001mm2": 0,
+        "pth": 154,
+        "npth": 2,
+        "viaDrills": 108,
+        "slots": 4,
+        "maxDrillCenterDeltaMm": 0.0002341
+      }
+    ],
+    "coordinateToleranceMm": 0.001,
+    "model": "GTL and GBL with plotted holes removed. Connect PTH walls on the two sides. Check all pad centers, plated annuli and via connectivity. Copper area below 0.0001 mm² excluded from island count. ±0.002 mm is a numerical sensitivity check, not a process tolerance.",
+    "stencilReview": "GTP has paste at USB1 shield slot centers and a 5.5 × 5.5 mm single aperture on U1.49. Review pin-in-paste or hand solder and windowing before production."
+  },
+  "routing": {
+    "style": "Style.json",
+    "pinPaths": "PinPaths.json",
+    "collinearMerged45": [
+      [
+        "GND",
+        1,
+        [
+          "e1464",
+          "e1465"
+        ],
+        1.58053
+      ],
+      [
+        "GND",
+        1,
+        [
+          "e1473",
+          "e1472"
+        ],
+        1.07188
+      ]
+    ],
+    "routeAuditTotals": {
+      "nets": 60,
+      "lines": 859,
+      "branches": 353,
+      "branchStatus": {
+        "role-unconfirmed": 49,
+        "pour-connected": 11,
+        "protected-net": 247,
+        "no-shorter-found": 6,
+        "budget-exhausted": 10,
+        "below-threshold": 24,
+        "shorter-candidate": 5,
+        "ambiguous-cut": 1
+      },
+      "vias": 108,
+      "viaStatus": {
+        "role-unconfirmed": 14,
+        "protected-net": 75,
+        "budget-exhausted": 6,
+        "no-single-layer-found": 2,
+        "unpaired-or-branched": 11
+      },
+      "bridgeStatus": {},
+      "viaPairs": 4
+    },
+    "shorterCandidatesNotApplied": [
+      {
+        "net": "PA2",
+        "savedMm": 1.900789,
+        "longestDiagonalMm": 4.849338
+      },
+      {
+        "net": "PA3",
+        "savedMm": 0.903154,
+        "longestDiagonalMm": 4.910404
+      },
+      {
+        "net": "PA7",
+        "savedMm": 1.586945,
+        "longestDiagonalMm": 6.64539
+      },
+      {
+        "net": "PB10",
+        "savedMm": 0.595159,
+        "longestDiagonalMm": 3.376576
+      },
+      {
+        "net": "PB4",
+        "savedMm": 0.818344,
+        "longestDiagonalMm": 5.567759
+      }
+    ],
+    "reason": "Candidates would add long diagonal crossings of the pin banks. Length screening used a bounded search. No optimality claim."
+  },
+  "groundPaths": {
+    "gridMil": 3,
+    "verticalTransitionMil": 61,
+    "method": "Eight-neighbor shortest path over poured, explicit and pad copper. Each through connection has a 61 mil penalty. Distance is not a measurement of current flow or impedance.",
+    "columns": [
+      "from",
+      "to",
+      "equivalentDistanceMm",
+      "layerChangesAtMil"
+    ],
+    "paths": [
+      [
+        "C1.1",
+        "U1.23",
+        2.583,
+        []
+      ],
+      [
+        "C2.1",
+        "U1.35",
+        6.899,
+        [
+          [
+            1277.5,
+            489.0
+          ],
+          [
+            1330.3,
+            546.8
+          ]
+        ]
+      ],
+      [
+        "C3.1",
+        "U1.47",
+        2.355,
+        []
+      ],
+      [
+        "C5.1",
+        "U1.8",
+        1.847,
+        []
+      ],
+      [
+        "C7.1",
+        "U1.47",
+        8.777,
+        []
+      ],
+      [
+        "C7.1",
+        "U1.8",
+        13.754,
+        []
+      ],
+      [
+        "C12.1",
+        "U1.23",
+        3.555,
+        []
+      ],
+      [
+        "C4.1",
+        "U1.23",
+        6.17,
+        []
+      ],
+      [
+        "C4.1",
+        "U1.35",
+        12.563,
+        []
+      ],
+      [
+        "C6.1",
+        "U1.8",
+        6.885,
+        []
+      ],
+      [
+        "C13.1",
+        "U1.8",
+        8.78,
+        [
+          [
+            1716.0,
+            740.0
+          ],
+          [
+            1735.0,
+            656.5
+          ]
+        ]
+      ],
+      [
+        "C14.1",
+        "U2.4",
+        17.751,
+        []
+      ],
+      [
+        "C15.1",
+        "U3.25",
+        5.527,
+        []
+      ],
+      [
+        "C16.1",
+        "U3.25",
+        7.626,
+        []
+      ],
+      [
+        "C17.1",
+        "U3.25",
+        5.768,
+        []
+      ],
+      [
+        "C18.1",
+        "U3.25",
+        7.324,
+        []
+      ],
+      [
+        "C19.1",
+        "U3.25",
+        3.876,
+        []
+      ],
+      [
+        "C22.1",
+        "U5.2",
+        9.784,
+        [
+          [
+            104.0,
+            74.0
+          ],
+          [
+            246.0,
+            74.0
+          ]
+        ]
+      ],
+      [
+        "C25.1",
+        "U6.4",
+        2.812,
+        []
+      ],
+      [
+        "C28.1",
+        "U6.4",
+        11.981,
+        [
+          [
+            549.0,
+            761.0
+          ],
+          [
+            765.0,
+            644.0
+          ]
+        ]
+      ],
+      [
+        "C23.1",
+        "U6.4",
+        11.429,
+        [
+          [
+            877.0,
+            808.0
+          ],
+          [
+            794.0,
+            644.0
+          ]
+        ]
+      ],
+      [
+        "C24.1",
+        "U6.4",
+        15.087,
+        [
+          [
+            877.0,
+            808.0
+          ],
+          [
+            794.0,
+            644.0
+          ]
+        ]
+      ],
+      [
+        "U4.3",
+        "USB1.A1B12",
+        11.908,
+        [
+          [
+            393.0,
+            334.0
+          ],
+          [
+            222.2,
+            504.3
+          ]
+        ]
+      ],
+      [
+        "U4.3",
+        "USB1.B1A12",
+        23.702,
+        [
+          [
+            393.0,
+            334.0
+          ],
+          [
+            294.0,
+            108.0
+          ]
+        ]
+      ],
+      [
+        "U1.49",
+        "USB1.A1B12",
+        40.035,
+        [
+          [
+            1330.3,
+            546.8
+          ],
+          [
+            278.0,
+            592.0
+          ]
+        ]
+      ],
+      [
+        "U1.49",
+        "USB1.B1A12",
+        42.18,
+        [
+          [
+            1330.3,
+            546.8
+          ],
+          [
+            294.0,
+            108.0
+          ]
+        ]
+      ],
+      [
+        "J5.2",
+        "U6.4",
+        21.917,
+        [
+          [
+            132.0,
+            800.6
+          ],
+          [
+            765.0,
+            644.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "dcCopperEstimate": {
+    "method": "Finite-volume square grid on GTL/GBL. Equal-potential terminals, plated rim connections, nominal 20 C copper. Half the input current per USB bus land. Ground combined includes simultaneous buck input and output current. Does not model actual load sharing, contact, cable, component losses, logic loads, heat or switching.",
+    "assumptions": {
+      "copperUm": 35,
+      "rhoOhmM": 1.724e-08,
+      "barrelUmAssumed": 20,
+      "barrelLengthMm": 1.51,
+      "loadA": 4.5454545,
+      "inputA": 3.3333333
+    },
+    "gridMm": {
+      "0.064": {
+        "J5positive_mV": 8.6408,
+        "J5groundOutputAlone_mV": 8.5249,
+        "J5groundCombined_mV": 3.10348,
+        "VBUS_mV": 6.5971,
+        "FetSourceLink_mV": 3.3923,
+        "PD_5V_mV": 5.1345,
+        "SW_mV": 4.9107
+      },
+      "0.045": {
+        "J5positive_mV": 8.6666,
+        "J5groundOutputAlone_mV": 8.1738,
+        "J5groundCombined_mV": 3.01176,
+        "VBUS_mV": 6.3486,
+        "FetSourceLink_mV": 3.2855,
+        "PD_5V_mV": 5.0518,
+        "SW_mV": 4.7226
+      },
+      "0.031": {
+        "J5positive_mV": 8.6268,
+        "J5groundOutputAlone_mV": 8.1658,
+        "J5groundCombined_mV": 2.99563,
+        "VBUS_mV": 6.3004,
+        "FetSourceLink_mV": 3.3265,
+        "PD_5V_mV": 4.9491,
+        "SW_mV": 4.6279
+      }
+    }
+  },
+  "usbSensitivity": {
+    "model": "Quasi-static 2D odd mode. Straight symmetric sections only. Grounded side copper distance varied. No pad, neck, via or launch model.",
+    "widthMil": 13,
+    "gapMil": 6,
+    "dielectricMil": 59.449,
+    "er": 4.5,
+    "topCopperMil": 1.379,
+    "maskMil": 0.394,
+    "maskEr": 3.3,
+    "sideGapMilToDifferentialOhms": {
+      "10": 89.57,
+      "25": 94.89,
+      "60": 96.8,
+      "180": 97.17
+    }
+  },
+  "measurements": {
+    "hardware": false,
+    "usbCompliance": false,
+    "pdContract": false,
+    "continuousOutputPower": false,
+    "thermal": false,
+    "oscillatorStartup": false,
+    "assemblyFit": false
+  },
+  "checksums": {
+    "Back.png": "f270b35bcb154a258ec61663f04b1523d3a671dffcc25ec8c97350e47109a527",
+    "BOM.csv": "b2fefd9a1b8ff9d851e08214c33329e712aafe0df4b8196a637a55024f6bbfe8",
+    "Buck.png": "8b1efb95f9e5c35b2c407ff80d4656586d42d00e6284d0a5ff12abdace572801",
+    "Front.png": "06e93c51fa7dfb2ac80e98016f1155b5d5cb1b942eea338bea905b84d76a9b1a",
+    "L3-STM32F411-Run01.epro": "bc8adb759d86102f84aa5c9bfadc237246a68f1af2b087517aae25d016151084",
+    "MCU.png": "6eb1f0c70947860e2835234db6bc8dac1f71c20d8207614b4946f9cade07ba95",
+    "Nets.csv": "999569339dd03bc713550cf37033df35d9f2847b3d2c50a6fb48128c7a27bdc8",
+    "PinPaths.json": "026632a2eb8c3029429bb1f8707262c965290438f8fbe82ad9f4c96b9ffaf25a",
+    "Pins.csv": "3d37e114f19030423c105d2387a9342e2a8c8ff023547a5358423c42c4c11e60",
+    "Preview.png": "9b51d4d4748653acf3b01f911ee5d9ec2fd3c9e4bc2c3f5affe0de68b3ff9f44",
+    "Style.json": "9637a246f27becdb5b6f3e7a1b63d5c26ae1c8c0fa29270198468dcb8fc5c6ac",
+    "USB.png": "a11aa5748ca3e2a7357c675878adce4b56c821439eafab79b27b7e6bdd4073bb"
+  }
+}

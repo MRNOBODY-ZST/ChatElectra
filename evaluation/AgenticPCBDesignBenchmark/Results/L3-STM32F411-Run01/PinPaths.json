@@ -1,0 +1,1017 @@
+{
+  "board": {
+    "pcb": "PCB/e3f8a41681be2061ef900c19749eb458.epcb",
+    "sha256": "bc8adb759d86102f84aa5c9bfadc237246a68f1af2b087517aae25d016151084",
+    "counts": {
+      "line": 859,
+      "via": 108,
+      "pad": 279,
+      "hole": 2,
+      "components": 66,
+      "pours": 9,
+      "arcs": 0
+    },
+    "rulesMil": {
+      "track": 4.0157,
+      "other": 6,
+      "edge": 11.811,
+      "source": "PCB 1.8 copperThickness1oz + screening floors"
+    },
+    "unmodeled": [],
+    "pourNets": [
+      "$2N52",
+      "$2N74",
+      "3V3_HP",
+      "GND",
+      "PD_5V",
+      "VBUS"
+    ]
+  },
+  "reference": {
+    "net": "GND",
+    "layer": 2
+  },
+  "pairs": [
+    {
+      "pins": [
+        "USB1.A6",
+        "U1.33"
+      ],
+      "net": "USB_DP",
+      "centersMm": 28.87396,
+      "edgeGapXYMm": 27.763835,
+      "status": "measured",
+      "lineMm": 35.169169,
+      "terminalOffsetsMm": 0.008306,
+      "contactReview": {},
+      "vias": [
+        "e691",
+        "e692"
+      ],
+      "layerChanges": 2
+    },
+    {
+      "pins": [
+        "USB1.A7",
+        "U1.32"
+      ],
+      "net": "USB_DM",
+      "centersMm": 29.098915,
+      "edgeGapXYMm": 27.991213,
+      "status": "measured",
+      "lineMm": 35.567911,
+      "terminalOffsetsMm": 0.009475,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U1.42",
+        "U2.6"
+      ],
+      "net": "PB6_SCL",
+      "centersMm": 4.241187,
+      "edgeGapXYMm": 3.217087,
+      "status": "measured",
+      "lineMm": 5.631897,
+      "terminalOffsetsMm": 0.0,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U1.43",
+        "U2.5"
+      ],
+      "net": "PB7_SDA",
+      "centersMm": 3.708258,
+      "edgeGapXYMm": 2.579544,
+      "status": "measured",
+      "lineMm": 4.641908,
+      "terminalOffsetsMm": 0.0,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U1.34",
+        "J3.2"
+      ],
+      "net": "SWDIO",
+      "centersMm": 15.720339,
+      "edgeGapXYMm": 14.527822,
+      "status": "measured",
+      "lineMm": 18.152358,
+      "terminalOffsetsMm": 0.411556,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U1.37",
+        "J3.3"
+      ],
+      "net": "SWCLK",
+      "centersMm": 13.240605,
+      "edgeGapXYMm": 12.131165,
+      "status": "measured",
+      "lineMm": 15.561282,
+      "terminalOffsetsMm": 0.215976,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U1.7",
+        "C13.2"
+      ],
+      "net": "NRST",
+      "centersMm": 3.53419,
+      "edgeGapXYMm": 2.964088,
+      "status": "measured",
+      "lineMm": 4.494773,
+      "terminalOffsetsMm": 0.002464,
+      "contactReview": {},
+      "vias": [
+        "e501",
+        "e1511"
+      ],
+      "layerChanges": 2
+    },
+    {
+      "pins": [
+        "U6.6",
+        "C25.2"
+      ],
+      "net": "PD_5V",
+      "centersMm": 1.241625,
+      "edgeGapXYMm": 0.585672,
+      "status": "measured",
+      "lineMm": 1.401246,
+      "terminalOffsetsMm": 0.0,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U6.4",
+        "C25.1"
+      ],
+      "net": "GND",
+      "centersMm": 2.399981,
+      "edgeGapXYMm": 1.80404,
+      "status": "measured",
+      "lineMm": 3.181858,
+      "terminalOffsetsMm": 0.0,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U6.8",
+        "L1.1"
+      ],
+      "net": "$2N74",
+      "centersMm": 5.90884,
+      "edgeGapXYMm": 2.00881,
+      "status": "measured",
+      "lineMm": 1.494043,
+      "terminalOffsetsMm": 4.48078,
+      "contactReview": {
+        "U6.8": "copper-edge",
+        "L1.1": "copper-edge"
+      },
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "USB1.A5",
+        "U3.15"
+      ],
+      "net": "CC1",
+      "centersMm": 7.415306,
+      "edgeGapXYMm": 6.489867,
+      "status": "measured",
+      "lineMm": 15.423201,
+      "terminalOffsetsMm": 0.0,
+      "contactReview": {},
+      "vias": [
+        "e734",
+        "e735"
+      ],
+      "layerChanges": 2
+    },
+    {
+      "pins": [
+        "USB1.B5",
+        "U3.14"
+      ],
+      "net": "CC2",
+      "centersMm": 6.949885,
+      "edgeGapXYMm": 6.126769,
+      "status": "measured",
+      "lineMm": 8.231367,
+      "terminalOffsetsMm": 0.000127,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U1.7",
+        "R2.1"
+      ],
+      "net": "NRST",
+      "centersMm": 5.620335,
+      "edgeGapXYMm": 5.021853,
+      "status": "measured",
+      "lineMm": 6.753069,
+      "terminalOffsetsMm": 0.002464,
+      "contactReview": {},
+      "vias": [
+        "e501",
+        "e1511"
+      ],
+      "layerChanges": 2
+    },
+    {
+      "pins": [
+        "U1.44",
+        "R3.2"
+      ],
+      "net": "BOOT0",
+      "centersMm": 5.141064,
+      "edgeGapXYMm": 4.360917,
+      "status": "measured",
+      "lineMm": 6.345973,
+      "terminalOffsetsMm": 0.000108,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U6.2",
+        "R13.1"
+      ],
+      "net": "FB",
+      "centersMm": 2.600108,
+      "edgeGapXYMm": 1.910525,
+      "status": "measured",
+      "lineMm": 2.588768,
+      "terminalOffsetsMm": 0.24257,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U6.2",
+        "R14.2"
+      ],
+      "net": "FB",
+      "centersMm": 1.392142,
+      "edgeGapXYMm": 0.712429,
+      "status": "measured",
+      "lineMm": 1.958086,
+      "terminalOffsetsMm": 0.0,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U6.7",
+        "C26.1"
+      ],
+      "net": "$2N73",
+      "centersMm": 1.11815,
+      "edgeGapXYMm": 0.561924,
+      "status": "measured",
+      "lineMm": 1.106932,
+      "terminalOffsetsMm": 0.157988,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U6.8",
+        "C26.2"
+      ],
+      "net": "$2N74",
+      "centersMm": 2.085408,
+      "edgeGapXYMm": 1.345319,
+      "status": "measured",
+      "lineMm": 1.880616,
+      "terminalOffsetsMm": 0.912842,
+      "contactReview": {
+        "U6.8": "copper-edge"
+      },
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U4.1",
+        "U1.33"
+      ],
+      "net": "USB_DP",
+      "centersMm": 24.560846,
+      "edgeGapXYMm": 23.776414,
+      "status": "measured",
+      "lineMm": 26.435414,
+      "terminalOffsetsMm": 0.008306,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U4.2",
+        "U1.32"
+      ],
+      "net": "USB_DM",
+      "centersMm": 24.347692,
+      "edgeGapXYMm": 23.564548,
+      "status": "measured",
+      "lineMm": 26.435414,
+      "terminalOffsetsMm": 0.009475,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    }
+  ],
+  "projectedPairs": [
+    {
+      "pins": [
+        "USB1.B6",
+        "U1.33"
+      ],
+      "net": "USB_DP",
+      "centersMm": 29.098854,
+      "edgeGapXYMm": 27.991151,
+      "status": "measured",
+      "lineMm": 31.15034,
+      "terminalOffsetsMm": 0.008306,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0,
+      "projection": {
+        "status": "inside",
+        "marginMil": 7.2299,
+        "widthMil": 13.0
+      }
+    },
+    {
+      "pins": [
+        "USB1.B7",
+        "U1.32"
+      ],
+      "net": "USB_DM",
+      "centersMm": 28.874013,
+      "edgeGapXYMm": 27.763888,
+      "status": "measured",
+      "lineMm": 31.15034,
+      "terminalOffsetsMm": 0.009475,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0,
+      "projection": {
+        "status": "inside",
+        "marginMil": 15.2,
+        "widthMil": 13.0
+      }
+    },
+    {
+      "pins": [
+        "U1.5",
+        "Y1.1"
+      ],
+      "net": "HSE_IN",
+      "centersMm": 4.885707,
+      "edgeGapXYMm": 3.081807,
+      "status": "measured",
+      "lineMm": 4.963026,
+      "terminalOffsetsMm": 0.000838,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0,
+      "projection": {
+        "status": "inside",
+        "marginMil": 4.203,
+        "widthMil": 6.0
+      }
+    },
+    {
+      "pins": [
+        "U1.6",
+        "Y1.2"
+      ],
+      "net": "HSE_OUT",
+      "centersMm": 5.209617,
+      "edgeGapXYMm": 3.250709,
+      "status": "measured",
+      "lineMm": 5.830119,
+      "terminalOffsetsMm": 0.411405,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0,
+      "projection": {
+        "status": "inside",
+        "marginMil": 2.7416,
+        "widthMil": 6.0
+      }
+    },
+    {
+      "pins": [
+        "U1.3",
+        "Y2.1"
+      ],
+      "net": "LSE_IN",
+      "centersMm": 5.306853,
+      "edgeGapXYMm": 3.991834,
+      "status": "measured",
+      "lineMm": 6.018523,
+      "terminalOffsetsMm": 0.411455,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0,
+      "projection": {
+        "status": "inside",
+        "marginMil": 3.0,
+        "widthMil": 6.0
+      }
+    },
+    {
+      "pins": [
+        "U1.4",
+        "Y2.2"
+      ],
+      "net": "LSE_OUT",
+      "centersMm": 4.491026,
+      "edgeGapXYMm": 3.118353,
+      "status": "measured",
+      "lineMm": 4.185271,
+      "terminalOffsetsMm": 0.652602,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0,
+      "projection": {
+        "status": "inside",
+        "marginMil": 4.203,
+        "widthMil": 6.0
+      }
+    }
+  ],
+  "bypasses": [
+    {
+      "supply": {
+        "pins": [
+          "U1.24",
+          "C1.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.226361,
+        "edgeGapXYMm": 0.473376,
+        "status": "measured",
+        "lineMm": 1.324868,
+        "terminalOffsetsMm": 7.6e-05,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C1.1",
+          "via": "e562",
+          "lineMm": 0.773684
+        },
+        {
+          "pad": "U1.23",
+          "via": "e562",
+          "lineMm": 3.54778
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 3.9,
+        "viaSpanMm": 0.0,
+        "sharedVia": true
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U1.36",
+          "C2.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.36304,
+        "edgeGapXYMm": 0.663042,
+        "status": "measured",
+        "lineMm": 1.362964,
+        "terminalOffsetsMm": 0.000108,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C2.1",
+          "via": "e701",
+          "lineMm": 0.83058
+        },
+        {
+          "pad": "U1.35",
+          "via": "e965",
+          "lineMm": 0.91795
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 0.3181,
+        "viaSpanMm": 1.989147,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U1.48",
+          "C3.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.290262,
+        "edgeGapXYMm": 0.586842,
+        "status": "measured",
+        "lineMm": 1.380744,
+        "terminalOffsetsMm": 0.000108,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C3.1",
+          "via": "e702",
+          "lineMm": 1.207238
+        },
+        {
+          "pad": "U1.47",
+          "via": "e702",
+          "lineMm": 1.345758
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 3.0242,
+        "viaSpanMm": 0.0,
+        "sharedVia": true
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U1.9",
+          "C5.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.777107,
+        "edgeGapXYMm": 1.03767,
+        "status": "measured",
+        "lineMm": 1.866391,
+        "terminalOffsetsMm": 7.6e-05,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C5.1",
+          "via": "e704",
+          "lineMm": 0.762
+        },
+        {
+          "pad": "U1.8",
+          "via": "e704",
+          "lineMm": 2.635335
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 27.54,
+        "viaSpanMm": 0.0,
+        "sharedVia": true
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U1.1",
+          "C7.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.684725,
+        "edgeGapXYMm": 0.961403,
+        "status": "measured",
+        "lineMm": 1.348005,
+        "terminalOffsetsMm": 0.452936,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C7.1",
+          "via": "e703",
+          "lineMm": 0.824484
+        },
+        {
+          "pad": "U1.47",
+          "via": "e702",
+          "lineMm": 1.345758
+        }
+      ],
+      "returnProjection": {
+        "status": "review",
+        "marginMil": 0,
+        "viaSpanMm": 3.030229,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U1.22",
+          "C12.2"
+        ],
+        "net": "VCAP1",
+        "centersMm": 1.446356,
+        "edgeGapXYMm": 0.588582,
+        "status": "measured",
+        "lineMm": 1.43858,
+        "terminalOffsetsMm": 0.149936,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C12.1",
+          "via": "e563",
+          "lineMm": 1.331976
+        },
+        {
+          "pad": "U1.23",
+          "via": "e562",
+          "lineMm": 3.54778
+        }
+      ],
+      "returnProjection": {
+        "status": "review",
+        "marginMil": 0,
+        "viaSpanMm": 2.086205,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U1.24",
+          "C4.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 2.529418,
+        "edgeGapXYMm": 1.731901,
+        "status": "measured",
+        "lineMm": 3.139444,
+        "terminalOffsetsMm": 0.064592,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C4.1",
+          "via": "e699",
+          "lineMm": 1.027176
+        },
+        {
+          "pad": "U1.23",
+          "via": "e562",
+          "lineMm": 3.54778
+        }
+      ],
+      "returnProjection": {
+        "status": "review",
+        "marginMil": 0,
+        "viaSpanMm": 4.515917,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U1.9",
+          "C6.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 4.279734,
+        "edgeGapXYMm": 3.299316,
+        "status": "measured",
+        "lineMm": 5.195171,
+        "terminalOffsetsMm": 7.6e-05,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C6.1",
+          "via": "e705",
+          "lineMm": 1.077976
+        },
+        {
+          "pad": "U1.8",
+          "via": "e704",
+          "lineMm": 2.635335
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 17.0588,
+        "viaSpanMm": 4.591045,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U2.8",
+          "C14.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.408684,
+        "edgeGapXYMm": 0.874484,
+        "status": "measured",
+        "lineMm": 1.408684,
+        "terminalOffsetsMm": 0.0,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C14.1",
+          "via": "e970",
+          "lineMm": 0.9271
+        },
+        {
+          "pad": "U2.4",
+          "via": "e969",
+          "lineMm": 1.5875
+        }
+      ],
+      "returnProjection": {
+        "status": "review",
+        "marginMil": 0,
+        "viaSpanMm": 6.715278,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U3.23",
+          "C18.2"
+        ],
+        "net": "PD_VDD",
+        "centersMm": 1.520985,
+        "edgeGapXYMm": 0.848227,
+        "status": "measured",
+        "lineMm": 1.965198,
+        "terminalOffsetsMm": 0.0,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C18.1",
+          "via": "e736",
+          "lineMm": 0.875284
+        },
+        {
+          "pad": "U3.22",
+          "via": "e738",
+          "lineMm": 4.425367
+        }
+      ],
+      "returnProjection": {
+        "status": "review",
+        "marginMil": 0,
+        "viaSpanMm": 3.178196,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U3.24",
+          "C16.2"
+        ],
+        "net": "VCCD",
+        "centersMm": 2.222286,
+        "edgeGapXYMm": 1.297343,
+        "status": "measured",
+        "lineMm": 2.694849,
+        "terminalOffsetsMm": 0.0,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C16.1",
+          "via": "e737",
+          "lineMm": 1.052576
+        },
+        {
+          "pad": "U3.22",
+          "via": "e738",
+          "lineMm": 4.425367
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 6.4,
+        "viaSpanMm": 3.889969,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U3.23",
+          "C17.2"
+        ],
+        "net": "PD_VDD",
+        "centersMm": 1.565299,
+        "edgeGapXYMm": 0.625374,
+        "status": "measured",
+        "lineMm": 2.194814,
+        "terminalOffsetsMm": 0.0,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C17.1",
+          "via": "e739",
+          "lineMm": 8.442862
+        },
+        {
+          "pad": "U3.22",
+          "via": "e738",
+          "lineMm": 4.425367
+        }
+      ],
+      "returnProjection": {
+        "status": "review",
+        "marginMil": 0,
+        "viaSpanMm": 3.922797,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U5.5",
+          "C22.2"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.539722,
+        "edgeGapXYMm": 0.519303,
+        "status": "measured",
+        "lineMm": 1.519174,
+        "terminalOffsetsMm": 0.249936,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C22.1",
+          "via": "e731",
+          "lineMm": 1.966359
+        },
+        {
+          "pad": "U5.2",
+          "via": "e732",
+          "lineMm": 1.163574
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 12.3,
+        "viaSpanMm": 3.6068,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U6.5",
+          "C25.2"
+        ],
+        "net": "PD_5V",
+        "centersMm": 1.08711,
+        "edgeGapXYMm": 0.536524,
+        "status": "measured",
+        "lineMm": 1.191514,
+        "terminalOffsetsMm": 0.0,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C25.1",
+          "via": "e709",
+          "lineMm": 0.762
+        },
+        {
+          "pad": "U6.4",
+          "via": "e707",
+          "lineMm": 1.000252
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 73.3557,
+        "viaSpanMm": 1.4732,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U6.1",
+          "C28.2"
+        ],
+        "net": "$2N77",
+        "centersMm": 2.460312,
+        "edgeGapXYMm": 1.645609,
+        "status": "measured",
+        "lineMm": 2.66274,
+        "terminalOffsetsMm": 0.0,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C28.1",
+          "via": "e718",
+          "lineMm": 1.103376
+        },
+        {
+          "pad": "U6.4",
+          "via": "e707",
+          "lineMm": 1.000252
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 51.5195,
+        "viaSpanMm": 6.239566,
+        "sharedVia": false
+      }
+    }
+  ]
+}
