@@ -38,6 +38,19 @@ def fixture(directory, *rows):
 
 @unittest.skipUnless(HAS_GEOMETRY, "install shapely==2.1.2 for route audits")
 class Geometry(unittest.TestCase):
+    def test_locating_hole_clearance_uses_wall_on_both_layers(self):
+        from pcb_geometry import ALL, Board, Rules, box
+        from route_search import Space
+
+        hole = Item("USB1.h", "hole", "", ALL, Point(25, 25), 12)
+        rules = Rules(4, 6, 11.811, "fixture")
+        board = Board("", "", [hole], box(0, 0, 120, 120), rules, set(), [], {}, {})
+        for layer in (1, 2, ALL):
+            for gap, hits in ((10, 1), (11.811, 0)):
+                x = 25 + 12 + 4 + gap
+                space = Space(board, "VBUS", layer, 8, (x, 24, x + 1, 26), set())
+                self.assertEqual(len(space.blockers([(x, 25)])), hits)
+
     def test_shared_package_pin_keeps_every_land(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "multiple.epro"

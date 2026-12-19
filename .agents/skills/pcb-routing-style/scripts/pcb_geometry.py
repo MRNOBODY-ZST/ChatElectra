@@ -55,6 +55,10 @@ class Rules:
     source: str
 
     def gap(self, kind):
+        # Unplated locating holes can appear as Slot Region in the editor.
+        # Screen to the mechanical edge floor from the actual hole wall.
+        if kind == "hole":
+            return max(self.edge, self.other)
         return self.track if kind == "line" else self.other
 
 

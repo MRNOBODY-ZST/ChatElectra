@@ -55,10 +55,11 @@ def move_pads(board, jobs, pose, removed):
             or board.outline.boundary.distance(moved.geom) < board.rules.edge + moved.radius - EPS
         ):
             return None, "moved-pad-outside-board"
-        for item in board.nearby(moved.geom, moved.radius + board.rules.other):
+        for item in board.nearby(moved.geom, moved.radius + board.rules.gap("hole")):
             if item.id in removed or item.layer not in (1, ALL):
                 continue
-            if moved.geom.distance(item.geom) < board.rules.other + item.radius + moved.radius - EPS:
+            gap = board.rules.gap("hole") if item.kind == "hole" else board.rules.other
+            if moved.geom.distance(item.geom) < gap + item.radius + moved.radius - EPS:
                 return None, "moved-pad-conflict/" + item.id
         new_pads.append(moved)
     return (new_pads, new_ends), None

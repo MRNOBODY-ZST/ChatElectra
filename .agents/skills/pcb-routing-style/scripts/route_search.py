@@ -147,11 +147,13 @@ class Space:
         self.radius = width / 2
         self.window = window
         self.obstacles = []
-        nearby = board.nearby(box(*window), self.radius + board.rules.other)
+        nearby = board.nearby(box(*window), self.radius + board.rules.gap("hole"))
         for item in [*nearby, *extra]:
             if item.id in removed or (layer != ALL and item.layer not in (layer, ALL)):
                 continue
-            if layer == ALL:
+            if item.kind == "hole":
+                gap = board.rules.gap(item.kind)
+            elif layer == ALL:
                 # A new through via must avoid pads and holes on both sides,
                 # including same-net pads. No via-in-pad assumptions.
                 gap = board.rules.other
