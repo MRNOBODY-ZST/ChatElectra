@@ -218,6 +218,13 @@ def read_layout(path, member=None, clearance=None, edge=None):
     mapping = {(owner, pin, pid): net for owner, pin, pid, net in pins}
     if len(mapping) != len(pins):
         raise ValueError("PAD_NET 映射不唯一")
+    # A single package pin can own several physical lands (e.g. the
+    # PowerPAK SO-8 drain and its exposed pad). Keep every copper shape.
+    pin_counts = Counter((owner, pin) for owner, pin, _, _ in pins)
+    pin_nets = {}
+    for owner, pin, _, net in pins:
+        if pin_nets.setdefault((owner, pin), net) != net:
+            issues.append(f"conflicting-pad-nets/{owner}.{pin}")
     seen = set()
     fixed = {
         "DOCTYPE",
@@ -272,6 +279,8 @@ def read_layout(path, member=None, clearance=None, edge=None):
                         key = (owner, row[5], row[1])
                         if key not in mapping:
                             raise ValueError("无 PAD_NET")
+                        if pin_counts[owner, row[5]] > 1:
+                            label += "@" + row[1]
                         seen.add(key)
                         net = mapping[key]
                     if not isinstance(net, str):

@@ -38,6 +38,32 @@ def fixture(directory, *rows):
 
 @unittest.skipUnless(HAS_GEOMETRY, "install shapely==2.1.2 for route audits")
 class Geometry(unittest.TestCase):
+    def test_shared_package_pin_keeps_every_land(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "multiple.epro"
+            for other_net in ("VIN", "OUT"):
+                board = fixture(
+                    tmp,
+                    ["COMPONENT", "q", 0, 1, 10, 0, 0],
+                    ["ATTR", "a", 0, "q", 3, 0, 0, "Designator", "Q1"],
+                    ["ATTR", "b", 0, "q", 3, 0, 0, "Footprint", "pkg"],
+                    ["PAD_NET", "q", "8", "VIN", "e34"],
+                    ["PAD_NET", "q", "8", other_net, "e42"],
+                )
+                parts = [
+                    ["DOCTYPE", "FOOTPRINT", "1.8"],
+                    ["PAD", "e34", 0, "", 1, "8", 30, 0, 0, None, ["RECT", 14, 20, 0]],
+                    ["PAD", "e42", 0, "", 1, "8", 60, 0, 0, None, ["RECT", 48, 60, 0]],
+                ]
+                with ZipFile(path, "w") as z:
+                    z.write(board, "PCB/test.epcb")
+                    z.writestr("FOOTPRINT/pkg.efoo", "\n".join(map(json.dumps, parts)))
+                b = read_layout(path, clearance=6, edge=12)
+                self.assertEqual(set(b.by_id), {"Q1.8@e34", "Q1.8@e42"})
+                self.assertEqual(b.by_id["Q1.8@e42"].geom.centroid.x, 70)
+                self.assertEqual(b.by_id["Q1.8@e34"].net, "VIN")
+                self.assertEqual(b.issues, [] if other_net == "VIN" else ["conflicting-pad-nets/q.8"])
+
     def test_saved_pin_maps_and_transforms(self):
         for f in ARCHIVE:
             with self.subTest(file=f.name):
