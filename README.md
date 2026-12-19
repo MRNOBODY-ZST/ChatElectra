@@ -52,6 +52,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 | 看飞线被哪个对象挡住，或查验全部可走层是否形成闭合锁铜环 | [诊断飞线](.agents/skills/diagnose-ratline/SKILL.md) |
 | 为 1–3 条普通双焊盘信号规划候选，并在一个副本中应用 | [布线 Skill](.agents/skills/route-selected-nets/SKILL.md) · [多网共享通道实测](tests/cases/shared-corridor/README.md) |
 | 移动指定接口或串阻，比较位置与朝向 | [接口布局](.agents/skills/place-interface-group/SKILL.md) |
+| 量引脚到电容或上拉的走线，核对两层板的回流铜面 | [焊盘与回流复查](.agents/skills/pcb-routing-style/references/pin-paths.md) |
 | 改位后替换指定旧线，核对新增铜与受保护对象 | [ECO 支线替换](.agents/skills/replace-eco-traces/SKILL.md) |
 | 在保存前审查原生求解器的全部改动，保存后比较铜与完整 DRC | [复核布线副本](.agents/skills/review-route-copy/SKILL.md) |
 | 落铜前检查底层直线断口到异网铺铜的净距，或复核已保存直线的制造图间距 | [复核铺铜间距](.agents/skills/review-pour-clearance/SKILL.md) · [源板候选实测](evaluation/native-holdout/gap-pour-2/README.md) |

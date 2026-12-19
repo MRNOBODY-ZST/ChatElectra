@@ -4,3 +4,5 @@ description: 整板 PCB 设计、布局预留走线、自动或手工布线、EC
 ---
 
 从[通用布线风格与几何复核](../../../.agents/skills/pcb-routing-style/SKILL.md)读取完整步骤。检查绕路或多余过孔时按[路线复核说明](../../../.agents/skills/pcb-routing-style/references/route-audit.md)使用同一组只读工具。
+
+检查复位、去耦或接收支路时，按[焊盘与回流复查](../../../.agents/skills/pcb-routing-style/references/pin-paths.md)比较改位前后的实际焊盘对。
