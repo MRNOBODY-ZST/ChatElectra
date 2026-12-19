@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "evaluation/AgenticPCBDesignBenchmark/Results"
 ARCHIVE = [
     RESULTS / name / (name + "-PCB.epro")
-    for design, revisions in (("L0-RGB", 1), ("L1-Heart", 3), ("L2A-CP2102", 3), ("L2B-CH340N", 3))
+    for design, revisions in (("L0-RGB", 1), ("L1-Heart", 3), ("L2A-CP2102", 4), ("L2B-CH340N", 4))
     for name in (f"{design}-Run{revision:02}" for revision in range(1, revisions + 1))
 ]
 L2A = next(path for path in ARCHIVE if path.stem == "L2A-CP2102-Run03-PCB")

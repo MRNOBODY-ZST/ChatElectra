@@ -1,8 +1,9 @@
+import json
 import math
 import tempfile
 import unittest
 
-from test_pcb_geometry import HAS_GEOMETRY, L2A, fixture
+from test_pcb_geometry import HAS_GEOMETRY, L2A, RESULTS, fixture
 from test_route_audit import chain, pad, via
 
 if HAS_GEOMETRY:
@@ -75,6 +76,30 @@ class PinPaths(unittest.TestCase):
                 rev.pair(*endpoints)
         with self.assertRaises(ValueError):
             rev.bypass("U1.6", "C4.1", "C3.2", "U1.3")
+
+    def test_run04_saved_pin_reports_and_reference_plane(self):
+        for name, count in [("L2A-CP2102-Run04", 5), ("L2B-CH340N-Run04", 4)]:
+            with self.subTest(board=name):
+                path = RESULTS / name / (name + "-PCB.epro")
+                saved = json.loads((path.parent / "PinPaths.json").read_text(encoding="utf-8"))
+                result = audit(
+                    path,
+                    pairs=[p["pins"] for p in saved["pairs"]],
+                    projects=[p["pins"] for p in saved["projectedPairs"]],
+                    bypasses=[
+                        b["supply"]["pins"] + [p["pad"] for p in b["returns"]] for b in saved["bypasses"]
+                    ],
+                )
+                self.assertEqual(result, saved)
+                self.assertEqual(len(result["bypasses"]), count)
+                self.assertEqual({p["net"] for p in result["projectedPairs"]}, {"USB_P", "USB_N"})
+                for pair in result["projectedPairs"]:
+                    self.assertEqual(pair["projection"]["status"], "inside")
+                for b in result["bypasses"]:
+                    self.assertTrue(b["powerEndNearer"])
+                    self.assertEqual(b["supply"]["layerChanges"], 0)
+                    self.assertFalse(b["supply"]["contactReview"])
+                    self.assertEqual(b["returnProjection"]["status"], "inside")
 
     def test_missing_fill_and_cutout_are_not_reported_as_copper(self):
         outline = [0, 0, "L", 0, 100, 200, 100, 200, 0, 0, 0]

@@ -4,7 +4,7 @@
 
 **在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
 
-**当前进度**　[2026-12-19 开发交接](docs/Agent_Handoff_2026-12-19.md) 记录 L0 至 L2 的回归结果，以及绕行检测器和过孔必要性分析器的用法。可直接看 [L2A 同层、换层和邻线重排对照](docs/evidence/route-audit/L2A-options.md)。已发布版本与历史实机证据见[前次交接](docs/Agent_Handoff_2026-12-11.md)。
+**当前进度**　[L2 Run04 紧凑布局](evaluation/AgenticPCBDesignBenchmark/Results/L2-Run04.md) 提供 CP2102 和 CH340N 两款可编辑工程。两版板框面积分别缩小 41.1% 和 35.7%。用[焊盘与回流复查](.agents/skills/pcb-routing-style/references/pin-paths.md)核对去耦和 USB 参考铜。更多记录见[绕行与过孔复核](docs/Agent_Handoff_2026-12-19.md)、[邻线重排对照](docs/evidence/route-audit/L2A-options.md)和[历史实机证据](docs/Agent_Handoff_2026-12-11.md)。
 
 ChatElectra 是供 **Codex、Claude Code 等外部 AI Harness** 操作嘉立创 EDA 专业版的工程桥接插件。在 Harness 里提出任务，在 EDA 里查看板和检查结果。插件本地读取工程、执行板级操作并返回 JSON。模型选择、对话上下文与工具调度由 Harness 负责。
 

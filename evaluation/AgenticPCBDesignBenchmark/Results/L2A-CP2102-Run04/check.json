@@ -1,0 +1,527 @@
+{
+  "source": "L2A-CP2102-Run03-PCB",
+  "sourceId": "fc7223710ee7cf34",
+  "bridge": "0.8.0",
+  "board": {
+    "boardId": "d2a6142f18299450",
+    "boardName": "L2A-CP2102-Run04-PCB",
+    "projectId": "276c8d24e5b54a33ae57f10b0909d358",
+    "hostVersion": "4.1.128",
+    "capturedAt": "2026-12-19T01:24:32.438Z",
+    "unit": "mil",
+    "counts": {
+      "components": 24,
+      "nets": 18,
+      "copperLayers": 2,
+      "tracks": 129,
+      "vias": 20
+    },
+    "copperLayers": [
+      {
+        "id": 1,
+        "name": "Top Layer",
+        "type": "SIGNAL",
+        "locked": false
+      },
+      {
+        "id": 2,
+        "name": "Bottom Layer",
+        "type": "SIGNAL",
+        "locked": false
+      }
+    ],
+    "components": [
+      {
+        "id": "038c1785c5a1ba89",
+        "designator": "C5",
+        "layer": 1,
+        "x": 623.54,
+        "y": 289,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "0aa172a40719d651",
+        "designator": "C1",
+        "layer": 1,
+        "x": 478,
+        "y": -168,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "0ea796d266d58e8c",
+        "designator": "H1",
+        "layer": 1,
+        "x": 925,
+        "y": 0,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "10cde7240f6cf593",
+        "designator": "R3",
+        "layer": 1,
+        "x": 775,
+        "y": 90,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "12b83d602c8ce630",
+        "designator": "LED1",
+        "layer": 1,
+        "x": 332.55,
+        "y": 242,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "206409ceaab21471",
+        "designator": "U4",
+        "layer": 1,
+        "x": 607,
+        "y": 201,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "2216917b6c94b4e8",
+        "designator": "U1",
+        "layer": 1,
+        "x": 623,
+        "y": 10,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "3284cb529475e4c6",
+        "designator": "R6",
+        "layer": 1,
+        "x": 456.51,
+        "y": 170,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "3c9756e2e1e21ebe",
+        "designator": "F1",
+        "layer": 1,
+        "x": 807,
+        "y": 166,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "3e67ab5e3ae7f39a",
+        "designator": "LED3",
+        "layer": 1,
+        "x": 743,
+        "y": 242,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "494d12d31532a294",
+        "designator": "C4",
+        "layer": 1,
+        "x": 465,
+        "y": -54,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "5aeb9d7f6e656fb9",
+        "designator": "USB1",
+        "layer": 1,
+        "x": 155,
+        "y": 0,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "6ec461bf53d2a6b6",
+        "designator": "U3",
+        "layer": 1,
+        "x": 812,
+        "y": 0,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "7c4e547a8c544137",
+        "designator": "R8",
+        "layer": 1,
+        "x": 697,
+        "y": 160,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "829ef9c8d4994662",
+        "designator": "R1",
+        "layer": 1,
+        "x": 335,
+        "y": 92,
+        "rotation": 90,
+        "locked": false
+      },
+      {
+        "id": "88dd68ede75666bf",
+        "designator": "R2",
+        "layer": 1,
+        "x": 313,
+        "y": -86,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "91242d68e69b8192",
+        "designator": "LED2",
+        "layer": 1,
+        "x": 469,
+        "y": 242,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "a0a40f6fbafaa1c8",
+        "designator": "R7",
+        "layer": 1,
+        "x": 853,
+        "y": 242,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "a1dcc7db83ea89ab",
+        "designator": "C3",
+        "layer": 1,
+        "x": 372,
+        "y": -111,
+        "rotation": -90.00000000000001,
+        "locked": false
+      },
+      {
+        "id": "a2084b8de25e8e4a",
+        "designator": "C2",
+        "layer": 1,
+        "x": 465,
+        "y": -109,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "d2c7979231889dc7",
+        "designator": "U2",
+        "layer": 1,
+        "x": 393,
+        "y": 0,
+        "rotation": 180,
+        "locked": false
+      },
+      {
+        "id": "f0d6a62d5a190158",
+        "designator": "R4",
+        "layer": 1,
+        "x": 775,
+        "y": -90,
+        "rotation": 90,
+        "locked": false
+      },
+      {
+        "id": "f8e431aead9fd12e",
+        "designator": "R5",
+        "layer": 1,
+        "x": 345,
+        "y": 170,
+        "rotation": 0,
+        "locked": false
+      },
+      {
+        "id": "fcd80599202a6e24",
+        "designator": "R9",
+        "layer": 1,
+        "x": 583.63,
+        "y": -151.5,
+        "rotation": 90,
+        "locked": false
+      }
+    ],
+    "componentsTruncated": false,
+    "nets": [
+      "$1N39",
+      "$1N40",
+      "$1N41",
+      "+3V3",
+      "5V_OUT",
+      "CC1",
+      "CC2",
+      "GND",
+      "RST_N",
+      "RX",
+      "RXD",
+      "RX_L",
+      "TX",
+      "TXD",
+      "TX_L",
+      "USB_N",
+      "USB_P",
+      "VBUS"
+    ],
+    "netsTruncated": false,
+    "offset": 0
+  },
+  "page": "cd8ab9a60167bc2f",
+  "schematicId": "478eacf57f61ff75",
+  "schematicDrc": [],
+  "saved": true,
+  "reopenedDrc": {
+    "boardId": "d2a6142f18299450",
+    "state": "passed",
+    "checkedAt": 1797643387113,
+    "totalCount": 0,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "truncated": false,
+    "offset": 0,
+    "availableCount": 0,
+    "unit": "mil"
+  },
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "verifiedPads": 97,
+  "viaDrillOuterMil": {
+    "12/20": 17,
+    "12/22": 3
+  },
+  "sha256": {
+    "L2A-CP2102-Run04-PCB.epro": "b1bdc3a5666e10a75b3e12df037d1769925973aa51f0d518b46bb4ffcd815667",
+    "L2A-CP2102-Run04-SCH.epro": "2a7539c4a213e1015b70759819b60e6ca0c2258d3ac39ef04e01e272a61daa47"
+  },
+  "outline": {
+    "widthMm": 25.146,
+    "heightMm": 13.5382,
+    "areaMm2": 340.431577
+  },
+  "rules": [
+    "JLCPCB Capability(Two Layers Board)"
+  ],
+  "inspectedNets": {
+    "$1N39": {
+      "lines": 1,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 1.8288
+    },
+    "$1N40": {
+      "lines": 1,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 1.8288
+    },
+    "$1N41": {
+      "lines": 1,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 1.611122
+    },
+    "+3V3": {
+      "lines": 19,
+      "vias": 4,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 27.848787
+    },
+    "5V_OUT": {
+      "lines": 3,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 2.412172
+    },
+    "CC1": {
+      "lines": 3,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 2.36925
+    },
+    "CC2": {
+      "lines": 1,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 1.539113
+    },
+    "GND": {
+      "lines": 17,
+      "vias": 12,
+      "pages": 2,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 16.753269
+    },
+    "RST_N": {
+      "lines": 1,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 1.169416
+    },
+    "RX": {
+      "lines": 4,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 5.271032
+    },
+    "RXD": {
+      "lines": 10,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 10.635271
+    },
+    "RX_L": {
+      "lines": 1,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 2.053336
+    },
+    "TX": {
+      "lines": 4,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 5.271032
+    },
+    "TXD": {
+      "lines": 7,
+      "vias": 2,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 8.832793
+    },
+    "TX_L": {
+      "lines": 1,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 2.105152
+    },
+    "USB_N": {
+      "lines": 11,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 11.663627
+    },
+    "USB_P": {
+      "lines": 10,
+      "vias": 2,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 11.261624
+    },
+    "VBUS": {
+      "lines": 34,
+      "vias": 0,
+      "pages": 1,
+      "ratlines": 0,
+      "ratlineCalculation": "active",
+      "lengthMm": 43.160372
+    }
+  },
+  "footprintChanges": [
+    "C2",
+    "C4",
+    "C5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "usbConnectorToU2CopperGapMm": 1.67107,
+  "routeAudit": {
+    "nets": 18,
+    "lines": 129,
+    "branches": 71,
+    "branchStatus": {
+      "role-unconfirmed": 8,
+      "protected-net": 53,
+      "below-threshold": 8,
+      "no-shorter-found": 1,
+      "ambiguous-cut": 1
+    },
+    "vias": 20,
+    "viaStatus": {
+      "protected-net": 18,
+      "no-single-layer-found": 2
+    },
+    "bridgeStatus": {},
+    "viaPairs": 1
+  }
+}

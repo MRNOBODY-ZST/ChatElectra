@@ -1,0 +1,330 @@
+{
+  "board": {
+    "pcb": "PCB/685379f30f9c022f7ddbd38e6dd0a1ed.epcb",
+    "sha256": "c4349ff76c72fb19b45f173317d13ce17580a5cff26a95b25575b4c93f09bd86",
+    "counts": {
+      "line": 135,
+      "via": 20,
+      "pad": 77,
+      "hole": 2,
+      "components": 23,
+      "pours": 2,
+      "arcs": 0
+    },
+    "rulesMil": {
+      "track": 4.0157,
+      "other": 6,
+      "edge": 11.811,
+      "source": "PCB 1.8 copperThickness1oz + screening floors"
+    },
+    "unmodeled": [],
+    "pourNets": [
+      "GND"
+    ]
+  },
+  "reference": {
+    "net": "GND",
+    "layer": 2
+  },
+  "pairs": [
+    {
+      "pins": [
+        "U1.7",
+        "R4.1"
+      ],
+      "net": "RXD",
+      "centersMm": 2.166119,
+      "edgeGapXYMm": 1.007854,
+      "status": "measured",
+      "lineMm": 2.720048,
+      "terminalOffsetsMm": 0.001016,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U1.6",
+        "R3.1"
+      ],
+      "net": "TXD",
+      "centersMm": 4.413941,
+      "edgeGapXYMm": 3.543781,
+      "status": "measured",
+      "lineMm": 7.528701,
+      "terminalOffsetsMm": 0.0,
+      "contactReview": {},
+      "vias": [
+        "e292",
+        "e273"
+      ],
+      "layerChanges": 2
+    },
+    {
+      "pins": [
+        "U4.4",
+        "LED3.2"
+      ],
+      "net": "RX_L",
+      "centersMm": 2.507968,
+      "edgeGapXYMm": 1.739572,
+      "status": "measured",
+      "lineMm": 2.714394,
+      "terminalOffsetsMm": 7.6e-05,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U4.6",
+        "LED2.2"
+      ],
+      "net": "TX_L",
+      "centersMm": 1.903197,
+      "edgeGapXYMm": 1.101422,
+      "status": "measured",
+      "lineMm": 1.825835,
+      "terminalOffsetsMm": 0.223063,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "U1.5",
+        "C2.1"
+      ],
+      "net": "+3V3",
+      "centersMm": 3.848356,
+      "edgeGapXYMm": 2.40754,
+      "status": "measured",
+      "lineMm": 4.693762,
+      "terminalOffsetsMm": 0.112776,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    },
+    {
+      "pins": [
+        "USB1.B6",
+        "U1.1"
+      ],
+      "net": "USB_P",
+      "centersMm": 6.449304,
+      "edgeGapXYMm": 4.865694,
+      "status": "measured",
+      "lineMm": 10.483355,
+      "terminalOffsetsMm": 0.014986,
+      "contactReview": {},
+      "vias": [
+        "e177",
+        "e178"
+      ],
+      "layerChanges": 2
+    },
+    {
+      "pins": [
+        "USB1.B7",
+        "U1.2"
+      ],
+      "net": "USB_N",
+      "centersMm": 6.449304,
+      "edgeGapXYMm": 4.865694,
+      "status": "measured",
+      "lineMm": 10.882096,
+      "terminalOffsetsMm": 0.014986,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0
+    }
+  ],
+  "projectedPairs": [
+    {
+      "pins": [
+        "USB1.A6",
+        "U1.1"
+      ],
+      "net": "USB_P",
+      "centersMm": 6.310578,
+      "edgeGapXYMm": 4.721811,
+      "status": "measured",
+      "lineMm": 6.464525,
+      "terminalOffsetsMm": 0.014986,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0,
+      "projection": {
+        "status": "inside",
+        "marginMil": 20.3084,
+        "widthMil": 6.0
+      }
+    },
+    {
+      "pins": [
+        "USB1.A7",
+        "U1.2"
+      ],
+      "net": "USB_N",
+      "centersMm": 6.310578,
+      "edgeGapXYMm": 4.721811,
+      "status": "measured",
+      "lineMm": 6.464525,
+      "terminalOffsetsMm": 0.014986,
+      "contactReview": {},
+      "vias": [],
+      "layerChanges": 0,
+      "projection": {
+        "status": "inside",
+        "marginMil": 24.2292,
+        "widthMil": 6.0
+      }
+    }
+  ],
+  "bypasses": [
+    {
+      "supply": {
+        "pins": [
+          "U5.1",
+          "C1.1"
+        ],
+        "net": "VBUS",
+        "centersMm": 1.640057,
+        "edgeGapXYMm": 0.620903,
+        "status": "measured",
+        "lineMm": 1.620901,
+        "terminalOffsetsMm": 0.249936,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C1.2",
+          "via": "e269",
+          "lineMm": 1.0922
+        },
+        {
+          "pad": "U5.2",
+          "via": "e181",
+          "lineMm": 1.223899
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 28.34,
+        "viaSpanMm": 3.99875,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U5.5",
+          "C2.1"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.916667,
+        "edgeGapXYMm": 0.900303,
+        "status": "measured",
+        "lineMm": 1.900301,
+        "terminalOffsetsMm": 0.249936,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C2.2",
+          "via": "e270",
+          "lineMm": 1.0922
+        },
+        {
+          "pad": "U5.2",
+          "via": "e181",
+          "lineMm": 1.223899
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 28.34,
+        "viaSpanMm": 4.424528,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U1.8",
+          "C3.1"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.002284,
+        "edgeGapXYMm": 0.437286,
+        "status": "measured",
+        "lineMm": 1.002284,
+        "terminalOffsetsMm": 0.0,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C3.2",
+          "via": "e325",
+          "lineMm": 0.821944
+        },
+        {
+          "pad": "U1.3",
+          "via": "e180",
+          "lineMm": 1.711706
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 6.6258,
+        "viaSpanMm": 8.784418,
+        "sharedVia": false
+      }
+    },
+    {
+      "supply": {
+        "pins": [
+          "U4.5",
+          "C5.1"
+        ],
+        "net": "+3V3",
+        "centersMm": 1.211326,
+        "edgeGapXYMm": 0.516318,
+        "status": "measured",
+        "lineMm": 1.211326,
+        "terminalOffsetsMm": 0.0,
+        "contactReview": {},
+        "vias": [],
+        "layerChanges": 0
+      },
+      "powerEndNearer": true,
+      "returns": [
+        {
+          "pad": "C5.2",
+          "via": "e272",
+          "lineMm": 0.810768
+        },
+        {
+          "pad": "U4.2",
+          "via": "e271",
+          "lineMm": 0.919734
+        }
+      ],
+      "returnProjection": {
+        "status": "inside",
+        "marginMil": 10.8,
+        "viaSpanMm": 2.989075,
+        "sharedVia": false
+      }
+    }
+  ]
+}

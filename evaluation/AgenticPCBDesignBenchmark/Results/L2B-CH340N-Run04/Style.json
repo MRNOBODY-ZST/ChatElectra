@@ -1,0 +1,94 @@
+{
+  "file": "L2B-CH340N-Run04-PCB.epro",
+  "pcb": "PCB/685379f30f9c022f7ddbd38e6dd0a1ed.epcb",
+  "longAboveMm": 2.0,
+  "nets": [
+    "$1N39",
+    "$1N40",
+    "$1N41",
+    "+3V3",
+    "5V_OUT",
+    "CC1",
+    "CC2",
+    "GND",
+    "RX",
+    "RXD",
+    "RX_L",
+    "TX",
+    "TXD",
+    "TX_L",
+    "USB_N",
+    "USB_P",
+    "VBUS"
+  ],
+  "specialNets": [
+    "USB_N",
+    "USB_P"
+  ],
+  "general": {
+    "lines": 118,
+    "arcsNotMeasured": 0,
+    "directions": {
+      "horizontal": 50,
+      "vertical": 32,
+      "diagonal45": 36,
+      "other": 0,
+      "zero": 0
+    },
+    "totalMm": 122.38246417542945,
+    "diagonalMm": 29.74620037542946,
+    "longest": {
+      "id": "e287",
+      "net": "TXD",
+      "layer": 2,
+      "startMil": [
+        649,
+        -75
+      ],
+      "endMil": [
+        699.5,
+        -24.5
+      ],
+      "lengthMm": 1.8140117364559687,
+      "kind": "diagonal45",
+      "deviationMil": 0.0,
+      "angleDeg": 45.0,
+      "long": false
+    },
+    "longCount": 0,
+    "review": []
+  },
+  "special": {
+    "lines": 17,
+    "arcsNotMeasured": 0,
+    "directions": {
+      "horizontal": 10,
+      "vertical": 2,
+      "diagonal45": 5,
+      "other": 0,
+      "zero": 0
+    },
+    "totalMm": 21.365450617889927,
+    "diagonalMm": 3.107168617889927,
+    "longest": {
+      "id": "e100",
+      "net": "USB_N",
+      "layer": 1,
+      "startMil": [
+        193,
+        29.53
+      ],
+      "endMil": [
+        174,
+        10.53
+      ],
+      "lengthMm": 0.6824994652012556,
+      "kind": "diagonal45",
+      "deviationMil": 0.0,
+      "angleDeg": 45.0,
+      "long": false
+    },
+    "longCount": 0,
+    "review": []
+  }
+}
