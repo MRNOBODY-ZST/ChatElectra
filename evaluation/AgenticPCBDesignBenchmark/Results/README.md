@@ -1,8 +1,12 @@
 # L0 至 L3 的 PCB 实跑结果
 
-这里收录 5 块板的 13 版 PCB。点击版本查看嘉立创 EDA 专业版工程、设计说明和检查记录。
+这里收录 5 块板的 14 版 PCB。点击版本查看嘉立创 EDA 专业版工程、设计说明和检查记录。
 
 ## L3 双层 STM32F411 开发板
+
+[Run02 双面布局与验收](L3-STM32F411-Run02/README.md) · [两页原理图与 PCB](L3-STM32F411-Run02/L3-STM32F411-Run02.epro) · [双面交互板图](L3-STM32F411-Run02/Review.html) · [TI 电源设计](L3-STM32F411-Run02/Power.md) · [新旧排针映射](L3-STM32F411-Run02/Pinout.csv)
+
+51.308 × 31.242 mm，顶面 47 件、底面 16 件。TPS25730AD 集成 PD 受电与输入开关。主控转至 45° 并调整排针脚序，GPIO 总线长减少 21.4%，只在两条 EEPROM 分支上保留换层孔。保存重开后整板 DRC 和飞线均为零。旧底板需重新核对脚序。D2 丝印和 R13 钢网有待确认，J5 持续 15 W 待实测。
 
 [Run01 布局与验收](L3-STM32F411-Run01/README.md) · [两页原理图与 PCB](L3-STM32F411-Run01/L3-STM32F411-Run01.epro) · [正面](L3-STM32F411-Run01/Front.png) · [背面](L3-STM32F411-Run01/Back.png)
 
