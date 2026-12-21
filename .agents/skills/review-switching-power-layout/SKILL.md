@@ -5,6 +5,8 @@ description: 按 TI SNVA021C（AN-1149）、Infineon 2EDN/1EDN 栅极驱动布�
 
 # 审查开关电源功率级的布局
 
+先按[原厂示例复现](../pcb-routing-style/references/example-layout.md)只读比对确切型号的示例电路、BOM、正反面和各铜层。把图号、对应实物和差异列在通用拓扑检查之前。查不到原图的项目标未核实。
+
 若需新设计、重选、缩小器件或查 WEBENCH，请先用[电源设计](../design-power-supply/SKILL.md)。复核铜区与重复导线时查[实填铜检查](../pcb-routing-style/references/layout-decisions.md)。
 
 ## 这个 Skill 做什么
