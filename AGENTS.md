@@ -10,7 +10,7 @@
 
 原厂未指定时，优先选满足额定值、有效容值、功耗、温升及装配条件的小封装。普通低功耗阻容按[布局检查表](.agents/skills/place-interface-group/SKILL.md#选封装与排焊盘)评估英制 0402、0201、01005。
 
-先交叉选取功能组，按实际焊盘试排相邻电源的并列去耦、复位上拉和收发指示支路。用关键支路长度和铺铜后的地回路决定位置，再收紧板框。
+整板和功能组布局先读[元器件试排流程](.agents/skills/place-interface-group/references/placement-workflow.md)。先定机构和接口，调试排针优先试可插拔板边。交叉选取功能组，按实际焊盘试排并列去耦、复位上拉和收发指示支路。MCU 出线受阻时分别比较调试口和跳帽让位、小封装晶体、双面布件。用关键支路长度和铺铜后的地回路决定位置，再收紧可调板框。
 
 新设计或重选电源时先用[电源设计 Skill](.agents/skills/design-power-supply/SKILL.md)，优先找能取代分立功率管的 TI 集成方案，对照原厂典型电路与参考设计。TI WEBENCH 不可用时按原厂资料继续。主动指出原理图、选型、脚序和可布性问题。MCU 和排针比较换排、顺逆 45° 与其他可行角度，比较双面贴装。主功率先画连续铜区，重铺后查重复导线、圆头外凸与邻网缩颈。按[布局与铜区复核](.agents/skills/pcb-routing-style/references/layout-decisions.md)同步接口表与配对设计。
 

@@ -94,6 +94,8 @@ description: 按 ST AN5373、AN2867、AN1709 只读审查 STM32 单片机的硬�
 
 ### 算负载电容和增益裕量
 
+晶体换型或 MCU 出线受阻时，按[时钟与调试区](../place-interface-group/references/clock-debug.md)分别检查 HSE、LSE 的实际占地及 SWD、BOOT 贯通孔。复查下面的参数和走线，列出可尝试的方案。只读审查不改板。
+
 用户问“晶体配多大电容”“这只晶体能不能起振”时，按 [an2867.md](references/an2867.md) §3.3 和 §3.4 的公式算：
 
 ```text

@@ -26,6 +26,8 @@ description: 整板 PCB 设计、布局预留走线、自动或手工布线、EC
 
 ## 先摆短支路
 
+整板先做[功能分区与双面试排](../place-interface-group/references/placement-workflow.md)。遇到 MCU 下方拥堵，先按[调试与时钟区对照](../place-interface-group/references/clock-debug.md)试移 SWD/JTAG、BOOT 到可插拔板边，分别试缩小晶体组和外围，再判断哪些线需要绕行。
+
 按[选封装与排焊盘](../place-interface-group/SKILL.md#选封装与排焊盘)交叉选取主芯片及其外围。先固定插拔位置、安装边界和关键通道。两套候选按相同的焊盘对试走，然后再排普通线。
 
 1. 在每颗去耦电容上标明对应的供电脚、回流脚和地孔。相邻电源先试并排，让电源端朝各自的脚。比较供电支路与回流两侧，检查铺铜后地孔之间是否有异网槽或孤岛。
