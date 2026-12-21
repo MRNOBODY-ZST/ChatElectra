@@ -25,4 +25,4 @@
 | 布局和路径 | 正反面截图、同一焊盘对的边距、支路长度、换层前后次序、器件下方及回流铜 |
 | 铜与孔 | 每个引脚组的铜区、最窄处、孔径 / 外径、位置、数量、两面有效连接与分流 |
 
-可用[逐脚路径](pin-paths.md)和[实填铜复核](copper-audit.md)取证。实例见 [TPS25730AD](../../design-power-supply/references/integrated-sink.md#按图复现-tps25730ad)。
+可用[逐脚路径](pin-paths.md)和[实填铜复核](copper-audit.md)取证。实例见 [TPS25730AD](../../design-power-supply/references/tps25730ad.md#按图复现-tps25730ad)。
