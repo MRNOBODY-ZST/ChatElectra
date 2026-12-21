@@ -1,0 +1,723 @@
+{
+  "file": "L3-STM32F411-Run02.epro",
+  "pcb": "PCB/458b19632451a137f54acf964e306cdb.epcb",
+  "longAboveMm": 2.0,
+  "nets": [
+    "$1N116",
+    "$2N73",
+    "$2N75",
+    "$2N77",
+    "+3V3",
+    "3V3_HP",
+    "BOOT0",
+    "CC1",
+    "CC2",
+    "CFG3",
+    "CFG4",
+    "DRAIN",
+    "FB",
+    "GND",
+    "HSE_IN",
+    "HSE_OUT",
+    "LSE_IN",
+    "LSE_OUT",
+    "NRST",
+    "PA0",
+    "PA1",
+    "PA10",
+    "PA15",
+    "PA2",
+    "PA3",
+    "PA4",
+    "PA5",
+    "PA6",
+    "PA7",
+    "PA8",
+    "PA9",
+    "PB0",
+    "PB1",
+    "PB10",
+    "PB12",
+    "PB13",
+    "PB14",
+    "PB15",
+    "PB2_BOOT1",
+    "PB3",
+    "PB4",
+    "PB5",
+    "PB6_SCL",
+    "PB7_SDA",
+    "PB8",
+    "PB9",
+    "PC13",
+    "PD_1V5",
+    "PD_3V3",
+    "PD_FAULT",
+    "SWCLK",
+    "SWDIO",
+    "USB_DM",
+    "USB_DP",
+    "VCAP1"
+  ],
+  "specialNets": [
+    "$2N73",
+    "$2N75",
+    "$2N77",
+    "+3V3",
+    "3V3_HP",
+    "CC1",
+    "CC2",
+    "DRAIN",
+    "FB",
+    "GND",
+    "HSE_IN",
+    "HSE_OUT",
+    "LSE_IN",
+    "LSE_OUT",
+    "PD_1V5",
+    "PD_3V3",
+    "USB_DM",
+    "USB_DP",
+    "VCAP1"
+  ],
+  "general": {
+    "lines": 214,
+    "arcsNotMeasured": 0,
+    "directions": {
+      "horizontal": 45,
+      "vertical": 68,
+      "diagonal45": 101,
+      "other": 0,
+      "zero": 0
+    },
+    "totalMm": 612.9199224903376,
+    "diagonalMm": 161.09311469033764,
+    "longest": {
+      "id": "e469",
+      "net": "PB8",
+      "layer": 1,
+      "startMil": [
+        1132,
+        154
+      ],
+      "endMil": [
+        1045,
+        67
+      ],
+      "lengthMm": 3.1251291301320654,
+      "kind": "diagonal45",
+      "deviationMil": 0.0,
+      "angleDeg": 45.0,
+      "long": true
+    },
+    "longCount": 5,
+    "review": [
+      {
+        "id": "e469",
+        "net": "PB8",
+        "layer": 1,
+        "startMil": [
+          1132,
+          154
+        ],
+        "endMil": [
+          1045,
+          67
+        ],
+        "lengthMm": 3.1251291301320654,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e515",
+        "net": "NRST",
+        "layer": 2,
+        "startMil": [
+          1360,
+          271
+        ],
+        "endMil": [
+          1442,
+          189
+        ],
+        "lengthMm": 2.945524007710682,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e394",
+        "net": "PB2_BOOT1",
+        "layer": 1,
+        "startMil": [
+          1320.17,
+          791.885
+        ],
+        "endMil": [
+          1383,
+          854.715
+        ],
+        "lengthMm": 2.256917968347099,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e483",
+        "net": "SWDIO",
+        "layer": 1,
+        "startMil": [
+          1100.259,
+          722.305
+        ],
+        "endMil": [
+          1040,
+          782.564
+        ],
+        "lengthMm": 2.164565014398025,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e423",
+        "net": "PA2",
+        "layer": 1,
+        "startMil": [
+          1701,
+          156
+        ],
+        "endMil": [
+          1645,
+          100
+        ],
+        "lengthMm": 2.01157737111949,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      }
+    ]
+  },
+  "special": {
+    "lines": 199,
+    "arcsNotMeasured": 0,
+    "directions": {
+      "horizontal": 70,
+      "vertical": 43,
+      "diagonal45": 86,
+      "other": 0,
+      "zero": 0
+    },
+    "totalMm": 296.0788205941923,
+    "diagonalMm": 95.7612125941923,
+    "longest": {
+      "id": "e299",
+      "net": "USB_DM",
+      "layer": 1,
+      "startMil": [
+        919.29,
+        958.5
+      ],
+      "endMil": [
+        1091.872,
+        785.918
+      ],
+      "lengthMm": 6.199322247545428,
+      "kind": "diagonal45",
+      "deviationMil": 0.0,
+      "angleDeg": 45.0,
+      "long": true
+    },
+    "longCount": 10,
+    "review": [
+      {
+        "id": "e299",
+        "net": "USB_DM",
+        "layer": 1,
+        "startMil": [
+          919.29,
+          958.5
+        ],
+        "endMil": [
+          1091.872,
+          785.918
+        ],
+        "lengthMm": 6.199322247545428,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e294",
+        "net": "USB_DP",
+        "layer": 1,
+        "startMil": [
+          911.418,
+          939.5
+        ],
+        "endMil": [
+          1078.436,
+          772.482
+        ],
+        "lengthMm": 5.99945766731491,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e309",
+        "net": "HSE_OUT",
+        "layer": 1,
+        "startMil": [
+          1483.161,
+          524.251
+        ],
+        "endMil": [
+          1584.602,
+          422.81
+        ],
+        "lengthMm": 3.6438646447095038,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e628",
+        "net": "CC2",
+        "layer": 2,
+        "startMil": [
+          369,
+          653
+        ],
+        "endMil": [
+          294,
+          728
+        ],
+        "lengthMm": 2.694076836320746,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e301",
+        "net": "HSE_IN",
+        "layer": 1,
+        "startMil": [
+          1320.144,
+          558.094
+        ],
+        "endMil": [
+          1393.825,
+          484.413
+        ],
+        "lengthMm": 2.646697005025987,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e537",
+        "net": "+3V3",
+        "layer": 2,
+        "startMil": [
+          1760,
+          630
+        ],
+        "endMil": [
+          1830,
+          700
+        ],
+        "lengthMm": 2.514471713899363,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e317",
+        "net": "LSE_OUT",
+        "layer": 1,
+        "startMil": [
+          1306.228,
+          544.178
+        ],
+        "endMil": [
+          1371.424,
+          478.982
+        ],
+        "lengthMm": 2.3419071122768957,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e867",
+        "net": "HSE_IN",
+        "layer": 1,
+        "startMil": [
+          1461.5085,
+          427.6465
+        ],
+        "endMil": [
+          1525.474,
+          363.681
+        ],
+        "lengthMm": 2.2977062916489963,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e541",
+        "net": "+3V3",
+        "layer": 2,
+        "startMil": [
+          1843,
+          765
+        ],
+        "endMil": [
+          1904,
+          826
+        ],
+        "lengthMm": 2.1911824935408735,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      {
+        "id": "e866",
+        "net": "HSE_IN",
+        "layer": 1,
+        "startMil": [
+          1404.742,
+          484.413
+        ],
+        "endMil": [
+          1461.5085,
+          427.6465
+        ],
+        "lengthMm": 2.0391108363866874,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      }
+    ]
+  },
+  "continuousDiagonals": {
+    "general": {
+      "diagonalCount": 101,
+      "longCount": 5,
+      "longest": {
+        "id": "e469",
+        "net": "PB8",
+        "layer": 1,
+        "startMil": [
+          1045,
+          67
+        ],
+        "endMil": [
+          1132,
+          154
+        ],
+        "lengthMm": 3.1251291301320654,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      "review": [
+        {
+          "id": "e469",
+          "net": "PB8",
+          "layer": 1,
+          "startMil": [
+            1045,
+            67
+          ],
+          "endMil": [
+            1132,
+            154
+          ],
+          "lengthMm": 3.1251291301320654,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e515",
+          "net": "NRST",
+          "layer": 2,
+          "startMil": [
+            1360,
+            271
+          ],
+          "endMil": [
+            1442,
+            189
+          ],
+          "lengthMm": 2.945524007710682,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e394",
+          "net": "PB2_BOOT1",
+          "layer": 1,
+          "startMil": [
+            1320.17,
+            791.8850000000001
+          ],
+          "endMil": [
+            1383,
+            854.715
+          ],
+          "lengthMm": 2.2569179683470972,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e483",
+          "net": "SWDIO",
+          "layer": 1,
+          "startMil": [
+            1040,
+            782.5640000000001
+          ],
+          "endMil": [
+            1100.259,
+            722.3050000000001
+          ],
+          "lengthMm": 2.164565014398025,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e423",
+          "net": "PA2",
+          "layer": 1,
+          "startMil": [
+            1645,
+            100
+          ],
+          "endMil": [
+            1701,
+            156
+          ],
+          "lengthMm": 2.01157737111949,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        }
+      ]
+    },
+    "special": {
+      "diagonalCount": 80,
+      "longCount": 9,
+      "longest": {
+        "id": "e299+e300",
+        "net": "USB_DM",
+        "layer": 1,
+        "startMil": [
+          919.29,
+          958.5
+        ],
+        "endMil": [
+          1127.872,
+          749.9179999999999
+        ],
+        "lengthMm": 7.492479128979388,
+        "kind": "diagonal45",
+        "deviationMil": 0.0,
+        "angleDeg": 45.0,
+        "long": true
+      },
+      "review": [
+        {
+          "id": "e299+e300",
+          "net": "USB_DM",
+          "layer": 1,
+          "startMil": [
+            919.29,
+            958.5
+          ],
+          "endMil": [
+            1127.872,
+            749.9179999999999
+          ],
+          "lengthMm": 7.492479128979388,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e294+e295",
+          "net": "USB_DP",
+          "layer": 1,
+          "startMil": [
+            911.418,
+            939.4999999999999
+          ],
+          "endMil": [
+            1114.436,
+            736.482
+          ],
+          "lengthMm": 7.292614548748867,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e866+e867",
+          "net": "HSE_IN",
+          "layer": 1,
+          "startMil": [
+            1404.742,
+            484.413
+          ],
+          "endMil": [
+            1525.474,
+            363.68100000000004
+          ],
+          "lengthMm": 4.336817128035683,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e309",
+          "net": "HSE_OUT",
+          "layer": 1,
+          "startMil": [
+            1483.161,
+            524.251
+          ],
+          "endMil": [
+            1584.602,
+            422.80999999999995
+          ],
+          "lengthMm": 3.643864644709505,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e628",
+          "net": "CC2",
+          "layer": 2,
+          "startMil": [
+            294,
+            728
+          ],
+          "endMil": [
+            369,
+            653
+          ],
+          "lengthMm": 2.694076836320746,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e539+e541",
+          "net": "+3V3",
+          "layer": 2,
+          "startMil": [
+            1830,
+            752
+          ],
+          "endMil": [
+            1904,
+            826
+          ],
+          "lengthMm": 2.6581558118364694,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e301",
+          "net": "HSE_IN",
+          "layer": 1,
+          "startMil": [
+            1320.144,
+            558.094
+          ],
+          "endMil": [
+            1393.825,
+            484.413
+          ],
+          "lengthMm": 2.646697005025987,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e537",
+          "net": "+3V3",
+          "layer": 2,
+          "startMil": [
+            1760,
+            630
+          ],
+          "endMil": [
+            1830,
+            700
+          ],
+          "lengthMm": 2.514471713899363,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        },
+        {
+          "id": "e317",
+          "net": "LSE_OUT",
+          "layer": 1,
+          "startMil": [
+            1306.228,
+            544.1779999999999
+          ],
+          "endMil": [
+            1371.424,
+            478.98199999999997
+          ],
+          "lengthMm": 2.341907112276895,
+          "kind": "diagonal45",
+          "deviationMil": 0.0,
+          "angleDeg": 45.0,
+          "long": true
+        }
+      ]
+    }
+  }
+}

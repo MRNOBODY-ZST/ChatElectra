@@ -1,0 +1,1347 @@
+{
+  "design": "L3-STM32F411-Run02",
+  "hostVersion": "4.1.128",
+  "bridgeVersion": "0.9.0",
+  "capturedUTC": "2026-12-21T16:15:14.519Z",
+  "online": {
+    "projectId": "276c8d24e5b54a33ae57f10b0909d358",
+    "project": "AgenticPCBDesignBenchmark",
+    "source": {
+      "pcb": "f60f8d1526646751",
+      "name": "L3-STM32F411-Run01"
+    },
+    "saved": {
+      "name": "L3-STM32F411-Run02",
+      "boardId": "84c64fd39fe8e8b8",
+      "schematicId": "5b2045c047f0160d",
+      "pages": [
+        {
+          "pageId": "b5a5088e2a9f4dbf",
+          "name": "P1"
+        },
+        {
+          "pageId": "6353b2a788fd406f",
+          "name": "P2"
+        }
+      ]
+    },
+    "reopenedSameGeometry": true
+  },
+  "package": {
+    "assembledFrom": "native schematic and PCB exports, sheet order aligned to Channel ID",
+    "independentReimportTested": false,
+    "board": {
+      "pcb": "PCB/458b19632451a137f54acf964e306cdb.epcb",
+      "sha256": "094788eb3af18a35c10748aa13d51dda5bf64e7383b46a3ce1eef5c2498c7a24",
+      "counts": {
+        "line": 413,
+        "via": 94,
+        "pad": 278,
+        "hole": 2,
+        "components": 63,
+        "pours": 10,
+        "arcs": 0
+      },
+      "rulesMil": {
+        "track": 4.0157,
+        "other": 6,
+        "edge": 11.811,
+        "source": "PCB 1.8 copperThickness1oz + screening floors"
+      },
+      "unmodeled": [],
+      "pourNets": [
+        "$2N74",
+        "3V3_HP",
+        "GND",
+        "PD_5V",
+        "VBUS"
+      ]
+    }
+  },
+  "layout": {
+    "sizeMm": [
+      51.308,
+      31.242
+    ],
+    "previousSizeMm": [
+      56.388,
+      31.242
+    ],
+    "areaReductionPct": 9.009,
+    "sideCounts": {
+      "Top": 47,
+      "Bottom": 16
+    },
+    "changedHeaderPositions": 29,
+    "gpioIncludingBranches": {
+      "Run01": {
+        "netCount": 28,
+        "traceMm": 657.824958,
+        "vias": 24
+      },
+      "Run02": {
+        "netCount": 28,
+        "traceMm": 517.098395,
+        "vias": 2
+      },
+      "traceReductionPct": 21.393
+    },
+    "gpioMainTrunks": {
+      "count": 28,
+      "layer": 1,
+      "viaCount": 0
+    },
+    "orientation": {
+      "centreMil": [
+        1300,
+        630
+      ],
+      "columns": [
+        "octileMm",
+        "straightLineCrossings",
+        "maxOctileMm",
+        "inward",
+        "orderOffset"
+      ],
+      "baseline90": [
+        507.7,
+        62,
+        29.3,
+        11
+      ],
+      "bestPerAngle": {
+        "0": [
+          441.7,
+          0,
+          24.3,
+          0,
+          11
+        ],
+        "45": [
+          438.9,
+          1,
+          23.3,
+          0,
+          7
+        ],
+        "60": [
+          437.7,
+          0,
+          25.2,
+          0,
+          6
+        ],
+        "75": [
+          435.4,
+          0,
+          24.8,
+          0,
+          5
+        ],
+        "90": [
+          431.8,
+          0,
+          24.7,
+          0,
+          3
+        ],
+        "105": [
+          428.2,
+          0,
+          24.2,
+          0,
+          2
+        ],
+        "120": [
+          426.2,
+          0,
+          23.6,
+          0,
+          1
+        ],
+        "135": [
+          426.4,
+          0,
+          23.1,
+          0,
+          0
+        ],
+        "180": [
+          432.8,
+          0,
+          24.3,
+          0,
+          25
+        ],
+        "225": [
+          431.4,
+          0,
+          23.3,
+          0,
+          21
+        ],
+        "270": [
+          432.8,
+          0,
+          23.3,
+          0,
+          18
+        ],
+        "315": [
+          435.3,
+          0,
+          24.5,
+          0,
+          14
+        ]
+      },
+      "selectedAngle": 45,
+      "selectedOrder": 7,
+      "placedCentreMil": [
+        1245,
+        675
+      ],
+      "finalScore": [
+        431.8,
+        1,
+        22.3,
+        0
+      ]
+    }
+  },
+  "schematic": {
+    "pages": 2,
+    "logicalPins": 274,
+    "drc": {
+      "P1": 0,
+      "P2": 0
+    }
+  },
+  "readback": {
+    "counts": {
+      "components": 63,
+      "nets": 58,
+      "copperLayers": 2,
+      "tracks": 413,
+      "vias": 94
+    },
+    "regionPages": 8,
+    "regionItemsByType": {
+      "Line": 413,
+      "Component": 63,
+      "ComponentPad": 232,
+      "Poured": 20,
+      "Pour": 10
+    },
+    "linkedPours": 10,
+    "netsChecked": 58,
+    "netPages": 59,
+    "ratlines": 0,
+    "pads": 278,
+    "maxPadPositionDeltaMil": 0.065153,
+    "nets": {
+      "$1N116": {
+        "unit": "mil",
+        "nativeLength": 59.46000000000012,
+        "traces": {
+          "lines": 1,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 3,
+        "geometryTotal": 3,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "$2N73": {
+        "unit": "mil",
+        "nativeLength": 43.57999999999997,
+        "traces": {
+          "lines": 1,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 3,
+        "geometryTotal": 3,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "$2N74": {
+        "unit": "mil",
+        "nativeLength": 0,
+        "traces": {
+          "lines": 0,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "$2N75": {
+        "unit": "mil",
+        "nativeLength": 46.63301366513379,
+        "traces": {
+          "lines": 2,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 4,
+        "geometryTotal": 4,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "$2N77": {
+        "unit": "mil",
+        "nativeLength": 74.23429724401517,
+        "traces": {
+          "lines": 2,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 4,
+        "geometryTotal": 4,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "+3V3": {
+        "unit": "mil",
+        "nativeLength": 4115.823662763743,
+        "traces": {
+          "lines": 65,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 7
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 95,
+        "geometryTotal": 95,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "3V3_HP": {
+        "unit": "mil",
+        "nativeLength": 409.93065360886925,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 3
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 20,
+        "geometryTotal": 20,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "BOOT0": {
+        "unit": "mil",
+        "nativeLength": 665.9038928001047,
+        "traces": {
+          "lines": 10,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 1
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 14,
+        "geometryTotal": 14,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "CC1": {
+        "unit": "mil",
+        "nativeLength": 969.0404479176124,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 1
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 10,
+        "geometryTotal": 10,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "CC2": {
+        "unit": "mil",
+        "nativeLength": 537.5477098071902,
+        "traces": {
+          "lines": 7,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 1
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 11,
+        "geometryTotal": 11,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "CFG3": {
+        "unit": "mil",
+        "nativeLength": 116.683349186104,
+        "traces": {
+          "lines": 5,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 1
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 9,
+        "geometryTotal": 9,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "CFG4": {
+        "unit": "mil",
+        "nativeLength": 155.64863056034258,
+        "traces": {
+          "lines": 5,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 1
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 9,
+        "geometryTotal": 9,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "DRAIN": {
+        "unit": "mil",
+        "nativeLength": 78.60599999999998,
+        "traces": {
+          "lines": 2,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 5,
+        "geometryTotal": 5,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "FB": {
+        "unit": "mil",
+        "nativeLength": 184.8644819383349,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 10,
+        "geometryTotal": 10,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "GND": {
+        "unit": "mil",
+        "nativeLength": 781.5372323670471,
+        "traces": {
+          "lines": 28,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 34
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 154,
+        "geometryTotal": 154,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 2
+      },
+      "HSE_IN": {
+        "unit": "mil",
+        "nativeLength": 285.85850130164044,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 7,
+        "geometryTotal": 7,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "HSE_OUT": {
+        "unit": "mil",
+        "nativeLength": 331.2632376173751,
+        "traces": {
+          "lines": 7,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 10,
+        "geometryTotal": 10,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "LSE_IN": {
+        "unit": "mil",
+        "nativeLength": 329.5793538584811,
+        "traces": {
+          "lines": 7,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 10,
+        "geometryTotal": 10,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "LSE_OUT": {
+        "unit": "mil",
+        "nativeLength": 276.8878706075639,
+        "traces": {
+          "lines": 5,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "NRST": {
+        "unit": "mil",
+        "nativeLength": 2029.966295274391,
+        "traces": {
+          "lines": 27,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 2
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 35,
+        "geometryTotal": 35,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA0": {
+        "unit": "mil",
+        "nativeLength": 949.6343835420685,
+        "traces": {
+          "lines": 8,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 10,
+        "geometryTotal": 10,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA1": {
+        "unit": "mil",
+        "nativeLength": 901.0069665440988,
+        "traces": {
+          "lines": 8,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 10,
+        "geometryTotal": 10,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA10": {
+        "unit": "mil",
+        "nativeLength": 906.7852528818783,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA15": {
+        "unit": "mil",
+        "nativeLength": 1127.3075241803579,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA2": {
+        "unit": "mil",
+        "nativeLength": 857.6516274847713,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA3": {
+        "unit": "mil",
+        "nativeLength": 956.659376490863,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA4": {
+        "unit": "mil",
+        "nativeLength": 1084.5193764908627,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA5": {
+        "unit": "mil",
+        "nativeLength": 848.9825799264594,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA6": {
+        "unit": "mil",
+        "nativeLength": 748.9825799264594,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA7": {
+        "unit": "mil",
+        "nativeLength": 648.9825799264595,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA8": {
+        "unit": "mil",
+        "nativeLength": 706.90826803378,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PA9": {
+        "unit": "mil",
+        "nativeLength": 806.8672629831462,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB0": {
+        "unit": "mil",
+        "nativeLength": 548.982579926459,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB1": {
+        "unit": "mil",
+        "nativeLength": 448.98157992645935,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB10": {
+        "unit": "mil",
+        "nativeLength": 445.14655528912925,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB12": {
+        "unit": "mil",
+        "nativeLength": 352.76363037121416,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB13": {
+        "unit": "mil",
+        "nativeLength": 422.26173056398125,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB14": {
+        "unit": "mil",
+        "nativeLength": 506.9902781350478,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB15": {
+        "unit": "mil",
+        "nativeLength": 606.949273084414,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB2_BOOT1": {
+        "unit": "mil",
+        "nativeLength": 416.8801534940793,
+        "traces": {
+          "lines": 5,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB3": {
+        "unit": "mil",
+        "nativeLength": 1025.5911699181113,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB4": {
+        "unit": "mil",
+        "nativeLength": 923.8748156558645,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB5": {
+        "unit": "mil",
+        "nativeLength": 822.7442478312445,
+        "traces": {
+          "lines": 6,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 8,
+        "geometryTotal": 8,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB6_SCL": {
+        "unit": "mil",
+        "nativeLength": 976.3848631886676,
+        "traces": {
+          "lines": 12,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 1
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 17,
+        "geometryTotal": 17,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB7_SDA": {
+        "unit": "mil",
+        "nativeLength": 817.2120392939964,
+        "traces": {
+          "lines": 9,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 1
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 14,
+        "geometryTotal": 14,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB8": {
+        "unit": "mil",
+        "nativeLength": 534.665001836952,
+        "traces": {
+          "lines": 3,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 5,
+        "geometryTotal": 5,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PB9": {
+        "unit": "mil",
+        "nativeLength": 485.08364052349975,
+        "traces": {
+          "lines": 2,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 4,
+        "geometryTotal": 4,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PC13": {
+        "unit": "mil",
+        "nativeLength": 479.4051888995343,
+        "traces": {
+          "lines": 4,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 6,
+        "geometryTotal": 6,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PD_1V5": {
+        "unit": "mil",
+        "nativeLength": 87.73978205385026,
+        "traces": {
+          "lines": 3,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 5,
+        "geometryTotal": 5,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PD_3V3": {
+        "unit": "mil",
+        "nativeLength": 761.406821536975,
+        "traces": {
+          "lines": 19,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 3
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 28,
+        "geometryTotal": 28,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PD_5V": {
+        "unit": "mil",
+        "nativeLength": 0,
+        "traces": {
+          "lines": 0,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 15
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 29,
+        "geometryTotal": 29,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "PD_FAULT": {
+        "unit": "mil",
+        "nativeLength": 95.50503025278537,
+        "traces": {
+          "lines": 3,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 5,
+        "geometryTotal": 5,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "SWCLK": {
+        "unit": "mil",
+        "nativeLength": 243.34263757547296,
+        "traces": {
+          "lines": 3,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 5,
+        "geometryTotal": 5,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "SWDIO": {
+        "unit": "mil",
+        "nativeLength": 405.99124785675343,
+        "traces": {
+          "lines": 5,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 7,
+        "geometryTotal": 7,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "USB_DM": {
+        "unit": "mil",
+        "nativeLength": 1144.0813062914158,
+        "traces": {
+          "lines": 13,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 17,
+        "geometryTotal": 17,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "USB_DP": {
+        "unit": "mil",
+        "nativeLength": 1128.3822525907144,
+        "traces": {
+          "lines": 14,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 2
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 20,
+        "geometryTotal": 20,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "VBUS": {
+        "unit": "mil",
+        "nativeLength": 0,
+        "traces": {
+          "lines": 0,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 21
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 41,
+        "geometryTotal": 41,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      },
+      "VCAP1": {
+        "unit": "mil",
+        "nativeLength": 69.64985491634965,
+        "traces": {
+          "lines": 2,
+          "arcs": 0,
+          "polylines": 0,
+          "vias": 0
+        },
+        "ratlineCalculation": "active",
+        "geometryRead": 4,
+        "geometryTotal": 4,
+        "ratlinesRead": 0,
+        "ratlinesTotal": 0,
+        "pages": 1
+      }
+    }
+  },
+  "drc": {
+    "boardId": "84c64fd39fe8e8b8",
+    "state": "passed",
+    "checkedAt": 1797869713167,
+    "totalCount": 0,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "truncated": false,
+    "offset": 0,
+    "availableCount": 0,
+    "unit": "mil"
+  },
+  "assembly": {
+    "pickAndPlaceRows": 63,
+    "orientationsAndSidesMatched": true,
+    "maxCoordinateDeltaMm": 0.0005
+  },
+  "cam": {
+    "geometry": {
+      "pthCount": 140,
+      "slots": 4,
+      "npthCount": 2,
+      "viaDrillCount": 94,
+      "copperWebs": 67,
+      "namedNets": 58,
+      "ncPads": 9,
+      "lineSectionsInsidePthDrill": [
+        "e418",
+        "e456",
+        "e461",
+        "e466"
+      ],
+      "unmatched": [],
+      "opens": [],
+      "shorts": []
+    },
+    "unconnectedViaSides": [],
+    "originalAndReview": {
+      "GTO": {
+        "originalMm2": 0.0288056,
+        "reviewMm2": 0.0,
+        "differenceMm2": 0.115824,
+        "changeBoundsMil": [
+          342.378,
+          641.819,
+          405.622,
+          762.181
+        ]
+      },
+      "GTP": {
+        "originalMm2": 0.0630078,
+        "reviewMm2": 0.0,
+        "differenceMm2": 0.108,
+        "changeBoundsMil": [
+          846.283,
+          181.984,
+          881.717,
+          280.016
+        ]
+      }
+    },
+    "lineStatus": {
+      "Run01": {
+        "outside": 102,
+        "partial": 129,
+        "covered": 30,
+        "exposed-cap": 6
+      },
+      "Run02": {
+        "partial": 22,
+        "outside": 11,
+        "inside-terminal": 1
+      }
+    },
+    "vias": {
+      "USB_DP": 2,
+      "GND": 34,
+      "PB6_SCL": 1,
+      "PB7_SDA": 1,
+      "BOOT0": 1,
+      "NRST": 2,
+      "+3V3": 7,
+      "3V3_HP": 3,
+      "CC1": 1,
+      "CC2": 1,
+      "CFG3": 1,
+      "CFG4": 1,
+      "PD_3V3": 3,
+      "VBUS": 21,
+      "PD_5V": 15
+    }
+  },
+  "routing": {
+    "ordinary": 5,
+    "constrained": 9,
+    "audit": {
+      "nets": 58,
+      "lines": 413,
+      "branches": 157,
+      "branchStatus": {
+        "below-threshold": 20,
+        "protected-net": 109,
+        "shorter-candidate": 18,
+        "ambiguous-cut": 1,
+        "no-shorter-found": 9
+      },
+      "vias": 94,
+      "viaStatus": {
+        "protected-net": 89,
+        "unpaired-or-branched": 5
+      },
+      "bridgeStatus": {},
+      "viaPairs": 0
+    }
+  },
+  "physicalValidation": {
+    "webenchSimulation": false,
+    "measuredPdContract": false,
+    "prototypeTested": false,
+    "continuous15WVerified": false
+  },
+  "checksums": {
+    "BOM.csv": "c29bd4544b2c21e16ce5857a635030376df7815330b06cbf97587836127fe2a7",
+    "Back.png": "80373fa1d141e7fbe1350ca1729c15126051e3f8b88a8ba67ab9a9c916f9be1f",
+    "Copper.json": "5110b6dee4f0eb553bda9f51ff915b4d0b8b958bbae5e0204467500e4e286ac5",
+    "CoreSheet.png": "1e3e78c475609b3cc0c64775bb283d948309d8d5d5fb6f1450cb914a398da22c",
+    "DFM-review.zip": "dea8b8b95a08b267a5dfd85da9c04f406dde10f2c79a37500d2e15640972189d",
+    "Front.png": "d4d2a8df34b44bedacf7fb3b83ce4af9e531f0521edf89b404b15e806619a782",
+    "Gerber.zip": "958acf3e1da080fb8de130772532bbe2f842801513c16b121100edf84a569104",
+    "GroundPaths.json": "96880c880a58c70608edb2441f10e96436f0b6bc33554c6d980adefb54591787",
+    "L3-STM32F411-Run02.epro": "094788eb3af18a35c10748aa13d51dda5bf64e7383b46a3ce1eef5c2498c7a24",
+    "Nets.csv": "2398d988e7bdc2691876dbca283204b244c8b46f4fe06f21364e923ed3c9a79d",
+    "PinPaths.json": "bd2ca8febf40ff8ff3bf0f4e28f5910d3e8dd085e28e1dd9b204f0d772366a89",
+    "Pinout.csv": "8d9d4fe20d275ccd7d585195c2c4762fd1c2f70273732d5b1dc0cc8620feea2e",
+    "Pins.csv": "445e466d3f0cde4adc819d1093bac3fe2a5dd956cf2d53dfb8b719aa034022dc",
+    "PowerSheet.png": "27f5e072573dca9d8dd2a454f1a12b2c978cf052d24bfe125a308d1fc19e8fd2",
+    "Preview.png": "1493003847f51d650f86a895297cb49cf227c56ac21225aaa45f349dfafcdf4c",
+    "RouteAudit.json": "1518e7ed222e2789f14c0b9095889cad8b30e3a79ef2e27870d5d6d026abbcd6",
+    "Style.json": "10f8c86d07640087ae59c07b8cd994b17770c353939ae763dc18845a64969353"
+  }
+}

@@ -1,0 +1,1901 @@
+{
+  "board": {
+    "pcb": "PCB/458b19632451a137f54acf964e306cdb.epcb",
+    "sha256": "094788eb3af18a35c10748aa13d51dda5bf64e7383b46a3ce1eef5c2498c7a24",
+    "counts": {
+      "line": 413,
+      "via": 94,
+      "pad": 278,
+      "hole": 2,
+      "components": 63,
+      "pours": 10,
+      "arcs": 0
+    },
+    "rulesMil": {
+      "track": 4.0157,
+      "other": 6,
+      "edge": 11.811,
+      "source": "PCB 1.8 copperThickness1oz + screening floors"
+    },
+    "unmodeled": [],
+    "pourNets": [
+      "$2N74",
+      "3V3_HP",
+      "GND",
+      "PD_5V",
+      "VBUS"
+    ]
+  },
+  "skippedNonSolid": 0,
+  "lineCounts": {
+    "partial": 22,
+    "outside": 11,
+    "inside-terminal": 1
+  },
+  "linesOnPourNets": [
+    {
+      "id": "e614",
+      "net": "3V3_HP",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 8.0,
+      "endsMil": [
+        [
+          540.0,
+          217.0
+        ],
+        [
+          540.0,
+          198.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e615",
+      "net": "3V3_HP",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 8.0,
+      "endsMil": [
+        [
+          540.0,
+          198.0
+        ],
+        [
+          551.0,
+          187.0
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e616",
+      "net": "3V3_HP",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 8.0,
+      "endsMil": [
+        [
+          551.0,
+          187.0
+        ],
+        [
+          849.66,
+          187.0
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e617",
+      "net": "3V3_HP",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 8.0,
+      "endsMil": [
+        [
+          849.66,
+          187.0
+        ],
+        [
+          864.0,
+          201.34
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e618",
+      "net": "3V3_HP",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 8.0,
+      "endsMil": [
+        [
+          864.0,
+          201.34
+        ],
+        [
+          901.88,
+          201.34
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e619",
+      "net": "3V3_HP",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 8.0,
+      "endsMil": [
+        [
+          901.88,
+          201.34
+        ],
+        [
+          915.0,
+          214.46
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e741",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 18.0,
+      "endsMil": [
+        [
+          252.4,
+          823.0
+        ],
+        [
+          252.4,
+          808.9
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e742",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 18.0,
+      "endsMil": [
+        [
+          252.4,
+          808.9
+        ],
+        [
+          222.2,
+          778.7
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e743",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 17.0,
+      "endsMil": [
+        [
+          252.4,
+          808.9
+        ],
+        [
+          259.1,
+          808.9
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e744",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 17.0,
+      "endsMil": [
+        [
+          259.1,
+          808.9
+        ],
+        [
+          272.0,
+          796.0
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e745",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 14.0,
+      "endsMil": [
+        [
+          135.0,
+          698.185
+        ],
+        [
+          135.0,
+          660.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e746",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 14.0,
+      "endsMil": [
+        [
+          135.0,
+          660.0
+        ],
+        [
+          138.0,
+          657.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e840",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 14.0,
+      "endsMil": [
+        [
+          287.56,
+          699.0
+        ],
+        [
+          287.56,
+          672.56
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e841",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 14.0,
+      "endsMil": [
+        [
+          287.56,
+          672.56
+        ],
+        [
+          276.0,
+          661.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e842",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 9.0,
+      "endsMil": [
+        [
+          753.803,
+          678.25
+        ],
+        [
+          738.0,
+          678.25
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e843",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 9.0,
+      "endsMil": [
+        [
+          738.0,
+          678.25
+        ],
+        [
+          727.0,
+          689.25
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e844",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 7.0,
+      "endsMil": [
+        [
+          503.83,
+          678.25
+        ],
+        [
+          604.197,
+          678.25
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e845",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 9.0,
+      "endsMil": [
+        [
+          604.197,
+          678.25
+        ],
+        [
+          620.0,
+          678.25
+        ]
+      ],
+      "status": "outside"
+    },
+    {
+      "id": "e846",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 9.0,
+      "endsMil": [
+        [
+          620.0,
+          678.25
+        ],
+        [
+          631.0,
+          689.25
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e847",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 10.0,
+      "endsMil": [
+        [
+          604.197,
+          725.5
+        ],
+        [
+          630.0,
+          725.5
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e848",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 7.0,
+      "endsMil": [
+        [
+          604.197,
+          599.51
+        ],
+        [
+          601.0,
+          599.51
+        ]
+      ],
+      "status": "inside-terminal"
+    },
+    {
+      "id": "e853",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 7.0,
+      "endsMil": [
+        [
+          601.0,
+          599.51
+        ],
+        [
+          585.49,
+          584.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e854",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 7.0,
+      "endsMil": [
+        [
+          585.49,
+          584.0
+        ],
+        [
+          551.0,
+          584.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e855",
+      "net": "GND",
+      "layer": 2,
+      "locked": false,
+      "widthMil": 7.0,
+      "endsMil": [
+        [
+          551.0,
+          584.0
+        ],
+        [
+          537.0,
+          598.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e856",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 8.0,
+      "endsMil": [
+        [
+          1296.0,
+          851.295
+        ],
+        [
+          1296.0,
+          908.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e857",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 8.0,
+      "endsMil": [
+        [
+          1296.0,
+          908.0
+        ],
+        [
+          1280.0,
+          924.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e858",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 7.0,
+      "endsMil": [
+        [
+          1088.125,
+          708.375
+        ],
+        [
+          1038.0,
+          758.5
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e859",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 7.0,
+      "endsMil": [
+        [
+          1038.0,
+          758.5
+        ],
+        [
+          1011.0,
+          758.5
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e860",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 6.0,
+      "endsMil": [
+        [
+          1361.889,
+          599.835
+        ],
+        [
+          1374.0,
+          587.724
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e861",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 6.0,
+      "endsMil": [
+        [
+          1374.0,
+          587.724
+        ],
+        [
+          1385.0,
+          587.724
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e862",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 6.0,
+      "endsMil": [
+        [
+          1385.0,
+          587.724
+        ],
+        [
+          1409.0,
+          563.724
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e863",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 6.0,
+      "endsMil": [
+        [
+          1409.0,
+          563.724
+        ],
+        [
+          1409.0,
+          548.753
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e864",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 6.0,
+      "endsMil": [
+        [
+          1529.0,
+          556.0
+        ],
+        [
+          1482.0,
+          556.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    },
+    {
+      "id": "e865",
+      "net": "GND",
+      "layer": 1,
+      "locked": false,
+      "widthMil": 6.0,
+      "endsMil": [
+        [
+          1455.0,
+          548.0
+        ],
+        [
+          1410.0,
+          548.0
+        ]
+      ],
+      "status": "partial",
+      "caps": []
+    }
+  ],
+  "viaCheck": {
+    "gerberSha256": "958acf3e1da080fb8de130772532bbe2f842801513c16b121100edf84a569104",
+    "probeOutsideMil": 1,
+    "viaCount": 94,
+    "reviewIds": [],
+    "vias": [
+      {
+        "id": "e547",
+        "net": "USB_DP",
+        "centerMil": [
+          205.0,
+          958.84
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 10.308,
+        "bottomPercent": 10.308,
+        "reviewLayers": []
+      },
+      {
+        "id": "e548",
+        "net": "USB_DP",
+        "centerMil": [
+          205.0,
+          902.47
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 10.308,
+        "bottomPercent": 10.308,
+        "reviewLayers": []
+      },
+      {
+        "id": "e549",
+        "net": "GND",
+        "centerMil": [
+          332.0,
+          949.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 98.705,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e550",
+        "net": "GND",
+        "centerMil": [
+          1572.525,
+          316.631
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e551",
+        "net": "GND",
+        "centerMil": [
+          1631.653,
+          375.759
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e552",
+        "net": "GND",
+        "centerMil": [
+          1439.829,
+          229.19
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e553",
+        "net": "GND",
+        "centerMil": [
+          1504.133,
+          293.495
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e554",
+        "net": "GND",
+        "centerMil": [
+          987.938,
+          732.657
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e555",
+        "net": "GND",
+        "centerMil": [
+          1429.88,
+          527.54
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 70.662,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e556",
+        "net": "GND",
+        "centerMil": [
+          1191.0,
+          428.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 94.967,
+        "bottomPercent": 73.136,
+        "reviewLayers": []
+      },
+      {
+        "id": "e557",
+        "net": "GND",
+        "centerMil": [
+          1216.0,
+          1012.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e558",
+        "net": "GND",
+        "centerMil": [
+          1274.0,
+          954.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e559",
+        "net": "GND",
+        "centerMil": [
+          1310.0,
+          970.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 88.06,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e560",
+        "net": "PB6_SCL",
+        "centerMil": [
+          1092.0,
+          246.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 17.586,
+        "bottomPercent": 8.793,
+        "reviewLayers": []
+      },
+      {
+        "id": "e561",
+        "net": "PB7_SDA",
+        "centerMil": [
+          1112.0,
+          310.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 17.586,
+        "bottomPercent": 8.793,
+        "reviewLayers": []
+      },
+      {
+        "id": "e562",
+        "net": "BOOT0",
+        "centerMil": [
+          1145.0,
+          533.276
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 8.793,
+        "bottomPercent": 8.793,
+        "reviewLayers": []
+      },
+      {
+        "id": "e563",
+        "net": "NRST",
+        "centerMil": [
+          1379.0,
+          566.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 9.59,
+        "bottomPercent": 17.586,
+        "reviewLayers": []
+      },
+      {
+        "id": "e564",
+        "net": "NRST",
+        "centerMil": [
+          1865.0,
+          475.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 8.793,
+        "bottomPercent": 8.793,
+        "reviewLayers": []
+      },
+      {
+        "id": "e565",
+        "net": "+3V3",
+        "centerMil": [
+          1216.0,
+          890.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 18.366,
+        "bottomPercent": 18.773,
+        "reviewLayers": []
+      },
+      {
+        "id": "e566",
+        "net": "+3V3",
+        "centerMil": [
+          1456.0,
+          583.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 32.534,
+        "bottomPercent": 13.416,
+        "reviewLayers": []
+      },
+      {
+        "id": "e567",
+        "net": "+3V3",
+        "centerMil": [
+          1843.0,
+          765.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 13.416,
+        "bottomPercent": 30.042,
+        "reviewLayers": []
+      },
+      {
+        "id": "e568",
+        "net": "+3V3",
+        "centerMil": [
+          1218.0,
+          443.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 15.021,
+        "bottomPercent": 33.336,
+        "reviewLayers": []
+      },
+      {
+        "id": "e569",
+        "net": "3V3_HP",
+        "centerMil": [
+          452.0,
+          348.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e660",
+        "net": "3V3_HP",
+        "centerMil": [
+          452.0,
+          382.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e661",
+        "net": "3V3_HP",
+        "centerMil": [
+          452.0,
+          416.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e662",
+        "net": "CC1",
+        "centerMil": [
+          159.0,
+          998.21
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 15.021,
+        "bottomPercent": 15.021,
+        "reviewLayers": []
+      },
+      {
+        "id": "e663",
+        "net": "CC2",
+        "centerMil": [
+          294.0,
+          880.1
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 15.021,
+        "bottomPercent": 15.021,
+        "reviewLayers": []
+      },
+      {
+        "id": "e664",
+        "net": "CFG3",
+        "centerMil": [
+          746.0,
+          838.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 23.694,
+        "bottomPercent": 11.847,
+        "reviewLayers": []
+      },
+      {
+        "id": "e665",
+        "net": "CFG4",
+        "centerMil": [
+          788.0,
+          755.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 11.847,
+        "bottomPercent": 11.847,
+        "reviewLayers": []
+      },
+      {
+        "id": "e666",
+        "net": "PD_3V3",
+        "centerMil": [
+          575.0,
+          607.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 15.021,
+        "bottomPercent": 12.094,
+        "reviewLayers": []
+      },
+      {
+        "id": "e667",
+        "net": "PD_3V3",
+        "centerMil": [
+          618.0,
+          817.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 28.437,
+        "bottomPercent": 15.021,
+        "reviewLayers": []
+      },
+      {
+        "id": "e668",
+        "net": "PD_3V3",
+        "centerMil": [
+          802.0,
+          646.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 11.847,
+        "bottomPercent": 13.416,
+        "reviewLayers": []
+      },
+      {
+        "id": "e669",
+        "net": "VBUS",
+        "centerMil": [
+          546.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 85.739,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e670",
+        "net": "VBUS",
+        "centerMil": [
+          546.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e671",
+        "net": "VBUS",
+        "centerMil": [
+          546.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e672",
+        "net": "VBUS",
+        "centerMil": [
+          574.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e673",
+        "net": "VBUS",
+        "centerMil": [
+          574.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e674",
+        "net": "VBUS",
+        "centerMil": [
+          574.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e675",
+        "net": "VBUS",
+        "centerMil": [
+          602.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e676",
+        "net": "VBUS",
+        "centerMil": [
+          602.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e677",
+        "net": "VBUS",
+        "centerMil": [
+          602.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e678",
+        "net": "VBUS",
+        "centerMil": [
+          630.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e679",
+        "net": "VBUS",
+        "centerMil": [
+          630.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e680",
+        "net": "VBUS",
+        "centerMil": [
+          630.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e681",
+        "net": "VBUS",
+        "centerMil": [
+          658.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 95.722,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e682",
+        "net": "VBUS",
+        "centerMil": [
+          658.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e683",
+        "net": "VBUS",
+        "centerMil": [
+          658.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e684",
+        "net": "VBUS",
+        "centerMil": [
+          514.0,
+          802.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 86.327,
+        "reviewLayers": []
+      },
+      {
+        "id": "e685",
+        "net": "VBUS",
+        "centerMil": [
+          514.0,
+          830.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 86.327,
+        "reviewLayers": []
+      },
+      {
+        "id": "e686",
+        "net": "VBUS",
+        "centerMil": [
+          540.0,
+          802.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e687",
+        "net": "VBUS",
+        "centerMil": [
+          540.0,
+          830.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e688",
+        "net": "VBUS",
+        "centerMil": [
+          566.0,
+          802.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e689",
+        "net": "VBUS",
+        "centerMil": [
+          566.0,
+          830.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e690",
+        "net": "PD_5V",
+        "centerMil": [
+          696.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 95.722,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e691",
+        "net": "PD_5V",
+        "centerMil": [
+          696.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e692",
+        "net": "PD_5V",
+        "centerMil": [
+          696.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e693",
+        "net": "PD_5V",
+        "centerMil": [
+          722.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 95.722,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e694",
+        "net": "PD_5V",
+        "centerMil": [
+          722.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e695",
+        "net": "PD_5V",
+        "centerMil": [
+          722.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e696",
+        "net": "PD_5V",
+        "centerMil": [
+          748.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 95.722,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e697",
+        "net": "PD_5V",
+        "centerMil": [
+          748.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e698",
+        "net": "PD_5V",
+        "centerMil": [
+          748.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e699",
+        "net": "PD_5V",
+        "centerMil": [
+          774.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 73.084,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e700",
+        "net": "PD_5V",
+        "centerMil": [
+          774.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e701",
+        "net": "PD_5V",
+        "centerMil": [
+          774.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e702",
+        "net": "PD_5V",
+        "centerMil": [
+          800.0,
+          490.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 92.561,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e703",
+        "net": "PD_5V",
+        "centerMil": [
+          800.0,
+          518.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e704",
+        "net": "PD_5V",
+        "centerMil": [
+          800.0,
+          546.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e705",
+        "net": "+3V3",
+        "centerMil": [
+          206.0,
+          559.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 21.957,
+        "bottomPercent": 21.957,
+        "reviewLayers": []
+      },
+      {
+        "id": "e706",
+        "net": "+3V3",
+        "centerMil": [
+          505.0,
+          579.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 21.957,
+        "bottomPercent": 21.957,
+        "reviewLayers": []
+      },
+      {
+        "id": "e707",
+        "net": "+3V3",
+        "centerMil": [
+          902.0,
+          600.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 21.957,
+        "bottomPercent": 21.957,
+        "reviewLayers": []
+      },
+      {
+        "id": "e708",
+        "net": "GND",
+        "centerMil": [
+          884.0,
+          367.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 71.585,
+        "reviewLayers": []
+      },
+      {
+        "id": "e709",
+        "net": "GND",
+        "centerMil": [
+          915.0,
+          361.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e710",
+        "net": "GND",
+        "centerMil": [
+          764.0,
+          257.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e711",
+        "net": "GND",
+        "centerMil": [
+          762.0,
+          229.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e712",
+        "net": "GND",
+        "centerMil": [
+          416.0,
+          511.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 95.722,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e713",
+        "net": "GND",
+        "centerMil": [
+          435.0,
+          280.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e714",
+        "net": "GND",
+        "centerMil": [
+          407.0,
+          288.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e715",
+        "net": "GND",
+        "centerMil": [
+          278.0,
+          240.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e716",
+        "net": "GND",
+        "centerMil": [
+          278.0,
+          274.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e717",
+        "net": "GND",
+        "centerMil": [
+          492.0,
+          891.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e718",
+        "net": "GND",
+        "centerMil": [
+          845.0,
+          887.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e719",
+        "net": "GND",
+        "centerMil": [
+          843.0,
+          799.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e720",
+        "net": "GND",
+        "centerMil": [
+          818.0,
+          709.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e721",
+        "net": "GND",
+        "centerMil": [
+          276.0,
+          661.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 68.769,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e722",
+        "net": "GND",
+        "centerMil": [
+          410.0,
+          607.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 75.778,
+        "reviewLayers": []
+      },
+      {
+        "id": "e723",
+        "net": "GND",
+        "centerMil": [
+          410.0,
+          682.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 85.383,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e724",
+        "net": "GND",
+        "centerMil": [
+          138.0,
+          657.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 82.58,
+        "bottomPercent": 95.511,
+        "reviewLayers": []
+      },
+      {
+        "id": "e725",
+        "net": "GND",
+        "centerMil": [
+          1053.0,
+          682.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 47.227,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e726",
+        "net": "GND",
+        "centerMil": [
+          1416.0,
+          998.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e727",
+        "net": "GND",
+        "centerMil": [
+          1592.0,
+          580.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 71.585,
+        "reviewLayers": []
+      },
+      {
+        "id": "e728",
+        "net": "GND",
+        "centerMil": [
+          1809.0,
+          898.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e729",
+        "net": "GND",
+        "centerMil": [
+          1939.0,
+          703.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 100.0,
+        "bottomPercent": 100.0,
+        "reviewLayers": []
+      },
+      {
+        "id": "e730",
+        "net": "GND",
+        "centerMil": [
+          272.0,
+          796.0
+        ],
+        "diameterMil": 20.0,
+        "locked": false,
+        "topPercent": 28.111,
+        "bottomPercent": 71.585,
+        "reviewLayers": []
+      }
+    ]
+  }
+}
