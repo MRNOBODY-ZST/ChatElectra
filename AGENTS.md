@@ -10,7 +10,7 @@
 
 先交叉选取功能组，按实际焊盘试排相邻电源的并列去耦、复位上拉和收发指示支路。用关键支路长度和铺铜后的地回路决定位置，再收紧板框。
 
-新设计或重选电源时先用[电源设计 Skill](.agents/skills/design-power-supply/SKILL.md)，TI WEBENCH 不可用时按原厂资料继续。主动指出原理图、选型、脚序和可布性问题。MCU 和排针比较换排、顺逆 45° 与其他可行角度，比较双面贴装。主功率先画连续铜区，重铺后查重复导线、圆头外凸与邻网缩颈。按[布局与铜区复核](.agents/skills/pcb-routing-style/references/layout-decisions.md)同步接口表与配对设计。
+新设计或重选电源时先用[电源设计 Skill](.agents/skills/design-power-supply/SKILL.md)，优先找能取代分立功率管的 TI 集成方案，对照原厂典型电路与参考设计。TI WEBENCH 不可用时按原厂资料继续。主动指出原理图、选型、脚序和可布性问题。MCU 和排针比较换排、顺逆 45° 与其他可行角度，比较双面贴装。主功率先画连续铜区，重铺后查重复导线、圆头外凸与邻网缩颈。按[布局与铜区复核](.agents/skills/pcb-routing-style/references/layout-decisions.md)同步接口表与配对设计。
 
 ## PCB 布线约定
 
