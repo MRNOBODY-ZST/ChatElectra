@@ -52,6 +52,15 @@ def contour(values):
     return points
 
 
+def solid_region(row, board):
+    """Read a single closed POURED region, excluding its boundary stroke."""
+    rings = [contour(loop) for loop in row[5]]
+    geom = Polygon(rings[0], rings[1:])
+    if not geom.is_valid or geom.is_empty or not board.outline.covers(geom):
+        raise ValueError(f"填充轮廓无效或越界 {row[1]}")
+    return geom
+
+
 def read_plane(path, board, net, layer=2):
     path = Path(path)
     _, data = read_board(path, board.member if path.suffix.lower() == ".epro" else None)
@@ -62,11 +71,7 @@ def read_plane(path, board, net, layer=2):
     for row in rows:
         if row[0] != "POURED" or row[2] not in ids or row[4] is not True:
             continue  # thermal spokes are not solid regions
-        rings = [contour(loop) for loop in row[5]]
-        geom = Polygon(rings[0], rings[1:])
-        if not geom.is_valid or geom.is_empty or not board.outline.covers(geom):
-            raise ValueError(f"填充轮廓无效或越界 {row[1]}")
-        parts.append(geom)
+        parts.append(solid_region(row, board))
         seen.add(row[2])
     if not parts or seen != ids:
         raise ValueError(f"缺少第 {layer} 层 {net} 的实填轮廓，请重铺并导出")
