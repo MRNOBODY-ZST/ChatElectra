@@ -18,6 +18,10 @@ description: 整板 PCB 设计、布局预留走线、自动或手工布线、EC
 | USB Type-C | 按[接口检查表](../review-highspeed-layout/references/usb-type-c.md)分别处理数据对、CC、VBUS 和保护链。不要把整个接口区都排除在普通走线复核之外 |
 | 开关电源和去耦回路 | 优先减小关键回路面积，检查地孔和器件朝向。见[开关电源布局](../review-switching-power-layout/SKILL.md) |
 
+## 布线前解决成组绕行
+
+按[脚序、角度、双面布局与铜区](references/layout-decisions.md)先比较接口定义和 MCU 朝向，再决定哪些器件换面。主动指出原理图、选型或机械约束导致的绕路。主功率按[电源设计](../design-power-supply/SKILL.md)复核，重铺后检查重复宽线及圆头挤占邻网的情况。
+
 ## 先摆短支路
 
 按[选封装与排焊盘](../place-interface-group/SKILL.md#选封装与排焊盘)交叉选取主芯片及其外围。先固定插拔位置、安装边界和关键通道。两套候选按相同的焊盘对试走，然后再排普通线。

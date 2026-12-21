@@ -1,0 +1,4 @@
+interface:
+  display_name: "电源方案设计与复核"
+  short_description: "从供电合同到负载选择电源与保护器件，复核实填铜、损耗和温升"
+  default_prompt: "用 $design-power-supply 重新设计电源，比较 TI WEBENCH 与器件手册方案并列出风险和验证条件。"
