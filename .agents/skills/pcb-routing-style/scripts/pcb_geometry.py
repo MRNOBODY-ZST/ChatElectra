@@ -253,11 +253,20 @@ def read_layout(path, member=None, clearance=None, edge=None):
     def load_objects(objects, comp=None):
         prefix = ""
         x = y = rotation = 0
+        bottom = comp is not None and comp[3] == 2
         if comp:
             owner = comp[1]
             prefix = named.get((owner, "Designator"), owner) + "."
             x, y, rotation = map(number, comp[4:7])
             origins[prefix[:-1]] = (x, y, bool(comp[2]))
+
+        def place(geom):
+            # 1.8 footprint coordinates are local. Mirror local Y before the
+            # board rotation, including off-centre POLY pads and tooling holes.
+            if bottom:
+                geom = affinity.scale(geom, yfact=-1, origin=(0, 0))
+            return transform(geom, x, y, rotation)
+
         for row in objects:
             tag = row[0]
             if tag in fixed:
@@ -290,20 +299,22 @@ def read_layout(path, member=None, clearance=None, edge=None):
                     if not isinstance(net, str):
                         raise ValueError("无焊盘网名")
                     geom, radius = pad_shape(row)
+                    if bottom and layer != 12:
+                        layer = 3 - layer
                     items.append(
                         Item(
                             label,
                             "pad",
                             net,
                             ALL if layer == 12 else layer,
-                            transform(geom, x, y, rotation),
+                            place(geom),
                             radius,
                             bool(row[2]),
                         )
                     )
                 elif tag == "FILL" and layer == 12 and len(row[7]) == 1 and row[7][0][0] == "CIRCLE":
                     _, u, v, radius = row[7][0]
-                    centre = transform(Point(number(u), number(v)), x, y, rotation)
+                    centre = place(Point(number(u), number(v)))
                     items.append(Item(label, "hole", "", ALL, centre, number(radius, positive=True), True))
                 else:
                     issues.append(f"unsupported-{tag}/{label}")
@@ -319,8 +330,11 @@ def read_layout(path, member=None, clearance=None, edge=None):
             for comp in components:
                 fp = named.get((comp[1], "Footprint"))
                 key = f"FOOTPRINT/{fp}.efoo"
-                if names[key] != 1 or comp[3] != 1:
-                    issues.append(f"missing-or-bottom-footprint/{comp[1]}")
+                if names[key] != 1:
+                    issues.append(f"missing-or-duplicate-footprint/{comp[1]}")
+                    continue
+                if comp[3] not in (1, 2):
+                    issues.append(f"unsupported-component-layer/{comp[1]}")
                     continue
                 if key not in library:
                     library[key] = rows_of(z.read(key).decode("utf-8-sig"))

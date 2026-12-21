@@ -79,6 +79,34 @@ class Geometry(unittest.TestCase):
                 self.assertEqual(b.by_id["Q1.8@e34"].net, "VIN")
                 self.assertEqual(b.issues, [] if other_net == "VIN" else ["conflicting-pad-nets/q.8"])
 
+    def test_bottom_mirrors_local_y_then_rotates_and_swaps_outer_layers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bottom.epro"
+            board = fixture(
+                tmp,
+                ["COMPONENT", "u", 0, 2, 100, 50, 270],
+                ["ATTR", "a", 0, "u", 3, 0, 0, "Designator", "U1"],
+                ["ATTR", "b", 0, "u", 3, 0, 0, "Footprint", "pkg"],
+                *(["PAD_NET", "u", n, "N" + n, "p" + n] for n in "123"),
+            )
+            parts = [
+                ["DOCTYPE", "FOOTPRINT", "1.8"],
+                ["PAD", "p1", 0, "", 1, "1", 10, 30, 0, None, ["RECT", 12, 8, 0]],
+                ["PAD", "p2", 0, "", 2, "2", 40, 0, 0, None, ["OVAL", 12, 8]],
+                ["PAD", "p3", 0, "", 12, "3", 0, 0, 0, None, ["POLY", [1, 2, "L", 5, 2, 1, 8, 1, 2]]],
+                ["FILL", "h", 0, "", 12, 0, 0, [["CIRCLE", -10, 20, 4]]],
+            ]
+            with ZipFile(path, "w") as z:
+                z.write(board, "PCB/test.epcb")
+                z.writestr("FOOTPRINT/pkg.efoo", "\n".join(map(json.dumps, parts)))
+            b = read_layout(path, clearance=6, edge=12)
+            self.assertEqual(b.issues, [])
+            self.assertEqual([b.by_id["U1." + n].layer for n in "123h"], [2, 1, 0, 0])
+            self.assertEqual(b.by_id["U1.1"].geom.bounds, (66, 34, 74, 46))
+            self.assertEqual(b.by_id["U1.2"].geom.bounds, (100, 8, 100, 12))
+            self.assertEqual(b.by_id["U1.3"].geom.bounds, (92, 45, 98, 49))
+            self.assertEqual(b.by_id["U1.h"].geom, Point(80, 60))
+
     def test_saved_pin_maps_and_transforms(self):
         for f in ARCHIVE:
             with self.subTest(file=f.name):
@@ -134,7 +162,7 @@ class Geometry(unittest.TestCase):
                 archive.write(f, "PCB/b.epcb")
             with self.assertRaises(ValueError):
                 read_layout(z)
-            self.assertIn("missing-or-bottom-footprint/U", read_layout(z, "PCB/b.epcb").issues)
+            self.assertIn("missing-or-duplicate-footprint/U", read_layout(z, "PCB/b.epcb").issues)
 
     def test_bad_ids_and_dimensions(self):
         with tempfile.TemporaryDirectory() as tmp:
