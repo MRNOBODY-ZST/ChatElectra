@@ -37,16 +37,23 @@ def attrs(rows):
 
 
 class Run02(unittest.TestCase):
+    name, folder, project = NAME, FOLDER, PROJECT
+    previous, revisions = L3.parent, ("Run01", "Run02")
+    changed_positions = 29
+    side_counts = {"Top": 47, "Bottom": 16}
+    sink_side = "Bottom"
+    land_count = 278
+
     @classmethod
     def setUpClass(cls):
-        z = ZipFile(PROJECT)
+        z = ZipFile(cls.project)
         cls.addClassCleanup(z.close)
         cls.archive = z
         cls.manifest = json.loads(z.read("project.json"))
-        cls.board = cls.manifest["boards"][NAME]
+        cls.board = cls.manifest["boards"][cls.name]
         cls.pcb = records(z, f"PCB/{cls.board['pcb']}.epcb")
-        cls.bom = {r["Ref"]: r for r in table("BOM.csv")}
-        cls.pads = {r["Ref"] + "." + r["Pin"]: r for r in table("Pins.csv")}
+        cls.bom = {r["Ref"]: r for r in table("BOM.csv", cls.folder)}
+        cls.pads = {r["Ref"] + "." + r["Pin"]: r for r in table("Pins.csv", cls.folder)}
 
     def schematic(self):
         sch = self.board["schematic"]
@@ -105,16 +112,16 @@ class Run02(unittest.TestCase):
 
     def test_channels_and_all_schematic_nets(self):
         self.assertIsNone(self.archive.testzip())
-        self.assertEqual(len(table("BOM.csv")), len(self.bom))
-        self.assertEqual(len(table("Pins.csv")), len(self.pads))
-        self.assertEqual(len(self.bom), 63)
+        self.assertEqual(len(table("BOM.csv", self.folder)), len(self.bom))
+        self.assertEqual(len(table("Pins.csv", self.folder)), len(self.pads))
+        self.assertEqual(len(self.bom), sum(self.side_counts.values()))
         self.assertEqual(len({b["UID"] for b in self.bom.values()}), len(self.bom))
         self.assertFalse({"Q1", "Q2"} & self.bom.keys())
         self.assertEqual(self.bom["U3"]["MPN"], "TPS25730ADREFR")
         self.assertEqual(self.bom["U6"]["MPN"], "TPS566231RQFR")
         self.assertEqual(self.bom["U1"]["Rotation_deg"], "45")
-        self.assertEqual(self.bom["U3"]["Side"], "Bottom")
-        self.assertEqual(Counter(b["Side"] for b in self.bom.values()), {"Top": 47, "Bottom": 16})
+        self.assertEqual(self.bom["U3"]["Side"], self.sink_side)
+        self.assertEqual(Counter(b["Side"] for b in self.bom.values()), self.side_counts)
         parts, pins = self.schematic()
         attr = {(r[3], r[7]): r[8] for r in self.pcb if r[0] == "ATTR"}
         lands = set()
@@ -155,7 +162,7 @@ class Run02(unittest.TestCase):
         self.assertFalse(lands)
         actual = {k: (r["PinNumber"], r["Net"], r["PinName"]) for k, r in self.pads.items()}
         self.assertEqual(expected, actual)
-        self.assertEqual(len(expected), 278)
+        self.assertEqual(len(expected), self.land_count)
         self.assertEqual(sum(net == "" for net, _ in pins.values()), 9)
 
     def test_power_path_and_protection_polarity(self):
@@ -175,20 +182,21 @@ class Run02(unittest.TestCase):
         self.assertEqual(drain, {"U3.15", "U3.30", "U3.40"})
 
     def test_header_migration(self):
-        old = {r["Ref"] + "." + r["Pin"]: r["Net"] for r in table("Pins.csv", L3.parent)}
+        src, dst = self.revisions
+        old = {r["Ref"] + "." + r["Pin"]: r["Net"] for r in table("Pins.csv", self.previous)}
         previous = {k: v for k, v in old.items() if k.startswith("J")}
         current = {k: v["Net"] for k, v in self.pads.items() if k.startswith("J")}
-        header = table("Pinout.csv")
+        header = table("Pinout.csv", self.folder)
         self.assertEqual(len(header), 42)
         self.assertEqual(Counter(current.values()), Counter(previous.values()))
-        self.assertEqual(sum(previous[p] != current[p] for p in current), 29)
+        self.assertEqual(sum(previous[p] != current[p] for p in current), self.changed_positions)
         self.assertEqual({r["Ref"] + "." + r["Pin"] for r in header}, current.keys())
         for row in header:
             key = row["Ref"] + "." + row["Pin"]
-            self.assertEqual((row["Run01_Net"], row["Run02_Net"]), (previous[key], current[key]))
+            self.assertEqual((row[f"{src}_Net"], row[f"{dst}_Net"]), (previous[key], current[key]))
             for field, pins, target in (
-                ("Run01_Pins_for_Run02_Net", previous, current[key]),
-                ("Run02_Pins_for_Run01_Net", current, previous[key]),
+                (f"{src}_Pins_for_{dst}_Net", previous, current[key]),
+                (f"{dst}_Pins_for_{src}_Net", current, previous[key]),
             ):
                 self.assertEqual(set(row[field].split()), {k for k, v in pins.items() if v == target})
             for axis in ("X_mil", "Y_mil"):
@@ -197,7 +205,7 @@ class Run02(unittest.TestCase):
                 self.assertEqual(self.pads["U1." + row["MCU_Pin"]]["Net"], current[key])
 
     def test_net_totals(self):
-        nets = {r["Net"]: r for r in table("Nets.csv")}
+        nets = {r["Net"]: r for r in table("Nets.csv", self.folder)}
         self.assertEqual(nets.keys(), {r[1] for r in self.pcb if r[0] == "NET"})
         for net, summary in nets.items():
             ids = {k for k, r in self.pads.items() if r["Net"] == net}
@@ -212,7 +220,7 @@ class Run02(unittest.TestCase):
 
     @unittest.skipUnless(HAS_GEOMETRY, "install shapely==2.1.2 for physical pad checks")
     def test_both_faces_and_split_lands(self):
-        board = read_layout(PROJECT)
+        board = read_layout(self.project)
         self.assertFalse(board.issues)
         for key, row in self.pads.items():
             pad = board.by_id[key]
@@ -225,10 +233,10 @@ class Run02(unittest.TestCase):
     def test_header_gpio_paths_exclude_eeprom_taps(self):
         pairs = [
             [r["Ref"] + "." + r["Pin"], "U1." + r["MCU_Pin"]]
-            for r in table("Pinout.csv")
-            if r["Run02_Net"].startswith(("PA", "PB", "PC"))
+            for r in table("Pinout.csv", self.folder)
+            if r[f"{self.revisions[1]}_Net"].startswith(("PA", "PB", "PC"))
         ]
-        measured = audit(PROJECT, pairs=pairs)["pairs"]
+        measured = audit(self.project, pairs=pairs)["pairs"]
         self.assertEqual(len(measured), 28)
         for path in measured:
             self.assertEqual(path["status"], "measured", path)

@@ -1,8 +1,12 @@
 # L0 至 L3 的 PCB 实跑结果
 
-这里收录 5 块板的 14 版 PCB。点击版本查看嘉立创 EDA 专业版工程、设计说明和检查记录。
+这里收录 5 块板的 15 版 PCB。点击版本查看嘉立创 EDA 专业版工程、设计说明和检查记录。
 
 ## L3 双层 STM32F411 开发板
+
+[Run03 板边调试接口与晶振换型](L3-STM32F411-Run03/README.md) · [配对工程](L3-STM32F411-Run03/L3-STM32F411-Run03.epro) · [交互板图](L3-STM32F411-Run03/Review.html) · [TI 示例逐图核对](L3-STM32F411-Run03/Power.md)
+
+49.530 × 31.242 mm，顶面 51 件、底面 18 件。U3 回到顶面，SWD 与 BOOT 在右板边。四条晶体主路径合计缩短 10.6%，调试线变长。沿用 Run02 的 42 个连接器针位网络。重开后 DRC 和飞线均为零，盘中孔、丝印、钢网及持续输出仍需复核。
 
 [Run02 双面布局与验收](L3-STM32F411-Run02/README.md) · [两页原理图与 PCB](L3-STM32F411-Run02/L3-STM32F411-Run02.epro) · [双面交互板图](L3-STM32F411-Run02/Review.html) · [TI 电源设计](L3-STM32F411-Run02/Power.md) · [新旧排针映射](L3-STM32F411-Run02/Pinout.csv)
 

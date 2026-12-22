@@ -4,7 +4,7 @@
 
 **在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
 
-**当前进度**　[L3 Run02 双层 STM32F411 开发板](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run02/README.md) 用 TI TPS25730AD 集成受电开关，取消两颗外置 MOS。双面贴装后板框缩至 51.31 × 31.24 mm，28 条 GPIO 主线全部在顶层直达排针。新旧排针脚序不同。已保存重开并核对两面实填铜，持续 15 W 待实测。
+**当前进度**　[L3 Run03 双层 STM32F411 开发板](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run03/README.md) 按 TI 示例重排 TPS25730AD，SWD 与 BOOT 移到右板边。板框为 49.53 × 31.242 mm，沿用 Run02 的 42 个连接器针位网络。保存重开后 DRC 和飞线均为零。盘中孔、丝印、钢网和持续 15 W 仍需确认。
 
 [L2 Run04 紧凑布局](evaluation/AgenticPCBDesignBenchmark/Results/L2-Run04.md) · [焊盘与回流复查](.agents/skills/pcb-routing-style/references/pin-paths.md) · [绕行与过孔复核](docs/Agent_Handoff_2026-12-19.md) · [邻线重排对照](docs/evidence/route-audit/L2A-options.md) · [历史实机证据](docs/Agent_Handoff_2026-12-11.md)
 
