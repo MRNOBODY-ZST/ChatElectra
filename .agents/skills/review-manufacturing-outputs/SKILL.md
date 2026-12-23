@@ -9,6 +9,8 @@ description: 复核嘉立创专业版两层板的 BOM、贴片表、Gerber 和�
 
 发给板厂和贴片厂的文件（BOM、贴片坐标、Gerber、钻带）要和 EDA 里的设计一致。这个 Skill 用独立的检查脚本逐项核对。全程只读。
 
+先对照[项目制造记录](../plan-pcb-fabrication/SKILL.md)核对板号、板厂、特殊工艺和订单限制。两层板可运行[过孔预检](../plan-pcb-fabrication/scripts/screen.py)，用钻带、两面铜及阻焊开窗复核命中项。没有订单证据时分开报告文件一致性、接单风险及免费资格。
+
 按要核对的内容选一节：
 
 | 要核对什么 | 用哪一节 |

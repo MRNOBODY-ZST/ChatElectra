@@ -47,6 +47,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 | 工程师要做什么 | 入口 |
 |---|---|
+| 开工前确认免费打样、盘中孔及特殊工艺，确定 DRC 下限 | [制造确认流程](.agents/skills/plan-pcb-fabrication/SKILL.md) · [嘉立创中国站参数与公告](.agents/skills/plan-pcb-fabrication/references/jlc-cn.md) · [双层板孔位预检](.agents/skills/plan-pcb-fabrication/scripts/screen.py) |
 | 整板布线或改线前选择走线方向，交付时检查横平竖直、长斜线和非标准角度 | [通用布线风格与几何复核](.agents/skills/pcb-routing-style/SKILL.md) · [离线统计脚本](.agents/skills/pcb-routing-style/scripts/trace_style.py) |
 | 找出绕远的支路，检查哪些过孔有同层替代，比较重排邻线和器件改位的代价 | [绕行检测与过孔必要性分析](.agents/skills/pcb-routing-style/references/route-audit.md) · [只读脚本](.agents/skills/pcb-routing-style/scripts/route_audit.py) |
 | 复核 USB-C 正反插、保护链、后焊间隙和差分回流 | [Type-C 接口检查表](.agents/skills/review-highspeed-layout/references/usb-type-c.md) |

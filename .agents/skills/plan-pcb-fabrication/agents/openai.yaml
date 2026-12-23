@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB 打样与工艺确认"
+  short_description: "开工前确认嘉立创免费打样、盘中孔和特殊工艺，按制造能力设置布线规则"
+  default_prompt: "使用 $plan-pcb-fabrication 确认这块板的打样工艺，给出适用的 DRC 参数和待核事项。"
