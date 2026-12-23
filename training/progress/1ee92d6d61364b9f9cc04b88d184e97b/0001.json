@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 1,
+    "id": "pilot-20261223-01",
+    "minutes_limit": 120,
+    "minutes_used": 71.15,
+    "other_limits": "2026-12-23 12:22:39 UTC 截止，含校准和收尾。每题一份首稿，至多两次修订。调用量和账户计费未知，额外付费支出为零。达到任一上限不再开题。"
+  },
+  "case_id": "T0001",
+  "checks": "校准 Run04/05 钻孔触盘 8/0。S 单支路两版均已重开，5 个符号、10 个端点、3 网和 2 个显式 NC。5 V 与 3.3 V 标称估算为 3.20 和 3.19 mA，含下拉短路上界为 5.83 和 7.80 mA。首稿 ERC 0，修订 0 错误、1 组料号匹配告警。自评 85 到 80，保留退步。",
+  "environment": {
+    "eda": "KiCad 10.0.9 首稿，嘉立创 EDA 专业版 4.1.128 本地可见副本修订",
+    "model": "GPT-6",
+    "skills": "见本轮仓库提交，开放资料普通练习，自评，无独立人评。"
+  },
+  "family_id": "oh-00-family",
+  "input_sha256": "4ebef81c8e430e5d17f06b3bd243fdc709fee08edbf90deb64f4bd9c055f1194",
+  "level": "L0",
+  "next_action": "核 OH-01 同版许可及输入，不足则另选 L1 重复通道，冻结网表再独立画板",
+  "output_sha256": "2126ceac74f3e2ffdebd6222f4d15d0557663b863fe8faa3f0820be1f3bad22f",
+  "pending_write": false,
+  "repo_commit": "539e65f10e8c4c25d6cc7fdf1fbafa0dc3b6044e",
+  "resume_requires": "复验须另交获准的题面、两版工程和输入及提交清单，先核摘要哈希。外部手册按授权重取。当前无未决写入。",
+  "revision": "v01",
+  "risks": "驱动高阻、实际亮度、治具成型和装配未实测。自定义封装的 3 件料号匹配待核准。原项目是多支路开关，条件不同。迁移伴随 EDA 变更，不能归因于单一变量或算独立样本。",
+  "round": 1,
+  "run_id": "1ee92d6d61364b9f9cc04b88d184e97b",
+  "scores": {
+    "first": 85,
+    "revised": 80
+  },
+  "skill": {
+    "condition": "KiCad 10 XML E 带有逻辑脚清单，需比较两次原理图回读。",
+    "counterexample": "单脚网或脚名不证明已有未连接标记，跨格式不能推断 NC 一致。",
+    "decision": "revise",
+    "evidence": "旧工具把 XML 当 JSON 解析失败。新解析器在本次 10 脚实图和合成多单元样例通过。能检出缺脚、重复节点和显式 NC 标记丢失。Windows 训练与旧网表回归共 24 项通过、2 项跳过，Linux 26 项通过。另修复 Windows 同步路径。",
+    "name": "review-imported-netlist",
+    "next_test": "换独立板族复核多单元及同脚多焊盘。通用建议的隔离对照待验证。",
+    "tradeoff": "严格输入范围拒绝不完整清单。原生嘉立创工程另查未连接属性和物理焊盘。只改工具及其说明。"
+  },
+  "source_id": "OH-00",
+  "stage": "done",
+  "status": "done",
+  "track": "S",
+  "updated_utc": "2026-12-23T11:33:48Z"
+}
