@@ -69,6 +69,8 @@ python3 .agents/skills/pcb-routing-style/scripts/route_audit.py \
 
 ## 重铺后复核铜区和过孔
 
+新建或重做铜区时，按[铺铜连接与例外](references/layout-decisions.md#铜区和导线只承担各自需要的连接)将同网焊盘和过孔默认直连。分别检查内电层、局部热焊覆盖与实填接触，不给整板套用发散。
+
 在双层板上，重铺、保存、重开后按[实填铜与 Gerber 复核](references/copper-audit.md)运行 [copper_audit.py](scripts/copper_audit.py)。逐层复查同网铜已完全覆盖的导线和露出铜边的端头。检查局部窄口、避空、热连接、采样点与支路用途，在获授权的副本试改并重铺。
 
 有同版制造输出时加 `--gerber`，用顶、底铜和钻孔表查每个地孔及功率阵列孔两面是否真正接铜。即使 DRC 和飞线都为零，也可能有一面只剩独立孔环。优先调整铜边或孔位，再评估删除。按有效孔位重审载流和回流。无法配准时转到 CAM 逐孔检查，单独注明缺失的证据。

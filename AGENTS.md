@@ -22,6 +22,8 @@
 
 ## PCB 布线约定
 
+新建或重新设计铺铜时，同网焊盘和过孔默认直连，内电层单独核对。只有原厂、装配或用户明确需要时才对特定焊盘设置发散，记录位号、理由并验证。遵循[铺铜连接与实填复核](.agents/skills/pcb-routing-style/references/layout-decisions.md#铜区和导线只承担各自需要的连接)。
+
 整板设计、为走线安排布局、自动布线、手工指定路径、局部改线和验收都先读 [pcb-routing-style](.agents/skills/pcb-routing-style/SKILL.md)。普通走线尽量横平竖直，主干平行，转角用短 45° 过渡。高速、高频、射频及其他受约束网络优先保证信号完整性和关键回路。Type-C 接口同时查[专项检查表](.agents/skills/review-highspeed-layout/references/usb-type-c.md)。
 
 预览时比较焊盘直出和斜出。交付前按实际回读单列最长斜段、长斜段数量、非标准角度和保留原因，与 DRC 和飞线结果分开。整板任务不能只查正在优化的接口，局部任务不扩大改线范围。
