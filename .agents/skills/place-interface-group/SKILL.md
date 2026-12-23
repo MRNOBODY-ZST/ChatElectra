@@ -23,7 +23,7 @@ description: PCB 功能组试排、紧凑选型和双面布局。在嘉立创 ED
 在配对页逐页用 `sch_SelectControl.doSelectPrimitives`，由 `getAllSelectedPrimitives_PrimitiveId` 映射位号。核对工程和 PCB UUID 后用 `pcb_SelectControl.doCrossProbeSelect(refs, [], [], true, true)`，排除漏选、重号、未导入和跨页重复单元。
 
 - 取实际器件 ID、坐标、锁定状态、焊盘中心与网名，含固定参照件。工作台用 `inspect_placement_group({session, boardId, refs})`，每批最多 32 件。官方桥接用 `inspectBoard` 和分页 `inspectRegion`。
-- 按相同焊盘对比较可行候选。相邻去耦按脚序并排，LDO 输入和输出分列。上拉先试受控端直连，按键留操作空间。收发、串阻、缓冲与灯逐段核对，串阻两侧可能不同网。敏感定时节点远离干扰源。
+- 按相同焊盘对比较可行候选。相邻去耦按脚序并排，LDO 输入和输出分列。上拉先试受控端直连，按键留操作空间。收发、串阻、缓冲与灯逐段核对，串阻两侧可能不同网。遇到外部驱动释放、接收端上拉时可[分两侧核电容与输入边沿](references/pullup-release.md)。敏感定时节点远离干扰源。
 - 检查本体、焊盘、丝印与装配边界。若成组交叉，按[脚序、角度和双面试排](../pcb-routing-style/references/layout-decisions.md)比较翻排、旋转或换面，核对 1 脚与镜像。距离和飞线只能预估，需试走后量实际线长、过孔与回流。
 
 ## 预览、写副本与验收
