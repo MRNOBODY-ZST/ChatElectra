@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 1,
+    "id": "lab-20261223-02",
+    "minutes_limit": 120,
+    "minutes_used": 44.7,
+    "other_limits": "2026-12-23 14:28:09 UTC 截止，含校准和收尾。每题一份首稿，至多两次修订。调用量和账户计费未知，额外付费支出为零。达到任一上限不再开题。"
+  },
+  "case_id": "T0004",
+  "checks": "可见窗口独立完成双通道电平转换板首稿，自评90。源原理图、配对页和板上12件34端点11网一致，ERC、重开DRC及飞线均零。40段总长143.506 mm，最长45度1.344 mm，超过2 mm和非标准角均零，无过孔。12个镀孔，实装10件，最窄异网0.2032 mm，正背面丝印净距0.389及0.480 mm。64个分压角点高电平3.172至3.396 V。冻结后比对参考板，机构条件不同。",
+  "environment": {
+    "eda": "LCEDA Pro 4.1.128，ChatElectra 0.6.1 可见本地工程",
+    "model": "GPT-6",
+    "skills": "见本轮仓库提交，开放资料普通练习，自评，无独立人评。"
+  },
+  "family_id": "sfe-bss138-divider",
+  "input_sha256": "ba09ee09f40defa457bbe367b1c1c1b3d84308888ecca75804719f0429d3ca53",
+  "level": "L1",
+  "next_action": "同步后转 L1 新板族的有源模拟输入训练，先查技术资料与可验证边界",
+  "output_sha256": "8de83f7209f25af98e7ba0cd953e25bb167e25f8e0fc34fd32b70df4510d45c1",
+  "pending_write": false,
+  "repo_commit": "054418b011a25d57db37dd3efa5117d714e1a4e4",
+  "resume_requires": "获准后另交本地输入清单、配对工程、原理图来源与许可、封存清单、制造检查和评审。核对摘要哈希，不用本摘要重建实物。",
+  "revision": "v00",
+  "risks": "开漏管低电压导通和实物边沿待台架复核，禁止用作1.8 V分压输入。两案有预览数据，首稿未封存两张试排图。无独立人评，不主张跨板优劣。",
+  "round": 4,
+  "run_id": "53bbb48373004c02a955ba900f071e53",
+  "scores": {
+    "first": 90,
+    "revised": null
+  },
+  "skill": {
+    "condition": "本地文件副本独立重开，核电气映射和直线库存。",
+    "counterexample": "同名网络不能保证物理脚序，当前窗口已保存也可能在工程转写后丢失末记录。",
+    "decision": "revise",
+    "evidence": "补充平面 EAGLE 原理图物理焊盘解析与铜线回读检测。新副本曾丢最后一段高压线，补充分隔符后40段全匹配，另一板族两版各6段回归通过。网表与存盘检测共12项测试通过。",
+    "name": "drive-lceda-cli",
+    "next_test": "在陌生板族复测磁盘与宿主一致性。无独立隔离会话，三组对照待做，不调整通用设计默认值。",
+    "tradeoff": "文档分区内核对图元编号，镜像封装仍需实际焊盘坐标核验。直线检测不替代铜区及孔检查。"
+  },
+  "source_id": "SFE-11978-V13",
+  "stage": "done",
+  "status": "done",
+  "track": "P",
+  "updated_utc": "2026-12-23T13:12:51Z"
+}
