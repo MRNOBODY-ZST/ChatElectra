@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 2,
+    "id": "pilot-20261223-01",
+    "minutes_limit": 120,
+    "minutes_used": 79.07,
+    "other_limits": "2026-12-23 12:22:39 UTC 截止，含校准和收尾。每题一份首稿，至多两次修订。调用量和账户计费未知，额外付费支出为零。达到任一上限不再开题。"
+  },
+  "case_id": "T0002",
+  "checks": "OH-01 只读审查。按两份原厂手册复核振荡条件、10 路脚序、启停和供电。确认 1 处术语简化，未证实硬件错误。复算手册示例得高电平 831.6 微秒、低电平 311.85 微秒。无画板分。",
+  "environment": {
+    "eda": "只读文档对照，无 EDA 写入",
+    "model": "GPT-6",
+    "skills": "见本轮仓库提交，开放资料普通练习，自评，无独立人评。"
+  },
+  "family_id": "oh-01-02-family",
+  "input_sha256": "08be8750cdfd26bd3aa5b9b611ebb67ce5228216f6779e5873be3acfa24f6697",
+  "level": "L1",
+  "next_action": "用自拟双通道小信号网络做嘉立创 EDA 配对原理图和可见 PCB，分开统计。",
+  "output_sha256": "05b679abf344df938058abb6f87ca51cf2d91c7d4faedbd230429fd58d8d2af7",
+  "pending_write": false,
+  "repo_commit": "3c8d8a97101b3338b433c6adc20e30cde605305d",
+  "resume_requires": "复验另交获准本地报告和哈希清单。按许可重新取得原厂手册，实板比较还需同版本资料。下一题自拟设计不依赖第三方原图。",
+  "revision": "v00",
+  "risks": "未取得可核同版的原理图、PCB、BOM 和实测。高电平规格的测试负载不同，不能由台账差值断言丢脉冲。时钟、输出、供电三组风险未判，误报和遗漏未知。",
+  "round": 2,
+  "run_id": "afa407e17270473c8a50f73e15e222c9",
+  "scores": {
+    "first": null,
+    "revised": null
+  },
+  "skill": {
+    "condition": "课程项目只读说明可见，无法确认仿真和实板的同版配对。",
+    "counterexample": "芯片型号和功能名相符仍可能有封装差异，不能当成实板脚序已核。",
+    "decision": "retain",
+    "evidence": "公开文字能核时钟脚和十个译码输出。未取得两侧逐脚数据，未运行网表匹配，不能判连通。",
+    "name": "review-imported-netlist",
+    "next_test": "在新建配对板比较符号端点、物理焊盘及回读网表，复核同脚多焊盘的反例。",
+    "tradeoff": "按只读题计，保留材料缺失。另找独立可编辑电路，增加建题成本。"
+  },
+  "source_id": "OH-01",
+  "stage": "done",
+  "status": "done",
+  "track": "R",
+  "updated_utc": "2026-12-23T11:41:43Z"
+}
