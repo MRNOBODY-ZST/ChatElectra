@@ -1,133 +1,23 @@
 ---
 name: review-ultrascale-memory
-description: 按 AMD/Xilinx UG583 (v1.19) 第 2 章和附录 A，只读审查 UltraScale、UltraScale+ FPGA 和 Zynq UltraScale+ MPSoC 的存储器接口板级设计。覆盖基准叠层、23 项通用存储器布线准则，以及 DDR4、DDR3/3L、DIMM、LPDDR4、LPDDR3、RLDRAM 3、QDR II+、QDR-IV 的拓扑、端接、分段阻抗与长度、偏差限值和降额表，逐条给出实测、表号页码和还缺的资料。
+description: 按 AMD UG583 第 2 章和附录 A 只读审查 UltraScale、UltraScale+、Zynq UltraScale+ MPSoC 的 DDR、LPDDR、RLDRAM 与 QDR 布局。
 ---
 
 # 审查 UltraScale / UltraScale+ / Zynq UltraScale+ 的存储器接口布局
 
-## 这个 Skill 做什么
+仅限上述器件。用完整料号、封装、速度等级、内存数量和实际引脚映射选表。区分 PS/PL、数据率和拓扑。先读[基准叠层和通则](references/ug583-memory-general.md)，再选分册。PS 不支持多 DIMM 或蛤壳。
 
-把 UG583 第 2 章“对应存储器接口的 PCB 准则”和附录 A“存储器降额表”的每一条规则对照到当前板子上，输出“条目 → 板上实测 → 结论 → 表号与页码”。全程只读，不改板。
-
-逐条检查表按接口分成六个文件，包含原文各表的全部数值和注释。**开始审查前先读通用部分，再读对应接口的那一份**，本文件只讲流程。
-
-| 文件 | 内容 | 原文页 |
-|---|---|---|
-| [references/ug583-memory-general.md](references/ug583-memory-general.md) | 基准叠层（表 2-1）、通用存储器布线准则第 1–23 项、换叠层时的调整 | 46–62 |
-| [references/ug583-ddr4.md](references/ug583-ddr4.md) | DDR4 颗粒直贴，飞越式与蛤壳，表 2-9 至 2-18 | 63–71 |
-| [references/ug583-ddr3.md](references/ug583-ddr3.md) | DDR3/3L 颗粒直贴，表 2-19 至 2-25 | 72–78 |
-| [references/ug583-dimm.md](references/ug583-dimm.md) | DDR3/DDR4 的 UDIMM、RDIMM、SODIMM、LRDIMM，表 2-26 至 2-35 | 79–85 |
-| [references/ug583-lpddr.md](references/ug583-lpddr.md) | LPDDR4（PS，带或不带 ECC）和 LPDDR3，表 2-36 至 2-69 | 86–118 |
-| [references/ug583-other-memory.md](references/ug583-other-memory.md) | RLDRAM 3、QDR II+、QDR-IV，表 2-70 至 2-90；附录 A 表 A-1 至 A-15 | 118–141、284–291 |
-
-三条前提，回报时都要写明：
-
-1. **只适用于 UltraScale、UltraScale+ FPGA 和 Zynq UltraScale+ MPSoC。** 数值不能搬到其他器件系列或其他厂商。
-2. **封装延迟的口径照原文。** FPGA（MPSoC）封装飞行时间必须计入总长约束和偏差约束，有最小值和最大值时取中间值；存储器器件的封装飞行时间不计入。LPDDR3 一节只说封装布线长度必须计入，没有提存储器封装。
-3. **本机副本是 v1.19（2020 年 9 月 2 日）。** AMD 之后发布过更新的修订版。签核前必须把用到的数值对照当前修订版复核。中文版声明与英文版有歧义时以英文为准。
-
-这个 Skill 只做审查。ChatElectra 的布线工具 [route-selected-nets](../route-selected-nets/SKILL.md) 不布差分对、时钟、受控阻抗和等长网络，存储器接口的走线不能交给它。
-
-## 什么时候不要用
-
-| 情况 | 去哪里 |
+| 接口 | 按这些条件选表 |
 |---|---|
-| 处理器是 TI AM64x 或 AM243x 的 DDR4、LPDDR4 | [review-am64x-ddr-layout](../review-am64x-ddr-layout/SKILL.md)。两份文档的限值、换算方法和封装延迟口径都不同，数值不能互换。 |
-| 器件是 Versal | 兄弟 Skill review-versal-pcb。本文档不覆盖 Versal。 |
-| 要审 UG583 的其他章节：去耦电容、电源轨、收发器、PS 外设接口、MIPI、器件移植、SelectIO、高速过渡结构 | 兄弟 Skill review-ultrascale-pcb。 |
-| 器件是 7 系列、Spartan、Artix 等非 UltraScale 架构 | 不适用。各系列有自己的 PCB 指南。 |
-| 没有器件专用指南，只想按通用高速规则看一遍 | [review-highspeed-layout](../review-highspeed-layout/SKILL.md)。 |
-| 只想查某一条规则的原文出处 | [lookup-pcb-knowledge](../lookup-pcb-knowledge/SKILL.md)。 |
-| 要算眼图或时序裕量 | 做不到。原文要求用系统级通道仿真确认裕量，本 Skill 只核对布局规则。 |
+| 颗粒直贴 | [DDR4](references/ug583-ddr4.md) 分飞越式、蛤壳，表 2-9–18。[DDR3/3L](references/ug583-ddr3.md) 查表 2-19–25 |
+| [DDR3/4 DIMM](references/ug583-dimm.md) | 按插槽数及 UDIMM、RDIMM、SODIMM、LRDIMM 查表 2-26–35 |
+| [LPDDR](references/ug583-lpddr.md) | LPDDR4 仅 PS，区分 ECC、SDP/DDP。LPDDR3 分 x32/x64 |
+| [RLDRAM 3、QDR II+/IV 与附录 A](references/ug583-other-memory.md) | 仅 PL，分别核时钟与地址拓扑。只对附录列明的器件、参数和速率放宽 |
 
-## 第 1 步：确认审的是什么
+## 逐段核时延
 
-缺哪项就问用户，不要猜。
+- 用 Vivado 的 FPGA/MPSoC 封装飞行时间（最小与最大取中点）核总长和偏差，按指南排除存储器侧封装。LPDDR3 仅明确计入封装布线，单列口径。无封装数据时相关项缺证据。
+- “X 到 Y”保留符号，单值看组内极差。数据对 DQS 取差分对中点，地址对 CK 逐器件核。CK 对 DQS 的颗粒直贴首尾、DIMM 到连接器和 LPDDR4 窗口分别查对应表。用本板传播速度和 ps 列，mil 列按 169.5 ps/in 换算，仅供参考。
+- 阻抗查实板叠层和场求解，勿照搬表 2-1 线宽。L0 双值、印刷冲突保留两种口径，签核前核最新英文版。最大速率下的违例列出差值与系统级通道仿真缺口。
 
-1. **器件**：FPGA 或 MPSoC 的完整料号、封装、速度等级，确认属于 UltraScale、UltraScale+ 或 Zynq UltraScale+。
-2. **接口在 PL 还是 PS**。LPDDR4 只在 PS；RLDRAM 3、QDR II+、QDR-IV 只在 PL；PS 不支持多个 DIMM，也没有蛤壳选项。
-3. **存储器类型、料号、数量和形态**：颗粒直贴还是 DIMM；飞越式还是蛤壳；LPDDR4 带不带 ECC、SDP 还是 DDP；LPDDR3 是 x32 还是 x64；QDR II+ 的时钟和地址各用点对点、飞越式还是 T 型分支。这些决定用哪一张表。
-4. **引脚映射**：器件每个引脚接到存储器的哪个球，哪些 DQ 归哪个 DQS。来自原理图网表，不能只凭网名。
-5. **FPGA 封装延迟**：从 Vivado 导出的每个引脚的最小、最大封装延迟。没有它，所有偏差项和总长项都只能判“证据不足”。
-6. **叠层**：层数、每层用途、介质厚度、Dk、铜厚、各线宽的目标阻抗、内层传输延迟。来自板厂叠层表，桥接读不到。
-7. **速率**（只在要用附录 A 放宽时需要）：FPGA 额定速率、存储器额定速率、实际运行速率。
-8. **审哪些部分**：用户点名的，或“全部”。
-
-## 第 2 步：取证
-
-先绑定 session 和 PCB UUID。坐标单位是 mil，原文长度用英寸，1 英寸 = 1000 mil。
-
-| 检查表部分 | 需要的证据 | 来源 |
-|---|---|---|
-| 基准叠层、换叠层调整 | 实际叠层、各段线宽对应的阻抗、内层每英寸传输延迟 | 板厂叠层表和场求解结果，由工程师提供；`inspectBoard` 读铜层清单 |
-| 通用准则 1、5、7 | 每个网的分段长度、FPGA 封装延迟、传输延迟 | `inspectNet` 逐网读线段并沿 `cursor` 取完；封装延迟由工程师提供 |
-| 通用准则 2、18 | FPGA 下方引出区的线宽、焊盘间走几条线、走线相对过孔空隙的位置 | `inspectRegion` 取 BGA 区域各层；`capture_board_view` 看图 |
-| 通用准则 9、10、11 | 每个网各段所在层、过孔坐标；信号过孔 50 mil 内的地过孔 | `inspectNet`；`inspectRegion` 在过孔周围取地网过孔 |
-| 通用准则 13、14、21、22 | VREF 引脚接法、系统时钟端接、VTT 端接电阻与电容的配比和位置、DIMM 旁路电容 | 原理图和 BOM；`inspectBoard` 读器件坐标 |
-| 通用准则 15、16、17 | 走线下方参考层是否完整、有无分割、到平面边缘和空洞的距离 | `inspectRegion` 限定参考层，取铺铜和挖空 |
-| 通用准则 19、20、23 | 存储器和 FPGA 周围的接地缝合过孔、器件摆放 | `inspectRegion`、`inspectBoard`；对照原图 |
-| 各接口的连接矩阵和端接 | 端接电阻值、接到哪个电源；ZQ、VRP、reset_n、ALERT_N、ODT 的接法 | 原理图和 BOM |
-| 各接口的 L0、L1、L2…走线表 | 每个网按拓扑图分段后的长度、线宽、层、到邻线的间距、过孔数 | `inspectNet`；`inspectNetRules` 读线宽和间距规则；`inspectRegion` 量邻线间距 |
-| 各接口的总长和偏差表 | 每个网的总长（含 P0）、组内最长和最短、差分对内差 | `inspectNet` 的分段长度加封装延迟；或 EDA 的等长报告 |
-| 附录 A | 三个速率和要放宽的偏差项 | 工程师提供 |
-
-怎么把板上长度变成 ps：每段长度乘以该段所在层的每英寸传输延迟，再加 FPGA 封装延迟的中间值。原文的 169.5 ps/英寸只对表 2-1 叠层的内层成立。板厂没给传输延迟时，可以用原文等式 2-1 由 Dk 估算，并在回报里注明是估算。过孔筒长原文没有给换算方法，它用过孔数上限和“同组同层”来约束。
-
-## 第 3 步：逐条对照
-
-打开对应文件，一行一行过。每行给出四种结论之一：
-
-| 结论 | 含义 |
-|---|---|
-| **满足** | 实测在限值内，并且能指出具体的网、段或器件。 |
-| **不满足** | 实测超出限值，并且能指出具体的网、段或器件，给出实测值和超出量。 |
-| **证据不足** | 判断所需的资料没有。写明缺什么。 |
-| **不适用** | 这一条的前提在本板不成立，例如飞越式没有蛤壳的 L5、L6 段，单 DIMM 没有 L2 段。 |
-
-这份文档特有的容易出错的地方：
-
-- **先选对表。** 同是地址线，DDR4 飞越式的 L1 是 36 Ω、7.0 mil（表 2-11），DDR4 蛤壳的 L1 是 50 Ω、4.0 mil（表 2-12），DIMM 单槽是 39 Ω、6.0 mil（表 2-27）。拓扑没确认就不要开始比。
-- **“X 到 Y”是带符号的区间，单写一个数是组内极差。** 数据到 DQS ±10 ps 以 DQS 两线中点为基准，byte 内最短和最长的 DQ 都要在范围内。dqs_p 和 dqs_n 的 2 ps 是对内最长减最短。
-- **地址/命令/控制到 CK 要对每只存储器分别比**，信号段是“器件到每只存储器器件”。
-- **CK 到 DQS 的范围因形态而异。** 颗粒直贴 -149 到 1796 ps，只看首尾两只器件；DIMM ±150 ps，只算到连接器；LPDDR4 是 -500 到 2500 ps。
-- **封装延迟必须加进去。** 只用板上铜长算出的偏差不能判“满足”。存储器一侧的封装延迟不要加。
-- **mil 列不是独立限值。** 它是 ps 列按 169.5 ps/英寸换算的结果。板子的传输延迟不同时以 ps 列为准。LPDDR4 表里 2 ps 对应的是 11 mil，其他表是 12 mil，照各表原值引用。
-- **阻抗需要叠层和场求解。** 表里的线宽只在表 2-1 叠层下对应表里的阻抗。只有线宽时写“证据不足”，不要因为线宽等于 4.0 或 6.0 mil 就判满足。
-- **“必须遵循全部准则”是达到最大数据率的条件。** 原文同时说有违例的设计要靠系统级通道仿真来评估取舍。板上超限而用户有仿真报告时，结论写“超出原文限值，需核对仿真报告”，并照实给出数值。
-- **附录 A 只放宽列出的那几项。** 差分对内 2 ps、CK 到 DQS、总长、各段长度没有降额表。LPDDR3、LPDDR4、QDR-IV 完全没有降额表。用降额值时写明三个速率和取的是哪一格。
-- **建议和要求分开。** 高速信号走 L3、L5 等较高信号层、蛤壳用交替层、V 形走线留缝合过孔、多加接地过孔，这些是建议。不满足时照实写出，不判“不满足”。
-- **L0 长度的两个值。** LPDDR4 的“0.55/0.95”、RLDRAM 3 和 QDR 的“0.8/1.2”，原文没有在表内说明各自的适用条件。实测落在两个值之间时判“证据不足”，注明要查英文版或当前修订版。
-- **原文有几处印刷不一致**，各文件里已逐处标出（例如注释引用的准则编号、表 2-28 的“39±10% 命令”、表 2-31 的上标、表 A-8 的注释、表 A-10 的几格）。碰到这些格子时不要自行改正，照原文引用并提示复核。
-
-引用原文句子时用知识库取带页码和哈希的出处：
-
-```powershell
-python knowledge/kb.py search "DDR4 数据线对 DQS 的偏差限值" --scope ultrascale-memory --limit 1
-python knowledge/kb.py search "封装延迟要不要计入偏差" --scope ultrascale-memory --limit 1
-python knowledge/kb.py search "不跑最高速率时偏差能放宽多少" --scope ultrascale-memory --limit 1
-```
-
-在 Harness 里对应 `kb_search({query, scope})`。核对表头和注释时直接打开 `amd-ug583.pdf#page=N`，页码与页脚印刷页码一致。
-
-## 第 4 步：回报
-
-一行一条，按下面的格式。表中数字仅示意格式。
-
-| 条目 | 原文限值 | 板上实测 | 结论 | 出处 |
-|---|---|---|---|---|
-| 表 2-17 数据到 DQS | ±10 ps，含 FPGA 封装延迟 | byte 2：最短 DQ18 比 DQS2 中点早 6.1 ps，最长 DQ21 晚 12.4 ps（板上 171 ps/英寸，封装延迟取中间值） | 不满足：DQ21 超出 2.4 ps | 第 71 页 |
-| 表 2-15 L1 阻抗 | DQ 39 Ω±10% | 线宽 6.0 mil，无叠层参数 | 证据不足：缺介质厚度、Dk、铜厚 | 第 70 页 |
-| 通用准则第 17 项 | 走线距参考平面边缘和空洞至少 30 mil，引出线区域除外 | A7 在 L3 上距 L2 地平面挖空边缘 18 mil，位置 (2140, 3310)，不在引出线区域 | 不满足 | 第 54 页 |
-| 表 2-11 过孔数 | 地址/命令/控制每条最多 7 个 | BA1 有 5 个过孔 | 满足 | 第 67 页 |
-| 通用准则第 19 项 | 建议用 V 形走线留出接地缝合过孔 | U7 地址球区域内 2 个地过孔 | 建议项，照实记录 | 第 56 页 |
-
-表格之后再写四段：
-
-1. **不满足项与超出原文限值项**：每项指出网名、段、器件位号和位置。
-2. **还缺的资料**：合并成一张清单，例如封装延迟、叠层表、仿真报告、速率。
-3. **审查范围**：器件和存储器料号、PL 或 PS、拓扑、PCB UUID、审了哪些文件和表、传输延迟取值和来源、封装延迟来源、是否用了附录 A。
-4. **版本声明**：结论依据 UG583 v1.19（2020 年 9 月 2 日）中文版，签核前需对照 AMD 当前修订版复核数值。
-
-## 出处
-
-AMD/Xilinx UG583《UltraScale 架构 PCB 设计用户指南》v1.19，2020 年 9 月 2 日，简体中文版，第 2 章（第 46–141 页）和附录 A（第 284–291 页）。本机 PDF 的 SHA-256 为 `68ad50406415467b4b2c988958137bd8cbaa9855c3fc061f14583a2313bc6dc7`。[原文](https://docs.amd.com/r/zh-CN/ug583-ultrascale-pcb-design) · [知识库命令](../../../knowledge/README.md)
+绑定 session 和 PCB UUID，按[证据表](references/evidence.md)记录每网、层、端点、来源及限值，分满足／不满足／证据不足／不适用，建议另列。注明依据 UG583 中文 v1.19，勿套用 [TI AM64x](../review-am64x-ddr-layout/SKILL.md) 或 [Versal](../review-versal-pcb/SKILL.md)。
