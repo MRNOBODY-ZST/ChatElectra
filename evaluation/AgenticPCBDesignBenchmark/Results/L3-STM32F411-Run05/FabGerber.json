@@ -1,0 +1,162 @@
+{
+  "gerberSha256": "976b3dfddd410706c42abde8ffce3acd36e9feef205e2f513f30a05a8d0b7ba4",
+  "viaDrillCount": 100,
+  "viaDrillToDrillMinMm": 0.3048,
+  "GT": {
+    "viaDrillToMaskOpeningMinMm": 0.09378,
+    "closestViaMil": [
+      405.0,
+      755.0
+    ],
+    "drillsAtMask": 0,
+    "drillsAtPaste": 0,
+    "viaDrillToSmdMinMm": 0.144577,
+    "measuredGapMm": 0.10414,
+    "closestNets": [
+      "PB6_SCL",
+      "PB7_SDA"
+    ],
+    "edgeCopperMm": 0.256539,
+    "drillsOnLegend": [
+      [
+        1429.17,
+        528.25
+      ],
+      [
+        1191.0,
+        428.0
+      ],
+      [
+        1216.0,
+        1012.0
+      ],
+      [
+        1227.0,
+        888.0
+      ],
+      [
+        1222.5,
+        463.96
+      ],
+      [
+        1448.0,
+        835.0
+      ],
+      [
+        430.0,
+        634.0
+      ],
+      [
+        814.0,
+        743.0
+      ],
+      [
+        425.0,
+        161.0
+      ],
+      [
+        489.0,
+        250.0
+      ],
+      [
+        489.0,
+        224.0
+      ],
+      [
+        993.0,
+        330.0
+      ],
+      [
+        669.0,
+        771.8
+      ],
+      [
+        405.0,
+        755.0
+      ],
+      [
+        405.0,
+        642.0
+      ],
+      [
+        522.0,
+        833.0
+      ],
+      [
+        663.0,
+        614.0
+      ],
+      [
+        759.0,
+        566.0
+      ],
+      [
+        759.0,
+        590.0
+      ],
+      [
+        759.0,
+        614.0
+      ]
+    ],
+    "pasteAreaFraction": {
+      "U1.49": 1.0,
+      "U3.39": 1.0,
+      "U3.40": 1.0
+    }
+  },
+  "GB": {
+    "viaDrillToMaskOpeningMinMm": 0.103523,
+    "closestViaMil": [
+      296.0,
+      806.0
+    ],
+    "drillsAtMask": 0,
+    "drillsAtPaste": 0,
+    "viaDrillToSmdMinMm": 0.154323,
+    "measuredGapMm": 0.127,
+    "closestNets": [
+      "BOOT0",
+      "NRST"
+    ],
+    "edgeCopperMm": 0.25654,
+    "drillsOnLegend": [
+      [
+        1191.0,
+        428.0
+      ],
+      [
+        1310.0,
+        970.0
+      ],
+      [
+        759.0,
+        566.0
+      ],
+      [
+        759.0,
+        590.0
+      ],
+      [
+        759.0,
+        614.0
+      ],
+      [
+        296.0,
+        806.0
+      ],
+      [
+        341.0,
+        806.0
+      ],
+      [
+        391.0,
+        806.0
+      ],
+      [
+        441.0,
+        843.0
+      ]
+    ]
+  }
+}

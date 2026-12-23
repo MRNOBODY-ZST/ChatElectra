@@ -1,8 +1,12 @@
 # L0 至 L3 的 PCB 实跑结果
 
-这里收录 5 块板的 16 版 PCB。点击版本查看嘉立创 EDA 专业版工程、设计说明和检查记录。
+这里收录 5 块板的 17 版 PCB。点击版本查看嘉立创 EDA 专业版工程、设计说明和检查记录。
 
 ## L3 双层 STM32F411 开发板
+
+[Run05 双层无盘中孔](L3-STM32F411-Run05/README.md) · [配对工程](L3-STM32F411-Run05/L3-STM32F411-Run05.epro) · [交互板图](L3-STM32F411-Run05/Review.html) · [孔位对照](L3-STM32F411-Run05/U3.png) · [手焊和钢网](L3-STM32F411-Run05/Assembly.md)
+
+保持 Run04 的 43 个接口针位，移除 8 个盘中孔，新增 4 个盘外地孔。普通线宽和线距下限 4 mil，12 处铺铜直连。重开后 DRC、飞线和 Gerber 连通性异常均为零。常规 OSP 裸板打样需核文件及券资格。U3 裸盘仍需焊接，15 W 条件和温升待验证。
 
 [Run04 从 GPIO 排针取电](L3-STM32F411-Run04/README.md) · [配对工程](L3-STM32F411-Run04/L3-STM32F411-Run04.epro) · [交互板图](L3-STM32F411-Run04/Review.html) · [针位变化](L3-STM32F411-Run04/Pinout.csv) · [电流分配与上电验证](L3-STM32F411-Run04/Power.md)
 

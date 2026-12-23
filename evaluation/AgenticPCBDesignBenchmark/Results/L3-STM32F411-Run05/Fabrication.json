@@ -1,0 +1,54 @@
+{
+  "board": {
+    "pcb": "PCB/8f6e03ae5af09a4c05d090e9d93ec00a.epcb",
+    "sha256": "8ab5c44ae5697d832462bcc390b3d31384f2d50a134db2723729c73f482d4f41",
+    "counts": {
+      "line": 423,
+      "via": 100,
+      "pad": 291,
+      "hole": 2,
+      "components": 68,
+      "pours": 12,
+      "arcs": 0
+    },
+    "rulesMil": {
+      "track": 4,
+      "other": 6,
+      "edge": 11.811,
+      "source": "PCB 1.8 copperThickness1oz + screening floors"
+    },
+    "unmodeled": [],
+    "pourNets": [
+      "$2N74",
+      "3V3",
+      "GND",
+      "PD_5V",
+      "VBUS",
+      "VIO"
+    ]
+  },
+  "scope": "Two outer layers, design geometry only. Check mask, drill files, process and quote separately.",
+  "outlineMm": [
+    49.53,
+    31.242
+  ],
+  "shortSideBelow10OrLongSideAbove100": false,
+  "narrowestLine": {
+    "id": "e369",
+    "net": "HSE_IN",
+    "widthMm": 0.1524
+  },
+  "vias": [
+    {
+      "drillMm": 0.3048,
+      "outerMm": 0.508,
+      "ringMm": 0.1016,
+      "count": 100
+    }
+  ],
+  "checkSmallHolePrice": [],
+  "viaDiameterDifferenceBelow0_10mm": [],
+  "viaEdgeGapBelow0_20mm": [],
+  "drillTouchesSmd": [],
+  "annulusOnlyTouchesSmd": []
+}

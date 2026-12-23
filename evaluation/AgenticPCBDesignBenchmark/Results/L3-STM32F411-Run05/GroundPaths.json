@@ -1,0 +1,501 @@
+{
+  "board": {
+    "pcb": "PCB/8f6e03ae5af09a4c05d090e9d93ec00a.epcb",
+    "sha256": "8ab5c44ae5697d832462bcc390b3d31384f2d50a134db2723729c73f482d4f41",
+    "counts": {
+      "line": 423,
+      "via": 100,
+      "pad": 291,
+      "hole": 2,
+      "components": 68,
+      "pours": 12,
+      "arcs": 0
+    },
+    "rulesMil": {
+      "track": 4,
+      "other": 6,
+      "edge": 11.811,
+      "source": "PCB 1.8 copperThickness1oz + screening floors"
+    },
+    "unmodeled": [],
+    "pourNets": [
+      "$2N74",
+      "3V3",
+      "GND",
+      "PD_5V",
+      "VBUS",
+      "VIO"
+    ]
+  },
+  "ground": "GND",
+  "gridMil": 2.5,
+  "verticalTransitionMil": 61,
+  "boundaryGuardMil": 0.025,
+  "paths": [
+    {
+      "pins": [
+        "C1.1",
+        "U1.23"
+      ],
+      "status": "estimated",
+      "planarMm": 2.702328,
+      "estimateMm": 2.702328,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C4.1",
+        "U1.23"
+      ],
+      "status": "estimated",
+      "planarMm": 4.804985,
+      "estimateMm": 4.804985,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C12.1",
+        "U1.23"
+      ],
+      "status": "estimated",
+      "planarMm": 2.976249,
+      "estimateMm": 2.976249,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C2.1",
+        "U1.35"
+      ],
+      "status": "estimated",
+      "planarMm": 2.520854,
+      "estimateMm": 2.520854,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C3.1",
+        "U1.47"
+      ],
+      "status": "estimated",
+      "planarMm": 2.468249,
+      "estimateMm": 2.468249,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C7.1",
+        "U1.47"
+      ],
+      "status": "estimated",
+      "planarMm": 4.174497,
+      "estimateMm": 4.174497,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C5.1",
+        "U1.8"
+      ],
+      "status": "estimated",
+      "planarMm": 1.892236,
+      "estimateMm": 1.892236,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C6.1",
+        "U1.8"
+      ],
+      "status": "estimated",
+      "planarMm": 5.899892,
+      "estimateMm": 5.899892,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C14.1",
+        "U2.4"
+      ],
+      "status": "estimated",
+      "planarMm": 8.273825,
+      "estimateMm": 8.273825,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C18.2",
+        "U3.26"
+      ],
+      "status": "estimated",
+      "planarMm": 2.062815,
+      "estimateMm": 2.062815,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C19.2",
+        "U3.34"
+      ],
+      "status": "estimated",
+      "planarMm": 3.941513,
+      "estimateMm": 3.941513,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C20.2",
+        "U3.34"
+      ],
+      "status": "estimated",
+      "planarMm": 14.775259,
+      "estimateMm": 17.874059,
+      "transitions": [
+        {
+          "id": "e761",
+          "atMil": [
+            814.0,
+            743.0
+          ]
+        },
+        {
+          "id": "e758",
+          "atMil": [
+            563.0,
+            594.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C17.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 5.225051,
+      "estimateMm": 5.225051,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C16.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 5.056341,
+      "estimateMm": 5.056341,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C18.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 10.658654,
+      "estimateMm": 13.757454,
+      "transitions": [
+        {
+          "id": "e775",
+          "atMil": [
+            669.0,
+            771.803
+          ]
+        },
+        {
+          "id": "e758",
+          "atMil": [
+            563.0,
+            594.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C19.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 3.933261,
+      "estimateMm": 3.933261,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C20.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 12.896561,
+      "estimateMm": 15.995361,
+      "transitions": [
+        {
+          "id": "e761",
+          "atMil": [
+            814.0,
+            743.0
+          ]
+        },
+        {
+          "id": "e758",
+          "atMil": [
+            563.0,
+            594.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C15.1",
+        "U5.2"
+      ],
+      "status": "estimated",
+      "planarMm": 1.69271,
+      "estimateMm": 1.69271,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C22.1",
+        "U5.2"
+      ],
+      "status": "estimated",
+      "planarMm": 4.285315,
+      "estimateMm": 4.285315,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C25.1",
+        "U6.4"
+      ],
+      "status": "estimated",
+      "planarMm": 1.294433,
+      "estimateMm": 1.294433,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C21.2",
+        "U6.4"
+      ],
+      "status": "estimated",
+      "planarMm": 11.889587,
+      "estimateMm": 11.889587,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C23.2",
+        "U6.4"
+      ],
+      "status": "estimated",
+      "planarMm": 2.502803,
+      "estimateMm": 2.502803,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C24.2",
+        "U6.4"
+      ],
+      "status": "estimated",
+      "planarMm": 7.826682,
+      "estimateMm": 7.826682,
+      "transitions": []
+    },
+    {
+      "pins": [
+        "C30.1",
+        "U6.4"
+      ],
+      "status": "estimated",
+      "planarMm": 17.871351,
+      "estimateMm": 20.970151,
+      "transitions": [
+        {
+          "id": "e766",
+          "atMil": [
+            366.0,
+            255.0
+          ]
+        },
+        {
+          "id": "e772",
+          "atMil": [
+            920.0,
+            377.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C31.1",
+        "U6.4"
+      ],
+      "status": "estimated",
+      "planarMm": 16.451013,
+      "estimateMm": 19.549813,
+      "transitions": [
+        {
+          "id": "e767",
+          "atMil": [
+            366.0,
+            365.0
+          ]
+        },
+        {
+          "id": "e772",
+          "atMil": [
+            920.0,
+            377.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C32.1",
+        "U6.4"
+      ],
+      "status": "estimated",
+      "planarMm": 17.582023,
+      "estimateMm": 20.680823,
+      "transitions": [
+        {
+          "id": "e768",
+          "atMil": [
+            366.0,
+            479.0
+          ]
+        },
+        {
+          "id": "e772",
+          "atMil": [
+            920.0,
+            377.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C37.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 16.23202,
+      "estimateMm": 19.33082,
+      "transitions": [
+        {
+          "id": "e761",
+          "atMil": [
+            814.0,
+            743.0
+          ]
+        },
+        {
+          "id": "e758",
+          "atMil": [
+            563.0,
+            594.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C38.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 14.998443,
+      "estimateMm": 16.547843,
+      "transitions": [
+        {
+          "id": "e758",
+          "atMil": [
+            563.0,
+            594.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C33.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 7.8838,
+      "estimateMm": 9.4332,
+      "transitions": [
+        {
+          "id": "e830",
+          "atMil": [
+            441.0,
+            843.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C34.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 6.6138,
+      "estimateMm": 8.1632,
+      "transitions": [
+        {
+          "id": "e830",
+          "atMil": [
+            441.0,
+            843.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C35.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 5.185985,
+      "estimateMm": 6.735385,
+      "transitions": [
+        {
+          "id": "e830",
+          "atMil": [
+            441.0,
+            843.0
+          ]
+        }
+      ]
+    },
+    {
+      "pins": [
+        "C36.2",
+        "U3.39"
+      ],
+      "status": "estimated",
+      "planarMm": 6.180195,
+      "estimateMm": 7.729595,
+      "transitions": [
+        {
+          "id": "e830",
+          "atMil": [
+            441.0,
+            843.0
+          ]
+        }
+      ]
+    }
+  ]
+}

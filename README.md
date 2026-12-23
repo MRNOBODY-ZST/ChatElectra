@@ -6,7 +6,7 @@
 
 **在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
 
-**当前进度**　[L3 Run04 双层 STM32F411 开发板](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run04/README.md) 已取消独立输出端子。外设从 J2 的两根 3V3 和两根 GND 取电，旧底板需改针位。28 路 GPIO 主路径均在顶层。重开后 DRC 和飞线均为零。合计最大 15 W 的供电目标待实测分流和温升，盘中孔、丝印与钢网仍需确认。
+**当前进度**　[L3 Run05 双层 STM32F411 开发板](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/README.md) 按常规 OSP 打样条件重画，去掉 U3 的 8 个盘中孔。58 网重开回读，普通线宽和线距下限均为 4 mil，12 个实填铜区直连，DRC 与飞线均为零。沿用 Run04 的 J2 双路并联取电针位，合计 15 W 目标待测分流和温升。[孔位对照](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/U3.png) · [券资格和手焊复核](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/Assembly.md)
 
 [L2 Run04 紧凑布局](evaluation/AgenticPCBDesignBenchmark/Results/L2-Run04.md) · [焊盘与回流复查](.agents/skills/pcb-routing-style/references/pin-paths.md) · [绕行与过孔复核](docs/Agent_Handoff_2026-12-19.md) · [邻线重排对照](docs/evidence/route-audit/L2A-options.md) · [历史实机证据](docs/Agent_Handoff_2026-12-11.md)
 
