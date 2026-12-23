@@ -34,7 +34,7 @@
 
 |工程|A|B|C|D|
 |---|---|---|---|---|
-|[L3-STM32F411](L3/L3-STM32F411.epro)|F411 供电与 VCAP<br>HSE 和 LSE 负载|32 KiB EEPROM 与地址<br>BOOT RESET SWD GPIO 可用|5 V 5 A 合同证据<br>低功率合同下禁止满载|两层回流与 USB<br>3.3 V 对外 15 W 的效率温升|
+|[L3-STM32F411](L3/L3-STM32F411.epro)|F411 供电与 VCAP<br>HSE 和 LSE 负载|32 KiB EEPROM 与地址<br>BOOT RESET SWD GPIO 可用|5 V 5 A 合同证据<br>低功率合同下禁止满载|两层回流与 USB<br>3V3 排针合计最大 15 W 的分流、效率与温升|
 
 ## L4
 
