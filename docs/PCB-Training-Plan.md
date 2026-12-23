@@ -348,4 +348,30 @@ python3 -m unittest discover -s tests -p 'test_fabrication_screen.py'
 
 预期该版本 `fab.json` 有 8 个钻孔与贴片焊盘相交，PA15 从 J2.5 到 U1.38 的平面导线长约 27.736 mm、0 次换层，C30.1 到 U6.4 的地回路网格估算约 20.970 mm。若不符先核归档 SHA-256、单位和依赖。4 层以上不能用两层算法给出整板通过结论。跨层回流估算也不能替代场求解或实测。
 
+### 用同一块板验证检测器能发现问题，也能确认修复
+
+用 [Run04](../evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run04/README.md) 和 [Run05](../evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/README.md) 校准。两个版本电路和接口相同，制造约束不同。先读工程复算，再看[钻孔叠图](../evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/U3.png)。这一对属于同一板族，不能分别计入练习和留出集。
+
+```sh
+set -eu
+python3 - <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+
+root = Path("evaluation/AgenticPCBDesignBenchmark/Results")
+screen = ".agents/skills/plan-pcb-fabrication/scripts/screen.py"
+for rev, expected in [("Run04", 8), ("Run05", 0)]:
+    name = "L3-STM32F411-" + rev
+    path = root / name / (name + ".epro")
+    result = json.loads(subprocess.check_output([sys.executable, screen, str(path)]))
+    hits = result["drillTouchesSmd"]
+    if result["board"]["unmodeled"] or len(hits) != expected:
+        raise SystemExit(f"{name} 存在未建模对象或盘中孔数不符合预期")
+    print(name, "钻孔触盘数", len(hits))
+PY
+python3 -m unittest discover -s tests -p 'test_l3_run05.py'
+```
+
+复算通过后再判设计。旧版使用带填孔要求的裸盘，新版按双层、无盘中孔限制换成盘外地孔，保留功率孔阵列。比较两版的地回路和散热条件。孔数下降不能证明温升改善。若在 U3 上方添加地孔使背面 VBUS 断开，即使局部地回路缩短也应回滚。把这个反例用于下一块板的重铺和实铜检查，记录能否复现。
+
 换题时替换文件、网名、焊盘对、层叠和搜索预算，重复指定全部专项网与已核普通信号。这里仅演示一根普通网和两根专项网。全板统计须取消局部筛选，再按功能分类检查。将未建模几何、预算耗尽、无显式中心线和独立候选写入结果。若有更短的几何候选，须在副本应用、重铺、重开并回读，才能计为实际改善。
