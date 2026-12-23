@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "evaluation"))
@@ -111,7 +112,7 @@ def load_json(doc):
         require(len(parts) == doc["counts"]["exportComponents"] and len(pins) == doc["counts"]["exportNodes"]
                 and len(set(pins.values())) == doc["netlistMetadata"]["nets"], "KiCad evidence coverage differs from export")
         return "ChatElectra KiCad export readback", (parts, pins)
-    raise ValueError("Unsupported input. Expected KiCad D export, JLCEDA 2.0.0 or a supported electrical readback")
+    raise ValueError("Unsupported input. Expected KiCad D or XML E export, JLCEDA 2.0.0 or a supported electrical readback")
 
 
 def kicad(raw):
@@ -141,6 +142,64 @@ def kicad(raw):
     return parts, pins
 
 
+def xml_section(parent, tag):
+    sections = parent.findall(tag)
+    require(len(sections) == 1, f"Expected one {tag} in {parent.tag}")
+    return sections[0]
+
+
+def xml_rows(parent, tag):
+    require(len(parent) and all(item.tag == tag for item in parent),
+            f"Expected nonempty {tag} rows in {parent.tag}")
+    return parent
+
+
+def kicad_xml(text):
+    # Accept the UTF-8 export with an explicit per-unit pin inventory.
+    # Do not load DTDs, expand user-defined entities or infer NC from net names.
+    require("<!DOCTYPE" not in text and "<!ENTITY" not in text, "Unsupported XML declaration")
+    try:
+        export = ET.fromstring(text)
+    except ET.ParseError as exc:
+        raise ValueError(f"Invalid XML: {exc}") from exc
+    require(export.tag == "export" and export.get("version") == "E", "Expected KiCad XML export E")
+    require(all(child.tag in ("design", "components", "libparts", "libraries", "nets") for child in export),
+            "Unsupported KiCad XML section")
+    refs, declared = [], set()
+    for comp in xml_rows(xml_section(export, "components"), "comp"):
+        ref = label(comp.get("ref"))
+        refs.append(ref)
+        units = set()
+        for unit in xml_rows(xml_section(comp, "units"), "unit"):
+            unit_name = label(unit.get("name"))
+            require(unit_name not in units, f"Duplicate unit on {ref}")
+            units.add(unit_name)
+            for pin in xml_rows(xml_section(unit, "pins"), "pin"):
+                number = label(pin.get("num"))
+                require(not len(pin) and (ref, number) not in declared,
+                        f"Unsupported or duplicate logical pin {ref}.{number}")
+                declared.add((ref, number))
+    rows, names, codes, nc = [], set(), set(), []
+    for group in xml_rows(xml_section(export, "nets"), "net"):
+        name, code = label(group.get("name")), label(group.get("code"))
+        require(name not in names and code not in codes, f"Duplicate KiCad net name/code {name}/{code}")
+        names.add(name)
+        codes.add(code)
+        for node in xml_rows(group, "node"):
+            ref, number = label(node.get("ref")), label(node.get("pin"))
+            kind = label(node.get("pintype")).split("+")
+            require(not len(node) and kind[0] == kind[0].strip() and kind[0] and kind[1:] in ([], ["no_connect"]),
+                    f"Unsupported KiCad node on {ref}.{number}")
+            if kind[1:]:
+                require(len(group) == 1, f"Marked NC has other members on {name}")
+                nc.append([ref, number])
+            rows.append((ref, number, name))
+    parts, pins = validate(refs, rows)
+    require(declared == pins.keys() and len(rows) == len(export.findall(".//node")),
+            "KiCad unit pin inventory differs from net nodes")
+    return parts, pins, sorted(nc)
+
+
 def read(path, pointer):
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
@@ -149,6 +208,10 @@ def read(path, pointer):
         require(not pointer, "JSON pointer supplied for a KiCad netlist")
         parts, pins = kicad(raw)
         fmt = "KiCad legacy export D"
+    elif text.lstrip().startswith("<"):
+        require(not pointer, "JSON pointer supplied for a KiCad netlist")
+        parts, pins, origin["explicitNoConnect"] = kicad_xml(text)
+        fmt = "KiCad XML export E"
     else:
         document = json.loads(text, object_pairs_hook=distinct_keys)
         item = select(document, pointer)
@@ -177,6 +240,8 @@ def groups(pins):
 def compare(source, host):
     src_info, src_parts, src = source
     dst_info, dst_parts, dst = host
+    nc_comparable = "explicitNoConnect" in src_info and "explicitNoConnect" in dst_info
+    nc_changed = nc_comparable and src_info["explicitNoConnect"] != dst_info["explicitNoConnect"]
     left, right = groups(src), groups(dst)
     by_group = {frozenset(keys): net for net, keys in right.items()}
     aliases, missing_groups, matched_right = [], [], set()
@@ -221,13 +286,14 @@ def compare(source, host):
         status = "empty-host-netlist"
     elif not dst:
         status = "host-components-without-pins"
-    elif src_parts != dst_parts or src.keys() != dst.keys() or missing_groups or extra_groups:
+    elif src_parts != dst_parts or src.keys() != dst.keys() or missing_groups or extra_groups or nc_changed:
         status = "different"
     elif aliases:
         status = "equivalent-groups-with-renamed-nets"
     else:
         status = "match"
     return {"status": status, "source": src_info, "host": dst_info,
+            "explicitNoConnectMatch": not nc_changed if nc_comparable else None,
             "missingComponents": sorted(src_parts - dst_parts), "extraComponents": sorted(dst_parts - src_parts),
             "sourceNamedGroups": len(left), "hostNamedGroups": len(right), "sameNameAndMembers": len(exact_names),
             "renamedWithIdenticalMembers": aliases, "unmatchedSourceGroups": missing_groups,

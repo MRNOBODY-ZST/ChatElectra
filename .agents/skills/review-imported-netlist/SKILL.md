@@ -1,6 +1,6 @@
 ---
 name: review-imported-netlist
-description: 只读逐脚比较导入前后的原理图网表，定位错网、缺脚、改名和空电气页。支持 KiCad D、JLCEDA 2.0.0 及归档回执。
+description: 只读逐脚比较导入前后的原理图网表，定位错网、缺脚、改名和空电气页。支持 KiCad D 与 XML E、JLCEDA 2.0.0 及归档回执。
 ---
 
 # 核对导入后原理图的电气网表
@@ -18,16 +18,18 @@ python -B .agents/skills/review-imported-netlist/scripts/compare_netlists.py sou
 | 格式 | 说明 |
 |---|---|
 | KiCad S 表达式网表 | `(export (version D) ...)`。端点取 `nets/net/node`，位号必须唯一 |
+| KiCad XML E 网表 | KiCad 10 的 `sch export netlist --format kicadxml`。按位号核对各单元逻辑脚清单与网表节点。缺清单、逻辑脚重复或 NC 与其他节点共网时报不完整 |
 | JLCEDA 2.0.0 文档 | `components → props.Designator / pinInfoMap` |
 | 仓库已有的 JSON 回执 | `schematic-readback.json`、含 `endpointRows` 的 KiCad 审计报告、原生页回执里的 `electrical` 对象。用 `--source-at` 或 `--host-at` 传 JSON Pointer 选目标对象 |
 
-其他 KiCad 版本、带转义的电气标识、图形源文件及多份未选定文档需另行解析。
+其他 KiCad 版本、带转义的 S 表达式标识、图形源文件及多份未选定文档需另行解析。
 
 退出 0 为所有已列端点和网名相符，1 为有差异（含仅改名或宿主为空），2 为资料或解析不完整。回报退出码和分类数量，按位号、脚号及完整端点组定位差异。
 
 | 字段 | 含义 | 注意 |
 |---|---|---|
 | `sameNameAndMembers` | 网名和全部成员都相同 | — |
+| `explicitNoConnectMatch` | 两份 XML E 的 `pintype` 中 `+no_connect` 标记是否一致。差异按退出 1 报告，位置见各侧 `explicitNoConnect` | 跨格式为 `null`。单脚网、脚名和库类型不等同于显式标记，仍要复查源图 |
 | `renamedWithIdenticalMembers` | 端点集合完全相同，只是网名变了。原名和新名都保留 | 电源名、网类或外部接口**是否允许改名需要另有设计依据** |
 | `unmatched*Groups`、`endpoints` | 拆网、并网、遗漏的端点 | 同名但成员变化的，在逐脚结果里也有标记 |
 | `empty-host-netlist` | 源端有电气网，宿主导出的组件字典是空的 | 仍会列出全部缺失的组件、网和引脚 |
