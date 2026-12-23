@@ -1,8 +1,12 @@
 # L0 至 L3 的 PCB 实跑结果
 
-这里收录 5 块板的 15 版 PCB。点击版本查看嘉立创 EDA 专业版工程、设计说明和检查记录。
+这里收录 5 块板的 16 版 PCB。点击版本查看嘉立创 EDA 专业版工程、设计说明和检查记录。
 
 ## L3 双层 STM32F411 开发板
+
+[Run04 从 GPIO 排针取电](L3-STM32F411-Run04/README.md) · [配对工程](L3-STM32F411-Run04/L3-STM32F411-Run04.epro) · [交互板图](L3-STM32F411-Run04/Review.html) · [针位变化](L3-STM32F411-Run04/Pinout.csv) · [电流分配与上电验证](L3-STM32F411-Run04/Power.md)
+
+取消 J5。J2 前四针依次为 GND、GND、3V3、3V3，原有 15 路信号移到第 5–19 针。28 路 GPIO 主路径合计缩短 15.92 mm，重开后 DRC 和飞线均为零。15 W 为两根 3V3 合计的最大供电目标，分流、温升和 PD 合同仍需实测。Run01–03 对应旧版题面。
 
 [Run03 板边调试接口与晶振换型](L3-STM32F411-Run03/README.md) · [配对工程](L3-STM32F411-Run03/L3-STM32F411-Run03.epro) · [交互板图](L3-STM32F411-Run03/Review.html) · [TI 示例逐图核对](L3-STM32F411-Run03/Power.md)
 
