@@ -79,7 +79,8 @@ def validate(data):
     require(number(b["minutes_limit"]) and number(b["minutes_used"])
             and b["minutes_used"] <= b["minutes_limit"], "batch.minutes")
     require(type(b["cases_limit"]) is type(b["cases_started"]) is int
-            and 1 <= b["cases_started"] <= b["cases_limit"], "batch.cases")
+            and 0 <= b["cases_started"] <= b["cases_limit"] and b["cases_limit"] >= 1
+            and (b["cases_started"] > 0 or data["round"] > 1), "batch.cases")
     require(data["skill"]["decision"] in ("add", "revise", "merge", "narrow", "simplify",
                                          "remove", "retain", "pending"), "skill.decision")
 
@@ -147,6 +148,29 @@ def check_batch(old, new):
             require(old[key] <= new[key], "同一批次的耗用不能倒退 " + key)
 
 
+def check_prior_batch(records, read, data):
+    """Use the last occurrence of this batch and identify an actual continuation."""
+    batch = data["batch"]
+    checked = False
+    continued = batch["cases_started"] != 0
+    for n, path in reversed(records):
+        prior = json.loads(read(path))
+        validate(prior)
+        require(prior["round"] == n and next(iter(render(prior))) == path, "历史文件与轮次不一致")
+        if not checked and prior["batch"]["id"] == batch["id"]:
+            check_batch(prior["batch"], batch)
+            checked = True
+        if not continued and prior["run_id"] == data["run_id"]:
+            require(prior["status"] in ("paused", "blocked", "active")
+                    and all(prior[k] == data[k] for k in ("case_id", "family_id", "source_id", "track", "level"))
+                    and (not prior["input_sha256"] or prior["input_sha256"] == data["input_sha256"]),
+                    "续做必须与未完成题目一致")
+            continued = True
+        if checked and continued:
+            break
+    require(continued, "没有可续做的运行记录")
+
+
 def record(data, check):
     validate(data)
     files = render(data)
@@ -161,13 +185,19 @@ def record(data, check):
     n = data["round"]
     require(n == last + 1 or (n == last and previous == files[pointer]), "轮次跳号、倒退或冲突")
     if last and n > last:
-        latest = list(pointer.parent.glob(f"*/{last:04d}.json"))
-        require(len(latest) == 1, "上一轮记录缺失或冲突")
-        safe_path(latest[0])
-        prior = json.loads(latest[0].read_text(encoding="utf-8"))
+        records = sorted((int(p.stem), p) for p in pointer.parent.glob("*/*.json")
+                         if p.stem.isdecimal() and int(p.stem) <= last)
+        require(len(records) == last and all(n == i for i, (n, _) in enumerate(records, 1)),
+                "历史记录缺失或冲突")
+
+        def read(path):
+            safe_path(path)
+            return path.read_bytes()
+
+        prior = json.loads(read(records[-1][1]))
         validate(prior)
         require(render(prior)[pointer] == previous, "NEXT.md 与上一轮不一致")
-        check_batch(prior["batch"], data["batch"])
+        check_prior_batch(records, read, data)
     for path in (history, note):
         root = path.parents[1]
         for other in root.glob("*/*" + path.suffix):

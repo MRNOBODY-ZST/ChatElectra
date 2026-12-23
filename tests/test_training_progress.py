@@ -64,6 +64,32 @@ class RoundRecord(unittest.TestCase):
         self.assertEqual(latest, self.pointer.read_bytes())
         self.assertEqual(first, self.progress.read_bytes())
 
+    def test_switching_batches_cannot_reset_usage_or_raise_limits(self):
+        batch = self.example["batch"]
+        self.write(batch=batch | dict(minutes_used=120, cases_started=3))
+        self.write(round=2, batch=batch | dict(id="second"))
+        before = self.pointer.read_bytes()
+        self.write(round=3, fail=True)
+        self.write(round=3, batch=batch | dict(minutes_limit=200, minutes_used=120, cases_started=3), fail=True)
+        self.assertEqual(self.pointer.read_bytes(), before)
+        self.write(round=3, batch=batch | dict(minutes_used=120, cases_started=3))
+
+    def test_zero_new_cases_requires_matching_incomplete_run(self):
+        self.example["input_sha256"] = "c" * 64
+        continuation = self.example["batch"] | dict(id="next", cases_started=0)
+        self.write(fail=True, batch=continuation)
+        self.write()
+        for change in (dict(run_id="new"), dict(case_id="T0002"), dict(family_id="new"),
+                       dict(input_sha256="b" * 64), dict(track="P"), dict(source_id="OH-18")):
+            with self.subTest(change=change):
+                self.write(fail=True, round=2, batch=continuation, **change)
+        self.write(round=2, batch=continuation)
+        self.write(round=3, batch=continuation, status="done", stage="done",
+                   input_sha256="a" * 64, output_sha256="b" * 64, fail=True)
+        self.write(round=3, batch=continuation, status="done", stage="done", output_sha256="b" * 64)
+        self.write(round=4, fail=True,
+                   batch=continuation | dict(id="later"))
+
     def test_do_not_clobber_manual_edits(self):
         self.write()
         edited = self.pointer.read_bytes() + b"pending local edits"

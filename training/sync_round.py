@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from record_round import check_batch, record, render, require, safe_path, validate
+from record_round import check_prior_batch, record, render, require, safe_path, validate
 
 
 PROJECT = "MRNOBODY-ZST/ChatElectra"
@@ -78,7 +78,7 @@ def check_remote_sequence(data):
     if data["round"] == last:
         require(render(previous) == render(data), "不能覆盖远端已发布轮次")
     else:
-        check_batch(previous["batch"], data["batch"])
+        check_prior_batch(records, read, data)
         for path in list(render(data))[:2]:
             require(path.as_posix() not in paths, "远端已有本轮文件")
 

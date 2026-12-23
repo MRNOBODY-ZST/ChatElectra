@@ -169,6 +169,30 @@ class Sync(unittest.TestCase):
             sync.sync(self.data, [], True)
         self.assertEqual(self.tip(), first)
 
+    def test_intervening_batch_does_not_reset_remote_meter(self):
+        sync.sync(self.data, [], True)
+        other = self.data | dict(round=2, batch=self.data["batch"] | dict(id="batch-b"))
+        record(other, False)
+        sync.sync(other, [], True)
+        tip = self.tip()
+        for changes in (dict(minutes_used=0), dict(cases_limit=5)):
+            resumed = self.data | dict(round=3, batch=self.data["batch"] | changes)
+            with self.assertRaises(ValueError):
+                sync.check_remote_sequence(resumed)
+        sync.check_remote_sequence(self.data | dict(round=3))
+        self.assertEqual(self.tip(), tip)
+
+    def test_zero_new_cases_is_verified_against_published_run(self):
+        sync.sync(self.data, [], True)
+        continuation = self.data | dict(round=2, batch=self.data["batch"] | dict(id="next", cases_started=0))
+        for change in (dict(run_id="fresh"), dict(case_id="other"), dict(level="L2")):
+            with self.assertRaises(ValueError):
+                sync.check_remote_sequence(continuation | change)
+        record(continuation, False)
+        sync.sync(continuation, [], True)
+        sync.sync(continuation, [], True)
+        self.assertEqual(self.tip(), sync.git("rev-parse", "HEAD"))
+
     def test_remote_advance(self):
         tree = sync.git("rev-parse", "HEAD^{tree}")
         other = sync.git("commit-tree", tree, "-p", self.base, "-m", "another writer")
