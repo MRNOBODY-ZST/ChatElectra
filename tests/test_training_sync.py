@@ -128,6 +128,37 @@ class Sync(unittest.TestCase):
         sync.sync(self.data, [], True)
         self.assertEqual(self.tip(), saved)
 
+    def test_cannot_skip_unpublished_round(self):
+        self.data["round"] = 2
+        record(self.data, False)
+        with self.assertRaisesRegex(ValueError, "首轮"):
+            sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), self.base)
+
+    def test_recreated_history_cannot_overwrite_published_files(self):
+        sync.sync(self.data, [], True)
+        first = self.tip()
+        for path in render(self.data):
+            path.unlink()
+        self.data["skill"]["evidence"] = "different"
+        record(self.data, False)
+        with self.assertRaisesRegex(ValueError, "不能覆盖"):
+            sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), first)
+
+    def test_local_history_cannot_enlarge_remote_budget(self):
+        sync.sync(self.data, [], True)
+        first = self.tip()
+        for path in render(self.data):
+            path.unlink()
+        self.data["batch"]["minutes_limit"] = 300
+        record(self.data, False)
+        self.data["round"] = 2
+        record(self.data, False)
+        with self.assertRaisesRegex(ValueError, "不能提高"):
+            sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), first)
+
     def test_remote_advance(self):
         tree = sync.git("rev-parse", "HEAD^{tree}")
         other = sync.git("commit-tree", tree, "-p", self.base, "-m", "another writer")

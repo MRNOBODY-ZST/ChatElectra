@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from record_round import record, render, require, safe_path
+from record_round import check_batch, record, render, require, safe_path, validate
 
 
 PROJECT = "MRNOBODY-ZST/ChatElectra"
@@ -55,6 +55,34 @@ def check_history(head, files, included):
         git("diff", "--check", REMOTE, head)
 
 
+def check_remote_sequence(data):
+    """The published checkpoint, not a possibly edited local NEXT, determines the next number."""
+    paths = git("ls-tree", "-r", "--name-only", REMOTE, "--",
+                "training/progress", "training/skill-log").splitlines()
+    records = sorted((int(p.stem), p) for p in map(Path, paths)
+                     if p.suffix == ".json" and p.stem.isdecimal())
+    if not records:
+        require(data["round"] == 1 and not paths, "空远端只接受首轮")
+        return
+    last, latest = records[-1]
+    require([n for n, _ in records] == list(range(1, len(records) + 1)), "远端历史缺号或重号")
+    require(data["round"] in (last, last + 1), "远端轮次不连续，请先同步上一轮")
+    def read(path):
+        return subprocess.check_output(["git", "show", f"{REMOTE}:{path}"])
+
+    previous = json.loads(read(latest))
+    validate(previous)
+    require(previous["round"] == last, "远端文件轮次")
+    for path, value in render(previous).items():
+        require(read(path) == value.encode(), f"远端进度和复盘不一致 {path}")
+    if data["round"] == last:
+        require(render(previous) == render(data), "不能覆盖远端已发布轮次")
+    else:
+        check_batch(previous["batch"], data["batch"])
+        for path in list(render(data))[:2]:
+            require(str(path) not in paths, "远端已有本轮文件")
+
+
 def sync(data, included, publish):
     require(git("rev-parse", "--show-prefix") == "", "请在仓库根目录运行")
     require(git("branch", "--show-current") == "main", "请在 main 上交接")
@@ -70,6 +98,7 @@ def sync(data, included, publish):
     if publish:
         fetch()
     check_history(head, files, included)
+    check_remote_sequence(data)
     if not publish:
         print("仅预览，未提交、未推送。已核本地 origin/main 快照。")
         return

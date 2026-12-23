@@ -139,6 +139,14 @@ def publish(path, value, replace=False):
         temp.unlink(missing_ok=True)
 
 
+def check_batch(old, new):
+    if old["id"] == new["id"]:
+        for key in ("minutes_limit", "cases_limit"):
+            require(new[key] <= old[key], "同一批次不能提高上限 " + key)
+        for key in ("minutes_used", "cases_started"):
+            require(old[key] <= new[key], "同一批次的耗用不能倒退 " + key)
+
+
 def record(data, check):
     validate(data)
     files = render(data)
@@ -159,10 +167,7 @@ def record(data, check):
         prior = json.loads(latest[0].read_text(encoding="utf-8"))
         validate(prior)
         require(render(prior)[pointer] == previous, "NEXT.md 与上一轮不一致")
-        old, new = prior["batch"], data["batch"]
-        if old["id"] == new["id"]:
-            require(old["minutes_used"] <= new["minutes_used"] and
-                    old["cases_started"] <= new["cases_started"], "同一批次的耗用不能倒退")
+        check_batch(prior["batch"], data["batch"])
     for path in (history, note):
         root = path.parents[1]
         for other in root.glob("*/*" + path.suffix):

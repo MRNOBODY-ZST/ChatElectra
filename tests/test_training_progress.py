@@ -55,6 +55,8 @@ class RoundRecord(unittest.TestCase):
         self.write(checks="overwrite", fail=True)
         self.write(round=3, fail=True)
         self.write(round=2, batch=self.example["batch"] | {"minutes_used": 0}, fail=True)
+        for key in ("minutes_limit", "cases_limit"):
+            self.write(round=2, batch=self.example["batch"] | {key: 300}, fail=True)
         self.write(round=2, run_id="second", status="blocked", pending_write=True)
         latest = self.pointer.read_bytes()
         self.assertIn(b"second/0002.json", latest)
