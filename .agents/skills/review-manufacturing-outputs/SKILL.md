@@ -31,6 +31,20 @@ python evaluation/check_kicad_drills.py board.kicad_pcb board-PTH.drl board-NPTH
 - 过孔专表与主 PTH 可能重叠，逐孔核位置、刀径再计物理孔。SDK 与 DRL 不同时按 ID 追溯原生 VIA 和刀号，并列两侧结论。
 - 圆盘最窄标称环宽 = 外半径 − 刀半径 − 圆心偏移。负极性清铜或邻孔相交时核实际覆盖。制造图连通区分端子、未用单脚、飞针别名和孤铜。[钻带、整板连通、焊环与阻焊复算](references/fixtures.md)的脚本依赖各自夹具。
 
+## 圆角矩形焊盘
+
+需要复核圆角时，可在同版导出包中按图纸和已核对的 Gerber 焊盘中心逐层取半径。下例数值仅演示输入，单位为 mm。例中铜、锡膏和阻焊分别给定目标，底面可指定 GBL、GBP、GBS。
+
+```json
+[{"id":"X1.7","center_mm":[2,3],"radius_mm":{"GTL":0.08,"GTP":0.08,"GTS":0.12}}]
+```
+
+```sh
+python .agents/skills/review-manufacturing-outputs/scripts/roundrect_radius.py gerber.zip targets.json --tolerance-mm 0.00001
+```
+
+依赖和导出格式同下节。支持单次 D03 闪绘、边平行于坐标轴、四角用等半径圆构成的圆角矩形。中心匹配容差为 0.00001 mm，半径容差按输入精度选取。退出码 0 表示所列半径匹配，1 表示有偏差，2 表示未能判断，含缺层、同位多次闪绘、形状不支持等。该项只测单次闪绘的图形，另核焊盘长宽、叠加后的净铜、开窗和工艺容差。
+
 ## 阻焊与丝印
 
 1. 查 EAGLE `stop="no"`、镜像和 29/30 层手绘图形。按层功能、极性、原点、板框、钻带配准，拼板取同一单元。按绘制顺序组合圆闪、弧、区域。分别量钻孔圆盘内外的开窗，注明测区半径、参考版及显式外径处理阶段。同框裁剪，分报少开和多开面积。

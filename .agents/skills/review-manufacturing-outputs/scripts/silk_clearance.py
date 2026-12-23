@@ -78,9 +78,9 @@ def geometry(p):
     raise ValueError(f"unsupported primitive {type(p).__name__}")
 
 
-def layer(source, ext):
+def positive_layer(source, ext, layer_name):
     """Limit interpretation to the tested positive, untransformed metric dialect."""
-    if re.findall(r"(?m)^G04 Layer: ([^*]+)\*", source) != [LAYERS[ext]]:
+    if re.findall(r"(?m)^G04 Layer: ([^*]+)\*", source) != [layer_name]:
         raise ValueError(f"{ext} layer mismatch")
     if re.findall(r"(?m)^G04 Scale: ([^*]+)\*", source) != [
             "100 percent, Rotated: No, Reflected: No"]:
@@ -98,7 +98,13 @@ def layer(source, ext):
         raise ValueError(f"{ext} unsupported command or incomplete layer")
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        gerber = GerberFile.from_string(source)
+        return GerberFile.from_string(source)
+
+
+def layer(source, ext):
+    gerber = positive_layer(source, ext, LAYERS[ext])
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
         shapes = []
         for obj in gerber.objects:
             if isinstance(obj, (go.Line, go.Arc)) and not isinstance(obj.aperture, CircleAperture):
