@@ -33,6 +33,7 @@ description: 用嘉立创 EDA 专业版官方 CLI 或 stdio MCP 查询扩展 API
 `waitForAllDocsConsistent` 仅对活动原理图适用，PCB 返回 `ok:false, timeout:false` 时改核 PCB 作业状态。打开工程后仍须 `openDocument` 并等目标标签就绪。`startAutoRouting` 返回 `jobId`，轮询 `getAutoJobStatus`，仅 `completed` 可提交，按[副本验收](../review-route-copy/SKILL.md)核实。回报实际会话、工程与文档、API、对象回读或 DRC、未验证项。
 
 - 原理图坐标单位 10 mil，PCB 为 mil，层 1 顶层、11 板框。不要并发手改 `.eprj3`。
+- 本地副本重开后，可用 `python -B .agents/skills/drive-lceda-cli/scripts/check_saved_lines.py board.epcb2 readback.json` 只读核对铜层直线。回执的 `initial` 放同板 `inspectBoard` 结果，`region` 放同一区域覆盖整板的 `inspectRegion` 所有分页。逐 ID 比对网、层、锁定、宽度、两端，浮点容差 1e-9 mil。退出 0 为直线匹配，1 为差异，2 为资料或格式需复核。弧线、焊盘、铜区及连通性另验。4.1.128 的本地样本中，无尾竖线的末记录直接追加换行后，重开漏读该线。保留原始字节，用副本复核。
 - `saveFileToFileSystem` 只写 `eda.sys_FileSystem.getProjectsPaths()` 允许的目录，使用正斜杠。重名会返回 `false`，改用新路径。`get*OrderUrl` 会生成真实订单数据，先确认用户授权。
 - [CLI 参考](references/lceda-cli.md)按需查第 12 节文件读写、第 16 节扩展构建与 `eda.sys_ExternalApi.register`、第 17 节故障排查。导入 [extension](../../../extension) 构建的 `.eext` 后用 `bridgeInfo()` 核对版本。
 
