@@ -29,7 +29,7 @@ description: PCB 功能组试排、紧凑选型和双面布局。在嘉立创 ED
 ## 预览、写副本与验收
 
 1. 位姿 `{id, x, y, rotation?}` 为绝对值，单位 mil 和度，右、上为正。确认基准板，保留固定角度。用 `previewPlacement({boardId, moves})` 预览。仅预览时到此停止。
-2. 在授权范围内用同一 session、预览参数和稳定的 `requestId` 调 `applyPlacementCopy`。不同候选从同一源板分别建副本。仅用支持目标面的接口换面。
+2. 在授权范围内用同一 session、预览参数和稳定的 `requestId` 调 `applyPlacementCopy`。不同候选从同一源板分别建副本。仅用支持目标面的接口换面。底面旋转后若报告保护记录变化，可[核验原生位姿与附属属性](references/placement-delta.md)，保留失败回执。
 3. 后续绑定 `copyBoardId`。重开后核器件 ID、各焊盘位姿与网络，比较锁定邻件、板框、参考铜和全板 DRC。旧线不随器件移动，新盘可能把旧线切段。核定受影响铜和飞线后，另做 [ECO](../replace-eco-traces/SKILL.md) 或[指定网布线](../route-selected-nets/SKILL.md)。
 
 [实板改位并重开的例子](../../../tests/cases/eco-4l/bank/README.md)
