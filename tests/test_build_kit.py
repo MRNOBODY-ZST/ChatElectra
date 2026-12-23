@@ -12,6 +12,15 @@ SPEC.loader.exec_module(kit)
 
 
 class PracticeArchive(unittest.TestCase):
+    def test_detector_checks_are_runnable_from_the_archive_root(self):
+        intro = kit.intro("0" * 40).decode()
+        for name in ("placement_delta", "tps25730ad_contract", "pullup_release", "silk_clearance"):
+            item = f"tests/test_{name}.py"
+            with self.subTest(item=item):
+                self.assertIn(item, kit.SELECT)
+                self.assertIn(f"python3 {item} -v\n", intro)
+                self.assertTrue((Path(__file__).resolve().parents[1] / item).is_file())
+
     def test_worktree_preferences_do_not_convert_blobs(self):
         with TemporaryDirectory() as folder, chdir(folder), patch.object(kit, "SELECT", [kit.BENCHMARK.rstrip("/")]):
             kit.git("init", "-q")
