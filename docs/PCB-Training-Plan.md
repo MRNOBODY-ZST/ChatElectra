@@ -1,0 +1,306 @@
+# ChatElectra 原理图与 PCB 训练计划
+
+**给第一次接手的人**　目标是让不同账号、模型、机器都能从文件续做，逐步减少需要工程师指出的错误。每轮留下可编辑工程、可复算的检查结果、设计取舍和反例。这里的学习成果存放在仓库的 Skill、工具、测试和本地训练记录里。对话本身不会永久更新模型权重。计划需要执行者或外部调度器启动，不会自动消耗账号额度。
+
+[启动提示](#启动提示) · [如何找题](#如何找题) · [难度路线](#难度路线) · [每题怎么做](#每题怎么做) · [怎么评分](#怎么评分) · [如何迭代](#如何迭代) · [存档和接续](#存档和接续) · [练习脚本](#练习脚本)
+
+## 启动提示
+
+新账号从可信的 ChatElectra 仓库根目录开始。复制下面这段，即可启动一次普通练习。做正式盲测时用后文的独立任务书，不能把含答案线索的本计划和选题清单交给答题者。
+
+```text
+请执行 docs/PCB-Training-Plan.md。读 AGENTS.md、当前计划、training/runs/index.csv 与活动题的 state.json 和 HANDOFF.md，核对当前 Git 修订和本地工具。没有运行目录就初始化。若指定 case_id，只续该题。没有指定时优先恢复未完成的活动题，没有活动题才按能力缺口从 docs/PCB-Training-Sources.md 或官网选题。
+本次只用当前环境已获授权的账号、资源和本地练习副本。默认先跑一题，至多一个初稿加两次有证据的修订。先记录时间、工具、调用及额度边界。已知制造决定直接沿用，项目开始时只补问缺少的制造决策。若未获特殊工艺许可，先做候选方案和可逆验证。
+实际画原理图和 PCB，按赛道交付。不要把工具返回成功当作已保存。每完成一步就更新本地状态，写入下一条可执行动作。先封存初稿再对照，区分设计错误、合理差异、原参考问题和证据不足。每条可复用经验须在另一板验证，再决定是否修改通用 Skill。按仓库约定只提交有依据且可分享的改进。
+本轮结束时报告题号、首稿和修订分数、重大缺陷、仍待验证事项、花费与下次入口。不要上传设计、下单、发布、调用未授权的付费资源或替用户换账号。没有 EDA 时继续可做的只读工作并保留待执行检查。
+```
+
+默认规划如下，均为训练建议，用户给出的限制优先。
+
+| 范围 | 做什么 | 本轮如何收尾 |
+|---|---|---|
+| 试跑 | 用一份已知归档跑通下文脚本。选一个可独立验证的小电路，从空白原理图开始 | 关掉对话也能从记录恢复，已知归档不计入新题 |
+| 首批 | 先收 12 个互不派生的板族，覆盖 L0–L4。建议 8 个练习、2 个验证、2 个封存。至少完成一次 S、P、E 赛道 | 汇总易错项，补关键短板，再扩选。两份封存不足以评价整体能力 |
+| 稳定运行 | 每批只集中解决一个反复出现的问题。完成一组不同板族的对照后再升级 | 达到晋级条件、耗尽当批预算或实验不再改善时停下复盘 |
+| 高难度 | 每次先做一个可独立复核的功能组，再组合成整板、板间系统 | 高速、功率、射频及安全问题分别报告已验证范围，子模块成绩不能外推到全板 |
+
+默认每次会话只启动一题。批次执行要在本地记录允许的题数、最大时长、调用量或费用，取先到者。无计量接口时记录实际可知的时长和工具调用，费用写未知，不虚构 token 数据。先在本地算几何和差异，只把摘要与争议局部交给模型。切换账号须由使用者自行授权，不移交密钥、浏览器会话、登录凭据或上个账号的私有上下文。
+
+如果已给批次预算，在启动提示后追加以下调度指令。它也适合交给下一次会话反复使用。
+
+```text
+按 training/runs/batch.md 已授权的题量、时长、费用执行。每次先恢复活动题，再从索引取难度最低且未覆盖的能力。缺题则主动补候选、去重并检查授权。按难度和赛道执行，不因一题缺材料而停止整批。对有证据的差异逐次改稿，达到单题停止条件就封存，把未解问题带给下一个不同板族。每批结束核对是否晋级，检查新版 Skill 对旧题有无退步。仅在有剩余额度和下一道可执行题时开始下一轮。无法继续时写明阻塞或预算原因与下轮第一个动作，随后结束。已封存的盲测成绩永不覆盖。
+```
+
+## 如何找题
+
+从[候选项目与证据](PCB-Training-Sources.md)起步。以下几题用于校准工具和练习工作流，全部按开放资料标记。题材不足时主动扩展，不等用户提供链接。
+
+| 次序 | 项目与赛道 | 执行动作与停点 |
+|---|---|---|
+| 1 | OH-00 的一条 RGB 限流支路，L0/S | 从给定电压范围、颜色、目标电流和驱动方式画一页图。查二极管压降和驱动能力，核电阻容差、最坏电流、功耗及封装。对照原项目后把工作电压改变一次再设计 |
+| 2 | OH-01，L1/P 候选 | 核对许可、同版本原理图与 PCB。只给原理图和板框做一版，从时钟、重复通道到电源依次复查。未取得所需资料时只做 R，再找同类可编辑项目补练 P |
+| 3 | 另选一款 USB 转串口，L2/E | 把插座、端口电平、限流和供电状态写成需求。独立画原理图和板图，比较两种指示灯摆法对差分与串口回流的影响 |
+| 4 | RP-03，L3/P 与迁移练习 | 用[原厂 RP2040 Minimal 设计资料](https://www.raspberrypi.com/documentation/microcontrollers/microcontroller-chips.html)做同条件对照。确认电源、时钟、启动和存储的具体配置，另起一版改变接口或机械限制。跨工具导入先核逐脚网表、孔槽和层映射。两次计同一族 |
+| 5 | 新板族，L3/E 或 L4/E | 把上轮归纳的规则用于另一种 MCU、无线模组或传感器，先冻结成绩，再看是否能减少同类错误 |
+
+进入更高难度时，先从厂商评估板选一个完整的供电或配置页，建立“电源轨 → 使能条件 → 负载引脚 → 去耦与回流”的表。再做一组外设或存储接口，最后复核子系统之间的针脚、电源和时序边界。不得仅凭架构框图补造缺失的原厂电路。
+
+1. 查本地索引，按“未覆盖能力 → 历史高频缺陷 → 相邻难度”排序。一次针对一项能力找至少三个候选，优先不同作者和不同拓扑。
+2. 在 [立创开源硬件平台](https://oshwhub.com/) 按器件名、功能和实测证据交叉搜索。可轮换 `site:oshwhub.com "USB 转串口" "原理图" "实物"`、`site:oshwhub.com "ADC" "噪声" "PCB"`、`site:oshwhub.com "降压" "纹波" "BOM"`，再查作者主页、同源版本、勘误和复刻反馈。卡在登录、资料不足或授权不清时，记录缺项并换题。
+3. 厂商站用“完整板号 + revision + schematic / board design files / layout / Gerber / BOM / errata”分别查。例如 [AMD ZCU102 UG1182](https://docs.amd.com/v/u/en-US/ug1182-zcu102-eval-bd) 可定位板级模块，仍要另核对应修订的设计文件。[Intel 系列 Cyclone 10 LP 评估套件的 Altera 指南](https://docs.altera.com/r/docs/683580/current/cyclone-10-lp-fpga-evaluation-kit-user-guide/installing-the-evaluation-kit) 指出设计包内的 `board_design_files` 目录。先确认本次账号能取得哪些文件，再限定可做的题。
+4. 每份候选保存来源、作者、发布日期、访问日、原板修订、许可链接、文档号、目标模块、题目边界、可用文件及 SHA-256、实物与测试条件、未核事项。按实际许可决定下载、改编和共享范围。链接可见不代表允许再分发，外来工程仅作数据读取，别执行随包脚本或宏。
+5. 优先选能追溯到原厂或原作者、原理图与板号匹配、有实拍和带工况的测试数据、已披露勘误的项目。收藏量只帮助发现候选。缺同版 PCB 时可练原理图或审图，只有照片时只练识图与假设，不填精确线长和孔径。原厂图也要核型号、修订、勘误和可选装配。
+
+**先分组再看答案。** 用共同原理图、PCB 来源、同款 EVM 派生、复刻关系、相同布局或高度相似的接口与引脚图识别板族。同板不同版本、子电路、换色、换丝印和镜像板都归一族。按族分练习、验证、封存，使用过的公开样例和本库已有结果只能作练习或回归。公开的候选表只作选题线索，真正的封存题由独立出题者另选，保存到答题者不可见的位置。
+
+- 练习允许看原厂资料和教程。若已见目标成品或答案，标记 `assisted`，随后独立重画仍属于复习。
+- 验证用不同板族。先冻结规范、模型、工具和可见资料。失败后公开差错用于改进的板族转入练习，下一次验收另换新族。
+- 封存只在阶段验收时启用。独立出题者用随机题号，去掉能直接定位答案的项目名、路径、图框、作者及 PCB 缓存，保留必需器件、接口、机械和工艺信息。答题环境只放授权题包、工具、通用 Skill 和允许的原厂资料，不提供本地答案库、联网搜索成品或带历史答案的会话。代码库和检索库也要检查。无法隔离时注明开放资料试做，不能称盲测。
+- 适用的原厂典型应用和布局指南始终保留。若目标答案就是必读的原厂图，换一个有独立板级决策的考题，或改成有参考的复现实验。封存题一旦揭晓，该族便退出未来的盲测池。
+
+## 难度路线
+
+沿用[本库 A1 的九级序列](../evaluation/AgenticPCBDesignBenchmark/README.md)作为教学顺序。外部板按实际练习范围、层叠、器件密度、供电域和验证难度标级。矩阵不改变 A1 的原题和评分标准。
+
+| 级别 | 选题方向 | 必交证据与交换练习 |
+|---|---|---|
+| L0 | 按键、LED、分压、输入保护 | 全状态真值表、极性和功耗计算。换供电范围，重算阻容 |
+| L1 | 定时器、运放、小信号滤波、流水灯 | 信号方向、时间常数与容差、重复通道、可读原理图。改变通道数或改板框 |
+| L2 | USB 转串口、I²C 传感器、CAN 或 RS-485 | 接口保护顺序、终端与上拉、示波测试点、灯支路和返回路径。换收发器核脚序 |
+| L3 | MCU 最小系统、外设存储、USB-C 受电 | 时钟、复位、下载、供电预算、双面试排、排针映射。加入免费双层无盘中孔限制后重新布局 |
+| L4 | 无线模组、独立射频前端、音频与精密 ADC | 天线净空或噪声源分区、采样路径、模拟基准与回流。保持同一输入条件，分别比较布局 |
+| L5 | 多路开关电源、电池、功率驱动 | 热回路、电流路径、降额、故障状态、热与瞬态验证计划。比较额定相同的两种封装 |
+| L6 | 多页工业控制、多传感器、电机、隔离接口 | 跨页接口矩阵、保护链、不同电源次序、维修空间与装配图。注入一路电源缺失 |
+| L7 | FPGA、多板背板、DDR、以太网、PCIe | 先练电源树与启动，再做 BGA 逃线和单个字节组，最后核叠层、时延、跨板映射和连接器损耗 |
+| L8 | SoC、多组存储器、多高速转换器与时钟树 | 分板约束、时序与供电完整性证据、参考平面与系统级验证。更换一个模块后复查受影响链路 |
+
+横向覆盖数字、模拟、功率、接口、RF、存储、机械与制造。每个领域都安排一次纯原理图、一次给网表布局布线、一次换条件迁移。首次接触复杂板时先做只读引脚审查，不把拆出来的同板模块当独立样本。高能量、高压和射频样例在本计划中只做设计与复核，不据此制板、上电或发射。
+
+## 每题怎么做
+
+| 赛道 | 第一轮可见输入 | 第一轮要封存的输出 |
+|---|---|---|
+| S 画原理图 | 功能、接口、机械、电气指标，必要的指定器件和允许资料 | 从空白建立的可编辑原理图、每页 PDF、网表、BOM、ERC 或原理图 DRC、选型及计算 |
+| P 画 PCB | 经核对的原理图或网表、封装库、板框和约束，隐藏参考摆位与布线 | 带配对原理图的可编辑板、变更表、保存重开记录、两面图及 CAM 证据 |
+| E 完整设计 | 与 S 同样的需求，不给参考原理图或 PCB | 先锁定自己的原理图，再从该版本做 PCB。整板首稿冻结之前不揭参考答案 |
+| R 审查 | 公开可读的局部图、原厂示例或已有板 | 可定位的风险、判断依据、假设及证据缺口。只计审查能力 |
+
+正式盲测给答题者的一页任务书如下。出题者补齐方括号，已确定的工艺和预算无需再次询问。
+
+```text
+题号 [随机号]，赛道 [S/P/E/R]，版本 [v1]。
+需要实现 [端口、功能、供电范围、最坏负载、故障状态、性能、验证方法]。
+保持 [尺寸、机械件位置、层数、铜厚、阻抗、装配、打样与特殊工艺、不可改的引脚]。允许调整 [可替换器件和可换端口]。
+输入文件及哈希 [列表]。允许的器件文档、通用工具和 Skill [清单]。不得查目标成品。资料不足请标明，继续独立部分。
+时间与重试预算 [限额]。按赛道从给定起点完成实际工程，提交 [文件与可复算指标]，写出未决项。首稿封存前不向评审端索取参考答案。
+```
+
+### 设计顺序
+
+1. **定题和工艺。** 在 `brief.md` 把每条需求变成编号、测量口径、通过条件和不得改动的边界。在 `fab.md` 落实[制造确认](../.agents/skills/plan-pcb-fabrication/SKILL.md)。真实板按题面询问未决项。练习可由出题者一次给整批设定工艺。免费双层无盘中孔适合一种受限练习，原厂多层参考板另建同工艺练习，不能自动降成双层。费用资格和可制造性分开核。
+2. **查资料，先做电路。** 按[原厂示例复现](../.agents/skills/pcb-routing-style/references/example-layout.md)找齐同型号和封装的手册、参考图、BOM、布局与勘误。记录图号、实际位号、示例要求和偏差。画供电树与状态表，复核上电顺序、保护、接口电平、启动、禁接脚、NC、去耦、晶体和电流预算。需要时使用[电源设计](../.agents/skills/design-power-supply/SKILL.md)和[集成受电](../.agents/skills/design-integrated-sink/SKILL.md)。
+3. **交付可读原理图。** 按功能分页，信号方向一致，明确电源域、跨页端口、网名和实装选项。电源支持电路围绕相应引脚，重复通道对齐。逐页检查线穿符号、悬空端、伪交点、重叠文字、坐标与连接。P 赛道先封存输入网表，把已有缺陷、获准修复和新增差异分开。对照网表与封装脚号后再同步到 PCB。
+4. **从插接到试排。** 按[元件试排](../.agents/skills/place-interface-group/references/placement-workflow.md)锁定机构、装配面和插拔空间，先验证最密扇出、最大电流和最敏感区域。关键拥堵位置比较至少两个可行摆法，保留试排图和同一焊盘对的数据。对照调试口移边、MCU 顺逆 45°、可变脚序、晶体尺寸和背面低矮器件。原厂已定的器件优先照图，勿擅改固定脚序来缩短走线。
+5. **布线与重铺。** 按[布线风格](../.agents/skills/pcb-routing-style/SKILL.md)用实际生效的规则试走。普通线横平竖直，短 45° 转角。对比直出和斜出，特殊网络以信号完整性、回流和电流能力为先。按[铜区连接](../.agents/skills/pcb-routing-style/references/layout-decisions.md)优先用连续铜区、同网默认直连。逐层查圆头外凸、重复导线、换层、独立孔环和邻网缩颈。使用 [Type-C](../.agents/skills/review-highspeed-layout/references/usb-type-c.md)、[BGA](../.agents/skills/review-bga-fanout/SKILL.md)、[DDR](../.agents/skills/review-ddr4-byte-skew/SKILL.md) 等专项资料前先核芯片与接口的适用范围。
+6. **冻结首稿。** 保存、重开、重新读出原理图和目标 PCB。全网分页取完，记录实际网数、连通、未布、DRC 分项和未建模对象。P/E 交付同版可编辑工程、BOM、针位清单、双面图、贴片表、钻带和 Gerber。按[制造输出](../.agents/skills/review-manufacturing-outputs/SKILL.md)核对。分清分析、仿真和实测。所有证据绑到文件哈希，超时或未完成也封存，不能拿修正版替换首稿。
+7. **揭晓与比对。** 仅在首稿、材料清单和评判标准封存后打开对照资料。对每项差异记 `编号 | 需求 | 对照页/图/网络 | 本版位号与实测 | 影响 | 根因 | 处理 | 复查证据`。分类为本版缺陷、合理替代、参考缺陷、条件不同或证据不足。有更佳方案时保留收益和代价，无证据时不照搬。揭晓后所有成果单计修订成绩。
+
+**操作边界。** 开工核对[项目接入说明](../README.md)与[CLI 用法](../.agents/skills/drive-lceda-cli/SKILL.md)。在新建本地工程或副本中做题，保持参考只读。先 `list_visible_eda_sessions`，再核 `bridgeInfo`、`inspectBoard`、工程 UUID、目标板 UUID 和配对页。用 `inspectNetRules`、`inspectRegion` 查规则和障碍。摆件先 `previewPlacement` 再 `applyPlacementCopy`。走原生布线副本流程时，从 `capture_native_route_baseline` 到 `review_native_route_copy` 再到 `save_reviewed_native_route_copy` 逐步核回执，保持同一次请求 ID。保存和验收分开。遇到接口不可用按本机版本查能力，禁止把未读回的草图当成已落板设计。
+
+## 怎么评分
+
+**先核重大缺陷。** 必需供电或地错接、短路、极性反、错误封装映射、漏掉必接网或关键保护、违反硬性制造边界、用不配对的工程冒充同版，均记 `BLOCK`，该题有效分为零。保留原始分便于诊断。缺失关键证据标为未完成，在通过率分母保留。不能靠压低 DRC、隐藏飞线、漏算回流或选择最优一次刷分。
+
+**仓库基准和外部题分开。** [A1 评分器](../evaluation/AgenticPCBDesignBenchmark/score.py)只接受原有 [360 行表](../evaluation/AgenticPCBDesignBenchmark/Scorecard.csv)的完整副本，按[规则](../evaluation/AgenticPCBDesignBenchmark/Scoring.md)评分，未评项留空。外部题使用下表，在出题时写明每项证据与数值要求。每行两项，每项完整有效 10 分、部分有效 5 分、错误或缺失 0 分，共 100 分。P 按输入复核与实现质量评分，E 要求两部分。S 使用替代项，R 单列发现的真问题、误报和遗漏，不参与画板成绩。
+
+| 维度 | P / E 每行两项 | S 每行两项 |
+|---|---|---|
+| 功能 | 需求与引脚闭合、原理图和实板逐脚一致 | 功能与状态闭合、逐脚和网络正确 |
+| 电气 | 电源与保护、时钟及关键接口 | 电源计算与保护、时钟及关键接口 |
+| 结构 | 机构和双面装配、按功能组的放置与短回路 | 信号流与分页、支持电路与文字可读性 |
+| 实现 | 布线与回流、铜区与孔工艺 | 选型与原厂示例、封装映射与可布性 |
+| 验证 | 重开连通及 DRC、制造图和验证计划 | 重开与 ERC、网表及 BOM 和验证计划 |
+
+### 与人画的板同条件比较
+
+- 同一需求、机械边界、板层、铜厚、规则、功能和装配方式才能直接排优劣。先以接口和功能脚建立映射，电气等价的命名、换位或不同拓扑另列。仅有图片时报告相对关系，不能估算阻抗、孔径或角度到小数。
+- 原理图按“器件功能脚 → 同网端点集合”比较。列出遗漏、误并、分网、未接脚与可选配置。用全页图和局部图检查端口走向、交叉、阅读顺序和测试标识。电气等价与可读性分别评分。
+- PCB 先将正反视图、坐标、原点和镜像对齐。按相同焊盘对比较主支路长度、实际换层、去耦往返、差分偏差、连续参考面和过孔用途。将信号过孔与电源、散热、回流孔分开。全板报线长、最长斜段、超过 2 mm 的斜段数量、非标准角度、保留原因及未建模对象。2 mm 是本库复查门槛。线长不含铜区，跨层时延与电气阻抗另核。板框不同要同时报面积和接口条件。
+- 把真实参考与新稿去标识并随机左右顺序，同一缩放和图层交给两位独立工程师，分别判断可读性、放置、布线、可装配与维护性。允许“相当”和“信息不足”。给出偏好、具体位号和理由，分歧保留。AI 复核可以辅助筛错，没有人评时只报指标。每个领域持续报告更好、相当、较差、未判的分布及样本数。建议以最近 10 个未见板族为一组，首稿均通过关键检查，且至少 8 题的两位工程师均判新稿相当或更好，才将该领域改为常规回归。分歧与未判均不算成功。此为训练停点，样本不足或其他领域未测时，不据此宣称已普遍达到人类水平。
+
+## 如何迭代
+
+1. 按安全与功能、回流和制造、装配与维护、最后外观排序。选一条差异，写出可推翻的原因和预测。先试调整功能组、朝向或脚序，再比较路径。用同样规则运行基线与修改版，检查是否把代价转移给邻网、另一面或装配。
+2. 只在证据支持时合并改进。每个版本保存变化前后数值、失败截图和回滚点。记录首次通过率、实验次数、工具错误、人为干预、修订增益和花费。连续两次同因失败、预算到限或新方案引入重大缺陷时，停止重复尝试，保留最佳可验证版本，写清下次需更换的条件。不能放弃统计失败样本。
+3. 例如某 MCU 下方 GPIO 大幅绕行，先固定接口表比较原位与旋转，再单独试调试口移边。量同一组主支路、信号孔、时钟返回路径和 USB 参考面。如果移动缩短 GPIO 却破坏参考面，回滚并保留反例。若另一系列板也验证有效，写成“出现相向扇出时比较旋转和脚序”，避免保存某个芯片的坐标或固定 45°。
+4. 每批把问题归入资料、选型、网表、布局、布线、制造或工具。选发生次数多或后果重的一项，先写最小复现用例，再改脚本或 Skill。记录触发条件、适用范围、例外、测量方法、反例和依据。若为原厂硬要求，按资料限于适用器件。一般经验至少用不同板族验证一次再推广。同一板多次修订只计一例。
+5. 使用同一模型、预算和工具版本做新旧方案对照，分别用干净副本和独立会话。对旧题跑回归，在未参与改进的验证族上看中位数和最差项。若验证问题出在工具或材料，先明确列出，再按相同输入重测。不以删除难题来抬高分数。任何新增重大问题先回滚。检查差异并按 [AGENTS.md](../AGENTS.md) 分目的提交可共享改动，记录 commit。原始第三方工程、评审答案和账号数据不进提交。
+6. 建议晋级条件为最近 5 个不同板族的独立首稿均无重大缺陷、至少 4 份达到 85 分，覆盖 S 和 P，至少一次 E，关键证据齐全。高难度按明确的子模块范围先晋级，整板另验。阶段末才用封存样本测一次，单列失败率和未完成数。未达标时换同类新题专项练，隔一批再回测。通过后仍在下一等级混入旧能力，观察退化。以上为内部训练目标，不能当作产品放行标准。
+
+## 存档和接续
+
+在仓库根目录运行。训练文件放在 `training/runs/`，不提交 Git。首次使用先检查 `git check-ignore -v training/runs/index.csv`。若旧版本未忽略该目录，先放在仓库外受控位置，并在恢复提示里给出新路径。Git 克隆只会带来计划和已提交的改进，**不会带走本地训练进度**。不同设备之间要另行传递允许转移的最小资料包。
+
+```text
+training/runs/
+  index.csv                     每题一行，题号、板族、级别、赛道、分组、状态、下次动作
+  batch.md                      批次目标、能力缺口、预算、制造决定、验收和中止条件
+  T0001/
+    state.json                  唯一当前状态
+    HANDOFF.md                  当前决策与恢复步骤，保持一屏
+    brief.md  fab.md            需求与工艺边界
+    source.json                 练习题来源、版本、许可及哈希
+    input/                      允许阅读的输入文件
+    v00/                        第一版，一经封存不再改写
+      design/                   可编辑工程、网表、BOM、PDF
+      checks/                   DRC、逐脚、回流、两面图、制造文件、脚本结果
+      score.csv  changes.md     分项证据、对照及未决项
+    v01/  v02/                  每次修订的新副本
+    events.jsonl                每次尝试追加一条，包括失败和预算变化
+    manifest.json               跨机传递文件的相对路径与 SHA-256
+```
+
+这里是练习端目录。封存考题的来源、板族映射、答案、索引与评分细则由出题者另存，不混进答题目录。正式盲测的 `source_id`、`family_id` 使用匿名编号。单独转移工程时先确认接收端有权访问。
+
+### 首次初始化
+
+在仓库根目录使用 Python 3.11+。下面是一个本地练习的起点，题号和预算可替换。创建重名题目时主动报错，续做时直接读已有状态。命令只建目录和状态，实际工程由后续步骤创建。
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+from datetime import datetime, timezone
+import csv, json, subprocess
+
+root = Path("training/runs")
+case = "T0001"
+dest = root / case
+dest.mkdir(parents=True, exist_ok=False)
+for item in ("input", "v00/design", "v00/checks"):
+    (dest / item).mkdir(parents=True)
+state = {
+    "schema": 1, "case_id": case, "source_id": "OH-00",
+    "family_id": "oh-00-family", "split": "practice", "level": "L0",
+    "track": "S", "status": "active", "stage": "source-check", "revision": "v00",
+    "updated_utc": datetime.now(timezone.utc).isoformat(),
+    "repo_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+    "environment": {"model": None, "eda": None, "plugin": None, "skills": []},
+    "budget": {"max_revisions": 2, "minutes_limit": 45, "minutes_used": 0,
+               "paid_services_allowed": False, "tokens_used": None},
+    "fabrication": {"decision": "pending", "record": "fab.md"},
+    "binding": {"project": None, "source_board": None, "copy_board": None,
+                "schematic": None, "pages": []},
+    "pending_write": None, "exposure": "assisted", "first_draft_frozen": False,
+    "artifacts": [], "score": None, "blocks": [], "last_good": None,
+    "next_action": "核 OH-00 的来源、许可和额定条件，写 RGB 支路题面"
+}
+(dest / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+(dest / "HANDOFF.md").write_text("# " + case + "\n\n" + state["next_action"] + "\n", encoding="utf-8")
+fields = ["case_id", "family_id", "level", "track", "split", "status", "next_action"]
+with (root / "index.csv").open("a", encoding="utf-8", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+    if f.tell() == 0:
+        writer.writeheader()
+    writer.writerow(state)
+PY
+```
+
+设置 `stage` 时依次使用 `source-check → brief → schematic → placement → routing → verify → frozen → compare → revise → transfer → done`，跳过不属于本赛道的阶段。修订时提升 `revision`，退回最早受影响的阶段。缺依赖时保存 `status=blocked` 和解除条件，继续无依赖项。达到预算时标 `paused`，不要把超时当完成。
+
+- 一题同时只允许一个执行者写。每个阶段结束后用临时文件写入并解析校验，再同目录原子替换 `state.json`，更新索引对应行、交接说明及事件日志。状态优先于索引，冲突时按实物和回执核实。
+- 每次有副作用的操作前，把目标 UUID、变更范围、基线、参数摘要、请求 ID 和版本记入 `pending_write`。有作业号就补记，成功回读后再清空。超时、切账号或进程退出不能证明原作业已停，先查目录和回执，不能直接重复提交或改写原板。
+- `artifacts` 每项记录用途、相对路径、SHA-256、对应板号和验证时间。首稿、修订版各做一次快照，`last_good` 指向最后一个保存重开且证据匹配的版本。工具不支持的写 `unknown`。保持未核问题，不把 `null` 读成零。
+- `events.jsonl` 每条只保存时间、阶段、动作、输入哈希、结果、耗时、证据路径和下一步。日志不记录密钥或私人对话。可复用的工程决策要写明能被另一人验证的工程理由。
+
+每版评分和复盘可以从这两行 CSV 表头开始，分别存到 `score.csv` 和 `differences.csv`。以题号和版本关联同一组任务，所有证据路径相对本题目录。每项单独成行，初稿成绩不随修订变化。
+
+```csv
+case_id,revision,track,criterion,requirement_id,score,block,evidence,reviewer,notes
+```
+
+```csv
+case_id,revision,requirement_id,reference_page_or_net,actual_ref_pin,metric,unit,reference,actual,classification,risk,hypothesis,change,retest,decision
+```
+
+每次停下前填好 `HANDOFF.md`，可直接套用。
+
+```text
+题号 / 版本 / 赛道 / 可见资料 / Git 提交
+本次目标与已确认的工艺
+完成到哪一步，最后一次成功读回的工程和证据
+已试但失败的方案、证据及不能重复的动作
+尚未闭合的写入与请求号，恢复时先查什么
+当前首稿分、修订分、BLOCK、剩余时长及额度
+下一条具体命令或 EDA 动作，预期输出和异常时退回点
+还缺哪些资料，是否必须等到用户决定
+```
+
+### 换机器或账号
+
+1. 关闭当前题的写入工作，核回执，保存可编辑归档。只把可转移的题面、工艺、版本、状态、交接和证据放入本地交接目录。受限制材料仅传来源、版本与哈希，由接收者依其权限重新取得。原应用登录、浏览器数据、密钥、个人路径和整个配置目录不转移。
+2. 在**已经筛选过**的交接副本内执行下方脚本生成清单。接收端在同一目录把 `mode = "create"` 改为 `mode = "verify"` 后运行，确认无缺件、无改动。清单校验只能发现差异，来源和授权另核。
+
+```sh
+python3 - <<'PY'
+import hashlib, json
+from pathlib import Path
+
+mode = "create"
+root = Path.cwd()
+if not (root / "state.json").is_file() or not (root / "HANDOFF.md").is_file():
+    raise SystemExit("请在筛选过的单题交接目录运行")
+manifest = root / "manifest.json"
+files = {}
+for p in sorted(root.rglob("*")):
+    if p.is_symlink():
+        raise SystemExit(f"排除符号链接后再操作 {p}")
+    if p.is_file() and p != manifest:
+        with p.open("rb") as f:
+            files[p.relative_to(root).as_posix()] = hashlib.file_digest(f, "sha256").hexdigest()
+if mode == "create":
+    with manifest.open("x", encoding="utf-8") as out:
+        json.dump(files, out, ensure_ascii=False, indent=2)
+elif mode == "verify":
+    expected = json.loads(manifest.read_text(encoding="utf-8"))
+    diff = sorted(k for k in files.keys() | expected.keys() if files.get(k) != expected.get(k))
+    if diff:
+        raise SystemExit(f"文件有差异，先核对 {diff}")
+else:
+    raise SystemExit("mode 只能为 create 或 verify")
+print(mode, len(files))
+PY
+```
+
+3. 新环境核对 `git rev-parse HEAD`、`git status --short`、工具版本和本机授权。不要重置用户已有改动。若已有 Skill 或模型变化，记录为新实验条件。模型和工具同时变化时，成绩变化不能单独归因于 Skill。
+4. 先验清单，保留一份未改动的交接包，再复制到新的运行目录。每次恢复重新探测 EDA 会话，校验项目、板名、配对关系、文件和端点。重新导入可能产生新 UUID，先建立旧到新映射。无匹配时只读排查，不复用旧窗口标识操作别的工程。
+
+可复制的恢复提示如下。
+
+```text
+请从 training/runs/T0001/ 续做，按 docs/PCB-Training-Plan.md 中的恢复步骤核对状态和交接包。先查 pending_write 和最后一次读回证据。不要重做已确认项目，不要改动封存的 v00。只在当前授权与剩余预算内执行 next_action。遇到缺件先说明差异并继续独立部分。结束前更新本题状态、事件、索引和交接说明。
+```
+
+## 练习脚本
+
+在仓库根目录，使用独立 Python 3.11+ 环境。依[几何分析](../.agents/skills/pcb-routing-style/references/route-audit.md)、[逐脚路径](../.agents/skills/pcb-routing-style/references/pin-paths.md)及[实填铜复核](../.agents/skills/pcb-routing-style/references/copper-audit.md)安装对应依赖。下例是针对 **L3 Run04 历史归档** 的只读复算，适用于支持 POSIX shell 的环境。它不需要活动 EDA，不计入新题。
+
+```sh
+set -eu
+src=evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run04
+board="$src/L3-STM32F411-Run04.epro"
+tools=.agents/skills/pcb-routing-style/scripts
+out=$(mktemp -d)
+printf '练习输出目录 %s\n' "$out"
+python3 .agents/skills/plan-pcb-fabrication/scripts/screen.py "$board" > "$out/fab.json"
+python3 "$tools/trace_style.py" "$board" --long-mm 2 --special-net USB_DP --special-net USB_DM > "$out/style.json"
+python3 "$tools/route_audit.py" "$board" --net PA15 --signal-net PA15 > "$out/pa15.json"
+python3 "$tools/pin_paths.py" "$board" --pair J2.5 U1.38 --project USB1.B6 U1.33 > "$out/pins.json"
+python3 "$tools/copper_audit.py" "$board" --gerber "$src/Gerber.zip" > "$out/copper.json"
+python3 "$tools/ground_return.py" "$board" --pair C30.1 U6.4 --grid-mil 2.5 --vertical-mil 61 > "$out/return.json"
+python3 -m unittest discover -s tests -p 'test_fabrication_screen.py'
+```
+
+预期该版本 `fab.json` 有 8 个钻孔与贴片焊盘相交，PA15 从 J2.5 到 U1.38 的平面导线长约 27.736 mm、0 次换层，C30.1 到 U6.4 的地回路网格估算约 20.970 mm。若不符先核归档 SHA-256、单位和依赖。4 层以上不能用两层算法给出整板通过结论。跨层回流估算也不能替代场求解或实测。
+
+换题时替换文件、网名、焊盘对、层叠和搜索预算，重复指定全部专项网与已核普通信号。这里仅演示一根普通网和两根专项网。全板统计须取消局部筛选，再按功能分类检查。将未建模几何、预算耗尽、无显式中心线和独立候选写入结果。若有更短的几何候选，须在副本应用、重铺、重开并回读，才能计为实际改善。
