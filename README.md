@@ -2,9 +2,9 @@
 
 [L0–L8 硬件设计 Benchmark](evaluation/AgenticPCBDesignBenchmark/README.md) 收录 36 块板的可编辑原理图、出题 Prompt、逐板评分表和本地计分工具。
 
-**跨账号练习**　[下一位 Agent 从这里接手](training/README.md) · [最新版训练计划](docs/PCB-Training-Plan.md#启动提示) · [立创开源项目和原厂评估板选题库](docs/PCB-Training-Sources.md) · [离线交接包](training/PCB-Training-Kit-8f4c098.zip)
+**跨账号练习**　[完整执行 Prompt](training/PROMPT.md) · [下一位 Agent 接手说明](training/README.md) · [训练计划](docs/PCB-Training-Plan.md) · [选题库](docs/PCB-Training-Sources.md) · [离线交接包](training/PCB-Training-Kit.zip) · [校验文件](training/PCB-Training-Kit.zip.sha256)
 
-训练进度和工程默认保存在被 Git 忽略的 `training/runs/`。换机器前按计划把获准移交的记录单独打包并校验。克隆仓库可获得计划、工具和已提交的经验。
+授权后由执行 Agent [每轮同步脱敏进度和 Skill 复盘](docs/PCB-Training-Plan.md#每轮自动同步)，首轮发布后从 `training/progress/NEXT.md` 续做。改动通用建议前先做 [Skill 对照实验](docs/PCB-Training-Plan.md#skill-对照实验)。原始工程和私有进度保留在 Git 忽略的 `training/runs/`，换机器时单独交接。
 
 **在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
 
