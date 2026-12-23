@@ -200,6 +200,98 @@ def kicad_xml(text):
     return parts, pins, sorted(nc)
 
 
+def eagle_schematic(text):
+    """Flat EAGLE XML. Resolve gate/pin to physical pad before comparing with JLCEDA."""
+    # Strip only the standard declaration. Never resolve an external DTD.
+    text = text.replace('<!DOCTYPE eagle SYSTEM "eagle.dtd">', "", 1)
+    require("<!DOCTYPE" not in text and "<!ENTITY" not in text, "Unsupported XML declaration")
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as exc:
+        raise ValueError(f"Invalid EAGLE XML: {exc}") from exc
+    version = label(root.get("version"))
+    require(root.tag == "eagle" and re.fullmatch(r"[6-9]\.\d+\.\d+", version), "Expected EAGLE 6–9 XML")
+    sch = xml_section(xml_section(root, "drawing"), "schematic")
+    require(not any(sch.findall(".//" + tag) for tag in
+                    ("module", "moduleinst", "portref", "variant", "variantdef", "bus")),
+            "EAGLE hierarchy, variants and buses require separate review")
+
+    def named(parent, path, name):
+        hits = [item for item in parent.findall(path) if item.get("name") == name]
+        require(len(hits) == 1, f"Expected one {path} named {name!r}")
+        return hits[0]
+
+    libraries = xml_section(sch, "libraries")
+    gates, physical, supply, graphics, seen = set(), {}, {}, {}, set()
+    for part in xml_rows(xml_section(sch, "parts"), "part"):
+        ref = label(part.get("name"))
+        require(ref not in seen, f"Duplicate EAGLE part {ref}")
+        seen.add(ref)
+        lib = named(libraries, "library", label(part.get("library")))
+        ds = named(lib, "devicesets/deviceset", label(part.get("deviceset")))
+        dev = named(ds, "devices/device", part.attrib["device"])
+        declared = {}
+        for gate in xml_rows(xml_section(ds, "gates"), "gate"):
+            unit = label(gate.get("name"))
+            require((ref, unit) not in gates, f"Duplicate gate {ref}.{unit}")
+            gates.add((ref, unit))
+            symbol = named(lib, "symbols/symbol", label(gate.get("symbol")))
+            for pin in symbol.findall("pin"):
+                key = ref, unit, label(pin.get("name"))
+                require(key not in declared, f"Duplicate symbol pin {key}")
+                declared[key] = pin.get("direction")
+        pads = []
+        if "package" in dev.attrib:
+            package = named(lib, "packages/package", label(dev.get("package")))
+            pads = [label(item.get("name")) for item in package if item.tag in ("smd", "pad")]
+        links = dev.findall("connects/connect")
+        if not declared and not links:
+            # Pinless drawings may own copper (e.g. fiducials). Never invent a net for it.
+            graphics[ref] = pads
+            continue
+        if not pads and not links and len(declared) == 1 and "sup" in declared.values():
+            supply.update(declared)
+            continue
+        used = set()
+        for link in links:
+            key = ref, label(link.get("gate")), label(link.get("pin"))
+            pad = label(link.get("pad"))
+            require(key in declared and key not in physical and len(pad.split()) == 1
+                    and pad not in used, f"Ambiguous EAGLE pin mapping {key} to {pad}")
+            physical[key] = pad
+            used.add(pad)
+        require(used and sorted(used) == sorted(pads) and declared.keys() <= physical.keys(),
+                f"Gate, connect and package inventories disagree on {ref}")
+
+    instances, connected, rows, symbols = set(), set(), [], {}
+    for sheet in xml_rows(xml_section(sch, "sheets"), "sheet"):
+        local = set()
+        for inst in xml_rows(xml_section(sheet, "instances"), "instance"):
+            key = inst.get("part"), inst.get("gate")
+            require(key in gates and key not in instances, f"Unknown or duplicate EAGLE instance {key}")
+            local.add(key)
+            instances.add(key)
+        names = set()
+        for net in xml_rows(xml_section(sheet, "nets"), "net"):
+            name = label(net.get("name"))
+            members = net.findall("segment/pinref")
+            require(members and name not in names, f"Empty or repeated EAGLE net {name}")
+            names.add(name)
+            for pin in members:
+                key = pin.get("part"), pin.get("gate"), pin.get("pin")
+                require(key[:2] in local and key not in connected, f"Invalid EAGLE pin reference {key}")
+                connected.add(key)
+                if key in supply:
+                    symbols[key[0]] = name
+                else:
+                    require(key in physical, f"Unmapped EAGLE pin {key}")
+                    rows.append((key[0], physical[key], name))
+    require(connected == physical.keys() | supply.keys() and len(connected) == len(sch.findall(".//pinref")),
+            "Incomplete EAGLE pin coverage; unassigned or implicit pins require review")
+    parts, pins = validate({ref for ref, _, _ in physical}, rows)
+    return parts, pins, {"eagleVersion": version, "supplySymbols": symbols, "pinlessGraphicsPads": graphics}
+
+
 def read(path, pointer):
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
@@ -209,9 +301,13 @@ def read(path, pointer):
         parts, pins = kicad(raw)
         fmt = "KiCad legacy export D"
     elif text.lstrip().startswith("<"):
-        require(not pointer, "JSON pointer supplied for a KiCad netlist")
-        parts, pins, origin["explicitNoConnect"] = kicad_xml(text)
-        fmt = "KiCad XML export E"
+        require(not pointer, "JSON pointer supplied for XML")
+        if re.search(r"<eagle(?:\s|>)", text):
+            parts, pins, origin = eagle_schematic(text)
+            fmt = "EAGLE XML schematic"
+        else:
+            parts, pins, origin["explicitNoConnect"] = kicad_xml(text)
+            fmt = "KiCad XML export E"
     else:
         document = json.loads(text, object_pairs_hook=distinct_keys)
         item = select(document, pointer)

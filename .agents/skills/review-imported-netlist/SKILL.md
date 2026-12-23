@@ -1,6 +1,6 @@
 ---
 name: review-imported-netlist
-description: 只读逐脚比较导入前后的原理图网表，定位错网、缺脚、改名和空电气页。支持 KiCad D 与 XML E、JLCEDA 2.0.0 及归档回执。
+description: 只读逐脚比较导入前后的原理图网表，定位错网、缺脚、改名和空电气页。支持 EAGLE XML 原理图、KiCad D 与 XML E、JLCEDA 2.0.0 及归档回执。
 ---
 
 # 核对导入后原理图的电气网表
@@ -17,12 +17,13 @@ python -B .agents/skills/review-imported-netlist/scripts/compare_netlists.py sou
 
 | 格式 | 说明 |
 |---|---|
+| EAGLE 6–9 平面 XML 原理图 | 从各实例的门与逻辑脚经 `connect` 映射到封装焊盘，以物理脚号比较。要求嵌入库、逐脚一对一且显式入网。多焊盘映射、隐式连接、总线、层次、装配变体等另核 |
 | KiCad S 表达式网表 | `(export (version D) ...)`。端点取 `nets/net/node`，位号必须唯一 |
 | KiCad XML E 网表 | KiCad 10 的 `sch export netlist --format kicadxml`。按位号核对各单元逻辑脚清单与网表节点。缺清单、逻辑脚重复或 NC 与其他节点共网时报不完整 |
 | JLCEDA 2.0.0 文档 | `components → props.Designator / pinInfoMap` |
 | 仓库已有的 JSON 回执 | `schematic-readback.json`、含 `endpointRows` 的 KiCad 审计报告、原生页回执里的 `electrical` 对象。用 `--source-at` 或 `--host-at` 传 JSON Pointer 选目标对象 |
 
-其他 KiCad 版本、带转义的 S 表达式标识、图形源文件及多份未选定文档需另行解析。
+EAGLE 的 `supplySymbols` 单列电源符号，`pinlessGraphicsPads` 单列无逻辑脚的图形及其焊盘。这两类不参与电气端点比较，另查电源名、定位点及实际铜。其他 KiCad 版本、带转义的 S 表达式标识及多份未选定文档需另行解析。
 
 退出 0 为所有已列端点和网名相符，1 为有差异（含仅改名或宿主为空），2 为资料或解析不完整。回报退出码和分类数量，按位号、脚号及完整端点组定位差异。
 
