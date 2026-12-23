@@ -18,4 +18,5 @@ docs/amd/
 /locked-guard-demo/
 /evaluation/AgenticPCBDesignBenchmark/run.csv
 /evaluation/AgenticPCBDesignBenchmark/runs/
+/training/runs/
 /evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/zone-paired-[0-9]*/

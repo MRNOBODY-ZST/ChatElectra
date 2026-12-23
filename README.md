@@ -2,6 +2,8 @@
 
 [L0–L8 硬件设计 Benchmark](evaluation/AgenticPCBDesignBenchmark/README.md) 收录 36 块板的可编辑原理图、出题 Prompt、逐板评分表和本地计分工具。
 
+**跨账号练习**　从[原理图与 PCB 训练计划的启动提示](docs/PCB-Training-Plan.md#启动提示)开始，按[立创开源项目和原厂评估板选题库](docs/PCB-Training-Sources.md)选题。首稿封存后再与参考设计对照。进度和工程默认保存在被 Git 忽略的 `training/runs/`，换机器前按计划把获准移交的记录单独打包并校验。仅克隆仓库只能获得计划、工具和已提交的经验。
+
 **在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
 
 **当前进度**　[L3 Run04 双层 STM32F411 开发板](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run04/README.md) 已取消独立输出端子。外设从 J2 的两根 3V3 和两根 GND 取电，旧底板需改针位。28 路 GPIO 主路径均在顶层。重开后 DRC 和飞线均为零。合计最大 15 W 的供电目标待实测分流和温升，盘中孔、丝印与钢网仍需确认。
