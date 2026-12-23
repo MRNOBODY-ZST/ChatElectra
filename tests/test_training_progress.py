@@ -96,7 +96,12 @@ class RoundRecord(unittest.TestCase):
     def test_symlinks(self):
         actual = self.root / "other"
         actual.mkdir()
-        self.pointer.parent.symlink_to(actual, target_is_directory=True)
+        try:
+            self.pointer.parent.symlink_to(actual, target_is_directory=True)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows 未授予本进程创建符号链接的权限")
+            raise
         self.write(fail=True)
         self.assertEqual(list(actual.iterdir()), [])
         self.pointer.parent.unlink()

@@ -26,7 +26,8 @@ class Sync(unittest.TestCase):
         work.mkdir()
         self.enterContext(chdir(work))
         self.enterContext(redirect_stdout(io.StringIO()))
-        self.enterContext(patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": os.devnull,
+        self.enterContext(patch.dict(os.environ, {"GIT_CONFIG_COUNT": "0",
+                                                  "GIT_CONFIG_GLOBAL": os.devnull,
                                                   "GIT_CONFIG_NOSYSTEM": "1"}))
         git = sync.git
         git("init", "-q", "-b", "main", "--bare", self.remote)
@@ -55,7 +56,7 @@ class Sync(unittest.TestCase):
         self.assertEqual(sync.git("rev-parse", "HEAD"), self.base)
         sync.sync(self.data, [], True)
         first = self.tip()
-        self.assertEqual(sync.touched(first), set(map(str, render(self.data))))
+        self.assertEqual(sync.touched(first), {p.as_posix() for p in render(self.data)})
         self.assertEqual(sync.git("diff", "--cached", "--name-only"), "other")
         sync.sync(self.data, [], True)
         self.assertEqual(self.tip(), first)
@@ -75,13 +76,22 @@ class Sync(unittest.TestCase):
             sync.sync(EXAMPLE, [], True)
         self.assertEqual(self.tip(), self.base)
 
-    def test_verify_material_and_symlink(self):
+    def test_verify_material(self):
         first = next(iter(render(self.data)))
         first.write_text("{}")
         with self.assertRaises(ValueError):
             sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), self.base)
+
+    def test_verify_symlink(self):
+        first = next(iter(render(self.data)))
         first.unlink()
-        first.symlink_to(Path("start").resolve())
+        try:
+            first.symlink_to(Path("start").resolve())
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows 未授予本进程创建符号链接的权限")
+            raise
         with self.assertRaises(ValueError):
             sync.sync(self.data, [], True)
         self.assertEqual(self.tip(), self.base)
@@ -89,12 +99,12 @@ class Sync(unittest.TestCase):
     def test_staging_interrupted_after_add(self):
         sync.git("add", "--", *map(str, render(self.data)))
         sync.sync(self.data, [], True)
-        self.assertEqual(sync.touched(self.tip()), set(map(str, render(self.data))))
+        self.assertEqual(sync.touched(self.tip()), {p.as_posix() for p in render(self.data)})
 
     def commit_file(self, path):
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text("reviewed\n")
+        p.write_bytes(b"reviewed\n")
         sync.git("add", str(p))
         sync.git("commit", "-qm", "test extra commit")
         return sync.git("rev-parse", "HEAD")

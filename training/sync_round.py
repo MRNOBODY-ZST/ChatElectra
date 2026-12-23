@@ -16,7 +16,7 @@ REMOTE = "refs/remotes/origin/main"
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], text=True).strip()
+    return subprocess.check_output(["git", *args], encoding="utf-8").strip()
 
 
 def verify_origin():
@@ -38,7 +38,7 @@ def check_history(head, files, included):
     """Remote must be an ancestor. Never sweep unreviewed local commits into a push."""
     git("merge-base", "--is-ancestor", REMOTE, head)
     ahead = git("rev-list", "--reverse", f"{REMOTE}..{head}").splitlines()
-    paths = set(map(str, files))
+    paths = {path.as_posix() for path in files}
     for commit in ahead:
         require(len(git("rev-list", "--parents", "-n1", commit).split()) == 2, "不自动推送合并提交")
     # A previous push may have failed after the local checkpoint commit.
@@ -68,7 +68,7 @@ def check_remote_sequence(data):
     require([n for n, _ in records] == list(range(1, len(records) + 1)), "远端历史缺号或重号")
     require(data["round"] in (last, last + 1), "远端轮次不连续，请先同步上一轮")
     def read(path):
-        return subprocess.check_output(["git", "show", f"{REMOTE}:{path}"])
+        return subprocess.check_output(["git", "show", f"{REMOTE}:{path.as_posix()}"])
 
     previous = json.loads(read(latest))
     validate(previous)
@@ -80,7 +80,7 @@ def check_remote_sequence(data):
     else:
         check_batch(previous["batch"], data["batch"])
         for path in list(render(data))[:2]:
-            require(str(path) not in paths, "远端已有本轮文件")
+            require(path.as_posix() not in paths, "远端已有本轮文件")
 
 
 def sync(data, included, publish):
@@ -90,7 +90,8 @@ def sync(data, included, publish):
     require(data["repo_commit"] != "0" * 40 and data["run_id"] != "demo-01", "禁止提交模板")
     record(data, check=True)
     files = render(data)
-    paths = list(map(str, files))
+    # Git object names and diff-tree output use '/' even on Windows.
+    paths = [path.as_posix() for path in files]
     for path, value in files.items():
         require(path.read_bytes() == value.encode(), f"{path} 与摘要不一致，请先运行 record_round.py")
     head = git("rev-parse", "HEAD")
@@ -116,8 +117,8 @@ def sync(data, included, publish):
         head = git("rev-parse", "HEAD")
     check_history(head, files, included)
     for path, value in files.items():
-        content = subprocess.check_output(["git", "show", f"{head}:{path}"])
-        require(content == value.encode() and git("ls-tree", head, str(path)).startswith("100644 "),
+        content = subprocess.check_output(["git", "show", f"{head}:{path.as_posix()}"])
+        require(content == value.encode() and git("ls-tree", head, path.as_posix()).startswith("100644 "),
                 "提交中的进度文件内容或类型不符")
     if git("rev-parse", REMOTE) != head:
         require(touched(head) == set(paths), "末次提交必须只含本轮三个文件")
