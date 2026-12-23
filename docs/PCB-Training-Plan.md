@@ -9,7 +9,7 @@
 新账号从可信的 ChatElectra 仓库根目录开始。复制下面这段，即可启动一次普通练习。做正式盲测时用后文的独立任务书，不能把含答案线索的本计划和选题清单交给答题者。
 
 ```text
-请执行 docs/PCB-Training-Plan.md。读 AGENTS.md、当前计划、training/runs/index.csv 与活动题的 state.json 和 HANDOFF.md，核对当前 Git 修订和本地工具。没有运行目录就初始化。若指定 case_id，只续该题。没有指定时优先恢复未完成的活动题，没有活动题才按能力缺口从 docs/PCB-Training-Sources.md 或官网选题。
+请执行 docs/PCB-Training-Plan.md。读 AGENTS.md、当前计划、training/runs/batch.md、training/runs/index.csv 与活动题的 state.json 和 HANDOFF.md，核对当前 Git 修订和本地工具。没有运行目录就初始化。若指定 case_id，只续该题。没有指定时优先恢复未完成的活动题，没有活动题才按能力缺口从 docs/PCB-Training-Sources.md 或官网选题。
 本次只用当前环境已获授权的账号、资源和本地练习副本。默认先跑一题，至多一个初稿加两次有证据的修订。先记录时间、工具、调用及额度边界。已知制造决定直接沿用，项目开始时只补问缺少的制造决策。若未获特殊工艺许可，先做候选方案和可逆验证。
 实际画原理图和 PCB，按赛道交付。不要把工具返回成功当作已保存。每完成一步就更新本地状态，写入下一条可执行动作。先封存初稿再对照，区分设计错误、合理差异、原参考问题和证据不足。每条可复用经验须在另一板验证，再决定是否修改通用 Skill。按仓库约定只提交有依据且可分享的改进。
 本轮结束时报告题号、首稿和修订分数、重大缺陷、仍待验证事项、花费与下次入口。不要上传设计、下单、发布、调用未授权的付费资源或替用户换账号。没有 EDA 时继续可做的只读工作并保留待执行检查。
@@ -155,23 +155,24 @@ training/runs/
     v00/                        第一版，一经封存不再改写
       design/                   可编辑工程、网表、BOM、PDF
       checks/                   DRC、逐脚、回流、两面图、制造文件、脚本结果
-      score.csv  changes.md     分项证据、对照及未决项
+      submission.json           冻结时登记工程、检查、题面及输入版本和哈希
     v01/  v02/                  每次修订的新副本
     events.jsonl                每次尝试追加一条，包括失败和预算变化
-    manifest.json               跨机传递文件的相对路径与 SHA-256
+  reviews/T0001/v00/            仅评审侧保存，盲测时放在隔离工作区
+    score.csv  differences.csv  评审分数和差异，各版分开，不改冻结稿
 ```
 
 这里是练习端目录。封存考题的来源、板族映射、答案、索引与评分细则由出题者另存，不混进答题目录。正式盲测的 `source_id`、`family_id` 使用匿名编号。单独转移工程时先确认接收端有权访问。
 
 ### 首次初始化
 
-在仓库根目录使用 Python 3.11+。下面是一个本地练习的起点，题号和预算可替换。创建重名题目时主动报错，续做时直接读已有状态。命令只建目录和状态，实际工程由后续步骤创建。
+在仓库根目录使用 Python 3.11+。下面是一个本地练习的起点，题号和预算可替换。创建重名题目时主动报错，续做时直接读已有状态。命令只建目录和状态，实际工程由后续步骤创建。首次开题另在本地写 batch.md，记录批次编号、上限、累计用量、当前题预留和停点。每次创建新题生成唯一 run_id，移交同一次运行时保持不变。
 
 ```sh
 python3 - <<'PY'
 from pathlib import Path
 from datetime import datetime, timezone
-import csv, json, subprocess
+import csv, json, subprocess, uuid
 
 root = Path("training/runs")
 case = "T0001"
@@ -180,7 +181,7 @@ dest.mkdir(parents=True, exist_ok=False)
 for item in ("input", "v00/design", "v00/checks"):
     (dest / item).mkdir(parents=True)
 state = {
-    "schema": 1, "case_id": case, "source_id": "OH-00",
+    "schema": 1, "run_id": uuid.uuid4().hex, "case_id": case, "source_id": "OH-00",
     "family_id": "oh-00-family", "split": "practice", "level": "L0",
     "track": "S", "status": "active", "stage": "source-check", "revision": "v00",
     "updated_utc": datetime.now(timezone.utc).isoformat(),
@@ -213,7 +214,7 @@ PY
 - `artifacts` 每项记录用途、相对路径、SHA-256、对应板号和验证时间。首稿、修订版各做一次快照，`last_good` 指向最后一个保存重开且证据匹配的版本。工具不支持的写 `unknown`。保持未核问题，不把 `null` 读成零。
 - `events.jsonl` 每条只保存时间、阶段、动作、输入哈希、结果、耗时、证据路径和下一步。日志不记录密钥或私人对话。可复用的工程决策要写明能被另一人验证的工程理由。
 
-每版评分和复盘可以从这两行 CSV 表头开始，分别存到 `score.csv` 和 `differences.csv`。以题号和版本关联同一组任务，所有证据路径相对本题目录。每项单独成行，初稿成绩不随修订变化。
+**冻结提交物与评审记录分开。** 先在 `vNN/submission.json` 固定 `run_id`、版本、题面与输入哈希、`design/` 和 `checks/` 下每份文件的相对路径及 SHA-256。将提交清单的哈希交给评审者并写入事件，随后整个 `vNN/` 只读。补测或修订另起版本。评审者复算核对后，单独在 `reviews/<case-id>/vNN/` 写 `score.csv` 与 `differences.csv`，并在同目录 `review.json` 记录运行号、原提交清单哈希和评分版本。证据路径相对本题目录。更正判分另存带时间的补充记录，保留原始分和理由。盲测结束前不给答题者回写分数、反馈或参考差异。下列两行分别是两个 CSV 的表头。
 
 ```csv
 case_id,revision,track,criterion,requirement_id,score,block,evidence,reviewer,notes
@@ -223,7 +224,7 @@ case_id,revision,track,criterion,requirement_id,score,block,evidence,reviewer,no
 case_id,revision,requirement_id,reference_page_or_net,actual_ref_pin,metric,unit,reference,actual,classification,risk,hypothesis,change,retest,decision
 ```
 
-每次停下前填好 `HANDOFF.md`，可直接套用。
+每次停下前填好 `HANDOFF.md`。下表用于普通练习，正式盲测删去评分、答案线索与外部标识。
 
 ```text
 题号 / 版本 / 赛道 / 可见资料 / Git 提交
@@ -238,8 +239,30 @@ case_id,revision,requirement_id,reference_page_or_net,actual_ref_pin,metric,unit
 
 ### 换机器或账号
 
-1. 关闭当前题的写入工作，核回执，保存可编辑归档。只把可转移的题面、工艺、版本、状态、交接和证据放入本地交接目录。受限制材料仅传来源、版本与哈希，由接收者依其权限重新取得。原应用登录、浏览器数据、密钥、个人路径和整个配置目录不转移。
-2. 在**已经筛选过**的交接副本内执行下方脚本生成清单。接收端在同一目录把 `mode = "create"` 改为 `mode = "verify"` 后运行，确认无缺件、无改动。清单校验只能发现差异，来源和授权另核。
+1. **只交接有权转移的资料。** 原执行端停止写入，先核未决请求，保存可编辑归档。每次用全新的空目录准备一份交接副本，直接放本题的 `state.json`、`HANDOFF.md`、题面、工艺、仍需的工程和证据。不要带上次的根目录 `manifest.json`、旧的 `transfer.json` 或整个运行目录。受限材料按接收者权限重新取得。原应用登录、浏览器数据、密钥、个人路径和整个配置目录不转移。正式盲测由出题者制作独立题包，见下方专用提示。
+2. **带上进度和余额。** 从 `batch.md` 与实际用量核对总上限、累计用量、当前题尚可用的量、停止条件及执行人权限。只把本题对应的脱敏索引行和批次摘要写入交接根目录的 `transfer.json`，连同工程一起校验。单题也要填，不能到新会话重新起算。以下示例与初始题配套，实际交接用真实状态替换。
+
+```json
+{
+  "index_row": {
+    "case_id": "T0001", "family_id": "oh-00-family", "level": "L0",
+    "track": "S", "split": "practice", "status": "active",
+    "next_action": "核 OH-00 的来源、许可和额定条件，写 RGB 支路题面"
+  },
+  "batch": {
+    "id": "pilot-01", "snapshot": 1, "scope": "one-case",
+    "minutes_limit": 45, "minutes_used": 0, "minutes_available_to_case": 45,
+    "cases_limit": 1, "cases_started": 1,
+    "calls_limit": null, "calls_used": null,
+    "extra_cost_limit": 0, "extra_cost_used": 0,
+    "stop": "只续当前题，初稿后最多修订两次，45 分钟或任何已授权上限先到即停"
+  }
+}
+```
+
+`snapshot` 每次移交递增。时间预算和耗用采用同一单位，以计时记录核实后填入数值。其他未知用量写 `null` 并另记原因。如有费用，另记币种、账户允许范围及本题可用金额。不能把未知用量当余额。多题并行时先从批次预留本题独占份额，其他执行者不能同时支用。移交同一题不增加已开题数，历史未用完的批次额度也不能自动授权新账号付费。对新端仍需遵守当次授权。
+
+3. **生成和校验。** 在已筛选的交接副本内运行下方脚本。接收端在原样交接包内把 `mode = "create"` 改为 `mode = "verify"` 再运行。脚本校验索引与状态一致、时间余额有效、文件没有缺失或改动。交接清单只能发现差异，来源、资料完整性与授权要另核。
 
 ```sh
 python3 - <<'PY'
@@ -248,8 +271,8 @@ from pathlib import Path
 
 mode = "create"
 root = Path.cwd()
-if not (root / "state.json").is_file() or not (root / "HANDOFF.md").is_file():
-    raise SystemExit("请在筛选过的单题交接目录运行")
+if not all((root / name).is_file() for name in ("state.json", "HANDOFF.md", "transfer.json")):
+    raise SystemExit("交接副本缺少状态、说明或批次摘要")
 manifest = root / "manifest.json"
 files = {}
 for p in sorted(root.rglob("*")):
@@ -258,6 +281,17 @@ for p in sorted(root.rglob("*")):
     if p.is_file() and p != manifest:
         with p.open("rb") as f:
             files[p.relative_to(root).as_posix()] = hashlib.file_digest(f, "sha256").hexdigest()
+state = json.loads((root / "state.json").read_text(encoding="utf-8"))
+handoff = json.loads((root / "transfer.json").read_text(encoding="utf-8"))
+fields = ["case_id", "family_id", "level", "track", "split", "status", "next_action"]
+if handoff["index_row"] != {k: state[k] for k in fields}:
+    raise SystemExit("交接索引与状态不一致")
+batch, case = handoff["batch"], state["budget"]
+if not (0 <= case["minutes_used"] <= batch["minutes_used"] <= batch["minutes_limit"]
+        and 0 <= batch["minutes_available_to_case"] <= min(
+            batch["minutes_limit"] - batch["minutes_used"],
+            case["minutes_limit"] - case["minutes_used"])):
+    raise SystemExit("核实本题与批次的时间额度")
 if mode == "create":
     with manifest.open("x", encoding="utf-8") as out:
         json.dump(files, out, ensure_ascii=False, indent=2)
@@ -272,13 +306,24 @@ print(mode, len(files))
 PY
 ```
 
-3. 新环境核对 `git rev-parse HEAD`、`git status --short`、工具版本和本机授权。不要重置用户已有改动。若已有 Skill 或模型变化，记录为新实验条件。模型和工具同时变化时，成绩变化不能单独归因于 Skill。
-4. 先验清单，保留一份未改动的交接包，再复制到新的运行目录。每次恢复重新探测 EDA 会话，校验项目、板名、配对关系、文件和端点。重新导入可能产生新 UUID，先建立旧到新映射。无匹配时只读排查，不复用旧窗口标识操作别的工程。
+4. **恢复索引和预算。** 先验清单并保留未改动的交接包，再核 `git rev-parse HEAD`、`git status --short`、工具版本和本机授权。新环境条件单独登记，不重置用户已有改动。普通练习按以下顺序恢复，盲测由出题者在答题环境外处理真实索引。
+   - 核对批次编号、`run_id` 和快照序号，拒绝重复导入与过期快照。若本地已有同题号目录或索引行，先保留两份。若是不同运行，在独立批次根目录按原题号落盘，例如 `training/runs/import-02/T0001/`，在该根目录另建索引，后续提示改用实际路径。若是同一次运行，先核时间、哈希与未决写入，选定唯一可信快照，在新目录恢复，旧目录标为归档。禁止覆盖或继续两份。
+   - 从交接包复制可变的工作副本。保留 `vNN/` 的封存文件，根目录的交接清单和摘要留在原交接包。按 `state.json` 重建或合并 `index.csv` 中的本题一行，列序沿用初始化脚本。无索引就建表头，不复制其他题。**不能再次运行初始化脚本。**
+   - 将批次快照、剩余额度和停点写入接收端 `batch.md`。同一批次只合并有凭据的增量，不把两边的累计数相加。按本题上限减已用、当前批次余额、预留份额和新端许可中最严者执行。若无法确认某项硬预算，只继续不消耗该项的工作。用量和执行端变更写入事件日志。
+   - 重新探测 EDA 会话，校验项目、板名、配对关系、文件和端点。重新导入可能产生新 UUID，先建立旧到新映射。无匹配时只读排查，不复用旧窗口标识操作别的工程。
 
-可复制的恢复提示如下。
+### 普通练习恢复提示
 
 ```text
-请从 training/runs/T0001/ 续做，按 docs/PCB-Training-Plan.md 中的恢复步骤核对状态和交接包。先查 pending_write 和最后一次读回证据。不要重做已确认项目，不要改动封存的 v00。只在当前授权与剩余预算内执行 next_action。遇到缺件先说明差异并继续独立部分。结束前更新本题状态、事件、索引和交接说明。
+请从 training/runs/T0001/ 续做，按 docs/PCB-Training-Plan.md 核对交接包、批次余额和本题索引。先查 pending_write 和最后一次读回证据。不要重做已确认项目，不要改动封存的 v00。只在当前授权与剩余预算内执行 next_action。遇到缺件先说明差异并继续独立部分。结束前更新本题状态、事件、索引和交接说明。
+```
+
+### 盲测恢复提示
+
+出题者先校验原包并确认题目尚未揭晓。只交付以下文字和独立匿名工作区。排除真实编号映射、来源、答案、评分与差异、全局索引、聊天历史、可检索答案的工具和仓库历史。检查文件名、工程元数据、模型会话记忆和日志中的泄漏。可用资料清单、脱敏状态与手头草稿需能支持独立接续。受许可限制而不能匿名移交时另选题。若已经接触参考答案，保留原首稿成绩，后续降为辅导练习。
+
+```text
+请只在提供的匿名工作区内续做题号 [随机号]。只读任务书、允许材料清单、脱敏的 state.json 和 HANDOFF.md、该题工程及核准的通用工具说明。不要打开训练计划、选题库、答案库、历史会话、全局索引或评审材料，不搜索目标成品。先核剩余预算、未决写入及最新有效工程，再按 next_action 续做。若首稿已经封存，只报告已交付状态。检查发现答案泄漏时停止计盲测并告知出题者。结束时只提交本题工程、证据、匿名状态和耗用，不自行揭晓或打分。
 ```
 
 ## 练习脚本
