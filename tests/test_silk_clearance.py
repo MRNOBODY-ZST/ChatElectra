@@ -35,7 +35,7 @@ M02*
 
 
 @unittest.skipUnless(HAS_CAM, "requires gerbonara and shapely")
-class SilkTest(unittest.TestCase):
+class SyntheticZip(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -54,6 +54,8 @@ class SilkTest(unittest.TestCase):
         self.assertEqual(result, code, report)
         return report
 
+
+class SilkTest(SyntheticZip):
     def test_same_side_only_and_guard_band(self):
         report = self.check_cli(0)
         for row in report["sides"].values():
@@ -106,10 +108,134 @@ class SilkTest(unittest.TestCase):
         for rev in ("04", "05"):
             path = results / f"L3-STM32F411-Run{rev}/Gerber.zip"
             with self.subTest(revision=rev):
-                sides = silk.audit(path)["sides"]
+                report = silk.audit(path, drill_minimum=0)
+                drills = report["drills"]
+                count = 104 if rev == "04" else 100
+                self.assertEqual(drills["via_duplicates"], count)
+                self.assertEqual(drills["physical_count"], count + 49)
+                self.assertEqual(drills["slots"], 4)
+                for row in drills["sides"].values():
+                    self.assertEqual((row["status"], row["gap_mm"]), ("conflict", 0))
+                sides = report["sides"]
                 # Run04 README and Run05 Assembly document both raw overlaps.
                 self.assertAlmostEqual(sides["top"]["overlap_mm2"], 0.0225, places=4)
                 self.assertAlmostEqual(sides["bottom"]["overlap_mm2"], 0.0288, places=4)
+
+
+def drill(layer, hits):
+    plating = "NON_PLATED" if layer == "NPTH_Through" else "PLATED"
+    return f""";TYPE={plating}
+;Layer: {layer}
+;EasyEDA Pro Client v4.1.128, 2025-01-01 00:00:01
+M48
+METRIC,LZ,0000.00000
+T01C0.40000
+%
+G05
+G90
+T01
+{hits}
+M30"""
+
+
+class DrillSilkTest(SyntheticZip):
+    def setUp(self):
+        super().setUp()
+        # Via list intentionally precedes the primary list in the ZIP.
+        self.files["via.drl"] = drill("PTH_Through_Via", "X1.0Y-0.5\nX3.0Y2.0")
+        self.files["primary.DRL"] = drill("PTH_Through", "X1.0Y-0.5")
+        self.files["slots.Drl"] = drill("NPTH_Through", "X2.0Y2.25G85X-1.0Y2.25")
+
+    def check_drills(self, code, *argv, gap="0"):
+        return self.check_cli(code, "--drill-min-mm", gap, *argv)["drills"]
+
+    def test_round_slot_and_via_clearances_in_both_directions(self):
+        self.assertNotIn("drills", self.check_cli(0))
+        report = self.check_drills(0)
+        self.assertEqual(report["records"], {"PTH": 1, "NPTH": 1, "via-only": 2})
+        self.assertEqual((report["physical_count"], report["via_duplicates"], report["slots"]),
+                         (3, 1, 1))
+        top, bottom = report["sides"]["top"], report["sides"]["bottom"]
+        self.assertEqual((top["id"], bottom["id"]), ("NPTH#1", "via-only#2"))
+        self.assertEqual(top["by_source"]["PTH"]["via_id"], "via-only#1")
+        self.assertAlmostEqual(top["by_source"]["PTH"]["gap_mm"], .8, delta=.00002)
+        self.assertAlmostEqual(top["gap_mm"], 1.25 - .5 - .2, delta=.00002)
+        self.assertAlmostEqual(bottom["gap_mm"], 1 - .5 - .2, delta=.00002)
+        self.assertAlmostEqual(bottom["by_source"]["NPTH"]["gap_mm"],
+                               math.hypot(1, 1.25) - .5 - .2, delta=.00002)
+        for s in (top, bottom):
+            self.assertAlmostEqual(math.dist(*s["nearest_silk_drill_mm"]), s["gap_mm"])
+
+    def test_generator_version_not_timestamp(self):
+        via = self.files["via.drl"]
+        self.files["via.drl"] = via.replace("Pro Client", "Pro")
+        report = self.check_drills(0)
+        self.assertNotEqual(report["gerber_generator"], report["drill_generators"]["via-only"])
+        for mismatch in [via.replace("4.1.128", "4.1.127"), via.replace("EasyEDA", "unknown"),
+                         via.replace(";TYPE", ";EasyEDA Pro Client v4.1.128, duplicate\n;TYPE")]:
+            self.files["via.drl"] = mismatch
+            self.assertIn("generator", self.check_drills(2)["reason"])
+
+    def test_minima_and_contact_are_independent(self):
+        self.assertEqual(self.check_drills(1, "--min-mm", "1.01")["status"], "clear")
+        self.assertEqual(self.check_drills(2, gap=".3")["status"], "review")
+        self.assertEqual(self.check_drills(1, gap=".301")["status"], "conflict")
+        for gap in ("nan", "inf", "-1"):
+            self.check_cli(2, "--drill-min-mm", gap)
+        self.files["primary.DRL"] = drill("PTH_Through", "X1.0Y-0.5\nX-1.0Y1.0G85X2.0Y1.0")
+        top = self.check_drills(1)["sides"]["top"]
+        self.assertEqual((top["id"], top["gap_mm"]), ("PTH#2", 0))
+        self.files["via.drl"] = drill("PTH_Through_Via", "X3.0Y1.0")
+        self.assertEqual(self.check_drills(1)["sides"]["bottom"]["status"], "conflict")
+
+    def test_nearest_silk_island_and_slot_do_not_depend_on_order(self):
+        self.files["test.GTO"] = flash("GTO", 100000).replace(
+            "M02*", "G01X900000Y100000D03*\nM02*")
+        for a, b in (("8.0", "10.0"), ("10.0", "8.0")):
+            self.files["slots.Drl"] = drill("NPTH_Through", f"X{a}Y1.8G85X{b}Y1.8")
+            top = self.check_drills(0)["sides"]["top"]
+            self.assertAlmostEqual(top["gap_mm"], .1, delta=.00002)
+            self.assertAlmostEqual(top["nearest_silk_drill_mm"][1][0], 9, delta=.01)
+        self.files["slots.Drl"] = drill("NPTH_Through",
+                                         "X8.0Y1.8G85X10.0Y1.8\nX10.0Y1.8G85X8.0Y1.8")
+        self.check_drills(2)
+
+    def test_missing_or_empty_requires_independent_evidence(self):
+        self.check_cli(2, "--absent-drill", "NPTH")
+        self.check_drills(2, "--absent-drill", "NPTH")
+        del self.files["slots.Drl"]
+        self.files["via.drl"] = drill("PTH_Through_Via", "")
+        report = self.check_drills(2)
+        self.assertEqual(report["missing_or_empty"], ["NPTH", "via-only"])
+        self.assertEqual(report["physical_count"], 1)
+        self.check_drills(0, "--absent-drill", "NPTH", "--absent-drill", "via-only")
+        del self.files["primary.DRL"]
+        self.check_drills(2, "--absent-drill", "PTH", "--absent-drill", "NPTH",
+                          "--absent-drill", "via-only")
+
+    def test_conflicting_or_unsupported_drills_keep_mask_results(self):
+        via = self.files["via.drl"]
+        for old, new in (("0.40000", "0.41000"), ("G90", "G91"), ("M30", ""),
+                         ("METRIC,LZ", "INCH,LZ"), ("Y-0.5", "Y-05"),
+                         ("X3.0Y2.0", "X1.0Y-0.5"), ("X3.0Y2.0", "X3.0Y2.0G85X4.0Y2.0"),
+                         ("X3.0", "X3.000001"), ("X1.0", "X1.00000000000000001"),
+                         ("PLATED", "NON_PLATED")):
+            with self.subTest(replacement=new):
+                self.files["via.drl"] = via.replace(old, new)
+                result = self.check_cli(2, "--drill-min-mm", "0")
+                self.assertEqual(result["sides"]["top"]["status"], "clear")
+                self.assertTrue(result["drills"]["reason"])
+        self.files["via.drl"] = via
+        self.files["other.drl"] = via
+        self.check_drills(2)
+        del self.files["other.drl"]
+        self.files["slots.Drl"] = drill("NPTH_Through", "X1.0Y-0.5")
+        self.check_drills(2)
+        self.files["slots.Drl"] = drill("NPTH_Through", "X2.0Y1.0G85X2.0Y1.0")
+        self.check_drills(2)
+        del self.files["slots.Drl"]
+        self.files["Drill_PTH_Through.DRL"] = drill("NPTH_Through", "X1.0Y-3.0")
+        self.assertIn("filename", self.check_drills(2)["reason"])
 
 
 if __name__ == "__main__":
