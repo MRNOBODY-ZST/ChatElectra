@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 2,
+    "id": "lab-20261223-02",
+    "minutes_limit": 120,
+    "minutes_used": 77.13,
+    "other_limits": "2026-12-23 14:28:09 UTC 截止，含校准和收尾。每题一份首稿，至多两次修订。调用量和账户计费未知，额外付费支出为零。达到任一上限不再开题。"
+  },
+  "case_id": "T0005",
+  "checks": "自拟单路传感器调理级，首稿85。仅校正封装圆角后90，单移题注后95。5网17端点，4件机贴与6个裸探针，重开 ERC、DRC 和飞线均为零。14段共28.246 mm，最长45度4.583 mm，超2 mm两段，非标准角零。3颗地孔及6个探针孔，最小异网0.2565 mm。输入与题注由0.023增至0.492 mm。1024组直流角点按约定假设估算最大偏差46.568 mV。",
+  "environment": {
+    "eda": "LCEDA Pro 4.1.128，ChatElectra 0.6.1 可见本地副本",
+    "model": "GPT-6",
+    "skills": "见本轮仓库提交，开放资料普通练习，自评，无独立人评。"
+  },
+  "family_id": "lab-tlv9061-gain2",
+  "input_sha256": "28ffc5d858c6e43c5c99deb85f5c30dafe0150f800ebf12871a9a92cdfab7361",
+  "level": "L1",
+  "next_action": "同步后做 L1 新板族定时器配对练习，先核原厂电路并冻结功能和负载。",
+  "output_sha256": "3b579c52005fcdd13ae2b1cd3cddd32ae506a172a7a08272f18fd313f07cab73",
+  "pending_write": false,
+  "repo_commit": "64973d044867e0a66f60e2c63ea7c3646e02c3e8",
+  "resume_requires": "获准后另传输入清单、三版本地工程、材料依据、制造检查及评审，先核哈希。无原件时只恢复摘要。",
+  "revision": "v02",
+  "risks": "限外部保护短线台架。输入失调和偏置假设、去耦有效值、负载稳定性和回流须实测。无独立人评或同条件成品。",
+  "round": 5,
+  "run_id": "e4f019eb2ba34d29b074cf95e4e8e97d",
+  "scores": {
+    "first": 85,
+    "revised": 95
+  },
+  "skill": {
+    "condition": "在有独立图纸目标的轴向圆角矩形焊盘上复核铜、钢网和开窗。",
+    "counterexample": "导通和间距通过时，钢网仍可能有圆角量纲偏差。阻焊可有独立外扩值。",
+    "decision": "add",
+    "evidence": "从 a17a6cb 到 64973d0 增加逐层半径检测和用法，11项测试通过。首稿半径0.005905 mm 偏离0.05 mm，三层共15处，修订版均匹配。两旧族三版的38个阻焊开窗复测一致。",
+    "name": "review-manufacturing-outputs",
+    "next_test": "在不同封装族复测，隔离三组首稿尚待验证。保持通用设计建议不变。",
+    "tradeoff": "需独立目标和对齐坐标，只核单次闪绘。附近地铜随重铺变化，仍须检查合并后的铜形。"
+  },
+  "source_id": "LAB-NTC-AMP-01",
+  "stage": "done",
+  "status": "done",
+  "track": "E",
+  "updated_utc": "2026-12-23T13:45:17Z"
+}
