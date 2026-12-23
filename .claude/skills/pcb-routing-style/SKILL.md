@@ -1,6 +1,6 @@
 ---
 name: pcb-routing-style
-description: 整板 PCB 设计、布局预留走线、自动或手工布线、ECO 改线与验收时使用。检测绕远、折返和不必要的过孔，按实际焊盘、分支与障碍试算同层替代、邻网重排和换层代价。复核横平竖直、短 45° 转角、长斜线与非标准角度，单列高速、射频和回流约束。
+description: PCB 布线、预留走线、局部改线和验收。比较横平竖直的路径、绕行和过孔代价，量斜段、查实填铜与回流。
 ---
 
 从[通用布线风格与几何复核](../../../.agents/skills/pcb-routing-style/SKILL.md)读取完整步骤。检查绕路或多余过孔时按[路线复核说明](../../../.agents/skills/pcb-routing-style/references/route-audit.md)使用同一组只读工具。
