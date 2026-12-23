@@ -1,0 +1,142 @@
+"""Run the complete checkpoint protocol against isolated local bare repositories."""
+from contextlib import chdir, redirect_stdout
+from copy import deepcopy
+import io
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "training"))
+import sync_round as sync
+from record_round import EXAMPLE, record, render
+sys.path.pop(0)
+
+
+class Sync(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        self.remote = str(root / "origin.git")
+        work = root / "work"
+        work.mkdir()
+        self.enterContext(chdir(work))
+        self.enterContext(redirect_stdout(io.StringIO()))
+        self.enterContext(patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": os.devnull,
+                                                  "GIT_CONFIG_NOSYSTEM": "1"}))
+        git = sync.git
+        git("init", "-q", "-b", "main", "--bare", self.remote)
+        git("init", "-q", "-b", "main")
+        git("config", "user.email", "test@example.invalid")
+        git("config", "user.name", "Test")
+        git("remote", "add", "origin", self.remote)
+        Path("start").write_text("baseline")
+        git("add", "--", "start")
+        git("commit", "-qm", "init")
+        git("push", "-q", "origin", "main")
+        self.base = git("rev-parse", "HEAD")
+        self.data = deepcopy(EXAMPLE)
+        self.data.update(repo_commit=self.base, run_id="run-1")
+        record(self.data, False)
+        self.enterContext(patch.object(sync, "URLS", {self.remote}))
+
+    def tip(self):
+        return sync.git("--git-dir", self.remote, "rev-parse", "main")
+
+    def test_preview_publish_retry_and_next_round(self):
+        Path("other").write_text("leave staged")
+        sync.git("add", "other")
+        sync.sync(self.data, [], False)
+        self.assertEqual(self.tip(), self.base)
+        self.assertEqual(sync.git("rev-parse", "HEAD"), self.base)
+        sync.sync(self.data, [], True)
+        first = self.tip()
+        self.assertEqual(sync.touched(first), set(map(str, render(self.data))))
+        self.assertEqual(sync.git("diff", "--cached", "--name-only"), "other")
+        sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), first)
+        self.data["round"] += 1
+        self.data["batch"]["minutes_used"] += 1
+        record(self.data, False)
+        sync.sync(self.data, [], True)
+        self.assertNotEqual(self.tip(), first)
+        self.assertEqual(sync.git("rev-parse", sync.REMOTE), self.tip())
+        self.assertEqual(sync.git("rev-list", "--count", self.base + ".." + self.tip()), "2")
+
+    def test_origin_and_template(self):
+        with patch.object(sync, "URLS", set()):
+            with self.assertRaises(ValueError):
+                sync.sync(self.data, [], True)
+        with self.assertRaises(ValueError):
+            sync.sync(EXAMPLE, [], True)
+        self.assertEqual(self.tip(), self.base)
+
+    def test_verify_material_and_symlink(self):
+        first = next(iter(render(self.data)))
+        first.write_text("{}")
+        with self.assertRaises(ValueError):
+            sync.sync(self.data, [], True)
+        first.unlink()
+        first.symlink_to(Path("start").resolve())
+        with self.assertRaises(ValueError):
+            sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), self.base)
+
+    def test_staging_interrupted_after_add(self):
+        sync.git("add", "--", *map(str, render(self.data)))
+        sync.sync(self.data, [], True)
+        self.assertEqual(sync.touched(self.tip()), set(map(str, render(self.data))))
+
+    def commit_file(self, path):
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("reviewed\n")
+        sync.git("add", str(p))
+        sync.git("commit", "-qm", "test extra commit")
+        return sync.git("rev-parse", "HEAD")
+
+    def test_explicit_extras_only(self):
+        sha = self.commit_file("tests/test_added.py")
+        with self.assertRaises(ValueError):
+            sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), self.base)
+        sync.sync(self.data, [sha], True)
+        self.assertEqual(self.tip(), sync.git("rev-parse", "HEAD"))
+
+    def test_forbidden_extra(self):
+        sha = self.commit_file("training/runs/input.md")
+        with self.assertRaises(ValueError):
+            sync.sync(self.data, [sha], True)
+        self.assertEqual(self.tip(), self.base)
+
+    def test_push_failure_retry(self):
+        orig = sync.git
+
+        def fail_push(*args):
+            if args[0] == "push":
+                raise OSError("simulated interruption")
+            return orig(*args)
+        with patch.object(sync, "git", fail_push), self.assertRaises(OSError):
+            sync.sync(self.data, [], True)
+        saved = orig("rev-parse", "HEAD")
+        self.assertNotEqual(saved, self.base)
+        self.assertEqual(self.tip(), self.base)
+        sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), saved)
+
+    def test_remote_advance(self):
+        tree = sync.git("rev-parse", "HEAD^{tree}")
+        other = sync.git("commit-tree", tree, "-p", self.base, "-m", "another writer")
+        sync.git("push", "-q", "origin", other + ":refs/heads/main")
+        with self.assertRaises(subprocess.CalledProcessError):
+            sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), other)
+        self.assertEqual(sync.git("rev-parse", "HEAD"), self.base)
+
+
+if __name__ == "__main__":
+    unittest.main()
