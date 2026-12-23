@@ -16,9 +16,9 @@ BENCHMARK = "evaluation/AgenticPCBDesignBenchmark/"
 PREFIX = "ChatElectra-Training/"
 SELECT = [
     ".gitignore", "AGENTS.md", "CLAUDE.md", ".agents/skills", ".claude/skills",
-    "docs/PCB-Training-Plan.md", "docs/PCB-Training-Sources.md",
+    "docs/PCB-Training-Plan.md", "docs/PCB-Training-Sources.md", "docs/PCB-Training-OSHWHub.md",
     "training/README.md", "training/PROMPT.md", "training/record_round.py", "training/sync_round.py",
-    "tests/test_training_progress.py", "tests/test_training_sync.py",
+    "tests/test_training_progress.py", "tests/test_training_sync.py", "tests/test_training_sources.py",
     "tests/test_pcb_geometry.py", "tests/test_fabrication_screen.py",
     "tests/test_l3_run02.py", "tests/test_l3_run03.py", "tests/test_l3_run04.py", "tests/test_l3_run05.py",
     "evaluation/drill_excellon.py",
@@ -122,7 +122,7 @@ def intro(rev):
 
 ## 在线训练
 
-在获授权的完整 ChatElectra Git 仓库中核对最新 main，按用户指令执行 [training/PROMPT.md](training/PROMPT.md)。另见[训练计划](docs/PCB-Training-Plan.md)和[选题库](docs/PCB-Training-Sources.md)。本包的文件是快照，最新 main 优先。新批次默认最多 3 题或 120 分钟，先到即停。旧批次沿用剩余额度，换账号、换机器和恢复会话均不重置。先核对进度、未决操作及授权，再继续下一步。
+在获授权的完整 ChatElectra Git 仓库中核对最新 main，按用户指令执行 [training/PROMPT.md](training/PROMPT.md)。另见[训练计划](docs/PCB-Training-Plan.md)、[按基准板看 OSHWHub 项目](docs/PCB-Training-OSHWHub.md)和[选题库](docs/PCB-Training-Sources.md)。本包的文件是快照，最新 main 优先。新批次默认最多 3 题或 120 分钟，先到即停。旧批次沿用剩余额度，换账号、换机器和恢复会话均不重置。先核对进度、未决操作及授权，再继续下一步。
 
 本包不含 Git 历史、账号凭据、私人运行资料或实际进度。按计划在完整仓库与另行授权的交接资料中恢复进度。只有已获授权的完整仓库可执行相应 Git 同步，禁止从离线目录推送。不要覆盖已有工作区。
 

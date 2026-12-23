@@ -2,15 +2,23 @@
 
 [完整执行 Prompt](PROMPT.md) · [训练计划](../docs/PCB-Training-Plan.md) · [选题库](../docs/PCB-Training-Sources.md) · [Skill 对照实验](../docs/PCB-Training-Plan.md#skill-对照实验) · [每轮自动同步](../docs/PCB-Training-Plan.md#每轮自动同步)
 
+[按 36 块 Benchmark 题板浏览 OSHWHub 项目](../docs/PCB-Training-OSHWHub.md)。表中列出相关评分项、公开证据和缺口。已有训练历史时先读最新进度，按能力缺口选题。
+
 ## 给下一位 Agent
 
-把这段发给能读写本仓库的新会话即可。
+首次启动或按原余额续做时，发送下面这段。
 
 ```text
 请在 https://github.com/MRNOBODY-ZST/ChatElectra 安全更新到最新 main，读取并执行 training/PROMPT.md。优先恢复已有进度，按其中的预算自主训练。我授权每轮将脱敏进度、Skill 复盘及验证通过的相关改进推送到该仓库 main，不上传原始工程。现在开始。
 ```
 
-首次授权批次最多 3 题或 120 分钟，先到即止。旧批次按余额续做。新环境先复算 L3 Run04 和 Run05，过孔钻孔触盘数应分别为 8 和 0。它们用于校准，首道新题为 OH-00 的 RGB 支路。正式盲测由评审者另交匿名题面，解题者不能看到本仓库的参考答案。
+如果上批已经用完，并希望另开一批，改发下面这段。
+
+```text
+请安全更新 https://github.com/MRNOBODY-ZST/ChatElectra 到最新 main，执行 training/PROMPT.md，先复核最新交接、活动题和未决写入。确认上批已用完且已收尾后，我授权新开一批，最多 3 题或 120 分钟，先到即止。若仍未覆盖，优先按 OSHWHub 对照表练 OH-12、OH-13、OH-14，按最新进度跳过已做项目。每轮把脱敏进度、Skill 复盘和验证通过的相关改进推送到该仓库 main，不上传原始工程。只开这一批。
+```
+
+首次授权批次最多 3 题或 120 分钟，先到即止。旧批次按余额续做。新环境先复算 L3 Run04 和 Run05，过孔钻孔触盘数应分别为 8 和 0。它们用于校准。仅在全无历史时从 OH-00 的 RGB 支路开始。正式盲测由评审者另交匿名题面，解题者不能看到本仓库的参考答案。
 
 ## 如何判断上次做到哪里
 

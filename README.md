@@ -2,7 +2,7 @@
 
 [L0–L8 硬件设计 Benchmark](evaluation/AgenticPCBDesignBenchmark/README.md) 收录 36 块板的可编辑原理图、出题 Prompt、逐板评分表和本地计分工具。
 
-**跨账号练习**　[完整执行 Prompt](training/PROMPT.md) · [下一位 Agent 接手说明](training/README.md) · [训练计划](docs/PCB-Training-Plan.md) · [选题库](docs/PCB-Training-Sources.md) · [离线交接包](training/PCB-Training-Kit.zip) · [校验文件](training/PCB-Training-Kit.zip.sha256)
+**跨账号练习**　[完整执行 Prompt](training/PROMPT.md) · [下一位 Agent 接手说明](training/README.md) · [训练计划](docs/PCB-Training-Plan.md) · [按 36 块基准板看 OSHWHub 项目](docs/PCB-Training-OSHWHub.md) · [选题库](docs/PCB-Training-Sources.md) · [离线交接包](training/PCB-Training-Kit.zip) · [校验文件](training/PCB-Training-Kit.zip.sha256)
 
 授权后由执行 Agent [每轮同步脱敏进度和 Skill 复盘](docs/PCB-Training-Plan.md#每轮自动同步)，首轮发布后从 `training/progress/NEXT.md` 续做。改动通用建议前先做 [Skill 对照实验](docs/PCB-Training-Plan.md#skill-对照实验)。原始工程和私有进度保留在 Git 忽略的 `training/runs/`，换机器时单独交接。
 
