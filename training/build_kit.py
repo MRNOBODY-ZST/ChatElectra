@@ -63,7 +63,9 @@ def export(rev):
         require(item in expected or any(p.startswith(item + "/") for p in expected),
                 f"missing from HEAD: {item}")
     files = {}
-    with ZipFile(BytesIO(git("archive", "--format=zip", rev, "--", *SELECT))) as z:
+    # Keep committed line endings even on Windows. Still verify every blob below.
+    archive = git("-c", "core.autocrlf=false", "archive", "--format=zip", rev, "--", *SELECT)
+    with ZipFile(BytesIO(archive)) as z:
         for member in z.infolist():
             if member.is_dir():
                 continue
