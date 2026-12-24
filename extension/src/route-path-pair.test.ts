@@ -84,6 +84,33 @@ describe('routePathCopy with schematic ownership', () => {
     expect(f.create).toHaveBeenCalledExactlyOnceWith('BUTTON', 2, 0, 6, 48, 6, 5, false);
     expect([...f.state.tracks]).toEqual(['pcb-b']);
     expect(f.state.saved).toEqual(['pcb-b']);
+    expect(first.savedDesignSha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(f.getDocumentSource.mock.invocationCallOrder.at(-1)).toBeGreaterThan(f.save.mock.invocationCallOrder[0]);
+  });
+
+  it('withholds the paired digest when the saved canvas belongs to another document', async () => {
+    const f = fixture();
+    f.save.mockImplementationOnce(async () => {
+      f.getDocumentSource.mockResolvedValueOnce(base.replace('"PCB"', '"PCB","uuid":"pcb-a"') +
+        '\n{"type":"LINE","id":"added"}||' + JSON.stringify(copper) + '|');
+      return true;
+    });
+    const result = await f.route(whole);
+    expect(result).toMatchObject({ state: 'partial', saved: true, copyId: 'pcb-b', error: { code: 'COPY_UNVERIFIABLE' } });
+    expect(result.savedDesignSha256).toBeUndefined();
+    expect(f.save).toHaveBeenCalledOnce();
+  });
+
+  it('does not save edits made while the schematic pair was being checked', async () => {
+    const f = fixture();
+    f.getSchematicInfo.mockImplementation(async id => {
+      if (f.state.tracks.has('pcb-b')) f.getDocumentSource.mockResolvedValue(base);
+      return f.boards.find(b => b.schematic.uuid === id)?.schematic;
+    });
+    expect(await f.route(whole)).toMatchObject({ state: 'partial', copyId: 'pcb-b', saved: false,
+      geometryVerified: false, protectedRecordsVerified: false,
+      error: { code: 'PROTECTED_RECORD_CHANGED' } });
+    expect(f.save).not.toHaveBeenCalled();
   });
 
   it('preserves the default PCB-only path and rejects a new copy scope under a used request ID', async () => {

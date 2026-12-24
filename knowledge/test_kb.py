@@ -136,6 +136,13 @@ class Retrieval(unittest.TestCase):
             incomplete = {**obs, "predictedOhm":90}
             incomplete.pop(field)
             self.assertIn(field, kb.check_impedance(self.db, incomplete)["missing"])
+        for field, value in (("boardRevision", " Latest "), ("boardRevision", "当前"),
+                             ("referenceLayer", "TBD"), ("solverReport", "?"), ("solverReport", "N/A"),
+                             ("device", "未知"), ("interface", "tbd"), ("pairNets", ["DP", "?"])):
+            with self.subTest(field=field, value=value):
+                result = kb.check_impedance(self.db, {**obs, "predictedOhm":90, field:value})
+                self.assertEqual(result["status"], "unknown")
+                self.assertIn(field, result["missing"])
         self.assertEqual(kb.check_impedance(self.db, {**obs, "interface":"bridge"})["status"], "inapplicable")
         self.assertEqual(kb.check_impedance(self.db, {**obs, "device":"ESP32-C3"})["status"], "inapplicable")
         self.assertIn("predictedOhm", kb.check_impedance(self.db, {**obs, "predictedOhm":True})["missing"])

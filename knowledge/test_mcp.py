@@ -8,6 +8,18 @@ from kb import DATA_DIR
 
 
 class KnowledgeMcp(unittest.TestCase):
+    def test_scope_pagination_and_observation_contract(self):
+        from mcp_server import TOOLS, invoke
+        description, schema = TOOLS["kb_scopes"]
+        self.assertIn("match", description)
+        self.assertEqual(schema["if"], {"required":["match"]})
+        self.assertEqual(schema["else"]["properties"], {"offset":{"const":0}, "limit":{"const":8}})
+        with self.assertRaisesRegex(ValueError, "match"):
+            invoke(None, "kb_scopes", {"limit":1})
+        self.assertIn("matchingCards", invoke(None, "kb_scopes", {"limit":1,"match":"TinyFPGA"}))
+        pair = TOOLS["kb_check_impedance"][1]["properties"]["observation"]["properties"]["pairNets"]
+        self.assertEqual((pair["minItems"], pair["maxItems"], pair["uniqueItems"]), (2, 2, True))
+
     def test_protocol_and_tools(self):
         requests = []
         def packet(method, params=None):

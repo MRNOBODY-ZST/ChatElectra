@@ -1,9 +1,75 @@
-"""Run one evaluation harness and terminate only its own descendants on timeout."""
+"""Run an evaluation harness and check its single-turn Codex evidence."""
+import json
 import os
 from pathlib import Path
 import signal
 import subprocess
 import sys
+
+
+def codex_turn(events, allowed=(), *, output=None, allow_failed=False):
+    """Validate a CLI JSONL turn before grading. Return MCP calls, final text and terminal event.
+
+    Some CLI versions report completed items without a start. If a start is
+    present, its tool and arguments must match. A grader may opt in to examining
+    a failed call (e.g. an explicit approval denial), never a failed turn.
+    """
+    pending, finished, calls = {}, set(), []
+    started = thread = saw_item = False
+    terminal = text = None
+    for event in events:
+        if not isinstance(event, dict) or terminal is not None or event.get("error") is not None:
+            raise ValueError("Invalid or trailing Codex event")
+        kind = event.get("type")
+        if kind == "thread.started" and not (thread or started or saw_item):
+            thread = True
+            continue
+        if kind == "turn.started" and not (started or saw_item):
+            started = True
+            continue
+        if kind == "turn.completed" and event.get("status") in (None, "completed"):
+            terminal = event
+            continue
+        item = event.get("item")
+        if kind not in ("item.started", "item.updated", "item.completed") or not isinstance(item, dict):
+            raise ValueError("Failed or unexpected Codex event")
+        saw_item = True
+        if item.get("type") in ("agent_message", "reasoning", "todo_list"):
+            if item.get("error") is not None or item.get("status") in ("failed", "cancelled", "canceled", "incomplete"):
+                raise ValueError("Failed Codex item")
+            if item["type"] == "agent_message" and kind == "item.completed":
+                text = item.get("text") if not pending else None
+            continue
+        name = (item.get("server"), item.get("tool"))
+        if item.get("type") != "mcp_tool_call" or not all(isinstance(s, str) for s in name) or name not in allowed:
+            raise ValueError("Unexpected action in Codex turn")
+        token, args = item.get("id"), item.get("arguments")
+        if isinstance(args, str):
+            args = json.loads(args)
+        if not isinstance(token, str) or not token.strip() or token in finished or not isinstance(args, dict):
+            raise ValueError("Invalid or duplicate MCP call")
+        identity = (name, json.dumps(args, sort_keys=True, allow_nan=False))
+        text = None  # The final answer must follow the last tool result.
+        if kind == "item.completed":
+            if pending.pop(token, identity) != identity:
+                raise ValueError("Changed MCP call")
+            result = item.get("result")
+            if not allow_failed and (item.get("status") != "completed" or item.get("error") is not None
+                                     or not isinstance(result, dict) or result.get("isError", False) is not False):
+                raise ValueError("Unsuccessful MCP call")
+            finished.add(token)
+            calls.append(item)
+        elif item.get("error") is not None or item.get("status") not in (None, "in_progress"):
+            raise ValueError("Unexpected MCP call status")
+        elif kind == "item.started" and token not in pending:
+            pending[token] = identity
+        elif kind != "item.updated" or pending.get(token) != identity:
+            raise ValueError("Unmatched MCP call")
+    if terminal is None or pending or not isinstance(text, str) or not text.strip():
+        raise ValueError("Incomplete Codex turn, tool call or final message")
+    if output is not None and text.strip() != output.read_text(encoding="utf-8").strip():
+        raise ValueError("Final message and output file differ")
+    return calls, text, terminal
 
 
 def windows_job(process):

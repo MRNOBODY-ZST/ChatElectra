@@ -105,47 +105,6 @@ def line_review(board, line, fill, shapes):
     return dict(result, status="exposed-cap" if caps else "partial", caps=caps)
 
 
-def terminal_review(board):
-    """Find whole round-ended lines inside a single same-net land, before drilling."""
-    hits, skipped, count = [], [], 0
-    for line in board.items:
-        if line.kind != "line":
-            continue
-        if not line.net:
-            skipped.append(line.id)
-            continue
-        count += 1
-        for land in board.nearby(line.geom, line.radius):
-            if (land.kind not in ("pad", "via") or land.net != line.net
-                    or land.layer not in (0, line.layer)):
-                continue
-            if land.radius:
-                # A circle or capsule is convex. Its inner offset must contain
-                # both endpoints of the centreline for the complete stroke to fit.
-                reach = max(Point(p).distance(land.geom) for p in line.geom.coords)
-                margin = land.radius - reach - line.radius
-            else:
-                # Even when both ends fit, a concave polygon may split the line.
-                if not land.geom.covers(line.geom):
-                    continue
-                margin = line.geom.distance(land.geom.boundary) - line.radius
-            if margin >= -TOL:
-                hits.append({
-                    "id": line.id, "net": line.net, "layer": line.layer,
-                    "terminal": land.id, "kind": land.kind,
-                    "locked": line.locked, "terminalLocked": land.locked,
-                    "widthMil": 2 * line.radius, "lengthMil": line.geom.length,
-                    "endsMil": list(map(list, line.geom.coords)),
-                    "marginMil": margin,
-                    "status": "inside" if margin > TOL else "boundary",
-                })
-    return {
-        "checkedLines": count, "unnamedLines": skipped, "toleranceMil": TOL,
-        "candidateLines": len({r["id"] for r in hits if r["status"] == "inside"}),
-        "matches": hits,
-    }
-
-
 def via_review(via, layers):
     """Probe only the local connected metal containing the flash, before drilling."""
     radius = via.radius + PROBE_MIL
@@ -170,7 +129,7 @@ def via_review(via, layers):
     }
 
 
-def audit(path, gerber=None, member=None, *, terminals=False):
+def audit(path, gerber=None, member=None):
     path = Path(path)
     board = read_layout(path, member)
     errors = set(board.issues) - {"missing-clearance-or-edge-rule"}
@@ -193,8 +152,6 @@ def audit(path, gerber=None, member=None, *, terminals=False):
         "linesOnPourNets": lines,
         "viaCheck": None,
     }
-    if terminals:
-        report["terminalReview"] = terminal_review(board)
     if gerber:
         from gerber_copper import registered_layers
 
@@ -221,13 +178,9 @@ def main():
     parser.add_argument(
         "--gerber", type=Path, help="also check via rings on both plotted layers"
     )
-    parser.add_argument(
-        "--terminals", action="store_true",
-        help="also screen all named nets for whole strokes inside one pad or via (before drilling)",
-    )
     args = parser.parse_args()
     try:
-        report = audit(args.board, args.gerber, args.pcb, terminals=args.terminals)
+        report = audit(args.board, args.gerber, args.pcb)
     except (
         OSError,
         BadZipFile,

@@ -15,6 +15,7 @@ export interface BoardPage {
 export interface DrcPage {
   offset?: number;
   limit?: number;
+  groupOffset?: number;
   expectedCheckedAt?: number;
 }
 
@@ -183,26 +184,50 @@ export function createHost(api: EDA) {
     return result;
   }
 
+  // The SDK only guarantees groups on checkDetailed. Keep one report's summaries,
+  // never the full violations, and still consult the host for every continuation.
+  let drcGroups: { key: string; items: { name: string; count: number }[] } | undefined;
+
   async function runDrc(expectedBoardId?: string, page: DrcPage = {}) {
     const { offset, end } = pageBounds(page);
+    const { offset: groupOffset, end: groupEnd } = pageBounds({ offset: page.groupOffset });
     const doc = await activeBoard(api, expectedBoardId);
-    if (offset > 0 && page.expectedCheckedAt === undefined) {
+    if ((offset > 0 || groupOffset > 0) && page.expectedCheckedAt === undefined) {
       throw new BoardAccessError('MISSING_REPORT_ID', '翻页需要首次 DRC 的 checkedAt 时间戳。');
     }
     if (page.expectedCheckedAt !== undefined && (!expectedBoardId || !Number.isSafeInteger(page.expectedCheckedAt))) {
       throw new BoardAccessError('INVALID_REPORT_ID', '读取已有 DRC 结果需要 PCB ID 和整数检查时间戳。');
     }
-    const result = page.expectedCheckedAt === undefined
+    const first = page.expectedCheckedAt === undefined;
+    if (first) drcGroups = undefined;
+    const result = first
       ? await api.pcb_Drc.checkDetailed({ includeGroups: true })
       : await api.pcb_Drc.getDrcResult();
     await verifyFocus(api, doc);
     if (page.expectedCheckedAt !== undefined && result?.checkedAt !== page.expectedCheckedAt) {
       throw new BoardAccessError('DRC_REPORT_CHANGED', '指定的 DRC 结果已过期，请从第一页重读。');
     }
-    if (!Array.isArray(result?.violations) || !Number.isSafeInteger(result.totalCount) ||
+    if (!Array.isArray(result?.violations) || (result.groups !== undefined && !Array.isArray(result.groups)) ||
+        !Number.isSafeInteger(result.totalCount) ||
         result.totalCount < 0 || !Number.isSafeInteger(result.failedItems) || result.failedItems < 0) {
       throw new BoardAccessError('INVALID_DRC_RESULT', '宿主未返回完整的 DRC 计数与明细。');
     }
+    const key = JSON.stringify([doc.parentProjectUuid, doc.uuid, doc.tabId, result.checkedAt,
+      result.state, result.totalCount, result.failedItems, result.violations.length]);
+    const groups = first ? result.groups?.map(({ name, count }) => ({ name, count }))
+      : drcGroups?.key === key ? drcGroups.items : result.groups;
+    if (groupOffset > 0 && (!groups || drcGroups?.key !== key)) {
+      throw new BoardAccessError('DRC_REPORT_CHANGED', '当前标签页没有匹配的分组摘要，请从第一页重读。');
+    }
+    if (groupOffset > 0 && groupOffset >= (groups?.length ?? 0)) {
+      throw new BoardAccessError('INVALID_PAGE', 'groupOffset 超出分组范围，请使用上一页的 nextGroupOffset。');
+    }
+    const truncated = end < result.violations.length;
+    const groupsTruncated = groupEnd < (groups?.length ?? 0);
+    if ((truncated || groupsTruncated) && !Number.isSafeInteger(result.checkedAt)) {
+      throw new BoardAccessError('INVALID_DRC_RESULT', 'DRC 明细或分组有续页，但宿主未给出有效的 checkedAt。请重新检查。');
+    }
+    if (first && groups && Number.isSafeInteger(result.checkedAt)) drcGroups = { key, items: groups };
     let state: 'passed' | 'failed' | 'incomplete' = 'incomplete';
     if (result.failedItems === 0 && result.totalCount === result.violations.length) {
       if (result.state === 'passed' && result.totalCount === 0) state = 'passed';
@@ -211,9 +236,10 @@ export function createHost(api: EDA) {
     return {
       boardId: doc.uuid, state, checkedAt: result.checkedAt,
       totalCount: result.totalCount, failedItems: result.failedItems,
-      groups: result.groups?.slice(0, PREVIEW_LIMIT).map(({ name, count }) => ({ name, count })),
+      groups: groups?.slice(groupOffset, groupEnd).map(({ name, count }) => ({ name, count })),
+      groupOffset, groupCount: groups?.length, groupsTruncated, nextGroupOffset: groupsTruncated ? groupEnd : undefined,
       violations: result.violations.slice(offset, end),
-      truncated: end < result.violations.length, offset,
+      truncated, offset,
       availableCount: result.violations.length,
       unit: 'mil' as const,
     };

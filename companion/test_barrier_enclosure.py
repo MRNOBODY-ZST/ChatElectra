@@ -128,6 +128,10 @@ class EnclosureMode(unittest.TestCase):
                 self.assertEqual(len(result["reads"]), delivered)
                 self.assertTrue(result["rejected"])
                 self.assertNotIn("answer", result)
+        journal[-1]["status"] = "failed"
+        failed = barrier.timeout_evidence(events, journal, obs)
+        self.assertEqual(failed["returnedCalls"], 1)
+        self.assertEqual((failed["reads"], failed["workbenchResponseSha256"]), ([], []))
 
     def test_normal_archive_verify_rejects_mixed_modes_and_tampered_server_digest(self):
         obs, _, events, journal = example()

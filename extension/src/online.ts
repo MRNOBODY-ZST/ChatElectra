@@ -57,7 +57,18 @@ export function createOnline(api: EDA, methods: OnlineMethods) {
           try {
             const method = allowed.get(request.method);
             if (!method) throw Error('当前连接未授权该方法');
-            send({id: sequence, data: await method.invoke(request.args)});
+            let data = await method.invoke(request.args);
+            if (request.method === 'bridgeInfo') {
+              // Report the same grants as the pairing handshake. The official bridge stays unchanged.
+              const info = data as { capabilities: Record<string, boolean> };
+              data = { ...info, tools: [...allowed.keys()], capabilities: {
+                regionPourState: info.capabilities.regionPourState && allowed.has('inspectRegion'),
+                schematicBoardCopy: info.capabilities.schematicBoardCopy && allowed.has('routePathCopy'),
+                pairedCopyBottomRefill: info.capabilities.pairedCopyBottomRefill &&
+                  allowed.has('previewRouteCopyRefill') && allowed.has('applyRouteCopyRefill'),
+              } };
+            }
+            send({id: sequence, data});
           } catch (error) {
             send({id: sequence, error: String(error)});
           } finally { busy = false; }

@@ -1,7 +1,9 @@
 import copy
 import io
 import json
+import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -42,8 +44,70 @@ def sample():
                 "content": [{"type": "text", "text": json.dumps(payload)}]}]}}])
         journal.extend([{"tool": barrier.TOOL, "event": "started", "args": args},
                         {"tool": barrier.TOOL, "event": "returned", "args": args}])
-    events.append({"type": "result", "subtype": "success", "structured_output": record["model"]["answer"], "usage": {}})
+    events.append({"type": "result", "subtype": "success", "is_error": False,
+                   "structured_output": record["model"]["answer"], "usage": {}})
     return obs, events, journal
+
+
+class BarrierCodex(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        observation, events, _ = sample()
+        for key in ("session", "guard"):
+            del observation[key]
+        self.path = Path(tmp.name) / "observation.json"
+        self.path.write_text(json.dumps(observation), encoding="utf8")
+        self.stale = self.path.with_suffix(".answer.json")
+        self.answer = json.dumps(events[-1]["structured_output"])
+        self.message = {"type": "item.completed", "item": {"type": "agent_message", "text": self.answer}}
+        self.final = {"type": "turn.completed", "usage": {"input_tokens": 15}}
+
+    def invoke(self, events, *, write=True, exitcode=0):
+        def fake_cli(args, **kwargs):
+            self.command = args
+            self.cwd = Path(kwargs["cwd"])
+            if write:
+                Path(args[args.index("-o") + 1]).write_text(self.answer, encoding="utf8")
+            return subprocess.CompletedProcess(args, exitcode, stdout="\n".join(map(json.dumps, events)))
+
+        script = str(Path(__file__).with_name("model_barrier.py"))
+        # Restoring os.environ in place drops empty Git variables on Windows.
+        with patch.object(os, "environ", {**os.environ, "CODEX_HOME": str(self.path.parent)}), \
+                patch.object(sys, "path", sys.path.copy()), \
+                patch.object(sys, "argv", [script, str(self.path)]), patch.object(sys, "stdout", io.StringIO()) as out, \
+                patch("shutil.which", return_value="offline"), patch("subprocess.run", side_effect=fake_cli):
+            runpy.run_path(script, run_name="__main__")
+            return json.loads(out.getvalue())
+
+    def test_isolated_no_tool_decision_and_existing_files_are_preserved(self):
+        self.stale.write_text("preserve", encoding="utf8")
+        receipt = self.invoke([self.message, self.final])
+        self.assertEqual(receipt["answer"], json.loads(self.answer))
+        self.assertEqual(receipt["usage"], self.final["usage"])
+        self.assertEqual(self.stale.read_text(encoding="utf8"), "preserve")
+        self.assertNotEqual(self.cwd, self.path.parent)
+        self.assertFalse(self.cwd.exists())
+        self.assertIn('web_search="disabled"', self.command)
+
+    def test_unfinished_or_untrusted_turns_do_not_export_a_decision(self):
+        for name, events in {
+            "no-terminal": [self.message],
+            "no-message": [self.final],
+            "failed": [self.message, {"type": "turn.failed"}],
+            "double": [self.message, self.final, self.final],
+            "late": [self.final, self.message],
+            "tool": [{"type": "item.started", "item": {"type": "command_execution"}}, self.message, self.final],
+            "search": [{"type": "item.completed", "item": {"type": "web_search"}}, self.message, self.final],
+            "wrong-answer-file": [{"type": "item.completed", "item": {"type": "agent_message", "text": "{}"}}, self.final],
+        }.items():
+            with self.subTest(scenario=name), self.assertRaises((SystemExit, ValueError)):
+                self.invoke(events)
+        with self.subTest(scenario="CLI-failed"), self.assertRaises((SystemExit, ValueError)):
+            self.invoke([self.message, self.final], exitcode=1)
+        self.stale.write_text(self.answer, encoding="utf8")
+        with self.subTest(scenario="stale-answer"), self.assertRaises((SystemExit, ValueError)):
+            self.invoke([self.message, self.final], write=False)
 
 
 class BarrierClaude(unittest.TestCase):
@@ -89,6 +153,57 @@ class BarrierClaude(unittest.TestCase):
                 modify(events, journal)
                 with self.assertRaises(ValueError):
                     barrier.parse_decision(events, journal, obs)
+
+    def test_bound_net_returns_must_match_each_synchronous_call(self):
+        for name, change in {
+            "other session": lambda j: j[1]["args"].update(session="other"),
+            "other board": lambda j: j[3]["args"].update(boardId="outside"),
+            "wrong net": lambda j: j[1]["args"].update(net="GUARD"),
+            "unrequested cursor": lambda j: j[0]["args"].update(cursor="other-page"),
+            "failed response": lambda j: j[3].update(status="error"),
+            "cancelled response": lambda j: j[3].update(status="cancelled"),
+            "failure flag": lambda j: j[3].update(isError=True),
+            "out-of-order": lambda j: j.reverse(),
+        }.items():
+            obs, events, trace = sample()
+            journal = [copy.deepcopy(row) for row in trace]
+            change(journal)
+            with self.subTest(scenario=name), self.assertRaisesRegex(ValueError, "journal"):
+                barrier.parse_decision(events, journal, obs)
+
+    def test_final_cannot_precede_reads_or_accept_bad_evidence(self):
+        for name, change in {
+            "late tools": lambda e: e.insert(0, e.pop()),
+            "nested": lambda e: e[0].update(parent_tool_use_id="sub"),
+            "interrupted": lambda e: e[-1].update(stop_reason="max_tokens"),
+            "missing terminal flag": lambda e: e[-1].pop("is_error"),
+            "anonymous call": lambda e: e[0]["message"]["content"][0].update(id=""),
+            "unmatched format": lambda e: e.insert(-1, {"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "name": "StructuredOutput", "id": "fmt", "input": {}}]}}),
+        }.items():
+            obs, events, journal = sample()
+            change(events)
+            with self.subTest(scenario=name), self.assertRaises(ValueError):
+                barrier.parse_decision(events, journal, obs)
+        for group in ("geometry", "ratlines"):
+            obs, events, journal = sample()
+            part = events[1]["message"]["content"][0]["content"][0]
+            data = json.loads(part["text"])
+            data[group]["total"] = len(data[group]["items"]) + 1
+            part["text"] = json.dumps(data)
+            with self.subTest(partial=group), self.assertRaises(ValueError):
+                barrier.parse_decision(events, journal, obs)
+
+    def test_successful_receipt_does_not_export_session_or_unrelated_usage_fields(self):
+        obs, events, journal = sample()
+        answer = events[-1]["structured_output"]
+        answer["basis"] += " " + obs["session"] + " access_token=private-value"
+        events[-1]["usage"] = {"input_tokens": 42, "session": obs["session"]}
+        result = barrier.parse_decision(events, journal, obs)
+        self.assertNotIn("rejected", result)
+        self.assertEqual(result["usage"], {"input_tokens": 42})
+        self.assertNotIn(obs["session"], json.dumps(result))
+        self.assertNotIn("private-value", json.dumps(result))
 
     def test_prompt_omits_native_ids_and_timeout_is_finite(self):
         obs, _, _ = sample()
@@ -154,6 +269,12 @@ class BarrierClaude(unittest.TestCase):
         both = barrier.timeout_evidence(events, journal, obs)
         self.assertEqual([r["net"] for r in both["reads"]], ["KEY_IN", "GUARD"])
         self.assertTrue(both["rejected"])  # Even a complete-looking final event cannot turn the timed-out process into a pass.
+        with patch.dict(journal[1], status="error"):
+            failed = barrier.timeout_evidence(events, journal, obs)
+            self.assertEqual(failed["returnedCalls"], 2)
+            self.assertEqual([r["net"] for r in failed["reads"]], ["GUARD"])
+        with patch.dict(events[0], parent_tool_use_id="sub"):
+            self.assertEqual([r["net"] for r in barrier.timeout_evidence(events, journal, obs)["reads"]], ["GUARD"])
         server_only = barrier.timeout_evidence([], journal, obs)
         self.assertEqual((server_only["returnedCalls"], server_only["reads"]), (2, []))
         self.assertNotIn("reportedModel", server_only)

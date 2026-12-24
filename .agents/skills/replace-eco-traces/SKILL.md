@@ -15,7 +15,7 @@ description: 在嘉立创 EDA 布局副本改位后，按旧线 ID 清单和指�
 
 ## 从预览到副本
 
-每条路径填 `{net,layer,widthMil,points,removeIds}`。使用精确网名和层 ID，`points` 从实际焊盘中心到另一中心，水平、垂直或 45° 连续。`removeIds` 必须与这版实际可置换、已授权的旧直线集合完全相同。
+每条路径填 `{net,layer,widthMil,points,removeIds}`。使用精确网名和层 ID，`points` 为 2–129 个绝对 mil 坐标，从实际焊盘中心到另一中心，水平、垂直或 45° 连续。`removeIds` 含 1–98 个旧直线 ID，必须与这版实际可置换、已授权的旧直线集合完全相同。
 
 1. `previewEcoRoute({boardId,paths})` 核网名、删除数与新增段数。仅预览到此为止。
 2. 需落铜时调 `applyEcoRouteCopy({boardId,previewId,requestId})`，重试复用 `requestId`。遇 `partial` 或超时先查副本 ID、已删 ID 和实际新增铜，禁止直接重发。

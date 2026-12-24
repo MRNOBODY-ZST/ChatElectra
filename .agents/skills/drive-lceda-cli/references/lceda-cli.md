@@ -291,7 +291,7 @@ await eda.pcb_Document.importChanges(undefined, true);
 | `eda.pcb_Document.getAutoJobLog(jobId)` | `{ logs, result, progress }` |
 | `eda.pcb_Document.cancelAutoJob(jobId)` | 取消 |
 
-- **只有 `state: 'completed'` 才会提交布线结果。** 超时、失败、取消都会丢弃已算出的几何。
+- `state: 'completed'` 时核 `partial`、`error`、实际副本和写集。只完成部分网络时不保存。客户端超时不能推断宿主已取消，先用原作业 ID 查状态。
 - 官方推荐极速引擎：`optimization: 2`（`EPCB_AutoRoutingOptimization.ULTRA_FAST`）。极速引擎下 `RoutingNets`、`cornerStyle`、`layers`、`ignoreNets` **不生效**，布线范围由 `engineConfig.classes` 和 `skipNets` 决定；层字段无效会在返回 `jobId` 之前报 `INVALID_PARAM`。
 - 轮询的延时用 `eda.sys_Timer.setTimeoutTimer(名字, 毫秒, 回调)`。
 
@@ -320,7 +320,7 @@ const ok = await eda.sys_FileSystem.saveFileToFileSystem('C:/…/projects/MyBoar
 ```
 
 - `uri` 以 `/` 结尾表示目录，否则是完整文件名。
-- **没有覆盖参数。** 目标文件已存在时拒绝写入并返回 `false`。要重新生成先 `deleteFileInFileSystem(uri)`，或写到新目录。
+- **没有覆盖参数。** 目标文件已存在时拒绝写入并返回 `false`。重名改用新路径。仅明确授权删除该文件并核对 URI 后才可调用 `deleteFileInFileSystem(uri)`。
 - **每次写入都要检查返回的布尔值**，`false` 就是没写。
 - 路径必须在 `getProjectsPaths()` 返回的目录之内，否则写入被拒绝或看不到。
 
@@ -335,7 +335,7 @@ const ok = await eda.sys_FileSystem.saveFileToFileSystem('C:/…/projects/MyBoar
 官方说明：
 
 - 它们静默运行：不弹对话框，跳过 DRC，自动通过确认，生成订单数据。返回地址，或在不满足下单条件时返回 `undefined`。编辑器不会自动打开页面。
-- 它们会为当前板子生成**真实的订单数据**。打开下单页面前要先得到用户确认；否则只把地址交给用户。
+- 它们会为当前板子生成**真实的订单数据**。调用 `get*OrderUrl` 前须获生成订单数据的明确授权。只读咨询和普通文件导出不调用。打开页面、提交和支付各按已有授权范围处理。
 - 不要用 `place*Order` 系列接口：它们是交互式的、处于 beta，参数留作后续开发。
 - 不想触及账号时，导出 Gerber、BOM、贴片坐标交给用户同样可行。
 

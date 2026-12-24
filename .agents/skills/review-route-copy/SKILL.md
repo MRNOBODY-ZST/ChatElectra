@@ -1,6 +1,6 @@
 ---
 name: review-route-copy
-description: 验收嘉立创 EDA 布线副本的写入范围、连通、DRC 增量、原理图配对与布线风格，定位新增铜并解释网表检查差异。
+description: 核嘉立创 EDA 布线副本的写集、保存回执、连通、DRC 增量和原理图配对。原生求解先留基线，写入不明先查证。规划普通网用 route-selected-nets。
 ---
 
 # 验收一份布线副本
@@ -13,14 +13,14 @@ description: 验收嘉立创 EDA 布线副本的写入范围、连通、DRC 增�
 
 1. `capture_native_route_baseline({session,boardId:源PCB,routeRequestId,nets,layers})`。留存 `baselineId`，绑定设计摘要、工程、源标签及 PCB 清单。
 2. `routeCopy({boardId:源PCB,requestId:routeRequestId,nets,layers})`。按 `jobId` 查 `routeStatus`，求解中可 `cancelRoute`，重试复用本次 ID。
-3. 作业 `completed` 且结果 PCB 仍活动时调 `review_native_route_copy({session,boardId:副本PCB,jobId,baselineId})`。工具会切到已打开的原板核对再返回，用户切至第三个标签时停止。核对 `audit.counts` 和 `audit.groups` 的增删改、网和类型。详情 `offset` 从 0 起，`limit` 1–100，按 `hasMore` 翻完。
+3. 作业 `completed`、`partial` 不为真、无错误且结果 PCB 仍活动时调 `review_native_route_copy({session,boardId:副本PCB,jobId,baselineId})`。工具会切到已打开的原板核对再返回，用户切至第三个标签时停止。核对 `audit.counts` 和 `audit.groups` 的增删改、网和类型。详情 `offset` 从 0 起，`limit` 1–100，按 `hasMore` 翻完。
 4. 仅在要求保留且 `status=in-scope`、`evidenceTiming=before-host-save` 时调 `save_reviewed_native_route_copy({session,boardId:副本PCB,jobId,baselineId,reviewId,requestId})`。使用刚返回的 `reviewId`，独立生成保存 ID 并在重试时复用。工具重验两板后保存，检查 `saved`，写回执在**源 PCB UUID** 下查询。
 
 只允许在指定网、指定层新增线段、弧及普通贯通孔，贯通孔须授权全部实际铜层。编辑或删除旧对象、越网越层均越界。源板漂移、旧标签不可读、作业不匹配或记录不全时证据不足。遇 `out-of-scope`、`unknown` 或 `outcome-unknown` 停止保存，核对实际状态。低层 `saveRouteCopy` 不验写集，`after-host-save` 不能补证保存前检查。[工具说明](../../../companion/README.md#原生路由保存前的写集检查) · [inspectTargetLine 与单网试次](references/audit.md)
 
 ## DRC 和配对
 
-从仓库根按活动页分别采集。源板在修改前，副本在保存重开后。已有同一基线快照可直接比较。
+从仓库根按活动页分别采集。源板在修改前，副本在保存重开后。已有同一基线快照可直接比较。`drc-snapshot.mjs` 用违规明细和计数比较指纹，未收集分组。要核各组，直接调用 `runDrc`。明细按 `truncated` 与 `offset` 读取，支持分组续页的版本另按 `groupsTruncated` 和 `nextGroupOffset` 传 `groupOffset`。续页绑定同一 `boardId` 和首屏的 `expectedCheckedAt=checkedAt`，报告漂移、计数不符或无可靠续页标识时从头重查，仍缺项则记未核。
 
 ```powershell
 $audit = '.agents/skills/review-route-copy/scripts/drc-snapshot.mjs'

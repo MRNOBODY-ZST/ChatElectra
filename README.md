@@ -43,11 +43,13 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 在此前的 0.6.0 实验中，TinyFPGA-BX 在读取 70 个网的规则后，已在 28.786 秒内保存一条顶层 LED 补线。重开后 LED 飞线 1 → 0，原有记录保留，新增 DRC 为零。另用带模板原理图的 Board 副本，通过标准工作台补回同一段铜。全板 3 → 2 条飞线，21 → 19 项 DRC，与未遮盖对照逐项一致。KiCad 导入仍有网名大小写差异，严格保真验收仍未通过。Key-Gle 新增写入前的只读检查，可从尚有飞线的源板测出 KEY1 候选到 GND/VUSB 现状铺铜的保守间距 202,518–202,540 nm，并用同一工程的六组标称规则复核。[TinyFPGA 现场回放](evaluation/rule-regression/tinyfpga-net-rule-scan.md) · [配对副本](evaluation/rule-regression/tinyfpga-paired-workbench/README.md) · [Key-Gle 现场及离线证据](evaluation/native-holdout/gap-pour-2/README.md)
 
-开发主线的工作台 1.7.0 可在保存原生路由副本前审查全部改动。Qwiic 的一次实测只授权 ENCODER_A，求解器多写了 96 段异网铜。工具按图元 ID 提取目标线，与两端现状锚线比较后拒绝保存，宿主确认 `saved:false`。另一次定向补线采用顶层专用网对规则，实际整段铜到 GND 的净距达到 10.099213–10.100000 mil，全板 DRC 30 → 28，另有 7 根 GND 飞线。[保存前审阅与目标线核对](evaluation/rule-regression/native-workbench-scope/README.md) · [源间距与独立光绘复算](evaluation/rule-regression/qwiic-top-pair-rule/README.md)
+工作台在 1.7.0 版已支持保存前审查原生路由副本的改动。下面是当时的实测记录。Qwiic 的一次实测只授权 ENCODER_A，求解器多写了 96 段异网铜。工具按图元 ID 提取目标线，与两端现状锚线比较后拒绝保存，宿主确认 `saved:false`。另一次定向补线采用顶层专用网对规则，实际整段铜到 GND 的净距达到 10.099213–10.100000 mil，全板 DRC 30 → 28，另有 7 根 GND 飞线。[保存前审阅与目标线核对](evaluation/rule-regression/native-workbench-scope/README.md) · [源间距与独立光绘复算](evaluation/rule-regression/qwiic-top-pair-rule/README.md)
 
 可下载带真实原理图和 PCB 的 TinyFPGA-BX 工程，在 EDA 打开 `TinyFPGA-BX/TinyFPGA-BX.eprj3`。44 个共同器件的 Unique ID、224 个逻辑端点和 231 个物理焊盘已在新路径冷重开核对。原理图的封装字段缺失、7 组自动网名差异、10 个未标记孤脚和板上原有 DRC 均可在该工程复查。[可编辑工程 ZIP](evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/TinyFPGA-BX-LCEDA.zip) · [逐脚和 DRC 实测](evaluation/rule-regression/tinyfpga-electrical/kicad10-rescue/paired-native/README.md)
 
 ## 从一个具体任务开始
+
+维护 Agent 时可查[指令审计](docs/agent/PROMPT_AUDIT.md)、[加载路径与 Skill 分工](docs/agent/AGENT_ARCHITECTURE.md)、[变更和依据](docs/agent/OPTIMIZATION_CHANGELOG.md)、[评测结果](docs/agent/EVAL_REPORT.md)和[复现步骤](docs/agent/BENCHMARK.md)。日常画板按任务查下表。
 
 | 工程师要做什么 | 入口 |
 |---|---|
@@ -88,13 +90,14 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 在 ChatElectra 仓库中可直接启动 Codex 或 Claude Code。在已有的独立 PCB 工程使用时，先从 ChatElectra 根目录运行 `python companion/project.py plan "D:/Projects/MyBoard"`，核对将加入的配置与 Skill，再将 `plan` 换成 `install`。从目标工程启动 Harness 即可使用同一套本机程序，板文件保存在原目录。撤销使用 `remove`。[跨工程接入与卸载](companion/README.md)
 
-开发主线提供 27 个任务 Skill，其中 16 个按原厂文档做只读审查。知识库含 297 张卡、85 份有版本的来源和 687 处引文。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 333 道有证据开发题中首位命中 297 道、前五命中 333 道，另有 33 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
+开发主线提供 30 个任务 Skill。知识库含 297 张卡、85 份有版本的来源，卡片共引用 687 次，涉及 671 个不同片段。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 333 道有证据开发题中首位命中 297 道、前五命中 333 道，另有 33 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
-工程配置提供三个 MCP 服务。
+仓库配置声明四个 MCP 服务。用 `companion/project.py` 安装到外部工程时配置其中三个，省去在线服务。开发树的工作台版本为 1.12.0，扩展源码版本为 0.9.0。操作前以实际会话的版本和方法为准。
 
 | 服务 | 作用 |
 |---|---|
 | 官方 LCEDA stdio MCP | 绑定目标会话，调用插件公开的板级接口。用 `external.chatElectra.bridgeInfo()` 查看已安装扩展的版本和方法。 |
+| `chatelectra_online` | 通过配对的 WebSocket 连接访问获准的板级方法。仓库用 `--board-only`，知识查询由独立服务提供。[配对说明](companion/ONLINE.md) |
 | `chatelectra_workbench` | 可预览布线、应用副本、预览并保存配对副本的底层重铺、检查网络与器件组、查询写入回执、核验跨层锁铜闭环，以及测量指定底层走线到异网铺铜的制造图间距。板操作走官方 stdio。间距捕获可在关闭 EDA 后按 `captureId` 复算。[工作台与案例](companion/README.md) |
 | `chatelectra_knowledge` | 离线检索厂商原文、工程案例、Markdown 笔记及带文本层的 PDF。按文档 ID 与哈希可回读原始行或 PDF 物理页。在 EDA 关闭时也可查询。需要 Python 3.11+ 和 SQLite FTS5。[范围、导入与查询示例](knowledge/README.md) |
 
@@ -104,7 +107,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 ## 从安装到第一次调用
 
-当前安装包为 **0.6.1**，在 LCEDA Pro 4.1.128 验证。需保留原理图关联时，在单网预览和写入都传 `copyScope: "board-with-schematic"`。这会在当前工程新增一个 Board，包含独立的 PCB、原理图和图页。普通多网与省略该参数的单网写入使用单独的 PCB 副本。升级扩展后同步更新仓库源码，按发布页的 `SHA256SUMS.txt` 核对文件。[下载 0.6.1 安装压缩包（含 EEXT 与第三方许可）](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.6.1/ChatElectra-0.6.1-install.zip) · [单独的 EEXT、校验和与实机证据](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.1) · [配对工作台实测](tests/cases/locked-guard/README.md)
+下列安装步骤使用 **0.6.1**，在 LCEDA Pro 4.1.128 验证。需保留原理图关联时，在单网预览和写入都传 `copyScope: "board-with-schematic"`。这会在当前工程新增一个 Board，包含独立的 PCB、原理图和图页。普通多网与省略该参数的单网写入使用单独的 PCB 副本。升级扩展后同步更新仓库源码，按发布页的 `SHA256SUMS.txt` 核对文件。[下载 0.6.1 安装压缩包（含 EEXT 与第三方许可）](https://github.com/MRNOBODY-ZST/ChatElectra/releases/download/v0.6.1/ChatElectra-0.6.1-install.zip) · [单独的 EEXT、校验和与实机证据](https://github.com/MRNOBODY-ZST/ChatElectra/releases/tag/v0.6.1) · [配对工作台实测](tests/cases/locked-guard/README.md)
 
 1. 在 Windows 安装并打开嘉立创 EDA 专业版。本版本针对 **4.1.128** 开发，终端应能找到 `lceda-pro`。用 `lceda-pro doctor | Out-String` 检查客户端连接。
 2. 用 Node.js 22 或更新版本构建插件。在仓库根目录运行以下命令。

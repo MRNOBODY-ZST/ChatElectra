@@ -7,7 +7,7 @@ description: 按 TI SPRACU1A 只读核 AM64x、AM243x 的 DDR4/LPDDR4 拓扑、�
 
 按 [SPRACU1A 表 2-1、3-1 和脚注](references/spracu1a.md)核控制器及内存完整料号。DDR4 为 1 只 x16 或 2 只同料号 x8，LPDDR4 为 1 只单通道，其他组合不在本指南支持范围。LPDDR4 的 CK 与 ADDR_CTRL 要点对点且无端接，禁止位交换。DDR4 可在 byte 内交换数据位，以网表核每个 DDR0_ 引脚和 SDRAM 球。
 
-在线核 session 和 PCB UUID。按[逐章取证表](references/evidence.md)查实际分层、端点、拓扑、旁路、禁布区和电源。用 `kb_pdf_page` 核尺寸基准和表注，尤其是图 2-3、3-2。
+在线核 session 和 PCB UUID。按[逐章取证表](references/evidence.md)查实际分层、端点、拓扑、旁路、禁布区和电源。对照同版原始 PDF 页图核图 2-3、3-2 的尺寸基准与表注。`kb_pdf_page` 仅取已导入工程文档的物理页文本，缺图时标未核。
 
 ## 匹配判据
 

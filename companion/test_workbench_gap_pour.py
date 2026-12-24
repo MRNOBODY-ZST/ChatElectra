@@ -1,3 +1,4 @@
+import os
 import unittest
 from unittest.mock import patch
 
@@ -21,7 +22,7 @@ class GapPreview(unittest.TestCase):
 
     def test_unavailable_replay_returns_reason(self):
         from tempfile import TemporaryDirectory
-        with TemporaryDirectory() as tmp, patch.dict('os.environ', {'CHATELECTRA_POUR_CAPTURES':tmp}):
+        with TemporaryDirectory() as tmp, patch.object(os, "environ", {**os.environ, "CHATELECTRA_POUR_CAPTURES": tmp}):
             result=workbench_mcp.call_action(self.action,{**self.args,"captureId":"f"*32,"designSha256":"d"*64})
             self.assertEqual(result,{"status":"unknown","reason":"capture-not-found-or-incomplete"})
 

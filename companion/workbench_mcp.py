@@ -18,15 +18,26 @@ CLI = ROOT / "extension/scripts"
 TEXT = {"type":"string","minLength":1}
 NUMBER = {"type":"number"}
 PROTOCOLS = ("2024-11-05","2025-03-26","2025-06-18","2025-11-25")
-BOX = {"type":"object","properties":{k:NUMBER for k in ("left","bottom","right","top")},
+BOX = {"type":"object","description":"PCB 绝对坐标窗口，单位 mil，可为负值。left < right 且 bottom < top，须包含两端。",
+       "properties":{k:NUMBER for k in ("left","bottom","right","top")},
        "required":["left","bottom","right","top"],"additionalProperties":False}
-PLAN = {"session":TEXT,"boardId":TEXT,"layer":{"type":"integer","minimum":1},"bounds":BOX,
+PLAN = {"session":{**TEXT,"description":"list_visible_eda_sessions 确认的可见窗口。"},
+        "boardId":{**TEXT,"description":"该窗口当前活动的源 PCB UUID。"},
+        "layer":{"type":"integer","minimum":1,"description":"inspect_active_board 返回的未锁定信号层 ID，所有网共用此层。"},
+        "bounds":BOX,
         "copyScope":{"type":"string","enum":["pcb-only","board-with-schematic"],"description":"单网需要保留原理图关联时，在预览和写入阶段都指定 board-with-schematic。默认 pcb-only。"},
-        "nets":{"type":"array","minItems":1,"maxItems":3,"uniqueItems":True,"items":TEXT},
-        "gridMil":{"type":"number","exclusiveMinimum":0},"maxStates":{"type":"integer","minimum":1,"maximum":100000}}
+        "nets":{"type":"array","minItems":1,"maxItems":3,"uniqueItems":True,"items":TEXT,
+                "description":"1–3 个不同普通信号网的精确名称，每网一根飞线。排除差分和等长约束。"},
+        "gridMil":{"type":"number","exclusiveMinimum":0,"description":"搜索网格步长，单位 mil，默认 10。"},
+        "maxStates":{"type":"integer","minimum":1,"maximum":100000,"description":"每种网序的搜索状态预算，默认 20000。"}}
 BINDING = None
-REFILL = {"session":TEXT,"boardId":TEXT,"sourceBoardId":TEXT,"routeRequestId":TEXT}
+REFILL = {"session":TEXT,"boardId":{**TEXT,"description":"当前活动的配对布线副本 PCB UUID。"},
+          "sourceBoardId":{**TEXT,"description":"原始源 PCB UUID。"},
+          "routeRequestId":{**TEXT,"description":"创建该副本时 apply_route_copy 使用的 requestId。"}}
 NATIVE_REVIEW = {"session":TEXT,"boardId":TEXT,"jobId":TEXT,"baselineId":TEXT}
+RECOVERY = "异常时先用原始源 PCB UUID 和本次 requestId 查 route_copy_receipt 并核对工程，勿换号重发。"
+WRITE_OPERATIONS = {"apply_route_copy":None, "apply_route_copy_refill":"refill-route-copy",
+                    "save_reviewed_native_route_copy":"save-reviewed-native-route"}
 
 
 def descriptor(name, description, properties, optional=(), read_only=True, destructive=False):
@@ -37,11 +48,11 @@ def descriptor(name, description, properties, optional=(), read_only=True, destr
 
 TOOLS = [
     descriptor("list_visible_eda_sessions","首次接入时列出当前存活的可见 EDA 窗口，返回 session、工程路径和标题。按用户指定的工程选择会话后，再调用 inspect_active_board。",{}),
-    descriptor("create_local_project","用 0.8.0+ 插件在本机已有父目录创建新的 EPRJ3 工程及首块空白 Board。按返回路径打开可见窗口。重试保留 requestId。",
+    descriptor("create_local_project","用 0.8.0+ 插件在本机已有父目录创建 EPRJ3 工程及首块空白 Board。按返回路径用 open_local_project 打开可见窗口。同次插件激活内重试沿用 requestId，重启或结果未知时先查目录，避免重复创建。",
                {"session":TEXT,"folderPath":TEXT,"name":TEXT,"requestId":TEXT},read_only=False),
-    descriptor("open_local_project","通过官方 MCP 在可见窗口打开本地 EPRJ3 工程，已打开时返回其会话。用新 session 查询该窗口的插件。",
+    descriptor("open_local_project","按已有本地 .eprj3 文件的绝对路径打开可见窗口，已打开时复用会话。用返回的 session 和 list_project_boards 复核工程 UUID。多个窗口匹配时先用 list_visible_eda_sessions 区分。",
                {"projectPath":TEXT},read_only=False),
-    descriptor("create_project_board","用 0.8.0+ 插件在已确认的工程中新建空白 Board，返回 PCB、原理图、图页身份。用 open_project_board 显示新板。",
+    descriptor("create_project_board","用 0.8.0+ 插件在指定工程内新增空白配对 Board，返回 PCB、原理图、图页 UUID。用 open_project_board 显示新板。同次插件激活内沿用 requestId，结果未知或重启后先用 list_project_boards 查重。",
                {"session":TEXT,"projectId":TEXT,"requestId":TEXT},read_only=False),
     descriptor("list_project_boards","在选定的 0.7.0+ 插件会话中，从当前工程首页或画布枚举 Board、PCB、原理图及图页。可传 projectId 复核归属。",
                {"session":TEXT,"projectId":TEXT},("projectId",)),
@@ -55,14 +66,14 @@ TOOLS = [
                {"session":TEXT,"boardId":TEXT,"id":TEXT,"scaleRatio":{"type":"number","exclusiveMinimum":0}},read_only=False),
     descriptor("inspect_active_board","首次接入时用选定的 session 读取活动 PCB、工程 UUID、铜层、图元计数和桥接版本。已知板号时可传 boardId 核对当前活动板。",
                {"session":TEXT,"boardId":TEXT},("boardId",)),
-    descriptor("preview_routes","通过官方 EDA MCP 读取指定源 PCB，比较一至三条普通信号路径，返回候选与 baselineId。默认只读。",
+    descriptor("preview_routes","只读规划活动源 PCB 上 1–3 个单层普通网，适用于未布双焊盘或受支持的等宽直线断口，不换层。用 mil 矩形限定搜索。仅 planned 返回可用于整组写入的 baselineId。遇 partial、blocked 或 unsupported 时查看原因并调整方案。",
                PLAN,("gridMil","maxStates","copyScope")),
-    descriptor("apply_route_copy","按相同输入的 baselineId 和本次 requestId 创建并回读副本。单网可指定连同原理图复制。",
+    descriptor("apply_route_copy","经授权后原样沿用 preview_routes 的会话、源板、网、层、mil 窗口、选项及 baselineId。在工程内新增并保存布线副本，单网可连同原理图复制。源板或规则变化后重新预览。completed 后另核飞线与 DRC。" + RECOVERY,
                {**PLAN,"baselineId":TEXT,"requestId":TEXT},("gridMil","maxStates","copyScope"),False),
-    descriptor("inspect_route_net","从指定活动 PCB 读回指定网络的飞线、实际铜几何与是否有续页。",
+    descriptor("inspect_route_net","只读活动 PCB 的精确网名对应的铜几何和飞线，坐标为 mil。按各自 hasMore 分别把 geometry.nextCursor 传入 cursor、ratlines.nextCursor 传入 ratlineCursor。零飞线仍需核对连通与 DRC。",
                {"session":TEXT,"boardId":TEXT,"net":TEXT,"cursor":TEXT,"ratlineCursor":TEXT},("cursor","ratlineCursor")),
-    descriptor("preview_route_copy_refill","从本机已保存的配对单网布线回执核实来源。在活动副本只读枚举全部底层母区，返回 frame IDs 和 baselineId。boardId 填副本 UUID。",REFILL),
-    descriptor("apply_route_copy_refill","按重铺预览和明示的完整母区 ID，在活动的配对布线副本重铺底层并保存。用原布线源板 UUID 和本次 requestId 离线查询回执。",
+    descriptor("preview_route_copy_refill","用本机已保存的底层单网配对布线回执核实来源。在活动副本只读枚举物理层 2 的全部母区，返回 frames 和 baselineId。回执缺失时用源板与 routeRequestId 核查。",REFILL),
+    descriptor("apply_route_copy_refill","沿用 preview_route_copy_refill 的输入和 baselineId，须授权 frames 中全部母区 ID。直接重铺并保存当前配对副本的整个底层 2。另用独立 requestId，保存后冷重开核查飞线、DRC 和新制造图。" + RECOVERY,
                {**REFILL,"frameIds":{"type":"array","items":TEXT,"minItems":1,"uniqueItems":True},"baselineId":TEXT,"requestId":TEXT},
                read_only=False,destructive=True),
     descriptor("inspect_locked_enclosure","核查活动 PCB 上异网锁铜能否封住两个焊盘之间的所有板内走线。返回各物理铜层的闭环见证、端点内外侧或证据不足的原因。",
@@ -77,24 +88,29 @@ TOOLS = [
                 "additionalPourNets":{"type":"array","uniqueItems":True,"items":TEXT},
                 "captureId":{"type":"string","pattern":"^[0-9a-f]{32}$"}},
                ("session","captureId","designSha256","additionalPourNets"),False),
-    descriptor("inspect_placement_group","从指定活动 PCB 读取所选位号的原始 ID、绝对位姿及实际焊盘网名和位置。",
+    descriptor("inspect_placement_group","只读活动 PCB 上 1–32 个不同位号的 ID、锁定状态、绝对位姿和焊盘网名及位置。坐标用 mil，向右和向上为正，旋转用度。位号缺失或有重名时核对当前板。",
                {"session":TEXT,"boardId":TEXT,"refs":{"type":"array","items":TEXT,"uniqueItems":True,"minItems":1,"maxItems":32}}),
-    descriptor("route_copy_receipt","按源板 ID 和 requestId 查询本机已持久化的写入回执，编辑器关闭时也能查看。",
+    descriptor("route_copy_receipt","按原始源 PCB UUID 和本次 requestId 离线只读查询本机的布线、重铺或原生保存回执。partial、failed、outcome-unknown 或 no-local-record 都不能排除已有副本，先核工程。相同请求重放只读已有记录。",
                {"boardId":TEXT,"requestId":TEXT}),
-    descriptor("capture_native_route_baseline","原生 routeCopy 前，绑定活动源板的完整设计摘要、工程、打算提交的 requestId、网与层。本机保存只读基线。",{
+    descriptor("capture_native_route_baseline","原生 routeCopy 前只读活动源板，在本机写入基线文件。绑定工程、源板摘要、会话、计划使用的 routeRequestId、网与层。取得 baselineId 后保持源标签打开并沿用相同参数。",{
         "session":TEXT,"boardId":TEXT,"routeRequestId":TEXT,"nets":{"type":"array","items":TEXT,"minItems":1,"uniqueItems":True},
         "layers":{"type":"array","items":{"type":"integer","minimum":1},"minItems":1,"uniqueItems":True}},("layers",)),
-    descriptor("review_native_route_copy","保存前核对已完成 routeCopy 作业。boardId 填活动副本 UUID，临时读取源板并恢复副本。返回整板写集、计数和分页。inspectTargetLine 可从被拒绝的单网作业只读提取唯一目标直线并核对源板两根锚线。",{
+    descriptor("review_native_route_copy","routeStatus 为 completed 且无部分结果后，用活动副本 UUID、jobId、baselineId 核整板变更。临时激活源板并尝试恢复副本，不保存。按 offset 和 limit 分页，仅用 in-scope 的 reviewId 申请保存。inspectTargetLine 可核单网目标直线与源板两根锚线。",{
         **NATIVE_REVIEW,"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":100},
         "inspectTargetLine":{"type":"boolean"}},("offset","limit","inspectTargetLine")),
-    descriptor("save_reviewed_native_route_copy","按指定 reviewId 重新核对真实作业、源板和副本的完整写集；核验通过才调用原生保存并回读，用本次独立 requestId 重试。",
+    descriptor("save_reviewed_native_route_copy","沿用 review_native_route_copy 的活动副本、作业、基线与 in-scope 的 reviewId，使用独立 requestId。切换标签复核源板和副本的完整写集，核验通过才保存当前副本并回读。另查飞线和 DRC。" + RECOVERY,
                {**NATIVE_REVIEW,"reviewId":TEXT,"requestId":TEXT},read_only=False,destructive=True),
-    descriptor("preview_kicad_zone_import","只读本机 KiCad 板文件，检查格式 4 的重复零铺铜区时间戳。列出网、层、多轮廓母区、原始字节位置和候选摘要。",
+    descriptor("preview_kicad_zone_import","按本机 .kicad_pcb 绝对路径只读检查格式 4 的重复零铺铜区时间戳。列出网、层、多轮廓母区、原始字节位置和候选摘要。仅 ready 可准备副本。",
                {"sourcePath":TEXT}),
-    descriptor("prepare_kicad_zone_copy","按预览的源 SHA-256 在新路径生成导入候选文件。下一步在独立工程比较导入及实际重铺后的轮廓、飞线和完整 DRC。",
+    descriptor("prepare_kicad_zone_copy","按预览的源 SHA-256 在独立 .kicad_pcb 绝对路径写入候选文件，保留源板。相同内容可复用，已有其他文件时另选路径。下一步在独立工程比较导入及实际重铺后的轮廓、飞线和完整 DRC。",
                {"sourcePath":TEXT,"outputPath":TEXT,"sourceSha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}},
                read_only=False),
 ]
+
+
+def string_flag(flag, value):
+    # parseArgs treats a separate value like "-5V" as another option.
+    return [flag + "=" + value] if value.startswith("-") else [flag, value]
 
 
 def call_action(name, args):
@@ -184,10 +200,10 @@ def call_action(name, args):
         if type(args["layer"]) is not int or args["layer"]<1 or type(args.get("maxStates",20000)) is not int or not 1<=args.get("maxStates",20000)<=100000:
             raise ValueError("unexpected layer or search budget")
         command=["node",str(CLI/("plan-selected-net.mjs" if len(nets)==1 else "multi-net.mjs")),
-                 "--session",args["session"],"--board",args["boardId"],"--layer",str(args["layer"]),
+                 *string_flag("--session",args["session"]),*string_flag("--board",args["boardId"]),"--layer",str(args["layer"]),
                  "--bounds="+",".join(str(v) for v in (left,bottom,right,top))]
         for net in nets:
-            command.extend(["--net",net])
+            command.extend(string_flag("--net",net))
         for field,flag in (("gridMil","--grid-mil"),("maxStates","--max-states"),("copyScope","--copy-scope")):
             if field in args: command.extend([flag,str(args[field])])
         if BINDING and any(args[k]!=BINDING[k] for k in ("nets","layer","bounds")):
@@ -195,7 +211,7 @@ def call_action(name, args):
         if name=="apply_route_copy":
             if not isinstance(args["baselineId"],str) or not re.fullmatch(r"[0-9a-f]{64}",args["baselineId"]):
                 raise ValueError("expected a preview baselineId")
-            command.extend(["--apply","--baseline",args["baselineId"],"--request-id",args["requestId"]])
+            command.extend(["--apply","--baseline",args["baselineId"],*string_flag("--request-id",args["requestId"])])
         input_json=None
 
     def execute():
@@ -203,10 +219,19 @@ def call_action(name, args):
                             env={**os.environ,"CHATELECTRA_PYTHON":sys.executable})
         if proc.returncode and not proc.stdout.strip():
             raise ValueError(proc.stderr.strip() or f"child exited {proc.returncode}")
-        return json.loads(proc.stdout)
+        result=json.loads(proc.stdout)
+        if not proc.returncode:
+            return result
+        reason=f"child exited {proc.returncode}"
+        if name=="apply_route_copy":
+            # Both planner CLIs emit structured non-success receipts on exit 2.
+            if isinstance(result,dict) and result.get("state") in ("partial","failed"):
+                return result
+            return write_receipts.unconfirmed(args["boardId"],args["requestId"],result,reason)
+        return {"status":"error","reason":reason,"hostReceipt":result}
 
     result=write_receipts.dispatch(args,execute) if name=="apply_route_copy" else execute()
-    if name=="apply_route_copy" and BINDING and result.get("copyId"):
+    if name=="apply_route_copy" and BINDING and write_receipts.named(result.get("copyId")):
         BINDING["boards"].add(result["copyId"])
     return result
 
@@ -215,6 +240,16 @@ def evaluation_event(fields):
     if BINDING and BINDING.get("traceFile"):
         with Path(BINDING["traceFile"]).open("a",encoding="utf8") as out:
             print(json.dumps(fields,ensure_ascii=False),file=out)
+
+
+def action_failed(name, data):
+    if name=="route_copy_receipt":
+        return False  # A successful lookup can describe an unsuccessful write.
+    if name in WRITE_OPERATIONS:
+        return data.get("operation")!=WRITE_OPERATIONS[name] or not write_receipts.completed(data)
+    if name=="capture_native_route_baseline":
+        return data.get("status")!="captured" or not workbench_native_scope.key(data.get("baselineId"))
+    return data.get("status")=="error" or data.get("ok") is False
 
 
 def serve():
@@ -228,28 +263,40 @@ def serve():
             continue
         reply={"jsonrpc":"2.0","id":request["id"]}
         method=request.get("method")
+        params=request.get("params",{})
+        if method in ("initialize","tools/call") and not isinstance(params,dict):
+            reply["error"]={"code":-32602,"message":"params must be an object"}
+            print(json.dumps(reply),flush=True)
+            continue
         if method=="initialize":
-            proposed=request.get("params",{}).get("protocolVersion")
+            proposed=params.get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
             reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.12.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}
         elif method=="tools/call":
-            params=request.get("params") or {}
             evaluation_event({"tool":params.get("name"),"event":"started","args":params.get("arguments")})
             try:
                 data=call_action(params["name"],params.get("arguments",{}))
+                if not isinstance(data,dict):
+                    raise ValueError("expected a structured action result")
+                failed=action_failed(params["name"],data)
+                screenshot=not failed and params["name"] in ("capture_board_view","show_board_object")
                 evaluation_event({"tool":params.get("name"),"event":"returned","args":params.get("arguments"),
                                   "status":data.get("status") or data.get("state"),"reason":data.get("reason"),"copyId":data.get("copyId"),
                                   **({"imageSha256":data["sha256"],"imageBytes":data["byteLength"],"boardId":data["boardId"]}
-                                     if params["name"] in ("capture_board_view","show_board_object") else {})})
-                image=data.pop("image") if params["name"] in ("capture_board_view","show_board_object") else None
+                                     if screenshot else {})})
+                image=data["image"] if screenshot else None
+                if screenshot:
+                    data={k:v for k,v in data.items() if k!="image"}
                 content=[{"type":"text","text":json.dumps(data,ensure_ascii=False)}]
                 if image is not None:
                     content.append(image)
                 reply["result"]={"content":content}
-            except (KeyError,ValueError,TypeError,OSError,sqlite3.Error,subprocess.TimeoutExpired) as exc:
+                if failed:
+                    reply["result"]["isError"]=True
+            except (KeyError,ValueError,TypeError,OverflowError,OSError,sqlite3.Error,subprocess.TimeoutExpired) as exc:
                 evaluation_event({"tool":params.get("name"),"event":"failed","reason":str(exc)[:500]})
                 reply["result"]={"isError":True,"content":[{"type":"text","text":str(exc)}]}
         else:

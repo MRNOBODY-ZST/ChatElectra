@@ -22,27 +22,32 @@ def string(description):
 
 OBSERVATION_FIELDS = {
     "device":string("已确认的控制器料号"), "interface":string("native-usb 表示该控制器的原生 USB"),
-    "pairConfirmed":{"type":"boolean"}, "pairNets":{"type":"array","items":{"type":"string"}},
-    "boardRevision":string("明确的输入板版本"), "referenceLayer":string("当前对参考的平面"),
-    "solverReport":string("已有场求解报告的标识"), **{key:{"type":"number"} for key in (
-        "dielectricHeightMm","dielectricDk","copperThicknessUm","traceWidthMm","pairGapMm","predictedOhm")},
+    "pairConfirmed":{"type":"boolean","description":"仅在从本版引脚与网络核实后填 true"},
+    "pairNets":{"type":"array","items":{"type":"string"},"minItems":2,"maxItems":2,"uniqueItems":True},
+    "boardRevision":string("固定板版或哈希，排除 latest、HEAD 等浮动别名"), "referenceLayer":string("当前对参考的平面"),
+    "solverReport":string("同版场求解报告标识"),
+    **{key:{"type":"number","description":label,"exclusiveMinimum":0} for key,label in (
+        ("dielectricHeightMm","至参考层介质厚度 mm"), ("dielectricDk","该介质的相对介电常数"),
+        ("copperThicknessUm","成品铜厚 μm"), ("traceWidthMm","单根线宽 mm"),
+        ("pairGapMm","两线边缘间距 mm"), ("predictedOhm","报告给出的差分阻抗 Ω"))},
 }
 TOOLS = {
-    "kb_search": ("离线检索工程知识。默认 lceda-pro，厂商/夹具数值需要先确认适用范围。", object_schema({
+    "kb_search": ("离线检索，默认 lceda-pro。核对 hits 的适用条件和引用。no_evidence 时先核 scope，勿套用其他型号。", object_schema({
         "query": {**string("中文、英文或精确标识符"),"minLength":1,"maxLength":512},
         "scope":string("通过 kb_scopes 获取范围"), "limit":{"type":"integer","minimum":1,"maximum":20},
         "mode":{"type":"string","enum":["lexical","vector","hybrid"]}}, ["query"])),
-    "kb_show": ("取出一张知识卡的完整适用条件、原文和引用。", object_schema({"id":string("知识卡 ID")}, ["id"])),
-    "kb_pdf_page": ("按本机工程文档的哈希和物理页码回读 PDF 文本，每次最多 8000 个字符。", object_schema({
+    "kb_show": ("已知 ID 时直接取原卡与引用。未命中返回 no_evidence，可用 kb_scopes 查 ID。", object_schema({"id":string("知识卡 ID")}, ["id"])),
+    "kb_pdf_page": ("仅读已导入 project: 文档的物理页文本，页码从 1 开始。每次最多 8000 字符，按 nextOffset 续读至 null。核图需查原页。", object_schema({
         "scope": string("引用中的 project:<名称>"), "document": string("文档 ID"),
         "sha256": string("原 PDF 文件 SHA-256"), "page": {"type":"integer","minimum":1},
         "offset": {"type":"integer","minimum":0}}, ["scope","document","sha256","page"])),
-    "kb_scopes": ("用板名、料号或主题筛选目录。matchingCards 提供内置卡 ID、标题和范围，可用 kb_show 读原文。"
+    "kb_scopes": ("空参列目录。填 match 按板名、料号或主题找卡，分页需相同 match。matchingCards 含可直接 kb_show 的 ID。"
                   "本机导入的文档按当前标题、文档 ID 和工程范围匹配。用 scopes 中的 project: 范围调用 kb_search。", object_schema({
         "match": {**string("目录筛选词，例如 TinyFPGA 或 KEY1"), "minLength":1, "maxLength":128},
         "offset": {"type":"integer", "minimum":0, "description":"按同一 match 使用上一页的 nextOffset"},
-        "limit": {"type":"integer", "minimum":1, "maximum":20, "description":"内置卡片每页数量，默认 8"}})),
-    "kb_check_impedance": ("比较用户给出的 ESP32-S3 原生 USB 阻抗预测与厂商范围，缺少输入时返回 unknown。",
+        "limit": {"type":"integer", "minimum":1, "maximum":20, "description":"有 match 时内置卡片每页数量，默认 8"}})
+                  | {"if":{"required":["match"]}, "else":{"properties":{"offset":{"const":0}, "limit":{"const":8}}}}),
+    "kb_check_impedance": ("仅比较 ESP32-S3 原生 USB 同版场求解预测和厂商范围。缺证据返回 unknown 和 missing，型号或接口不符返回 inapplicable。未计算阻抗或验证实板。",
                            object_schema({"observation":object_schema(OBSERVATION_FIELDS)}, ["observation"])),
     "kb_check_ddr4_skew": ("按 TI SPRACU1A DRS37 复核已确认 DDR4 字节的八条偏斜。rule.inclusiveMaxAbsPs 为原厂允许上限，reportedPeak 为本报告的实录峰值。缺少引脚、板版或配对参考时返回 unknown。",
                            object_schema({"observation": ddr4_skew.SCHEMA}, ["observation"])),

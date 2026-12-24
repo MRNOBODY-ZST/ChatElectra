@@ -1,5 +1,5 @@
 import { activeBoard, BoardAccessError, verifyFocus } from './board-context';
-import { canvasDigest, canvasRecords, openVerifiedBoardCopy, openVerifiedCopy, verifyBoardCopyPairs, type BoardWriteGate, type CanvasRecords } from './board-copy';
+import { canvasDigest, canvasRecords, openVerifiedBoardCopy, openVerifiedCopy, sameCanvas, verifyBoardCopyPairs, type BoardWriteGate, type CanvasRecords } from './board-copy';
 import { readBoardPair, type BoardPair } from './board-pair';
 import { checkRouteLayers } from './route-options';
 
@@ -145,7 +145,7 @@ export function createPathWriter(api: EDA, gate: BoardWriteGate) {
         if ((await api.pcb_Net.getNet(net))?.net !== net) throw new BoardAccessError('UNKNOWN_NET', '当前板上没有该网络：' + net);
       }
       await checkRouteLayers(api, layers);
-      const original = await canvasRecords(api);
+      const original = await canvasRecords(api, source.uuid);
       let copy: IDMT_EditorDocumentItem;
       if (paths[0].copyScope === 'board-with-schematic') {
         if (!source.parentProjectUuid || !await api.dmt_Project.waitForReady(source.parentProjectUuid)) {
@@ -183,22 +183,34 @@ export function createPathWriter(api: EDA, gate: BoardWriteGate) {
       }
       await verifyFocus(api, copy);
       result.geometryVerified = true;
-      const after = await canvasRecords(api);
+      const after = await canvasRecords(api, copy.uuid);
       await verifyFocus(api, copy);
       if (!changesMatchPaths(original, after, paths)) {
         throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '回读发现受保护记录变化、原有铜线缺失或出现指定路径以外的铜线。副本保留供核查。');
       }
-      result.protectedRecordsVerified = true;
       if (result.sourcePair && result.copyPair) {
         await verifyBoardCopyPairs(api, result.sourcePair, result.copyPair);
         await verifyFocus(api, copy);
+        if (!sameCanvas(after, await canvasRecords(api, copy.uuid))) {
+          result.geometryVerified = false;
+          throw new BoardAccessError('PROTECTED_RECORD_CHANGED', '核对原理图配对期间副本发生变化，未保存。');
+        }
+        await verifyFocus(api, copy);
       }
-      if (!await api.pcb_Document.save()) throw new BoardAccessError('COPY_SAVE_FAILED', '铜线回读已通过，但副本保存未获确认。');
+      result.protectedRecordsVerified = true;
+      if (await api.pcb_Document.save() !== true) throw new BoardAccessError('COPY_SAVE_FAILED', '铜线回读已通过，但副本保存未获确认。');
       result.saved = true;
       await verifyFocus(api, copy);
-      if (result.copyPair) result.savedDesignSha256 = canvasDigest(after);
+      const savedRecords = await canvasRecords(api, copy.uuid);
+      await verifyFocus(api, copy);
+      if (!sameCanvas(after, savedRecords)) {
+        throw new BoardAccessError('SAVE_READBACK_CHANGED', '保存后活动副本的原生记录与已核验的布线结果不同。请检查副本。');
+      }
+      if (result.copyPair) result.savedDesignSha256 = canvasDigest(savedRecords);
       result.state = 'completed';
     } catch (error) {
+      // A confirmed save survives a failed readback. The earlier checks no longer describe the saved copy.
+      if (result.saved) result.geometryVerified = result.protectedRecordsVerified = false;
       result.state = dispatched || result.copyBoardName ? 'partial' : 'failed';
       result.error = { code: error instanceof BoardAccessError ? error.code : 'PATH_HOST_ERROR',
         message: error instanceof Error ? error.message : String(error) };

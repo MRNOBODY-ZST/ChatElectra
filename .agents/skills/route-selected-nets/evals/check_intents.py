@@ -10,6 +10,79 @@ import tempfile
 import tomllib
 
 
+def parse_json(text):
+    """Keep the standalone Skill evaluators strict without requiring the repository harness."""
+    def unique(pairs):
+        data = dict(pairs)
+        if len(data) != len(pairs):
+            raise ValueError("Duplicate field")
+        return data
+
+    data = json.loads(text, object_pairs_hook=unique)
+    json.dumps(data, allow_nan=False, ensure_ascii=False).encode()
+    return data
+
+
+def completed_turn(stdout, output, preview=None):
+    """Accept one finished Codex turn, with only explicitly authorized empty-argument tool calls."""
+    started = done = False
+    pending, finished, calls = set(), set(), []
+    final = None
+    for line in stdout.splitlines():
+        if not line.strip():
+            continue
+        event = parse_json(line)
+        kind = event["type"]
+        if done or kind in ("error", "turn.failed") or event.get("error") is not None:
+            raise ValueError("Failed or extraneous Codex event")
+        if kind == "turn.started":
+            if started:
+                raise ValueError("Multiple Codex turns")
+            started = True
+        elif kind == "turn.completed":
+            if event.get("status") not in (None, "completed"):
+                raise ValueError("Contradictory Codex turn status")
+            done = True
+        elif kind in ("item.started", "item.updated", "item.completed"):
+            item = event["item"]
+            expected = "completed" if kind == "item.completed" else "in_progress"
+            if item.get("error") is not None or item.get("status") not in (None, expected):
+                raise ValueError("Failed Codex item")
+            if item["type"] == "agent_message" and kind == "item.completed":
+                final = item.get("text") if not pending else None
+            elif item["type"] == "mcp_tool_call" and preview is not None:
+                final = None
+                key = item.get("id")
+                args = item.get("arguments")
+                if isinstance(args, str):
+                    args = parse_json(args)
+                if (not isinstance(key, str) or not key or key in finished or args != {}
+                        or (item.get("server"), item.get("tool")) != preview):
+                    raise ValueError("Unexpected or duplicate preview call")
+                if kind == "item.completed":
+                    result = item.get("result") or {}
+                    content = result.get("content", [])
+                    if (item.get("status") != "completed" or result.get("isError", False) is not False
+                            or len(content) != 1 or content[0].get("type") != "text"):
+                        raise ValueError("Missing successful preview result")
+                    calls.append(parse_json(content[0]["text"]))
+                    pending.discard(key)
+                    finished.add(key)
+                elif kind == "item.started" and key not in pending:
+                    pending.add(key)
+                elif kind != "item.updated" or key not in pending:
+                    raise ValueError("Invalid preview call sequence")
+            elif item["type"] not in ("reasoning", "agent_message", "todo_list"):
+                raise ValueError("Unauthorized action in model evaluation")
+        elif kind != "thread.started":
+            raise ValueError("Unexpected Codex event")
+    if not done or pending or (preview and not calls) or not isinstance(final, str):
+        raise ValueError("Incomplete Codex turn, answer or tool call")
+    if final.strip() != output.read_text(encoding="utf-8").strip():
+        raise ValueError("Final message and output file differ")
+    return parse_json(final.strip().removeprefix('```json').removesuffix('```').strip()), calls
+
+
 def main():
     skill = Path(__file__).resolve().parents[1]
     cases = json.loads((skill / "evals/intents.json").read_text(encoding="utf-8"))
@@ -28,8 +101,9 @@ def main():
     executable = shutil.which("codex.cmd" if os.name == "nt" else "codex") or shutil.which("codex")
     if not executable:
         raise RuntimeError("Codex CLI unavailable")
-    args = [executable, "exec", "--ephemeral", "-s", "read-only", "--skip-git-repo-check",
-            "--json", "-c", 'model_reasoning_effort="low"']
+    args = [executable, "-a", "never", "exec", "--ephemeral", "-s", "read-only", "--skip-git-repo-check",
+            "--json", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
+            "-c", 'web_search="disabled"', "-c", 'model_reasoning_effort="low"']
     for server in config.get("mcp_servers", {}):
         if not re.fullmatch(r"[A-Za-z0-9_-]+", server):
             raise ValueError("Cannot disable an MCP server with a nonstandard identifier in this evaluation")
@@ -40,12 +114,7 @@ def main():
                              capture_output=True, text=True, encoding="utf-8", timeout=120)
         if run.returncode:
             raise RuntimeError(f"Codex CLI exited with code {run.returncode}. Check local model access.")
-        for line in run.stdout.splitlines():
-            event = json.loads(line)
-            if event.get("item", {}).get("type") in {"command_execution", "mcp_tool_call", "file_change"}:
-                raise RuntimeError("A tool was used in a classification-only run")
-        answer = output.read_text(encoding="utf-8").strip()
-        actual = json.loads(answer.removeprefix('```json').removesuffix('```').strip())
+        actual, _ = completed_turn(run.stdout, output)
     if not isinstance(actual, dict) or set(actual) != set(requests):
         raise ValueError("Model must return exactly one decision per case")
     matched = 0

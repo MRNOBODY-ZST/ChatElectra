@@ -36,6 +36,25 @@ describe('external.chatElectra contract', () => {
     }
   });
 
+  it('accepts a group continuation with the original DRC timestamp through the registered API', async () => {
+    const { api, functions, register } = registry();
+    const report = { state: 'passed', totalCount: 0, failedItems: 0, violations: [], checkedAt: 40 };
+    const groups = Array.from({ length: 101 }, (_, i) => ({ name: 'g' + i, count: 0 }));
+    Object.assign(api, {
+      dmt_SelectControl: { getCurrentDocumentInfo: async () => ({ documentType: 3, uuid: 'p', tabId: 't' }) },
+      pcb_Drc: { checkDetailed: async () => ({ ...report, groups }), getDrcResult: async () => report },
+    });
+    registerBridge(api);
+    const run = functions.get('runDrc')!;
+    expect(register.mock.calls.find(c => c[1] === 'runDrc')![3].params)
+      .toContainEqual(expect.objectContaining({ name: 'groupOffset', required: false }));
+    await expect(run({ boardId: 'p' })).resolves.toMatchObject({ groupsTruncated: true, nextGroupOffset: 100 });
+    await expect(run({ boardId: 'p', groupOffset: 100, expectedCheckedAt: 40 })).resolves.toMatchObject({
+      groups: [groups[100]], groupsTruncated: false,
+    });
+    await expect(run({ boardId: 'p', groupOffset: 0.5 })).rejects.toThrow('INVALID_INPUT');
+  });
+
   it('removes registrations from an interrupted activation', () => {
     const { api, register } = registry();
     register.mockImplementationOnce(() => {}).mockImplementationOnce(() => { throw new Error('editor stopped'); });

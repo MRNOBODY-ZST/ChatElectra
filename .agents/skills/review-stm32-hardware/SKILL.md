@@ -1,6 +1,6 @@
 ---
 name: review-stm32-hardware
-description: 按 ST AN5373 审 STM32U5 供电、启动与调试，查 STM32F411 的 I²C 时钟、引脚复用与 ROM 下载，按 AN2867、AN1709 复核适用的 STM32 时钟和 EMC。只读。
+description: 按 ST AN5373 审 STM32U5 供电、启动与调试，按 AN2867、AN1709 复核适用的 STM32 时钟和 EMC。只读。
 ---
 
 # 审查 STM32 单片机的硬件设计
@@ -9,7 +9,7 @@ description: 按 ST AN5373 审 STM32U5 供电、启动与调试，查 STM32F411 
 
 ## 供电、启动与调试
 
-[AN5373 Rev 7](references/an5373.md) **限表列 STM32U5**。其他系列查各自硬件指南。F411 的总线速率、引脚复用和下载异常另查 [I²C 时钟与 ROM 入口](references/f411-clock-boot.md)。区分带 SMPS 的 VDD11 与其他封装的 VCAP，核实实际使用 SMPS 还是 LDO，逐轨检查 VDDA、VDDUSB、VDDIO2、VBAT、VREF+ 和上电顺序。明确 BOOT0 的来源、TrustZone、SWD/JTAG 和复位配置。
+[AN5373 Rev 7](references/an5373.md) **限表列 STM32U5**。F411 等其他系列查各自硬件指南。区分带 SMPS 的 VDD11 与其他封装的 VCAP，核实实际使用 SMPS 还是 LDO，逐轨检查 VDDA、VDDUSB、VDDIO2、VBAT、VREF+ 和上电顺序。明确 BOOT0 的来源、TrustZone、SWD/JTAG 和复位配置。
 
 按物理 VDD 逐脚查 100 nF 和对应 VSS，多个脚共用地也逐支路查。整包 10 µF 为典型值，下限 4.7 µF。VDD11 电容的地端要追到 VSSSMPS。
 

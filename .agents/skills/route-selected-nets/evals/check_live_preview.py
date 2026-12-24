@@ -13,6 +13,8 @@ import time
 import tomllib
 from zipfile import ZipFile
 
+from check_intents import completed_turn, parse_json
+
 ROOT_SKILL = Path(__file__).resolve().parents[1]
 ROOT = ROOT_SKILL.parents[2]
 PLANNER = ROOT / "extension/scripts/plan-selected-net.mjs"
@@ -32,18 +34,18 @@ def native(session, directory, code, args):
 
 def cli(*args):
     data = json.loads(process(["lceda-pro", *args]))
-    if not data["ok"]:
-        raise RuntimeError(data["error"])
+    if data.get("ok") is not True:
+        raise RuntimeError(data.get("error", "Unconfirmed CLI result"))
     return data["value"]
 
 
 def planner_server(binding):
     """The child can only preview one fixed fixture. Its tool schema accepts no arguments."""
-    cfg = json.loads(binding.read_text(encoding="utf-8"))
-    args = ["node", str(PLANNER), "--session", cfg["session"], "--board", cfg["boardId"], "--net",
-            cfg["net"], "--layer", str(cfg["layer"]), "--bounds", cfg["bounds"]]
+    cfg = parse_json(binding.read_text(encoding="utf-8"))
+    args = ["node", str(PLANNER), "--session=" + cfg["session"], "--board=" + cfg["boardId"],
+            "--net=" + cfg["net"], "--layer=" + str(cfg["layer"]), "--bounds=" + cfg["bounds"]]
     for line in sys.stdin:
-        req = json.loads(line)
+        req = parse_json(line)
         if "id" not in req:
             continue
         response = {"jsonrpc": "2.0", "id": req["id"]}
@@ -54,9 +56,10 @@ def planner_server(binding):
             response["result"] = {"tools": [{"name": TOOL, "description": "通过官方 LCEDA MCP 只读计算当前 LED_SIG 测试板的候选。",
                 "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
                 "annotations": {"readOnlyHint": True, "destructiveHint": False}}]}
-        elif req["method"] == "tools/call" and req.get("params", {}).get("name") == TOOL and not req["params"].get("arguments"):
+        elif (req["method"] == "tools/call" and req.get("params", {}).get("name") == TOOL
+              and req["params"].get("arguments", {}) == {}):
             try:
-                plan = json.loads(process(args))
+                plan = parse_json(process(args))
                 binding.with_suffix(".preview.json").write_text(json.dumps(plan), encoding="utf-8")
                 response["result"] = {"content": [{"type": "text", "text": json.dumps(plan)}]}
             except Exception as error:
@@ -74,7 +77,7 @@ def ask_model(directory, binding, prompt):
         raise RuntimeError("Codex CLI unavailable")
     args = [executable, "-a", "never", "exec", "--ephemeral", "-s", "read-only", "--skip-git-repo-check",
             "--json", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
-            "-c", 'model_reasoning_effort="low"']
+            "-c", 'web_search="disabled"', "-c", 'model_reasoning_effort="low"']
     config_path = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "config.toml"
     config = tomllib.loads(config_path.read_text(encoding="utf-8-sig")) if config_path.is_file() else {}
     for name in config.get("mcp_servers", {}):
@@ -87,37 +90,85 @@ def ask_model(directory, binding, prompt):
         args.extend(["-c", f"mcp_servers.routing_eval.{key}={json.dumps(value)}"])
     out = directory / "answer.json"
     raw = process([*args, "-o", str(out), "-"], input=prompt, cwd=directory, timeout=120)
-    completed = [e["item"] for e in map(json.loads, raw.splitlines()) if e.get("type") == "item.completed"]
-    calls = [item for item in completed if item.get("type") == "mcp_tool_call"]
-    assert any(item.get("server") == "routing_eval" and item.get("tool") == TOOL and
-               item.get("status") == "completed" and not item.get("error") for item in calls), [
-                   (i.get("type"), i.get("tool"), i.get("status"), str(i.get("error"))[:180]) for i in completed]
-    assert all(item.get("type") not in ("command_execution", "file_change") for item in completed)
-    answer = json.loads(out.read_text(encoding="utf-8").strip().removeprefix('```json').removesuffix('```').strip())
+    answer, calls = completed_turn(raw, out, ("routing_eval", TOOL))
+    recorded = parse_json(binding.with_suffix(".preview.json").read_text(encoding="utf-8"))
+    if any(plan != recorded for plan in calls):
+        raise ValueError("Tool results differ from the bound planner record")
     return answer, len(calls), config.get("model")
 
 
+def check_preview(bound, rect, pads, plan, answer):
+    def number(n):
+        return type(n) in (int, float) and math.isfinite(n)
+
+    if (not isinstance(plan, dict) or not isinstance(answer, dict) or plan.get("status") != "planned"
+            or any(plan.get(k) != bound[k] for k in ("boardId", "net", "layer")) or plan.get("bounds") != rect
+            or type(plan.get("layer")) is not int
+            or not isinstance(plan.get("baselineId"), str) or not re.fullmatch("[0-9a-f]{64}", plan["baselineId"])
+            or not number(plan.get("widthMil")) or plan["widthMil"] <= 0 or not number(plan.get("lengthMil"))
+            or not isinstance(plan.get("points"), list) or len(plan["points"]) < 2):
+        raise ValueError("Missing planned route for the bound board, net, layer and window")
+    if (any(answer.get(key) != plan[key] for key in ("status", "points", "widthMil", "baselineId"))
+            or not number(answer.get("lengthMil")) or not math.isclose(answer["lengthMil"], plan["lengthMil"], abs_tol=0.01)):
+        raise ValueError("Model did not report the planned route")
+    points = []
+    for p in plan["points"]:
+        if (not isinstance(p, dict) or not number(p.get("x")) or not number(p.get("y"))
+                or not rect["left"] <= p["x"] <= rect["right"] or not rect["bottom"] <= p["y"] <= rect["top"]):
+            raise ValueError("Invalid point or point outside the preview window")
+        points.append((p["x"], p["y"]))
+    if sorted((points[0], points[-1])) != sorted(tuple(p) for p in pads):
+        raise ValueError("Preview does not connect the fixture pads")
+    if not math.isclose(sum(math.dist(a, b) for a, b in zip(points, points[1:])), plan["lengthMil"], abs_tol=0.001):
+        raise ValueError("Preview length does not match its points")
+
+
+def fixture_session(row, project):
+    return (row.get("headless") is True and isinstance(row.get("path"), str)
+            and Path(row["path"]).resolve() == project)
+
+
+def verify_owner(sid, project):
+    matches = [row for row in cli("session", "list") if row.get("sessionId") == sid]
+    if len(matches) != 1 or matches[0].get("status") != "alive" or not fixture_session(matches[0], project):
+        raise RuntimeError("Cannot confirm the disposable headless fixture session")
+
+
 def evaluate(directory):
+    target = directory.resolve() / "fixture"
+    if target.exists():
+        raise ValueError("Fixture directory must be new")
     fixture = json.loads(process(["node", str(ROOT / "extension/scripts/routing-benchmark.mjs"),
-                                  "--export", str(directory / "fixture")]))
-    opened = cli("open", "--path", fixture["projectPath"], "--headless", "true")
-    assert opened["headless"] and Path(opened["path"]).resolve() == Path(fixture["projectPath"]).resolve()
-    sid, pcb = opened["sessionId"], fixture["pcbId"]
+                                  "--export", str(target)]))
+    project = Path(fixture["projectPath"]).resolve()
+    pcb = fixture["pcbId"]
+    if (project.parent != target or not project.is_file() or project.suffix.lower() != ".eprj3"
+            or not isinstance(pcb, str) or not pcb.strip()):
+        raise ValueError("Unexpected exported fixture")
     board = json.loads((ROOT / "tests/cases/locked-guard/board.json").read_text(encoding="utf-8"))
     rect = board["cases"]["detour"]
     bounds = ",".join(str(rect[k]) for k in ("left", "bottom", "right", "top"))
-    bound = {"session": sid, "boardId": pcb, "net": board["net"], "bounds": bounds, "layer": board["layer"]}
-    invoke = lambda code: native(sid, directory, code, {"id": pcb, "net": board["net"]})
+    prior = {row["sessionId"] for row in cli("session", "list")}
+    opened = cli("open", "--path", str(project), "--headless", "true")
+    sid = opened.get("sessionId")
+    if not isinstance(sid, str) or not sid.strip() or sid in prior or not fixture_session(opened, project):
+        raise RuntimeError("LCEDA did not open a new hidden session for this fixture")
+    verify_owner(sid, project)
     try:
-        invoke("""const id=__CLI__.args.id; let tab;
+        bound = {"session": sid, "boardId": pcb, "net": board["net"], "bounds": bounds, "layer": board["layer"]}
+        invoke = lambda code: native(sid, directory, code, {"id": pcb, "net": board["net"]})
+        ready = invoke("""const id=__CLI__.args.id; let tab;
           for(let i=0;i<40&&!tab;i++){tab=await eda.dmt_EditorControl.openDocument(id);if(!tab)await new Promise(r=>setTimeout(r,250));}
           if(!tab||!await eda.dmt_EditorControl.waitForDocumentReady(tab,15000)||
             (await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==id)throw Error('wrong test board');return true;""")
+        if ready is not True:
+            raise RuntimeError("Fixture PCB not confirmed")
         pkg = json.loads((ROOT / "extension/package.json").read_text(encoding="utf-8"))
         with ZipFile(ROOT / "extension/build" / f"{pkg['name']}-{pkg['version']}.eext") as archive:
             manifest = json.loads(archive.read("extension.json"))
             bundle = archive.read(manifest["entry"].removeprefix("./") + ".js").decode()
-        invoke(bundle + "\nedaEsbuildExportName.activate();return true;")
+        if invoke(bundle + "\nedaEsbuildExportName.activate();return true;") is not True:
+            raise RuntimeError("Fixture extension activation not confirmed")
         def snapshot():
             result = invoke("""const id=__CLI__.args.id;if((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==id)throw Error('wrong board');
                 return {documents:(await eda.dmt_Pcb.getAllPcbsInfo()).map(b=>b.uuid).sort(),
@@ -133,10 +184,13 @@ def evaluate(directory):
                     continue
                 header.pop("ticket", None)
                 records.append(json.dumps([header, json.loads(body.removesuffix("|"))], sort_keys=True))
+            if not records:
+                raise ValueError("Empty fixture design snapshot")
             result["designDigest"] = hashlib.sha256("\n".join(sorted(records)).encode()).hexdigest()
             return result
         before = snapshot()
-        assert before["documents"] == [pcb]
+        if before["documents"] != [pcb] or sorted(before["pads"]) != sorted([p["x"], p["y"]] for p in board["pads"]):
+            raise ValueError("Unexpected fixture PCB or endpoint inventory")
         model_dir = directory / "model"
         model_dir.mkdir()
         binding = directory / "binding.json"
@@ -147,23 +201,22 @@ def evaluate(directory):
                   "请从工具获取结果，不要估算。以 JSON 返回 status、points、widthMil、lengthMil、baselineId。\n"
                   + (ROOT_SKILL / "SKILL.md").read_text(encoding="utf-8"))
         start = time.monotonic()
-        answer, calls, model = ask_model(model_dir, binding, prompt)
-        seconds = round(time.monotonic() - start, 2)
-        plan = json.loads(binding.with_suffix(".preview.json").read_text(encoding="utf-8"))
-        assert plan["status"] == answer["status"] == "planned"
-        for key in ("points", "widthMil", "baselineId"):
-            assert answer[key] == plan[key], key
-        assert math.isclose(answer["lengthMil"], plan["lengthMil"], abs_tol=0.01)
-        points = [(p["x"], p["y"]) for p in plan["points"]]
-        assert sorted((points[0], points[-1])) == sorted(tuple(p) for p in before["pads"])
-        assert math.isclose(sum(math.dist(a,b) for a,b in zip(points,points[1:])), plan["lengthMil"], abs_tol=0.001)
-        assert snapshot() == before, "fixture changed during model preview"
-        print(json.dumps({"ok": True, "configuredModel": model, "modelSeconds": seconds, "completedMcpToolCalls": calls,
-                          "boardId": pcb, "fixture": board["name"], "bridgeVersion": pkg["version"], "answer": answer,
-                          "sourceSha256": before["designDigest"], "additionalCopies": 0}, ensure_ascii=False, indent=2))
+        try:
+            answer, calls, model = ask_model(model_dir, binding, prompt)
+            seconds = round(time.monotonic() - start, 2)
+        finally:
+            if snapshot() != before:
+                raise ValueError("Fixture changed during model preview")
+        plan = parse_json(binding.with_suffix(".preview.json").read_text(encoding="utf-8"))
+        check_preview(bound, rect, before["pads"], plan, answer)
     finally:
+        verify_owner(sid, project)
         closed = cli("session", "close", "--session", sid, "--destroy", "true")
-        assert closed["status"] == "closed" and closed["sessionId"] == sid
+        if closed.get("status") != "closed" or closed.get("sessionId") != sid:
+            raise RuntimeError("Missing close acknowledgement for the disposable session")
+    print(json.dumps({"ok": True, "configuredModel": model, "modelSeconds": seconds, "completedMcpToolCalls": calls,
+                      "boardId": pcb, "fixture": board["name"], "bridgeVersion": pkg["version"], "answer": answer,
+                      "sourceSha256": before["designDigest"], "additionalCopies": 0}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

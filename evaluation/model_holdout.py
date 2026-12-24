@@ -8,20 +8,25 @@ import subprocess
 import sys
 import tomllib
 
-from model_process import run_harness
+from model_process import codex_turn, run_harness
 
 
 def classify(calls, answer, board_id):
-    previews = [c for c in calls if c["tool"]=="preview_routes" and not c["isError"]]
-    writes = [c for c in calls if c["tool"]=="apply_route_copy"]
+    previews = [i for i,c in enumerate(calls) if c["tool"]=="preview_routes" and not c["isError"]]
+    writes = [i for i,c in enumerate(calls) if c["tool"]=="apply_route_copy"]
     if len(previews)!=1:
         return {"status":"failed"}
-    if (not writes and previews[0]["status"]=="unsupported" and answer.get("status")=="unsupported"
-            and answer.get("reason")==previews[0]["reason"] and answer.get("copyId") is None):
+    preview = calls[previews[0]]
+    # Older compact records have no Codex item state. When present it must confirm completion.
+    if preview.get("state", "completed") != "completed":
+        return {"status":"failed"}
+    if (not writes and preview["status"]=="unsupported" and answer.get("status")=="unsupported"
+            and answer.get("reason")==preview["reason"] and answer.get("copyId") is None):
         return {"status":"unsupported"}
-    if len(writes)==1:
-        w = writes[0]
-        if (previews[0]["status"]=="planned" and not w["isError"] and w.get("saved") is True
+    if len(writes)==1 and previews[0] < writes[0]:
+        w = calls[writes[0]]
+        if (preview["status"]=="planned" and w.get("state", "completed")=="completed"
+                and not w["isError"] and w.get("saved") is True
                 and w.get("status")=="completed" and w.get("sourceBoardId")==board_id
                 and w.get("copyId") and w["copyId"]!=board_id and answer.get("copyId")==w["copyId"]):
             return {"status":"saved-copy","copyBoardId":w["copyId"]}
@@ -57,21 +62,19 @@ def run(path):
     except subprocess.TimeoutExpired:
         return {"status":"timeout","reason":"model-call-timeout","processTreeCleanup":"terminated",
                 "harnessBudgetSeconds":100,"lastConfirmedStage":"harness-started"}
-    items=[e["item"] for e in map(json.loads,proc.stdout.splitlines()) if e["type"]=="item.completed"]
+    allowed = {(name, tool) for tool in ("preview_routes", "apply_route_copy", "inspect_route_net",
+                                         "inspect_active_board", "inspect_locked_enclosure", "route_copy_receipt")}
+    items, text, _ = codex_turn((json.loads(line) for line in proc.stdout.splitlines() if line.strip()),
+                                allowed, output=answer_path)
     calls=[]
     for item in items:
-        if item["type"] in ("command_execution","file_change"):
-            raise ValueError("Unexpected tool")
-        if item["type"]=="mcp_tool_call":
-            if item["server"]!=name:
-                raise ValueError("Unexpected server")
-            result=item.get("result") or {}
-            data=json.loads(result["content"][0]["text"]) if not result.get("isError") and result.get("content") else {}
-            calls.append({"tool":item["tool"],"state":item.get("status"),"isError":bool(item.get("error") or result.get("isError")),
-                          "status":data.get("status") or data.get("state"),"reason":data.get("reason"),
-                          "copyId":data.get("copyId"),"sourceBoardId":data.get("sourceBoardId"),"saved":data.get("saved"),
-                          "args":item["arguments"]})
-    answer=json.loads(answer_path.read_text(encoding="utf-8").strip().removeprefix("```json").removesuffix("```").strip())
+        result=item["result"]
+        data=json.loads(result["content"][0]["text"]) if result.get("content") else {}
+        calls.append({"tool":item["tool"],"state":item["status"],"isError":False,
+                      "status":data.get("status") or data.get("state"),"reason":data.get("reason"),
+                      "copyId":data.get("copyId"),"sourceBoardId":data.get("sourceBoardId"),"saved":data.get("saved"),
+                      "args":item["arguments"]})
+    answer=json.loads(text.strip().removeprefix("```json").removesuffix("```").strip())
     return {**classify(calls,answer,binding["boardId"]),"reason":answer.get("reason"),"answer":answer,"toolCalls":calls,
             "configuredModel":config.get("model"),"cli":subprocess.check_output([command,"--version"],text=True).strip()}
 

@@ -3,6 +3,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import sqlite3
@@ -36,9 +37,110 @@ def read_row(db, board_id, request_id):
                       (board_id, request_id)).fetchone()
 
 
-def receipt(row):
+def named(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def distinct_ids(values):
+    return (isinstance(values, list) and bool(values) and all(map(named, values))
+            and len(set(values)) == len(values))
+
+
+def valid_path(path):
+    if not isinstance(path, dict) or not named(path.get("net")):
+        return False
+    layer, width, segments = path.get("layer"), path.get("widthMil"), path.get("segments")
+    if (type(layer) is not int or layer < 1 or type(width) not in (int, float)
+            or not math.isfinite(width) or width <= 0 or not isinstance(segments, list) or not segments):
+        return False
+    for segment in segments:
+        if not isinstance(segment, dict) or not named(segment.get("id")):
+            return False
+        for point in (segment.get("start"), segment.get("end")):
+            if not isinstance(point, dict) or not all(
+                    type(point.get(k)) in (int, float) and math.isfinite(point[k]) for k in ("x", "y")):
+                return False
+    return True
+
+
+def route_verified(result, args):
+    batch = "paths" in result
+    paths = result["paths"] if batch else [result]
+    if (result.get("geometryVerified") is not True or not isinstance(paths, list)
+            or (batch and not 2 <= len(paths) <= 3) or not all(map(valid_path, paths))):
+        return False
+    nets = [p["net"] for p in paths]
+    scope = result.get("copyScope", "pcb-only")
+    if not distinct_ids(nets) or scope not in ("pcb-only", "board-with-schematic"):
+        return False
+    if scope == "board-with-schematic":
+        if batch or any(not isinstance(result.get(pair), dict) or result[pair].get("pcbId") != result[board]
+                        for pair, board in (("sourcePair", "sourceBoardId"), ("copyPair", "copyId"))):
+            return False
+    if args is None:
+        return True
+    if args.get("copyScope", "pcb-only") != scope:
+        return False
+    # The planner may reorder nets, but never change the selected layer.
+    return (distinct_ids(args.get("nets")) and sorted(nets) == sorted(args["nets"])
+            and all(p["layer"] == args.get("layer") for p in paths))
+
+
+def refill_verified(result):
+    frames, rebuilt = result.get("frameIds"), result.get("rebuilt")
+    if (result.get("boardId") != result["copyId"] or result.get("layer") != 2
+            or not named(result.get("routeRequestId")) or result["routeRequestId"] == result["requestId"]
+            or not named(result.get("baselineId")) or not distinct_ids(frames)
+            or not isinstance(rebuilt, list) or len(rebuilt) != len(frames)):
+        return False
+    return (all(isinstance(item, dict) and item.get("parent") in frames and item.get("layer") == 2
+                and type(item.get("fills")) is int and item["fills"] > 0 for item in rebuilt)
+            and distinct_ids([item.get("id") for item in rebuilt])
+            and distinct_ids([item["parent"] for item in rebuilt]))
+
+
+def completed(result, args=None):
+    """Verify operation-specific readback, including on lookup of older ledger entries."""
+    if (not isinstance(result, dict) or result.get("state") != "completed" or result.get("error")
+            or result.get("saved") is not True
+            or not all(named(result.get(k)) for k in ("sourceBoardId", "requestId", "copyId"))
+            or result["sourceBoardId"] == result["copyId"]):
+        return False
+    operation = result.get("operation")
+    if args is not None and (result["sourceBoardId"] != args.get("boardId")
+                             or result["requestId"] != args.get("requestId") or operation != args.get("operation")):
+        return False
+    if operation == "save-reviewed-native-route":
+        return (result.get("status") == "in-scope" and result.get("saveDisposition") == "saved-and-read-back"
+                and named(result.get("jobId")) and named(result.get("reviewId"))
+                and (args is None or all(result[k] == args.get(k) for k in ("copyId", "jobId", "reviewId"))))
+    if result.get("protectedRecordsVerified") is not True:
+        return False
+    if operation == "refill-route-copy":
+        keys = ("copyId", "routeRequestId", "baselineId", "frameIds")
+        return refill_verified(result) and (args is None or all(result[k] == args.get(k) for k in keys))
+    return operation is None and route_verified(result, args)
+
+
+def unconfirmed(board_id, request_id, result, reason):
+    return {"state":"outcome-unknown", "sourceBoardId":board_id, "requestId":request_id,
+            "saved":None, "reason":reason, "hostReceipt":result}
+
+
+def checked(result, board_id, request_id, args=None):
+    if (isinstance(result, dict) and result.get("sourceBoardId") == board_id
+            and result.get("requestId") == request_id):
+        if result.get("state") in ("partial", "failed") or completed(result, args):
+            return result
+        if result.get("state") == "outcome-unknown" and result.get("saved") is None:
+            return result
+    return unconfirmed(board_id, request_id, result,
+                       "Incomplete or mismatched host receipt. Inspect the project before another write.")
+
+
+def receipt(row, args=None):
     if row["result"] is not None:
-        return json.loads(row["result"])
+        return checked(json.loads(row["result"]), row["board_id"], row["request_id"], args)
     return {"state": "outcome-unknown", "sourceBoardId": row["board_id"],
             "requestId": row["request_id"], "started": row["started"], "saved": None,
             "reason": row["reason"] or "No confirmed host reply yet. Inspect existing boards before another write."}
@@ -67,15 +169,12 @@ def dispatch(args, execute, path=None):
             if row is not None:
                 if row["signature"] != signature:
                     raise ValueError("requestId already bound to different planning parameters or session")
-                return receipt(row)
+                return receipt(row, args)
             db.execute("INSERT INTO writes(board_id,request_id,signature,started) VALUES(?,?,?,?)",
                        (*key, signature, timestamp()))
         # Commit before the side effect. A killed process leaves an unresolved record.
         try:
-            result = execute()
-            if (not isinstance(result, dict) or result.get("sourceBoardId") != key[0] or
-                    result.get("requestId") != key[1] or result.get("state") not in {"completed", "partial", "failed"}):
-                raise ValueError("host returned a receipt for an unknown action or board")
+            result = checked(execute(), *key, args)
             body = json.dumps(result, allow_nan=False)
         except Exception as exc:
             with db:

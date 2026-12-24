@@ -7,6 +7,20 @@ from chatelectra import checkout_at_launch, compare_controller_sources, controll
 
 
 class LaunchSourcesTests(unittest.TestCase):
+    def test_shared_turn_parser_is_part_of_the_controller_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            parser = root / "evaluation/model_process.py"
+            parser.parent.mkdir()
+            parser.write_bytes(b"# turn parser\n")
+            baseline = controller_sources(root)
+            self.assertIn("evaluation/model_process.py", baseline)
+            (parser.parent / "unrelated-fixture.py").write_bytes(b"# not a controller\n")
+            self.assertEqual(compare_controller_sources(baseline, controller_sources(root)), 1)
+            parser.write_bytes(b"# changed parser\n")
+            with self.assertRaisesRegex(ValueError, "evaluation/model_process.py"):
+                compare_controller_sources(baseline, controller_sources(root))
+
     def test_checkout_and_exact_source_bytes_change_independently(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

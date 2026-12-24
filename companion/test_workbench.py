@@ -10,6 +10,96 @@ import workbench_mcp
 
 
 class Workbench(unittest.TestCase):
+    def rpc(self,name,args):
+        request = {"id":1,"method":"tools/call","params":{"name":name,"arguments":args}}
+        with patch("sys.stdin",io.StringIO(json.dumps(request)+"\n")), patch("sys.stdout",new_callable=io.StringIO) as out:
+            workbench_mcp.serve()
+        return json.loads(out.getvalue())["result"]
+
+    def test_failed_writes_keep_evidence_while_read_only_findings_remain_readable(self):
+        partial = {"state":"partial","copyId":"copy","saved":False,"error":{"code":"BAD_GEOMETRY"}}
+        missing = {"status":"unknown","saved":None,"saveDisposition":"not-dispatched","reason":"No baseline"}
+        native = {"state":"completed","saved":True,"operation":"save-reviewed-native-route","sourceBoardId":"source",
+                  "requestId":"save","copyId":"copy","jobId":"job","reviewId":"c"*64,
+                  "status":"in-scope","saveDisposition":"saved-and-read-back"}
+        for name,data,error in (
+            ("apply_route_copy",partial,True),
+            ("apply_route_copy_refill",{"state":"failed","saved":False},True),
+            ("save_reviewed_native_route_copy",missing,True),
+            ("apply_route_copy",{"state":"completed","saved":True},True),
+            ("apply_route_copy",{"state":"outcome-unknown","saved":None},True),
+            ("create_project_board",{"status":"error","reason":"no board"},True),
+            ("capture_native_route_baseline",{"status":"unknown","reason":"offline"},True),
+            ("apply_route_copy",native,True),
+            ("apply_route_copy_refill",native,True),
+            ("save_reviewed_native_route_copy",native,False),
+            ("route_copy_receipt",partial,False),
+            ("route_copy_receipt",{"state":"outcome-unknown","saved":None},False),
+            ("review_native_route_copy",{"status":"out-of-scope"},False),
+            ("preview_routes",{"status":"partial"},False),
+            ("preview_routes",{"status":"blocked"},False),
+            ("inspect_locked_enclosure",{"status":"unknown"},False),
+        ):
+            with self.subTest(name=name,data=data), patch.object(workbench_mcp,"call_action",return_value=data):
+                result = self.rpc(name,{})
+                self.assertEqual(bool(result.get("isError")),error)
+                self.assertEqual(json.loads(result["content"][0]["text"]),data)
+
+    def test_invalid_params_do_not_stop_the_stdio_server(self):
+        requests = [{"id":1,"method":"initialize","params":None},
+                    {"id":2,"method":"tools/call","params":["bad"]},
+                    {"id":3,"method":"ping"}]
+        body = "".join(json.dumps(r)+"\n" for r in requests)
+        with patch("sys.stdin",io.StringIO(body)), patch("sys.stdout",new_callable=io.StringIO) as out:
+            workbench_mcp.serve()
+        replies = [json.loads(line) for line in out.getvalue().splitlines()]
+        self.assertEqual([r["error"]["code"] for r in replies[:2]],[-32602,-32602])
+        self.assertEqual(replies[2]["result"],{})
+
+    def test_nonzero_exit_with_stdout_is_not_a_successful_write(self):
+        args = {"session":"s","boardId":"b","nets":["A"],"layer":1,"requestId":"r","baselineId":"a"*64,
+                "bounds":{"left":0,"bottom":0,"right":10,"top":20}}
+        raw = {"sourceBoardId":"b","requestId":"r","copyId":"copy","copyScope":"pcb-only","state":"completed",
+               "saved":True,"protectedRecordsVerified":True,"geometryVerified":True,"net":"A","layer":1,
+               "widthMil":4,"segments":[{"id":"x","start":{"x":1,"y":1},"end":{"x":2,"y":1}}]}
+        with TemporaryDirectory() as folder, patch.object(workbench_mcp.write_receipts,"database_path",return_value=Path(folder)/"r.db"), \
+                patch.object(workbench_mcp.subprocess,"run") as run:
+            for code,state,error in ((0,"completed",False),(1,"completed",True),(2,"partial",True),(2,"failed",True)):
+                with self.subTest(code=code,state=state):
+                    key = str(code)+state
+                    raw.update(requestId=key,state=state)
+                    run.return_value = subprocess.CompletedProcess([],code,json.dumps(raw),"child error" if code else "")
+                    result = self.rpc("apply_route_copy",{**args,"requestId":key})
+                    self.assertEqual(bool(result.get("isError")),error)
+                    data = json.loads(result["content"][0]["text"])
+                    if code == 1:
+                        self.assertEqual(data["state"],"outcome-unknown")
+                        self.assertEqual(data["hostReceipt"],raw)
+                    else:
+                        self.assertEqual(data,raw)
+                    self.assertEqual(self.rpc("apply_route_copy",{**args,"requestId":key}),result)
+            self.assertEqual(run.call_count,4)
+
+    def test_bad_child_output_and_nonzero_read_exit_are_errors(self):
+        for code,stdout in ((0,"[]"),(1,'{"status":"unknown","reason":"offline"}')):
+            child = subprocess.CompletedProcess([],code,stdout,"")
+            with self.subTest(code=code), patch.object(workbench_mcp.subprocess,"run",return_value=child):
+                result = self.rpc("inspect_active_board",{"session":"s"})
+                self.assertTrue(result.get("isError"))
+
+    def test_planner_catalog_exposes_units_scope_and_offline_recovery(self):
+        tools = {t["name"]:t for t in workbench_mcp.TOOLS}
+        for name in ("preview_routes","apply_route_copy"):
+            fields = tools[name]["inputSchema"]["properties"]
+            self.assertIn("mil", fields["bounds"]["description"])
+            self.assertIn("mil", fields["gridMil"]["description"])
+            self.assertIn("信号层", fields["layer"]["description"])
+            self.assertIn("差分", fields["nets"]["description"])
+        for name in ("apply_route_copy","apply_route_copy_refill","save_reviewed_native_route_copy"):
+            self.assertFalse(tools[name]["annotations"]["readOnlyHint"])
+            self.assertIn("route_copy_receipt",tools[name]["description"])
+            self.assertIn("requestId",tools[name]["description"])
+
     def test_project_creation_tools_forward_only_structured_arguments(self):
         actions = {
             "create_local_project":{"session":"s","folderPath":"D:/Projects","name":"新板","requestId":"r"},
@@ -34,6 +124,7 @@ class Workbench(unittest.TestCase):
             workbench_mcp.serve()
         text, returned = json.loads(output.getvalue())["result"]["content"]
         self.assertEqual(returned, image)
+        self.assertIn("image",result)
         self.assertEqual(json.loads(text["text"]), {"boardId":"a","byteLength":3,"sha256":"a"*64})
 
     def test_object_view_rejects_invalid_scaling_and_unbound_boards_before_launch(self):
@@ -103,7 +194,10 @@ class Workbench(unittest.TestCase):
                  "bounds":{"left":0,"bottom":0,"right":100,"top":100}}
         apply={**request,"baselineId":"a"*64,"requestId":"r"}
         paired={"copyScope":"board-with-schematic"}
-        reply='{"state":"completed","requestId":"r","sourceBoardId":"pcb","copyId":"copy"}'
+        reply=json.dumps({"state":"completed","requestId":"r","sourceBoardId":"pcb","copyId":"copy",
+                          "copyScope":"pcb-only","net":"A","layer":1,"widthMil":6,"saved":True,
+                          "geometryVerified":True,"protectedRecordsVerified":True,
+                          "segments":[{"id":"x","start":{"x":1,"y":1},"end":{"x":2,"y":1}}]})
         with TemporaryDirectory() as folder, patch.object(workbench_mcp.write_receipts,"database_path",return_value=Path(folder)/"r.db"), \
                 patch.object(workbench_mcp.subprocess,"run",return_value=subprocess.CompletedProcess([],0,reply,'')) as run:
             for difference in ({"copyScope":"invalid"},{**paired,"nets":["A","B"]}):
@@ -114,9 +208,9 @@ class Workbench(unittest.TestCase):
             run.assert_not_called()
             workbench_mcp.call_action("preview_routes",{**request,**paired})
             self.assertEqual(run.call_args.args[0][-2:],["--copy-scope","board-with-schematic"])
-            workbench_mcp.call_action("apply_route_copy",apply)
+            self.assertEqual(workbench_mcp.call_action("apply_route_copy",apply),json.loads(reply))
             self.assertNotIn("--copy-scope",run.call_args.args[0])
-            workbench_mcp.call_action("apply_route_copy",{**apply,"copyScope":"pcb-only"})
+            self.assertEqual(workbench_mcp.call_action("apply_route_copy",{**apply,"copyScope":"pcb-only"}),json.loads(reply))
             with self.assertRaisesRegex(ValueError,"already bound"):
                 workbench_mcp.call_action("apply_route_copy",{**apply,**paired})
             self.assertEqual(run.call_count,2)
@@ -151,17 +245,22 @@ class Workbench(unittest.TestCase):
     def test_negative_window_reaches_node_arg_parser_for_both_planners(self):
         # Exercise Node's actual parser without connecting to a user PCB.
         original_run = subprocess.run
-        for nets, script in [(["A"], "plan-selected-net.mjs"), (["A", "B"], "multi-net.mjs")]:
-            request = {"session":"fixture","boardId":"fixture","nets":nets,"layer":1,
+        for nets, script in [(["-5V"], "plan-selected-net.mjs"), (["A", "-VEE"], "multi-net.mjs")]:
+            request = {"session":"-session","boardId":"-board","nets":nets,"layer":1,
                        "bounds":{"left":-50,"bottom":-40,"right":0,"top":10}}
             def parse(command, **_):
                 self.assertEqual(Path(command[1]).name, script)
                 js = """const {values}=require('node:util').parseArgs({
-                    args:process.argv.slice(1), options:Object.fromEntries(
-                        ['session','board','net','layer','bounds'].map(key=>[key,{type:'string',multiple:key==='net'}]))});
+                    args:process.argv.slice(1), options:{apply:{type:'boolean'},...Object.fromEntries(
+                        ['session','board','net','layer','bounds','baseline','request-id'].map(key=>[key,{type:'string',multiple:key==='net'}]))}});
                     console.log(JSON.stringify(values));"""
                 return original_run(["node","-e",js,"--",*command[2:]],capture_output=True,text=True,check=True)
-            with self.subTest(nets=nets), patch.object(workbench_mcp.subprocess,"run",side_effect=parse):
+            with self.subTest(nets=nets), patch.object(workbench_mcp.subprocess,"run",side_effect=parse), \
+                    patch.object(workbench_mcp.write_receipts,"dispatch",side_effect=lambda args,execute:execute()):
                 result = workbench_mcp.call_action("preview_routes",request)
-            self.assertEqual(result["bounds"], "-50,-40,0,10")
-            self.assertEqual(result["net"], nets)
+                self.assertEqual(result["bounds"], "-50,-40,0,10")
+                self.assertEqual(result["net"], nets)
+                self.assertEqual(result["session"], "-session")
+                self.assertEqual(result["board"], "-board")
+                applied = workbench_mcp.call_action("apply_route_copy",{**request,"baselineId":"a"*64,"requestId":"-apply"})
+                self.assertEqual(applied["request-id"],"-apply")

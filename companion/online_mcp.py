@@ -10,8 +10,12 @@ import sys
 import threading
 import time
 
+import write_receipts
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "knowledge"))
 import mcp_server as kb
+
+COPY_METHODS = ("applyPlacementCopy", "applyEcoRouteCopy", "routePathCopy", "routePathsCopy")
 
 
 @dataclass
@@ -99,9 +103,13 @@ class Bridge:
         try:
             window.socket.send(json.dumps({"id": window.sequence, "method": method, "args": args or {}}))
             reply = window.replies.get(timeout=180)
-            if not reply or reply.get("id") != window.sequence:
+            if (not reply or reply.get("id") != window.sequence
+                    or ("data" not in reply and "error" not in reply)):
                 raise ValueError("连接中断或响应错序")
         except Exception as exc:
+            # Do not allow a second call while the socket handler is still closing.
+            with self.lock:
+                self.windows.pop(session, None)
             window.socket.close()
             raise ValueError("连接中断或超时，结果未知。请核对工程，勿自动重试写入。") from exc
         if "error" in reply:
@@ -118,15 +126,57 @@ class Bridge:
 
 
 TOOLS = [
-    {"name": "online_pair", "description": "创建本机一次性配对码，交给用户在目标 EDA 窗口输入。旧的未用码失效。",
+    {"name": "online_pair", "description": "本机开启回环监听并生成 120 秒内有效的一次性配对码，旧的未用码失效。请用户在目标 EDA 窗口选择只读或允许写副本并输入配对码。过期后重新配对。",
      "inputSchema": kb.object_schema({})},
-    {"name": "online_sessions", "description": "列出已配对的窗口、权限和方法参数 [名称,类型,说明,是否必填]。",
+    {"name": "online_sessions", "description": "只读列出本服务已配对窗口的 session、write 权限和 methods。方法参数按 [名称,类型,说明,是否必填] 给出。列表为空时先 online_pair。",
      "inputSchema": kb.object_schema({})},
-    {"name": "online_call", "description": "调用配对窗口的 ChatElectra 方法。先 bridgeInfo、listProjectBoards，再 openProjectBoard、inspectBoard。写副本须明确授权、绑定板号和 requestId。",
+    {"name": "online_call", "description": "按 online_sessions 返回的方法和权限调用配对窗口。先用 bridgeInfo、listProjectBoards 核工程，用 openProjectBoard 激活目标并用 inspectBoard 核 PCB UUID。定位和带 region 的截图会改变视口。布局和 ECO 先预览，写入须明确授权、write=true、源 boardId 和独立 requestId。applyPlacementCopy、applyEcoRouteCopy、routePathCopy、routePathsCopy 会创建副本并尝试保存。失败、超时或回执不全时先核工程和已有副本，勿自动重发。完成后另查飞线和 DRC。",
      "inputSchema": kb.object_schema({"session": kb.string("online_sessions 返回的会话"),
                                       "method": kb.string("已开放的方法名"),
-                                      "args": {"type": "object"}}, ["session", "method"])},
+                                      "args": {"type": "object", "description":"按方法声明传参。PCB 坐标、范围和线宽用 mil，旋转用度。布局和 ECO 写入使用同会话的 previewId，单网用 routePathCopy，多网用 routePathsCopy 的 2–3 条不同网路径。"}}, ["session", "method"])},
 ]
+
+
+def route_confirmed(method, args, data):
+    batch = method == "routePathsCopy"
+    if (("paths" in data) != batch or data.get("operation") is not None or not write_receipts.completed(data)
+            or data["sourceBoardId"] != args.get("boardId") or data["requestId"] != args.get("requestId")
+            or data.get("copyScope", "pcb-only") != args.get("copyScope", "pcb-only")):
+        return False
+    # Online path tools take ordered points directly, with no planner or net reordering.
+    paths, expected = (data["paths"], args.get("paths")) if batch else ([data], [args])
+    if not isinstance(expected, list) or len(expected) != len(paths):
+        return False
+    for path, target in zip(paths, expected):
+        if not isinstance(target, dict) or any(path[k] != target.get(k) for k in ("net", "layer", "widthMil")):
+            return False
+        points, segments = target.get("points"), path["segments"]
+        if (not isinstance(points, list) or len(points) != len(segments) + 1
+                or any(s["start"] != points[i] or s["end"] != points[i+1] for i, s in enumerate(segments))):
+            return False
+    return True
+
+
+def copy_confirmed(method, args, data):
+    if not isinstance(data, dict) or not isinstance(args, dict) or data.get("error") or data.get("state") != "completed":
+        return False
+    if method in ("routePathCopy", "routePathsCopy"):
+        return route_confirmed(method, args, data)
+    if any(not write_receipts.named(args.get(k)) or data.get(k) != args[k]
+           for k in ("requestId", "boardId", "previewId")):
+        return False
+    copy_id = data.get("copyBoardId" if method == "applyPlacementCopy" else "copyId")
+    if not write_receipts.named(copy_id) or copy_id == args["boardId"]:
+        return False
+    if method == "applyPlacementCopy":
+        # Placement sets verified after save and has no saved or geometryVerified fields.
+        moves, confirmed = data.get("moves"), data.get("confirmedIds")
+        return (data.get("verified") is True and data.get("saved", True) is True
+                and write_receipts.distinct_ids(confirmed) and isinstance(moves, list)
+                and all(isinstance(m, dict) for m in moves) and [m.get("id") for m in moves] == confirmed)
+    return (method == "applyEcoRouteCopy" and data.get("saved") is True
+            and data.get("geometryVerified") is True and data.get("protectedRecordsVerified") is True
+            and write_receipts.distinct_ids(data.get("removedIds")))
 
 
 def dispatch(bridge, db, request, board_only=False):
@@ -152,12 +202,17 @@ def dispatch(bridge, db, request, board_only=False):
         arguments = params.get("arguments", {})
         data = action(**arguments)
         content = []
-        if name == "online_call" and arguments["method"] == "captureBoard":
-            image = data.pop("image")
+        method = arguments["method"] if name == "online_call" else None
+        if method == "captureBoard":
+            image = data["image"]
+            data = {k:v for k,v in data.items() if k != "image"}
             content.append({"type": "image", "mimeType": image["mimeType"], "data": image["base64"]})
         content.insert(0, {"type": "text", "text": json.dumps(data, ensure_ascii=False)})
         response["result"] = {"content": content}
-    except (ValueError, KeyError, TypeError, OSError) as exc:
+        if method in COPY_METHODS and not copy_confirmed(method, arguments.get("args"), data):
+            response["result"]["isError"] = True
+            content.append({"type":"text", "text":"未确认副本写入完成。请核对工程、已有副本和本次 requestId，勿自动重发。"})
+    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
         response["result"] = {"isError": True, "content": [{"type": "text", "text": str(exc)}]}
     return response
 

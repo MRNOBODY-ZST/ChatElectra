@@ -1,6 +1,6 @@
 ---
 name: review-pour-clearance
-description: 核对铺铜直连与发散例外，测量嘉立创 EDA 底层直线或等宽断口到异网实填铜的净距。支持配对副本重铺和 Gerber 离线复算。
+description: 测量嘉立创 EDA 底层直线或等宽断口到异网实填铜的净距，离线复算 Gerber。仅对授权的同版配对副本整层重铺，另核同网直连及发散例外。
 ---
 
 # 测量底层直铜到异网铺铜的间距
@@ -29,7 +29,7 @@ description: 核对铺铜直连与发散例外，测量嘉立创 EDA 底层直�
 
 ## 已保存的配对副本重铺
 
-仅授权重铺时保持现有连接。若亦准改连接方式，先在副本调整并回读，基于新状态预览。
+仅授权重铺时保持现有连接。带 `savedDesignSha256` 的布线回执绑定保存时的整板。副本改过连接方式或其他设计记录后，不得沿用旧回执、删除摘要或降级校验。先核变化，若需继续，按授权从符合目标连接方式的源板重新预览、布线并保存配对副本，取得新回执。
 
 1. `route_copy_receipt({boardId:源PCB,requestId:原布线请求})` 核单网 `apply_route_copy` 为 `completed`、`saved:true`、层 2、`board-with-schematic`。在原工程打开 `copyId`，用 `inspect_active_board` 验会话与工程。
 2. `preview_route_copy_refill({session,boardId:copyId,sourceBoardId,routeRequestId})` 记录 `baselineId`、`designSha256`、`frames` 的 ID 和网。`legacy-segment-readback` 仅用线段绑定，新回执另核整板摘要。

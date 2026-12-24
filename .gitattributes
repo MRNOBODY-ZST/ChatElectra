@@ -1,0 +1,3 @@
+# Keep serialized evaluation artifacts byte-stable across Windows and Unix.
+*.csv text eol=lf
+*.json text eol=lf

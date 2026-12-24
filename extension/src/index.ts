@@ -163,9 +163,11 @@ export function registerBridge(api: EDA, review = createBoardReview(api), method
     register('captureBoard', '截取指定 PCB 的当前渲染视口。传 region 会缩放视口，返回原始图像的 MIME、字节数与 Base64。',
       [board, ['region', 'object', '可选 mil 范围 {left,bottom,right,top}，坐标按 PCB 工程坐标系']],
       '__CLI__.args', fields => captureBoard(api, requiredText(fields, 'boardId'), fields.region));
-    register('runDrc', '运行宿主完整 DRC。续页传上次 checkedAt 到 expectedCheckedAt，读取同一份报告。',
-      [board, ...paging, ['expectedCheckedAt', 'number', '上次报告时间戳，翻页时必填']], '__CLI__.args', fields =>
-        host.runDrc(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit'), expectedCheckedAt: numberField(fields, 'expectedCheckedAt') }));
+    register('runDrc', '运行宿主完整 DRC。明细按 truncated 和 offset 翻页，分组按 groupsTruncated 和 nextGroupOffset 独立翻页。续页用同一标签和 checkedAt。incomplete 表示检查不完整。',
+      [board, ...paging, ['expectedCheckedAt', 'number', '上次报告的 checkedAt，任一列表翻页时必填'],
+        ['groupOffset', 'number', '最近一次检查的分组偏移，首屏为 0，每页最多 100 组']], '__CLI__.args', fields =>
+        host.runDrc(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit'),
+          groupOffset: numberField(fields, 'groupOffset'), expectedCheckedAt: numberField(fields, 'expectedCheckedAt') }));
     register('previewPlacement', '按未锁定器件 ID 预览位移和旋转，记录源板快照。返回 previewId 和原/目标姿态。',
       [board, ['moves', 'object[]', '1 至 100 个 {id,x,y,rotation?}，绝对 mil 坐标与角度', true]],
       '__CLI__.args', placement.previewPlacement);
@@ -178,20 +180,20 @@ export function registerBridge(api: EDA, review = createBoardReview(api), method
     register('applyEcoRouteCopy', '按已核对的预览，在独立副本上替换明示铜线。逐段回验并保存。',
       [board,['previewId','string','previewEcoRoute 返回的预览标识',true],['requestId','string','同一意图重试时复用',true]],
       '__CLI__.args', eco.applyEcoRouteCopy);
-    register('routeCopy', '在工程内新增 PCB 副本，并在副本路由指定网络。相同 requestId 可查询或重取结果。',
+    register('routeCopy', '在工程内新增 PCB 副本，提交指定网的原生布线作业。先用工作台 capture_native_route_baseline 记录源板。同一次插件激活期间重试沿用 requestId。',
       [board, ['nets', 'string[]', '非空、无重复的目标网络', true], ['requestId', 'string', '由调用者生成并保留的幂等键', true],
         ['layers', 'number[]', '可用且未锁定的信号层 ID'], ['cornerDegrees', 'number', '45 或 90'],
         ['priority', 'string', 'completion（默认）或 speed，均使用常规引擎']],
       '__CLI__.args', routing.routeCopy);
-    register('routeStatus', '读取本会话已知作业状态，completed 后仍需独立回验。', job, '__CLI__.args', routing.routeStatus);
-    register('saveRouteCopy', '保存本会话已完成的原生路由副本。要求该副本仍为活动页，成功返回 saved:true。',
+    register('routeStatus', '读取本会话作业。completed 仅表示作业结束，partial 为真时禁止保存。完整作业在活动副本调用工作台 review_native_route_copy 核对写入范围。', job, '__CLI__.args', routing.routeStatus);
+    register('saveRouteCopy', '底层保存接口，要求本会话的作业已完成、没有部分结果且副本仍为活动页。请用工作台 save_reviewed_native_route_copy 复核写入范围后保存。saved 仅表示宿主确认保存。',
       job, '__CLI__.args', routing.saveRouteCopy);
-    register('routePathCopy', '在保真 PCB 副本上按有序坐标写单网单层折线，回读实际铜线覆盖。完成后可在副本另查飞线和 DRC。',
+    register('routePathCopy', '在独立 PCB 副本上写单网单层折线。核对 state、saved、copyId、geometryVerified 和 protectedRecordsVerified。completed 表示保存后画布与核验结果一致，仍需另查飞线和 DRC。',
       [board, ['requestId', 'string', '重试时复用的请求 ID', true], ['net', 'string', '目标网络', true],
         ['layer', 'number', '已启用且未锁定的信号层 ID', true], ['widthMil', 'number', '线宽（mil）', true],
         ['points', 'object[]', '2 至 129 个有序 mil 坐标 {x,y}', true],
         ['copyScope', 'string', 'pcb-only（默认）或 board-with-schematic；后者复制并核验完整 Board', false]], '__CLI__.args', routePathCopy);
-    register('routePathsCopy', '将两或三条不同网络的有序路径写到同一 PCB 副本，统一回读与保存。',
+    register('routePathsCopy', '将两或三条不同网络的路径写到同一 PCB 副本。核对 state、saved、copyId 和各项 paths。completed 表示保存后画布与核验结果一致，仍需另查飞线和 DRC。',
       [board, ['requestId', 'string', '重试时复用的请求 ID', true],
         ['paths', 'object[]', '每项为 {net,layer,widthMil,points}，网络名称唯一', true]], '__CLI__.args', routePathsCopy);
     const refillParams: Parameter[] = [board, ['routeReceipt', 'object', '本机工作台查出的已保存配对单网布线回执', true]];

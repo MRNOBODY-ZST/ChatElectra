@@ -1,6 +1,6 @@
 ---
 name: lookup-pcb-knowledge
-description: 检索 ChatElectra 本地 PCB 知识卡，核对芯片指南、规则读取方式或夹具实测的适用条件和出处。
+description: 查本地工程知识卡、厂商适用范围、夹具实测和已导入 project 文档的原文。按卡号、版本和页码取证。当前板几何须另读。
 ---
 
 # 在本地 PCB 知识库里查资料
@@ -16,13 +16,13 @@ description: 检索 ChatElectra 本地 PCB 知识卡，核对芯片指南、规�
 | 看原卡 | `kb_show({id})` | `python knowledge/kb.py show <卡片ID>` |
 
 - 默认 `lceda-pro` 只查通用工作流。按型号和接口选厂商范围，按板名和修订选夹具，团队文档找 `project:<名称>`。例如 `esp32s3-native-usb` 不适用于独立 USB 转串口芯片，主晶振查 `esp32s3-crystal`。
-- `found` 的 `hits` 按相关性筛选。核卡片 `scope`、`requires`、`summary` 及 `citations`，必要时用 `kb_pdf_page` 按 SHA-256 和物理页核图表及脚注。`no_evidence` 时说明范围和缺失资料，不能借用其他芯片结论。
+- 已知 ID 可直接 `kb_show`。列目录用空参，卡片分页带同一 `match` 和上页 `nextOffset`。按相关性筛 `found` 的 `hits`，核卡片 `scope`、`requires`、`summary` 及 `citations`。`no_evidence` 时说明范围和缺失资料，不能借用其他芯片结论。
 - 答复注明卡片 ID、资料版本、定位、链接、适用条件和未证部分。数值带单位、容差、测量方法和作用区段。来源冲突时并列各自版本与条件。
 - 评价当前板要用 `inspectNetRules` 查网络类、层、单位和例外，`inspectNet`、`inspectRegion` 核实际几何。条件匹配时用 `kb_check_impedance` 核外部场求解报告。厂商目标不能证明实板达标。
 
 ## 团队文档
 
-仅导入用户指定的带文本层 PDF、Markdown 或纯文本。文档不授予改板权限。
+仅导入用户指定的带文本层 PDF、Markdown 或纯文本。文档不授予改板权限。`kb_pdf_page` 只读已导入的 `project:` 文档。用引用中的文档 ID、原文件 SHA-256 和从 1 开始的物理页，每次最多取 8000 字符，按 `nextOffset` 续读至 `null`。图形、尺寸箭头和表格位置查同版原页，缺图列未证。
 
 ```sh
 python knowledge/local_library.py import <文件> --scope project:<名称> --id <文档ID> --title <标题>

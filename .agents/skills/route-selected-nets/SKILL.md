@@ -1,6 +1,6 @@
 ---
 name: route-selected-nets
-description: 在嘉立创 EDA 专业版预览指定普通双焊盘网的避障走线、等宽直线断口或两三网共享通道，定位规则歧义，按已核基线写入副本。
+description: 在指定层和 mil 窗口预览 1–3 个普通双焊盘网的避障或单网等宽直线断口。按有效基线授权写副本。只找阻挡用 diagnose-ratline，排除时钟、差分和等长网。
 ---
 
 # 为指定的普通信号网规划并布线
@@ -36,5 +36,5 @@ apply_route_copy({session,boardId,nets,layer,bounds,baselineId,requestId})
 
 - 预览和写入使用完全相同的规划参数。默认 `copyScope=pcb-only`。多网只支持该范围，需 `bridgeInfo.tools` 支持 `routePathsCopy`。
 - 单网需保留板与原理图归属时，确认 `schematicBoardCopy`，两步都传 `copyScope:"board-with-schematic"`。核 `sourcePair`、`copyPair`、独立图页及保存状态，重开后比网表与完整 DRC。
-- 输入变化须重新预览，基线漂移先重读源板。超时或部分执行先查会话、副本和已有铜，重启后查工程树。同一激活期确认可重试时重新激活源板，沿用原参数、基线和 `requestId`。
-- 单网检查 `copyId`、`geometryVerified`、`protectedRecordsVerified`、`saved`。按[副本验收](../review-route-copy/SKILL.md)逐网对比源板和重开副本。报告两 UUID、网、层、宽、长度、实际铜路、飞线、锁定对象、DRC 新增与残留及未验证约束。
+- 输入变化须重新预览，基线漂移先重读源板。工作台超时、`partial` 或 `outcome-unknown` 先用 `route_copy_receipt({boardId:源PCB,requestId})` 查原请求，核会话、副本和已有铜，重启后查工程树。`no-local-record` 不能证明从未写入。同一激活期确认可重试时重新激活源板，沿用原参数、基线和 `requestId`。
+- 核 `state=completed`、`copyId`、`geometryVerified`、`protectedRecordsVerified`、`saved` 及目标网与层，多网逐条核 `paths`。按[副本验收](../review-route-copy/SKILL.md)逐网对比源板和重开副本。报告两 UUID、网、层、宽、长度、实际铜路、飞线、锁定对象、DRC 新增与残留及未验证约束。

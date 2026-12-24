@@ -1,9 +1,9 @@
 # 命令行预览、写副本与多网排序
 
-从 ChatElectra 仓库根目录运行。输入绑定与副本写入条件见[普通网流程](../SKILL.md)。
+从 ChatElectra 仓库根目录运行。Node 参数值以短横线开始时用等号拼为单个参数，如 `--bounds=-10,1,2,3`、`--net=-5V`。输入绑定与副本写入条件见[普通网流程](../SKILL.md)。
 
 ```powershell
-$routeArgs = @('--session', '<session>', '--board', '<pcb-uuid>', '--net', '<网名>', '--layer', '<层ID>', '--bounds', '<left>,<bottom>,<right>,<top>')
+$routeArgs = @('--session', '<session>', '--board', '<pcb-uuid>', '--net=<网名>', '--layer', '<层ID>', '--bounds=<left>,<bottom>,<right>,<top>')
 node extension/scripts/plan-selected-net.mjs @routeArgs
 ```
 
@@ -20,7 +20,7 @@ node extension/scripts/plan-selected-net.mjs @routeArgs --apply --baseline '<bas
 每条网重复传一个 `--net`。脚本在内存里预留候选铜，枚举 2 条网的 2 种或 3 条网的 6 种先后顺序，每种顺序用相同的状态预算。
 
 ```powershell
-$groupArgs = @('--session','<session>', '--board','<pcb-uuid>', '--net','<网一>', '--net','<网二>', '--layer','<层ID>', '--bounds','<left>,<bottom>,<right>,<top>')
+$groupArgs = @('--session','<session>', '--board','<pcb-uuid>', '--net=<网一>', '--net=<网二>', '--layer','<层ID>', '--bounds=<left>,<bottom>,<right>,<top>')
 node extension/scripts/multi-net.mjs @groupArgs
 ```
 

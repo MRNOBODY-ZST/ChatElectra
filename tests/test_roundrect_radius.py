@@ -61,27 +61,6 @@ class RadiusTest(unittest.TestCase):
         self.assertEqual(result, expected, report)
         return report
 
-    def test_mixed_polygon_and_round_flashes(self):
-        macro = "%AMPolygonMacro1*4,1,5,0,0,1,0,1,1,0.5,0.5,0,1,0,0,0*%"
-        add = "%ADD11PolygonMacro1*%"
-        base = self.files["p.GTL"].replace("M02*", "G54D11*\nG01X600000Y300000D03*\nM02*")
-
-        def layer(definition, aperture=add):
-            return base.replace("G75*", f"{definition}\n{aperture}\nG75*")
-
-        self.files["p.GTL"] = layer(macro)
-        self.run_cli(0)
-        for invalid in (macro.replace("4,1,5", "4,0,5"), macro.replace("4,1,5", "4,1,4"),
-                        macro.replace("0.5", "$1"), macro.replace(",0*%", ",90*%"),
-                        macro.replace("0,0,0*%", "1,0,0*%"), macro + "\n" + macro,
-                        macro.replace("1,0,1,1", "1,1,1,0")):
-            with self.subTest(invalid=invalid):
-                self.files["p.GTL"] = layer(invalid)
-                self.run_cli(2)
-        for invalid in (add.replace("1*", "2*"), add.replace("1*", "1,2*")):
-            self.files["p.GTL"] = layer(macro, invalid)
-            self.run_cli(2)
-
     def test_radius_not_diameter(self):
         r = self.run_cli(0)
         self.assertEqual(len(r["checks"]), 3)

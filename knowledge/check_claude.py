@@ -9,6 +9,7 @@ import sys
 import tempfile
 from time import perf_counter
 
+from check_model import PUBLIC_TOOLS, SERVER, completed_record
 from kb import DATA_DIR
 
 
@@ -16,9 +17,8 @@ def ask(prompt, timeout=240):
     cli = shutil.which("claude") or shutil.which("claude.cmd")
     if not cli:
         raise RuntimeError("Claude Code CLI unavailable")
-    server = "chatelectra_knowledge"
-    prefix = f"mcp__{server}__"
-    allowed = [prefix + name for name in ("kb_scopes", "kb_search", "kb_show")]
+    prefix = f"mcp__{SERVER}__"
+    allowed = [prefix + name for name in PUBLIC_TOOLS]
     answer_schema = {
         "type": "object", "required": ["answers"], "additionalProperties": False,
         "properties": {"answers": {"type": "array", "items": {
@@ -33,13 +33,13 @@ def ask(prompt, timeout=240):
     }
     with tempfile.TemporaryDirectory(prefix="chatelectra-claude-audit-") as directory:
         root = Path(directory)
-        config = {"mcpServers": {server: {
+        config = {"mcpServers": {SERVER: {
             "type": "stdio", "command": sys.executable, "args": [str(DATA_DIR / "mcp_server.py")],
             "env": {"CHATELECTRA_KB_LIBRARY": str(root / "empty-project-library.db")},
         }}}
         config_file = root / "mcp.json"
         config_file.write_text(json.dumps(config), encoding="utf8")
-        version = subprocess.check_output([cli, "--version"], encoding="utf8").strip()
+        version = subprocess.check_output([cli, "--version"], encoding="utf8", timeout=10).strip()
         start = perf_counter()
         result = subprocess.run(
             [cli, "--print", "--verbose", "--output-format", "stream-json", "--strict-mcp-config",
@@ -49,53 +49,69 @@ def ask(prompt, timeout=240):
             env={**os.environ, "ENABLE_TOOL_SEARCH": "false", "PYTHONIOENCODING": "utf8"},
         )
     elapsed = round(perf_counter() - start, 2)
-    records = {}
+    if result.returncode:
+        raise RuntimeError(f"Claude Code exited {result.returncode}")
+    records, pending, seen = [], {}, set()
     model = None
     final = None
-    format_calls = set()
     for line in result.stdout.splitlines():
         if not line.strip():
             continue
         event = json.loads(line)
+        if (not isinstance(event, dict) or event.get("parent_tool_use_id") is not None
+                or event.get("error") is not None or final is not None):
+            raise ValueError("Invalid or late Claude event")
         kind = event.get("type")
         if kind == "result":
             final = event
         elif kind in ("assistant", "user"):
             message = event.get("message", {})
-            if kind == "assistant" and message.get("model"):
-                model = message["model"]
-            for part in message.get("content", []):
+            if (not isinstance(message, dict) or not isinstance(message.get("content"), list)
+                    or message.get("stop_reason") not in (None, "tool_use", "end_turn", "stop_sequence")):
+                raise ValueError("Invalid or interrupted Claude message")
+            identity = message.get("model")
+            if kind == "assistant" and isinstance(identity, str) and identity.strip() not in ("", "<synthetic>", "unknown"):
+                model = identity
+            for part in message["content"]:
                 if not isinstance(part, dict):
+                    raise ValueError("Invalid Claude knowledge content")
+                if part.get("type") in ("text", "thinking", "redacted_thinking"):
                     continue
                 if part.get("type") == "tool_use":
-                    if part["name"] == "StructuredOutput":
-                        format_calls.add(part["id"])
+                    token, name, args = part.get("id"), part.get("name"), part.get("input")
+                    if (kind != "assistant" or not isinstance(token, str) or not token or token in seen
+                            or not isinstance(args, dict) or (name not in allowed and name != "StructuredOutput")):
+                        raise ValueError("Unexpected or duplicate Claude knowledge call")
+                    seen.add(token)
+                    pending[token] = (name, args)
+                elif part.get("type") == "tool_result":
+                    token = part.get("tool_use_id")
+                    if (kind != "user" or not isinstance(token, str) or token not in pending
+                            or part.get("is_error", False) is not False):
+                        raise ValueError("Unmatched or unsuccessful Claude knowledge call")
+                    name, args = pending.pop(token)
+                    if name == "StructuredOutput":
                         continue
-                    if part["name"] not in allowed:
-                        raise ValueError(f"Unexpected tool during Claude knowledge audit: {part['name']}")
-                    records[part["id"]] = {"tool": part["name"][len(prefix):], "arguments": part["input"]}
-                if part.get("type") == "tool_result":
-                    if part["tool_use_id"] in format_calls:
-                        continue
-                    record = records[part["tool_use_id"]]
-                    if part.get("is_error"):
-                        raise ValueError(f"Knowledge call failed: {record['tool']}")
-                    content = part["content"]
-                    raw = content if isinstance(content, str) else next(p["text"] for p in content if p["type"] == "text")
-                    payload = json.loads(raw)
-                    record.update(status=payload.get("status", "ok"),
-                                  hitIds=[hit["id"] for hit in payload.get("hits", [])])
-    if result.returncode or not final or final.get("is_error"):
-        reason = (final or {}).get("result", "no completed model result")
-        raise RuntimeError(f"Claude Code exited {result.returncode}: {str(reason)[:350]}")
-    if not records or any("status" not in record for record in records.values()):
+                    records.append(completed_record(name[len(prefix):], args, part.get("content")))
+                else:
+                    raise ValueError("Unexpected Claude knowledge content")
+        elif kind not in ("system", "rate_limit_event"):
+            raise ValueError("Unexpected Claude knowledge event")
+    if (not model or not final or final.get("subtype") != "success" or final.get("is_error") is not False
+            or final.get("stop_reason") not in (None, "end_turn", "stop_sequence")):
+        raise RuntimeError("Claude did not finish one identified knowledge turn")
+    if not records or pending:
         raise ValueError("Claude did not complete a knowledge MCP call")
-    answer = final.get("structured_output", {}).get("answers")
+    answer = final.get("structured_output")
     if answer is None:
+        if not isinstance(final.get("result"), str):
+            raise ValueError("Missing Claude knowledge answer")
         raw_answer = final["result"].strip()
         block = re.search(r"```(?:json)?\s*(\[.*?\])\s*```", raw_answer, flags=re.IGNORECASE | re.DOTALL)
         answer = json.loads(block[1] if block else raw_answer)
-        if isinstance(answer, dict):
-            answer = answer["answers"]
+    if isinstance(answer, dict):
+        answer = answer.get("answers")
+    if not isinstance(answer, list):
+        raise ValueError("Expected an array of Claude knowledge answers")
     return {"cli": version, "reportedModel": model, "sessionSeconds": elapsed, "prompt": prompt,
-            "completedTools": list(records.values()), "answer": answer}
+            "completedTools": records, "answer": answer}

@@ -1,6 +1,6 @@
 ---
 name: review-imported-netlist
-description: 只读逐脚比较导入前后的原理图网表，定位错网、缺脚、改名和空电气页。支持 EAGLE XML 原理图、KiCad D 与 XML E、JLCEDA 2.0.0 及归档回执。嘉立创工程与 BOM 版本或阻容封装声明有疑问时，附查物料身份。
+description: 只读逐脚比较导入前后的原理图网表，定位错网、缺脚、改名和空电气页。支持 EAGLE XML 原理图、KiCad D 与 XML E、JLCEDA 2.0.0 及归档回执。
 ---
 
 # 核对导入后原理图的电气网表
@@ -37,18 +37,6 @@ EAGLE 的 `supplySymbols` 单列电源符号，`pinlessGraphicsPads` 单列无�
 | `incomplete` | 引脚、位号或 JSON 键重复，或输入无法完整解析 | — |
 
 空网名的脚逐个报未归网，缺行的脚报缺项。源端未列不能推断未接。空宿主需核页图元和导入来源，区分空模板与电气语义丢失。修复拆网前后应分别与同一源端比较 `unmatchedHostGroups`。
-
-## 工程与物料清单
-
-需要比对嘉立创物料时，从同一活动工程导出原理图网表与 BOM，另存外部附件。用 [check_bom_identity.py](scripts/check_bom_identity.py) 逐位号核数量、封装名、制造商料号和供应商编号。
-
-```sh
-python -B .agents/skills/review-imported-netlist/scripts/check_bom_identity.py schematic.json BOM.csv
-```
-
-输入为 JLCEDA 2.0.0 和带英文表头的 UTF-16 制表符或 UTF-8 逗号/制表符清单。要求展开位号，分组合并用逗号或分号，保留 Quantity、Designator、Footprint、Manufacturer Part、Supplier Part。先核 Add into BOM 和装配变体。旧表缺件或多件时，不要直接拼入当前采购表。
-
-退出 1 表示位号、字段或阻容尺寸声明有差异，2 表示输入不完整或不能解析。退出 0 仅说明未检出声明差异。即使重新导出的表与网表完全一致，也要看 `rc.differentSizeLabels`。它单独比较 R、C 数字位号的常见库名与供应商尺寸串。自建库、混用公英制、缺字段、料号中嵌入的数字均不能凭名称判定兼容。复核 `missingDeclarations`、`rc.unverified` 和实际焊盘、料体、脚序及厂家推荐图，再决定改料或改封装，变更后复查配对 PCB。
 
 ## 配对、浮脚与铜路
 

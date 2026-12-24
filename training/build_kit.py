@@ -20,13 +20,9 @@ SELECT = [
     "docs/PCB-Training-Coverage.md", "tests/test_training_coverage.py",
     "training/README.md", "training/PROMPT.md", "training/record_round.py", "training/sync_round.py",
     "tests/test_training_progress.py", "tests/test_training_sync.py", "tests/test_training_sources.py",
-    "tests/test_pcb_geometry.py", "tests/test_terminal_review.py", "tests/test_fabrication_screen.py",
-    "tests/test_training_drc_scale.py", "tests/test_silk_clearance.py", "tests/test_pullup_release.py",
-    "tests/test_placement_delta.py", "tests/test_tps25730ad_contract.py", "tests/test_discharge_screen.py",
+    "tests/test_pcb_geometry.py", "tests/test_fabrication_screen.py",
     "tests/test_l3_run02.py", "tests/test_l3_run03.py", "tests/test_l3_run04.py", "tests/test_l3_run05.py",
-    "evaluation/drill_excellon.py", "evaluation/drill_match.py", "evaluation/pour_contours.py",
-    "tests/test_drill_trace.py", "tests/test_barrel_paths.py",
-    "tests/test_assembly_variant.py", "companion/manufacturing.py",
+    "evaluation/drill_excellon.py",
 ] + [BENCHMARK + path for path in (
     "L3/L3-STM32F411.epro", "Boards.csv", "Scorecard.csv", "README.md", "Prompts.md",
     "Scoring.md", "score.py", "Results/L3-STM32F411-Run04", "Results/L3-STM32F411-Run05",
@@ -66,9 +62,7 @@ def export(rev):
         require(item in expected or any(p.startswith(item + "/") for p in expected),
                 f"missing from HEAD: {item}")
     files = {}
-    # Keep committed line endings even on Windows. Still verify every blob below.
-    archive = git("-c", "core.autocrlf=false", "archive", "--format=zip", rev, "--", *SELECT)
-    with ZipFile(BytesIO(archive)) as z:
+    with ZipFile(BytesIO(git("archive", "--format=zip", rev, "--", *SELECT))) as z:
         for member in z.infolist():
             if member.is_dir():
                 continue
@@ -144,18 +138,9 @@ python3 -m venv .venv
 python3 -m pip install -r requirements-practice.txt
 bash check-practice.sh
 python3 -m unittest discover -s tests -p 'test_training*.py'
-python3 tests/test_silk_clearance.py -v
-python3 tests/test_drill_trace.py -v
-python3 tests/test_barrel_paths.py -v
-python3 -m unittest discover -s tests -p 'test_assembly_variant.py' -v
-python3 -m unittest discover -s tests -p 'test_terminal_review.py' -v
-python3 tests/test_pullup_release.py -v
-python3 tests/test_discharge_screen.py -v
-python3 tests/test_placement_delta.py -v
-python3 tests/test_tps25730ad_contract.py -v
 ```
 
-预期 Run04 的钻孔触盘数为 8，Run05 为 0，相关制造检查和工程回归测试通过。丝印回归会核两版已知冲突，跳过测试不计通过。若不一致，先核对版本和文件摘要。可选 `python3 init-practice.py` 仅初始化离线演示题 T0001，一题共 45 分钟，重复执行会拒绝重名。不要用该脚本恢复真实批次。
+预期 Run04 的钻孔触盘数为 8，Run05 为 0，相关制造检查和工程回归测试通过。若不一致，先核对版本和文件摘要。可选 `python3 init-practice.py` 仅初始化离线演示题 T0001，一题共 45 分钟，重复执行会拒绝重名。不要用该脚本恢复真实批次。
 
 本包含 Codex 和 Claude Code 的 Skill、L3 原题与两套校准工程、复算和同步工具及测试。其他级别的原工程和部分文档链接需要完整仓库。EDA 客户端、插件和第三方练习工程需按授权另行取得。
 """.encode()

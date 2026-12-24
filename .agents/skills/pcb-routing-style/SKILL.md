@@ -11,6 +11,7 @@ description: PCB 布线、预留走线、局部改线和验收。比较横平竖
 
 - 对照原理图、引脚功能、[适用原厂示例](references/example-layout.md)。用 `inspectNetRules` 核对目标网与局部例外，`inspectRegion` 取完实际焊盘、铜和障碍。确认载流、压降、间距和回流后再比形状。
 - [高速、差分、时钟和射频](../review-highspeed-layout/SKILL.md)优先保证参考面、耦合、阻抗与时延，允许必要斜段或圆弧。[Type-C](../review-highspeed-layout/references/usb-type-c.md)分别查数据对、CC、保护链和 VBUS。[开关电源](../review-switching-power-layout/SKILL.md)先收紧高频电流环路。
+- 主功率先画连续铜区。新建或重做铺铜时同网焊盘、过孔默认直连，内电层单核。发散仅限有原厂、装配或用户依据的焊盘，记录位号、理由和验证。
 - 成束绕行先查[脚序、旋转和背面空间](references/layout-decisions.md)。允许改位时按[功能组试排](../place-interface-group/SKILL.md)处理接口、晶体和短支路。报告原理图、封装或机械冲突，不为顺线自行换脚。
 
 ## 普通走线尽量横平竖直
@@ -25,7 +26,7 @@ description: PCB 布线、预留走线、局部改线和验收。比较横平竖
 |---|---|
 | 短的是哪条支路 | 用[焊盘路径](references/pin-paths.md)分开看芯片到首个器件、灯支路和整网。去耦检查供电脚、电容两端和对应地脚。双层按[地铜回路](references/copper-audit.md#去耦回地路径)量平面绕行、换层点与代价 |
 | 哪些线或孔可以改 | 按[绕行与过孔分析](references/route-audit.md)运行 `route_audit.py`。逐个指定已核普通网 `--signal-net`，省略时只清点。先查同层受阻点，再试整段重走和允许的邻网调整。分支、回流孔和功率阵列须另核。独立候选的节省量不能相加，组合后重新查净距与连通 |
-| 铜区实际接上了吗 | 同网焊盘和过孔默认[直连](references/layout-decisions.md#铜区和导线只承担各自需要的连接)，单核内电层和局部例外。双层用[实填铜检查](references/copper-audit.md)查重复导线、圆头外凸与缩颈。盘内短线加 `--terminals`，含无铺铜的具名网。有同版 Gerber 时加 `--gerber`，逐孔核两面接铜与独立孔环。先查支路、采样、热与载流用途，再在副本试删和重铺 |
+| 铜区实际接上了吗 | 同网焊盘和过孔默认[直连](references/layout-decisions.md#铜区和导线只承担各自需要的连接)，单核内电层和局部例外。双层用[实填铜检查](references/copper-audit.md)查重复导线、圆头外凸与缩颈。有同版 Gerber 时加 `--gerber`，逐孔核两面接铜与独立孔环。先查支路、采样、热与载流用途，再在副本试删和重铺 |
 
 ## 走线角度统计
 

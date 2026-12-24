@@ -81,6 +81,29 @@ describe('routePathCopy', () => {
     save.mockResolvedValue(false);
     expect(await route(args)).toMatchObject({ state: 'partial', saved: false, geometryVerified: true, error: { code: 'COPY_SAVE_FAILED' } });
   });
+  it('keeps a partial receipt when save changes a protected record and never saves again', async () => {
+    const { route, args, save, getDocumentSource } = fixture();
+    save.mockImplementationOnce(async () => {
+      getDocumentSource.mockResolvedValue(baseCanvas.replace('{}', '{"locked":true}'));
+      return true;
+    });
+    const first = await route(args);
+    expect(first).toMatchObject({ state: 'partial', copyId: 'copy', saved: true,
+      geometryVerified: false, protectedRecordsVerified: false,
+      error: { code: 'SAVE_READBACK_CHANGED' }, verified: false });
+    expect(first.savedDesignSha256).toBeUndefined();
+    expect(await route(args)).toEqual(first);
+    expect(save).toHaveBeenCalledOnce();
+  });
+  it('checks the focused copy again after reading the saved canvas', async () => {
+    const { route, args, save, getDocumentSource, switchTab } = fixture();
+    save.mockImplementationOnce(async () => {
+      getDocumentSource.mockImplementationOnce(async () => { switchTab(); return baseCanvas; });
+      return true;
+    });
+    expect(await route(args)).toMatchObject({ state: 'partial', saved: true, error: { code: 'BOARD_CHANGED' } });
+    expect(save).toHaveBeenCalledOnce();
+  });
   it.each([
     { netName: 'SIG', layerId: 1, locked: true }, { netName: 'other', layerId: 1, locked: false },
     { netName: 'SIG', layerId: 2, locked: false },
@@ -122,7 +145,7 @@ describe('routePathCopy', () => {
     const { route, args, save, getDocumentSource } = fixture();
     const original = [baseCanvas, ...before].join('\n');
     getDocumentSource.mockResolvedValueOnce(original).mockResolvedValueOnce(original)
-      .mockResolvedValueOnce([baseCanvas, ...after].join('\n'));
+      .mockResolvedValue([baseCanvas, ...after].join('\n'));
     expect(await route(args)).toMatchObject({ state: 'completed', saved: true, geometryVerified: true,
       protectedRecordsVerified: true });
     expect(save).toHaveBeenCalledOnce();
@@ -142,7 +165,7 @@ describe('routePathsCopy', () => {
   }
   it('writes two nets into exactly one verified copy and replays its receipt', async () => {
     const f = multi();
-    f.getDocumentSource.mockResolvedValueOnce(baseCanvas).mockResolvedValueOnce(baseCanvas).mockResolvedValueOnce(f.final);
+    f.getDocumentSource.mockResolvedValueOnce(baseCanvas).mockResolvedValueOnce(baseCanvas).mockResolvedValue(f.final);
     const [first,retry] = await Promise.all([f.batch(f.request), f.batch(f.request)]);
     expect(first).toMatchObject({ state: 'completed', copyId: 'copy', saved: true, protectedRecordsVerified: true,
       paths: [{net:'SIG',segments:[{id:'line0'}]}, {net:'ALT',segments:[{id:'line0'}]}] });
@@ -150,6 +173,17 @@ describe('routePathsCopy', () => {
     expect(f.copyPcb).toHaveBeenCalledOnce();
     expect(f.save).toHaveBeenCalledOnce();
     expect(() => f.route(f.args)).toThrow('requestId');
+  });
+  it('does not claim a complete batch if one path disappears during save', async () => {
+    const f = multi();
+    f.getDocumentSource.mockResolvedValueOnce(baseCanvas).mockResolvedValueOnce(baseCanvas).mockResolvedValueOnce(f.final)
+      .mockResolvedValue([baseCanvas, trace('s',0,100)].join('\n'));
+    const result = await f.batch(f.request);
+    expect(result).toMatchObject({ state: 'partial', saved: true, geometryVerified: false,
+      protectedRecordsVerified: false, error: { code: 'SAVE_READBACK_CHANGED' } });
+    expect(await f.batch(f.request)).toEqual(result);
+    expect(f.save).toHaveBeenCalledOnce();
+    expect(f.copyPcb).toHaveBeenCalledOnce();
   });
   it('retains the first write receipt when the second net fails', async () => {
     const f = multi();

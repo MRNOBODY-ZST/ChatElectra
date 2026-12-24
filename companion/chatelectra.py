@@ -32,7 +32,7 @@ def digest(data):
 
 def controller_sources(root):
     """Raw checkout bytes in the directories used by the case and model controllers."""
-    patterns = ("companion/*.py", "extension/scripts/*.mjs", "extension/scripts/*.py",
+    patterns = ("companion/*.py", "evaluation/model_process.py", "extension/scripts/*.mjs", "extension/scripts/*.py",
                 ".agents/skills/*/scripts/*.mjs", ".agents/skills/*/scripts/*.py",
                 "extension/package.json", "extension/package-lock.json")
     return {path.relative_to(root).as_posix(): digest(path.read_bytes())

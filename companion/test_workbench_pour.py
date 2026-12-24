@@ -59,7 +59,7 @@ class WorkbenchPour(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.store = Path(temp.name)
-        setting = patch.dict(os.environ, {"CHATELECTRA_POUR_CAPTURES": str(self.store)})
+        setting = patch.object(os, "environ", {**os.environ, "CHATELECTRA_POUR_CAPTURES": str(self.store)})
         setting.start()
         self.addCleanup(setting.stop)
 
@@ -240,7 +240,7 @@ class WorkbenchPour(unittest.TestCase):
         query = {"captureId": CAPTURE, "boardId": receipt["boardId"], "traceId": receipt["traceId"],
                  "traceNet": "CS", "pourNet": "GND"}
         message = {"jsonrpc": "2.0", "id": 1, **call(query)}
-        proc = subprocess.run([sys.executable, str(Path(workbench_mcp.__file__).resolve())], cwd=self.store,
+        proc = subprocess.run([sys.executable, str(Path(workbench_mcp.__file__).resolve())], cwd=self.store, env=os.environ,
                               input=json.dumps(message) + "\n", capture_output=True, encoding="utf8", timeout=30, check=True)
         reply = json.loads(proc.stdout)["result"]
         self.assertFalse(reply.get("isError"), reply)

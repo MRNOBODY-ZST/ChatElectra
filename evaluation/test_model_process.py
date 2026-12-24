@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -5,7 +6,46 @@ import tempfile
 from time import monotonic
 import unittest
 
-from model_process import run_harness
+from model_process import codex_turn, run_harness
+
+
+class CodexEvidence(unittest.TestCase):
+    def setUp(self):
+        self.allow = {("workbench", "inspect")}
+        self.call = {"type": "mcp_tool_call", "server": "workbench", "tool": "inspect",
+                     "arguments": {"a": 1}, "id": "request", "status": "in_progress"}
+        self.start = {"type": "item.started", "item": self.call}
+        self.update = {**self.start, "type": "item.updated"}
+        self.done = {"type": "item.completed", "item": {**self.call, "arguments": json.dumps({"a": 1}),
+                                                         "status": "completed", "result": {"isError": False}}}
+        self.answer = {"type": "item.completed", "item": {"type": "agent_message", "text": "OK"}}
+        self.end = {"type": "turn.completed", "usage": {"input_tokens": 1}}
+
+    def test_completed_items_with_or_without_optional_starts(self):
+        for prefix in ([], [{"type": "thread.started"}, {"type": "turn.started"}, self.start, self.update]):
+            events = [*prefix, self.done, self.answer, self.end]
+            self.assertEqual(codex_turn(events, self.allow), ([self.done["item"]], "OK", self.end))
+
+    def test_reject_unmatched_repeated_failed_or_changed_call(self):
+        for change in ({"server": "other"}, {"tool": "outside"}, {"id": "changed"}, {"id": ""},
+                       {"arguments": {"a": True}}, {"arguments": []}, {"status": "failed"},
+                       {"error": {}}, {"result": None}, {"result": {"isError": True}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                done = {**self.done, "item": {**self.done["item"], **change}}
+                codex_turn([self.start, done, self.answer, self.end], self.allow)
+        for seq in ([self.start, self.start, self.done], [self.update, self.done], [self.done, self.done],
+                    [self.done, self.start], [self.start], [self.start, self.update]):
+            with self.subTest(seq=seq), self.assertRaises(ValueError):
+                codex_turn([*seq, self.answer, self.end], self.allow)
+
+    def test_reject_ambiguous_end_and_out_of_order_messages(self):
+        for events in ([self.start, self.answer, self.done, self.end], [self.answer, self.done, self.end],
+                       [self.answer, {**self.end, "status": "failed"}], [self.answer, self.end, {}],
+                       [self.answer, {"type": "turn.started"}, self.end],
+                       [self.start, {"type": "thread.started"}, self.done, self.answer, self.end],
+                       [[1], self.answer, self.end], [self.answer, {**self.end, "error": {}}]):
+            with self.subTest(events=events), self.assertRaises(ValueError):
+                codex_turn(events, self.allow)
 
 
 class HarnessTree(unittest.TestCase):

@@ -189,6 +189,19 @@ describe('copy-scoped routing', () => {
     expect(api.pcb_Document.save).toHaveBeenCalledTimes(1);
   });
 
+  it('refuses a completed job with a partial result, including retries after a status read', async () => {
+    const { api, input, routing } = fixture();
+    const job = { jobId: 'job-1' };
+    await routing.routeCopy(input);
+    api.pcb_Document.getAutoJobStatus.mockImplementation(async jobId =>
+      ({ jobId, state: 'completed', progress: 100, partial: true }));
+    expect(await routing.routeStatus(job)).toMatchObject({ state: 'completed', partial: true, saved: false });
+    await expect(routing.saveRouteCopy(job)).rejects.toMatchObject({ code: 'ROUTE_NOT_COMPLETED' });
+    await expect(routing.saveRouteCopy(job)).rejects.toMatchObject({ code: 'ROUTE_NOT_COMPLETED' });
+    expect(api.pcb_Document.save).not.toHaveBeenCalled();
+    expect(api.dmt_Pcb.copyPcb).toHaveBeenCalledOnce();
+  });
+
   it.each(['canceled','failed','unknown'])('refuses to save a %s route', async state => {
     const { api, input, routing, changeState } = fixture();
     await routing.routeCopy(input);

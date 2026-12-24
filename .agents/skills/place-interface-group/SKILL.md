@@ -1,6 +1,6 @@
 ---
 name: place-interface-group
-description: PCB 功能组试排、紧凑选型和双面布局。在嘉立创 EDA 预览位姿、改副本并核对真实焊盘。
+description: PCB 功能组试排、选封装和双面布局。按实际焊盘预览绝对位姿，获准后写独立布局副本。改位后的旧铜替换另用 replace-eco-traces。
 ---
 
 # 元器件布局与接口试排
@@ -23,14 +23,13 @@ description: PCB 功能组试排、紧凑选型和双面布局。在嘉立创 ED
 在配对页逐页用 `sch_SelectControl.doSelectPrimitives`，由 `getAllSelectedPrimitives_PrimitiveId` 映射位号。核对工程和 PCB UUID 后用 `pcb_SelectControl.doCrossProbeSelect(refs, [], [], true, true)`，排除漏选、重号、未导入和跨页重复单元。
 
 - 取实际器件 ID、坐标、锁定状态、焊盘中心与网名，含固定参照件。工作台用 `inspect_placement_group({session, boardId, refs})`，每批最多 32 件。官方桥接用 `inspectBoard` 和分页 `inspectRegion`。
-- 按相同焊盘对比较可行候选。相邻去耦按脚序并排，LDO 输入和输出分列。上拉先试受控端直连，按键留操作空间。收发、串阻、缓冲与灯逐段核对，串阻两侧可能不同网。遇到外部驱动释放、接收端上拉时可[分两侧核电容与输入边沿](references/pullup-release.md)。敏感定时节点远离干扰源。
-- 试排成组阻容时可[按目标焊盘量行列](references/passive-rows.md)，比较受控端的顺序、节距和偏移。结合试走判断是否需要翻转或错位。
-- 检查本体、焊盘、丝印与装配边界。若成组交叉，按[脚序、角度和双面试排](../pcb-routing-style/references/layout-decisions.md)比较翻排、旋转或换面，核对 1 脚与镜像。距离和飞线只能预估，需试走后量实际线长、过孔与回流。
+- 按相同焊盘对比较可行候选。相邻去耦按脚序并排，LDO 输入和输出分列。上拉先试受控端直连，按键留操作空间。收发、串阻、缓冲与灯逐段核对，串阻两侧可能不同网。敏感定时节点远离干扰源。
+- 检查本体、焊盘、丝印与装配边界。MCU 成束绕行时，按[脚序、角度和双面试排](../pcb-routing-style/references/layout-decisions.md)比较可换脚序、顺逆 45° 等朝向、调试口与跳帽移边、小晶体和双面贴装。核对 1 脚与镜像，按关键路径和回流收紧可调板框。距离和飞线只能预估，需试走后量实际线长、过孔与回流。
 
 ## 预览、写副本与验收
 
 1. 位姿 `{id, x, y, rotation?}` 为绝对值，单位 mil 和度，右、上为正。确认基准板，保留固定角度。用 `previewPlacement({boardId, moves})` 预览。仅预览时到此停止。
-2. 在授权范围内用同一 session、预览参数和稳定的 `requestId` 调 `applyPlacementCopy`。不同候选从同一源板分别建副本。仅用支持目标面的接口换面。底面旋转后若报告保护记录变化，可[核验原生位姿与附属属性](references/placement-delta.md)，保留失败回执。
-3. 后续绑定 `copyBoardId`。重开后核器件 ID、各焊盘位姿与网络，比较锁定邻件、板框、参考铜和全板 DRC。旧线不随器件移动，新盘可能把旧线切段。核定受影响铜和飞线后，另做 [ECO](../replace-eco-traces/SKILL.md) 或[指定网布线](../route-selected-nets/SKILL.md)。
+2. 在同一 session 和源板核实预览的 `moves`，授权后只传 `applyPlacementCopy({boardId,previewId,requestId})`。重试保留原请求 ID，源板或目标变化须重新预览。不同候选从同一源板分别建副本。仅用支持目标面的接口换面。
+3. 核 `state=completed`、`verified=true`、`confirmedIds` 与移动清单一致，绑定 `copyBoardId`。该接口没有独立 `saved` 字段，部分完成或超时先查实际副本。重开后核器件 ID、各焊盘位姿与网络，比较锁定邻件、板框、参考铜和全板 DRC。旧线不随器件移动，新盘可能把旧线切段。核定受影响铜和飞线后，另做 [ECO](../replace-eco-traces/SKILL.md) 或[指定网布线](../route-selected-nets/SKILL.md)。
 
 [实板改位并重开的例子](../../../tests/cases/eco-4l/bank/README.md)

@@ -10,10 +10,10 @@ Microchip AN2519 第 5–6 页按物理电源和地引脚对检查去耦，AVCC�
 ## 建立支路并取证
 
 1. 核对 MCU 料号、封装引脚表、AREF 配置、BOM 和网表。VCC 与 AVCC 即使同网也逐脚对应。用[引脚映射示例](../../../tests/cases/mcu-2l/decoupling-pins.json)编写 `pins.json`。按 `ic`、`capacitors[].ref` 指定位号，在 `supply`（含 AREF）和 `return` 中分别填 `icPin`、`capacitorPin`、`net`。地引脚不明确时省略 `return`，列为未核。
-2. 用 `bridgeInfo`、`inspectBoard` 确认 session 和 PCB UUID。矩形应覆盖整条路径，输出用新文件。下列第二条命令用第一条回读的 `boardId` 和 `revision`，从仓库根目录运行。
+2. 用 `bridgeInfo`、`inspectBoard` 确认 session 和 PCB UUID。矩形应覆盖整条路径，输出用新文件。首坐标为负数时保持单个参数，如 `--bounds=-10,1,2,3`。下列第二条命令用第一条回读的 `boardId` 和 `revision`，从仓库根目录运行。
 
 ```text
-node extension/scripts/board-snapshot.mjs --session <session> --board <PCB-UUID> --bounds <left,bottom,right,top> --out ./region.json
+node extension/scripts/board-snapshot.mjs --session <session> --board <PCB-UUID> --bounds=<left,bottom,right,top> --out ./region.json
 python companion/decoupling.py region.json pins.json --board <PCB-UUID> --revision <revision>
 ```
 

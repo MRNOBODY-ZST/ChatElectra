@@ -189,8 +189,8 @@ export function createRouting(api: EDA, gate = createBoardWriteGate()) {
 
   async function save(entry: Entry) {
     await refresh(entry);
-    if (entry.result.state !== 'completed' || !entry.copy) {
-      throw new BoardAccessError('ROUTE_NOT_COMPLETED', '只有已完成的布线作业可以保存副本。');
+    if (entry.result.state !== 'completed' || entry.result.partial || !entry.copy) {
+      throw new BoardAccessError('ROUTE_NOT_COMPLETED', '保存副本需要 state 为 completed 且 partial 不为真。');
     }
     const release = gate.acquire('saveRouteCopy ' + entry.result.jobId);
     try {

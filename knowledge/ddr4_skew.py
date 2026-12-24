@@ -31,6 +31,10 @@ def known(value):
     return isinstance(value, str) and value.strip().casefold() not in {"", "unknown", "n/a", "tbd", "?", "未知"}
 
 
+def floating_revision(value):
+    return known(value) and value.strip().casefold() in {"latest", "current", "head", "最新", "当前"}
+
+
 def record(value):
     return value if isinstance(value, dict) else {}
 
@@ -80,7 +84,7 @@ def evaluate(card, obs):
         issues.extend(prefix + field for field in fields if not known(data.get(field)))
 
     require_text(obs, ("boardId", "boardRevision", "bomReport", "pinMapReport", "dataTopology"))
-    if known(obs.get("boardRevision")) and obs["boardRevision"].strip().casefold() in {"latest", "current", "head", "最新", "当前"}:
+    if floating_revision(obs.get("boardRevision")):
         issues.append("boardRevision.must-identify-a-fixed-revision")
     require_text(controller, ("ref", "part", "family"), "controller.")
     if known(family) and not re.fullmatch(PART[family.casefold()], str(controller.get("part", "")).upper()):

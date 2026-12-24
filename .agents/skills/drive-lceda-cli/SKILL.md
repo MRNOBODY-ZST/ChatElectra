@@ -1,11 +1,11 @@
 ---
 name: drive-lceda-cli
-description: 用嘉立创 EDA 专业版官方 CLI 或 stdio MCP 查询扩展 API、管理会话、invoke 执行与导出。用于 ChatElectra 未覆盖的操作、连接或超时排查及接口注册。
+description: 查嘉立创 EDA 专业版 CLI 与 stdio MCP 调用、会话、扩展注册、导出及超时。核 get*OrderUrl 生成订单数据的权限。板级验收用对应专项。
 ---
 
 # 使用嘉立创 EDA 专业版官方 CLI
 
-读板、截图、飞线、摆件及布线副本优先用[工作台与 ChatElectra](../../../README.md)的绑定和验收流程。原生 API 用于补齐插件未覆盖的动作。画铜和验线前先看[布线风格](../pcb-routing-style/SKILL.md)。
+读板、截图、飞线、摆件及布线副本优先用[工作台与 ChatElectra](references/workbench.md)的绑定和验收流程。原生 API 用于补齐插件未覆盖的动作。画铜和验线前先看[布线风格](../pcb-routing-style/SKILL.md)。
 
 ## 绑定会话与 API
 
@@ -30,7 +30,7 @@ description: 用嘉立创 EDA 专业版官方 CLI 或 stdio MCP 查询扩展 API
 | 刚创建或打开工程，要读工程树 | `await eda.dmt_Project.waitForReady()` |
 | 刚打开一个文档，要操作这个标签页 | `await eda.dmt_EditorControl.waitForDocumentReady(tabId)` |
 
-`waitForAllDocsConsistent` 仅对活动原理图适用，PCB 返回 `ok:false, timeout:false` 时改核 PCB 作业状态。打开工程后仍须 `openDocument` 并等目标标签就绪。`startAutoRouting` 返回 `jobId`，轮询 `getAutoJobStatus`，仅 `completed` 可提交，按[副本验收](../review-route-copy/SKILL.md)核实。回报实际会话、工程与文档、API、对象回读或 DRC、未验证项。
+`waitForAllDocsConsistent` 仅对活动原理图适用，PCB 返回 `ok:false, timeout:false` 时改核 PCB 作业状态。打开工程后仍须 `openDocument` 并等目标标签就绪。`startAutoRouting` 返回 `jobId`，轮询 `getAutoJobStatus`，核 `state`、`partial` 和 `error`。`completed` 仍可能只完成部分网络。仅完整结束后按[副本验收](../review-route-copy/SKILL.md)核写集，再决定是否保存。回报实际会话、工程与文档、API、对象回读或 DRC、未验证项。
 
 - 原理图坐标单位 10 mil，PCB 为 mil，层 1 顶层、11 板框。不要并发手改 `.eprj3`。
 - 本地副本重开后，可用 `python -B .agents/skills/drive-lceda-cli/scripts/check_saved_lines.py board.epcb2 readback.json` 只读核对铜层直线。回执的 `initial` 放同板 `inspectBoard` 结果，`region` 放同一区域覆盖整板的 `inspectRegion` 所有分页。逐 ID 比对网、层、锁定、宽度、两端，浮点容差 1e-9 mil。退出 0 为直线匹配，1 为差异，2 为资料或格式需复核。弧线、焊盘、铜区及连通性另验。4.1.128 的本地样本中，无尾竖线的末记录直接追加换行后，重开漏读该线。保留原始字节，用副本复核。

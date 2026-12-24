@@ -309,8 +309,8 @@ def check_impedance(db, obs):
     card = show(db, "esp32s3.usb-impedance")
     rule = card["rule"]
     result = {"rule": rule, "scope": card["scope"], "citations": card["citations"]}
-    def known(value):
-        return isinstance(value, str) and value.strip().casefold() not in ("", "unknown")
+    known = ddr4_skew.known  # Same evidence conventions for both engineering comparisons.
+
     def positive(value):
         return type(value) in (int, float) and math.isfinite(value) and value > 0
     device, interface = obs.get("device"), obs.get("interface")
@@ -320,6 +320,8 @@ def check_impedance(db, obs):
         return {**result, "status": "inapplicable", "reason": "different-interface"}
     missing = [key for key in ("device","interface","boardRevision","referenceLayer","solverReport")
                if not known(obs.get(key))]
+    if ddr4_skew.floating_revision(obs.get("boardRevision")):
+        missing.append("boardRevision")
     if obs.get("pairConfirmed") is not True:
         missing.append("pairConfirmed")
     nets = obs.get("pairNets")

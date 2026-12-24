@@ -16,6 +16,90 @@ from time import monotonic
 REPO = Path(__file__).resolve().parents[1]
 
 
+def counters(items, labels):
+    result = {}
+    for label, number in items:
+        if label not in labels or labels[label] in result or not number.isdecimal():
+            raise ValueError("Invalid or duplicate test counter")
+        result[labels[label]] = int(number)
+    return result
+
+
+def unittest_counts(text):
+    matches = re.findall(r"^Ran (\d+) tests? in \d+(?:\.\d+)?s\s+"
+                         r"(OK|FAILED|NO TESTS RAN)(?: \(([^()\n]+)\))?[ \t]*$", text, re.M)
+    if len(matches) != 1:
+        raise ValueError("Expected one unittest summary")
+    total, status, detail = matches[0]
+    labels = {"skipped":"skipped", "failures":"failed", "errors":"errors",
+              "expected failures":"expectedFailures", "unexpected successes":"unexpectedSuccesses"}
+    values = counters((part.split("=") for part in detail.split(", ") if part), labels)
+    failed = any(values.get(k) for k in ("failed","errors","unexpectedSuccesses"))
+    if failed != (status == "FAILED") or (status == "NO TESTS RAN" and int(total)):
+        raise ValueError("Inconsistent unittest verdict")
+    # A single method can emit several subtest failures or errors.
+    passed = None if failed else int(total) - sum(values.values())
+    return {"total":int(total), "passed":passed, "failed":0, "skipped":0, **values}
+
+
+def node_counts(text):
+    # Node uses both TAP (#) and the spec reporter (ℹ) in supported releases.
+    labels = {"tests":"total", "pass":"passed", "fail":"failed",
+              "skipped":"skipped", "cancelled":"cancelled", "todo":"todo"}
+    items = re.findall(r"^[ \t]*[#ℹ] (tests|pass|fail|skipped|cancelled|todo) (\d+)[ \t]*$", text, re.M)
+    values = counters(items, labels)
+    if len(values) != len(labels):
+        raise ValueError("Incomplete Node test summary")
+    return values
+
+
+def vitest_counts(text):
+    matches = re.findall(r"^[ \t]*Tests[ \t]+(.+?) \((\d+)\)[ \t]*$", text, re.M)
+    if len(matches) != 1:
+        raise ValueError("Expected one Vitest summary")
+    detail, total = matches[0]
+    labels = {name:name for name in ("passed","failed","skipped","todo")}
+    items = (part.split()[::-1] for part in detail.split("|"))
+    return {"total":int(total), "passed":0, "failed":0, "skipped":0, **counters(items, labels)}
+
+
+def geometry_counts(text):
+    data = json.loads(text)
+    if not isinstance(data, dict):
+        raise ValueError("Expected geometry JSON object")
+    total, passed, cases = data.get("cases"), data.get("passed"), data.get("results")
+    if (type(total) is not int or type(passed) is not int or not isinstance(cases, list) or len(cases) != total
+            or not all(isinstance(c, dict) and type(c.get("passed")) is bool for c in cases)
+            or sum(c["passed"] for c in cases) != passed):
+        raise ValueError("Geometry summary contradicts case results")
+    return {"total":total, "passed":passed, "failed":total-passed, "skipped":0}
+
+
+def test_counts(name, text):
+    parser = {"extension-tests":vitest_counts, "evaluation-node":node_counts, "skill-scripts":node_counts,
+              "geometry-microtasks":geometry_counts}.get(name, unittest_counts)
+    text = re.sub(r"\x1b\[[0-9;]*m", "", text).replace("\r\n", "\n")
+    try:
+        values = parser(text)
+        if values["passed"] is not None:
+            outcomes = [n for key,n in values.items() if key != "total"]
+            if min(outcomes) < 0 or sum(outcomes) != values["total"]:
+                raise ValueError("Test counts do not add up")
+        return values
+    except ValueError as exc:
+        return {"total":None, "passed":None, "skipped":None, "failed":None, "reason":str(exc)}
+
+
+def test_issue(counts):
+    if counts["total"] is None:
+        return counts["reason"]
+    if any(counts.get(k) for k in ("failed","errors","unexpectedSuccesses","cancelled")):
+        return "Failed or cancelled tests"
+    if not counts["passed"]:
+        return "No passing tests"
+    return None
+
+
 def output(command, cwd):
     return subprocess.check_output(command, cwd=cwd, encoding="utf-8", errors="replace").strip()
 
@@ -67,11 +151,16 @@ def verify(directory, revision, expected_sha):
                 with log.open("xb") as stream:
                     result = subprocess.run(command, cwd=checkout, env=test_env if name in (*suites, "harness-scripts") else None,
                                             stdout=stream, stderr=subprocess.STDOUT)
-                report["checks"].append({"name": name, "exitCode": result.returncode, "log": log.name,
-                                         "seconds": round(monotonic() - start, 3),
-                                         "logSha256": hashlib.sha256(log.read_bytes()).hexdigest()})
+                raw = log.read_bytes()
+                check = {"name": name, "exitCode": result.returncode, "log": log.name,
+                         "seconds": round(monotonic() - start, 3), "logSha256": hashlib.sha256(raw).hexdigest()}
+                report["checks"].append(check)
+                if name not in ("dependency-install", "extension-build"):
+                    check["counts"] = test_counts(name, raw.decode("utf-8", errors="replace"))
                 if result.returncode:
                     raise ValueError(f"{name} exited with {result.returncode}, see {log.name}")
+                if "counts" in check and (issue := test_issue(check["counts"])):
+                    raise ValueError(f"{name}: {issue}, see {log.name}")
             packages = list((checkout / "extension/build").glob("*.eext"))
             if len(packages) != 1:
                 raise ValueError("Expected one freshly built .eext")

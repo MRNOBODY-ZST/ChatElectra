@@ -157,4 +157,56 @@ describe('PCB host access', () => {
       .rejects.toMatchObject({ code: 'DRC_REPORT_CHANGED' });
     expect(api.pcb_Drc.checkDetailed).toHaveBeenCalledTimes(1);
   });
+
+  it.each([undefined, NaN, 2.5])('rejects a truncated report without a reusable timestamp (%s)', async checkedAt => {
+    const { api, host } = fixture();
+    api.pcb_Drc.checkDetailed.mockResolvedValue({ state: 'failed', totalCount: 2, failedItems: 0, checkedAt,
+      violations: [{ globalIndex: '1' }, { globalIndex: '2' }] });
+    await expect(host.runDrc(doc.uuid, { limit: 1 })).rejects.toMatchObject({ code: 'INVALID_DRC_RESULT' });
+  });
+
+  it('pages groups independently when only checkDetailed returns them, with no second DRC', async () => {
+    const { api, host } = fixture();
+    const report = { state: 'failed', totalCount: 1, failedItems: 0, checkedAt: 47, violations: [{ globalIndex: '1' }] };
+    const groups = Array.from({ length: 205 }, (_, i) => ({ name: 'g' + i, count: i === 0 ? 1 : 0 }));
+    api.pcb_Drc.checkDetailed.mockResolvedValue({ ...report, groups });
+    api.pcb_Drc.getDrcResult.mockResolvedValue(report);
+    const first = await host.runDrc(doc.uuid);
+    expect(first).toMatchObject({ truncated: false, groupsTruncated: true, groupCount: 205, groupOffset: 0, nextGroupOffset: 100 });
+    const second = await host.runDrc(doc.uuid, { groupOffset: first.nextGroupOffset, expectedCheckedAt: 47 });
+    expect(second).toMatchObject({ groupsTruncated: true, groupOffset: 100, nextGroupOffset: 200 });
+    const last = await host.runDrc(doc.uuid, { groupOffset: second.nextGroupOffset, expectedCheckedAt: 47 });
+    expect(last.groupsTruncated).toBe(false);
+    expect(last.nextGroupOffset).toBeUndefined();
+    expect([...(first.groups ?? []), ...(second.groups ?? []), ...(last.groups ?? [])]).toEqual(groups);
+    expect(api.pcb_Drc.checkDetailed).toHaveBeenCalledOnce();
+    expect(api.pcb_Drc.getDrcResult).toHaveBeenCalledTimes(2);
+  });
+
+  it('rejects group continuation without a report ID or with a new tab or timestamp', async () => {
+    const { api, host } = fixture();
+    const report = { state: 'passed', totalCount: 0, failedItems: 0, checkedAt: 42, violations: [] };
+    const groups = Array.from({ length: 101 }, (_, i) => ({ name: 'g' + i, count: 0 }));
+    const page = { groupOffset: 100, expectedCheckedAt: 42 };
+    api.pcb_Drc.checkDetailed.mockResolvedValue({ ...report, groups });
+    api.pcb_Drc.getDrcResult.mockResolvedValue(report);
+    await expect(host.runDrc(doc.uuid, { groupOffset: -1 })).rejects.toMatchObject({ code: 'INVALID_PAGE' });
+    await expect(host.runDrc(doc.uuid, { groupOffset: 100 })).rejects.toMatchObject({ code: 'MISSING_REPORT_ID' });
+    expect(api.pcb_Drc.checkDetailed).not.toHaveBeenCalled();
+    await host.runDrc(doc.uuid);
+    await expect(host.runDrc(doc.uuid, { ...page, groupOffset: 101 })).rejects.toMatchObject({ code: 'INVALID_PAGE' });
+    api.pcb_Drc.getDrcResult.mockResolvedValueOnce({ ...report, failedItems: 1 });
+    await expect(host.runDrc(doc.uuid, page)).rejects.toMatchObject({ code: 'DRC_REPORT_CHANGED' });
+    api.pcb_Drc.getDrcResult.mockResolvedValueOnce({ ...report, checkedAt: 43 });
+    await expect(host.runDrc(doc.uuid, page)).rejects.toMatchObject({ code: 'DRC_REPORT_CHANGED' });
+    api.dmt_SelectControl.getCurrentDocumentInfo.mockResolvedValue({ ...doc, tabId: 'other' });
+    await expect(host.runDrc(doc.uuid, page)).rejects.toMatchObject({ code: 'DRC_REPORT_CHANGED' });
+  });
+
+  it('also requires a timestamp if only the group list exceeds its page size', async () => {
+    const { api, host } = fixture();
+    api.pcb_Drc.checkDetailed.mockResolvedValue({ state: 'passed', totalCount: 0, failedItems: 0, violations: [],
+      groups: Array.from({ length: 101 }, (_, i) => ({ name: 'g' + i, count: 0 })) });
+    await expect(host.runDrc(doc.uuid)).rejects.toMatchObject({ code: 'INVALID_DRC_RESULT' });
+  });
 });
