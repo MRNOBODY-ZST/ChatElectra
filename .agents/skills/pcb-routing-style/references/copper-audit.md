@@ -1,6 +1,6 @@
 # 实填铜与 Gerber 复核
 
-用 [copper_audit.py](../scripts/copper_audit.py) 查两个问题。已被同网实填铜覆盖的导线是否仍有用途？功率阵列和地缝合孔的两个孔环是否都接到了周围铜？检查在本地只读运行。对照[布局与铜区决策](layout-decisions.md)在授权副本中试改，重铺、重开、另导出同版文件后复算。
+用 [copper_audit.py](../scripts/copper_audit.py) 查盘内短线、同网填铜覆盖和孔环接铜。检查在本地只读运行。对照[布局与铜区决策](layout-decisions.md)在授权副本中试改，重铺、重开、另导出同版文件后复算。
 
 ## 输入
 
@@ -10,14 +10,21 @@
 python3 -m pip install shapely==2.1.2 gerbonara==1.6.3
 audit=.agents/skills/pcb-routing-style/scripts/copper_audit.py
 
-# 只查已保存的同网实填铜和导线
-python3 "$audit" evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run01/L3-STM32F411-Run01.epro
+# 检查同网实填铜，并独立查具名网盘内短线
+python3 "$audit" --terminals evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run01/L3-STM32F411-Run01.epro
 
 # 同一次重铺后导出工程与一键生产包，文件名按实际替换
 python3 "$audit" board.epro --gerber Gerber.zip > Copper.json
 ```
 
 多板包用 `--pcb PCB/文件名.epcb`。优先用带封装库的工程，独立 `.epcb` 只适合无需外部封装的测试板。先核对板名、两份文件的哈希、图元数和过孔数。禁用的内层、坐标单位、异形焊盘、板框和图元支持范围见[几何说明](route-audit.md#输入和边界)。无活动间距表仍可比对覆盖关系，实际净距另从 EDA 检查。
+
+## 全板盘内短线
+
+另加 `--terminals` 并检查 `terminalReview`。省略时保持旧报告格式，未检查的项目不可计作零。该项独立检查所有具名网，包括没有铺铜的信号。用 `checkedLines` 与跳过的 `unnamedLines` 对账。`matches` 每行是一段完整圆头导线和一个同网同层焊盘或贯穿孔盘的组合。多盘命中按线 ID 去重计入 `candidateLines`。
+
+- 圆盘、长圆盘检查两个端圆盘是否都放得下。多边形先核整条中心线在盘内，再取中心段到盘边的最小距离。扣掉线半宽得到 `marginMil`。大于 0.025 mil 记 `inside`，在 ±0.025 mil 内记 `boundary` 单列复测。这里的数值带用于几何筛查，工艺公差另查。
+- 不合并相邻盘，不将贯穿孔钻后孔壁当作实心铜。此项只看钻前盘外形。另核[钻孔覆盖](../../review-manufacturing-outputs/references/drill-trace.md)、原生分支和钻后连通。跨盘线、线端伸入盘内及无名网不能仅凭这张表判定冗余。锁定对象不得因命中而擅改。副本修改后重铺、重开并复查网表、DRC、飞线及实际制造铜。
 
 ## 同网铜与导线
 

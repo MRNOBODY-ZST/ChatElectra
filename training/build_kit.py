@@ -20,7 +20,7 @@ SELECT = [
     "docs/PCB-Training-Coverage.md", "tests/test_training_coverage.py",
     "training/README.md", "training/PROMPT.md", "training/record_round.py", "training/sync_round.py",
     "tests/test_training_progress.py", "tests/test_training_sync.py", "tests/test_training_sources.py",
-    "tests/test_pcb_geometry.py", "tests/test_fabrication_screen.py",
+    "tests/test_pcb_geometry.py", "tests/test_terminal_review.py", "tests/test_fabrication_screen.py",
     "tests/test_training_drc_scale.py", "tests/test_silk_clearance.py", "tests/test_pullup_release.py",
     "tests/test_placement_delta.py", "tests/test_tps25730ad_contract.py",
     "tests/test_l3_run02.py", "tests/test_l3_run03.py", "tests/test_l3_run04.py", "tests/test_l3_run05.py",
