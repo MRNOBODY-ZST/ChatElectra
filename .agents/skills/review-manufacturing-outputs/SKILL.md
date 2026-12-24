@@ -30,6 +30,7 @@ python evaluation/check_kicad_drills.py board.kicad_pcb board-PTH.drl board-NPTH
 - EAGLE 输入换 `board.brd`，选 `--origin board`，确认同向 XY、零偏移。按封装局部坐标、旋转和镜像还原焊盘及 `hole`，拼板需单板钻带或已知变换。
 - 过孔专表与主 PTH 可能重叠，逐孔核位置、刀径再计物理孔。SDK 与 DRL 不同时按 ID 追溯原生 VIA 和刀号，并列两侧结论。
 - 圆盘最窄标称环宽 = 外半径 − 刀半径 − 圆心偏移。负极性清铜或邻孔相交时核实际覆盖。制造图连通区分端子、未用单脚、飞针别名和孤铜。[钻带、整板连通、焊环与阻焊复算](references/fixtures.md)的脚本依赖各自夹具。
+- 短线伸进孔时，用[钻孔覆盖直线检查](references/drill-trace.md)对照同版圆头直线与主钻表，区分整段被单孔覆盖、边界和缺表。保留只伸入一端的有效铜，另核钻后连通。
 
 ## 圆角矩形焊盘
 

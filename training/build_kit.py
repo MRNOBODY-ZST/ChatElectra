@@ -24,7 +24,8 @@ SELECT = [
     "tests/test_training_drc_scale.py", "tests/test_silk_clearance.py", "tests/test_pullup_release.py",
     "tests/test_placement_delta.py", "tests/test_tps25730ad_contract.py",
     "tests/test_l3_run02.py", "tests/test_l3_run03.py", "tests/test_l3_run04.py", "tests/test_l3_run05.py",
-    "evaluation/drill_excellon.py",
+    "evaluation/drill_excellon.py", "evaluation/drill_match.py", "evaluation/pour_contours.py",
+    "tests/test_drill_trace.py",
 ] + [BENCHMARK + path for path in (
     "L3/L3-STM32F411.epro", "Boards.csv", "Scorecard.csv", "README.md", "Prompts.md",
     "Scoring.md", "score.py", "Results/L3-STM32F411-Run04", "Results/L3-STM32F411-Run05",
@@ -143,6 +144,7 @@ python3 -m pip install -r requirements-practice.txt
 bash check-practice.sh
 python3 -m unittest discover -s tests -p 'test_training*.py'
 python3 tests/test_silk_clearance.py -v
+python3 tests/test_drill_trace.py -v
 python3 tests/test_pullup_release.py -v
 python3 tests/test_placement_delta.py -v
 python3 tests/test_tps25730ad_contract.py -v
