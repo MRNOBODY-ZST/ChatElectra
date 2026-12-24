@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 1,
+    "id": "lab-20261224-11",
+    "minutes_limit": 120,
+    "minutes_used": 115.78,
+    "other_limits": "本批 07:50:32 UTC 截止。保留验证和同步用时，核远端后按连续授权自动续批。每题至多两次修订，调用量和计费未知，额外付费为零。"
+  },
+  "case_id": "T0011",
+  "checks": "独立首稿前的可见原理图，94件47网286端点含12个NC。两读网表一致，ERC无报项，249段线无交叉。已导出页面、BOM和端点表。已查厂家节拍、缓冲、灯珠和控制器资料及制造公告。两训练窗口已关。未评分，无整板结论。",
+  "environment": {
+    "eda": "嘉立创EDA专业版4.1.128 可见本地工程，ChatElectra 0.6.1",
+    "model": "Codex GPT-6 family，精确构建与推理档未知",
+    "skills": "main 及本机审计分支技能和原理图插件，开放辅导练习，不作独立对照"
+  },
+  "family_id": "oh-11",
+  "input_sha256": "5288dd23c9647149f8b476351716d7f15515f77de2cc403a92262a48dc5b6e0a",
+  "level": "L1",
+  "next_action": "第12批续同一题。独立副本移页脚和分开异网线头，按键串150欧验证脉冲、阈值与消抖。再核单向30灯数据、供电、心形试排及整板，首稿封存后方查目标。",
+  "output_sha256": null,
+  "pending_write": false,
+  "repo_commit": "ef492bb09e157c610dfb03b588b81330ee982925",
+  "resume_requires": "另传授权题面、配对工程、导出、脚本和原厂记录。页摘要1b1c09fcfb88d93e0a1b258f53e2f96f90a72de63fe6cb11674fd62761c9922b。检查点48a79097ef6bce988ec529b59df68344e740b4f3a73a21290e238bd90b8e3d87，61项、10程序和27引用。",
+  "revision": "v00",
+  "risks": "触点直接放电、页脚压末排电容、PWM与参考电压断头太近。灯珠V5/W时序与常用值有别，控制器现有手册为旧版，官网返回567。未核实测时序、功耗、PCB或制造。未看目标。禁止上电及生产。FP-03待隔离。",
+  "round": 18,
+  "run_id": "203e78e8b8a14019b7eedb82569e0814",
+  "scores": {
+    "first": null,
+    "revised": null
+  },
+  "skill": {
+    "condition": "原厂图与端点需并核。额定接点电流无法单独覆盖电容直放电，图面分隔也非网表可判。",
+    "counterexample": "没有储能支路的纯上拉按键不需要套本题串阻。",
+    "decision": "retain",
+    "evidence": "覆盖提交00332dbd99e5f5989a24c6a576071380d2afc92f，3项回归通过。灯珠切角为3脚，核4入2出，开关上限50毫安。已识别放电未限流。",
+    "name": "pcb-routing-style",
+    "next_test": "重读逐脚和图面，比较触点初始峰值与稳态分压；跨族验证后再提建议。",
+    "tradeoff": "串阻将提高按下低电平。现有示例条款保留，待复测后再评估专项检测，不重复加规则。"
+  },
+  "source_id": "OH-11",
+  "stage": "schematic",
+  "status": "paused",
+  "track": "E",
+  "updated_utc": "2026-12-24T07:46:19+00:00"
+}
