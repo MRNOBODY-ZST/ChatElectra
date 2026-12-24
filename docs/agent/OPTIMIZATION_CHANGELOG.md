@@ -49,6 +49,7 @@
 | `4b270b7` | 插件补副本参数与核验说明，分开 DRC 明细和分组分页，校验同一报告。 | 明细完整时组仍可能截断。旧插件缺可靠分页时不能推断剩余组。 |
 | `4239703`、`91553ef` | `companion/workbench_mcp.py` 和 `write_receipts.py` 分操作核身份、网层、几何及保护证据，转交失败时避免重复副作用。随后收窄恢复说明。 | 本机 `route_copy_receipt` 仅用于 `apply_route_copy`、`apply_route_copy_refill`、`save_reviewed_native_route_copy`。无本机记录仍可能已写。其他方法核各自作业、工程目录和副本。 |
 | `f9a2a93` | 工作台实机测试由固定工具数量改为核必需项和重名。 | 兼容新增工具，仍检查缺失与重复。工具列表可见不证明写入成功。 |
+| `024bb50`、`f33b885` | 增加根目录 `.gitattributes`，让 CSV/JSON 证据在 Windows 检出时保持 LF，并把干净检出回归、清单结果和可选依赖跳过写入评测报告。 | 解决 `core.autocrlf=true` 导致的固定哈希误报。只稳定文本证据字节，不改变 PCB 工程数据或评分判据。 |
 
 ## 动态题面与评测
 
