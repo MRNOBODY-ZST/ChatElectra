@@ -147,6 +147,8 @@ python3 -m unittest discover -s tests -p 'test_training*.py'
 python3 tests/test_silk_clearance.py -v
 python3 tests/test_drill_trace.py -v
 python3 tests/test_barrel_paths.py -v
+python3 -m unittest discover -s tests -p 'test_assembly_variant.py' -v
+python3 -m unittest discover -s tests -p 'test_terminal_review.py' -v
 python3 tests/test_pullup_release.py -v
 python3 tests/test_placement_delta.py -v
 python3 tests/test_tps25730ad_contract.py -v
