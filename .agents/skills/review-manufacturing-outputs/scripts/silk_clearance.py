@@ -99,6 +99,35 @@ def check_rectangles(params, ext):
                 raise ValueError(f"{ext} invalid Rect dimensions or angle")
 
 
+def check_polygon_macros(params, ext):
+    """Validate LCEDA's literal, dark, closed outline apertures before parsing."""
+    names = set()
+    allowed = set()
+    for param in params:
+        if param.startswith("AMPolygonMacro"):
+            match = re.fullmatch(r"AM(PolygonMacro[1-9][0-9]*)\*4,1,([0-9]{1,4}),([^*]+),0\*", param)
+            if not match or match[1] in names:
+                raise ValueError(f"{ext} unsupported or repeated polygon macro")
+            n = int(match[2])
+            fields = match[3].split(",")
+            if (not 3 <= n <= 5000 or len(fields) != 2 * (n + 1)
+                    or not all(re.fullmatch(r"-?[0-9]{1,4}(?:\.[0-9]{1,6})?", v) for v in fields)):
+                raise ValueError(f"{ext} invalid polygon count or coordinates")
+            points = [(float(x), float(y)) for x, y in zip(fields[::2], fields[1::2])]
+            if points[0] != points[-1] or len(set(points[:-1])) != n:
+                raise ValueError(f"{ext} open or repeated polygon points")
+            shape = Polygon(points)
+            if not shape.is_valid or shape.area <= 0:
+                raise ValueError(f"{ext} degenerate or self-intersecting polygon")
+            names.add(match[1])
+            allowed.add(param)
+        elif re.match(r"ADD[0-9]+PolygonMacro", param):
+            add = re.fullmatch(r"ADD[0-9]+(PolygonMacro[1-9][0-9]*)\*", param)
+            if not add or add[1] not in names:
+                raise ValueError(f"{ext} unsupported polygon aperture")
+    return allowed
+
+
 def positive_layer(source, ext, layer_name):
     """Limit interpretation to the tested positive, untransformed metric dialect."""
     if re.findall(r"(?m)^G04 Layer: ([^*]+)\*", source) != [layer_name]:
@@ -109,9 +138,10 @@ def positive_layer(source, ext, layer_name):
     data = re.sub(r"G04[^*]*\*", "", source).strip()
     params = re.findall(r"%([^%]+)%", data)
     check_rectangles(params, ext)
+    polygons = check_polygon_macros(params, ext)
     if (params.count("MOMM*") != 1 or params.count("FSLAX45Y45*") != 1
             or any(not (x in ("MOMM*", "FSLAX45Y45*", "LPD*", RECT_MACRO)
-                        or x.startswith(("ADD", "AMRoundRect*", "AMOval*"))) for x in params)):
+                        or x in polygons or x.startswith(("ADD", "AMRoundRect*", "AMOval*"))) for x in params)):
         raise ValueError(f"{ext} unsupported units, format, polarity or parameter")
     body = re.sub(r"%[^%]+%", "", data).strip()
     commands = [cmd.strip() for cmd in body.split("*")]

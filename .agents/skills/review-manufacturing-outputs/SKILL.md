@@ -36,7 +36,7 @@ python evaluation/check_kicad_drills.py board.kicad_pcb board-PTH.drl board-NPTH
 
 ## 圆角矩形焊盘
 
-需要复核圆角时，可在同版导出包中按图纸和已核对的 Gerber 焊盘中心逐层取半径。下例数值仅演示输入，单位为 mm。例中铜、锡膏和阻焊分别给定目标，底面可指定 GBL、GBP、GBS。
+自建封装先按厂图确认半径与直径。已在 Pro 4.1.128 的正放矩形铜盘上复测，短边 0.20、0.25、0.30 mm 对应 `defaultPad.radius` 为 50、40、约 33.333 时，D03 铜盘半径均为 0.05 mm。换版本、层或盘型需另取样。光绘同层可含原生 `PolygonMacro` 的正片、闭合、无旋转常量轮廓，异形盘本身仍需复核铜形与钢网面积。按图纸和已核对的 Gerber 焊盘中心逐层取半径。下例数值仅演示输入，单位为 mm。例中铜、锡膏和阻焊分别给定目标，底面可指定 GBL、GBP、GBS。
 
 ```json
 [{"id":"X1.7","center_mm":[2,3],"radius_mm":{"GTL":0.08,"GTP":0.08,"GTS":0.12}}]
