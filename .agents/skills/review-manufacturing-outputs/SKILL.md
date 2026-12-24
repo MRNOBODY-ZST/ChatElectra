@@ -32,6 +32,7 @@ python evaluation/check_kicad_drills.py board.kicad_pcb board-PTH.drl board-NPTH
 - 圆盘最窄标称环宽 = 外半径 − 刀半径 − 圆心偏移。负极性清铜或邻孔相交时核实际覆盖。制造图连通区分端子、未用单脚、飞针别名和孤铜。[钻带、整板连通、焊环与阻焊复算](references/fixtures.md)的脚本依赖各自夹具。
 - 短线伸进孔时，用[钻孔覆盖直线检查](references/drill-trace.md)对照同版圆头直线与主钻表，区分整段被单孔覆盖、边界和缺表。保留只伸入一端的有效铜，另核钻后连通。
 - 判断单只过孔在现有铜面上的作用时，按[孔壁通路](references/barrel-paths.md)逐孔复算。对无焊盘的一侧查局部接铜和远端用途，对存在其他通路的孔另核回流、散热与载流。
+- 评估完整信号的参考地时，按[实铜投影](references/copper-projection.md)分面量含盘缺口和边距。用同版网表核归属，平移算例与真实工艺公差分列。
 
 ## 圆角矩形焊盘
 

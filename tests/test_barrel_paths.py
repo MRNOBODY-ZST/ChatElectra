@@ -2,7 +2,9 @@
 
 from contextlib import redirect_stderr, redirect_stdout
 from importlib.util import find_spec
+import hashlib
 import io
+import math
 import json
 from pathlib import Path
 import sys
@@ -15,6 +17,8 @@ if HAS_CAM:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
                            ".agents/skills/review-manufacturing-outputs/scripts"))
     from barrel_paths import audit, classify, main
+    import copper_projection as cp
+    from shapely import Polygon, box
 
 
 STAMP = "EasyEDA Pro v4.1.128, 2026-01-02 03:04:05"
@@ -194,6 +198,135 @@ class BarrelTest(unittest.TestCase):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
             main([str(self.package(npth=False))])
         self.assertEqual(cm.exception.code, 2)
+
+    def seeds(self):
+        return {"sha256": hashlib.sha256(self.file.read_bytes()).hexdigest(),
+                "reference": {"side": "bottom", "point_mm": [1, 1]},
+                "signals": {"A": {"side": "top", "point_mm": [1, 1]}}}
+
+    def test_signal_covered_edge_and_shift(self):
+        self.package(top=copper("Top", track=False))
+        report = cp.audit(self.file, self.seeds(), [.05])
+        self.assertEqual(set(report["signals"]["A"]), {"top"})
+        row = report["signals"]["A"]["top"]
+        self.assertEqual(row["status"], "boundary-review")
+        self.assertAlmostEqual(row["missing_mm2"], 0)
+        self.assertIn("covers_predicate", row)
+        self.assertEqual(row["margin_mm"], 0)
+        self.assertGreater(row["samples"][0]["worst_sample_pct"], 0)
+
+    def test_cross_layer_signal_keeps_both_rings(self):
+        points = "X2.0Y1.0\nX3.0Y1.0"
+        self.package(copper("Top", track=False, second=True),
+                     copper("Bottom", track=False, second=True),
+                     drill("PTH_Through", points), drill("PTH_Through_Via", points))
+        data = self.seeds()
+        data["reference"]["point_mm"] = [3.2, 1]
+        data["signals"]["A"]["point_mm"] = [2.2, 1]
+        result = cp.audit(self.file, data)
+        self.assertEqual(result["reference_islands"], 2)
+        self.assertEqual(set(result["signals"]["A"]), {"top", "bottom"})
+        for row in result["signals"]["A"].values():
+            self.assertAlmostEqual(row["signal_mm2"], math.pi * (.25**2 - .125**2), places=4)
+            self.assertAlmostEqual(row["missing_pct"], 100)
+        data["signals"]["B"] = {"side": "bottom", "point_mm": [2.2, 1]}
+        with self.assertRaisesRegex(ValueError, "repeats"):
+            cp.audit(self.file, data)
+
+    def test_cross_connected_seeds_rejected(self):
+        self.package()
+        with self.assertRaisesRegex(ValueError, "connected"):
+            cp.audit(self.file, self.seeds())
+
+    def test_absent_opposite_reference(self):
+        self.package(top=copper("Top", track=False), bottom=copper("Bottom", track=False))
+        data = self.seeds()
+        data["signals"]["A"]["point_mm"] = [2.2, 1]
+        with self.assertRaisesRegex(ValueError, "no copper"):
+            cp.audit(self.file, data)
+
+    def test_hash_mismatch(self):
+        self.package()
+        with self.assertRaisesRegex(ValueError, "hash"):
+            cp.audit(self.file, dict(self.seeds(), sha256="0"*64))
+
+    def test_boundary_hole_invalid_coordinate(self):
+        self.package(top=copper("Top", track=False))
+        for xy in ([1.3, 1], [2, 1], [1.29999, 1], [1, 1, 1], [1, "1"],
+                   [True, 1], [1, math.inf], [math.nan, 1]):
+            data = self.seeds()
+            data["signals"]["A"]["point_mm"] = xy
+            with self.subTest(xy=xy), self.assertRaises(ValueError):
+                cp.audit(self.file, data)
+
+    def test_inset_sensitive_copper(self):
+        self.package(top=copper("Top", width="0.0003"))
+        with self.assertRaisesRegex(ValueError, "splits|disappears"):
+            cp.audit(self.file, self.seeds())
+
+    def test_numerical_band(self):
+        signal = box(0, 0, 1, 1)
+        for gap, status in ((.001, "inside"), (0, "boundary-review"), (-.0001, "boundary-review"),
+                            (.0001, "boundary-review"), (-.001, "gap")):
+            row = cp.measure(signal, box(-1, -1, 1+gap, 2), [])
+            self.assertEqual(row["status"], status)
+            self.assertAlmostEqual(row["missing_mm2"], max(0, -gap))
+
+    def test_closed_form_translation(self):
+        for gap in (0, .01, .1, .5):
+            for offset in (.001, .05, .1, .6, 1.5):
+                row = cp.measure(box(0, 0, 1, 1), box(-2, -2, 1+gap, 3), [offset], 4)
+                self.assertAlmostEqual(row["margin_mm"], gap)
+                result = row["samples"][0]
+                self.assertAlmostEqual(result["worst_sample_pct"],
+                                       100 * min(1, max(0, offset - gap)))
+                for a in result["missing_mm2_by_direction"][1:]:
+                    self.assertAlmostEqual(a, 0)
+
+    def test_distinct_axes(self):
+        row = cp.measure(box(0, 0, 1, 1), box(-1, -1, 2, 1), [.2], 16)
+        self.assertAlmostEqual(row["samples"][0]["worst_sample_deg"], 90)
+        self.assertAlmostEqual(row["samples"][0]["worst_sample_pct"], 20)
+
+    def test_hole_inside_signal(self):
+        ref = box(-2, -2, 2, 2) - box(.5, .5, .6, .6)
+        r = cp.measure(box(0, 0, 1, 1), ref, [])
+        self.assertFalse(r["covers_predicate"])
+        self.assertAlmostEqual(r["missing_mm2"], .01)
+        self.assertAlmostEqual(r["missing_pct"], 1)
+        self.assertEqual(r["margin_mm"], 0)
+
+    def test_gap_includes_pad(self):
+        signal = box(.1, .45, 1, .55) | box(.8, .2, 1.2, .8)
+        r = cp.measure(signal, box(0, .4, 1.3, .6), [.01])
+        self.assertAlmostEqual(r["missing_mm2"], .16)
+        self.assertEqual(r["status"], "gap")
+
+    def test_measure_invalid(self):
+        s = box(0, 0, 1, 1)
+        for x in (s.boundary, s-s, Polygon([(0, 0), (1, 1), (0, 1), (1, 0)])):
+            with self.assertRaises(ValueError):
+                cp.measure(x, s, [])
+        for args in (([0],), ([-.05],), ([.01, .01],), ([math.inf],),
+                     ([True],), ([], 3), ([], 361), ([], 4.2), (list(range(1, 34)),)):
+            with self.assertRaises(ValueError):
+                cp.measure(s, s, *args)
+
+    def test_projection_cli(self):
+        self.package(top=copper("Top", track=False))
+        file = self.file.with_suffix(".json")
+        file.write_text(json.dumps(self.seeds()), encoding="utf8")
+        capture = io.StringIO()
+        with redirect_stdout(capture):
+            cp.main([str(self.file), str(file), "--shift-mm", ".05", "--directions", "8"])
+        report = json.loads(capture.getvalue())
+        self.assertEqual(report["directions"], 8)
+        self.assertEqual(report["seeds"], self.seeds())
+        for bad in ('{"a":2,"a":1}', '{', '[]'):
+            file.write_text(bad, encoding="utf8")
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
+                cp.main([str(self.file), str(file)])
+            self.assertEqual(cm.exception.code, 2)
 
 
 if __name__ == "__main__":

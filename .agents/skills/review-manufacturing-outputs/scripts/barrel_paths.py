@@ -124,7 +124,7 @@ def plotted(source, ext):
     return union_all(shapes), pads, vias, repaired
 
 
-def map_side(side, plot, holes, cuts, erosion):
+def index_side(side, plot, holes, cuts, erosion):
     """Map each plotted pad and complete drilled wall to one same-face island."""
     copper, pads, vias, repaired = plot
     removed = union_all(cuts)
@@ -146,7 +146,11 @@ def map_side(side, plot, holes, cuts, erosion):
         i = one(tree.query(ring, predicate="covered_by"), f"{side} annulus for {h['id']}")
         walls[h["id"]] = (side, int(i))
     return walls, anchors, {"islands": len(islands), "pad_flashes": len(pads),
-                            "via_flashes": len(vias), "repaired": repaired}
+                            "via_flashes": len(vias), "repaired": repaired}, islands
+
+
+def map_side(side, plot, holes, cuts, erosion):
+    return index_side(side, plot, holes, cuts, erosion)[:3]
 
 
 def classify(edges, anchors, targets):
@@ -187,7 +191,7 @@ def snapshot(plots, holes, cuts, targets, erosion):
     return {"top": a, "bottom": b}, classify(edges, left + right, targets)
 
 
-def audit(path, no_npth=False):
+def read_archive(path, no_npth=False):
     data = Path(path).read_bytes()
     with ZipFile(BytesIO(data)) as archive:
         layers, stamp = faces(archive)
@@ -209,6 +213,11 @@ def audit(path, no_npth=False):
     for g in cuts:
         require(len(tree.query(g, predicate="dwithin", distance=GUARD_MM)) == 1,
                 "overlapping or unresolved drills")
+    return hashlib.sha256(data).hexdigest(), plots, holes, cuts, targets, info
+
+
+def audit(path, no_npth=False):
+    digest, plots, holes, cuts, targets, info = read_archive(path, no_npth)
     nominal, rows = snapshot(plots, holes, cuts, targets, 0)
     inset, check = snapshot(plots, holes, cuts, targets, GUARD_MM)
     results = []
@@ -219,7 +228,7 @@ def audit(path, no_npth=False):
             row = {k: row[k] for k in ("pth", "via", "center_mm", "drill_mm")}
             row.update(status="sensitive", nominal=rows[key], inset=check[key])
         results.append(row)
-    return {"scope": "two-layer-fixed-copper-only", "sha256": hashlib.sha256(data).hexdigest(),
+    return {"scope": "two-layer-fixed-copper-only", "sha256": digest,
             "drills": info, "nominal": nominal, "inset_mm": GUARD_MM, "inset": inset,
             "totals": dict(Counter(row["status"] for row in results)), "vias": results}
 
