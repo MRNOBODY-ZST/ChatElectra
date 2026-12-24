@@ -26,6 +26,7 @@ SELECT = [
     "tests/test_l3_run02.py", "tests/test_l3_run03.py", "tests/test_l3_run04.py", "tests/test_l3_run05.py",
     "evaluation/drill_excellon.py", "evaluation/drill_match.py", "evaluation/pour_contours.py",
     "tests/test_drill_trace.py", "tests/test_barrel_paths.py",
+    "tests/test_assembly_variant.py", "companion/manufacturing.py",
 ] + [BENCHMARK + path for path in (
     "L3/L3-STM32F411.epro", "Boards.csv", "Scorecard.csv", "README.md", "Prompts.md",
     "Scoring.md", "score.py", "Results/L3-STM32F411-Run04", "Results/L3-STM32F411-Run05",

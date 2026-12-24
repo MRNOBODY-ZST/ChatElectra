@@ -16,7 +16,7 @@ node extension/scripts/assembly-snapshot.mjs --session <session> --board <pcb-uu
 python companion/manufacturing.py ./exports --bom ./approved-bom.csv --board ./assembly-board.json
 ```
 
-确认快照前后同修订，逐位核行数、位号、料号、封装、Ref X/Y 原生参考点、面和角度（舍入容差 0.001 mm），核非金属化圆孔中心和孔径。DNP、镜像原点与厂商专用旋转规则需独立输入。
+确认快照前后同修订，逐位核行数、位号、料号、封装、Ref X/Y 原生参考点、面和角度（舍入容差 0.001 mm），核非金属化圆孔中心和孔径。含不装件或手插时，按[装配变体](references/assembly-variant.md)另核原生全量坐标、采购和实际贴片子集。镜像原点与厂商专用旋转规则需独立输入。
 
 ## 钻带、焊环和铜路
 
