@@ -166,6 +166,49 @@ class DrillSilkTest(SyntheticZip):
         for s in (top, bottom):
             self.assertAlmostEqual(math.dist(*s["nearest_silk_drill_mm"]), s["gap_mm"])
 
+    def test_empty_face_requires_explicit_and_matching_evidence(self):
+        original = self.files.copy()
+        for side, silk_ext, mask_ext, other in [("bottom", "GBO", "GBS", "top"),
+                                                 ("top", "GTO", "GTS", "bottom")]:
+            self.files = original.copy()
+            args = ("--empty-silk", side)
+            key = "test." + silk_ext
+            self.check_cli(2, *args)
+            empty = "".join(line for line in self.files[key].splitlines(True)
+                            if not line.startswith("G01"))
+            self.files[key] = empty
+            self.check_cli(2)
+            self.check_cli(2, "--empty-silk", other)
+            self.check_cli(2, *args, "--empty-silk", other)
+            self.check_cli(2, *args, *args)
+            result = self.check_cli(0, *args, "--drill-min-mm", ".1")
+            for sides in (result["sides"], result["drills"]["sides"]):
+                self.assertEqual(sides[side], {"status": "confirmed-empty"})
+                self.assertEqual(sides[other]["status"], "clear")
+                self.assertGreater(sides[other]["gap_mm"], .1)
+            self.check_cli(1, *args, "--min-mm", "1.01")
+            self.check_cli(2, *args, "--min-mm", "1")
+            for bad in (empty.replace("2025", "2024"), empty.replace("M02*", ""),
+                        empty.replace("M02*", "G01X123Y456D02*\nM02*"),
+                        empty.replace("MOMM", "MOIN"), empty.replace("G75", "G91")):
+                self.files[key] = bad
+                self.check_cli(2, *args)
+            self.files[key] = empty
+            self.files["test." + mask_ext] = empty.replace(
+                silk.LAYERS[silk_ext], silk.LAYERS[mask_ext])
+            self.check_cli(2, *args)
+            self.files["test." + mask_ext] = original["test." + mask_ext]
+            del self.files[key]
+            self.check_cli(2, *args)
+
+    def test_single_sided_drill_conflict_and_missing_table(self):
+        self.files["test.GBO"] = flash("GBO", 300000).replace("G01X300000Y100000D03*", "")
+        args = ("--empty-silk", "bottom")
+        self.check_drills(1, *args, gap=".9")
+        del self.files["slots.Drl"]
+        self.check_drills(2, *args)
+        self.check_drills(0, *args, "--absent-drill", "NPTH")
+
     def test_generator_version_not_timestamp(self):
         via = self.files["via.drl"]
         self.files["via.drl"] = via.replace("Pro Client", "Pro")

@@ -101,8 +101,17 @@ def positive_layer(source, ext, layer_name):
         return GerberFile.from_string(source)
 
 
-def layer(source, ext):
+def layer(source, ext, *, expect_empty=False):
     gerber = positive_layer(source, ext, LAYERS[ext])
+    if expect_empty:
+        # An explicitly unused face still needs an intact, matching Gerber.
+        # A move without exposure or an empty region is not an unused face.
+        data = re.sub(r"G04[^*]*\*|%[^%]+%", "", source).strip()
+        body = [s.strip() for s in data.split("*")[:-2]]
+        if (ext not in ("GTO", "GBO") or gerber.objects
+                or any(not re.fullmatch(r"G75|G54D\d+", cmd) for cmd in body)):
+            raise ValueError(f"{ext} expected an empty silk program")
+        return None
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         shapes = []
@@ -238,7 +247,8 @@ def measure_drills(archive, layers, minimum, absent, generator):
     holes, info = through_holes(archive, absent, generator)
     if not holes:
         return {**info, "status": "review", "reason": "no physical drills to measure"}
-    sides = {side: drill_distances(layers[ext], holes, minimum)
+    sides = {side: (drill_distances(layers[ext], holes, minimum)
+                    if layers[ext] is not None else {"status": "confirmed-empty"})
              for side, ext in (("top", "GTO"), ("bottom", "GBO"))}
     states = {s["status"] for s in sides.values()}
     status = ("review" if info["missing_or_empty"] or "review" in states else
@@ -246,7 +256,10 @@ def measure_drills(archive, layers, minimum, absent, generator):
     return {**info, "status": status, "sides": sides}
 
 
-def audit(path, minimum=0.0, drill_minimum=None, absent=()):
+def audit(path, minimum=0.0, drill_minimum=None, absent=(), *, empty_silk=None):
+    if empty_silk not in (None, "top", "bottom"):
+        raise ValueError("expected one unused silk face")
+    empty_ext = {"top": "GTO", "bottom": "GBO"}.get(empty_silk)
     if (not math.isfinite(minimum) or minimum < 0 or
             drill_minimum is not None and (not math.isfinite(drill_minimum) or drill_minimum < 0)):
         raise ValueError("expected a nonnegative finite gap in mm")
@@ -269,7 +282,7 @@ def audit(path, minimum=0.0, drill_minimum=None, absent=()):
                 if len(header) != 1:
                     raise ValueError(f"missing or ambiguous {ext} generator")
                 headers.add(header[0])
-                layers[ext] = layer(source, ext)
+                layers[ext] = layer(source, ext, expect_empty=ext == empty_ext)
             if len(headers) != 1:
                 raise ValueError("mixed generator versions or timestamps")
             if drill_minimum is not None:
@@ -277,8 +290,9 @@ def audit(path, minimum=0.0, drill_minimum=None, absent=()):
                     drills = measure_drills(archive, layers, drill_minimum, absent, next(iter(headers)))
                 except Exception as exc:  # Preserve mask results even for unsupported drill programs.
                     drills = {"status": "review", "reason": f"{type(exc).__name__}: {exc}"}
-    sides = {"top": measure(layers["GTO"], layers["GTS"], minimum),
-             "bottom": measure(layers["GBO"], layers["GBS"], minimum)}
+    sides = {side: (measure(layers[ext], layers[mask], minimum)
+                    if layers[ext] is not None else {"status": "confirmed-empty"})
+             for side, ext, mask in (("top", "GTO", "GTS"), ("bottom", "GBO", "GBS"))}
     states = {s["status"] for s in sides.values()}
     extra = {}
     if drill_minimum is not None:
@@ -296,9 +310,14 @@ def main(argv=None):
     parser.add_argument("--drill-min-mm", type=float, help="also require silk-to-drill clearance, mm")
     parser.add_argument("--absent-drill", action="append", choices=DRILL_ROLES, default=[],
                         help="independently confirmed absent drill role (repeatable)")
+    parser.add_argument("--empty-silk", choices=("top", "bottom"), action="append",
+                        help="one independently confirmed unused silk face, intact file required")
     args = parser.parse_args(argv)
     try:
-        report = audit(args.archive, args.min_mm, args.drill_min_mm, args.absent_drill)
+        if args.empty_silk and len(args.empty_silk) != 1:
+            raise ValueError("confirm at most one unused silk face")
+        report = audit(args.archive, args.min_mm, args.drill_min_mm, args.absent_drill,
+                       empty_silk=args.empty_silk[0] if args.empty_silk else None)
     except Exception as exc:  # malformed ZIP, parser warning, or unsupported geometry
         report = {"status": "review", "reason": f"{type(exc).__name__}: {exc}"}
     print(json.dumps(report, indent=2, allow_nan=False))
