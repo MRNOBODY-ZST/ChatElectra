@@ -78,6 +78,27 @@ def geometry(p):
     raise ValueError(f"unsupported primitive {type(p).__name__}")
 
 
+RECT_MACRO = "AMRect*21,1,$1,$2,0,0,$3*"
+RECT_ADD = re.compile(r"ADD\d+Rect,(\d+(?:\.\d+)?)X(\d+(?:\.\d+)?)X(-?\d+(?:\.\d+)?)\*")
+
+
+def check_rectangles(params, ext):
+    """Accept only LCEDA's positive, centred 21 macro, with three literal arguments."""
+    declared = False
+    for param in params:
+        if param == RECT_MACRO:
+            if declared:
+                raise ValueError(f"{ext} duplicate Rect definition")
+            declared = True
+        elif re.match(r"ADD\d+Rect", param):
+            definition = RECT_ADD.fullmatch(param)
+            if not declared or not definition:
+                raise ValueError(f"{ext} unsupported Rect aperture")
+            width, height, angle = map(float, definition.groups())
+            if not (0 < width < 10000 and 0 < height < 10000 and abs(angle) <= 360):
+                raise ValueError(f"{ext} invalid Rect dimensions or angle")
+
+
 def positive_layer(source, ext, layer_name):
     """Limit interpretation to the tested positive, untransformed metric dialect."""
     if re.findall(r"(?m)^G04 Layer: ([^*]+)\*", source) != [layer_name]:
@@ -87,8 +108,9 @@ def positive_layer(source, ext, layer_name):
         raise ValueError(f"{ext} transform unknown")
     data = re.sub(r"G04[^*]*\*", "", source).strip()
     params = re.findall(r"%([^%]+)%", data)
+    check_rectangles(params, ext)
     if (params.count("MOMM*") != 1 or params.count("FSLAX45Y45*") != 1
-            or any(not (x in ("MOMM*", "FSLAX45Y45*", "LPD*")
+            or any(not (x in ("MOMM*", "FSLAX45Y45*", "LPD*", RECT_MACRO)
                         or x.startswith(("ADD", "AMRoundRect*", "AMOval*"))) for x in params)):
         raise ValueError(f"{ext} unsupported units, format, polarity or parameter")
     body = re.sub(r"%[^%]+%", "", data).strip()

@@ -91,6 +91,29 @@ class SilkTest(SyntheticZip):
                 self.files["test.GTO"] = orig.replace(old, new)
                 self.check_cli(2)
 
+    def test_native_rotated_rectangle_pad(self):
+        # Positive primitive 21 at the aperture origin, not a layer transform.
+        for angle, sign in [(45, 1), (135, -1)]:
+            source = flash("GTS", 300000).replace(
+                "%ADD10C,1.0*%", "%AMRect*21,1,$1,$2,0,0,$3*%\n"
+                f"%ADD10Rect,1.5X0.3X{angle}.0*%")
+            with self.subTest(angle=angle):
+                shape = silk.layer(source, "GTS")
+                self.assertAlmostEqual(shape.area, .45)
+                self.assertTrue(shape.contains(silk.Point(3.4, 1 + sign * .4)))
+                self.assertFalse(shape.contains(silk.Point(3.4, 1 - sign * .4)))
+
+    def test_rect_definition_and_parameters_are_bounded(self):
+        source = flash("GTS", 300000).replace(
+            "%ADD10C,1.0*%", "%AMRect*21,1,$1,$2,0,0,$3*%\n%ADD10Rect,1.5X0.3X45.0*%")
+        for old, new in [("21,1", "21,0"), ("0,0,$3", "1,0,$3"), ("21,1", "20,1"),
+                         ("$3*", "$3*1,1,1,0,0*"), ("1.5X", "0X"), ("X45.0", ""),
+                         ("X45.0", "X45.0X2"), ("X45.0", "Xinf"), ("X45.0", "X999"),
+                         ("AMRect", "AMRect2"), ("1.5X", "-1.5X"),
+                         ("%MOMM*%", "%MOMM*%\n%AMRect*21,1,$1,$2,0,0,$3*%")]:
+            with self.subTest(old=old, new=new), self.assertRaises(ValueError):
+                silk.layer(source.replace(old, new), "GTS")
+
     def test_arc_and_rotation(self):
         for cw in (True, False):
             pts = list(silk.arc_points((1, 0), (0, 1), (0, 0), cw))

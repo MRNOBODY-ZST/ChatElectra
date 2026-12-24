@@ -86,6 +86,13 @@ class BarrelTest(unittest.TestCase):
                 out.writestr(extra, copper("Top"))
         return self.file
 
+    def test_rotated_rectangle_pad_barrel(self):
+        top = copper("Top").replace(
+            "%ADD10C,0.6*%", "%AMRect*21,1,$1,$2,0,0,$3*%\n%ADD10Rect,0.7X0.3X135.0*%")
+        report = audit(self.package(top=top))
+        self.assertEqual(report["totals"], {"pad-split": 1})
+        self.assertEqual(report["vias"][0]["split_pad_flashes"], [1, 1])
+
     def test_sole_barrel_separates_faces(self):
         report = audit(self.package())
         self.assertEqual(report["totals"], {"pad-split": 1})
