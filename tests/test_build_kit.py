@@ -14,7 +14,8 @@ SPEC.loader.exec_module(kit)
 class PracticeArchive(unittest.TestCase):
     def test_detector_checks_are_runnable_from_the_archive_root(self):
         intro = kit.intro("0" * 40).decode()
-        for name in ("placement_delta", "tps25730ad_contract", "pullup_release", "silk_clearance"):
+        for name in ("placement_delta", "tps25730ad_contract", "pullup_release", "silk_clearance",
+                     "discharge_screen"):
             item = f"tests/test_{name}.py"
             with self.subTest(item=item):
                 self.assertIn(item, kit.SELECT)
