@@ -58,4 +58,4 @@ I01 换板复测。只更新开放练习测法，未做独立 A/B/C，无通用�
 
 ## 阶段记录 · 第 32 轮 · I01 整板 · 完成
 
-实际更新 learn-routing-style、learn-power-layout、learn-review-checklist，新增 check_route_batches.py 与 64+ 回归。几何回程仍是估算，未改变生产默认。
+实际更新 learn-routing-style、learn-power-layout、learn-review-checklist，新增 check_route_batches.py 与 64+ 回归。D01 只读核对补充了双 Board/多页/BOM 作用域判据。几何回程仍是估算，未改变生产默认。
