@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 2,
+    "id": "lab-20261225-20",
+    "minutes_limit": 120,
+    "minutes_used": 108.53,
+    "other_limits": "用户连续授权。计入文件恢复、实板回读、脚本排障、评估和交接准备。调用量与 Token 未知，无额外付费。"
+  },
+  "case_id": "T0018",
+  "checks": "W01 自学 L1，开放局部 P，沿用既有板族。39 网 169 脚相符。C8 换面后再补一对孔，指定供电及地脚钻后网格平面长度合计 65.01→21.99→8.63 mm。恢复原位清除 USB 两网各八段，重开两条飞线、四处未连接，名义钻后只这两网分离。两种复布均重铺、冷开，选横穿，431 段、132 VIA、1812 项、零飞线与零 PCB 报项。D− 最长连续缺地 4.80→1.80 mm。六份配对工程 242 件复验。窗口已关。方向汇总 35 个合成测试通过，另复核两族 17 份快照。",
+  "environment": {
+    "eda": "LCEDA Pro 4.1.128 可见窗口，桥接 0.6.1",
+    "model": "Codex，具体构建及推理设置未知",
+    "skills": "六个学习入口与同版网表、局部布线、工程验收及制造复核。仅改学习测法，未改生产默认值。"
+  },
+  "family_id": "w01-wroom32e",
+  "input_sha256": "c683241e006545e5b8b3800e5d65f69b02adf2e4738c494b5815f2b1563a19c2",
+  "level": "L4",
+  "next_action": "进入 I01 串口下载器，先从授权项目页取同版工程，核 CH340C、数据对、控制和保护。再对照同端点与邻网缺地。M01、T0012 及旧试算继续隔离。",
+  "output_sha256": "ca8b8049ca2229e3c0575bb6d4aa363314b3381cf85726203f4f82b280a83dd5",
+  "pending_write": false,
+  "repo_commit": "db6d6fa6ad2d0fc1d4f89dc800689a59f0ec1186",
+  "resume_requires": "需有权取得输入归档 050bf877192fa1d349d5bc34a2f4f9aa910b4d2076567aa40adeaed17e0eef6a 和本地清单对应文件。核清单后打开另存的 design/LCEDA。封存版只读，断点有意保留两条飞线。",
+  "revision": "v00",
+  "risks": "B 向差增约 0.040 mm，EN 缺地增约 0.071 mm。六处同网钻切、四安装孔无名义环、顶丝印、18 个阻容封装声明、库字段和原理图属性警告待核。接地网格只验证几何。无阻抗、EMC、生产或上电结论。旧料价仅供历史比较。",
+  "round": 30,
+  "run_id": "c2400e0af951492fa322e4364b9a91e3",
+  "scores": {
+    "first": null,
+    "revised": null
+  },
+  "skill": {
+    "condition": "实接双插向的 USB 数据对跨过对侧电源或控制线，固定断点局部改线。",
+    "counterexample": "中段等长没有保证两个插向都改善，B 向绝对差稍大。只看片段数会遗漏重铺后的参考变化。",
+    "decision": "revise",
+    "evidence": "斜穿每根 12.491 mm 五折，横穿 13.057 mm 七折。两版 D− 最长连续缺地均约 1.80 mm，但斜穿使邻网 EN 缺地增约 0.69 mm，横穿约 0.07 mm。",
+    "name": "learn-highspeed-routing",
+    "next_test": "I01 用实际插向与保护位置复查。独立干净会话 A/B/C 待验证，未推广横穿偏好。",
+    "tradeoff": "多两折换较小的邻网代价。量有符号插向差、最长连续缺口和重铺后的邻网，回读与制造图交叉核。"
+  },
+  "source_id": "W01",
+  "stage": "done",
+  "status": "done",
+  "track": "P",
+  "updated_utc": "2026-12-25T06:09:07+00:00"
+}
