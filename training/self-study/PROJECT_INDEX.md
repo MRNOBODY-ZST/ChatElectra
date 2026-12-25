@@ -4,6 +4,17 @@
 
 自学 L0 单功能小板、L1 MCU 最小系统、L2 接口转接、L3 多模块开发板、L4 高性能开发板、L5 SoC / FPGA / 主板。数量为选题参考，功能复杂度还取决于供电域、封装、接口速度和信号层。估值注明依据。只有在实际导入同版工程后才记作已核板。
 
+2026-12-25 核过下表的开源工程页。除注明估算的项目外，件数按网页选中板的 BOM 展开后合计 Quantity，用位号数交叉核对。这里不扣除未装件，不能作为采购数量。板族按电路来源和复用程度保守去重，分级不依件数单独决定。
+
 | 级别 | 来源与作者 | 件数及依据 | 功能复杂度 | 适合学习 | 状态 |
 |---|---|---|---|---|---|
+| L0 | [A01 NE555＆CD4017 流水灯](https://oshwhub.com/zhoubingbo/ne555cd4017-water-lamp) · 脆啵啵 | 10 行 30 件 | 单功能，模拟定时驱动十进制计数，十路指示，Type-C 供电 | 追定时节点和灯序，成排阻灯逐对落盘，局部复布 | GPL 3.0，2025-02-24，已取本地专业版归档。与 OH-01/02 同组，不据此增加独立族成绩 |
+| L1 | [M01 CH32V003A4M6 最小系统板](https://oshwhub.com/sunbooshi/ch32v003) · 孙博士研究所 | 13 行 19 件 | MCU、供电、下载和引出 | 管脚和实物料号，去耦与排针扇出 | Public Domain，2023-11-20，候选。核 0603 与料号规格冲突 |
 | L1 | [W01 ESP32 最小系统板](https://oshwhub.com/qq2711185814/esp32-zui-xiao-xi-tong-ban-xiang-mu) · 作者显示名待复核 | 原 PCB 副本 34 个组件记录，自拟板 30 件 | 模组、下载握手、双排引出、OLED、Type-C | 原理图分组、上拉与去耦、GPIO 扇出 | 第 27 轮暂停同布局复布。T0013–15 同族，原训练 L4 |
+| L2 | [I01 GJ01 USB 转 TTL 串口下载器](https://oshwhub.com/lighting-electronic-education/ch30c-chuan-kou-xia-zai-qi-dian-deng-dian-zi) · 点灯电子科技 | 17 行 27 件，剔除正文选型表 | CH340C 桥接、稳压和控制 | 对照接口脚序、数据对、串口指示与回流 | CC BY-NC-SA 3.0，禁止擅自转载。V1.0，候选 |
+| L3 | [D01 黄山派 SF32LB52](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-huang-shan-pai-sf32lb52-kai-fa-ban-v1-2) · 立创开发板 | 默认核心板页 53 行 136 件，不与屏板相加 | 模组、充放电、九轴、显示与音频 | 六页功能分配、板间连接、模拟与数字分区 | GPL 3.0，2026-03-20，候选 |
+| L4 | [D02 庐山派 K230-CanMV](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-lu-shan-pai-k230-canmv-kai-fa-ban) · 立创开发板 | 约 200–500 件，粗估。17 页中多电源、内存及主控约 120–300，其余接口约 80–200。网页无 BOM | LPDDR4、三路摄像、DSI、Wi-Fi 与多路稳压 | 电源树、接口分组、层叠与换层回流 | GPL 3.0，2026-03-20，候选，实件数待从 PCB 清点 |
+| L5 | [S01 泰山派 3M RK3576](https://oshwhub.com/li-chuang-kai-fa-ban/project_gzzvrwqn) · 立创开发板 | 193 行 885 件 | 22 页，HDMI、DP、MIPI、千兆网、USB、PCI 等 | 先拆一组高速接口，查参考层切换和多组并行扇出 | CC BY-NC-SA 4.0，V1.4，候选 |
+| L5 | [X01 X86 电脑主板](https://oshwhub.com/oshwhub/dian-nao-zhu-ban) · OSHWHub | 317 行 1065 件 | 35 页，LGA1700、DDR4 双槽和 PCIe | 分页电源时序、内存通道和插槽扇出 | GPL 3.0，2025-11-05，候选。作者用于验证编辑器能力，不建议复刻 |
+
+仅据公开页面和可获授权的本地副本学习。作品标注和平台使用说明同时保留。候选条目不计训练完成，未经同版编辑器复核的 BOM 冲突仅作待查线索。
