@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 2,
+    "id": "lab-20261225-22",
+    "minutes_limit": 1055.92,
+    "minutes_used": 241.0,
+    "other_limits": "已授权连续训练，本批按实际工作窗口累计记账，原始起点不变。每题一份首稿和最多两次修订。调用量未知，无额外费用。"
+  },
+  "case_id": "T0022",
+  "checks": "OH-16 原板保持只读。整板清线副本实测 0 线、0 孔、137 飞线。c6R2 为 314 线、77 孔、41 飞线、509 DRC。c6R3 为 428 线、90 孔、27 飞线、707 DRC。c6R4 为 323 线、79 孔、39 飞线、540 DRC。六份总控文档已更新，训练窗口已关闭。",
+  "environment": {
+    "eda": "LCEDA Pro 4.1.128 可见窗口，桥接 0.6.1",
+    "model": "Codex，精确构建及推理配置未知",
+    "skills": "整板清线重布、规则感知路由、双门槛回归复核。六份总控文档已更新。"
+  },
+  "family_id": "oh16-c6mini-family",
+  "input_sha256": "2e0b69f570d37d91e08ec64897ddc101c434786ab0690a2270027737333570c4",
+  "level": "L3",
+  "next_action": "以 c6R2 为父版本，先写入 USB、SPI Flash、GPIO 和 GPIO15 的逐网计划，记录每批线段、过孔、换层、飞线和 DRC，冷开验证后再继续。",
+  "output_sha256": null,
+  "pending_write": false,
+  "repo_commit": "25c8373e430959b8d8b513ed69ecceedee57654e",
+  "resume_requires": "先核当前分支和六份总控文档，再从 c6R2 建立逐网计划。原作者工程和清线基线保持只读。",
+  "revision": "v00",
+  "risks": "c6R3 和 c6R4 虽减少飞线但增加 DRC，不能作为最佳版本。剩余 41 条飞线集中在 USB、SPI、GPIO 和内部节点。via-in-pad、回流、阻抗和制造复核尚未完成。",
+  "round": 34,
+  "run_id": "c642123b7dea411984fb4e864f7008b9",
+  "scores": {
+    "first": null,
+    "revised": null
+  },
+  "skill": {
+    "condition": "固定布局的整板清线后重布，需要比较多版本连通性和制造规则。",
+    "counterexample": "c6R4 比 c6R2 少 2 条飞线却多 31 项 DRC，c6R3 少 14 条飞线却多 198 项 DRC。",
+    "decision": "revise",
+    "evidence": "同一板和四层条件下，c6R2 为 41 飞线、509 DRC，c6R3 为 27 飞线、707 DRC，c6R4 为 39 飞线、540 DRC。",
+    "name": "learn-review-checklist",
+    "next_test": "从 c6R2 分批处理 USB、SPI、GPIO 和 GPIO15，验证规则感知走廊能否同时减少飞线和 DRC。",
+    "tradeoff": "飞线减少不代表质量提升。低净距或局部补线会增加安全间距和连接报项。"
+  },
+  "source_id": "OH-16",
+  "stage": "routing-review",
+  "status": "paused",
+  "track": "P",
+  "updated_utc": "2026-12-25T19:08:00+00:00"
+}
