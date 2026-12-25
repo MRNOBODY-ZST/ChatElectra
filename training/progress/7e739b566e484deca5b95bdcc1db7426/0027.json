@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 1,
+    "id": "lab-20261224-18",
+    "minutes_limit": 120,
+    "minutes_used": 120,
+    "other_limits": "旧批额度已耗尽，核查时含中断已过 402.08 分钟。实际活跃时间与调用量未知，无额外付费。连续授权续批。"
+  },
+  "case_id": "T0015",
+  "checks": "W01 旧输入十项哈希不变，但登记 PCB 只有文档头与元信息。核原始包摘要与 CRC。失败试算一版 USB 负线 44 段全在底层且无孔，三个端点均为顶贴。四个训练窗口已关。",
+  "environment": {
+    "eda": "嘉立创专业版 4.1.128，已绑定旧副本桥接 0.6.1",
+    "model": "Codex，构建与推理参数未知",
+    "skills": "drive-lceda-cli 与历史几何检查复核"
+  },
+  "family_id": "w01-wroom32e",
+  "input_sha256": "2e1f096522dc6fe9b2d473a87dbe0f4ded9ba7444e4808b2f965dda7a9099edd",
+  "level": "L4",
+  "next_action": "按新任务先浏览广场并从简单板完成开放练习。回到 W01 时保留原运行，另核同版原始包、配对页、真实焊盘与规则，再做固定布局局部复布。",
+  "output_sha256": null,
+  "pending_write": false,
+  "repo_commit": "177682dfe901f84ff39d83c50113c5c846cb9a38",
+  "resume_requires": "另交有权取得的原始归档 050bf877192fa1d349d5bc34a2f4f9aa910b4d2076567aa40adeaed17e0eef6a，本地核验清单 b64daca66c44331be52a4df3737b1657c6bba00fe191dcf524d9f59c4ce37c2e。隔离失败副本，确认同版真实布局。",
+  "revision": "v00",
+  "risks": "旧检测忽略贴片层别和真实焊盘轮廓，不能凭平面命中判通过。另两副本缓存 DRC 各 1730、1736 项，不作本版结果。未核六孔、同版飞线或制造。无整板成绩。",
+  "round": 27,
+  "run_id": "7e739b566e484deca5b95bdcc1db7426",
+  "scores": {
+    "first": null,
+    "revised": null
+  },
+  "skill": {
+    "condition": "固定位置复布含单面贴片或换层。",
+    "counterexample": "连接器镀通孔也可换层。同网缝合孔不等于支路换层。",
+    "decision": "pending",
+    "evidence": "二维检查称焊盘全部命中，逐层复查 USB 负线没有导通到贴片。另一稿移孔后 IO13 原换层点缺孔。",
+    "name": "pcb-routing-style",
+    "next_test": "同版简单板局部清线，查端点、飞线、DRC 变化和同层路径。另测换层反例，独立对照待隔离。",
+    "tradeoff": "逐层追踪需要完整焊盘、孔壁和实铜，错误配对要先排除。"
+  },
+  "source_id": "W01-FIXED",
+  "stage": "routing",
+  "status": "paused",
+  "track": "P",
+  "updated_utc": "2026-12-25T02:19:21+00:00"
+}
