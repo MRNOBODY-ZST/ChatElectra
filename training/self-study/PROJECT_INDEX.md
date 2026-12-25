@@ -12,7 +12,7 @@
 | L1 | [M01 CH32V003A4M6 最小系统板](https://oshwhub.com/sunbooshi/ch32v003) · 孙博士研究所 | 网页 13 行 19 件，epro2 实读 15 个 PCB 组件 | MCU、供电、下载和引出 | 管脚、位号漂移、去耦与排针扇出 | Public Domain，2023-11-20。网页 F4P6/RT9080 与同版 A4M6/无稳压器冲突。第 29 轮 T0017 只读阻塞，见[M01](M01.md) |
 | L1 | [W01 ESP32 最小系统板](https://oshwhub.com/qq2711185814/esp32-zui-xiao-xi-tong-ban-xiang-mu) · 屈老师 | 网页 16 行 31 件，原 PCB 副本 34 个组件记录，自拟板 30 件 | 模组、下载握手、双排引出、OLED、Type-C | 原理图分组、上拉与去耦、GPIO 扇出 | GPL 3.0。[第 30 轮 T0018](W01-REVIEW.md) 已核同源 34 件，C8 试摆、补孔和原位 USB 复布。T0013–15 同族，原训练 L4 |
 | L2 | [I01 GJ01 USB 转 TTL 串口下载器](https://oshwhub.com/lighting-electronic-education/ch30c-chuan-kou-xia-zai-qi-dian-deng-dian-zi) · 点灯电子科技 | 网页 17 行 27 件，下载 V1.0 为 13 行 16 件 | USB-A、CH340C 桥接、稳压、指示，无自动握手 | 对照接口脚序、数据对、串口指示与回流 | CC BY-NC-SA 3.0，禁止擅自转载。T0019 已取源，已封存，见[I01 复盘](I01-REVIEW.md) |
-| L3 | [D01 黄山派 SF32LB52](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-huang-shan-pai-sf32lb52-kai-fa-ban-v1-2) · 立创开发板 | 网页 53 行数量总和 136，归档 PCB 组件 156 / 14 | 模组、充放电、九轴、显示与音频 | 九页功能分配、板间连接、模拟与数字分区 | GPL 3.0，2026-03-20，核对核心板及屏板 |
+| L3 | [D01 黄山派 SF32LB52](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-huang-shan-pai-sf32lb52-kai-fa-ban-v1-2) · 立创开发板 | 网页 53 行数量总和 136，归档 PCB 组件 156 / 14 | 模组、充放电、九轴、显示与音频 | 九页功能分配、板间连接、模拟与数字分区 | GPL 3.0，2026-03-20，[第 33 轮](D01-REVIEW.md) 核心板只读、屏板整板重布 |
 | L4 | [D02 庐山派 K230-CanMV](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-lu-shan-pai-k230-canmv-kai-fa-ban) · 立创开发板 | 约 200–500 件，粗估。17 页中多电源、内存及主控约 120–300，其余接口约 80–200。网页无 BOM | LPDDR4、三路摄像、DSI、Wi-Fi 与多路稳压 | 电源树、接口分组、层叠与换层回流 | GPL 3.0，2026-03-20，候选，实件数待从 PCB 清点 |
 | L5 | [S01 泰山派 3M RK3576](https://oshwhub.com/li-chuang-kai-fa-ban/project_gzzvrwqn) · 立创开发板 | 193 行 885 件 | 22 页，HDMI、DP、MIPI、千兆网、USB、PCI 等 | 先拆一组高速接口，查参考层切换和多组并行扇出 | CC BY-NC-SA 4.0，V1.4，候选 |
 | L5 | [X01 X86 电脑主板](https://oshwhub.com/oshwhub/dian-nao-zhu-ban) · OSHWHub | 317 行 1065 件 | 35 页，LGA1700、DDR4 双槽和 PCIe | 分页电源时序、内存通道和插槽扇出 | GPL 3.0，2025-11-05，候选。作者用于验证编辑器能力，不建议复刻 |
@@ -26,3 +26,7 @@ D01 已看公开页和专业版工程树。核心板 V1.2 与 LCD 屏板 V1.1 �
 ## 阶段记录 · 第 32 轮 · I01 整板 · 完成
 
 I01 T0020 完成固定布局整板重布，仍计 I01 板族。D01 继续 L3 项目库，不提前合并双板物料。
+
+## 第 33 轮 · D01 / T0021 · 屏板整板重布
+
+[D01](D01-REVIEW.md) 黄山派 L3/P。核心板 156 组件、104 网、BOM 136 位。屏板 14 件、19 网、BOM 13 位。仅在屏板固定原布局整板重布。先按实体板、版本与排线观察方向对接，再追同名异域的电源。实物未确认。
