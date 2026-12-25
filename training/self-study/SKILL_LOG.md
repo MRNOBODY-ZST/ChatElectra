@@ -293,3 +293,7 @@ learn-highspeed-routing 与 learn-review-checklist 案例。仅在封装内作�
 `learn-routing-style` 新增可迁移做法。对整板清线后的剩余飞线，先按 USB、SPI、GPIO/UART、内部节点分组，再安排走廊和顺序。c6R2 的实测分组为 8、6、24、3 条。这样可以把高速接口的回流与相邻关系先固定，避免 GPIO 长线批次抢占 USB/SPI 通道。
 
 `learn-review-checklist` 新增验收项。每个功能组必须有独立副本、逐网端点清单、线段/过孔/换层统计、飞线变化和 DRC 分类变化，不能只报告整板总数。
+
+## 第 34 轮 · T0022 · USB 高速组失败复盘
+
+`learn-highspeed-routing` 新增反例。固定布局和已有铜占用下，普通 A* 单层路由找不到满足 16 mil 余量的 `DP/DN` 通道，底层版本只能触发 5 mil fallback。高速组应先做层间障碍、差分邻近和回流连续性分析，不能把普通 GPIO 路由策略直接套用。
