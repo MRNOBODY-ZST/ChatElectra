@@ -13,3 +13,9 @@
 | 原版 / 清线 / 复布 / 冷开 | 同一物理焊盘对 | 直段合并后另记真实折点 | 不把整网加总当支路 | 孔数与实际穿越分开 | 仅比同规则、同范围 | 含邻网、禁布及制造缺口 |
 
 6. 写出保留、退步、代价、反例与下一板验证。独立 A/B/C 须同题、同模型和预算、不同干净会话，条件不足保留候选。每轮更新本目录六份文件、覆盖表、私有状态和正式脱敏记录，按授权发布并回读。关闭自己创建的训练窗口。
+
+## 第 28 轮以后如何复测
+
+[A01](A01.md) 的两批实验暴露了不同的盲点。按[读图](../../.agents/skills/learn-schematic-reading/SKILL.md)和[摆件](../../.agents/skills/learn-placement-style/SKILL.md)先找证据。齐排时另量钻后盘外线，实际旁路按[供电](../../.agents/skills/learn-power-layout/SKILL.md)核回程。固定布局按[布线](../../.agents/skills/learn-routing-style/SKILL.md)比较同一端点，分叉变动就增加每个受影响的末端。遇实接数据或时钟再进[高速](../../.agents/skills/learn-highspeed-routing/SKILL.md)。最后按[复核](../../.agents/skills/learn-review-checklist/SKILL.md)保留退步和未测项。
+
+下一板 M01 比较供电脚就近、接口成列和扇出净空能否兼得。I01 先辨认实际数据拓扑。对象和资料不支持的步骤列不适用，不为凑表新增器件或假定信号存在。

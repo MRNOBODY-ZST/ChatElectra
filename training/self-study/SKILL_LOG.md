@@ -1,6 +1,21 @@
 # 学习方法与证据
 
-六项拟沉淀的方法依次处理读图、摆件、布线、电源、高速与复核。它们服务于开放对照练习。生产设计仍按项目原有专项 Skill 核约束。
+六项方法服务于开放对照练习。生产设计仍按项目原有专项 Skill 核约束。
+
+## 第 28 轮 · A01 · 六个学习入口
+
+[工程复盘](A01.md)保留两批完整对照和负面结果。新增的入口均写明适用与不适用、证据、错误及验证。十二个主入口和转发文件通过格式检查，项目索引核过链接和两侧元数据。下表区分已测证据与待迁移的假设。
+
+| 学习 Skill | 这轮得到的证据与反例 | 下一项验证 |
+|---|---|---|
+| [learn-schematic-reading](../../.agents/skills/learn-schematic-reading/SKILL.md) | 重排后内交 46 → 0。93 脚一致时仍可能缺库关联。标值与采购码冲突会改变理想频率 | M01 以料号、封装图和实际盘距核尺寸 |
+| [learn-placement-style](../../.agents/skills/learn-placement-style/SKILL.md) | 十组焊盘对齐后盘外折点未减少。改位后旧填铜可造成间距报项 | M01 保留接口锚点，比较电源和地两段及扇出净空 |
+| [learn-routing-style](../../.agents/skills/learn-routing-style/SKILL.md) | 单孔少绕 41.76 mm，但新增一折。定时支路改分叉后两条端点路径变长 | 另一板按原始线段和合并后折点分别测，保留退步 |
+| [learn-power-layout](../../.agents/skills/learn-power-layout/SKILL.md) | C2 为定时电容。C3 到计数器的同层回程顶层变长，底层变短 | 在有局部旁路的板上查是否共用长地回路 |
+| [learn-highspeed-routing](../../.agents/skills/learn-highspeed-routing/SKILL.md) | A01 的数据脚未接，退出数据专项。另复核 T0014 历史 DP、DM 线段合计约 11.80、12.62 mm，线段未见对层缺地仍不能给阻抗结论。T0015 背层假连见下 | I01 根据实接引脚量各插向和参考，分开看含盘与中心线 |
+| [learn-review-checklist](../../.agents/skills/learn-review-checklist/SKILL.md) | 两次断点各 1 飞线、2 条未接，最终 PCB 0/0 仍存在零环孔、丝印开窗交叠及物料冲突 | 新板复查原生结果、钻孔和实际装配是否一致 |
+
+恢复既有行列、位姿、钻孔覆盖、分层地铜、孔壁与丝印测量工具。使用范围按各工具输入版本限制。两次对照改变了实物布局或铜线，不能当成 Skill 的因果效果。未做 A/B/C 隔离实验，也未改生产默认偏好。
 
 ## 第 27 轮 · W01 · 局部改线的反例
 
