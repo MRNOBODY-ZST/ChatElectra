@@ -128,3 +128,96 @@ def test_bound_files_and_exclusive_output(snapshot, tmp_path, which):
     (tmp_path / which).write_bytes(b"{}")
     with pytest.raises(ValueError, match="hash mismatch"):
         run(*files, ["D"])
+
+
+@pytest.fixture
+def four(snapshot):
+    audit, board, reg = snapshot
+    initial = board["initial"]
+    initial["projectId"] = "lab"
+    initial["counts"]["copperLayers"] = 4
+    initial["copperLayers"].extend([dict(id=15), dict(id=16)])
+    # The second segment runs on inner layer 16, beside the bottom face.
+    audit["region"][0]["items"][2]["layer"] = 16
+    audit["nets"]["D"]["geometry"]["items"][1]["layerId"] = 16
+    layers = [dict(layerId=k, zIndex=i, kind="dielectric" if i % 2 else "copper", thickness=i+1)
+              for i, k in enumerate([1, 361, 15, 362, 16, 363, 2])]
+    capture = dict(b=json.loads(json.dumps(initial)), s=dict(unit="mil", layers=layers))
+    reg["adjacent_layer"] = {"1": 15, "16": 2}
+    reg["reference_wkt_mm"]["15"] = reg["reference_wkt_mm"].pop("1")
+    return audit, board, reg, capture
+
+
+def test_four_distinguishes_both_neighbors_of_an_inner_layer(four):
+    audit, board, reg, stack = four
+    with pytest.raises(ValueError, match="require --stack"):
+        screen(audit, board, reg, ["D"])
+    faces = screen(audit, board, reg, ["D"], stack=stack)["nets"]["D"]["faces"]
+    assert faces["1"]["reference_layer"] == 15
+    assert faces["1"]["missing_mm"] == pytest.approx(2.54)
+    assert faces["1"]["dielectric_mm"] == pytest.approx(2 * .0254)
+    assert faces["16"]["reference_layer"] == 2
+    assert faces["16"]["missing_mm"] == pytest.approx(2.54)
+    assert faces["16"]["dielectric_mm"] == pytest.approx(6 * .0254)
+    reg["adjacent_layer"]["16"] = 15
+    del reg["reference_wkt_mm"]["2"]
+    inner = screen(audit, board, reg, ["D"], stack=stack)["nets"]["D"]["faces"]["16"]
+    assert inner["missing_mm"] == pytest.approx(1.46)
+    assert inner["dielectric_mm"] == pytest.approx(4 * .0254)
+
+
+@pytest.mark.parametrize("mapping", [
+    None, {}, {"1": 1, "16": 2}, {"1": 2, "16": 15}, {"1": 16, "16": 2},
+    {"1": 15, "16": 1}, {"1": 361, "16": 2}, {"01": 15, "16": 2},
+    {"1": 15, "16": False}, {"1": 15, "16": 2, "2": 16}, {"1": 15},
+])
+def test_reject_ambiguous_adjacent_maps(four, mapping):
+    audit, board, reg, stack = four
+    reg["adjacent_layer"] = mapping
+    if mapping and all(k in (2, 15, 16) for k in mapping.values()):
+        reg["reference_wkt_mm"] = {str(k): sh.box(0, 0, 1, 1).wkt for k in mapping.values()}
+    with pytest.raises(ValueError):
+        screen(audit, board, reg, ["D"], stack=stack)
+
+
+@pytest.mark.parametrize("idx,key,value", [
+    (1, "thickness", 0), (3, "thickness", float("nan")), (5, "kind", "other"),
+    (1, "kind", "unknown"), (3, "zIndex", 2), (4, "layerId", 15),
+    (0, "layerId", 5), (4, "layerId", 25), (2, "layerId", True),
+])
+def test_bad_stack_readback(four, idx, key, value):
+    audit, board, reg, stack = four
+    stack["s"]["layers"][idx][key] = value
+    with pytest.raises(ValueError):
+        screen(audit, board, reg, ["D"], stack=stack)
+
+
+@pytest.mark.parametrize("section,key", [
+    ("b", "projectId"), ("b", "boardId"), ("b", "unit"), ("s", "unit")
+])
+def test_reject_other_stack_source(four, section, key):
+    audit, board, reg, stack = four
+    stack[section][key] = "other"
+    with pytest.raises(ValueError):
+        screen(audit, board, reg, ["D"], stack=stack)
+
+
+def test_four_layer_cli_binds_stack(four, tmp_path):
+    audit, board, reg, stack = four
+    reg["sha256"] = {}
+    for key, value in [("audit", audit), ("board", board), ("stack", stack), ("cam", "fixture")]:
+        data = json.dumps(value).encode()
+        (tmp_path / key).write_bytes(data)
+        reg["sha256"][key] = hashlib.sha256(data).hexdigest()
+    (tmp_path / "reg").write_text(json.dumps(reg), encoding="utf-8")
+    files = [tmp_path / k for k in ("audit", "board", "cam", "reg")]
+    path = tmp_path / "stack"
+    report = tmp_path / "out"
+    main([*map(str, files), "--stack", str(path), "--net", "D", "--output", str(report)])
+    result = json.loads(report.read_bytes())
+    assert result["nets"]["D"]["faces"]["16"]["reference_layer"] == 2
+    with pytest.raises(ValueError, match="stack hash"):
+        run(*files, ["D"])
+    path.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="stack hash mismatch"):
+        run(*files, ["D"], stack=path)
