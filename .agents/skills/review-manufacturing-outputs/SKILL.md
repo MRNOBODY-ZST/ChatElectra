@@ -30,6 +30,8 @@ python evaluation/check_kicad_drills.py board.kicad_pcb board-PTH.drl board-NPTH
 - EAGLE 输入换 `board.brd`，选 `--origin board`，确认同向 XY、零偏移。按封装局部坐标、旋转和镜像还原焊盘及 `hole`，拼板需单板钻带或已知变换。
 - 过孔专表与主 PTH 可能重叠，逐孔核位置、刀径再计物理孔。SDK 与 DRL 不同时按 ID 追溯原生 VIA 和刀号，并列两侧结论。
 - 圆盘最窄标称环宽 = 外半径 − 刀半径 − 圆心偏移。负极性清铜或邻孔相交时核实际覆盖。制造图连通区分端子、未用单脚、飞针别名和孤铜。[钻带、整板连通、焊环与阻焊复算](references/fixtures.md)的脚本依赖各自夹具。
+- 查盘内折点先量[整段直线与单孔](references/drill-trace.md)。短线含圆头若完全位于钻孔内，另核剩余焊环和干线的实际连接，不据此自动删线。
+- 需要确认某孔对当前通路的作用时用[逐孔断开检查](references/barrel-paths.md)，需要量整网跨层覆盖用[参考铜投影](references/copper-projection.md)。两者只支持指定双层正片配置。含清除图元时须按绘图顺序合成并扣孔，补核层别和归属。不可把未解析区域当成地。
 
 ## 圆角矩形焊盘
 
@@ -58,5 +60,7 @@ python .agents/skills/review-manufacturing-outputs/scripts/silk_clearance.py ./e
 ```
 
 同包 GTO/GTS 和 GBO/GBS 各一份，须为绝对毫米 4.5 格式、无变换的正片。按原坐标比较同面并集，报告最近点、交叠面积和接触范围。默认检查接触，可按本单要求加 `--min-mm` 和净距数值。退出码 0 仅表示本项未检出问题，1 表示接触或间距不足，2 表示需复核，包括缺层、空层、解析告警和数值临界。曲线采用弦近似，0.0002 mm 是计算复核带。图层生成时间相同仍需另核版本、原点、文字方向和实际制程公差。
+
+加 `--drill-min-mm` 同时核到贯穿圆孔和直槽的净距。只有已独立确认缺少该类孔时，才用 `--absent-drill` 指明类别。仅一面有丝印时，核对另一面确实未使用，传 `--empty-silk top` 或 `--empty-silk bottom` 检查完整空层程序。
 
 报告板号、修订、哈希、原点、容差、顶底铜和板框检查结果、器件与孔数量。按位号或孔 ID 列位置、数值、未建模、重复、歧义及缺项。最小孔径、叠层、实物旋转、油墨对位及可焊性另核。
