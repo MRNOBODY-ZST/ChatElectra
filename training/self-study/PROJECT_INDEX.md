@@ -9,8 +9,8 @@
 | 级别 | 来源与作者 | 件数及依据 | 功能复杂度 | 适合学习 | 状态 |
 |---|---|---|---|---|---|
 | L0 | [A01 NE555＆CD4017 流水灯](https://oshwhub.com/zhoubingbo/ne555cd4017-water-lamp) · 脆啵啵 | 10 行 30 件，实板 30 件 | 单功能，模拟定时驱动十进制计数，十路指示，Type-C 供电 | 追定时节点和灯序，成排阻灯逐对落盘，局部复布 | GPL 3.0，2025-02-24。[第 28 轮 T0016](A01.md) 已完成读图、试摆和两批局部复布，与 OH-01/02 同组 |
-| L1 | [M01 CH32V003A4M6 最小系统板](https://oshwhub.com/sunbooshi/ch32v003) · 孙博士研究所 | 网页 13 行 19 件，epro2 实读 15 个 PCB 组件 | MCU、供电、下载和引出 | 管脚、位号漂移、去耦与排针扇出 | Public Domain，2023-11-20。网页 F4P6/RT9080 与同版 A4M6/无稳压器冲突。只读阻塞复盘见[M01](M01.md) |
-| L1 | [W01 ESP32 最小系统板](https://oshwhub.com/qq2711185814/esp32-zui-xiao-xi-tong-ban-xiang-mu) · 屈老师 | 网页 16 行 31 件，原 PCB 副本 34 个组件记录，自拟板 30 件 | 模组、下载握手、双排引出、OLED、Type-C | 原理图分组、上拉与去耦、GPIO 扇出 | 第 27 轮暂停同布局复布。T0013–15 同族，原训练 L4 |
+| L1 | [M01 CH32V003A4M6 最小系统板](https://oshwhub.com/sunbooshi/ch32v003) · 孙博士研究所 | 网页 13 行 19 件，epro2 实读 15 个 PCB 组件 | MCU、供电、下载和引出 | 管脚、位号漂移、去耦与排针扇出 | Public Domain，2023-11-20。网页 F4P6/RT9080 与同版 A4M6/无稳压器冲突。第 29 轮 T0017 只读阻塞，见[M01](M01.md) |
+| L1 | [W01 ESP32 最小系统板](https://oshwhub.com/qq2711185814/esp32-zui-xiao-xi-tong-ban-xiang-mu) · 屈老师 | 网页 16 行 31 件，原 PCB 副本 34 个组件记录，自拟板 30 件 | 模组、下载握手、双排引出、OLED、Type-C | 原理图分组、上拉与去耦、GPIO 扇出 | GPL 3.0。[第 30 轮 T0018](W01-REVIEW.md) 已核同源 34 件，C8 试摆、补孔和原位 USB 复布。T0013–15 同族，原训练 L4 |
 | L2 | [I01 GJ01 USB 转 TTL 串口下载器](https://oshwhub.com/lighting-electronic-education/ch30c-chuan-kou-xia-zai-qi-dian-deng-dian-zi) · 点灯电子科技 | 17 行 27 件，剔除正文选型表 | CH340C 桥接、稳压和控制 | 对照接口脚序、数据对、串口指示与回流 | CC BY-NC-SA 3.0，禁止擅自转载。V1.0，候选 |
 | L3 | [D01 黄山派 SF32LB52](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-huang-shan-pai-sf32lb52-kai-fa-ban-v1-2) · 立创开发板 | 默认核心板页 53 行 136 件，不与屏板相加 | 模组、充放电、九轴、显示与音频 | 六页功能分配、板间连接、模拟与数字分区 | GPL 3.0，2026-03-20，候选 |
 | L4 | [D02 庐山派 K230-CanMV](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-lu-shan-pai-k230-canmv-kai-fa-ban) · 立创开发板 | 约 200–500 件，粗估。17 页中多电源、内存及主控约 120–300，其余接口约 80–200。网页无 BOM | LPDDR4、三路摄像、DSI、Wi-Fi 与多路稳压 | 电源树、接口分组、层叠与换层回流 | GPL 3.0，2026-03-20，候选，实件数待从 PCB 清点 |

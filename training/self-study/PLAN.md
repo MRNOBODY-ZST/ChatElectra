@@ -18,4 +18,6 @@
 
 [A01](A01.md) 的两批实验暴露了不同的盲点。按[读图](../../.agents/skills/learn-schematic-reading/SKILL.md)和[摆件](../../.agents/skills/learn-placement-style/SKILL.md)先找证据。齐排时另量钻后盘外线，实际旁路按[供电](../../.agents/skills/learn-power-layout/SKILL.md)核回程。固定布局按[布线](../../.agents/skills/learn-routing-style/SKILL.md)比较同一端点，分叉变动就增加每个受影响的末端。遇实接数据或时钟再进[高速](../../.agents/skills/learn-highspeed-routing/SKILL.md)。最后按[复核](../../.agents/skills/learn-review-checklist/SKILL.md)保留退步和未测项。
 
-下一板 M01 比较供电脚就近、接口成列和扇出净空能否兼得。I01 先辨认实际数据拓扑。对象和资料不支持的步骤列不适用，不为凑表新增器件或假定信号存在。
+M01 暂停于位号冲突。W01 把电容位置和补孔分两步查，固定布局另从同一对断点比较 USB 直段与斜段。I01 先辨认实际数据拓扑和保护器件，再复测两向、邻网与旁路。缺席的功能列不适用。
+
+本地有完整的 LCEDA 审查 JSON 时运行 `python training/tools/analyze_audit_trace_style.py <本地文件>`。输入要有 mil 制的 region 全部分页、nets 各网完整聚合、rats 和 drc。脚本按 LINE 端点量方向，单列零长和无网 VIA。拒绝混板、截断、长度矛盾、缺失端点和未支持的弧形走线。传入 `--output` 时只创建新文件，结果含网名，留在本地。全网汇总不能替代路径、铜面、实际换层或同版复核。
