@@ -24,6 +24,7 @@ description: PCB 功能组试排、选封装和双面布局。按实际焊盘预
 
 - 取实际器件 ID、坐标、锁定状态、焊盘中心与网名，含固定参照件。工作台用 `inspect_placement_group({session, boardId, refs})`，每批最多 32 件。官方桥接用 `inspectBoard` 和分页 `inspectRegion`。
 - 按相同焊盘对比较可行候选。相邻去耦按脚序并排，LDO 输入和输出分列。上拉先试受控端直连，按键留操作空间。收发、串阻、缓冲与灯逐段核对，串阻两侧可能不同网。敏感定时节点远离干扰源。
+- 重复通道按[目标焊盘量偏移和节距](references/passive-rows.md)。比较两端实际出线和回流。小偏差若能在盘内消化，先查移位是否真能减少盘外折点。
 - 检查本体、焊盘、丝印与装配边界。MCU 成束绕行时，按[脚序、角度和双面试排](../pcb-routing-style/references/layout-decisions.md)比较可换脚序、顺逆 45° 等朝向、调试口与跳帽移边、小晶体和双面贴装。核对 1 脚与镜像，按关键路径和回流收紧可调板框。距离和飞线只能预估，需试走后量实际线长、过孔与回流。
 
 ## 预览、写副本与验收
@@ -33,3 +34,5 @@ description: PCB 功能组试排、选封装和双面布局。按实际焊盘预
 3. 核 `state=completed`、`verified=true`、`confirmedIds` 与移动清单一致，绑定 `copyBoardId`。该接口没有独立 `saved` 字段，部分完成或超时先查实际副本。重开后核器件 ID、各焊盘位姿与网络，比较锁定邻件、板框、参考铜和全板 DRC。旧线不随器件移动，新盘可能把旧线切段。核定受影响铜和飞线后，另做 [ECO](../replace-eco-traces/SKILL.md) 或[指定网布线](../route-selected-nets/SKILL.md)。
 
 [实板改位并重开的例子](../../../tests/cases/eco-4l/bank/README.md)
+
+用[原生记录复核](references/placement-delta.md)在**重铺前**查位姿之外的变化。移位后若飞线不变但间距报错，分开核对实填铜与焊盘所在层。在获准的配对副本重铺，另存前后证据，重开复查。重铺产生的铜形变化不属于单纯移位。
