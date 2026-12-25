@@ -1,0 +1,47 @@
+{
+  "batch": {
+    "cases_limit": 3,
+    "cases_started": 1,
+    "id": "lab-20261225-20",
+    "minutes_limit": 120,
+    "minutes_used": 9.6,
+    "other_limits": "连续授权续批。只读阻塞复盘，未写入第三方原始工程。调用量和 Token 未知，无额外付费。"
+  },
+  "case_id": "T0017",
+  "checks": "M01 CH32V003A4M6 最小系统。网页 BOM 为 13 行 19 件，下载 epro2 实读 15 个 PCB 组件、23 网、65 脚。原理图 U1 A4M6 SOP16，VDD pin 15，VSS pin 14，PD1/SWIO pin 7，PD7/NRST pin 11。C1 为 VCC-GND 100 nF，C2 为 PD7-GND 100 nF。原理图 ERC 有 1 个属性警告。PCB 零飞线但 DRC 报 1 个 Import Changes Netlist Error。比较仅 20/23 网一致，LED3↔PW、SW1↔RST。尚未摆件、清线或改板。",
+  "environment": {
+    "eda": "嘉立创专业版 4.1.140 可见网页工程，桥接 0.6.1",
+    "model": "Codex，构建与推理参数未知",
+    "skills": "learn-schematic-reading、learn-placement-style、learn-power-layout、learn-review-checklist 与只读网表/制造复核"
+  },
+  "family_id": "m01-ch32v003a4m6",
+  "input_sha256": "9c4d6579ff0a2ae278d04c6991cb6cc691080056bdf1b1f53911edc68e67a0d0",
+  "level": "L3",
+  "next_action": "先核同版身份和位号漂移。若不能确认，暂停 M01，转 I01。同步后重新导入网表、冷开和检查 23 网，再试 C1 旁路与排针出口。",
+  "output_sha256": null,
+  "pending_write": false,
+  "repo_commit": "ba9a8472e04dd9dd1286899a93b902edf043319d",
+  "resume_requires": "取得同一版本的工程身份或获准的修订说明，核 LED3/PW 与 SW1/RST 的唯一映射。保留 training/runs/T0017/work/ref 只读。",
+  "revision": "v00",
+  "risks": "网页 BOM 的 F4P6、RT9080、C0603 与同版 epro2 的 A4M6、无稳压器、C0805 冲突。公开工程需要另存，未写入。不能把 PCB 零飞线视为正确。缺少同版本更新来源，不能推断哪一侧应覆盖。",
+  "round": 29,
+  "run_id": "0090b0634cc04576b390bdbfb401d536",
+  "scores": {
+    "first": null,
+    "revised": null
+  },
+  "skill": {
+    "condition": "公开工程的原理图与 PCB 可能来自不同保存版本时。",
+    "counterexample": "同名网和零飞线仍可能来自错误位号映射，不能以外观或 DRC 代替网表一致。",
+    "decision": "revise",
+    "evidence": "网页与 epro2 型号不同。原理图和 PCB 都有 15 件，但 LED3/SW1 与 PW/RST 造成 3 个网成员差异和 1 个原生 Netlist Error。官方 DS0 V1.8 p.10、p.29 核实 A4M6 SOP16 脚位。",
+    "name": "learn-schematic-reading",
+    "next_test": "获取同一版本源文件或修订记录，另建配对副本只改位号，重导入并冷开检查。独立确认后再比较供电脚、旁路和排针路径。",
+    "tradeoff": "先停布局会少一次失败写入，但延后了去耦和扇出练习。"
+  },
+  "source_id": "M01",
+  "stage": "compare",
+  "status": "blocked",
+  "track": "P",
+  "updated_utc": "2026-12-25T04:30:11+00:00"
+}
