@@ -104,6 +104,63 @@ def test_no_residual_lines_or_vias_at_start():
         compare(audit("blank", 1), [(audit("next", 2), ["GND"])])
 
 
+def unfilled(board, count=0):
+    a = audit(board, count)
+    a["region"][0]["items"][2]["detail"]["link"] = {"state": "no-linked-region"}
+    return a
+
+
+def test_unfilled_prefix_is_explicit_reported_and_never_accepted_by_default():
+    empty = unfilled("blank")
+    seq = [(unfilled("first", 1), ["D"]), (audit("second", 2), ["GND"])]
+    keep = deepcopy((empty, seq))
+    with pytest.raises(ValueError, match="unconfirmed"):
+        compare(empty, seq)
+    result = compare(empty, iter(seq), allow_interim_unfilled=True)
+    assert [r["unfilled_pours"] for r in result["stages"]] == [["pour"], ["pour"], []]
+    assert (empty, seq) == keep
+    strict = compare(audit("base"), [(audit("p", 1), ["D"])])
+    assert "unfilled_pours" not in strict["stages"][0]
+
+
+@pytest.mark.parametrize("reason", ["linked-empty", "unknown", "no-linked-region"])
+def test_unconfirmed_states_and_mixed_evidence_fail(reason):
+    empty = unfilled("blank")
+    empty["region"][0]["items"][2]["detail"]["link"] = dict(state=reason, fillCount=0)
+    with pytest.raises(ValueError):
+        compare(empty, [(audit("next", 1), ["D"])], allow_interim_unfilled=True)
+
+
+def test_unfilled_final_and_reversion_both_fail():
+    with pytest.raises(ValueError, match="final"):
+        compare(unfilled("blank"), [(unfilled("first", 1), ["D"])], allow_interim_unfilled=True)
+    with pytest.raises(ValueError, match="lost"):
+        compare(audit("blank"), [(unfilled("first", 1), ["D"]), (audit("second", 2), ["GND"])],
+                allow_interim_unfilled=True)
+
+
+def test_link_id_can_differ_from_frame_but_cannot_drift():
+    a, b = audit("first", 1), audit("second", 2)
+    for data in (a, b):
+        data["region"][0]["items"][2]["detail"]["link"]["id"] = "fill"
+    seq = [(a, ["D"]), (b, ["GND"])]
+    compare(unfilled("blank"), seq, allow_interim_unfilled=True)
+    b["region"][0]["items"][2]["detail"]["link"]["id"] = "different"
+    with pytest.raises(ValueError, match="changed"):
+        compare(unfilled("blank"), seq, allow_interim_unfilled=True)
+
+
+def test_allowing_interim_missing_keeps_frame_and_parent_checks():
+    a = audit("filled", 1)
+    frame = a["region"][0]["items"][2]
+    frame["detail"]["method"] = "changed"
+    with pytest.raises(ValueError, match="fixed"):
+        compare(unfilled("empty"), [(a, ["D"])], allow_interim_unfilled=True)
+    frame["detail"]["link"]["parent"] = "wrong"
+    with pytest.raises(ValueError, match="unconfirmed"):
+        compare(unfilled("empty"), [(a, ["D"])], allow_interim_unfilled=True)
+
+
 def test_cli_protects_output_and_rejects_invalid_audit(tmp_path):
     tool = Path(__file__).resolve().parents[1] / "training/tools/check_route_batches.py"
     empty, added, out = (tmp_path / name for name in ("empty", "added", "out"))
