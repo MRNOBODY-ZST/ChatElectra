@@ -19,11 +19,13 @@ class ImportedNotes(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        env = patch.dict(
-            os.environ, {"CHATELECTRA_KB_LIBRARY": str(self.root / "notes.db")}
-        )
-        env.start()
-        self.addCleanup(env.stop)
+        # Restoring all of os.environ can drop empty GIT_CONFIG_VALUE_* on Windows.
+        key = "CHATELECTRA_KB_LIBRARY"
+        if key in os.environ:
+            self.addCleanup(os.environ.__setitem__, key, os.environ[key])
+        else:
+            self.addCleanup(os.environ.pop, key, None)
+        os.environ[key] = str(self.root / "notes.db")
         self.file = self.root / "fixture.md"
         self.file.write_text(
             "# J5 装配约束\n插座缺口朝北，逐位对照装配图。\n", encoding="utf8"
