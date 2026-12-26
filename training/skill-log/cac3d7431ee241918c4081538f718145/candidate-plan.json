@@ -1,0 +1,877 @@
+{
+  "run_id": "cac3d7431ee241918c4081538f718145",
+  "input_sha256": "1c284ff7c76a2608fced673278f58dbb9d662beb4c4cb8b48995c9122bc5de04",
+  "case": "T0022-fixed",
+  "status": "pre-registered geometry only / execution blocked",
+  "unit": "mil",
+  "online_pad_ids": null,
+  "hypothesis": "H1 固定 GPIO2 端点、XY 投影、6 mil 线和一个相同规格通孔。仅把孔从首个斜转直拐点沿同一水平段移到多向检查选定的 B 点。冷开后，若均连通且 B 相对基线新增的 SMD-to-Via 与 Clearance 去重并集严格少于 A，则支持预测；持平、增加或失连不支持。无验收数据不可判。",
+  "variable": "同一折线上的孔位。仅 A 到 B 间 43.28 mil 因移孔变层。主比较排除零孔和其他方向样本。",
+  "metric": "按规则子类、层、标准化对象对、位置去重后与各自空线基线作差，禁止父分类和子类相加。另审全板及目标飞线、其他 DRC、回流、装配、非目标对象。",
+  "layout_hash": "800d4a00da37ac2a43d01c845564ee7a00dc6a63a0d93141bbee32a75321024b",
+  "scope": "仅冻结布局的复算。写入请求须先核在线副本 48 器件、193 盘网、四层、原理图、实际网规则和完整铜区，再补录线上对象映射和基线 DRC。当前测试工程两块空板均不满足。禁止直接执行本文件。",
+  "spacing_mil": {
+    "track_pad": 5.9843,
+    "via_pad": 5.9843,
+    "hole_pad": 6.9291,
+    "via_plane": 6
+  },
+  "online_blank_rules": {
+    "unit": "mm",
+    "via_pad": 0.15200122,
+    "outer_default": 0.61000132,
+    "track_default": 0.254
+  },
+  "derive": "Y 由 U2.9 长圆轴半长 11.811 加 sqrt(2)×(3+3.937+0.002+5.9843) 后按 1 mil 栅格上取整得退让 31。A 横坐标取 U2.9 中心，B 取 U2.11 投影。四正交与四斜向预筛以本盘半长加孔环半径和异网规则余量再向上取整作等半径比较，不作通用偏移。距值扣除盘偏移模长，负数为重叠预警，不表示侵入深度。",
+  "radial_screen": {
+    "radius": 32,
+    "fields": [
+      "center",
+      "track_gap",
+      "via_gap",
+      "hole_gap"
+    ],
+    "angles_ccw_from_x": {
+      "0": [
+        [
+          471.3935,
+          591.9469
+        ],
+        [
+          -6.941,
+          "U2.10@e64"
+        ],
+        [
+          -13.441,
+          "U2.10@e64"
+        ],
+        [
+          -9.4449,
+          "U2.10@e64"
+        ]
+      ],
+      "45": [
+        [
+          462.020917,
+          614.574317
+        ],
+        [
+          -4.1537,
+          "U2.9@e63"
+        ],
+        [
+          -1.1564,
+          "U2.41@e54"
+        ],
+        [
+          2.8397,
+          "U2.41@e54"
+        ]
+      ],
+      "90": [
+        [
+          439.3935,
+          623.9469
+        ],
+        [
+          -3.0,
+          "U2.41@e54"
+        ],
+        [
+          -10.0,
+          "U2.41@e54"
+        ],
+        [
+          -6.0039,
+          "U2.41@e54"
+        ]
+      ],
+      "135": [
+        [
+          416.766083,
+          614.574317
+        ],
+        [
+          -4.1537,
+          "U2.7@e61"
+        ],
+        [
+          -1.1564,
+          "U2.41@e54"
+        ],
+        [
+          2.8397,
+          "U2.41@e54"
+        ]
+      ],
+      "180": [
+        [
+          407.3935,
+          591.9469
+        ],
+        [
+          -6.941,
+          "U2.6@e60"
+        ],
+        [
+          -13.441,
+          "U2.6@e60"
+        ],
+        [
+          -9.4449,
+          "U2.6@e60"
+        ]
+      ],
+      "225": [
+        [
+          416.766083,
+          569.319483
+        ],
+        [
+          -4.1537,
+          "U2.7@e61"
+        ],
+        [
+          -1.1213,
+          "U2.7@e61"
+        ],
+        [
+          2.8748,
+          "U2.7@e61"
+        ]
+      ],
+      "270": [
+        [
+          439.3935,
+          559.9469
+        ],
+        [
+          8.811,
+          "U2.7@e61"
+        ],
+        [
+          11.6668,
+          "U2.7@e61"
+        ],
+        [
+          15.6629,
+          "U2.7@e61"
+        ]
+      ],
+      "315": [
+        [
+          462.020917,
+          569.319483
+        ],
+        [
+          -4.1537,
+          "U2.9@e63"
+        ],
+        [
+          -1.1213,
+          "U2.9@e63"
+        ],
+        [
+          2.8748,
+          "U2.9@e63"
+        ]
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "label": "A",
+      "net": "GPIO2",
+      "start": {
+        "id": "f99d78ad62ab24d1e62",
+        "pin": "U2.8@e62",
+        "net": "GPIO2",
+        "layer": 1,
+        "center": [
+          439.3935,
+          591.9469
+        ],
+        "angle": 0,
+        "shape": {
+          "padType": "OVAL",
+          "width": 7.874,
+          "height": 31.496
+        },
+        "hole": null
+      },
+      "end": {
+        "id": "2598f8f7513f5424e32",
+        "pin": "H2.12@e32",
+        "net": "GPIO2",
+        "layer": 12,
+        "center": [
+          750.0,
+          650.0
+        ],
+        "angle": 270,
+        "shape": {
+          "padType": "ELLIPSE",
+          "width": 62.992,
+          "height": 62.992
+        },
+        "hole": {
+          "holeType": "ROUND",
+          "width": 40.158,
+          "height": 40.158
+        }
+      },
+      "start_layer": 1,
+      "end_layer": 2,
+      "width": 6.0,
+      "via": {
+        "center": [
+          455.1435,
+          560.9469
+        ],
+        "outer": 20,
+        "drill": 12.0078,
+        "land_gap": [
+          5.25,
+          "U2.9@e63"
+        ],
+        "hole_gap": [
+          9.2461,
+          "U2.9@e63"
+        ],
+        "nearest_foreign_pad_id": "f99d78ad62ab24d1e63",
+        "nearest_foreign_pad_net": "GPIO3"
+      },
+      "ordered_points": [
+        [
+          439.3935,
+          591.9469
+        ],
+        [
+          439.3935,
+          576.6969
+        ],
+        [
+          455.1435,
+          560.9469
+        ],
+        [
+          498.4235,
+          560.9469
+        ],
+        [
+          610.9469,
+          560.9469
+        ],
+        [
+          700,
+          650.0
+        ],
+        [
+          750.0,
+          650.0
+        ]
+      ],
+      "segment_layers": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "zones": [
+        "U2 GPIO 扇出",
+        "U2 至 H2 通道",
+        "H2 通孔排针区"
+      ],
+      "nearest_modelled_foreign_pad": [
+        5.25,
+        "U2.9@e63"
+      ],
+      "segment_clearances": [
+        [
+          8.811,
+          "U2.7@e61"
+        ],
+        [
+          6.6297,
+          "U2.9@e63"
+        ],
+        [
+          217.3166,
+          "H2.13@e33"
+        ],
+        [
+          104.9853,
+          "H2.13@e33"
+        ],
+        [
+          71.568,
+          "H2.13@e33"
+        ],
+        [
+          65.502,
+          "H2.11@e31"
+        ]
+      ],
+      "reference": {
+        "top": "15 GND PLANE",
+        "bottom": "16 PWR SIGNAL",
+        "estimated_gap": "VIA 在 L15 上按 6 mil 平面间距预估避空直径 32 mil。底层段下方 L16 无已证连续地。",
+        "unsupported_bottom_projection_mil": 331.7435,
+        "measured_gap": null
+      },
+      "length_xy": 369.267365,
+      "bends": 4,
+      "changes": 1,
+      "reason": "45° 转直后的第一个拐点落孔",
+      "risk": "预测 U2.9 异网盘对孔环不足。",
+      "reject": "短路、未连、低于规则、开窗风险、回流退化或非目标改变均否决采用。几何预判失败仅可作隔离负对照；若基线未通过则禁止试写。",
+      "foreign_top_static_fill_projected_gaps": {
+        "b01658d73c6508aa": 101.547,
+        "360bf7f6351ef842": 233.7502,
+        "5a7d9d2af551d179": 75.4494
+      },
+      "track_edge_to_outline_centerline": 47.0,
+      "track_foreign_hole_gap_lower_bound": 76.921,
+      "nearest_modelled_foreign_pad_id": "f99d78ad62ab24d1e63"
+    },
+    {
+      "label": "B",
+      "net": "GPIO2",
+      "start": {
+        "id": "f99d78ad62ab24d1e62",
+        "pin": "U2.8@e62",
+        "net": "GPIO2",
+        "layer": 1,
+        "center": [
+          439.3935,
+          591.9469
+        ],
+        "angle": 0,
+        "shape": {
+          "padType": "OVAL",
+          "width": 7.874,
+          "height": 31.496
+        },
+        "hole": null
+      },
+      "end": {
+        "id": "2598f8f7513f5424e32",
+        "pin": "H2.12@e32",
+        "net": "GPIO2",
+        "layer": 12,
+        "center": [
+          750.0,
+          650.0
+        ],
+        "angle": 270,
+        "shape": {
+          "padType": "ELLIPSE",
+          "width": 62.992,
+          "height": 62.992
+        },
+        "hole": {
+          "holeType": "ROUND",
+          "width": 40.158,
+          "height": 40.158
+        }
+      },
+      "start_layer": 1,
+      "end_layer": 2,
+      "width": 6.0,
+      "via": {
+        "center": [
+          498.4235,
+          560.9469
+        ],
+        "outer": 20,
+        "drill": 12.0078,
+        "land_gap": [
+          19.6167,
+          "U2.10@e64"
+        ],
+        "hole_gap": [
+          23.6128,
+          "U2.10@e64"
+        ],
+        "nearest_foreign_pad_id": "f99d78ad62ab24d1e64",
+        "nearest_foreign_pad_net": "GPIO4"
+      },
+      "ordered_points": [
+        [
+          439.3935,
+          591.9469
+        ],
+        [
+          439.3935,
+          576.6969
+        ],
+        [
+          455.1435,
+          560.9469
+        ],
+        [
+          498.4235,
+          560.9469
+        ],
+        [
+          610.9469,
+          560.9469
+        ],
+        [
+          700,
+          650.0
+        ],
+        [
+          750.0,
+          650.0
+        ]
+      ],
+      "segment_layers": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "zones": [
+        "U2 GPIO 扇出",
+        "U2 至 H2 通道",
+        "H2 通孔排针区"
+      ],
+      "nearest_modelled_foreign_pad": [
+        6.6297,
+        "U2.9@e63"
+      ],
+      "segment_clearances": [
+        [
+          8.811,
+          "U2.7@e61"
+        ],
+        [
+          6.6297,
+          "U2.9@e63"
+        ],
+        [
+          12.248,
+          "U2.10@e64"
+        ],
+        [
+          104.9853,
+          "H2.13@e33"
+        ],
+        [
+          71.568,
+          "H2.13@e33"
+        ],
+        [
+          65.502,
+          "H2.11@e31"
+        ]
+      ],
+      "reference": {
+        "top": "15 GND PLANE",
+        "bottom": "16 PWR SIGNAL",
+        "estimated_gap": "VIA 在 L15 上按 6 mil 平面间距预估避空直径 32 mil。底层段下方 L16 无已证连续地。",
+        "unsupported_bottom_projection_mil": 288.4635,
+        "measured_gap": null
+      },
+      "length_xy": 369.267365,
+      "bends": 4,
+      "changes": 1,
+      "reason": "沿同一横段移至 U2.11 中心投影",
+      "risk": "孔位改善仍需核换层回流和孔环开窗。",
+      "reject": "短路、未连、低于规则、开窗风险、回流退化或非目标改变均否决采用。几何预判失败仅可作隔离负对照；若基线未通过则禁止试写。",
+      "foreign_top_static_fill_projected_gaps": {
+        "b01658d73c6508aa": 101.547,
+        "360bf7f6351ef842": 233.7502,
+        "5a7d9d2af551d179": 75.4494
+      },
+      "track_edge_to_outline_centerline": 47.0,
+      "track_foreign_hole_gap_lower_bound": 76.921,
+      "nearest_modelled_foreign_pad_id": "f99d78ad62ab24d1e63"
+    },
+    {
+      "label": "straight",
+      "net": "GPIO2",
+      "start": {
+        "id": "f99d78ad62ab24d1e62",
+        "pin": "U2.8@e62",
+        "net": "GPIO2",
+        "layer": 1,
+        "center": [
+          439.3935,
+          591.9469
+        ],
+        "angle": 0,
+        "shape": {
+          "padType": "OVAL",
+          "width": 7.874,
+          "height": 31.496
+        },
+        "hole": null
+      },
+      "end": {
+        "id": "2598f8f7513f5424e32",
+        "pin": "H2.12@e32",
+        "net": "GPIO2",
+        "layer": 12,
+        "center": [
+          750.0,
+          650.0
+        ],
+        "angle": 270,
+        "shape": {
+          "padType": "ELLIPSE",
+          "width": 62.992,
+          "height": 62.992
+        },
+        "hole": {
+          "holeType": "ROUND",
+          "width": 40.158,
+          "height": 40.158
+        }
+      },
+      "start_layer": 1,
+      "end_layer": 1,
+      "width": 6.0,
+      "via": null,
+      "ordered_points": [
+        [
+          439.3935,
+          591.9469
+        ],
+        [
+          691.9469,
+          591.9469
+        ],
+        [
+          750.0,
+          650.0
+        ]
+      ],
+      "segment_layers": [
+        1,
+        1
+      ],
+      "zones": [
+        "U2 GPIO 扇出",
+        "U2 至 H2 通道",
+        "H2 通孔排针区"
+      ],
+      "nearest_modelled_foreign_pad": [
+        -6.941,
+        "U2.10@e64"
+      ],
+      "segment_clearances": [
+        [
+          -6.941,
+          "U2.10@e64"
+        ],
+        [
+          36.2127,
+          "H2.13@e33"
+        ]
+      ],
+      "reference": {
+        "top": "15 GND PLANE",
+        "bottom": null,
+        "estimated_gap": "不新增过孔避空。H2.12 周边仍有 L15 反焊盘，重铺后核验。",
+        "unsupported_bottom_projection_mil": 0,
+        "measured_gap": null
+      },
+      "length_xy": 334.652881,
+      "bends": 1,
+      "changes": 0,
+      "reason": "朝 H2 水平直出",
+      "risk": "线横穿 U2.9、U2.10。",
+      "reject": "短路、未连、低于规则、开窗风险、回流退化或非目标改变均否决采用。几何预判失败仅可作隔离负对照；若基线未通过则禁止试写。",
+      "foreign_top_static_fill_projected_gaps": {
+        "b01658d73c6508aa": 103.3707,
+        "360bf7f6351ef842": 245.3288,
+        "5a7d9d2af551d179": 77.2401
+      },
+      "track_edge_to_outline_centerline": 47.0,
+      "track_foreign_hole_gap_lower_bound": 47.6317,
+      "nearest_modelled_foreign_pad_id": "f99d78ad62ab24d1e64"
+    },
+    {
+      "label": "45-no-via",
+      "net": "GPIO2",
+      "start": {
+        "id": "f99d78ad62ab24d1e62",
+        "pin": "U2.8@e62",
+        "net": "GPIO2",
+        "layer": 1,
+        "center": [
+          439.3935,
+          591.9469
+        ],
+        "angle": 0,
+        "shape": {
+          "padType": "OVAL",
+          "width": 7.874,
+          "height": 31.496
+        },
+        "hole": null
+      },
+      "end": {
+        "id": "2598f8f7513f5424e32",
+        "pin": "H2.12@e32",
+        "net": "GPIO2",
+        "layer": 12,
+        "center": [
+          750.0,
+          650.0
+        ],
+        "angle": 270,
+        "shape": {
+          "padType": "ELLIPSE",
+          "width": 62.992,
+          "height": 62.992
+        },
+        "hole": {
+          "holeType": "ROUND",
+          "width": 40.158,
+          "height": 40.158
+        }
+      },
+      "start_layer": 1,
+      "end_layer": 1,
+      "width": 6.0,
+      "via": null,
+      "ordered_points": [
+        [
+          439.3935,
+          591.9469
+        ],
+        [
+          439.3935,
+          576.6969
+        ],
+        [
+          455.1435,
+          560.9469
+        ],
+        [
+          610.9469,
+          560.9469
+        ],
+        [
+          700,
+          650.0
+        ],
+        [
+          750.0,
+          650.0
+        ]
+      ],
+      "segment_layers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "zones": [
+        "U2 GPIO 扇出",
+        "U2 至 H2 通道",
+        "H2 通孔排针区"
+      ],
+      "nearest_modelled_foreign_pad": [
+        6.6297,
+        "U2.9@e63"
+      ],
+      "segment_clearances": [
+        [
+          8.811,
+          "U2.7@e61"
+        ],
+        [
+          6.6297,
+          "U2.9@e63"
+        ],
+        [
+          12.248,
+          "U2.10@e64"
+        ],
+        [
+          71.568,
+          "H2.13@e33"
+        ],
+        [
+          65.502,
+          "H2.11@e31"
+        ]
+      ],
+      "reference": {
+        "top": "15 GND PLANE",
+        "bottom": null,
+        "estimated_gap": "不新增过孔避空。H2.12 周边仍有 L15 反焊盘，重铺后核验。",
+        "unsupported_bottom_projection_mil": 0,
+        "measured_gap": null
+      },
+      "length_xy": 369.267365,
+      "bends": 4,
+      "changes": 0,
+      "reason": "同投影全顶层",
+      "risk": "当地回流未核，不能用作固定孔数 A/B 组。",
+      "reject": "短路、未连、低于规则、开窗风险、回流退化或非目标改变均否决采用。几何预判失败仅可作隔离负对照；若基线未通过则禁止试写。",
+      "foreign_top_static_fill_projected_gaps": {
+        "b01658d73c6508aa": 101.547,
+        "360bf7f6351ef842": 233.7502,
+        "5a7d9d2af551d179": 75.4494
+      },
+      "track_edge_to_outline_centerline": 47.0,
+      "track_foreign_hole_gap_lower_bound": 76.921,
+      "nearest_modelled_foreign_pad_id": "f99d78ad62ab24d1e63"
+    },
+    {
+      "label": "negative-y",
+      "net": "GPIO2",
+      "start": {
+        "id": "f99d78ad62ab24d1e62",
+        "pin": "U2.8@e62",
+        "net": "GPIO2",
+        "layer": 1,
+        "center": [
+          439.3935,
+          591.9469
+        ],
+        "angle": 0,
+        "shape": {
+          "padType": "OVAL",
+          "width": 7.874,
+          "height": 31.496
+        },
+        "hole": null
+      },
+      "end": {
+        "id": "2598f8f7513f5424e32",
+        "pin": "H2.12@e32",
+        "net": "GPIO2",
+        "layer": 12,
+        "center": [
+          750.0,
+          650.0
+        ],
+        "angle": 270,
+        "shape": {
+          "padType": "ELLIPSE",
+          "width": 62.992,
+          "height": 62.992
+        },
+        "hole": {
+          "holeType": "ROUND",
+          "width": 40.158,
+          "height": 40.158
+        }
+      },
+      "start_layer": 1,
+      "end_layer": 2,
+      "width": 6.0,
+      "via": {
+        "center": [
+          439.3935,
+          560.9469
+        ],
+        "outer": 20,
+        "drill": 12.0078,
+        "land_gap": [
+          10.886,
+          "U2.7@e61"
+        ],
+        "hole_gap": [
+          14.8821,
+          "U2.7@e61"
+        ],
+        "nearest_foreign_pad_id": "f99d78ad62ab24d1e61",
+        "nearest_foreign_pad_net": "GPIO1"
+      },
+      "ordered_points": [
+        [
+          439.3935,
+          591.9469
+        ],
+        [
+          439.3935,
+          560.9469
+        ],
+        [
+          610.9469,
+          560.9469
+        ],
+        [
+          700,
+          650.0
+        ],
+        [
+          750.0,
+          650.0
+        ]
+      ],
+      "segment_layers": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "zones": [
+        "U2 GPIO 扇出",
+        "U2 至 H2 通道",
+        "H2 通孔排针区"
+      ],
+      "nearest_modelled_foreign_pad": [
+        8.811,
+        "U2.7@e61"
+      ],
+      "segment_clearances": [
+        [
+          8.811,
+          "U2.7@e61"
+        ],
+        [
+          104.9853,
+          "H2.13@e33"
+        ],
+        [
+          71.568,
+          "H2.13@e33"
+        ],
+        [
+          65.502,
+          "H2.11@e31"
+        ]
+      ],
+      "reference": {
+        "top": "15 GND PLANE",
+        "bottom": "16 PWR SIGNAL",
+        "estimated_gap": "VIA 在 L15 上按 6 mil 平面间距预估避空直径 32 mil。底层段下方 L16 无已证连续地。",
+        "unsupported_bottom_projection_mil": 347.4935,
+        "measured_gap": null
+      },
+      "length_xy": 378.493502,
+      "bends": 3,
+      "changes": 1,
+      "reason": "垂直出盘落孔，底层向右",
+      "risk": "底层无已核连续地。",
+      "reject": "短路、未连、低于规则、开窗风险、回流退化或非目标改变均否决采用。几何预判失败仅可作隔离负对照；若基线未通过则禁止试写。",
+      "foreign_top_static_fill_projected_gaps": {
+        "b01658d73c6508aa": 101.4276,
+        "360bf7f6351ef842": 222.6227,
+        "5a7d9d2af551d179": 75.4309
+      },
+      "track_edge_to_outline_centerline": 47.0,
+      "track_foreign_hole_gap_lower_bound": 76.921,
+      "nearest_modelled_foreign_pad_id": "f99d78ad62ab24d1e61"
+    }
+  ],
+  "obstacle_scope": "已查冻结版全部焊盘、异网孔包络、板框、顶层固定填充和 5 个区域。折线不入天线例外、禁铜及电源局部约束区。源板 0 LINE/0 VIA。POUR 边界不代替实填铜，未验证重铺后最近对象。",
+  "targets": {
+    "A": "Board1 / PCB1",
+    "B": "Board2 / PCB2"
+  },
+  "recovery": "沿用独立冻结输入；禁用历史续做指针。仅在两板装载同版后，验证层叠、孔规则、所有物理焊盘和板级例外。重新定位两个目标盘，不向空板下发线孔。"
+}
