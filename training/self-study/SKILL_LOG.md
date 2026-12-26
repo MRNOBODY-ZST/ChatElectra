@@ -303,3 +303,7 @@ learn-highspeed-routing 与 learn-review-checklist 案例。仅在封装内作�
 ## 第 34 轮 · T0022 · USB 预览未建模对象复盘
 
 `learn-highspeed-routing` 新增一条限制：预览器的 `unsupported` 是工具无法判定，不能记成物理走廊失败。必须分类图元层与类型；换原生引擎后仍需要独立审计写集、真实间距、差分和参考连续性。c6R2 本次预览计数 83，不推广到其他工程。
+
+原生复制返回 `COPY_DIFFERS` 后，现有 `drive-lceda-cli` 与 `review-route-copy` 已要求停止写入并核对源、副本和保存状态，因此没有新增通用规则。待记录差异找到根因后再评估是否需要修订 Skill。
+
+记录级诊断发现是宿主 `copyPcb` 将 7 个 Footprint ATTR 的 value 前缀改成 copy PCB UUID，且 parentId/suffix 不变；扩展未纳入允许的副本映射。Skill 暂不改动。代码将增加只允许该已验证映射的比较规则，并加保护负例，防止借归一化掩盖意外属性变化。

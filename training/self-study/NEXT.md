@@ -245,3 +245,7 @@ c6R2 已重新冷开读取并关闭窗口。41 条飞线已经按功能分组，
 c6R2 当前可见 PCB 已回读，板上未做新写入。默认 Safe Spacing 单位为 mil，Track↔Track 4.0158 mil，Track↔SMD/TH/Via 5.9843 mil，板边 11.811 mil。DP、DN 没有网对规则；局部 Region 规则不覆盖其端点走廊。通过同版 6 mil 铜线的焊盘坐标和间隙复算，DRC `clearance`/`minDistance` 数值为 0.1 mil 刻度。此前的 15.8 mil 推断错误，16 mil 是探索参数，5 mil 是 fallback 试值，不是当前有效规则。
 
 DP 为 R7.1→U2.19，DN 为 R6.1→U2.18。两端都是 Top Layer 焊盘，飞线直线长度分别 670.924 mil 和 682.042 mil。规则感知预览因 ROI 中 83 个未建模对象而返回 unsupported，没有判断物理通道，未写板。下一步使用 LCEDA 原生 routeCopy 单独测试 DP/DN、层 1，先捕获 baseline。作业完成后审完整写集，另量路径间距、长度差、DRC 和参考铜；未通过则保留失败副本并回到布局/分层分析。
+
+原生 routeCopy 在创建副本后因源/副本内容不一致而于作业提交前失败，未创建 jobId、未加线、未保存。当前活跃标签 `PCB1_1` 是独立空变化副本，48 器件/48 网/314 线/77 孔，与 c6R2 计数一致；不把它当候选。下一步对比 c6R2 源画布、磁盘 PCB1.epcb2 和该副本的原生记录，确认 `COPY_DIFFERS` 根因。未经新 baseline 与新 requestId 不得重复启动。
+
+已确认 1105 源/副本记录数量相同，无增删；规范化 DRC overlay 后仅 7 个 `ATTR/Footprint` value 的 PCB 引用前缀变成副本 UUID，parentId 与 suffix 均保留。扩展将此合法宿主变换误报为差异。下一步在 `board-copy.ts` 加精确匹配条件，并在 `routing.test.ts` 添加正例及篡改负例，执行类型检查和相关单测。构建后在窗口重新加载扩展，使用新的 requestId 与 baseline。
