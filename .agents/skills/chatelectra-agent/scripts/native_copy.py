@@ -90,4 +90,4 @@ def prepare(source, snapshot, source_id):
     if not compare(render(rows), result)['equal']:
         raise ValueError('Source primitive mismatch')
     return {'projectId': snapshot['projectId'], 'documentId': snapshot['documentId'],
-            'expected': snapshot['sha256'], 'source': result}
+            'expected': snapshot.get('guard', snapshot['sha256']), 'source': result}

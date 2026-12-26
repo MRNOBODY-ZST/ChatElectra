@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import JSZip from 'jszip';
 
 const root=new URL('../../',import.meta.url);
-const zip=await JSZip.loadAsync(await readFile(new URL('extension/build/chatelectra-bridge-0.12.0-private.eext',root)));
+const zip=await JSZip.loadAsync(await readFile(new URL('extension/build/chatelectra-bridge-0.12.1-private.eext',root)));
 const code=await zip.file('dist/index.js').async('string');
 const sockets=new Map();
 let creates=0,online=false,lines=0;
@@ -77,18 +77,22 @@ try {
   const list=await invoke('apiSearch',{query:'dmt_Project.createProject'});
   assert.equal(list.items[0].available,true);
   assert.ok((await invoke('apiSearch',{})).total>1000);
-  assert.equal((await invoke('bridgeInfo')).version,'0.12.0');
+  assert.equal((await invoke('bridgeInfo')).version,'0.12.1');
   const target={projectId:'p',documentId:'pcb'};
   const snapshot=await invoke('nativeSnapshot',target);
   const prepared=await invoke('nativePrepare',{...target,sourceId:'original',
     source:source.replace('pcb','original')+'\n{"type":"NET","id":"N"}||{"name":"GND"}|'});
-  assert.equal(prepared.expected,snapshot.sha256);
+  assert.equal(prepared.expected,snapshot.guard);
   assert.ok(prepared.source.includes('pcb') && prepared.source.includes('GND'));
   const comparison=await invoke('nativeCompare',{...target,sourceId:'original',
     source:prepared.source.replace('pcb','original')});
   assert.equal(comparison.equal,false);
   assert.deepEqual(Object.keys(comparison.changes),['NET']);
-  const copy={...target,requestId:'copy',expected:snapshot.sha256,source:source+'\n{"type":"META","id":"META"}||{}|'};
+  const copy={...target,requestId:'copy',expected:snapshot.guard,source:source+'\n{"type":"META","id":"META"}||{}|'};
+  source=source.replace('"uuid"', '"client":"other","updateTime":42,"version":"42","uuid"');
+  const refreshed=await invoke('nativeSnapshot',target);
+  assert.notEqual(refreshed.sha256,snapshot.sha256);
+  assert.equal(refreshed.guard,snapshot.guard);
   await assert.rejects(invoke('nativeReplace',copy));
   assert.equal((await native('dmt_Project.getCurrentProjectInfo')).result.uuid,'p');
   const create=()=>native('dmt_Project.createProject',['sample',{$undefined:true},'team1'],{requestId:'new1'});
@@ -99,6 +103,7 @@ try {
   await assert.rejects(invoke('nativeReplace',{...copy,expected:'old'}),/摘要/);
   const ack=await invoke('nativeReplace',copy);
   assert.ok(ack.accepted && ack.after===ack.submitted && ack.before!==ack.after);
+  await assert.rejects(invoke('nativeReplace',{...copy,requestId:'changed'}),/摘要/);
   const archive=await new JSZip().file('project2.json','{}').generateAsync({type:'nodebuffer'});
   const payload={projectId:'p',requestId:'import',name:'sample.epro2',base64:archive.toString('base64'),
     sha256:createHash('sha256').update(archive).digest('hex')};

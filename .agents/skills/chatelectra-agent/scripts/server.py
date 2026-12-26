@@ -146,7 +146,7 @@ def main():
             if response is not None:
                 info = response.get('result', {}).get('serverInfo')
                 if info:
-                    info.update(name='chatelectra-online', version='0.12.0')
+                    info.update(name='chatelectra-online', version='0.12.1')
                 print(json.dumps(response), flush=True)
     finally:
         bridge.close()

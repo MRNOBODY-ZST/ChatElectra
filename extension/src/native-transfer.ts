@@ -26,6 +26,19 @@ function validate(source:string, kind:string, uuid:string) {
   if (!heads) throw Error('缺少文档头');
 }
 
+// V4.1.128 assigns a new client and timestamp even on consecutive reads.
+function guard(source:string) {
+  return sha256(source.split('\n').map(row=>{
+    const pos=row.indexOf('||');
+    if(pos<0 || JSON.parse(row.slice(0,pos)).type!=='DOCHEAD') return row;
+    const body=JSON.parse(row.slice(pos+2).trim().replace(/\|$/,''));
+    delete body.client;
+    delete body.updateTime;
+    delete body.version;
+    return row.slice(0,pos+2)+JSON.stringify(body);
+  }).join('\n'));
+}
+
 export function installTransfers(api:EDA, methods:OnlineMethods, write:boolean, used:Set<string>) {
   const target=[['projectId','string','当前工程',true],['documentId','string','当前文档',true]];
   const request=['requestId','string','唯一请求号',true];
@@ -39,7 +52,7 @@ export function installTransfers(api:EDA, methods:OnlineMethods, write:boolean, 
     if (!source || (await focus(api,t)).tabId!==doc.tabId) throw Error('读取失败或标签已变');
     const kind=doc.documentType===3?'PCB':'SCH_PAGE';
     validate(source,kind,t.documentId);
-    return {kind,source,sha256:sha256(source),tabId:doc.tabId,documentId:doc.uuid,projectId:doc.parentProjectUuid};
+    return {kind,source,sha256:sha256(source),guard:guard(source),tabId:doc.tabId,documentId:doc.uuid,projectId:doc.parentProjectUuid};
   }
   methods.set('nativeSnapshot',{description:'读取已绑定 PCB 或原理图页原生源码及 SHA256',params:target,invoke:async(t:any)=>snapshot(t)});
   methods.set('nativeFootprints',{description:'读取当前 PCB 内嵌封装源码',params:target,invoke:async(t:any)=>{
@@ -54,7 +67,7 @@ export function installTransfers(api:EDA, methods:OnlineMethods, write:boolean, 
     params:[...target,request,['expected','string','目标原摘要',true],['source','string','目标文档单段源码',true]],
     invoke:async(t:any)=>{
       const before=await snapshot(t);
-      if (t.expected!==before.sha256) throw Error('目标摘要已变');
+      if (t.expected!==before.guard && t.expected!==before.sha256) throw Error('目标摘要已变');
       validate(t.source,before.kind,t.documentId);
       if ((await focus(api,t)).tabId!==before.tabId) throw Error('标签已变');
       claim(t.requestId);
