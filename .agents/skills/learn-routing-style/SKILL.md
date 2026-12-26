@@ -7,6 +7,10 @@ description: 开放板固定布局整板重布或局部清线对照。按网络�
 
 **适用** 已有可编辑配对副本、已知铜线和真实端点的局部练习，或固定布局的整板重布。**不适用** 直接改原稿、用普通网规则代替高速或电源专项。用户指定从开源广场选板时，按 [OSHWHub 原板清线复布](../chatelectra-agent/references/oshwhub-reroute.md)核对来源、清线范围和高亮对照。步骤记录见[自学流程](../../../training/self-study/PLAN.md)。
 
+## 连续复布训练
+
+受托开展 OSHWHub 连续训练时，按[每轮任务书](../../../training/oshwhub-study/REROUTE.md)执行。评审先读[候选经验](references/oshwhub-lessons.md)，用板上遇到的问题在 `project:oshwhub-routing` 查案例和反例。把适用的判断及验证条件写入本轮记录，冻结首稿之前不向作图者展示同题答案。复盘时对照首次决定和实际回读，修正候选经验并核实新案例可检索。普通设计和只读审查不触发入库。
+
 ## 判断依据
 
 1. 固定板框、位姿、网络、规则和母区。列本批网络、端点层、可删除线孔与受保护主干。按 [ECO](../replace-eco-traces/SKILL.md)建立断点。若断开后没有预期飞线，查同网铜皮、并联通路、删错支路及缓存。
