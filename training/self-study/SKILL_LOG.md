@@ -307,3 +307,5 @@ learn-highspeed-routing 与 learn-review-checklist 案例。仅在封装内作�
 原生复制返回 `COPY_DIFFERS` 后，现有 `drive-lceda-cli` 与 `review-route-copy` 已要求停止写入并核对源、副本和保存状态，因此没有新增通用规则。待记录差异找到根因后再评估是否需要修订 Skill。
 
 记录级诊断发现是宿主 `copyPcb` 将 7 个 Footprint ATTR 的 value 前缀改成 copy PCB UUID，且 parentId/suffix 不变；扩展未纳入允许的副本映射。Skill 暂不改动。代码将增加只允许该已验证映射的比较规则，并加保护负例，防止借归一化掩盖意外属性变化。
+
+用户明确切换到 LCEDA 原生自动布线与铺铜。扩展代码与自建 A* 的修订暂停。本轮暂不新增一般 Skill 规则；需先从 native full-board 工程观察作者工具的实际走线、过孔分配、差分邻近和铺铜结果，再沉淀有证据的风格经验。

@@ -249,3 +249,9 @@ DP 为 R7.1→U2.19，DN 为 R6.1→U2.18。两端都是 Top Layer 焊盘，飞�
 原生 routeCopy 在创建副本后因源/副本内容不一致而于作业提交前失败，未创建 jobId、未加线、未保存。当前活跃标签 `PCB1_1` 是独立空变化副本，48 器件/48 网/314 线/77 孔，与 c6R2 计数一致；不把它当候选。下一步对比 c6R2 源画布、磁盘 PCB1.epcb2 和该副本的原生记录，确认 `COPY_DIFFERS` 根因。未经新 baseline 与新 requestId 不得重复启动。
 
 已确认 1105 源/副本记录数量相同，无增删；规范化 DRC overlay 后仅 7 个 `ATTR/Footprint` value 的 PCB 引用前缀变成副本 UUID，parentId 与 suffix 均保留。扩展将此合法宿主变换误报为差异。下一步在 `board-copy.ts` 加精确匹配条件，并在 `routing.test.ts` 添加正例及篡改负例，执行类型检查和相关单测。构建后在窗口重新加载扩展，使用新的 requestId 与 baseline。
+
+## 第 34 轮 · T0022 · 当前交接：LCEDA 原生整板重布
+
+用户已指定使用 LCEDA 原生自动布线和原生铺铜，暂停扩展工具改造。已在新可见窗口冷开 c6Route 空板，48 器件/48 网/4 层/0 线/0 孔/5 个母区。DRC 188，连接组 48，原空板飞线 137。c6Route 源板保持空白。
+
+下一步在 c6Route 建立 native PCB copy，使用 `startAutoRouting` 处理全部实际网络，限定信号层 1、2、16。作业完成后审完整写集，原生重铺五个母区，保存并冷开。记录总线段、过孔、未布网、飞线和 DRC 差分。不要改写原空板基线或 c6R2。

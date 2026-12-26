@@ -281,3 +281,11 @@ I01 同断点对照已跑完。保留初读、重铺、冷开各次全板数据�
 本次 native routeCopy 因 `COPY_DIFFERS` 在提交前失败，未返回 jobId。不要对已有请求换参数或复用失败副本。先读对比源画布、冷开文件与新副本的原生记录，核实具体差异。若确属未保存源状态，保存或重新冷开后的源要另捕获新 baseline 和 requestId，再重新试。
 
 实测差异为 7 个 `ATTR` 记录仅有 `key=Footprint` 的 value 前缀由宿主改成 copy PCB UUID；父组件 ID 和后缀不变。扩展应只在这三个事实均成立时归一化比较，并对其它任何字段保留拒绝行为。实现后先跑 copy 校验回归测试，再重载当前窗口扩展、重新捕获 baseline 和请求，不复用旧失败副本。
+
+### 本板改用 LCEDA 原生整板流程
+
+1. 从 c6Route 冷开副本获取 48 个实际网络。原 blank 保留为基线。
+2. 只开放已回读的信号层 1、2、16，使用 LCEDA `PCB_Document.startAutoRouting` 常规引擎布线完整 48 网。等待 `getAutoJobStatus` 为 terminal completed，记录 partial 与日志；不以创建 jobId 代表完成。
+3. 在路由写集完成审查后，调用 `PCB_PrimitivePour.rebuildAllCopperRegions()` 重建现有全部母区。不得新造、删除或改名母区。
+4. 在同一独立副本保存重开，逐页核 48 网连通、飞线、DRC、层、线宽、过孔和五个母区的实际回填。对 DP/DN 另量路径长度、间距和相邻地参考；本板没有配置差分对约束。
+5. 将 native result 与 c6Route blank 及参考设计按同端点、同层叠比较。记录无法由原生路由完成的网和需要的手工布局，不用普通 autorouter 结果宣称高速性能通过。
