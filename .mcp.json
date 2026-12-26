@@ -18,7 +18,7 @@
     "chatelectra_online": {
       "type": "stdio",
       "command": "python",
-      "args": ["companion/online_mcp.py", "--board-only"]
+      "args": [".agents/skills/chatelectra-agent/scripts/server.py"]
     },
     "chatelectra_workbench": {
       "type": "stdio",

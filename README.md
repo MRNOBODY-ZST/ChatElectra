@@ -6,7 +6,7 @@
 
 授权后由执行 Agent [每轮同步脱敏进度和 Skill 复盘](docs/PCB-Training-Plan.md#每轮自动同步)，首轮发布后从 `training/progress/NEXT.md` 续做。改动通用建议前先做 [Skill 对照实验](docs/PCB-Training-Plan.md#skill-对照实验)。原始工程和私有进度保留在 Git 忽略的 `training/runs/`，换机器时单独交接。
 
-**在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
+**本机 Agent**　在仓库根运行 `npm --prefix extension run build:agent`，按[安装与使用说明](.agents/skills/chatelectra-agent/SKILL.md)导入本机专用的 0.11.0 扩展。插件自动连接由 MCP 客户端启动的服务，可查询专业版 SDK 和创建在线工程。私有包包含本机密钥，请勿分享。普通构建沿用[旧版连接方式](companion/ONLINE.md)。
 
 **当前进度**　[L3 Run05 双层 STM32F411 开发板](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/README.md) 按常规 OSP 打样条件重画，去掉 U3 的 8 个盘中孔。58 网重开回读，普通线宽和线距下限均为 4 mil，12 个实填铜区直连，DRC 与飞线均为零。沿用 Run04 的 J2 双路并联取电针位，合计 15 W 目标待测分流和温升。[孔位对照](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/U3.png) · [券资格和手焊复核](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/Assembly.md)
 
@@ -97,7 +97,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 | 服务 | 作用 |
 |---|---|
 | 官方 LCEDA stdio MCP | 绑定目标会话，调用插件公开的板级接口。用 `external.chatElectra.bridgeInfo()` 查看已安装扩展的版本和方法。 |
-| `chatelectra_online` | 通过配对的 WebSocket 连接访问获准的板级方法。仓库用 `--board-only`，知识查询由独立服务提供。[配对说明](companion/ONLINE.md) |
+| `chatelectra_online` | [本机 MCP](.agents/skills/chatelectra-agent/SKILL.md) 通过认证的回环 WebSocket 访问工程、画布和原生 API。默认只读，工程操作需在目标窗口开启。 |
 | `chatelectra_workbench` | 可预览布线、应用副本、预览并保存配对副本的底层重铺、检查网络与器件组、查询写入回执、核验跨层锁铜闭环，以及测量指定底层走线到异网铺铜的制造图间距。板操作走官方 stdio。间距捕获可在关闭 EDA 后按 `captureId` 复算。[工作台与案例](companion/README.md) |
 | `chatelectra_knowledge` | 离线检索厂商原文、工程案例、Markdown 笔记及带文本层的 PDF。按文档 ID 与哈希可回读原始行或 PDF 物理页。在 EDA 关闭时也可查询。需要 Python 3.11+ 和 SQLite FTS5。[范围、导入与查询示例](knowledge/README.md) |
 

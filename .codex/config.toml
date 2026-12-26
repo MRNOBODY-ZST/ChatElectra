@@ -14,5 +14,5 @@ tool_timeout_sec = 250
 
 [mcp_servers.chatelectra_online]
 command = "python"
-args = ["companion/online_mcp.py", "--board-only"]
+args = [".agents/skills/chatelectra-agent/scripts/server.py"]
 tool_timeout_sec = 200

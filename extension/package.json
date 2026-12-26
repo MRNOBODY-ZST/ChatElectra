@@ -7,6 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "build:agent": "npm run check && node scripts/build.mjs --agent",
+    "test:agent": "npm run build:agent && node scripts/test-agent.mjs",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "build": "npm run check && node scripts/build.mjs",
@@ -14,7 +16,7 @@
     "test:live": "node scripts/test-live.mjs"
   },
   "devDependencies": {
-    "@jlceda/pro-api-types": "0.4.33",
+    "@jlceda/pro-api-types": "0.4.34",
     "esbuild": "0.28.2",
     "jszip": "3.10.1",
     "typescript": "5.9.3",

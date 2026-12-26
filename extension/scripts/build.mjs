@@ -5,16 +5,20 @@ import { build } from 'esbuild';
 import JSZip from 'jszip';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const manifestText = await readFile(path.join(root, 'extension.json'), 'utf8');
+let manifestText = await readFile(path.join(root, 'extension.json'), 'utf8');
 const manifest = JSON.parse(manifestText);
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 if (pkg.name !== manifest.name || pkg.version !== manifest.version) {
   throw new Error('package.json and extension.json must identify the same package');
 }
+const agent = process.argv.includes('--agent');
+const profile = agent ? await (await import('./agent-profile.mjs')).agentProfile(root, manifest) : {};
+if (agent) manifestText = JSON.stringify(manifest,null,2);
 // LCEDA loads this exact global and resolves manifest.entry without the .js suffix.
 const compiled = await build({
   absWorkingDir: root,
-  entryPoints: ['src/index.ts'],
+  ...profile,
+  entryPoints: [agent ? 'src/agent.ts' : 'src/index.ts'],
   bundle: true,
   write: false,
   minify: false,
@@ -33,7 +37,8 @@ for (const notice of ['js-sha256-LICENSE.txt','fflate-LICENSE.txt']) {
   const license = await readFile(path.join(root,'notices',notice),'utf8');
   archive.file('notices/'+notice,license.replace(/\r\n?/g,'\n'),options);
 }
-const name = `${manifest.name}-${manifest.version}.eext`;
+if (agent) archive.file('notices/pro-api-types-LICENSE.txt', await readFile(path.join(root,'node_modules/@jlceda/pro-api-types/LICENSE')), options);
+const name = `${manifest.name}-${manifest.version}${agent ? '-private' : ''}.eext`;
 await mkdir(path.join(root, 'build'), { recursive: true });
 await writeFile(path.join(root, 'build', name), await archive.generateAsync({
   type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 9 }
