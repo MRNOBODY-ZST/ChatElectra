@@ -39,7 +39,7 @@ class AgentBridge(mcp.Bridge):
             try:
                 self.server = serve(self.accept, '127.0.0.1', PORT, max_size=16 * 1024**2,
                                     close_timeout=1, open_timeout=5, compression=None,
-                                    origins=['https://pro.lceda.cn', None])
+                                    origins=['https://pro.lceda.cn', 'https://client', None])
             except OSError as exc:
                 raise ValueError('18766 已占用，请使用持有连接的 Agent 会话，勿重复启动') from exc
             threading.Thread(target=self.server.serve_forever, daemon=True).start()
