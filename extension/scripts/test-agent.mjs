@@ -4,10 +4,11 @@ import {readFile} from 'node:fs/promises';
 import {createInterface} from 'node:readline';
 import {setTimeout as wait} from 'node:timers/promises';
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
 import JSZip from 'jszip';
 
 const root=new URL('../../',import.meta.url);
-const zip=await JSZip.loadAsync(await readFile(new URL('extension/build/chatelectra-bridge-0.11.0-private.eext',root)));
+const zip=await JSZip.loadAsync(await readFile(new URL('extension/build/chatelectra-bridge-0.12.0-private.eext',root)));
 const code=await zip.file('dist/index.js').async('string');
 const sockets=new Map();
 let creates=0,online=false,lines=0;
@@ -15,7 +16,8 @@ const eda={
   sys_Environment:{getEditorCurrentVersion:()=> 'fixture',isOnlineMode:()=>online},
   sys_WebSocket:{
     register(id,url,receive) {
-      const socket=new WebSocket(url);
+      assert.equal(url,'ws://127.0.0.1:18766/agent');
+      const socket=new WebSocket(url.replace(':18766/',':'+testPort+'/'));
       sockets.set(id,socket);
       socket.onmessage=receive;
     },
@@ -29,13 +31,22 @@ const eda={
     getProjectInfo(uuid){return {uuid,friendlyName:'sample'};},
     getCurrentProjectInfo(){return {uuid:'p'};}
   },
-  dmt_SelectControl:{getCurrentDocumentInfo:()=>({uuid:'pcb'})},
+  dmt_SelectControl:{getCurrentDocumentInfo:()=>({uuid:'pcb',documentType:3,parentProjectUuid:'p',tabId:'tab'})},
+  sys_FileManager:{getDocumentSource:()=>source,setDocumentSource:s=>{source=s;return true;},
+    importProjectByProjectFile(file,format,options,dest){
+      assert.equal(file.name,'sample.epro2');
+      assert.equal(dest.existingProjectUuid,'p');
+      assert.equal(dest.operation,'Existing Project');
+      return true;
+    }},
+  pcb_MathPolygon:{createPolygon:arr=>({getSource:()=>arr}),calculateWidth:poly=>poly.getSource()[3]},
   pcb_PrimitiveLine:{create(){lines++;return {id:'L1'};}}
 };
 const plugin=vm.runInNewContext(code+'\nedaEsbuildExportName',{
-  eda,crypto, setTimeout:(fn,delay)=>setTimeout(fn,delay).unref()
+  eda,crypto,File,atob, setTimeout:(fn,delay)=>setTimeout(fn,delay).unref()
 },{filename:'private-agent'});
-const server=spawn('python',['.agents/skills/chatelectra-agent/scripts/server.py'],
+let source='{"type":"DOCHEAD"}||{"docType":"PCB","uuid":"pcb"}|';
+const server=spawn('python',['-c',"import sys;sys.path.insert(0,'.agents/skills/chatelectra-agent/scripts');import server;server.PORT=0;server.main()"],
   {cwd:root,windowsHide:true,stdio:['pipe','pipe','inherit']});
 const reader=createInterface({input:server.stdout})[Symbol.asyncIterator]();
 let id=0;
@@ -57,7 +68,8 @@ async function session(write) {
 }
 const timer=setTimeout(()=>server.kill(),20000);
 try {
-  assert.equal((await call('online_sessions')).port,18766);
+  var testPort=(await call('online_sessions')).port;
+  assert.ok(testPort>0 && testPort!==18766);
   plugin.activate();
   let sid=await session(false);
   const invoke=(method,args)=>call('online_call',{session:sid,method,args});
@@ -65,12 +77,36 @@ try {
   const list=await invoke('apiSearch',{query:'dmt_Project.createProject'});
   assert.equal(list.items[0].available,true);
   assert.ok((await invoke('apiSearch',{})).total>1000);
-  assert.equal((await invoke('bridgeInfo')).version,'0.11.0');
+  assert.equal((await invoke('bridgeInfo')).version,'0.12.0');
+  const target={projectId:'p',documentId:'pcb'};
+  const snapshot=await invoke('nativeSnapshot',target);
+  const prepared=await invoke('nativePrepare',{...target,sourceId:'original',
+    source:source.replace('pcb','original')+'\n{"type":"NET","id":"N"}||{"name":"GND"}|'});
+  assert.equal(prepared.expected,snapshot.sha256);
+  assert.ok(prepared.source.includes('pcb') && prepared.source.includes('GND'));
+  const comparison=await invoke('nativeCompare',{...target,sourceId:'original',
+    source:prepared.source.replace('pcb','original')});
+  assert.equal(comparison.equal,false);
+  assert.deepEqual(Object.keys(comparison.changes),['NET']);
+  const copy={...target,requestId:'copy',expected:snapshot.sha256,source:source+'\n{"type":"META","id":"META"}||{}|'};
+  await assert.rejects(invoke('nativeReplace',copy));
   assert.equal((await native('dmt_Project.getCurrentProjectInfo')).result.uuid,'p');
   const create=()=>native('dmt_Project.createProject',['sample',{$undefined:true},'team1'],{requestId:'new1'});
   await assert.rejects(create(),/未授权/);
   plugin.pairWrites();
   sid=await session(true);
+  await assert.rejects(invoke('nativeReplace',{...copy,source:source.replace('pcb','wrong')}),/文档头/);
+  await assert.rejects(invoke('nativeReplace',{...copy,expected:'old'}),/摘要/);
+  const ack=await invoke('nativeReplace',copy);
+  assert.ok(ack.accepted && ack.after===ack.submitted && ack.before!==ack.after);
+  const archive=await new JSZip().file('project2.json','{}').generateAsync({type:'nodebuffer'});
+  const payload={projectId:'p',requestId:'import',name:'sample.epro2',base64:archive.toString('base64'),
+    sha256:createHash('sha256').update(archive).digest('hex')};
+  await assert.rejects(invoke('nativeImport',{...payload,sha256:'wrong'}),/摘要/);
+  assert.equal((await invoke('nativeImport',payload)).result,true);
+  await assert.rejects(invoke('nativeImport',payload),/requestId/);
+  const poly=await native('pcb_MathPolygon.createPolygon',[['R',0,10,8,8,0,0]],{...target,requestId:'poly'});
+  assert.equal((await native('pcb_MathPolygon.calculateWidth',[poly.result],{...target,requestId:'width'})).result,8);
   await assert.rejects(create(),/在线模式/);
   online=true;
   assert.equal((await create()).verified,true);

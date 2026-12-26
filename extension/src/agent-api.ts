@@ -1,4 +1,5 @@
 import type { OnlineMethods } from './online';
+import { installTransfers } from './native-transfer';
 
 interface Signature {
   signature:string; summary:string; min:number; max:number|null; callbacks:number[];
@@ -9,13 +10,21 @@ declare const SDK_VERSION: string;
 const safeSystem = new Set(['sys_Environment','sys_Unit','sys_Math']);
 const reads = new Set(['dmt_Project.waitForReady']);
 const blockedKeys = new Set(['__proto__','prototype','constructor']);
-function unpack(value:unknown):unknown {
-  if (Array.isArray(value)) return value.map(unpack);
+function unpack(value:unknown,api:EDA):unknown {
+  if (Array.isArray(value)) return value.map(v=>unpack(v,api));
   if (value && typeof value==='object') {
     const entries = Object.entries(value);
     if (entries.length===1 && entries[0][0]==='$undefined' && entries[0][1]===true) return undefined;
     if (entries.some(([k])=>blockedKeys.has(k))) throw Error('非法字段');
-    return Object.fromEntries(entries.map(([k,v])=>[k,unpack(v)]));
+    if (entries.length===1 && ['$polygon','$complexPolygon'].includes(entries[0][0])) {
+      const [kind,source]=entries[0];
+      if (!Array.isArray(source)) throw Error('需要多边形源数组');
+      const polygon=kind==='$polygon' ? api.pcb_MathPolygon.createPolygon(source) :
+        api.pcb_MathPolygon.createComplexPolygon(source);
+      if (!polygon) throw Error('多边形创建失败');
+      return polygon;
+    }
+    return Object.fromEntries(entries.map(([k,v])=>[k,unpack(v,api)]));
   }
   return value;
 }
@@ -35,6 +44,7 @@ export function nativeApi(api:EDA) {
     return {path,signatures,mode,available};
   }
   return (methods:OnlineMethods, write:boolean) => {
+    installTransfers(api,methods,write,used);
     methods.set('apiSearch',{description:'搜索官方 SDK 路径和签名，分屏返回宿主可用性与权限',
       params:[['query','string','模块、方法或说明'],['offset','number','起始位置']],
       invoke:async (input:any={})=>{
@@ -54,7 +64,7 @@ export function nativeApi(api:EDA) {
         const {signatures,mode,available}=inspect(path);
         if (mode==='restricted' || (mode==='write' && !write)) throw Error('当前连接未授权');
         if (!available) throw Error('宿主未提供该方法');
-        const values=args.map(unpack);
+        const values=args.map(arg=>unpack(arg,api));
         if (!signatures.some(s=>args.length>=s.min && (s.max===null || args.length<=s.max) &&
           s.callbacks.every(i=>values[i]===undefined))) throw Error('不匹配签名或需要原生回调');
         const [module,name]=path.split('.');
@@ -91,6 +101,9 @@ export function nativeApi(api:EDA) {
           } catch { return {requestId,projectId:result,verified:false}; }
         }
         if (typeof Blob!=='undefined' && result instanceof Blob) throw Error('返回二进制数据，需专用导出接口，请勿重发写入');
+        if (result && module==='pcb_MathPolygon' && typeof result.getSource==='function') {
+          result={[name==='createComplexPolygon'?'$complexPolygon':'$polygon']:result.getSource()};
+        }
         return {path,requestId,result:result===undefined ? {$undefined:true} : result};
       }});
   };

@@ -9,6 +9,7 @@ import threading
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'companion'))
 import online_mcp as mcp
+import native_copy
 
 PORT = 18766
 KEY = Path.home() / '.chatelectra' / 'agent.key'
@@ -30,6 +31,21 @@ class SignedSocket:
 
 
 class AgentBridge(mcp.Bridge):
+    def call(self, session, method, args=None):
+        if method in ('nativePrepare', 'nativeCompare'):
+            if not isinstance(args, dict):
+                raise ValueError('需要 source、sourceId、projectId、documentId')
+            target = {k: args[k] for k in ('projectId', 'documentId')}
+            snapshot = super().call(session, 'nativeSnapshot', target)
+            if any(snapshot[k] != v for k,v in target.items()):
+                raise ValueError('快照目标不符')
+            prepared = native_copy.prepare(args['source'], snapshot, args['sourceId'])
+            if method == 'nativeCompare':
+                return {**target, 'sha256': snapshot['sha256'],
+                        **native_copy.compare(prepared['source'], snapshot['source'])}
+            return prepared
+        return super().call(session, method, args)
+
     def pair(self):
         if self.server is None:
             try:
@@ -43,10 +59,21 @@ class AgentBridge(mcp.Bridge):
             except OSError as exc:
                 raise ValueError('18766 已占用，请使用持有连接的 Agent 会话，勿重复启动') from exc
             threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        return {'port': PORT, 'configured': KEY.is_file(), 'autoConnect': True}
+        return {'port': self.server.socket.getsockname()[1], 'configured': KEY.is_file(), 'autoConnect': True}
 
     def sessions(self):
-        return {**self.pair(), **super().sessions()}
+        result = {**self.pair(), **super().sessions()}
+        for session in result['sessions']:
+            if any(m['name'] == 'nativeSnapshot' for m in session['methods']):
+                session['methods'] = [*session['methods'], *(
+                    {'name': name, 'description': description,
+                     'params': [[key, 'string', label, True] for key, label in (
+                         ('source', '源文件全文'), ('sourceId', '源文档 UUID'),
+                         ('projectId', '目标工程 UUID'), ('documentId', '目标文档 UUID'))]}
+                    for name, description in (
+                        ('nativePrepare', '只读生成保留目标身份的单文档画布'),
+                        ('nativeCompare', '只读对比画布记录，不包含库和元数据')))]
+        return result
 
     def accept(self, ws):
         from websockets.exceptions import ConnectionClosed
@@ -94,6 +121,9 @@ def main():
         'online_sessions': '列出自动连接的 EDA 窗口、权限及方法。写入需目标窗口选择允许本次连接操作工程。',
         'online_call': '按会话调用方法。apiSearch 的 args 为 {query,offset}。apiCall 的 args 为 '
                        '{path,args:[位置参数],requestId,projectId,documentId}。只调用查询结果中可用的路径。'
+                       'nativePrepare 传 source、sourceId、projectId、documentId 预览固定布局复制。'
+                       '原生文档先 nativeSnapshot 再 nativeReplace，传 expected 和目标单文档 source，'
+                       '回读后另行保存。工程文件用 nativeImport。多边形传 {"$polygon":[...]}。'
                        '写操作须有任务授权且 write=true，先核工程及文档 UUID。建在线工程用 '
                        'dmt_Project.createProject，核对 verified 和 projectId。未确认先查工程，禁止盲重试。',
     }
@@ -116,7 +146,7 @@ def main():
             if response is not None:
                 info = response.get('result', {}).get('serverInfo')
                 if info:
-                    info.update(name='chatelectra-online', version='0.11.0')
+                    info.update(name='chatelectra-online', version='0.12.0')
                 print(json.dumps(response), flush=True)
     finally:
         bridge.close()
