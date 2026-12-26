@@ -309,3 +309,7 @@ learn-highspeed-routing 与 learn-review-checklist 案例。仅在封装内作�
 记录级诊断发现是宿主 `copyPcb` 将 7 个 Footprint ATTR 的 value 前缀改成 copy PCB UUID，且 parentId/suffix 不变；扩展未纳入允许的副本映射。Skill 暂不改动。代码将增加只允许该已验证映射的比较规则，并加保护负例，防止借归一化掩盖意外属性变化。
 
 用户明确切换到 LCEDA 原生自动布线与铺铜。扩展代码与自建 A* 的修订暂停。本轮暂不新增一般 Skill 规则；需先从 native full-board 工程观察作者工具的实际走线、过孔分配、差分邻近和铺铜结果，再沉淀有证据的风格经验。
+
+### 2026-12-26 · 原生路由前检查点
+
+`PCB1_1` 已回读为空走线副本，板对象和可用层与冻结基线一致。当前没有从工具启动成功、走线外观或候选线段获得证据，因此不改 `learn-routing-style`、`learn-highspeed-routing` 等通用 Skill。API 文档已核实 `startAutoRouting` 的异步语义、45° 枚举、completion 优先级和启用层要求。待真实路由保存并重开后，先做本板的风格观察；通用规则需由独立板族复验。

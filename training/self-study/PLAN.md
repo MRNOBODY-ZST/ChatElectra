@@ -289,3 +289,9 @@ I01 同断点对照已跑完。保留初读、重铺、冷开各次全板数据�
 3. 在路由写集完成审查后，调用 `PCB_PrimitivePour.rebuildAllCopperRegions()` 重建现有全部母区。不得新造、删除或改名母区。
 4. 在同一独立副本保存重开，逐页核 48 网连通、飞线、DRC、层、线宽、过孔和五个母区的实际回填。对 DP/DN 另量路径长度、间距和相邻地参考；本板没有配置差分对约束。
 5. 将 native result 与 c6Route blank 及参考设计按同端点、同层叠比较。记录无法由原生路由完成的网和需要的手工布局，不用普通 autorouter 结果宣称高速性能通过。
+
+### 2026-12-26 检查点 · 副本就绪
+
+原生空板副本 `PCB1_1` 已在可见 `c6Route` 工程回读，PCB UUID `a396f193863ac1ad`，48 器件/48 网/4 铜层/0 线/0 孔。启用信号层为 1、2、16，GND 为 plane 15。baseline `a7780afa65e41ffc8ea480f8483ff535c3ab10095e7729ff386a672f6dde7f87` 绑定原空板。当前只核实副本，不据此推断路由质量。
+
+下一步按本机 4.1.128 API 文档调用作业模型 `PCB_Document.startAutoRouting`，设置 `optimization: COMPLETION`、`cornerStyle: DEGREE_45`、`layers: [1,2,16]`，不传 `RoutingNets` 以让原生接口处理所有未布网络。逐次查询 `getAutoJobStatus` 和作业日志；若状态不是完整 completed 或包含 partial，保留失败证据并先查原因。完整通过后审写集，随后单独调用 `rebuildAllCopperRegions`，保存冷开后才比较线路风格。
