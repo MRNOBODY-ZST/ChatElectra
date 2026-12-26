@@ -295,3 +295,16 @@ I01 同断点对照已跑完。保留初读、重铺、冷开各次全板数据�
 原生空板副本 `PCB1_1` 已在可见 `c6Route` 工程回读，PCB UUID `a396f193863ac1ad`，48 器件/48 网/4 铜层/0 线/0 孔。启用信号层为 1、2、16，GND 为 plane 15。baseline `a7780afa65e41ffc8ea480f8483ff535c3ab10095e7729ff386a672f6dde7f87` 绑定原空板。当前只核实副本，不据此推断路由质量。
 
 下一步按本机 4.1.128 API 文档调用作业模型 `PCB_Document.startAutoRouting`，设置 `optimization: COMPLETION`、`cornerStyle: DEGREE_45`、`layers: [1,2,16]`，不传 `RoutingNets` 以让原生接口处理所有未布网络。逐次查询 `getAutoJobStatus` 和作业日志；若状态不是完整 completed 或包含 partial，保留失败证据并先查原因。完整通过后审写集，随后单独调用 `rebuildAllCopperRegions`，保存冷开后才比较线路风格。
+
+### 当前执行计划 · LCEDA API 手工创建线段
+
+用户澄清“自己画线”是由 Agent 按具体焊盘和障碍规划路径，再调用 API 创建导线图元。以下计划取代前面的全板 autorouting 方案。
+
+1. 把 PCB1_1 留作隔离误用副本。最近实读为 506 线/54 孔，`autoroute-1` 为 `completed` 且 `partial=true`。不分析其线路风格，也不把部分几何当结果。
+2. 在同一 c6Route 工程以空板 PCB1 为源新建 PCB 副本，等待工程树、打开新副本、冷读器件/网络/层/线/孔/母区状态，确认源板仍未动。
+3. 激活副本后读取 `PCB_Net.getAllNetsName()`、`PCB_Net.getAllPrimitivesByNet(net)`、焊盘对象几何和 `PCB_Document.getRatlines` 分页。从真实网络端点与原理图意图起草逐网路径清单。每项明确物理起止焊盘、网名、顺序点、层、当前规则线宽、转角原因及可能回流影响。逐层看焊盘、既有铜、封装和板边障碍。
+4. 手工执行计划中的明确点到点直线，通过 `PCB_PrimitiveLine.create(net, layer, startX, startY, endX, endY, lineWidth, false)` 建线。坐标按本板回读单位 mil。只有已规划并有依据的跨层路径才由 `PCB_PrimitiveVia.create` 建孔。
+5. 按功能小组写线。每批保存 ID 清单，并读取每条线的真实端点、网、层、宽度及孔数据。检查连接、完整飞线分页和 DRC。`checkDetailed` 若报告 `INCOMPLETE_RESULT`，保留未知并查失败项。遇问题由 Agent 改具体路径点后重画。
+6. 手工完成余下网络后重建现有铺铜。冷开再核完整网络、飞线、DRC、路径长度、折点、孔和 USB 端点对。普通信号的“整齐”判断结合走廊和回流结果，不依美观单项结论。
+
+此阶段禁用自动路由入口，包括 `autoRouting`、`startAutoRouting`、`routeCopy` 及自动寻路。脚本只可把已审定的显式路径点传给创建图元 API，不能搜索或生成路径。
