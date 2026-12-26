@@ -5,7 +5,13 @@ description: 用本机 MCP 和 ChatElectra 扩展操作嘉立创 EDA 专业版�
 
 # 使用本机 Agent
 
-本仓库的 Codex 和 Claude Code 项目配置会通过 stdio 启动 [server.py](scripts/server.py)。随客户端退出，不另开控制台，不要再手动启动同一服务。扩展激活后自动连接 127.0.0.1 的 18766 端口，初始只读。断线恢复后重新核对 session。仅在用户已授权相应任务且目标窗口选择“允许本次连接操作工程”后执行写入。
+本仓库的 Codex 和 Claude Code 项目配置会通过 stdio 启动 [server.py](scripts/server.py)。随客户端退出，不另开控制台，不要再手动启动同一服务。扩展激活后自动连接 127.0.0.1 的 18766 端口，默认只读。用户在 ChatElectra 菜单中选择权限。仅在用户已授权相应任务且目标窗口 `write=true` 时写入。新建、切换工程或断线恢复后，重新核对 session、权限和目标 UUID。
+
+## 本机工程权限
+
+- “允许本次连接操作工程”仅对当前连接授权。要自动恢复，用户可在 0.14.0 起的私有插件中手动确认“始终允许本机 Agent 操作工程”。设置保存在扩展用户配置中，适用于同一密钥下的所有工程，包括新工程与断线重连。轮换密钥后需要重新开启。无需为此功能重启已有的 0.13.0 MCP。
+- “本窗口仅限只读”在当前窗口重连时仍保持只读，保留全局偏好。“撤销始终允许并切换为只读”会关闭偏好，本窗口随即重连为只读。其他窗口在读到撤销后降为只读，若仍显示可写，断开并重开窗口。已发出的操作须回读确认结果。
+- “桥接状态”分别显示连接状态与保存的偏好。`bridgeInfo.authorization` 为 `readOnly`、`once` 或 `persistent`。若配置写入或回读失败，本窗口回到只读，按提示核实设置。MCP 无权更改这个选项。
 
 ## 先看画布，按任务选入口
 
@@ -16,8 +22,8 @@ description: 用本机 MCP 和 ChatElectra 扩展操作嘉立创 EDA 专业版�
 ## 首次安装和排查
 
 - 使用 Python 3.11+ 和 Node 22+。缺依赖时在仓库根运行 `python -m pip install "websockets>=15,<18"`、`npm --prefix extension ci` 和 `npm --prefix extension run build:agent`。用 `npm --prefix extension run test:agent` 在隔离的临时端口做模拟编辑器联调。
-- 在专业版扩展管理器导入本机生成的 `extension/build/chatelectra-bridge-0.13.0-private.eext` 并授予外部交互权限。与普通版同 UUID，更新前确认替换范围。私有包内嵌用户目录 `.chatelectra/agent.key` 的密钥，禁止分享、发布或提交。换机重新构建。泄露时停用扩展，轮换密钥，重建并重新导入。
-- 升级后重新加载持有该连接的 MCP 服务。用 `online_sessions.serverVersion` 核服务端、`bridgeInfo.version` 核插件，两端从 0.13.0 开始支持 `captureCanvas` 的图片返回。遇到旧服务端不要把图片当 Base64 文本喂给模型。
+- 在专业版扩展管理器导入本机生成的 `extension/build/chatelectra-bridge-0.14.0-private.eext` 并授予外部交互权限。与普通版同 UUID，更新前确认替换范围。私有包内嵌用户目录 `.chatelectra/agent.key` 的密钥，禁止分享、发布或提交。换机重新构建。泄露时停用扩展，轮换密钥，重建并重新导入。
+- 用 `online_sessions.serverVersion` 核服务端、`bridgeInfo.version` 核插件，两端从 0.13.0 开始支持 `captureCanvas` 的图片返回。遇到更旧服务端先升级并重新加载持有该连接的 MCP 服务，不要把图片当 Base64 文本喂给模型。
 - 在可信仓库重新加载 MCP 配置。调用 `online_sessions` 核对端口和 configured。若返回 18765 或要求配对码，仍在使用旧服务。18766 被占用时找到持有端口的会话，勿终止别的会话。没有窗口时查插件版本、外部交互权限和桥接状态。自动重连最多等约 40 秒再核对。手动断开后用菜单恢复。
 - 宿主文档见 [WebSocket](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_websocket.html) 和 [在线工程](https://prodocs.lceda.cn/cn/api/reference/pro-api.dmt_project.createproject.html)。
 

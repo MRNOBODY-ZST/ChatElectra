@@ -8,9 +8,17 @@ import {createHash} from 'node:crypto';
 import JSZip from 'jszip';
 
 const root=new URL('../../',import.meta.url);
-const zip=await JSZip.loadAsync(await readFile(new URL('extension/build/chatelectra-bridge-0.13.0-private.eext',root)));
+const version='0.14.0';
+const zip=await JSZip.loadAsync(await readFile(new URL(`extension/build/chatelectra-bridge-${version}-private.eext`,root)));
+const manifest=JSON.parse(await zip.file('extension.json').async('string'));
+assert.equal(manifest.version,version);
 const code=await zip.file('dist/index.js').async('string');
 const sockets=new Map();
+const settings=new Map();
+let confirm,notice,retry,pulse,elapsed=0;
+class Clock extends Date {
+  static now(){return Date.now()+elapsed;}
+}
 let creates=0,online=false,lines=0,legacyServer=false;
 let current={uuid:'pcb',documentType:3,parentProjectUuid:'p',tabId:'tab'};
 const highlighted=new Set();
@@ -22,6 +30,14 @@ class FileReader {
   }
 }
 const eda={
+  sys_Storage:{
+    getExtensionUserConfig:key=>settings.get(key),
+    async setExtensionUserConfig(key,value){settings.set(key,value);return true;}
+  },
+  sys_Dialog:{
+    showConfirmationMessage(message,title,ok,cancel,callback){confirm=callback;},
+    showInformationMessage(message,title){notice={message,title};}
+  },
   sys_Environment:{getEditorCurrentVersion:()=> 'fixture',isOnlineMode:()=>online},
   sys_WebSocket:{
     register(id,url,receive) {
@@ -43,7 +59,7 @@ const eda={
     createProject(name,slug,team){assert.equal(team,'team1');assert.equal(slug,undefined);creates++;return 'uuid';},
     waitForReady(){return true;},
     getProjectInfo(uuid){return {uuid,friendlyName:'sample'};},
-    getCurrentProjectInfo(){return {uuid:'p'};}
+    getCurrentProjectInfo(){return {uuid:current.parentProjectUuid};}
   },
   dmt_SelectControl:{getCurrentDocumentInfo:()=>current},
   dmt_EditorControl:{
@@ -67,9 +83,24 @@ const eda={
   pcb_MathPolygon:{createPolygon:arr=>({getSource:()=>arr}),calculateWidth:poly=>poly.getSource()[3]},
   pcb_PrimitiveLine:{create(){lines++;return {id:'L1'};}}
 };
-const plugin=vm.runInNewContext(code+'\nedaEsbuildExportName',{
-  eda,crypto,File,FileReader,Blob,atob, setTimeout:(fn,delay)=>setTimeout(fn,delay).unref()
-},{filename:'private-agent'});
+function loadPlugin() {
+  return vm.runInNewContext(code+'\nedaEsbuildExportName',{
+    eda,crypto,File,FileReader,Blob,atob,Date:Clock,
+    setTimeout(fn,delay){
+      if(delay===5000)retry=fn;
+      else if(delay===10000)pulse=fn;
+      else return setTimeout(fn,delay).unref();
+    }
+  },{filename:'private-agent'});
+}
+const plugin=loadPlugin();
+for(const view of ['home','pcb','sch']){
+  const items=manifest.headerMenus[view][0].menuItems;
+  for(const name of ['allowAlways','revokeAlways','pairReadOnly','pairWrites']){
+    assert.ok(items.some(item=>item.registerFn===name));
+    assert.equal(typeof plugin[name],'function');
+  }
+}
 let source='{"type":"DOCHEAD"}||{"docType":"PCB","uuid":"pcb"}|';
 const server=spawn('python',['-c',"import sys;sys.path.insert(0,'.agents/skills/chatelectra-agent/scripts');import server;server.PORT=0;server.main()"],
   {cwd:root,windowsHide:true,stdio:['pipe','pipe','inherit']});
@@ -85,19 +116,29 @@ async function content(name,args={}) {
 async function call(name,args={}) {
   return JSON.parse((await content(name,args))[0].text);
 }
-async function session(write) {
+async function session(write,previous) {
   for(let i=0;i<80;i++){
     const list=(await call('online_sessions')).sessions;
     if(write===null && !list.length)return;
-    if(list.length===1 && list[0].write===write)return list[0].session;
+    if(list.length===1 && list[0].write===write && list[0].session!==previous)return list[0].session;
     await wait(40);
   }
   assert.fail('session did not converge');
 }
+async function loseConnection(){
+  retry=undefined;
+  Array.from(sockets.values()).at(-1).close();
+  await session(null);
+  // Advance past the heartbeat deadline without waiting 30 s per disconnect.
+  elapsed+=30000;
+  pulse();
+  assert.equal(typeof retry,'function');
+  return retry;
+}
 const timer=setTimeout(()=>server.kill(),20000);
 try {
   const initial=await call('online_sessions');
-  assert.equal(initial.serverVersion,'0.13.0');
+  assert.equal(initial.serverVersion,version);
   var testPort=initial.port;
   assert.ok(testPort>0 && testPort!==18766);
   plugin.activate();
@@ -107,7 +148,10 @@ try {
   const list=await invoke('apiSearch',{query:'dmt_Project.createProject'});
   assert.equal(list.items[0].available,true);
   assert.ok((await invoke('apiSearch',{})).total>1000);
-  assert.equal((await invoke('bridgeInfo')).version,'0.13.0');
+  const info=await invoke('bridgeInfo');
+  assert.equal(info.version,version);
+  assert.equal(info.authorization,'readOnly');
+  assert.ok(!info.tools.includes('allowAlways'));
   const target={projectId:'p',documentId:'pcb'};
   const capture=async args=>{
     const result=await content('online_call',{session:sid,method:'captureCanvas',args});
@@ -147,6 +191,8 @@ try {
   await assert.rejects(create(),/未授权/);
   plugin.pairWrites();
   sid=await session(true);
+  assert.equal((await invoke('bridgeInfo')).authorization,'once');
+  await assert.rejects(native('sys_Storage.setExtensionUserConfig',['key',true]),/未授权/);
   await assert.rejects(invoke('nativeReplace',{...copy,source:source.replace('pcb','wrong')}),/文档头/);
   await assert.rejects(invoke('nativeReplace',{...copy,expected:'old'}),/摘要/);
   const ack=await invoke('nativeReplace',copy);
@@ -174,6 +220,107 @@ try {
   await assert.rejects(line('other'),/文档/);
   assert.equal((await line('pcb')).result.id,'L1');
   assert.equal(lines,1);
+  assert.equal(settings.size,0);
+  (await loseConnection())();
+  sid=await session(false);
+  await assert.rejects(create(),/未授权/);
+
+  plugin.allowAlways();
+  await confirm(false);
+  assert.equal(settings.size,0);
+  assert.equal(await session(false),sid);
+  plugin.allowAlways();
+  (await loseConnection())();
+  sid=await session(false);
+  await confirm(true);
+  sid=await session(true);
+  assert.equal((await invoke('bridgeInfo')).authorization,'persistent');
+  assert.equal(settings.size,1);
+  const [[key,grant]]=settings;
+  plugin.showStatus();
+  assert.match(notice.message,/已开启/);
+  await assert.rejects(native('sys_Storage.setExtensionUserConfig',[key,false]),/未授权/);
+  (await loseConnection())();
+  sid=await session(true);
+  await assert.rejects(line('pcb'),/requestId/);
+  plugin.pairReadOnly();
+  sid=await session(false);
+  (await loseConnection())();
+  sid=await session(false);
+  await assert.rejects(create(),/未授权/);
+  plugin.deactivate();
+  await session(null);
+  plugin.activate();
+  sid=await session(true);
+  const staleRetry=await loseConnection();
+  plugin.disconnectOnline();
+  staleRetry();
+  await session(null);
+
+  // A fresh extension instance in a different project shares only user settings.
+  const other=loadPlugin();
+  current={...pcb,parentProjectUuid:'p2',uuid:'pcb2'};
+  other.activate();
+  sid=await session(true);
+  assert.equal((await invoke('bridgeInfo')).authorization,'persistent');
+  await assert.rejects(line('pcb'),/工程 UUID/);
+  const draw=()=>native('pcb_PrimitiveLine.create',['SIG',1,0,0,10,10,6],
+    {projectId:'p2',documentId:'pcb2',requestId:'new-project'});
+  assert.equal((await draw()).result.id,'L1');
+  // Revocation in another window must stop the next request before it reaches EDA.
+  settings.set(key,false);
+  await assert.rejects(native('pcb_PrimitiveLine.create',['SIG',1,0,0,10,10,6],
+    {projectId:'p2',documentId:'pcb2',requestId:'after-revoke'}),/连接中断/);
+  sid=await session(false);
+  assert.equal(lines,2);
+  other.allowAlways();
+  await confirm(true);
+  sid=await session(true);
+  await other.revokeAlways();
+  sid=await session(false);
+  assert.equal(settings.get(key),false);
+  other.deactivate();
+  await session(null);
+  current=pcb;
+
+  settings.set(key,'true');
+  plugin.deactivate();
+  plugin.activate();
+  sid=await session(false);
+  const storage=eda.sys_Storage;
+  eda.sys_Storage={...storage,setExtensionUserConfig:async()=>false};
+  plugin.allowAlways();
+  await confirm(true);
+  sid=await session(false,sid);
+  assert.match(notice.title,/未能确认始终允许/);
+  eda.sys_Storage={...storage,setExtensionUserConfig:async()=>true};
+  plugin.allowAlways();
+  await confirm(true);
+  sid=await session(false,sid);
+  assert.match(notice.title,/未能确认始终允许/);
+  settings.set(key,grant);
+  eda.sys_Storage=undefined;
+  plugin.deactivate();
+  plugin.activate();
+  sid=await session(false,sid);
+  await plugin.revokeAlways();
+  sid=await session(false,sid);
+  assert.match(notice.title,/未能确认撤销/);
+  eda.sys_Storage=storage;
+  await plugin.revokeAlways();
+  sid=await session(false,sid);
+  plugin.allowAlways();
+  const pending=confirm(true);
+  plugin.disconnectOnline();
+  await pending;
+  await session(null);
+  assert.equal(settings.get(key),grant);
+  plugin.allowAlways();
+  const enabling=confirm(true);
+  const revoking=plugin.revokeAlways();
+  await Promise.all([enabling,revoking]);
+  sid=await session(false);
+  assert.equal(settings.get(key),false);
   plugin.deactivate();
   await session(null);
   legacyServer=true;
@@ -184,7 +331,7 @@ try {
   assert.equal(oldFrame[1].type,'image');
   plugin.deactivate();
   await session(null);
-  console.log('Agent EEXT + MCP auto startup, discovery, canvas images, highlight, authentication, SDK, write scope and readback OK');
+  console.log('Agent EEXT + MCP startup, canvas, authentication, SDK, one-time/persistent grants, reconnect, revocation and failure handling OK');
 } finally {
   clearTimeout(timer);
   for(const s of sockets.values()) s.close();

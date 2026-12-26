@@ -12,7 +12,7 @@ import online_mcp as mcp
 import native_copy
 
 PORT = 18766
-VERSION = '0.13.0'
+VERSION = '0.14.0'
 KEY = Path.home() / '.chatelectra' / 'agent.key'
 
 
@@ -120,7 +120,7 @@ class AgentBridge(mcp.Bridge):
 def main():
     descriptions = {
         'online_pair': '检查本机 Agent 监听状态。服务自动启动，插件自动连接。',
-        'online_sessions': '列出自动连接的 EDA 窗口、权限及方法。写入需目标窗口选择允许本次连接操作工程。',
+        'online_sessions': '列出本机 EDA 窗口、权限及方法。用户可在插件菜单授权本次或始终允许。写入前核对目标窗口 write=true 和任务范围。',
         'online_call': '按会话调用方法。看图优先 captureCanvas，传 {projectId,documentId,fit?,region?,net?}，'
                        '直接返回当前 PCB 或原理图页的 MCP 图片。仅在原先未高亮的 PCB 上传 net，会临时高亮后取消该网。'
                        'setNetHighlight 传 {projectId,documentId,net,enabled}。旧插件仅 PCB 可用 captureBoard({boardId,region?})。'
