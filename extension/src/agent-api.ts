@@ -1,5 +1,6 @@
 import type { OnlineMethods } from './online';
 import { installTransfers } from './native-transfer';
+import { installCanvasReview } from './agent-canvas';
 
 interface Signature {
   signature:string; summary:string; min:number; max:number|null; callbacks:number[];
@@ -44,6 +45,7 @@ export function nativeApi(api:EDA) {
     return {path,signatures,mode,available};
   }
   return (methods:OnlineMethods, write:boolean) => {
+    installCanvasReview(api, methods);
     installTransfers(api,methods,write,used);
     methods.set('apiSearch',{description:'搜索官方 SDK 路径和签名，分屏返回宿主可用性与权限',
       params:[['query','string','模块、方法或说明'],['offset','number','起始位置']],

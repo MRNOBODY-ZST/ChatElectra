@@ -28,7 +28,7 @@ function connect(write=false) {
   const allowed=new Map([...all].filter(([name])=>read.has(name)||(write && writes.has(name))));
   addNative(allowed,write);
   const send=(obj:unknown)=>{ if (id===active) eda.sys_WebSocket.send(id,JSON.stringify(obj)); };
-  let challenge='', ready=false, sequence=0, last=Date.now();
+  let challenge='', ready=false, canvasImages=false, sequence=0, last=Date.now();
   function retry() {
     if (active!==id) return;
     disconnectOnline();
@@ -57,6 +57,8 @@ function connect(write=false) {
         }
         if (!ready) {
           if (msg.proof!==sign('server'+challenge)) return retry();
+          // An older MCP would send the entire Base64 string into the model's text context.
+          canvasImages=msg.canvasImages===true;
           ready=true;
           status=write?'已连接，允许工程操作':'已连接，只读';
           return;
@@ -71,6 +73,7 @@ function connect(write=false) {
         try {
           const method=allowed.get(req.method);
           if (!method) throw Error('未授权方法');
+          if (req.method==='captureCanvas' && !canvasImages) throw Error('请重新加载本机 Agent MCP 0.13.0 或以上版本');
           let data=await method.invoke(req.args);
           if (req.method==='bridgeInfo') data={...data as object,tools:[...allowed.keys()],
             capabilities:{regionPourState:true,schematicBoardCopy:write,pairedCopyBottomRefill:false}};

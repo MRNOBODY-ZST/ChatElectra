@@ -12,6 +12,7 @@ import online_mcp as mcp
 import native_copy
 
 PORT = 18766
+VERSION = '0.13.0'
 KEY = Path.home() / '.chatelectra' / 'agent.key'
 
 
@@ -59,7 +60,8 @@ class AgentBridge(mcp.Bridge):
             except OSError as exc:
                 raise ValueError('18766 已占用，请使用持有连接的 Agent 会话，勿重复启动') from exc
             threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        return {'port': self.server.socket.getsockname()[1], 'configured': KEY.is_file(), 'autoConnect': True}
+        return {'port': self.server.socket.getsockname()[1], 'configured': KEY.is_file(),
+                'autoConnect': True, 'serverVersion': VERSION}
 
     def sessions(self):
         result = {**self.pair(), **super().sessions()}
@@ -95,7 +97,7 @@ class AgentBridge(mcp.Bridge):
             if not secrets.compare_digest(hello['proof'], sign(key, 'client' + challenge)):
                 return
             window = mcp.Window(SignedSocket(ws, key, challenge), write, hello['methods'])
-            ws.send(json.dumps({'proof': sign(key, 'server' + challenge)}))
+            ws.send(json.dumps({'proof': sign(key, 'server' + challenge), 'canvasImages': True}))
             with self.lock:
                 self.windows[session] = window
             for message in ws:
@@ -119,7 +121,10 @@ def main():
     descriptions = {
         'online_pair': '检查本机 Agent 监听状态。服务自动启动，插件自动连接。',
         'online_sessions': '列出自动连接的 EDA 窗口、权限及方法。写入需目标窗口选择允许本次连接操作工程。',
-        'online_call': '按会话调用方法。apiSearch 的 args 为 {query,offset}。apiCall 的 args 为 '
+        'online_call': '按会话调用方法。看图优先 captureCanvas，传 {projectId,documentId,fit?,region?,net?}，'
+                       '直接返回当前 PCB 或原理图页的 MCP 图片。仅在原先未高亮的 PCB 上传 net，会临时高亮后取消该网。'
+                       'setNetHighlight 传 {projectId,documentId,net,enabled}。旧插件仅 PCB 可用 captureBoard({boardId,region?})。'
+                       'apiSearch 的 args 为 {query,offset}。apiCall 的 args 为 '
                        '{path,args:[位置参数],requestId,projectId,documentId}。只调用查询结果中可用的路径。'
                        'nativePrepare 传 source、sourceId、projectId、documentId 预览固定布局复制。'
                        '原生文档先 nativeSnapshot 再 nativeReplace，传 expected 和目标单文档 source，'
@@ -146,7 +151,7 @@ def main():
             if response is not None:
                 info = response.get('result', {}).get('serverInfo')
                 if info:
-                    info.update(name='chatelectra-online', version='0.12.1')
+                    info.update(name='chatelectra-online', version=VERSION)
                 print(json.dumps(response), flush=True)
     finally:
         bridge.close()

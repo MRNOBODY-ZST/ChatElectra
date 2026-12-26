@@ -203,7 +203,7 @@ def dispatch(bridge, db, request, board_only=False):
         data = action(**arguments)
         content = []
         method = arguments["method"] if name == "online_call" else None
-        if method == "captureBoard":
+        if method in ("captureBoard", "captureCanvas"):
             image = data["image"]
             data = {k:v for k,v in data.items() if k != "image"}
             content.append({"type": "image", "mimeType": image["mimeType"], "data": image["base64"]})

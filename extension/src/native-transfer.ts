@@ -1,15 +1,6 @@
 import {sha256} from 'js-sha256';
 import type {OnlineMethods} from './online';
-
-interface Target {projectId:string;documentId:string}
-async function focus(api:EDA, t:Target) {
-  const project=await api.dmt_Project.getCurrentProjectInfo();
-  const doc=await api.dmt_SelectControl.getCurrentDocumentInfo();
-  if (!t.projectId || !t.documentId || project?.uuid!==t.projectId || !doc?.tabId ||
-      doc.parentProjectUuid!==t.projectId || doc.uuid!==t.documentId || ![1,3].includes(doc.documentType))
-    throw Error('工程或 PCB / 原理图页不符');
-  return doc;
-}
+import {activeCanvas as focus, type CanvasTarget as Target} from './board-context';
 function validate(source:string, kind:string, uuid:string) {
   let heads=0;
   for (const row of source.split(/\r?\n/)) {
