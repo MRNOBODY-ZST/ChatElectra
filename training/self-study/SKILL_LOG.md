@@ -267,7 +267,7 @@ learn-highspeed-routing 与 learn-review-checklist 案例。仅在封装内作�
 
 | Skill | 本轮新增证据 | 迁移边界与下一项验证 |
 |---|---|---|
-| learn-routing-style | 固定布局整板清线后可用同一 A* 批次重布，342 线/77 孔使飞线 137→41。当前 CLEAR=5 mil 低于本工程约 15.8 mil 规则，造成大量净距报项，说明算法余量必须由板规则驱动。 | 下一轮读取实际规则并以同端点重跑，比较线段、折点、过孔、飞线和 DRC。 |
+| learn-routing-style | 固定布局整板清线后可用同一 A* 批次重布，342 线/77 孔使飞线 137→41。此前把 DRC `clearance` 的原始刻度误读成约 15.8 mil，并据此归因 5 mil CLEAR。 | 按本板原始规则、逐对象铜几何和单位刻度重审净距报项，再比较同端点路径和 DRC。 |
 | learn-review-checklist | “文件成功写出”和“冷开可见”均不足以判通过，必须分列 41 飞线、581 DRC、via-in-pad 和规则来源。 | 下一轮验证全部 DRC 分页、净距组、连接组和未布网清单。 |
 | learn-power-layout | 电源底层连接在密集焊盘处出现 1 个 via-in-pad 候选，电气连通不代表装配风险已解决。 | 用同规则的侧向 dog-bone 与 via-in-pad 两版比较。 |
 | learn-highspeed-routing | 时钟、天线及前端网络已进入自主重布，但尚未证明参考面连续或阻抗满足。 | 先清除净距和未布网，再做同层连续参考与回流检查。 |
@@ -294,6 +294,12 @@ learn-highspeed-routing 与 learn-review-checklist 案例。仅在封装内作�
 
 `learn-review-checklist` 新增验收项。每个功能组必须有独立副本、逐网端点清单、线段/过孔/换层统计、飞线变化和 DRC 分类变化，不能只报告整板总数。
 
-## 第 34 轮 · T0022 · USB 高速组失败复盘
+## 第 34 轮 · T0022 · USB 高速组复盘与规则单位纠正
 
-`learn-highspeed-routing` 新增反例。固定布局和已有铜占用下，普通 A* 单层路由找不到满足 16 mil 余量的 `DP/DN` 通道，底层版本只能触发 5 mil fallback。高速组应先做层间障碍、差分邻近和回流连续性分析，不能把普通 GPIO 路由策略直接套用。
+修正此前记录：16 mil 是探索时传入的路径参数，不是 c6R2 的默认 Safe Spacing；5 mil 是失败 fallback 值。当前板读回配置单位为 mil，Track↔Track 4.0158 mil，Track↔SMD/TH/Via 5.9843 mil。DP/DN 没有网对覆盖，局部 Region 规则不覆盖其路径走廊。对两个实际相距 7 mil 的 6 mil 同层线，DRC `minDistance=0.1`、`clearance=0.40158`，二者与几何和 4.0158 mil 规则一致，字段刻度为 0.1 mil。之前把 0.40158 当 mm 的 15.8 mil 是错误解释。
+
+`learn-highspeed-routing` 增补“先核配置单位、网对和区域覆盖，再用同版实测几何检查 DRC 数值刻度”的判断步骤。可迁移部分是单位标度交叉验证；4.0158/5.9843 mil 与本板 DP/DN 走廊只作个案记录。差分间隔、长度、参考连续性和阻抗仍须在实际候选路径与叠层上验证。
+
+## 第 34 轮 · T0022 · USB 预览未建模对象复盘
+
+`learn-highspeed-routing` 新增一条限制：预览器的 `unsupported` 是工具无法判定，不能记成物理走廊失败。必须分类图元层与类型；换原生引擎后仍需要独立审计写集、真实间距、差分和参考连续性。c6R2 本次预览计数 83，不推广到其他工程。
