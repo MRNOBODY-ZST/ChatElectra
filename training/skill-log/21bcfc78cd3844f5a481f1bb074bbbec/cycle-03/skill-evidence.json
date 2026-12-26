@@ -1,0 +1,560 @@
+{
+  "run_id": "21bcfc78cd3844f5a481f1bb074bbbec",
+  "cycle": 3,
+  "tag": "A",
+  "plan_hash": "2d0f93d01426e09b6463abb6eebbd04bb3c31cda5cd6ab6d07d083f9a387127d",
+  "input_sha256": "4c16074ce0823e7fc8fecb7bcf3aeaf181ea72749dbc4c819a74435cb19eacbc",
+  "rollback": "before/31765d2d50f10aba.json",
+  "before": {
+    "ratlines": 136,
+    "gpio2_ratlines": 0,
+    "trace_length": 369.26736539874366,
+    "drc": {
+      "Safe Spacing": 3,
+      "No Connection": 186,
+      "Netlist Error": 1
+    },
+    "drc_total": 190
+  },
+  "after": {
+    "ratlines": 136,
+    "gpio2_ratlines": 0,
+    "trace_length": 369.26736539874366,
+    "drc": {
+      "Safe Spacing": 1,
+      "No Connection": 186,
+      "Netlist Error": 1
+    },
+    "drc_total": 188
+  },
+  "ids": [
+    "1f144c57f7ecac6b",
+    "417472aa63b9d327",
+    "fcdc7d24ce4a03ab",
+    "2367b2af18b58163",
+    "d12d906edf6016dd",
+    "208a21b99c0e3945"
+  ],
+  "plane": {
+    "center": [
+      455.1435,
+      560.9469
+    ],
+    "radius_mil": 16.1039,
+    "diameter_mil": 32.2078,
+    "land_gap_mil": 6.1039,
+    "hole_gap_mil": 10.1,
+    "pre_center_on_GND": true,
+    "post_center_on_GND": false,
+    "n_fills": [
+      26,
+      26
+    ],
+    "contours": [
+      80,
+      58
+    ],
+    "common_paths": 57,
+    "removed_voids": 23,
+    "removed_void_bounds": [
+      [
+        373.5948,
+        1369.8961,
+        405.8026,
+        1402.1039
+      ],
+      [
+        404.1048,
+        1601.8726,
+        436.3126,
+        1634.0804
+      ],
+      [
+        385.8961,
+        1324.8961,
+        418.1039,
+        1357.1039
+      ],
+      [
+        233.8961,
+        549.8961,
+        266.1039,
+        582.1039
+      ],
+      [
+        319.4607,
+        1601.8726,
+        351.6685,
+        1634.0804
+      ],
+      [
+        253.4969,
+        650.509,
+        285.7047,
+        682.7168
+      ],
+      [
+        584.843,
+        890.1045,
+        617.0508,
+        922.3123
+      ],
+      [
+        482.6961,
+        1193.4961,
+        514.9039,
+        1225.7039
+      ],
+      [
+        496.8731,
+        1390.9191,
+        529.0809,
+        1423.1269
+      ],
+      [
+        169.8961,
+        1341.8961,
+        202.1039,
+        1374.1039
+      ],
+      [
+        308.8961,
+        1449.8961,
+        341.1039,
+        1482.1039
+      ],
+      [
+        469.8961,
+        462.8961,
+        526.4875,
+        495.1039
+      ],
+      [
+        192.1793,
+        674.5104,
+        224.3871,
+        706.7182
+      ],
+      [
+        406.4242,
+        1369.8961,
+        438.632,
+        1402.1039
+      ],
+      [
+        364.2965,
+        530.3467,
+        396.5043,
+        562.5545
+      ],
+      [
+        446.4268,
+        1601.8726,
+        478.6346,
+        1634.0804
+      ],
+      [
+        340.5168,
+        847.5915,
+        372.7246,
+        879.7993
+      ],
+      [
+        245.8961,
+        1389.8961,
+        278.1039,
+        1422.1039
+      ],
+      [
+        191.9001,
+        918.5516,
+        266.1,
+        973.1
+      ],
+      [
+        599.8961,
+        1373.8961,
+        632.1039,
+        1406.1039
+      ],
+      [
+        361.7828,
+        1601.8726,
+        393.9906,
+        1634.0804
+      ],
+      [
+        541.9736,
+        716.9761,
+        594.3848,
+        765.7277
+      ],
+      [
+        473.2079,
+        801.4144,
+        526.4939,
+        856.6629
+      ]
+    ],
+    "added_voids": 1,
+    "added_path": [
+      439.0396,
+      560.9469,
+      "ARC",
+      1800,
+      471.2474,
+      560.9469,
+      "ARC",
+      1800,
+      439.0396,
+      560.9469
+    ],
+    "area_backfilled_mil2_est": 22782.685,
+    "area_new_void_mil2": 814.727,
+    "union_components": [
+      1,
+      1
+    ],
+    "top_length_mil": 37.52386360737624,
+    "top_centerline_outside_L15_mil_est": 16.1038,
+    "bottom_length_mil": 331.74350179136746,
+    "projection_only": true
+  },
+  "local": {
+    "land_pad": [
+      5.251999999999839,
+      "f99d78ad62ab24d1e63",
+      "GPIO3"
+    ],
+    "track_pad": [
+      6.631672024188543,
+      "f99d78ad62ab24d1e63",
+      "GPIO3",
+      "fcdc7d24ce4a03ab"
+    ],
+    "foreign_pads": 18,
+    "unit": "mil",
+    "scope": "cold region 390..820 x 510..725, native bbox with capsule, circle and conservative rectangle"
+  },
+  "drc_removed": [
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 465.1435,
+        "y": 560.9469
+      },
+      "obj1": "491e30591b58161d",
+      "obj1Type": "Plane Zone",
+      "obj2": "1f144c57f7ecac6b",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0,
+      "clearance": 0.6,
+      "globalIndex": "err381"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15,
+        12
+      ],
+      "position": {
+        "x": 461.14739999999995,
+        "y": 560.9469
+      },
+      "obj1": "491e30591b58161d",
+      "obj1Type": "Plane Zone",
+      "obj2": "1f144c57f7ecac6b",
+      "obj2Type": "Hole",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0,
+      "clearance": 1,
+      "globalIndex": "err382"
+    }
+  ],
+  "remaining_clearance": [
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 455.1435,
+        "y": 573.5728999999999
+      },
+      "obj1": "f99d78ad62ab24d1e63",
+      "obj1Type": "SMD Pad",
+      "obj2": "1f144c57f7ecac6b",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.525199999999991,
+      "clearance": 0.59843,
+      "globalIndex": "err0"
+    }
+  ],
+  "changes": {
+    "LAYER_FILL": [
+      "\"[\\\"LAYER_FILL\\\",15]\""
+    ]
+  },
+  "before_guard": "27fe0f59849afe3179728ee3fff4fd15c7b49e1f4e3be5c24e9fc50f49761dce",
+  "after_guard": "21631100b11cefa2d3faab5e1fc82116be4a22065d6f6b73a430188440b618ed",
+  "reopen_sha256": "4ae6f393678ec3bba4cd01ee0076ef67e2b5ff0bdf2289696dcafd789e0e64b8",
+  "raw_drc_sha256": "1756ce0b7ecfe216d394576ad332218c242daad511e3ac4b7f94453b01f8dc29",
+  "request_count": 150,
+  "new_drc": 0,
+  "other_board_unchanged": true,
+  "schematic_unchanged": true,
+  "ratlines_identical": true,
+  "scope": "online exploration; no Gerber verification, no manufacturing clearance",
+  "matched": {
+    "layer_lengths_mil": [
+      [
+        37.52386360737624,
+        331.74350179136746
+      ],
+      [
+        80.80386360737621,
+        288.4635017913675
+      ]
+    ],
+    "via_shift_mil": 43.28,
+    "same_projection": true,
+    "matched_GND_paths": 57,
+    "distinct_void_paths": 2,
+    "same_removed_voids": 23,
+    "common_flight_list": true,
+    "delta_clearance": [
+      1,
+      0
+    ],
+    "baseline_drc_removed_per_board": 2,
+    "common_display_differences": [
+      "LAYER 362 and 363 activateTransparency",
+      "RULE_TEMPLATE name"
+    ],
+    "label": "A vs B after L15 refresh"
+  },
+  "boundary_check": {
+    "role": "offline geometry only, independent breakout family, not a blind or online DRC trial",
+    "source_sha256": "a18f7ee2a9f014940d8de50a61361ceb0caee4c8e5db09aefbebcb5933fdedf0",
+    "pcb": "21fd448f4f195ca0",
+    "net": "ACK_IN_DUT",
+    "pads": [
+      {
+        "id": "e38f87980c16c2cbie3",
+        "pin": "J19.2",
+        "bounds": [
+          1779.96,
+          2845.0,
+          1915.0,
+          2895.0
+        ]
+      },
+      {
+        "id": "ed35432fe3027e40e8",
+        "pin": "R20.1",
+        "bounds": [
+          2214.4695,
+          2852.992,
+          2246.2205,
+          2887.008
+        ]
+      }
+    ],
+    "layers": "L1 route above locked solid GND on L15 SIGNAL",
+    "existing_line": {
+      "id": "9823f312fcea1b47",
+      "start": [
+        1847.5,
+        2870
+      ],
+      "end": [
+        2230.3,
+        2870
+      ],
+      "width": 10,
+      "length": 382.8000000000002
+    },
+    "solid": {
+      "id": "feb8b562223c0f91",
+      "bounds": [
+        30.0,
+        30.0,
+        3170.0,
+        3870.0
+      ],
+      "nearest_edge_to_centerline": 939.6999999999997
+    },
+    "existing_GND_via_size": [
+      36,
+      16
+    ],
+    "probes": [
+      {
+        "fraction": 0.25,
+        "center": [
+          1943.2,
+          2870.0
+        ],
+        "land_to_other_pad": [
+          143.61616750808076,
+          "e38f87980c16c2cbie4",
+          "J19.1",
+          "TRIG_OUT_DUT"
+        ],
+        "land_to_other_track": [
+          77.0,
+          "20ef9f7a7976a3e4",
+          "TRIG_OUT_DUT"
+        ],
+        "inside_locked_foreign_fill": true
+      },
+      {
+        "fraction": 0.5,
+        "center": [
+          2038.9,
+          2870.0
+        ],
+        "land_to_other_pad": [
+          176.19660500186416,
+          "ca46ed3bdaae760ee8",
+          "R19.1",
+          "TRIG_OUT_DUT"
+        ],
+        "land_to_other_track": [
+          77.0,
+          "20ef9f7a7976a3e4",
+          "TRIG_OUT_DUT"
+        ],
+        "inside_locked_foreign_fill": true
+      },
+      {
+        "fraction": 0.75,
+        "center": [
+          2134.6000000000004,
+          2870.0
+        ],
+        "land_to_other_pad": [
+          97.18163522997057,
+          "ca46ed3bdaae760ee8",
+          "R19.1",
+          "TRIG_OUT_DUT"
+        ],
+        "land_to_other_track": [
+          77.0,
+          "20ef9f7a7976a3e4",
+          "TRIG_OUT_DUT"
+        ],
+        "inside_locked_foreign_fill": true
+      }
+    ],
+    "unit": "mil",
+    "rule_limit": "No paired spacing matrix in archived PCB. Foreign fill contains the entire swept annulus. Reject on overlap, no clearance pass claimed.",
+    "writes": 0
+  },
+  "physical_check": [
+    {
+      "tag": "A",
+      "guard": "21631100b11cefa2d3faab5e1fc82116be4a22065d6f6b73a430188440b618ed",
+      "baseline_guard": "6b8c4ed6dc5b8233223f5611926ca67af8c089de933325dc966afa063753ebde",
+      "L16_3V3_fill_ids": [
+        "c149c6f3f64bbd31",
+        "8c5c93a9e54f2cb9"
+      ],
+      "L16_nearest_via_to_fill_bound_mil": 51.0925,
+      "nearest_fill_id": "8c5c93a9e54f2cb9",
+      "bottom_XY_no_L16_fixed_fill_mil": 331.743502,
+      "GND_return_verified": false,
+      "raw_spacing_display": [
+        {
+          "minDistance": "5.3mil",
+          "shouldBe": ">= 6mil",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+        }
+      ]
+    },
+    {
+      "tag": "B",
+      "guard": "cd06427fb13f05fd45663b2ef310eceb9a2bf902f65606eb6544ba47a27beef0",
+      "baseline_guard": "b944bbb891d628f2a95f67203352f12e8e6887b9bee2e362ba8619608a9b38a0",
+      "L16_3V3_fill_ids": [
+        "c149c6f3f64bbd31",
+        "8c5c93a9e54f2cb9"
+      ],
+      "L16_nearest_via_to_fill_bound_mil": 47.6861,
+      "nearest_fill_id": "8c5c93a9e54f2cb9",
+      "bottom_XY_no_L16_fixed_fill_mil": 288.463502,
+      "GND_return_verified": false,
+      "raw_spacing_display": []
+    }
+  ],
+  "audit": {
+    "records": [
+      {
+        "folder": "mcp",
+        "requests": 234,
+        "receipt_digest": "076b3544a5a7e3ce8d18ab294375f8f94af1784c5b528eaf804c6d8745577e83",
+        "operations": {
+          "pcb_PrimitiveLine.create": 12,
+          "pcb_Document.save": 2,
+          "dmt_EditorControl.closeDocument": 2,
+          "pcb_PrimitiveVia.create": 2
+        }
+      },
+      {
+        "folder": "cycle-02/mcp",
+        "requests": 140,
+        "receipt_digest": "e584480465d7e62fc0f72dd215e019dd3790f12241c4332e722da39736994b59",
+        "operations": {
+          "pcb_PrimitivePour.rebuildCopperRegionsByLayer": 1,
+          "pcb_Document.save": 1,
+          "dmt_EditorControl.closeDocument": 1
+        }
+      },
+      {
+        "folder": "cycle-03/mcp",
+        "requests": 150,
+        "receipt_digest": "9306dc5b365c5e917b8abe62fba25db9fafa14c57360784646be31400a3038ac",
+        "operations": {
+          "pcb_Document.save": 1,
+          "dmt_EditorControl.closeDocument": 1,
+          "pcb_PrimitivePour.rebuildCopperRegionsByLayer": 1
+        }
+      },
+      {
+        "folder": "cycle-03/review/mcp",
+        "requests": 61,
+        "receipt_digest": "e87f2e375daaf1786e22ca262d63097206f046892efba09dcdb04c4cd2ed2e68",
+        "operations": {}
+      }
+    ],
+    "final_guards": {
+      "31765d2d50f10aba": "21631100b11cefa2d3faab5e1fc82116be4a22065d6f6b73a430188440b618ed",
+      "7e6f614113f47e5c": "cd06427fb13f05fd45663b2ef310eceb9a2bf902f65606eb6544ba47a27beef0"
+    },
+    "review_matches": {
+      "7e6f614113f47e5c": 2,
+      "31765d2d50f10aba": 2
+    },
+    "png_sha256": {
+      "A-fullpath.png": "155bb4c8c02497b6ac969aacba4270408775ae9e5f7f28dcaf28137d280d49ae",
+      "B-detail.png": "c4c027b433c3f998ce15ed1284784a58cc44a09ae22f9d3bd5a7dfc20c5dea19",
+      "A-detail.png": "0321629855540317d0a28d1f0c37ead8bad5c1118b786a0c0e27c94957ef3720",
+      "B-fanout.png": "f8fe31e4d63756b6a970ccfb9329f25d2f50f29cca071c7c7d76eb345815bbdc",
+      "B-fullpath.png": "955956c58eb881cc925e0cfcb86ad43bcef62f0d474ff6f7684682450d854879",
+      "B-GPIO2.png": "f8fe31e4d63756b6a970ccfb9329f25d2f50f29cca071c7c7d76eb345815bbdc",
+      "A-fanout.png": "345e429e1df4ba40f83b96835740eef597fdabac3411771bc7d90ba6f2b8e0ab",
+      "A-GPIO2.png": "345e429e1df4ba40f83b96835740eef597fdabac3411771bc7d90ba6f2b8e0ab"
+    },
+    "paired_requests": 585
+  }
+}
