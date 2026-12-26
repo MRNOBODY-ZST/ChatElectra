@@ -267,3 +267,7 @@ DP 为 R7.1→U2.19，DN 为 R6.1→U2.18。两端都是 Top Layer 焊盘，飞�
 用户已澄清必须由 Agent 自己设计路径并直接调用 API 画线。前一轮误启动的 `autoroute-1` 已终止为 `completed / partial=true`，取消调用未生效，因为作业在取消前已经结束。可见 PCB1_1 现为 48 器件/48 网/506 线/54 孔，属于隔离误用样本。它不会用于布线风格比较或继续编辑。空板 PCB1 `c282160ec1cb4e1b` 和 native baseline `a7780afa65e41ffc8ea480f8483ff535c3ab10095e7729ff386a672f6dde7f87` 仍在 c6Route 工程。
 
 本机 API 文档已确认 `PCB_PrimitiveLine.create(net, layer, startX, startY, endX, endY, lineWidth, primitiveLock)` 用当前板坐标直接创建一段铜线，过孔可用 `PCB_PrimitiveVia.create`。下一步保持 c6Route 可见，直接复制空板 PCB1 得到新副本，重开后确认 0 线/0 孔；然后按真实端点、网、路径点、层和线宽逐条创建。保存及冷开后再比同一焊盘对和实际填铜。禁止任何自动布线和自动寻路 API。到目前为止还没有手工画线成果。
+
+### 2026-12-26 01:51 UTC · 手工副本就绪
+
+从空板 PCB1 `c282160ec1cb4e1b` 创建 PCB1_2 `8588fff4e6b87ee4`，在可见 session `9738eae9-f085-49cd-a59e-5544ed31c0d5` 打开并等待就绪。实际回读 48 网络、0 线、0 孔。启用层为 Top 1、Bottom 2、PWR 16，GND plane 15。PCB1_1 留作隔离的 `partial=true` 误用结果。下一步读取 48 网的焊盘坐标与功能，先对一组可明确建模的普通信号写出路径点，再逐段调用 `PrimitiveLine.create`，回读 ID、坐标、网络、层和宽度。

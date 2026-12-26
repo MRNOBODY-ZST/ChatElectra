@@ -301,7 +301,7 @@ I01 同断点对照已跑完。保留初读、重铺、冷开各次全板数据�
 用户澄清“自己画线”是由 Agent 按具体焊盘和障碍规划路径，再调用 API 创建导线图元。以下计划取代前面的全板 autorouting 方案。
 
 1. 把 PCB1_1 留作隔离误用副本。最近实读为 506 线/54 孔，`autoroute-1` 为 `completed` 且 `partial=true`。不分析其线路风格，也不把部分几何当结果。
-2. 在同一 c6Route 工程以空板 PCB1 为源新建 PCB 副本，等待工程树、打开新副本、冷读器件/网络/层/线/孔/母区状态，确认源板仍未动。
+2. [完成] 在同一 c6Route 工程以空板 PCB1 为源新建 PCB1_2，等待工程树并打开新副本。已读回 48 网、0 线/0 孔，启用信号层 1/2/16。源板仍保持空白。
 3. 激活副本后读取 `PCB_Net.getAllNetsName()`、`PCB_Net.getAllPrimitivesByNet(net)`、焊盘对象几何和 `PCB_Document.getRatlines` 分页。从真实网络端点与原理图意图起草逐网路径清单。每项明确物理起止焊盘、网名、顺序点、层、当前规则线宽、转角原因及可能回流影响。逐层看焊盘、既有铜、封装和板边障碍。
 4. 手工执行计划中的明确点到点直线，通过 `PCB_PrimitiveLine.create(net, layer, startX, startY, endX, endY, lineWidth, false)` 建线。坐标按本板回读单位 mil。只有已规划并有依据的跨层路径才由 `PCB_PrimitiveVia.create` 建孔。
 5. 按功能小组写线。每批保存 ID 清单，并读取每条线的真实端点、网、层、宽度及孔数据。检查连接、完整飞线分页和 DRC。`checkDetailed` 若报告 `INCOMPLETE_RESULT`，保留未知并查失败项。遇问题由 Agent 改具体路径点后重画。

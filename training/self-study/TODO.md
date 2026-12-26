@@ -285,6 +285,7 @@ USB 端点为 R7.1→U2.19 与 R6.1→U2.18，均为顶层焊盘。直线飞线�
 - [x] 确认原空板 PCB1 `c282160ec1cb4e1b` 与 baseline 保留。
 - [x] 读到直接创建原生铜线的签名 `PCB_PrimitiveLine.create(net, layer, startX, startY, endX, endY, lineWidth, primitiveLock)`。
 - [ ] 从空板 PCB1 创建干净副本，核副本对象与 0 线/0 孔状态后绑定活动窗口。
+- [x] 已从空板 PCB1 新建并激活 PCB1_2（UUID `8588fff4e6b87ee4`）；读到 48 网、0 线、0 孔、信号层 1/2/16 启用。
 - [ ] 逐组读真实焊盘和网，先规划明确的路径点、层、线宽及依据，再用 API 创建每段铜线。禁止调用 autoRouting、startAutoRouting、routeCopy 或任何自动寻路接口。
 - [ ] 每小组写完回读图元端点、网络和层，检查连通、飞线与 DRC，再决定下一组。
 - [ ] 逐网手工完成后原生重铺母区、保存冷开，量同端点路径、转弯、过孔与实际回流铜。
