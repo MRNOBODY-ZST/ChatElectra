@@ -69,7 +69,9 @@ class Inventory(unittest.TestCase):
     def test_registration_mismatch_and_duplicates(self):
         config = ".codex/config.toml"
         index = "extension/src/index.ts"
-        for changes in ({config: self.files[config].replace("--board-only", "--other")},
+        launcher = audit.SERVERS["chatelectra_online"][0]
+        self.assertIn(launcher, self.files[config])
+        for changes in ({config: self.files[config].replace(launcher, "wrong-server.py", 1)},
                         {config: self.files[config].replace("[mcp_servers.lceda]", "[mcp_servers.lceda]\nenabled=false")},
                         {index: self.files[index] * 2}, {index: self.files[index] + "register(dynamic, '')"}):
             with self.subTest(file=next(iter(changes))), self.assertRaises(ValueError):
