@@ -271,3 +271,8 @@ DP 为 R7.1→U2.19，DN 为 R6.1→U2.18。两端都是 Top Layer 焊盘，飞�
 ### 2026-12-26 01:51 UTC · 手工副本就绪
 
 从空板 PCB1 `c282160ec1cb4e1b` 创建 PCB1_2 `8588fff4e6b87ee4`，在可见 session `9738eae9-f085-49cd-a59e-5544ed31c0d5` 打开并等待就绪。实际回读 48 网络、0 线、0 孔。启用层为 Top 1、Bottom 2、PWR 16，GND plane 15。PCB1_1 留作隔离的 `partial=true` 误用结果。下一步读取 48 网的焊盘坐标与功能，先对一组可明确建模的普通信号写出路径点，再逐段调用 `PrimitiveLine.create`，回读 ID、坐标、网络、层和宽度。
+
+
+### 最新检查点 · 2026-12-26 02:05 UTC · 在线插件优先
+
+用户要求禁用 LCEDA CLI，优先在线 EDA 窗口 + 插件。已核本地 repo 工作树与 main 同步到 7915db5。六份总控文档均存在。在线 online_sessions 当前返回空列表；本地可见 c6Route session 9738eae9-f085-49cd-a59e-5544ed31c0d5，PCB1_2 UUID 8588fff4e6b87ee4 实读 48 网、0 线、0 孔，但它不是在线会话证据。下一步完成在线插件配对并读取方法表、项目和板身份，之后才写板。当前未创建任何手工线段，未产出新的布线风格 Skill 结论。参考设计适合固定焊盘对候选包括 LED1:e6–R3:e12（网 $1N253，35.148 mil，2 LINE，0 VIA）；USB DP/DN 不作第一组普通练习。
