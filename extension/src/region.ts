@@ -182,7 +182,7 @@ function side(a: Point, b: Point, c: Point) {
   return Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
 }
 
-function segmentDistance(a: Segment, b: Segment) {
+export function segmentDistance(a: Segment, b: Segment) {
   if (side(a.start, a.end, b.start) * side(a.start, a.end, b.end) < 0 &&
       side(b.start, b.end, a.start) * side(b.start, b.end, a.end) < 0) return 0;
   return Math.min(pointDistance(a.start, b.start, b.end), pointDistance(a.end, b.start, b.end),

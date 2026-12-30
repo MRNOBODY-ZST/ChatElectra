@@ -286,10 +286,21 @@ export async function inspectLengthGroup(api: EDA, input: Query) {
   const refs = referenceNets.map(length);
   const referenceMeanMil = refs.length && refs.every((r): r is number => r !== null)
     ? refs.reduce((sum, r) => sum + r / refs.length, 0) : null;
+  // Moving only the shared reference cannot shrink the range between the
+  // longest and shortest member. Even a subset gives a valid lower bound.
+  const members = rows.filter(r => !referenceNets.includes(r.net));
+  const ordered = members.filter(r => r.comparable).sort((a,b) => a.centerlineMil - b.centerlineMil);
+  const low = ordered[0], high = ordered.at(-1);
+  const referenceOnlyBound = referenceMeanMil !== null && low && high && low !== high ? {
+    shortestNet: low.net, longestNet: high.net, included: ordered.length,
+    excluded: members.filter(r => !r.comparable).map(r => r.net),
+    bestPossibleWorstErrorMil: (high.centerlineMil - low.centerlineMil) / 2,
+    note: '不改变被比较各线时，只挪动公共基准所能达到的最坏绝对偏差下界。仅按可比的平面中心线估算。',
+  } : null;
   return { projectId: input.projectId, documentId: input.documentId, tabId: doc.tabId, unit: 'mil',
     basis: '按网合计直线及圆弧中心线，含盘内段，不含孔深。仅比较端点图可确认的双端单路径。几何估计，不能证明时延、实铜连通或 DRC。',
     referenceNets, referenceMeanMil, pairSkewMil: refs.length === 2 ? skew(referenceNets[0], referenceNets[1]) : null,
-    differentialPairs, equalLengthGroups, ratlineCalculation: calculation ?? 'unknown',
+    differentialPairs, equalLengthGroups, referenceOnlyBound, ratlineCalculation: calculation ?? 'unknown',
     nets: rows.map(row => ({ ...row, deviationMil: row.comparable && referenceMeanMil !== null
       ? row.centerlineMil - referenceMeanMil : null })) };
 }

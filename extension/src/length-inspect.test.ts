@@ -86,6 +86,14 @@ describe('inspectLengthGroup', () => {
     expect(find).toHaveBeenCalledWith(expect.objectContaining({ cursor: '4', net: 'DQ' }));
   });
 
+  it('shows when adjusting the reference alone cannot fix member skew', async () => {
+    const {api} = host({P:straight(100), N:straight(100), D0:straight(91), D1:straight(161),
+      open:{...straight(300),rat:true}});
+    const result=await inspectLengthGroup(api,{...query,nets:['P','N','D0','D1','open']});
+    expect(result.referenceOnlyBound).toMatchObject({shortestNet:'D0',longestNet:'D1',
+      bestPossibleWorstErrorMil:35, included:2, excluded:['open']});
+  });
+
   it('accepts a through via at the SMD center when the track starts on the other layer', async () => {
     const { api } = host({ VIP: { traces: [[2, 0, 0, 90, 0]], vias: [[0, 0]], pads: [[1, 0, 0], [2, 90, 0]] }, P: straight(70) });
     const result = await inspectLengthGroup(api, { ...target, nets: ['VIP', 'P'], referenceNets: ['VIP'] });
