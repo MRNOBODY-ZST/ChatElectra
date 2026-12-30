@@ -183,6 +183,8 @@ class RoundRecord(unittest.TestCase):
                         [row | {"path": "../../private.md"}], [row | {"quote": "从未写入主 Skill 的方法"}],
                         [row | {"reason": "token=private"}], [row | {"reason": "TODO"}]):
             self.write(transfer=invalid, fail=True)
+        self.assertIn("训练任务书", self.write(
+            transfer=[row | {"path": "chatelectra-agent/references/oshwhub-reroute.md"}], fail=True))
         self.write(skill=self.example["skill"] | {"decision": "revise"}, fail=True)
         self.write(transfer=[row | {"mode": "change"}],
                    skill=self.example["skill"] | {"decision": "add"}, fail=True)
@@ -199,6 +201,10 @@ class RoundRecord(unittest.TestCase):
         page.write_text(quote + "。\n", encoding="utf-8")
         self.git("add", "--", ".agents")
         self.git("commit", "-qm", "orphan page")
+        self.assertIn("直接链接", self.write(**draft, fail=True))
+        original = self.skill.read_text(encoding="utf-8")
+        self.skill.write_text(original + "`[电流](references/power.md)`\n", encoding="utf-8")
+        self.git("commit", "-qam", "example link only")
         self.assertIn("直接链接", self.write(**draft, fail=True))
         entry = self.skill.read_text(encoding="utf-8") + "[电流](references/power.md)\n"
         self.skill.write_text(entry, encoding="utf-8")

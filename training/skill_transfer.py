@@ -44,6 +44,8 @@ def validate_rows(rows, decision=None):
                     and value.isprintable() and "](" not in value and not PRIVATE.search(value),
                     "transfer." + key)
         require(TARGET.fullmatch(item["path"]), "transfer.path 应为正式 Skill 或其直接参考")
+        require(item["path"] != "chatelectra-agent/references/oshwhub-reroute.md",
+                "训练任务书不能替代日常设计方法")
         require(item["mode"] in {"change", "remove", "retain", "pending"}, "transfer.mode")
         require(len(normalize(item["quote"])) >= 8 and len(normalize(item["reason"])) >= 8,
                 "transfer 需要可定位的正文和具体理由")
@@ -129,6 +131,7 @@ def check_transfer(root, baseline, rows, *, revision="HEAD", decision=None, curr
         skill, page = TARGET.fullmatch(target).groups()
         entry = read(skill + "/SKILL.md")
         if page != "SKILL.md":
+            entry = re.sub(r"`[^`\n]*`", "", entry)
             require(re.search(r"(?<!!)\[[^\]\n]+\]\((?:\./)?" + re.escape(page) + r"(?:#[^)]*)?\)", entry),
                     "主 Skill 没有直接链接 " + target)
         quote = row["quote"]

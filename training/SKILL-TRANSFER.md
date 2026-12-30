@@ -32,7 +32,7 @@
 }
 ```
 
-- `path` 从 `.agents/skills/` 起算，限非 `learn-*` 的 `名称/SKILL.md` 或同一入口直接链接的 `名称/references/文件.md`。主入口采用普通 Markdown 相对链接。每条 `quote`、`reason` 各至少八个文字或数字，解释本轮实际证据，勿照抄示例。
+- `path` 从 `.agents/skills/` 起算，限非 `learn-*` 的 `名称/SKILL.md` 或同一入口直接链接的 `名称/references/文件.md`。主入口采用普通 Markdown 相对链接。仅用于训练的 `oshwhub-reroute.md` 和代码示例中的链接不算。每条 `quote`、`reason` 各至少八个文字或数字，解释本轮实际证据，勿照抄示例。
 - `change` 引用基线没有、已提交的新正文。只改空白、标点或写学习日志不算。新增、修订、合并、收窄、精简都以这个模式列出结果。
 - `remove` 引用已撤回的旧正文，另列仍然适用的 `change` 或 `retain` 方法。保留反例和恢复依据。
 - `retain`、`pending` 分别表示复用、证据不足。原文在基线和当前提交中都须存在。若同时有新增或修正，逐条列入数组，整体决定用实际改动。
