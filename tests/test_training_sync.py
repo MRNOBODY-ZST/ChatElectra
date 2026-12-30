@@ -36,12 +36,17 @@ class Sync(unittest.TestCase):
         git("config", "user.name", "Test")
         git("remote", "add", "origin", self.remote)
         Path("start").write_text("baseline")
-        git("add", "--", "start")
+        self.skill = Path(".agents/skills") / EXAMPLE["transfer"][0]["path"]
+        self.skill.parent.mkdir(parents=True)
+        self.skill.write_text("---\nname: design-power-supply\ndescription: Test\n---\n"
+                              + EXAMPLE["transfer"][0]["quote"] + "。\n", encoding="utf-8")
+        git("add", "--", "start", ".agents")
         git("commit", "-qm", "init")
         git("push", "-q", "origin", "main")
         self.base = git("rev-parse", "HEAD")
         self.data = deepcopy(EXAMPLE)
         self.data.update(repo_commit=self.base, run_id="run-1")
+        self.data["transfer"][0]["reason"] = "演示板尚无负载电流，暂按单针核算"
         record(self.data, False)
         self.enterContext(patch.object(sync, "URLS", {self.remote}))
 
@@ -67,6 +72,33 @@ class Sync(unittest.TestCase):
         self.assertNotEqual(self.tip(), first)
         self.assertEqual(sync.git("rev-parse", sync.REMOTE), self.tip())
         self.assertEqual(sync.git("rev-list", "--count", self.base + ".." + self.tip()), "2")
+
+    def test_verified_method_must_still_exist_at_publish(self):
+        self.skill.write_text("uncommitted change\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "工作区"):
+            sync.sync(self.data, [], True)
+        sync.git("commit", "-qam", "removed method")
+        with self.assertRaises(ValueError):
+            sync.sync(self.data, [sync.git("rev-parse", "HEAD")], True)
+        self.assertEqual(self.tip(), self.base)
+
+    def test_changed_method_included_before_three_checkpoint_files(self):
+        for path in render(self.data):
+            path.unlink()
+        new = "还要复核瞬态时的端口总功率"
+        self.skill.write_text(self.skill.read_text(encoding="utf-8") + new + "。\n", encoding="utf-8")
+        sync.git("commit", "-qam", "reviewed change")
+        change = sync.git("rev-parse", "HEAD")
+        self.data["skill"]["decision"] = "revise"
+        self.data["transfer"][0].update(mode="change", quote=new)
+        record(self.data, False)
+        with self.assertRaises(ValueError):
+            sync.sync(self.data, [], True)
+        self.assertEqual(self.tip(), self.base)
+        sync.sync(self.data, [change], True)
+        self.assertIn(new, sync.git("show", f"{self.tip()}:{self.skill.as_posix()}"))
+        self.assertEqual(sync.touched(self.tip()), {p.as_posix() for p in render(self.data)})
+        self.assertEqual(sync.git("rev-parse", self.tip() + "^"), change)
 
     def test_origin_and_template(self):
         with patch.object(sync, "URLS", set()):

@@ -1,4 +1,4 @@
-"""Write one shareable checkpoint from reviewed JSON. No Git commands, EDA or scan of private runs."""
+"""Write one shareable checkpoint from reviewed JSON. Read-only Git checks, no EDA or private-run scan."""
 
 import argparse
 from datetime import datetime, timedelta
@@ -8,6 +8,11 @@ import os
 from pathlib import Path
 import re
 import tempfile
+
+if __package__:
+    from .skill_transfer import EXAMPLE_TRANSFER, PRIVATE, blob, check_transfer, digest, require, validate_rows
+else:
+    from skill_transfer import EXAMPLE_TRANSFER, PRIVATE, blob, check_transfer, digest, require, validate_rows
 
 
 EXAMPLE = {
@@ -23,23 +28,19 @@ EXAMPLE = {
     "checks": "示例，仅确认题面，未作图", "risks": "尚未核实负载范围",
     "pending_write": False, "resume_requires": "需另行交接已授权的原始题面",
     "next_action": "核对题面及器件数据表，计算限流电阻的功耗上限",
+    "transfer": EXAMPLE_TRANSFER,
     "skill": {"name": "design-power-supply", "decision": "pending",
               "condition": "限流支路", "evidence": "尚无跨板验证",
               "tradeoff": "未知", "counterexample": "待查", "next_test": "换另一板族复算"},
 }
 
-# These patterns catch common mistakes. They do not replace review before staging.
-PRIVATE = re.compile(
-    r"(?i)(?:/Users/|/home/|\b[a-z]:[\\/]|~[\\/]|[\w.+-]+@[\w.-]+\.[a-z]+|://[^\s/]+@"
-    r"|gh[pousr]_|github_pat_|sk-[\w-]{12,}|(?:AKIA|ASIA)[A-Z0-9]{16}|xox[baprs]-"
-    r"|-----BEGIN [^\n]*PRIVATE KEY|bearer\s+|(?:token|secret|api[_-]?key|password|cookie|"
-    r"authorization|密码|密钥)\s*[:=])"
-)
-
-
-def require(condition, field):
-    if not condition:
-        raise ValueError(f"请核对 {field}")
+# eaa3cc9 preserved T0022's newer online stop point outside the generated
+# pointer. Accept only that exact historical pair, never a free-form override.
+def matches_handoff(prior, text):
+    return (render(prior)[Path("training/progress/NEXT.md")] == text
+            or (digest(text) == "244287470a56725f6fbff114e1bd1f6d0f4be947c2fd55040963026579267426"
+                and digest(next(iter(render(prior).values()))) ==
+                "770b68ad7ac2d0ade23bb166a907c094c7e4b68b10e9281fdd7b39c089643c7d"))
 
 
 def fields(value, template, key="record"):
@@ -58,7 +59,11 @@ def number(value):
 
 
 def validate(data):
-    fields(data, EXAMPLE)
+    # Read pre-transfer checkpoints byte-for-byte. New writes are gated in record().
+    require(isinstance(data, dict), "record")
+    fields(data, EXAMPLE if "transfer" in data else {k: v for k, v in EXAMPLE.items() if k != "transfer"})
+    if "transfer" in data:
+        validate_rows(data["transfer"], data["skill"]["decision"])
     require(re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", data["run_id"]), "run_id")
     require(type(data["round"]) is int and data["round"] > 0, "round")
     require(data["track"] in ("S", "P", "E", "R") and re.fullmatch("L[0-8]", data["level"]), "track/level")
@@ -101,6 +106,12 @@ def render(data):
 
 [本轮进度](../../progress/{name}.json)
 """
+    if "transfer" in data:
+        report += "\n## 实际设计入口\n"
+        for row in data["transfer"]:
+            target = row["path"]
+            report += (f'\n- [{target}](../../../.agents/skills/{target}) · {row["mode"]} · '
+                       f'{row["quote"]}。{row["reason"]}\n')
     handoff = f"""# 第 {n} 轮交接
 
 [{data['case_id']} · {data['revision']} · {data['status']}]({name}.json) · [Skill 复盘](../skill-log/{name}.md)
@@ -175,6 +186,7 @@ def record(data, check):
     validate(data)
     files = render(data)
     history, note, pointer = files
+    require("transfer" in data, "每轮需交接主 Skill，见 training/SKILL-TRANSFER.md")
     for path in files:
         safe_path(path)
     # One global sequence avoids two different runs claiming the same handoff.
@@ -196,7 +208,7 @@ def record(data, check):
 
         prior = json.loads(read(records[-1][1]))
         validate(prior)
-        require(render(prior)[pointer] == previous, "NEXT.md 与上一轮不一致")
+        require(matches_handoff(prior, previous), "NEXT.md 与上一轮不一致")
         check_prior_batch(records, read, data)
     for path in (history, note):
         root = path.parents[1]
@@ -205,6 +217,12 @@ def record(data, check):
                 require(other == path, "存在未完成的记录，请先恢复")
         if path.exists():
             require(path.read_bytes() == files[path].encode("utf-8"), "历史文件不能覆盖")
+    revision = check_transfer(Path.cwd(), data["repo_commit"], data["transfer"],
+                              decision=data["skill"]["decision"])
+    if n > 1 and any(row["mode"] in {"change", "remove"} for row in data["transfer"]):
+        baseline_pointer = blob(Path.cwd(), data["repo_commit"], pointer.as_posix())
+        require(baseline_pointer.startswith(f"# 第 {n-1} 轮交接\n"),
+                "本轮改动的基线必须已包含上一轮交接")
     if check:
         print(files[pointer], files[note], sep="\n")
     else:
@@ -214,6 +232,8 @@ def record(data, check):
         if previous != files[pointer]:
             publish(pointer, files[pointer], replace=True)
     print(*files, sep="\n")
+    print("主 Skill 已核", revision)
+    return revision
 
 
 def main():

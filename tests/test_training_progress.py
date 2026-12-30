@@ -1,12 +1,14 @@
 """Exercise the checkpoint CLI in disposable workspaces only."""
 
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "training" / "record_round.py"
@@ -20,11 +22,29 @@ class RoundRecord(unittest.TestCase):
         self.training = self.root / "training"
         self.training.mkdir()
         shutil.copyfile(SCRIPT, self.training / SCRIPT.name)
+        shutil.copyfile(SCRIPT.with_name("skill_transfer.py"), self.training / "skill_transfer.py")
+        self.enterContext(patch.dict(os.environ, {"GIT_CONFIG_COUNT": "0", "GIT_CONFIG_GLOBAL": os.devnull,
+                                                  "GIT_CONFIG_NOSYSTEM": "1"}))
         self.input = self.root / "summary.json"
         self.example = json.loads(self.invoke("--example"))
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.invalid")
+        row = self.example["transfer"][0]
+        self.skill = self.root / ".agents/skills" / row["path"]
+        self.skill.parent.mkdir(parents=True)
+        self.skill.write_text("---\nname: design-power-supply\ndescription: Test\n---\n"
+                              + row["quote"] + "。\n", encoding="utf-8")
+        self.git("add", "--", ".agents")
+        self.git("commit", "-qm", "baseline")
+        self.example["repo_commit"] = self.git("rev-parse", "HEAD")
+        row["reason"] = "演示板尚无负载电流，暂按单针核算"
         self.progress = self.training / "progress/demo-01/0001.json"
         self.log = self.training / "skill-log/demo-01/0001.md"
         self.pointer = self.training / "progress/NEXT.md"
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
 
     def invoke(self, *args, fail=False):
         result = subprocess.run([sys.executable, "training/record_round.py", *args],
@@ -152,3 +172,58 @@ class RoundRecord(unittest.TestCase):
         self.write(pending_write=True, fail=True, **done)
         self.write(**done)
         self.assertIn("done", self.pointer.read_text(encoding="utf-8"))
+
+    def test_requires_real_reachable_production_method_before_record(self):
+        row = self.example["transfer"][0]
+        data = dict(self.example)
+        del data["transfer"]
+        self.input.write_text(json.dumps(data), encoding="utf-8")
+        self.invoke(self.input.name, fail=True)
+        for invalid in ([], [row, row], [row | {"path": "learn-power-layout/SKILL.md"}],
+                        [row | {"path": "../../private.md"}], [row | {"quote": "从未写入主 Skill 的方法"}],
+                        [row | {"reason": "token=private"}], [row | {"reason": "TODO"}]):
+            self.write(transfer=invalid, fail=True)
+        self.write(skill=self.example["skill"] | {"decision": "revise"}, fail=True)
+        self.write(transfer=[row | {"mode": "change"}],
+                   skill=self.example["skill"] | {"decision": "add"}, fail=True)
+        self.assertFalse(self.pointer.exists())
+
+    def test_change_requires_new_prose_and_link_in_committed_tree(self):
+        row = self.example["transfer"][0]
+        page = self.skill.parent / "references/power.md"
+        page.parent.mkdir()
+        quote = "逐一比较单针和整组电流的上限"
+        draft = dict(skill=self.example["skill"] | {"decision": "revise"},
+                     transfer=[row | {"path": "design-power-supply/references/power.md",
+                                      "quote": quote, "mode": "change"}])
+        page.write_text(quote + "。\n", encoding="utf-8")
+        self.git("add", "--", ".agents")
+        self.git("commit", "-qm", "orphan page")
+        self.assertIn("直接链接", self.write(**draft, fail=True))
+        entry = self.skill.read_text(encoding="utf-8") + "[电流](references/power.md)\n"
+        self.skill.write_text(entry, encoding="utf-8")
+        self.assertIn("工作区", self.write(**draft, fail=True))
+        page.write_text(f"<!-- {quote} -->\n", encoding="utf-8")
+        self.git("commit", "-qam", "comment only")
+        self.assertIn("正文", self.write(**draft, fail=True))
+        page.write_text(quote + "。\n", encoding="utf-8")
+        self.git("commit", "-qam", "reviewed rule")
+        self.write(**draft)
+        self.assertIn(quote, self.log.read_text(encoding="utf-8"))
+        self.git("add", "training/progress", "training/skill-log")
+        self.git("commit", "-qm", "checkpoint")
+        self.write(round=2, **draft, fail=True)  # cannot re-use a stale baseline
+        self.write(round=2, repo_commit=self.git("rev-parse", "HEAD"), **draft, fail=True)
+
+    def test_retraction_requires_evidence_and_a_remaining_method(self):
+        row = self.example["transfer"][0]
+        change = dict(skill=self.example["skill"] | {"decision": "remove"},
+                      transfer=[row | {"mode": "remove"}])
+        self.write(**change, fail=True)
+        new = "分别核对端口总功率和瞬态负载"
+        change["transfer"].append(row | {"mode": "change", "quote": new})
+        self.write(**change, fail=True)
+        text = self.skill.read_text(encoding="utf-8")
+        self.skill.write_text(text.replace(row["quote"], new), encoding="utf-8")
+        self.git("commit", "-qam", "replace withdrawn advice")
+        self.write(**change)
