@@ -48,8 +48,13 @@ def review(key, *, current=False):
     # Only byte-equivalent pre-gate notes may be restored without a receipt.
     if not (ROOT / proof).exists():
         require(not current, "当前结项缺少同名凭据，历史案例只能用于恢复")
+        # A range alone can include an earlier import on a parallel main.
+        # Check only descendants of the frozen snapshot, including reverted edits.
+        git(ROOT, "merge-base", "--is-ancestor", LEGACY, head)
         require(blob(ROOT, LEGACY, source, optional=True) == text
-                and not git(ROOT, "log", "-1", "--format=%H", f"{LEGACY}..{head}", "--", source, proof),
+                and blob(ROOT, head, source, optional=True) == text
+                and not git(ROOT, "log", "-1", "--ancestry-path", "--full-history",
+                            "--format=%H", f"{LEGACY}..{head}", "--", source, proof),
                 "新增或修订案例缺少 " + proof)
         return document, {"legacy": LEGACY}
     require(normalize(prose(text)) and not PRIVATE.search(text), "案例正文或敏感字段")

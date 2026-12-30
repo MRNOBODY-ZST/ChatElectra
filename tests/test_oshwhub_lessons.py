@@ -166,3 +166,30 @@ def test_current_transfer_checks_issued_head_and_worktree(notes):
     assert proof["verified_commit"] == issued
     assert proof["current_commit"] == head
     assert proof["changed"]
+
+
+def test_restore_after_earlier_snapshot_merged_on_another_branch(notes, monkeypatch):
+    # main first imported an older snapshot, then merged the later LEGACY
+    # checkpoint. An earlier merge touching this path is not a new revision.
+    git("switch", "-qc", "study")
+    git("add", "training")
+    git("commit", "-qm", "first lesson")
+    first = git("rev-parse", "HEAD")
+    git("commit", "--allow-empty", "-qm", "last pre-gate snapshot")
+    monkeypatch.setattr(lessons, "LEGACY", git("rev-parse", "HEAD"))
+    git("switch", "-q", "main")
+    git("merge", "--no-ff", "-qm", "first import", first)
+    git("merge", "--no-ff", "-qm", "final import", "study")
+    assert lessons.check(KEY, transfer_only=True)["legacy"] == lessons.LEGACY
+    with pytest.raises(ValueError, match="历史案例"):
+        lessons.check(KEY, current=True, transfer_only=True)
+    original = notes.read_bytes()
+    notes.write_bytes(original + b"revision\n")
+    git("commit", "-qam", "post-gate edit")
+    notes.write_bytes(original)
+    with pytest.raises(ValueError, match="缺少"):
+        lessons.check(KEY, transfer_only=True)
+    git("commit", "-qam", "restore bytes without receipt")
+    with pytest.raises(ValueError, match="缺少"):
+        lessons.check(KEY, transfer_only=True)
+    assert not lessons.local_library.library_path().exists()
