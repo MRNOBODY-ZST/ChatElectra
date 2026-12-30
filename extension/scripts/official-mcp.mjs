@@ -1,10 +1,18 @@
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { once } from 'node:events';
 
+export function resolveCli(executable, platform = process.platform, exists = existsSync) {
+  if (executable !== 'lceda-pro') return executable;
+  if (process.env.CHATELECTRA_LCEDA_CLI) return process.env.CHATELECTRA_LCEDA_CLI;
+  const mac = '/Applications/嘉立创EDA(专业版).app/Contents/MacOS/LCEDA-Pro';
+  return platform === 'darwin' && exists(mac) ? mac : executable;
+}
+
 // MCP stdio uses one JSON-RPC message per line. The Windows CLI also emits blank lines.
 export function connect(executable, timeout) {
-  const command = executable === 'lceda-pro' ? process.env.CHATELECTRA_LCEDA_CLI || executable : executable;
+  const command = resolveCli(executable);
   const child = spawn(command, ['--mcp', 'stdio'], { windowsHide: true, stdio: 'pipe' });
   const input = createInterface({ input: child.stdout, crlfDelay: Infinity });
   const pending = new Map();
