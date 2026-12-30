@@ -101,3 +101,34 @@ describe('single-layer ordinary trace planner', () => {
     }
   });
 });
+
+describe('bounded obstacle index', () => {
+  it('finds a verified detour on a dense board within the original budgets', () => {
+    const obstacles = [obs('wall', 398, 0, 402, 390)];
+    for (let y = 10; y < 210; y += 20) {
+      for (let x = 12; x < 795; x += 16) obstacles.push(obs(x + '-' + y, x - 2, y - 2, x + 2, y + 2));
+    }
+    const input = { start: p(25, 300), end: p(775, 300), bounds: box(0, 0, 800, 600),
+      widthMil: 6, clearanceMil: 4, gridMil: 10, maxStates: 20000, obstacles };
+    const route = planTrace(input);
+    verify(input, route);
+    expect(route.expandedStates).toBeLessThanOrEqual(input.maxStates);
+    expect(route.obstacleChecks).toBeLessThan(2_000_000);
+    expect(route.blockerIds).toContain('wall');
+    expect(route.bendCount).toBe(2);
+    expect(planTrace({ ...input, obstacles: obstacles.toReversed() }).points).toEqual(route.points);
+    expect(planTrace({ ...input, directOnly: true }).reason).toBe('trace-gap-obstructed');
+  });
+
+  it('keeps tangencies closed and sub-grid corners visible across tree partitions', () => {
+    const distant = Array.from({ length: 80 }, (_, i) => obs('pad-' + i, i, 0, i + 1, 1));
+    for (const wall of [obs('touch', 54, 34, 55, 38), obs('thin', 33.99, 29.99, 34, 30)]) {
+      const original = planTrace({ ...base, obstacles: [wall] });
+      const input = { ...base, obstacles: [...distant, wall] };
+      const route = planTrace(input);
+      verify(input, route);
+      expect(route.points).toEqual(original.points);
+      expect(route.blockerIds).toContain(wall.id);
+    }
+  });
+});
