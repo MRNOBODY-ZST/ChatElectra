@@ -56,23 +56,10 @@ async function run(settings, report) {
   try {
     const server = await stage('initialize', () => initialize(client, 'chatelectra-smoke'));
     report.server = { ...server.serverInfo, protocolVersion: server.protocolVersion };
-    const tools = await stage('tools/list', async () => {
-      const tools = [];
-      const seen = new Set();
-      let cursor;
-      do {
-        if (seen.has(cursor)) throw new Error('tools/list 返回重复游标');
-        seen.add(cursor);
-        const page = await client.request('tools/list', cursor ? { cursor } : {});
-        if (!Array.isArray(page.tools)) throw new Error('tools/list 缺少 tools 数组');
-        tools.push(...page.tools);
-        cursor = page.nextCursor;
-      } while (cursor);
-      return tools;
-    });
+    const tools = await stage('tools/list', client.listTools);
     report.tools = tools.map(tool => tool.name);
     for (const [name, keys] of [['lceda-pro.help',['path']], ['lceda-pro.call',['path','input']]]) {
-      const properties = tools.find(tool => tool.name === name)?.inputSchema?.properties;
+      const properties = (await client.getTool(name)).inputSchema?.properties;
       if (!properties || !keys.every(key => key in properties)) throw new Error('缺少预期工具契约 ' + name);
     }
     const help = await stage('help.invoke', () => call('lceda-pro.help', { path: 'invoke' }));
