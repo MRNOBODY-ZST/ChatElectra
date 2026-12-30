@@ -55,3 +55,4 @@ class WireGeometry(unittest.TestCase):
         self.assertEqual((page["wires"], page["zeroLengthCount"]), (145,18))
         self.assertEqual(page["segments"] + page["nonWireLines"], 273)
         self.assertEqual(page["unrepresentedWires"], [])
+        self.assertEqual(len(page["zeroOnlyWires"]), 18)

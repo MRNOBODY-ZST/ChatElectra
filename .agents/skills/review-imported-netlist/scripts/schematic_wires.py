@@ -61,6 +61,7 @@ def screen(records, limit):
         segments.append(LineString([(x, y), (u, v)]))
         records_by_index.append((uid, group))
 
+    zero_only = represented - {group for _, group in records_by_index}
     counts, samples = Counter(), []
     tree = STRtree(segments)
     for i, a in enumerate(segments):
@@ -89,7 +90,7 @@ def screen(records, limit):
                                 "wireIds": [g, h], "coordinates": list(hit.coords)})
     return {"wires": len(wires), "segments": len(segments), "zeroLengthCount": len(zero),
             "zeroLengthIds": zero[:limit], "nonWireLines": len(lines)-len(segments)-len(zero),
-            "unrepresentedWires": sorted(wires-represented), "contacts": dict(sorted(counts.items())),
+            "zeroOnlyWires": sorted(zero_only), "unrepresentedWires": sorted(wires-represented), "contacts": dict(sorted(counts.items())),
             "samples": samples, "omittedSamples": sum(counts.values())-len(samples)}
 
 
