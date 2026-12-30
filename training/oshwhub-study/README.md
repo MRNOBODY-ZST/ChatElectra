@@ -2,6 +2,29 @@
 
 [当前交接](../progress/NEXT.md) · [覆盖清单](../../docs/PCB-Training-Coverage.md) · [任务清单](TODO.md) · [选题表](projects.md)
 
+## 在 Mac 上接手 M2C7 之后的训练
+
+切到包含本文件和[轻量迁移包](ChatElectra-Mac-Lite.zip)的 `codex/self-study-20261225` 分支，保留完整 Git 历史。交接基线为 `b9504301171bddd14041895135b1b1601cfd75c3`。在仓库根目录用 macOS 终端运行以下命令，校验[压缩包摘要](ChatElectra-Mac-Lite.zip.sha256)和解压后的文件。
+
+```sh
+(
+  set -eu
+  git merge-base --is-ancestor b9504301171bddd14041895135b1b1601cfd75c3 HEAD
+  cd training/oshwhub-study
+  shasum -a 256 -c ChatElectra-Mac-Lite.zip.sha256
+  mkdir -p "$HOME/Downloads"
+  unpack="$(mktemp -d "$HOME/Downloads/ChatElectra.XXXXXXXX")"
+  unzip -q ChatElectra-Mac-Lite.zip -d "$unpack"
+  cd "$unpack/ChatElectra-Mac"
+  shasum -a 256 -c SHA256SUMS.txt
+  printf '%s\n' "$PWD"
+)
+```
+
+让 Codex 在仓库根目录完整读取输出目录里的 `PROMPT.md`。将任务书中的 `HANDOFF` 设为刚才打印的实际目录，跳过重复克隆。先审阅 `restore_knowledge.py`，用仓库外的 Python 虚拟环境执行恢复。完整恢复应读回 22 篇当前案例、27 个修订和 146 个项目知识片段。只用 `lessons/` 的当前文件重建会遗漏历史版本。已有库不一致时保留原库，另选空路径。若工作树已有更新案例，先在交接基线的独立工作树核验旧库，避免回退新内容。
+
+包中只有任务书、启动说明、脱敏案例修订、恢复脚本和校验清单。私有工程、截图和密钥留在本机。仅恢复环境无需启动训练。获委托继续时，按任务书另开一批，保留 M2C7 的结项结果。
+
 ## 连续训练与知识库
 
 当前连续系列按[阶段计划](PLAN.md)依次练固定布局复布、固定框打乱重排和自主板框，使用[单批任务书](REROUTE.md)。下方的 W01 等历史练习保留独立进度。先查[候选经验](../../.agents/skills/learn-routing-style/references/oshwhub-lessons.md)，评审按当前问题查本地案例。按板族记录跨板验证，原始证据留在本机。每轮只把脱敏复盘放到 `lessons/`，案例文件名去掉 `.md` 就是文档 ID。
