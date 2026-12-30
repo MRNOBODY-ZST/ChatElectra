@@ -71,6 +71,13 @@ def candidates(snapshot, plan):
         require(not any(overlaps(envelope, other) for other in envelopes), "moving envelopes overlap")
         envelopes.append(envelope)
         origins.append((part, *xy(part)))
+    # Inputs contain only the selected same-side group. Fixed pads must
+    # still lie within the supplied keep-aways in this exact readback.
+    for ref in pins.keys() - moves.keys():
+        for pad in pins[ref].values():
+            pos = xy(pad)
+            require(any(covers(obstacle, pos+pos) for obstacle in fixed),
+                    f"fixed pad outside current obstacle coverage: {ref}")
     pairs = plan["pairs"]
     require(isinstance(pairs, list) and pairs, "select physical pin pairs")
     vectors, seen = [], set()

@@ -39,12 +39,19 @@ class Placement(unittest.TestCase):
         self.assertEqual(result["baseline"]["straightMil"], [497.8,382.8])
 
     def test_boundary_contact_and_no_grid_candidate(self):
-        self.plan.update(dx=[-30,30,10], dy=[0,0,1], obstacles=[[590,300,620,335]])
+        self.plan.update(dx=[-30,30,10], dy=[0,0,1], obstacles=[*self.plan["obstacles"],[590,300,620,335]])
         result = self.solve()
         self.assertEqual(result["best"][0]["deltaMil"], [-20,0])
         self.assertEqual(result["grid"], {"blocked":1,"eligible":6,"outside":0})
         self.plan["bounds"] = [0,0,850,500]
         self.assertEqual(self.solve(1)["status"], "no-grid-candidate")
+
+    def test_moved_anchor_cannot_hide_behind_stale_keepaway(self):
+        part = self.snapshot["components"][0]
+        for point in [part,*part["pins"]]:
+            point["x"] += 537.8
+            point["y"] -= 110
+        self.assertIn("fixed pad",self.solve(2)["reason"])
 
     def test_invalid_inputs_are_not_authority_to_move(self):
         for changes in ({"boardId":"stale"}, {"pairs":[["R1","2","J1","1","UART_TX_DUT"]]},
