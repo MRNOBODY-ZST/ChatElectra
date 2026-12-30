@@ -264,3 +264,73 @@ class Workbench(unittest.TestCase):
                 self.assertEqual(result["board"], "-board")
                 applied = workbench_mcp.call_action("apply_route_copy",{**request,"baselineId":"a"*64,"requestId":"-apply"})
                 self.assertEqual(applied["request-id"],"-apply")
+
+
+class EditorControls(unittest.TestCase):
+    project={"session":"s","projectId":"p"}
+    doc={**project,"documentId":"d"}
+    pcb={"session":"s","boardId":"b"}
+    settings={"corner":"arc90","singleSide":False,"gapMil":6,"minAmplitudeMil":8,"additionalLengthMil":0}
+
+    def test_catalog_binds_session_and_forwards_only_structured_editor_parameters(self):
+        examples={
+            "list_editor_pages":{"session":"s"},
+            "switch_editor_page":{**self.project,"direction":"previous"},
+            "open_pcb_preview":{**self.project,"boardId":"b","mode":"3d"},
+            "inspect_schematic_filters":self.doc,
+            "set_schematic_filters":{**self.doc,"filters":[{"key":"wire","selectable":False}]},
+            "inspect_pcb_filters":self.pcb,
+            "set_pcb_filters":{**self.pcb,"filters":[{"key":"TRACK","selectable":True,"visible":False}]},
+            "set_pour_visibility":{**self.pcb,"visible":False},
+            "inspect_pcb_layers":self.pcb,
+            "set_pcb_layers":{**self.pcb,"layers":[{"id":3,"visible":False}],"activeLayerId":2},
+            "pcb_tuning":{**self.pcb,"action":"differential","settings":self.settings},
+            "list_editor_commands":{**self.doc,"query":"铺铜","offset":0,"limit":100},
+            "run_editor_command":{**self.doc,"command":"edit","confirm":"edit"},
+        }
+        tools={tool["name"]:tool for tool in workbench_mcp.TOOLS}
+        self.assertEqual(set(examples),workbench_mcp.EDITOR_ACTIONS)
+        for name,args in examples.items():
+            with self.subTest(name=name), patch.object(workbench_mcp.subprocess,"run",
+                    return_value=subprocess.CompletedProcess([],0,'{"ok":true}','')) as run:
+                self.assertIn("session",tools[name]["inputSchema"]["required"])
+                self.assertFalse(tools[name]["inputSchema"]["additionalProperties"])
+                self.assertEqual(tools[name]["annotations"]["readOnlyHint"],name.startswith(("inspect_","list_")))
+                self.assertEqual(workbench_mcp.call_action(name,args),{"ok":True})
+                self.assertEqual(Path(run.call_args.args[0][1]).name,"board-view.mjs")
+                self.assertEqual(run.call_args.args[0][-1],name)
+                self.assertEqual(json.loads(run.call_args.kwargs["input"]),args)
+                with patch.object(workbench_mcp,"BINDING",{"session":"s","boards":{"b"}}), self.assertRaisesRegex(ValueError,"outside"):
+                    workbench_mcp.call_action(name,args)
+                for invalid in ({k:v for k,v in args.items() if k!="session"},{**args,"session":" "},{**args,"code":"return 1"}):
+                    with self.assertRaises(ValueError):
+                        workbench_mcp.call_action(name,invalid)
+                run.assert_called_once()
+
+    def test_bad_controls_are_rejected_before_launch(self):
+        actions={
+            "switch_editor_page":(self.project,[{},{"direction":"up"},{"documentId":"p","tabId":"t"}]),
+            "open_pcb_preview":({**self.project,"boardId":"b"},[{"mode":"pdf"}]),
+            "set_schematic_filters":(self.doc,[{"filters":[{"key":"wire","visible":True}]}]),
+            "set_pcb_filters":(self.pcb,[{"filters":value} for value in (
+                [],[{}],[{"key":"VIA"}],[{"key":"PAD","visible":False}]*2,
+                [{"key":"VIA","visible":True,"extra":False}],[{"key":"VIA","selectable":1}])]),
+            "set_pour_visibility":(self.pcb,[{"visible":1},{"visible":"false"}]),
+            "set_pcb_layers":(self.pcb,[{},{"activeLayerId":0},{"activeLayerId":True},{"layers":[]},
+                {"layers":[{"id":3,"visible":False}]*2},{"layers":[{"id":2,"visible":1}]},
+                {"layers":[{"id":1,"visible":True,"locked":False}]}]),
+            "pcb_tuning":(self.pcb,[
+                {"action":"draw"},{"action":"inspect","nets":["n","n"]},{"action":"cancel","nets":[]},
+                {"action":"routeDifferential","settings":self.settings},
+                *({"action":"single","settings":{**self.settings,**bad}} for bad in (
+                    {"extra":0},{"targetLengthMil":3},{"singleSide":0},{"corner":"bad"},{"gapMil":0},
+                    {"minAmplitudeMil":float("inf")},{"additionalLengthMil":float("nan")}))]),
+            "list_editor_commands":(self.doc,[{"offset":-1},{"limit":True},{"limit":101},{"query":" "},{"query":"q"*129}]),
+            "run_editor_command":({**self.doc,"command":"edit"},[{"args":{}},{"confirm":"other"},{"command":{}},{"command":" "}]),
+        }
+        with patch.object(workbench_mcp.subprocess,"run") as run:
+            for name,(args,invalid) in actions.items():
+                for fields in invalid:
+                    with self.subTest(name=name,fields=fields), self.assertRaises(ValueError):
+                        workbench_mcp.call_action(name,{**args,**fields})
+            run.assert_not_called()

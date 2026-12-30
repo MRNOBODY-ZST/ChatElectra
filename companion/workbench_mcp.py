@@ -46,6 +46,60 @@ def descriptor(name, description, properties, optional=(), read_only=True, destr
             "annotations":{"readOnlyHint":read_only,"destructiveHint":destructive}}
 
 
+EDITOR_PROJECT = {"session":PLAN["session"],"projectId":TEXT}
+EDITOR_BOARD = {"session":PLAN["session"],"boardId":PLAN["boardId"]}
+BOOLEAN = {"type":"boolean"}
+LAYER_ID = {"type":"integer","minimum":1}
+FILTER_FIELDS = {"key":TEXT,"selectable":BOOLEAN,"visible":BOOLEAN}
+TUNING_SETTINGS = {
+    "type":"object","additionalProperties":False,
+    "required":["corner","singleSide","gapMil","minAmplitudeMil"],
+    "properties":{
+        "corner":{"type":"string","enum":["line45","line90","arc90"]},"singleSide":BOOLEAN,
+        "gapMil":{"type":"number","exclusiveMinimum":0,"description":"蛇形线相邻折返段的间距，单位 mil。"},
+        "minAmplitudeMil":{"type":"number","exclusiveMinimum":0},
+        "additionalLengthMil":{"type":"number","minimum":0},"targetLengthMil":{"type":"number","exclusiveMinimum":0}
+    }
+}
+EDITOR_TOOLS = [
+    descriptor("list_editor_pages","列出当前工程 PCB、原理图页和已打开的设计与预览标签，返回分屏顺序和实际焦点 active。可传 projectId 核对工程。",
+               EDITOR_PROJECT,("projectId",)),
+    descriptor("switch_editor_page","从 documentId、tabId、direction 中选一个。传 PCB 或图页 UUID 打开编辑画布，传标签 ID 激活已开页，或按分屏顺序循环切换并核对焦点。",
+               {**EDITOR_PROJECT,"documentId":TEXT,"tabId":TEXT,"direction":{"type":"string","enum":["next","previous"]}},
+               ("documentId","tabId","direction"),read_only=False),
+    descriptor("open_pcb_preview","从当前活动 PCB 打开 2D 或 3D 预览并核对标签。用 switch_editor_page 传源板 documentId 返回编辑页。预览页就绪不代表模型已全部加载。",
+               {**EDITOR_PROJECT,"boardId":PLAN["boardId"],"mode":{"type":"string","enum":["2d","3d"]}},read_only=False),
+    descriptor("inspect_schematic_filters","从当前活动原理图页读取本窗口所有原理图页共用的选择过滤项及 selectable 状态。",
+               {**EDITOR_PROJECT,"documentId":TEXT}),
+    descriptor("set_schematic_filters","从当前活动原理图页按 key 设置选择过滤。影响本窗口所有原理图页，可能清空现有选区，返回实际过滤状态。",
+               {**EDITOR_PROJECT,"documentId":TEXT,"filters":{"type":"array","minItems":1,"maxItems":17,"items":{
+                   "type":"object","properties":{"key":TEXT,"selectable":BOOLEAN},"required":["key","selectable"],
+                   "additionalProperties":False}}},read_only=False),
+    descriptor("inspect_pcb_filters","读取当前 PCB 的对象过滤项，返回可操作的 key 及各项支持的 selectable、visible 状态。",EDITOR_BOARD),
+    descriptor("set_pcb_filters","按 inspect_pcb_filters 返回的 key 修改对象过滤。每个 key 仅传一次，至少指定 selectable 或 visible。核对回读及关联变化。",
+               {**EDITOR_BOARD,"filters":{"type":"array","minItems":1,"maxItems":35,"items":{
+                   "type":"object","properties":FILTER_FIELDS,"required":["key"],"minProperties":2,
+                   "additionalProperties":False}}},read_only=False),
+    descriptor("set_pour_visibility","设置当前 PCB 的铺铜显示并回读过滤状态，不重铺、不改铜。",
+               {**EDITOR_BOARD,"visible":BOOLEAN},read_only=False),
+    descriptor("inspect_pcb_layers","读取当前 PCB 的活动层、各图层 ID 和可见状态。",EDITOR_BOARD),
+    descriptor("set_pcb_layers","设置当前 PCB 的活动层或各层显隐并回读。activeLayerId 和 layers 至少给一项，层 ID 取自 inspect_pcb_layers，每层只传一次。",
+               {**EDITOR_BOARD,"activeLayerId":LAYER_ID,"layers":{"type":"array","minItems":1,"items":{
+                   "type":"object","properties":{"id":LAYER_ID,"visible":BOOLEAN},"required":["id","visible"],
+                   "additionalProperties":False}}},("activeLayerId","layers"),read_only=False),
+    descriptor("pcb_tuning","inspect 只读差分对、等长组与整网长度，可用 nets 补充网络。single、differential 进入单线或差分等长交互，settings 的附加长度和目标总长互斥。routeDifferential 启动差分布线。需在画布选线完成，cancel 退出当前交互，不撤销已完成的布线。",
+               {**EDITOR_BOARD,"action":{"type":"string","enum":["inspect","single","differential","routeDifferential","cancel"]},
+                "settings":TUNING_SETTINGS,"nets":{"type":"array","uniqueItems":True,"items":TEXT}},("settings","nets"),read_only=False),
+    descriptor("list_editor_commands","按当前工程和活动文档 UUID 查询编辑器命令，支持关键字和分页。先核对可用状态、作用与确认要求。",
+               {**EDITOR_PROJECT,"documentId":TEXT,"query":{**TEXT,"maxLength":128},
+                "offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":100}},
+               ("query","offset","limit")),
+    descriptor("run_editor_command","仅按 list_editor_commands 返回的 command 执行允许的按钮操作。需额外确认的本地编辑动作经授权后传同名 confirm。dispatched 仅表示已发送，请另行核对实际结果。",
+               {**EDITOR_PROJECT,"documentId":TEXT,"command":TEXT,"confirm":TEXT},("confirm",),read_only=False,destructive=True),
+]
+EDITOR_ACTIONS = {tool["name"] for tool in EDITOR_TOOLS}
+
+
 TOOLS = [
     descriptor("list_visible_eda_sessions","首次接入时列出当前存活的可见 EDA 窗口，返回 session、工程路径和标题。按用户指定的工程选择会话后，再调用 inspect_active_board。",{}),
     descriptor("create_local_project","用 0.8.0+ 插件在本机已有父目录创建 EPRJ3 工程及首块空白 Board。按返回路径用 open_local_project 打开可见窗口。同次插件激活内重试沿用 requestId，重启或结果未知时先查目录，避免重复创建。",
@@ -58,6 +112,7 @@ TOOLS = [
                {"session":TEXT,"projectId":TEXT},("projectId",)),
     descriptor("open_project_board","用 0.7.0+ 插件按工程 UUID 和 PCB UUID 打开并激活目标标签，返回实际回读的文档。",
                {"session":TEXT,"projectId":TEXT,"boardId":TEXT},read_only=False),
+    *EDITOR_TOOLS,
     descriptor("capture_board_view","用插件读取指定活动 PCB 当前渲染的图像。返回原生 MCP 图片和 PNG/JPEG 字节摘要，保持当前视口。",
                {"session":TEXT,"boardId":TEXT}),
     descriptor("locate_board_object","在活动 PCB 中定位图元、保留选区，只返回定位确认。省略 scaleRatio 时按图元边界适配，支持 0.6.1。0.7.0+ 可按指定倍率定点缩放并返回原生视口边界。要看画面可用 show_board_object。",
@@ -113,6 +168,60 @@ def string_flag(flag, value):
     return [flag + "=" + value] if value.startswith("-") else [flag, value]
 
 
+def validate_editor_arguments(name, args, properties):
+    # Some stdio clients skip schema validation. Keep tool inputs structured
+    # before spawning the CLI. The plugin checks live capabilities and scope.
+    for key, value in args.items():
+        field = properties[key]
+        if field["type"] == "string" and (not isinstance(value,str) or not value.strip() or
+                ("enum" in field and value not in field["enum"]) or ("maxLength" in field and len(value)>field["maxLength"])):
+            raise ValueError("invalid "+key)
+        if field["type"] == "integer" and (type(value) is not int or not field["minimum"]<=value<=field.get("maximum",2**53-1)):
+            raise ValueError("invalid "+key)
+        if field["type"] == "boolean" and type(value) is not bool:
+            raise ValueError("invalid "+key)
+    if name=="switch_editor_page" and len({"documentId","tabId","direction"} & args.keys())!=1:
+        raise ValueError("choose one of documentId, tabId or direction")
+    if name=="run_editor_command" and "confirm" in args and args["confirm"]!=args["command"]:
+        raise ValueError("confirm must match command")
+    if name=="set_pcb_layers":
+        layers=args.get("layers",[])
+        if not isinstance(layers,list) or (not layers and ("layers" in args or "activeLayerId" not in args)):
+            raise ValueError("specify activeLayerId or a nonempty layers list")
+        seen=set()
+        for layer in layers:
+            if not isinstance(layer,dict) or set(layer)!={"id","visible"} or type(layer["id"]) is not int or \
+                    not 1<=layer["id"]<=2**53-1 or layer["id"] in seen or type(layer["visible"]) is not bool:
+                raise ValueError("expected distinct layer ids and boolean visibility")
+            seen.add(layer["id"])
+    if name in ("set_pcb_filters","set_schematic_filters"):
+        filters=args["filters"]
+        keys=properties["filters"]["items"]["properties"].keys()
+        if not isinstance(filters,list) or not 1<=len(filters)<=properties["filters"]["maxItems"]:
+            raise ValueError("invalid filters")
+        seen=set()
+        for item in filters:
+            if not isinstance(item,dict) or item.keys()-keys or len(item)<2 or not isinstance(item.get("key"),str) or \
+                    not item["key"].strip() or item["key"] in seen or any(type(v) is not bool for k,v in item.items() if k!="key"):
+                raise ValueError("expected distinct filter keys and boolean values")
+            seen.add(item["key"])
+    if name=="pcb_tuning" and "nets" in args:
+        nets=args["nets"]
+        if args["action"]!="inspect" or not isinstance(nets,list) or not all(isinstance(n,str) and n.strip() for n in nets) or len(set(nets))!=len(nets):
+            raise ValueError("nets requires an inspect action and distinct net names")
+    if name=="pcb_tuning" and "settings" in args:
+        settings=args["settings"]
+        fields=TUNING_SETTINGS["properties"]
+        if args["action"] not in ("single","differential") or not isinstance(settings,dict) or set(settings)-set(fields) or \
+                set(TUNING_SETTINGS["required"])-set(settings) or settings["corner"] not in fields["corner"]["enum"] or \
+                type(settings["singleSide"]) is not bool or {"additionalLengthMil","targetLengthMil"}<=settings.keys():
+            raise ValueError("invalid tuning settings")
+        for key in settings.keys()-{"corner","singleSide"}:
+            value=settings[key]
+            if type(value) not in (int,float) or not 0<=value<=sys.float_info.max or (value==0 and key!="additionalLengthMil"):
+                raise ValueError("invalid "+key)
+
+
 def call_action(name, args):
     if not isinstance(args,dict):
         raise ValueError("arguments must be an object")
@@ -128,6 +237,10 @@ def call_action(name, args):
         if not all(isinstance(v,str) and v.strip() for v in args.values()):
             raise ValueError("expected nonempty paths and source fingerprint")
         return kicad_zone_import.prepare(args["sourcePath"],args.get("outputPath"),args.get("sourceSha256"))
+    if name in EDITOR_ACTIONS:
+        if BINDING:
+            raise ValueError("editor controls are outside the bound test fixture")
+        validate_editor_arguments(name,args,schema["properties"])
     if BINDING and name in ("list_visible_eda_sessions","list_project_boards","create_local_project","create_project_board","open_local_project"):
         raise ValueError("desktop or project discovery is outside the bound test fixture")
     for field in ("session","projectId","boardId","id","sourceBoardId","routeRequestId","baselineId","requestId","jobId","reviewId","net","cursor","ratlineCursor","folderPath","projectPath","name"):
@@ -155,7 +268,7 @@ def call_action(name, args):
     if name=="list_visible_eda_sessions":
         command=["node",str(CLI/"list-visible-eda-sessions.mjs")]
         input_json=None
-    elif name in ("list_project_boards","open_project_board","capture_board_view","locate_board_object","show_board_object","create_local_project","create_project_board","open_local_project"):
+    elif name in EDITOR_ACTIONS or name in ("list_project_boards","open_project_board","capture_board_view","locate_board_object","show_board_object","create_local_project","create_project_board","open_local_project"):
         if "scaleRatio" in args:
             scale=args["scaleRatio"]
             if type(scale) not in (int,float) or not 0<scale<=sys.float_info.max:
@@ -271,7 +384,7 @@ def serve():
         if method=="initialize":
             proposed=params.get("protocolVersion")
             version=proposed if proposed in PROTOCOLS else "2025-06-18"
-            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.12.0"},
+            reply["result"]={"protocolVersion":version,"serverInfo":{"name":"chatelectra-workbench","version":"1.13.0"},
                              "capabilities":{"tools":{}}}
         elif method=="ping":reply["result"]={}
         elif method=="tools/list":reply["result"]={"tools":TOOLS}

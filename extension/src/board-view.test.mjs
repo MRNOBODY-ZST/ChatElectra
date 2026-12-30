@@ -64,3 +64,72 @@ describe('MCP canvas images', () => {
     expect(calls.filter(item=>item==='capture')).toHaveLength(1);
   });
 });
+
+describe('MCP editor controls', () => {
+  const pcb = {boardId:'pcb'};
+  const project = {projectId:'p'};
+  const document = {...project, documentId:'doc'};
+  const filters = [{key:'POUR', visible:false}];
+  const layers = [{id:1,visible:true},{id:2,visible:false}];
+  const schFilters = [{key:'wire', selectable:true}];
+  const active = {tabId:'t',documentId:'pcb',documentType:3};
+  const evaluate = bridge => (code,args) => new Function('external','__CLI__','return (async()=>{'+code+'})()')(
+    {chatElectra:bridge}, {args});
+  const command = 'view(zoom)';
+  const examples = [
+    ['list_editor_pages','listEditorPages',{}, {...project,pages:[],tabs:[],active:null}],
+    ['switch_editor_page','switchEditorPage',{...project,documentId:'pcb'}, {...project,active}],
+    ['open_pcb_preview','openPcbPreview',{...project,...pcb,mode:'2d'},
+      {...project,...pcb,mode:'2d',sourceTabId:'t',active:{...active,tabId:'3d-pcb@p',documentType:12}}],
+    ['inspect_pcb_filters','inspectPcbFilters',pcb,{...pcb,filters}],
+    ['set_pcb_filters','setPcbFilters',{...pcb,filters},{...pcb,filters,verified:true}],
+    ['set_pour_visibility','setPourVisibility',{...pcb,visible:false},{...pcb,filters,verified:true}],
+    ['inspect_pcb_layers','inspectPcbLayers',pcb,{...pcb,layers,activeLayerId:1,verified:true}],
+    ['set_pcb_layers','setPcbLayers',{...pcb,layers,activeLayerId:1},{...pcb,layers,activeLayerId:1,verified:true}],
+    ['inspect_schematic_filters','inspectSchematicFilters',document,{...document,filters:schFilters}],
+    ['set_schematic_filters','setSchematicFilters',{...document,filters:schFilters},{...document,filters:schFilters,verified:true}],
+    ['pcb_tuning','pcbTuning',{...pcb,action:'inspect'},
+      {...pcb,action:'inspect',netLengths:[],differentialPairs:[],equalLengthGroups:[]}],
+    ['pcb_tuning','pcbTuning',{...pcb,action:'differential'},
+      {...pcb,action:'differential',dispatched:true,state:'unconfirmed',requiresInteraction:true,geometryVerified:false}],
+    ['list_editor_commands','listEditorCommands',{...document,query:"a'); throw Error() //"},{...document,commands:[]}],
+    ['run_editor_command','runEditorCommand',{...document,command,confirm:command},
+      {...document,command,tabId:'t',verified:false,state:'dispatched'}],
+  ];
+
+  it.each(examples)('runs only the named %s method with data passed separately and checks identity', async (name,method,args,reply) => {
+    const received = [];
+    const bridge = {bridgeInfo:async()=>({version:'0.10.0',tools:[method]}),
+      [method]:async fields=>{received.push(fields); return reply;}};
+    expect(await boardView(evaluate(bridge), name, args)).toEqual(reply);
+    expect(received).toEqual([args]);
+    const wrong = {...reply,projectId:args.projectId ? 'other' : undefined,boardId:'other'};
+    await expect(boardView(async()=>wrong,name,args)).rejects.toThrow();
+    bridge.bridgeInfo = async()=>({version:'0.9.0',tools:[]});
+    await expect(boardView(evaluate(bridge),name,args)).rejects.toThrow(/0\.9\.0.*0\.10\.0/);
+    expect(received).toHaveLength(1);
+  });
+
+  it('rejects target and readback mismatches even after a matching project or board', async () => {
+    for (const [name,args,reply] of [
+      ['switch_editor_page',{...project,documentId:'pcb'},{...project,active:{...active,documentType:12}}],
+      ['open_pcb_preview',{...project,...pcb,mode:'3d'},{...project,...pcb,mode:'3d',active,sourceTabId:'source'}],
+      ['set_pour_visibility',{...pcb,visible:true},{...pcb,verified:true,filters}],
+      ['set_pcb_layers',{...pcb,activeLayerId:2},{...pcb,layers,activeLayerId:1,verified:true}],
+      ['set_pcb_layers',{...pcb,layers:[{id:2,visible:true}]},{...pcb,layers,activeLayerId:1,verified:true}],
+      ['set_pcb_filters',{...pcb,filters},{...pcb,verified:false,filters}],
+      ['set_schematic_filters',{...document,filters:schFilters},{...document,documentId:'elsewhere',verified:true,filters:schFilters}],
+      ['pcb_tuning',{...pcb,action:'cancel'},{...pcb,action:'single',dispatched:true,state:'drawing',requiresInteraction:true}],
+      ['list_editor_commands',document,{...document,documentId:'elsewhere',commands:[]}],
+      ['run_editor_command',{...document,command},{...document,command:'other',state:'dispatched',tabId:'t',verified:false}],
+    ]) await expect(boardView(async()=>reply,name,args)).rejects.toThrow();
+  });
+
+  it('does not accept arbitrary command arguments, executable text or mismatched confirmation',async()=>{
+    let invoked = false;
+    for (const bad of [{args:[]},{code:'return 1'},{confirm:'other'},{command:null}]) {
+      await expect(boardView(async()=>{invoked=true},'run_editor_command',{...document,command,...bad})).rejects.toThrow();
+    }
+    expect(invoked).toBe(false);
+  });
+});
