@@ -32,7 +32,7 @@ description: 用本机 MCP 操作嘉立创 EDA 专业版，画原理图和 PCB�
 ## 首次安装和排查
 
 - 使用 Python 3.11+ 和 Node 22+。缺依赖时在仓库根运行 `python -m pip install "websockets>=15,<18"`、`npm --prefix extension ci` 和 `npm --prefix extension run build:agent`。用 `npm --prefix extension run test:agent` 在隔离的临时端口做模拟编辑器联调。
-- 在专业版扩展管理器导入本机生成的 `extension/build/chatelectra-bridge-0.16.1-private.eext` 并授予外部交互权限。与普通版同 UUID，更新前确认替换范围。私有包内嵌用户目录 `.chatelectra/agent.key` 的密钥，禁止分享、发布或提交。换机重新构建。泄露时停用扩展，轮换密钥，重建并重新导入。
+- 在专业版扩展管理器导入本机生成的 `extension/build/chatelectra-bridge-0.16.2-private.eext` 并授予外部交互权限。与普通版同 UUID，更新前确认替换范围。私有包内嵌用户目录 `.chatelectra/agent.key` 的密钥，禁止分享、发布或提交。换机重新构建。泄露时停用扩展，轮换密钥，重建并重新导入。
 - 用 `online_sessions.serverVersion` 核服务端、`bridgeInfo.version` 核插件，两端从 0.13.0 开始支持 `captureCanvas` 的图片返回。遇到更旧服务端先升级并重新加载持有该连接的 MCP 服务，不要把图片当 Base64 文本喂给模型。
 - 从独占端口的旧服务升级时，先确认没有未决写入，再重新加载持有端口的 `chatelectra_online` MCP 和其他客户端。仅启用共享无需重装已使用 18766 的私有扩展。若提示无法建立共享连接，核实端口归属和密钥，勿强停其他会话。若返回 18765 或要求配对码，请核实是否使用了普通版入口。没有窗口时查插件版本、外部交互权限和桥接状态。自动重连最多等约 40 秒再核对。手动断开后用菜单恢复。
 - 宿主文档见 [WebSocket](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_websocket.html) 和 [在线工程](https://prodocs.lceda.cn/cn/api/reference/pro-api.dmt_project.createproject.html)。

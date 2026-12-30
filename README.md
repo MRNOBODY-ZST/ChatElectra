@@ -10,7 +10,7 @@
 
 **编辑器操作**　[13 个编辑器接口和调用示例](docs/LCEDA-Editor-API.md) · [实机菜单清单](docs/evidence/editor-0100/commands.csv) · [普通版验证记录](docs/evidence/editor-0100/live.json)。可以切页、打开 2D/3D 预览、修改过滤、切换铺铜和图层显示、查看整网线长，或启动差分等长工具。
 
-**本机 Agent**　在仓库根运行 `npm --prefix extension run build:agent`，按[安装说明](.agents/skills/chatelectra-agent/SKILL.md)导入专用的 0.16.1 扩展。保留 0.15 的[单线和差分对补长预览与副本写入](.agents/skills/chatelectra-agent/references/length-tuning.md)。仓库默认的 `chatelectra_online` 由多个 Codex 和 Claude Code 会话共享，同一窗口共用权限，逐次执行调用。私有包含本机密钥，请勿分享。
+**本机 Agent**　在仓库根运行 `npm --prefix extension run build:agent`，按[安装说明](.agents/skills/chatelectra-agent/SKILL.md)导入专用的 0.16.2 扩展。保留 0.15 的[单线和差分对补长预览与副本写入](.agents/skills/chatelectra-agent/references/length-tuning.md)。仓库默认的 `chatelectra_online` 由多个 Codex 和 Claude Code 会话共享，同一窗口共用权限，逐次执行调用。私有包含本机密钥，请勿分享。
 
 **普通版与在线工程**　普通版 0.10.1 与私有版使用相同的扩展 UUID，按需选装一种。两者都能通过官方 MCP 和工作台访问桌面在线工程。普通版另支持[手动配对](companion/ONLINE.md)，需单独选择对应服务入口。
 
@@ -98,7 +98,7 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 开发主线提供 30 个任务 Skill。知识库含 297 张卡、85 份有版本的来源，卡片共引用 687 次，涉及 671 个不同片段。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 333 道有证据开发题中首位命中 297 道、前五命中 333 道，另有 33 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
-仓库配置声明四个 MCP 服务。用 `companion/project.py` 安装到外部工程时配置其中三个，省去在线服务。工作台版本为 1.13.0，普通扩展为 0.10.1，私有扩展为 0.16.1，共享 MCP 服务为 0.16.0。操作前以实际会话的版本和方法为准。
+仓库配置声明四个 MCP 服务。用 `companion/project.py` 安装到外部工程时配置其中三个，省去在线服务。工作台版本为 1.13.0，普通扩展为 0.10.1，私有扩展为 0.16.2，共享 MCP 服务为 0.16.0。操作前以实际会话的版本和方法为准。
 
 | 服务 | 作用 |
 |---|---|

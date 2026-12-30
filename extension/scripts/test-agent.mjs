@@ -9,7 +9,7 @@ import JSZip from 'jszip';
 import {serviceCommand} from './start-mcp.mjs';
 
 const root=new URL('../../',import.meta.url);
-const version='0.16.1';
+const version='0.16.2';
 const zip=await JSZip.loadAsync(await readFile(new URL(`extension/build/chatelectra-bridge-${version}-private.eext`,root)));
 const manifest=JSON.parse(await zip.file('extension.json').async('string'));
 assert.equal(manifest.version,version);
