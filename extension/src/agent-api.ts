@@ -54,7 +54,7 @@ export function nativeApi(api:EDA, gate:BoardWriteGate) {
     installLengthInspection(api, methods);
     installDelayInspector(api, methods);
     installTuning(methods, write);
-    installTransfers(api,methods,write,used);
+    installTransfers(api,methods,write,used,gate);
     methods.set('apiSearch',{description:'搜索官方 SDK 路径和签名，分屏返回宿主可用性与权限',
       params:[['query','string','模块、方法或说明'],['offset','number','起始位置']],
       invoke:async (input:any={})=>{
@@ -65,7 +65,7 @@ export function nativeApi(api:EDA, gate:BoardWriteGate) {
         return {sdk:SDK_VERSION,total:paths.length,offset,hasMore:offset+20<paths.length,
           items:paths.slice(offset,offset+20).map(inspect)};
       }});
-    methods.set('apiCall',{description:'按 apiSearch 签名调用。写入需 requestId 和当前 projectId，画布操作还需 documentId',
+    methods.set('apiCall',{description:'按 apiSearch 签名调用。写入需 requestId 和当前 projectId，画布操作还需 documentId。返回 jobId 后调用锁已释放，切页或写入前先核对作业终态。',
       params:[['path','string','如 pcb_PrimitiveVia.create',true],['args','array','位置参数'],
         ['requestId','string','唯一写入编号'],['projectId','string','工程 UUID'],['documentId','string','文档 UUID']],
       invoke:async (input:any={})=>{
@@ -79,42 +79,48 @@ export function nativeApi(api:EDA, gate:BoardWriteGate) {
           s.callbacks.every(i=>values[i]===undefined))) throw Error('不匹配签名或需要原生回调');
         const [module,name]=path.split('.');
         const create=path==='dmt_Project.createProject';
-        if (mode==='write') {
-          if (typeof requestId!=='string'||!requestId.trim()||used.has(requestId)) throw Error('需要新的 requestId，已发请求请先回读');
-          if (create) {
-            if (!api.sys_Environment.isOnlineMode()) throw Error('需要在线模式');
-            if (typeof values[0]!=='string'||!values[0].trim()||
-              (values[1]!==undefined && (typeof values[1]!=='string' || !/^[a-zA-Z0-9-]+$/.test(values[1])))) throw Error('工程名称无效');
-          } else if (path==='dmt_Project.openProject') {
-            if (!projectId || projectId!==values[0]) throw Error('目标工程 UUID 不符');
-          } else {
-            if (!projectId || (await api.dmt_Project.getCurrentProjectInfo())?.uuid!==projectId) throw Error('工程 UUID 不符');
-            if (path==='dmt_Project.moveProjectToFolder' && values[0]!==projectId) throw Error('目标工程 UUID 不符');
-            if (/^(pcb|sch|pnl)_/.test(module) &&
-                (!documentId || (await api.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==documentId)) throw Error('文档 UUID 不符');
+        // Serialize SDK writes with the official bridge and copy tools. A raw
+        // startAuto* call returns a handle, not a completed job; it must remain
+        // possible to poll or cancel that job after a client reconnects.
+        const release=mode==='write' ? gate.acquire('apiCall '+path) : undefined;
+        try {
+          if (mode==='write') {
+            if (typeof requestId!=='string'||!requestId.trim()||used.has(requestId)) throw Error('需要新的 requestId，已发请求请先回读');
+            if (create) {
+              if (!api.sys_Environment.isOnlineMode()) throw Error('需要在线模式');
+              if (typeof values[0]!=='string'||!values[0].trim()||
+                (values[1]!==undefined && (typeof values[1]!=='string' || !/^[a-zA-Z0-9-]+$/.test(values[1])))) throw Error('工程名称无效');
+            } else if (path==='dmt_Project.openProject') {
+              if (!projectId || projectId!==values[0]) throw Error('目标工程 UUID 不符');
+            } else {
+              if (!projectId || (await api.dmt_Project.getCurrentProjectInfo())?.uuid!==projectId) throw Error('工程 UUID 不符');
+              if (path==='dmt_Project.moveProjectToFolder' && values[0]!==projectId) throw Error('目标工程 UUID 不符');
+              if (/^(pcb|sch|pnl)_/.test(module) &&
+                  (!documentId || (await api.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==documentId)) throw Error('文档 UUID 不符');
+            }
+            used.add(requestId);
           }
-          used.add(requestId);
-        }
-        const owner=(api as any)[module];
-        let result;
-        try { result=await owner[name](...values); }
-        catch (error) {
-          if (mode==='write') throw Error(`${requestId} 结果未确认，请先回读，勿重复写入。 ${String(error)}`);
-          throw error;
-        }
-        if (create) {
-          if (!result || typeof result!=='string') throw Error('未取得工程 UUID，先查工程列表');
-          try {
-            await api.dmt_Project.waitForReady?.(result);
-            const info=await api.dmt_Project.getProjectInfo(result);
-            return {requestId,projectId:result,verified:info?.uuid===result && info?.friendlyName===values[0],info};
-          } catch { return {requestId,projectId:result,verified:false}; }
-        }
-        if (typeof Blob!=='undefined' && result instanceof Blob) throw Error('返回二进制数据，需专用导出接口，请勿重发写入');
-        if (result && module==='pcb_MathPolygon' && typeof result.getSource==='function') {
-          result={[name==='createComplexPolygon'?'$complexPolygon':'$polygon']:result.getSource()};
-        }
-        return {path,requestId,result:result===undefined ? {$undefined:true} : result};
+          const owner=(api as any)[module];
+          let result;
+          try { result=await owner[name](...values); }
+          catch (error) {
+            if (mode==='write') throw Error(`${requestId} 结果未确认，请先回读，勿重复写入。 ${String(error)}`);
+            throw error;
+          }
+          if (create) {
+            if (!result || typeof result!=='string') throw Error('未取得工程 UUID，先查工程列表');
+            try {
+              await api.dmt_Project.waitForReady?.(result);
+              const info=await api.dmt_Project.getProjectInfo(result);
+              return {requestId,projectId:result,verified:info?.uuid===result && info?.friendlyName===values[0],info};
+            } catch { return {requestId,projectId:result,verified:false}; }
+          }
+          if (typeof Blob!=='undefined' && result instanceof Blob) throw Error('返回二进制数据，需专用导出接口，请勿重发写入');
+          if (result && module==='pcb_MathPolygon' && typeof result.getSource==='function') {
+            result={[name==='createComplexPolygon'?'$complexPolygon':'$polygon']:result.getSource()};
+          }
+          return {path,requestId,result:result===undefined ? {$undefined:true} : result};
+        } finally { release?.(); }
       }});
   };
 }
