@@ -8,10 +8,21 @@ from importlib.util import find_spec
 import shutil
 
 import import_live
-from paired_replay import replay
+from paired_replay import replay, compare_hosts
 
 
 class OfflineSession(unittest.TestCase):
+    def test_fewer_rats_or_equal_drc_totals_cannot_hide_regressions(self):
+        before = dict(ratlineNets=["LED","+3V3"], pcbDrcFingerprints=["a","b"], schDrcFingerprints=[],
+                      endpointMap="original",commonUids=44,commonPins=224,pcbPhysicalPads=231,
+                      logicalNetsMatch=True,physicalPadNetsMatch=True)
+        result = compare_hosts(before,dict(before,ratlineNets=["RESET"],pcbDrcFingerprints=["b","c"],
+                                           endpointMap="swapped"))
+        self.assertTrue(result["ledRatlineCleared"])
+        self.assertFalse(result["otherRatlineNetCountsStable"])
+        self.assertFalse(result["bindingsStable"])
+        self.assertEqual((result["pcbDrcAdded"],result["pcbDrcRemoved"]),(1,1))
+
     def test_never_opens_an_online_fallback(self):
         with patch.object(import_live.subprocess, "check_output", return_value="open --path"), \
                 patch.object(import_live, "cli", return_value={"mode":"ONLINE"}) as call:

@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
+from collections import Counter
 
 from holdout import ROOT, digest
 from import_live import hidden, invoke, cli
@@ -84,8 +85,27 @@ def host_readback(directory):
         target = binding(invoke(directory, session, INVENTORY))
         raw = snapshot(directory, session, target)
         rats = code(directory, session, target, RATLINES)
+    return summarize(raw, rats)
+
+
+def summarize(raw, rats):
     data = analyze(raw)
-    return {"pcbDrc": data["pcbDrc"], "schematicDrc": data["schematicDrcRecords"],
+    # Match complete error rows (including object identity and position) as a
+    # multiset. Host presentation order can renumber globalIndex.
+    def stable(obj):
+        if isinstance(obj, dict):
+            return {key:stable(v) for key,v in obj.items() if key != "globalIndex"}
+        if isinstance(obj, list):
+            return [stable(v) for v in obj]
+        return obj
+
+    def stamp(value):
+        return digest(json.dumps(stable(value), sort_keys=True, allow_nan=False).encode())
+    errors = sorted(stamp([g["name"], s["name"], r]) for g in raw["pcb"]["drc"]
+                    for s in g["list"] for r in s["list"])
+    return {"pcbDrcFingerprints": errors, "schDrcFingerprints": sorted(map(stamp, raw["sch"]["drc"])),
+            "endpointMap": stamp([data["uids"], data["groups"], data["blankSchematicEndpoints"]]),
+            "pcbDrc": data["pcbDrc"], "schematicDrc": data["schematicDrcRecords"],
             "ratlineNets": sorted(rats), "pcbPhysicalPads": data["pcbPhysicalPads"],
             "commonUids": sum(bool(x["schUniqueId"]) and x["schUniqueId"] == x["pcbUniqueId"] for x in data["uids"]),
             "commonPins": data["schematicVsUpstream"]["commonPins"],
@@ -93,6 +113,18 @@ def host_readback(directory):
             "logicalNetsMatch": data["pcbLogicalNetsEqualUpstream"],
             "renamedGroups": data["renamedWithSameMembers"],
             "blankSchematicEndpoints": len(data["blankSchematicEndpoints"])}
+
+
+def compare_hosts(before, after):
+    old, new = (Counter(x["pcbDrcFingerprints"]) for x in (before, after))
+    return {"ledRatlineCleared": before["ratlineNets"].count("LED") == 1 and "LED" not in after["ratlineNets"],
+            "otherRatlineNetCountsStable": [n for n in before["ratlineNets"] if n != "LED"]
+                                           == [n for n in after["ratlineNets"] if n != "LED"],
+            "pcbDrcAdded": sum((new-old).values()), "pcbDrcRemoved": sum((old-new).values()),
+            "schematicDrcStable": before["schDrcFingerprints"] == after["schDrcFingerprints"],
+            "bindingsStable": before["endpointMap"] == after["endpointMap"] and all(
+                v["commonUids"] == 44 and v["commonPins"] == 224 and v["pcbPhysicalPads"] == 231
+                and v["logicalNetsMatch"] and v["physicalPadNetsMatch"] for v in (before, after))}
 
 
 def replay(destination, host=False):
@@ -139,9 +171,9 @@ def replay(destination, host=False):
                 export_masked_project(directory)
                 if label == "after":
                     (directory/pcb).write_bytes(built)
+                    (directory/"TinyFPGA-BX/NOTICE.txt").write_bytes(source.read("TinyFPGA-BX/NOTICE.txt"))
                 fresh[label] = host_readback(directory)
-            report["ledReconnected"] = (fresh["before"]["ratlineNets"].count("LED") == 1
-                                         and "LED" not in fresh["after"]["ratlineNets"])
+            report["hostComparison"] = compare_hosts(fresh["before"], fresh["after"])
         with ZipFile(destination,"x",compression=ZIP_DEFLATED) as out:
             for name in source.namelist():
                 out.writestr("before/"+name, (masked/name).read_bytes())
