@@ -111,6 +111,16 @@ lceda-pro session list
 - `session abort` 是最后手段，会丢失未保存的编辑。
 - `.eprj3` 文件夹工程与编辑器双向同步：编辑器保存后磁盘立即更新，磁盘上的修改编辑器也会重新读入。
 
+### Mac 隐藏窗口清理
+
+专业版 4.1.148 上，关闭最后一个离线测试会话后，测试启动的 `--owner` 进程可能仍在运行。此时 `doctor` 可以显示 `connected=true`，但从访达打开应用没有出现窗口。单独看到 `connected=true` 或 `resultChannel=null` 都不足以判断需要退出。
+
+1. 启动测试前记录 EDA 进程和已有会话，保存每次 `open` 返回的 `sessionId`。只关闭本次创建且无需保留的测试窗口。
+2. 重新检查进程、`doctor` 和 `session list`。仅当进程可确认为本次测试启动、所有会话都属于本次测试且均已关闭、没有其他调用或在途作业时，才可用同一可执行文件的 `stop` 正常退出后台宿主。`stop` 影响整个应用。存在用户窗口、既有宿主或归属不明时保留进程。
+3. 如需恢复桌面窗口，待该宿主正常退出后用 `open '/Applications/嘉立创EDA(专业版).app'` 启动。核对 `doctor` 和 `session list`，确认目标标题、`status=alive` 和 `headless=false`。不要通过切换全局模式或清除配置排障。
+
+### 运行模式与工程存储
+
 运行模式：`mode switch` 只能在离线（`offline`）和半离线（`half_offline`）之间切换，切换是全局的、立即生效，所有窗口同时改变。在线模式不能切入也不能切出。离线模式下系统库可用，在线服务不可用。官方推荐半离线模式配合本地 `.eprj3` 工程。
 
 工程存储目录：半离线、全离线模式下数据目录在 `%USERPROFILE%\Documents\LCEDA-Pro`，其中 `config.json` 的 `APP_PROJECT_DIR` 是工程目录列表。`SYS_FileSystem` 系列接口**只能读写这些目录及其子目录**，脚本里用 `eda.sys_FileSystem.getProjectsPaths()` 获取。
