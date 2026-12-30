@@ -118,6 +118,11 @@ def test_old_receipt_uses_the_issuing_revision_after_retraction(notes):
     assert not lessons.local_library.library_path().exists()
     skill.write_text(previous, encoding="utf8")
     git("commit", "-qam", "narrow a rule")
+    with pytest.raises(ValueError, match="正文"):
+        lessons.check(KEY, transfer_only=True, current=True)
+    with pytest.raises(ValueError, match="正文"):
+        lessons.check(KEY, sync=True, current=True)
+    assert not lessons.local_library.library_path().exists()
     assert lessons.check(KEY, sync=True)["verified_commit"] == issued
 
 
@@ -126,6 +131,8 @@ def test_only_exact_legacy_note_is_allowed_without_receipt(notes, monkeypatch):
     git("commit", "-qm", "last pre-gate snapshot")
     monkeypatch.setattr(lessons, "LEGACY", git("rev-parse", "HEAD"))
     assert lessons.check(KEY, transfer_only=True)["legacy"] == lessons.LEGACY
+    with pytest.raises(ValueError, match="历史案例"):
+        lessons.check(KEY, current=True, sync=True)
     notes.write_text("新内容", encoding="utf-8")
     with pytest.raises(ValueError, match="缺少"):
         lessons.check(KEY, sync=True)
@@ -140,3 +147,22 @@ def test_draft_pins_the_frozen_input_and_cannot_be_accepted_unchanged(notes):
     with pytest.raises(ValueError, match="transfer.path"):
         lessons.check(KEY, sync=True)
     assert not lessons.local_library.library_path().exists()
+
+
+def test_current_transfer_checks_issued_head_and_worktree(notes):
+    receipt(notes)
+    issued = git("rev-parse", "HEAD")
+    assert lessons.check(KEY, transfer_only=True, current=True)["current_commit"] == issued
+    git("commit", "--allow-empty", "-qm", "unrelated revision")
+    head = git("rev-parse", "HEAD")
+    skill = lessons.ROOT / ".agents/skills" / ROW["path"]
+    previous = skill.read_bytes()
+    skill.write_bytes(previous + b"worktree drift")
+    with pytest.raises(ValueError, match="工作区"):
+        lessons.check(KEY, sync=True, current=True)
+    assert not lessons.local_library.library_path().exists()
+    skill.write_bytes(previous)
+    proof = lessons.check(KEY, sync=True, current=True)
+    assert proof["verified_commit"] == issued
+    assert proof["current_commit"] == head
+    assert proof["changed"]

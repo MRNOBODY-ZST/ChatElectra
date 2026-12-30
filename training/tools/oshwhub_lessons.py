@@ -40,13 +40,14 @@ def draft(key, base):
             "transfer": [{"path": "", "mode": "", "quote": "", "reason": ""}]}
 
 
-def review(key):
+def review(key, *, current=False):
     source, document = case_document(key)
     text = document.text
     proof = f"training/oshwhub-study/transfers/{key}.json"
     head = git(ROOT, "rev-parse", "HEAD").strip()
     # Only byte-equivalent pre-gate notes may be restored without a receipt.
     if not (ROOT / proof).exists():
+        require(not current, "当前结项缺少同名凭据，历史案例只能用于恢复")
         require(blob(ROOT, LEGACY, source, optional=True) == text
                 and not git(ROOT, "log", "-1", "--format=%H", f"{LEGACY}..{head}", "--", source, proof),
                 "新增或修订案例缺少 " + proof)
@@ -68,11 +69,17 @@ def review(key):
                     "training/oshwhub-study/transfers").strip()
         if prior:
             git(ROOT, "merge-base", "--is-ancestor", prior, base)
-    return document, {"verified_commit": issued, "methods": len(receipt["transfer"])}
+    result = {"verified_commit": issued, "methods": len(receipt["transfer"])}
+    if current:
+        if issued != head:
+            check_transfer(ROOT, base, receipt["transfer"], revision=head)
+        require(git(ROOT, "rev-parse", "HEAD").strip() == head, "复核中 HEAD 已变化，重新核验")
+        result["current_commit"] = head
+    return document, result
 
 
-def check(key, *, sync=False, transfer_only=False):
-    document, transfer = review(key)
+def check(key, *, sync=False, transfer_only=False, current=False):
+    document, transfer = review(key, current=current)
     path = LESSONS / f"{key}.md"
     result = {"scope": SCOPE, "document": key, "sha256": document.digest}
     result.update(transfer)
@@ -93,7 +100,7 @@ def check(key, *, sync=False, transfer_only=False):
             return {**result, "card": hit["id"], "locator": citation["locator"]}
     action = (
         "同步后仍未命中，请核对工作树、CHATELECTRA_KB_LIBRARY 和索引"
-        if sync else f"核对文件后用 --sync {key} 同步"
+        if sync else f"核对文件后用 --sync {'--current ' if current else ''}{key} 同步"
     )
     raise ValueError(f"{key} 未在 {SCOPE} 命中当前文件版本，{action}")
 
@@ -104,8 +111,12 @@ def main():
     action.add_argument("--sync", action="store_true", help="核准主 Skill 后导入指定的脱敏案例并回查")
     action.add_argument("--verify-transfer", action="store_true", help="只查生产方法与案例凭据，不读写知识库")
     action.add_argument("--draft-transfer", metavar="BASE", help="用开题 Git SHA 和本轮案例摘要输出凭据模板")
+    parser.add_argument("--current", action="store_true",
+                        help="本轮结项必用。另核当前 HEAD 及工作树，拒绝无凭据的历史案例")
     parser.add_argument("ids", nargs="*", help="小写时间戳和批次短码，不带扩展名")
     args = parser.parse_args()
+    if args.current and (len(args.ids) != 1 or args.draft_transfer is not None):
+        parser.error("--current 仅核一份已提交的结项案例")
     if args.sync and not args.ids:
         parser.error("--sync 需明确列出要入库的文档 ID")
     if args.draft_transfer is not None and len(args.ids) != 1:
@@ -118,7 +129,8 @@ def main():
             if args.draft_transfer is not None:
                 print(json.dumps(draft(key, args.draft_transfer), indent=2))
             else:
-                print(json.dumps(check(key, sync=args.sync, transfer_only=args.verify_transfer), ensure_ascii=False))
+                result = check(key, sync=args.sync, transfer_only=args.verify_transfer, current=args.current)
+                print(json.dumps(result, ensure_ascii=False))
         except (OSError, ValueError, sqlite3.Error) as error:
             parser.error(str(error))
 

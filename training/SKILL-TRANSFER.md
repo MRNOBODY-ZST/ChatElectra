@@ -55,8 +55,8 @@ python3 training/tools/oshwhub_lessons.py --draft-transfer "$base" "$id"
 将输出保存到 `training/oshwhub-study/transfers/<id>.json`，填好数组。核对 `source_sha256` 对应 UTF-8、LF 的案例正文。与 `lessons/<id>.md` 一起本地提交。修订时沿用 ID 和原始记录，更新本次修订基线、摘要及方法。随后运行以下命令。
 
 ```sh
-python3 training/tools/oshwhub_lessons.py --verify-transfer "$id"
-python3 training/tools/oshwhub_lessons.py --sync "$id"
+python3 training/tools/oshwhub_lessons.py --verify-transfer --current "$id"
+python3 training/tools/oshwhub_lessons.py --sync --current "$id"
 ```
 
-第一条只核凭据，第二条通过相同检查后才导入本机知识库并检索回读。记录 `verified_commit`、`sha256`、`methods` 和回读定位。缺凭据、案例摘要不符或方法无法从对应版本的主入口抵达时，不标结项。恢复老案例按凭据签发版本核验，避免把已撤回的旧方法重新写进现版。只有与 `fdc2d07` 完全一致且其后未修改的历史案例可按 `legacy` 恢复。需完整 Git 历史，离线校准包不作正式交接。
+第一条只核凭据，第二条通过相同检查后才导入本机知识库并检索回读。新批次两条都带 `--current`，同时核签发版、当前 HEAD 和工作区。记录 `verified_commit`、`current_commit`、`sha256`、`methods` 和回读定位。缺凭据、案例摘要不符或方法无法从对应版本的主入口抵达时，不标结项。批量恢复老案例时不带 `--current`，按凭据签发版本核验，避免把已撤回的旧方法重新写进现版。只有与 `fdc2d07` 完全一致且其后未修改的历史案例可按 `legacy` 恢复。需完整 Git 历史，离线校准包不作正式交接。
