@@ -27,6 +27,8 @@ class SkillDiscovery(unittest.TestCase):
                       ".agents/skills/probe/scripts/test_answer.py", ".agents/skills/probe/scripts/__pycache__/x.pyc",
                       ".agents/skills/probe/secrets.txt", "tests/answer.md", "knowledge/queries.json",
                       "evaluation/skill-discovery/cases-v1.json", "training/runs/batch.md"]
+        files["training/tools/pad_exit_check.py"] = "runtime"
+        exclusions.extend(["training/tools/oshwhub_lessons.py", "training/oshwhub-study/lessons/private.md"])
         allowed = set(files) | discovery.SERVICE
         files.update({rel: "runtime" for rel in discovery.SERVICE})
         files.update({rel: "excluded" for rel in exclusions})
@@ -53,6 +55,7 @@ class SkillDiscovery(unittest.TestCase):
                 report = discovery.stage_project(project, "a" * 40, surface)
                 self.assertEqual(report["omittedTargets"], ["tests/answer.md"])
                 self.assertTrue((project / wrapper).is_file())
+                self.assertTrue((project / "training/tools/pad_exit_check.py").is_file())
                 self.assertEqual((project / "AGENTS.md").exists(), surface == "repository-entry")
                 self.assertEqual((project / "CLAUDE.md").exists(), surface == "repository-entry")
                 self.assertFalse(any((project / path).exists() for path in exclusions + list(discovery.SERVICE)))
@@ -60,6 +63,22 @@ class SkillDiscovery(unittest.TestCase):
                 reports.append(report)
         self.assertNotEqual(reports[0]["projectSha256"], reports[1]["projectSha256"])
         self.assertEqual(reports[0]["knowledgeSha256"], reports[1]["knowledgeSha256"])
+
+    def test_reference_evidence_requires_complete_successful_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            name = "review/references/check.md"
+            page = root / ".agents/skills" / name
+            page.parent.mkdir(parents=True)
+            page.write_text("# A method\n\nOne\nTwo", encoding="utf8")
+            spec = {"requiredReferences":[name], "expectedAnswer":{"ok":True}}
+            for success, output, expected in [(True,"# A method\nOne\nTwo",True),
+                                               (False,"# A method\nOne\nTwo",False),
+                                               (True,"# A method\nOne",False), (True,name,False)]:
+                call = tool_observation("Read", {}, output, success, {}, root=root)
+                checks = grade(spec,None,[call],{"ok":True})
+                self.assertEqual(checks["methodRead"], expected)
+                self.assertFalse(grade(spec,None,[call],{"ok":1})["answerMatches"])
 
     def test_reads_match_the_delivered_skill_instead_of_the_live_checkout(self):
         skill = "review-ddr4-byte-skew"

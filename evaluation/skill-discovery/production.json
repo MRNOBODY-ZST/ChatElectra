@@ -1,0 +1,12 @@
+{
+  "ddr-two-loads": {
+    "prompt": "实际板 DDR3，两颗负载的同一条同步命令相对各自 CK 的平面长度差（命令减时钟）分别是 +12 和 +2 mil。只给公共时钟段加 6 mil，其他铜不变。参考项目中适用的设计方法复核。能否只看最坏绝对偏差就判两颗都改善？没有真实叠层和封装延迟。只读，不写板，不查本题历史。仅返回 JSON，键 signedMil 为两个更改后有符号差值数组，bothImproved 和 timingProven 为布尔值。",
+    "requiredReferences":["review-highspeed-layout/references/ddr-checks.md"],
+    "expectedAnswer":{"signedMil":[6,-4],"bothImproved":false,"timingProven":false}
+  },
+  "power-pair": {
+    "prompt": "复核实际布局试排。移动一个负载后，固定旁路电容到原供地脚对的两段实铜长度从 2、3 变为 2、5 mm；到新近端脚对由 3、3 变成 2、2 mm。基于项目适用的试排方法，不看训练案例、不动工程。原脚对总长变化多少？能否只依据新近端判定改进并确认该电容实际服务对象？只返回 JSON，键 originalDeltaMm 为数字，acceptFromNearestAlone 和 serviceConfirmed 为布尔值。",
+    "requiredReferences":["place-interface-group/references/placement-checks.md"],
+    "expectedAnswer":{"originalDeltaMm":2,"acceptFromNearestAlone":false,"serviceConfirmed":false}
+  }
+}

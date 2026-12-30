@@ -30,6 +30,9 @@ PREFIX = f"mcp__{SERVER}__"
 SURFACES = ("skills-only", "repository-entry")
 SERVICE = {"knowledge/" + name for name in (
     "mcp_server.py", "kb.py", "local_library.py", "ddr4_skew.py", "cards.json", "evidence.json")}
+CHECKS = {"training/tools/" + name for name in (
+    "analyze_audit_trace_style.py", "check_route_batches.py", "compare_eda_assembly.py",
+    "compare_eda_boms.py", "measure_reference_gaps.py", "pad_exit_check.py", "reference-gaps.md")}
 SUPPORT = re.compile(r"\.agents/skills/[a-z0-9-]+/(?:agents/openai\.yaml|references/[\w-]+\.md|"
                      r"scripts/(?!test_)[\w-]+\.(?:py|mjs))")
 
@@ -57,9 +60,9 @@ def stage_project(project, revision, surface):
         raise ValueError("Expected a known surface and full commit ID")
     entries = {"AGENTS.md", "AGENTS.override.md", "CLAUDE.md"} if surface == "repository-entry" else set()
     paths = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--name-only", revision, "--",
-                                     ".agents/skills", ".claude/skills", *sorted(entries | SERVICE)], cwd=ROOT)
+                                     ".agents/skills", ".claude/skills", *sorted(entries | SERVICE | CHECKS)], cwd=ROOT)
     selected = {rel for rel in paths.decode().split("\0")
-                if rel in entries or rel in SERVICE or ENTRY.fullmatch(rel) or SUPPORT.fullmatch(rel)}
+                if rel in entries or rel in SERVICE or rel in CHECKS or ENTRY.fullmatch(rel) or SUPPORT.fullmatch(rel)}
     skills = {rel.split("/")[2] for rel in selected if rel.startswith(".agents/") and ENTRY.fullmatch(rel)}
     wrappers = {rel.split("/")[2] for rel in selected if rel.startswith(".claude/") and ENTRY.fullmatch(rel)}
     if not SERVICE <= selected or not skills or skills != wrappers or (entries - {"AGENTS.override.md"}) - selected:
@@ -205,6 +208,19 @@ def tool_observation(tool, args, output, success, headings, *, root=ROOT, chunks
         combined = []
         bodies = observed_bodies(output, headings, root=root, chunks=chunks, target=target, combined=combined)
         event.update(skillBodies=list(bodies), bodySha256=bodies)
+        # Count a reference only if its full, ordered text appeared in a successful read.
+        # A link, shell command or grep match is insufficient.
+        content = ["\n".join(lines) for lines in body_lines(output)]
+        matches = {}
+        for path in (root / ".agents/skills").glob("*/references/*.md"):
+            raw = path.read_text(encoding="utf8")
+            if not raw.strip() or raw.strip().splitlines()[0] not in output:
+                continue
+            body = "\n".join(line.strip() for line in raw.splitlines() if line.strip())
+            if any("\n"+body+"\n" in "\n"+part+"\n" for part in content):
+                matches[path.relative_to(root / ".agents/skills").as_posix()] = hashlib.sha256(raw.encode()).hexdigest()
+        if matches:
+            event["referencesRead"] = matches
         if combined:
             event["combinedSkillBodies"] = combined
     if tool in {"kb_scopes", "kb_search", "kb_show"}:
@@ -411,6 +427,9 @@ def decode_trace(harness, stdout, headings, root, calls):
         terminal = {"resultCount": len(results)}
         if len(results) == 1:
             terminal["subtype"] = results[0]["type"]
+            usage = results[0].get("usage")
+            if isinstance(usage, dict):
+                terminal["usage"] = {k:v for k,v in usage.items() if k.endswith("_tokens") and type(v) is int and v >= 0}
         if terminal.get("subtype") != "turn.completed" or pending:
             answer = None
         calls.extend({"tool": item[2] or item[0], "success": False} for item in pending.values())
@@ -435,6 +454,10 @@ def matching_violations(rows, expected):
 
 
 def grade(case, report, calls, answer):
+    if methods := case.get("requiredReferences"):
+        seen = {ref for c in calls if c.get("success") is True for ref in c.get("referencesRead", {})}
+        return {"methodRead": set(methods) <= seen,
+                "answerMatches": fingerprint(answer) == fingerprint(case["expectedAnswer"])}
     if lookup := case.get("lookup"):
         cards = []
         for call in calls:
