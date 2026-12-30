@@ -15,7 +15,7 @@ import write_receipts
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "knowledge"))
 import mcp_server as kb
 
-COPY_METHODS = ("applyPlacementCopy", "applyEcoRouteCopy", "routePathCopy", "routePathsCopy")
+COPY_METHODS = ("applyPlacementCopy", "applyEcoRouteCopy", "applyLengthTuneCopy", "routePathCopy", "routePathsCopy")
 
 
 @dataclass
@@ -157,11 +157,29 @@ def route_confirmed(method, args, data):
     return True
 
 
+def length_tune_confirmed(args, data):
+    # The Agent binds a preview to projectId + documentId, not boardId.
+    # A saved copy may still be partial if the final canvas readback failed.
+    if any(not write_receipts.named(args.get(k)) or data.get(k) != args[k]
+           for k in ("projectId", "documentId", "requestId", "previewId")):
+        return False
+    removed, created = data.get("removedIds"), data.get("createdIds")
+    before, after, added = data.get("drcBefore"), data.get("drcAfter"), data.get("newViolations")
+    return (write_receipts.named(data.get("copyId")) and data["copyId"] != args["documentId"]
+            and data.get("saved") is True and data.get("geometryVerified") is True
+            and write_receipts.distinct_ids(removed) and len(removed) in (1, 2)
+            and write_receipts.distinct_ids(created) and len(created) > len(removed)
+            and all(type(n) is int for n in (before, after, added))
+            and 0 <= after <= before and added == 0)
+
+
 def copy_confirmed(method, args, data):
     if not isinstance(data, dict) or not isinstance(args, dict) or data.get("error") or data.get("state") != "completed":
         return False
     if method in ("routePathCopy", "routePathsCopy"):
         return route_confirmed(method, args, data)
+    if method == "applyLengthTuneCopy":
+        return length_tune_confirmed(args, data)
     if any(not write_receipts.named(args.get(k)) or data.get(k) != args[k]
            for k in ("requestId", "boardId", "previewId")):
         return False

@@ -17,7 +17,12 @@ class OnlineResults(unittest.TestCase):
         proof = {"state":"completed","saved":True,"geometryVerified":True,"protectedRecordsVerified":True,
                  "copyId":"copy"}
         routed = {**proof,"sourceBoardId":"source","requestId":"r","copyScope":"pcb-only","verified":False}
+        tune = {"projectId":"project","documentId":"source","previewId":"length-1","requestId":"r"}
         self.writes = {
+            "applyLengthTuneCopy": (tune, {**tune, "state":"completed", "saved":True, "geometryVerified":True,
+                                            "copyId":"copy", "removedIds":["p","n"],
+                                            "createdIds":[f"L{i}" for i in range(10)],
+                                            "drcBefore":3, "drcAfter":2, "newViolations":0}),
             "applyPlacementCopy": (preview, {**preview,"state":"completed","verified":True,"copyBoardId":"copy",
                                              "moves":[{"id":"R1"}],"confirmedIds":["R1"]}),
             "applyEcoRouteCopy": (preview, {**proof,**preview,"removedIds":["old"]}),
@@ -43,6 +48,11 @@ class OnlineResults(unittest.TestCase):
 
     def test_unconfirmed_writes_return_error_and_keep_host_evidence(self):
         invalid = {
+            "applyLengthTuneCopy":[{"projectId":"other"},{"documentId":"other"},{"previewId":"old"},
+                                   {"copyId":"source"},{"saved":False},{"saved":None},{"geometryVerified":1},
+                                   {"removedIds":[]},{"removedIds":["same","same"]},{"createdIds":["L1","L1"]},
+                                   {"createdIds":[]},{"newViolations":1},{"newViolations":False},
+                                   {"drcBefore":None},{"drcAfter":-1},{"drcAfter":4}],
             "applyPlacementCopy":[{"verified":False},{"copyBoardId":"source"},{"confirmedIds":[]},{"previewId":"old"}],
             "applyEcoRouteCopy":[{"saved":False},{"protectedRecordsVerified":False},{"removedIds":[]},{"boardId":"other"}],
             "routePathCopy":[{"saved":None},{"geometryVerified":False},{"net":"other"},{"segments":[]}],
@@ -57,6 +67,24 @@ class OnlineResults(unittest.TestCase):
                     self.assertTrue(result.get("isError"))
                     self.assertEqual(json.loads(result["content"][0]["text"]),raw)
         self.assertTrue(self.call("routePathCopy",{},None).get("isError"))
+
+    def test_length_tune_receipt_uses_the_agent_contract_and_keeps_partial_saves(self):
+        method = "applyLengthTuneCopy"
+        args, data = self.writes[method]
+        single = {**data, "removedIds":["p"], "createdIds":data["createdIds"][:5], "drcBefore":0, "drcAfter":0}
+        self.assertFalse(self.call(method,args,single).get("isError"))
+        for incomplete in ({**args,"state":"failed","error":"stale preview","saved":False},
+                           {**single,"state":"partial","error":"canvas changed after saving"},
+                           {k:v for k,v in single.items() if k!="newViolations"}):
+            with self.subTest(raw=incomplete):
+                self.bridge.call.reset_mock()
+                result = self.call(method,args,incomplete)
+                self.bridge.call.assert_called_once()
+                self.assertTrue(result["isError"])
+                self.assertEqual(json.loads(result["content"][0]["text"]),incomplete)
+                self.assertIn("勿自动重发",result["content"][1]["text"])
+        legacy = {"boardId":"source", "previewId":args["previewId"], "requestId":args["requestId"]}
+        self.assertTrue(self.call(method,legacy,single)["isError"])
 
     def test_engineering_findings_and_images_are_readable(self):
         for method, data in (("runDrc",{"state":"failed","violations":3}),
