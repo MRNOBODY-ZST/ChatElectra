@@ -115,7 +115,8 @@ export function createPlacement(api: EDA, gate = createBoardWriteGate()) {
     if (previews.size >= 4) previews.delete(previews.keys().next().value!);
     const previewId = 'placement-' + activation + '-' + ++sequence;
     previews.set(previewId, { source, records, moves });
-    return { boardId, previewId, moves: cloneMoves(moves) };
+    return { projectId: source.parentProjectUuid, boardId, previewId, unit: 'mil',
+      axes: { positiveX: 'right', positiveY: 'up' }, moves: cloneMoves(moves) };
   }
 
   async function apply(preview: Preview, params: PlacementApplyParams): Promise<PlacementResult> {

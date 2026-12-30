@@ -23,7 +23,7 @@ description: 用本机 MCP 操作嘉立创 EDA 专业版，画原理图和 PCB�
 
 按当前操作选用[原理图意图与逐脚核对](../review-imported-netlist/references/schematic-intent.md)、[功能组试排](../place-interface-group/SKILL.md)、[走线与回流](../pcb-routing-style/SKILL.md)或[副本验收](../review-route-copy/SKILL.md)。实作由工具按实际引脚、障碍及规则算坐标和净距。手工练习按任务指定的阶段和范围验算。缺少对应模型时保留未核项。
 
-- 0.16.0 私有版支持[编辑器操作](../../../docs/LCEDA-Editor-API.md)。用 `listEditorPages`、`switchEditorPage` 核对目标，`listEditorCommands` 查当前菜单。打开预览、查看过滤和图层也可用只读连接。设置过滤、铺铜显示、图层、`pcbTuning` 和 `runEditorCommand` 需要工程操作权限。命令另传唯一 `requestId`，编辑操作还要按返回要求传 `confirm`。派发后回读效果，切勿把启动工具当作已改线。
+- 0.16.0 起私有版支持[编辑器操作](../../../docs/LCEDA-Editor-API.md)。用 `listEditorPages`、`switchEditorPage` 核对目标，`listEditorCommands` 查当前菜单。打开预览、查看过滤和图层也可用只读连接。设置过滤、铺铜显示、图层、`pcbTuning` 和 `runEditorCommand` 需要工程操作权限。命令另传唯一 `requestId`，编辑操作还要按返回要求传 `confirm`。派发后回读效果，切勿把启动工具当作已改线。
 - 高速数据组、时钟和差分对先查[实际参考与离对](../review-highspeed-layout/references/signal-paths.md)，再按[分组量长、调长及回读](references/length-tuning.md)处理。先按物理端点核最差线和换层，必要时调整通道，再在指定直段预览单线或双线补长。多负载另算各路径，不能用整网总长代替。
 - 想看板子、原理图或某条线时，按[画布截图与整网高亮](references/canvas-review.md)绑定目标，先用 `captureCanvas` 直接看图，再用 `inspectNet` 等核实疑点。旧版 PCB 先用 `captureBoard`。看图无需开启工程写入，也无需先导出 Gerber。
 - 用户要从开源广场学习复布时，按 [OSHWHub 真实项目复布](references/oshwhub-reroute.md)选板、留原图、复制配对板、清线验空、自主布线。保留同版原理图、布局、板框和规则。不用自建题、摘取库件或只看截图代替原作者工程。
@@ -32,7 +32,7 @@ description: 用本机 MCP 操作嘉立创 EDA 专业版，画原理图和 PCB�
 ## 首次安装和排查
 
 - 使用 Python 3.11+ 和 Node 22+。缺依赖时在仓库根运行 `python -m pip install "websockets>=15,<18"`、`npm --prefix extension ci` 和 `npm --prefix extension run build:agent`。用 `npm --prefix extension run test:agent` 在隔离的临时端口做模拟编辑器联调。
-- 在专业版扩展管理器导入本机生成的 `extension/build/chatelectra-bridge-0.16.0-private.eext` 并授予外部交互权限。与普通版同 UUID，更新前确认替换范围。私有包内嵌用户目录 `.chatelectra/agent.key` 的密钥，禁止分享、发布或提交。换机重新构建。泄露时停用扩展，轮换密钥，重建并重新导入。
+- 在专业版扩展管理器导入本机生成的 `extension/build/chatelectra-bridge-0.16.1-private.eext` 并授予外部交互权限。与普通版同 UUID，更新前确认替换范围。私有包内嵌用户目录 `.chatelectra/agent.key` 的密钥，禁止分享、发布或提交。换机重新构建。泄露时停用扩展，轮换密钥，重建并重新导入。
 - 用 `online_sessions.serverVersion` 核服务端、`bridgeInfo.version` 核插件，两端从 0.13.0 开始支持 `captureCanvas` 的图片返回。遇到更旧服务端先升级并重新加载持有该连接的 MCP 服务，不要把图片当 Base64 文本喂给模型。
 - 从独占端口的旧服务升级时，先确认没有未决写入，再重新加载持有端口的 `chatelectra_online` MCP 和其他客户端。仅启用共享无需重装已使用 18766 的私有扩展。若提示无法建立共享连接，核实端口归属和密钥，勿强停其他会话。若返回 18765 或要求配对码，请核实是否使用了普通版入口。没有窗口时查插件版本、外部交互权限和桥接状态。自动重连最多等约 40 秒再核对。手动断开后用菜单恢复。
 - 宿主文档见 [WebSocket](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_websocket.html) 和 [在线工程](https://prodocs.lceda.cn/cn/api/reference/pro-api.dmt_project.createproject.html)。

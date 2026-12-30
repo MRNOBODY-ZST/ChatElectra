@@ -79,6 +79,8 @@ describe('local placement on a PCB copy', () => {
   it('previews without editing, preserves omitted rotation and verifies and saves only the copy', async () => {
     const f = fixture();
     const p = await f.previewPlacement(f.args);
+    expect(p).toMatchObject({ projectId: 'project', boardId: 'source', unit: 'mil',
+      axes: { positiveX: 'right', positiveY: 'up' } });
     expect(p.moves).toEqual([
       { id: 'a', from: { x: 1, y: 2, rotation: 0 }, to: { x: 17, y: -9, rotation: 270 } },
       { id: 'b', from: { x: 20, y: 30, rotation: 90 }, to: { x: 31, y: 32, rotation: 90 } },

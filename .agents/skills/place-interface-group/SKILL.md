@@ -33,7 +33,7 @@ description: PCB 功能组试排、选封装和双面布局。按实际焊盘预
 
 允许工具筛选且有同面 `inspect_placement_group` 回读、矩形可动区和实测避让矩形时，可按[候选位姿筛选](references/placement-candidates.md)用指定焊盘对离线枚举。候选仍要交 `previewPlacement`，不代替 DRC 或写入。
 
-1. 位姿 `{id, x, y, rotation?}` 为绝对值，单位 mil 和度，右、上为正。确认基准板，保留固定角度。用 `previewPlacement({boardId, moves})` 预览。仅预览时到此停止。
+1. 位姿 `{id, x, y, rotation?}` 为绝对值，单位 mil 和度，右、上为正。确认基准板，保留固定角度。用 `previewPlacement({boardId, moves})` 预览。普通版 0.10.1、私有版 0.16.1 起核预览的 `projectId`、`boardId`、`unit` 和 `axes` 与实盘回读一致。旧版本从活动文档和 `bridgeInfo` 补核。预览未检查碰撞或 DRC。仅预览时到此停止。
 2. 在同一 session 和源板核实预览的 `moves`，授权后只传 `applyPlacementCopy({boardId,previewId,requestId})`。重试保留原请求 ID，源板或目标变化须重新预览。不同候选从同一源板分别建副本。仅用支持目标面的接口换面。
 3. 核 `state=completed`、`verified=true`、`confirmedIds` 与移动清单一致，绑定 `copyBoardId`。该接口没有独立 `saved` 字段，部分完成或超时先查实际副本。重开后核器件 ID、各焊盘位姿与网络，比较锁定邻件、板框、参考铜和全板 DRC。旧线不随器件移动，新盘可能把旧线切段。核定受影响铜和飞线后，另做 [ECO](../replace-eco-traces/SKILL.md) 或[指定网布线](../route-selected-nets/SKILL.md)。
 

@@ -221,7 +221,7 @@ export function registerBridge(api: EDA, review = createBoardReview(api), method
         ['groupOffset', 'number', '最近一次检查的分组偏移，首屏为 0，每页最多 100 组']], '__CLI__.args', fields =>
         host.runDrc(requiredText(fields, 'boardId'), { offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit'),
           groupOffset: numberField(fields, 'groupOffset'), expectedCheckedAt: numberField(fields, 'expectedCheckedAt') }));
-    register('previewPlacement', '按未锁定器件 ID 预览位移和旋转，记录源板快照。返回 previewId 和原/目标姿态。',
+    register('previewPlacement', '预览未锁定器件的绝对位姿。按实际焊盘和避让区计算候选，核 projectId、boardId、unit、axes 及 moves 的原位和目标，再用 previewId。预览不检查碰撞或 DRC。',
       [board, ['moves', 'object[]', '1 至 100 个 {id,x,y,rotation?}，绝对 mil 坐标与角度', true]],
       '__CLI__.args', placement.previewPlacement);
     register('applyPlacementCopy', '将仍匹配源板的布局预览应用到独立 PCB 副本，核验位姿与保护记录并保存副本。',
@@ -241,7 +241,7 @@ export function registerBridge(api: EDA, review = createBoardReview(api), method
     register('routeStatus', '读取本会话作业。completed 仅表示作业结束，partial 为真时禁止保存。完整作业在活动副本调用工作台 review_native_route_copy 核对写入范围。', job, '__CLI__.args', routing.routeStatus);
     register('saveRouteCopy', '底层保存接口，要求本会话的作业已完成、没有部分结果且副本仍为活动页。请用工作台 save_reviewed_native_route_copy 复核写入范围后保存。saved 仅表示宿主确认保存。',
       job, '__CLI__.args', routing.saveRouteCopy);
-    register('routePathCopy', '在独立 PCB 副本上写单网单层折线。核对 state、saved、copyId、geometryVerified 和 protectedRecordsVerified。completed 表示保存后画布与核验结果一致，仍需另查飞线和 DRC。',
+    register('routePathCopy', '仅写已复核的单网单层折线到独立 PCB 副本。需要避障求路先用工作台 preview_routes，离线试走不能作为写入基线。核对 state、saved、copyId、geometryVerified 和 protectedRecordsVerified。completed 表示保存后画布与核验结果一致，仍需另查飞线和 DRC。',
       [board, ['requestId', 'string', '重试时复用的请求 ID', true], ['net', 'string', '目标网络', true],
         ['layer', 'number', '已启用且未锁定的信号层 ID', true], ['widthMil', 'number', '线宽（mil）', true],
         ['points', 'object[]', '2 至 129 个有序 mil 坐标 {x,y}', true],

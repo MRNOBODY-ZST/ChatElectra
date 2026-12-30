@@ -9,7 +9,7 @@ import JSZip from 'jszip';
 import {serviceCommand} from './start-mcp.mjs';
 
 const root=new URL('../../',import.meta.url);
-const version='0.16.0';
+const version='0.16.1';
 const zip=await JSZip.loadAsync(await readFile(new URL(`extension/build/chatelectra-bridge-${version}-private.eext`,root)));
 const manifest=JSON.parse(await zip.file('extension.json').async('string'));
 assert.equal(manifest.version,version);
@@ -199,6 +199,11 @@ try {
   assert.ok((await invoke('apiSearch',{})).total>1000);
   const info=await invoke('bridgeInfo');
   assert.equal(info.version,version);
+  const filtered=await call('online_sessions',{session:sid,methods:['previewPlacement','applyPlacementCopy']});
+  assert.equal(filtered.sessions.length,1);
+  assert.deepEqual(filtered.sessions[0].unavailableMethods,['applyPlacementCopy']);
+  assert.deepEqual(filtered.sessions[0].methods.map(m=>m.name),['previewPlacement']);
+  assert.match(filtered.sessions[0].methods[0].description,/projectId.*unit.*axes/);
   assert.equal(info.authorization,'readOnly');
   assert.ok(['inspectLengthGroup','inspectLengthDelay','previewLengthTune'].every(n=>info.tools.includes(n)));
   assert.ok(!info.tools.includes('applyLengthTuneCopy') && info.capabilities.lengthTuneCopy===false);
