@@ -104,7 +104,9 @@ class CheckoutEvidence(unittest.TestCase):
             name = Path(options["stdout"].name).stem
             options["stdout"].write(logs.get(name,"no test output").encode())
             return subprocess.CompletedProcess(command,exit_code if name=="evaluation" else 0)
-        with patch.object(check_checkout,"output",return_value="fixture"), \
+        # macOS platform.platform() may spawn uname through the mocked subprocess.run.
+        with patch.object(check_checkout.platform,"platform",return_value="fixture"), \
+                patch.object(check_checkout,"output",return_value="fixture"), \
                 patch.object(check_checkout.shutil,"which",return_value="npm"), \
                 patch.object(check_checkout.subprocess,"run",side_effect=run), patch("sys.stderr",io.StringIO()):
             report = check_checkout.verify(destination,"HEAD",None)
