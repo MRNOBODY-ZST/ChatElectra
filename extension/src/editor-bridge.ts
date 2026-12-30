@@ -8,9 +8,13 @@ type WindowBridge = {
 };
 type EditorGlobals = {
   document?: Document;
+  SCH?: {gVars?: {selectableObjMap?: {SCH?: Record<string, unknown>}}};
   gVars?: {
     windowBridge?: WindowBridge;
-    messageBus?: {publish(topic: string, data: unknown): void};
+    messageBus?: {
+      publish(topic: string, data: unknown): void;
+      subscribe?(topic: string, listener: (event: {tabId?: string; command?: string}) => void): {cancel(): void};
+    };
     translate?(text: string): string;
   };
 };
@@ -22,7 +26,7 @@ export function unavailable(reason: string): never {
 export function editorUi() {
   const { document, gVars } = globalThis as EditorGlobals;
   if (!document?.getElementById || !gVars) unavailable('当前环境未提供编辑器前端');
-  return { document, gVars };
+  return { document, gVars, sch: (globalThis as EditorGlobals).SCH };
 }
 
 export function ensureNoDialog(document: Document) {
@@ -76,11 +80,24 @@ export async function pcbBridge(api: EDA, boardId: string) {
   if (identity?.tabId !== doc.tabId || identity.docType !== 3) unavailable('画布回读的 PCB 标签或类型不一致');
   return {
     verify, rpc,
-    async publish(topic: string, payload: unknown) {
+    async publish(topic: string, payload: unknown): Promise<void | string> {
       await verify();
       ensureNoDialog(document);
-      bus.publish(topic, payload, target);
-      await verify();
+      // Menu state is the renderer's own notification, scoped by tab. Both
+      // single-ended and pair tuning report the same snake tool.
+      let command: string | undefined;
+      const observe = ['tool', 'toggle', 'equalLengthTuning', 'userCancelCurrentCommand'].includes(topic);
+      const handle = observe ? gVars.messageBus?.subscribe?.('enablePcbMenuItem', event => {
+        if (event?.tabId === doc.tabId && typeof event.command === 'string') command = event.command;
+      }) : undefined;
+      try {
+        bus.publish(topic, payload, target);
+        if (handle) await rpc('getPcbScene', '');
+        await verify();
+        return command;
+      } finally {
+        handle?.cancel();
+      }
     },
   };
 }

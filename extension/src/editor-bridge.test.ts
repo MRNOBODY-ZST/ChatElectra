@@ -25,6 +25,21 @@ describe('PCB renderer binding', () => {
     await bridge.publish('test', 0);
     expect(bus.publish).toHaveBeenCalledWith('test', 0, frame.contentWindow);
   });
+  it('observes tool events only on the target tab and releases the listener', async () => {
+    const { api, bus } = fixture();
+    const cancel = vi.fn();
+    let emit: (event: {tabId: string; command: string}) => void;
+    vi.stubGlobal('gVars', {windowBridge:bus, messageBus:{
+      subscribe: (_: string, fn: typeof emit) => { emit = fn; return {cancel}; }
+    }});
+    const bridge = await pcbBridge(api, 'a');
+    bus.publish.mockImplementation(() => {
+      emit({tabId:'a@p',command:'draw(snake_track)'});
+      emit({tabId:'other',command:'dropdrag'});
+    });
+    expect(await bridge.publish('equalLengthTuning', true)).toBe('draw(snake_track)');
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
   it('stops if the frame does not confirm its identity or the API is unavailable', async () => {
     const { api, bus } = fixture();
     bus.rpcCall.mockResolvedValue({message:{tabId:'b',docType:3}});

@@ -131,15 +131,16 @@ export async function pcbTuning(api: EDA, fields: Fields) {
     throw new BoardAccessError('CANVAS_BUSY', '当前画布正在进行其他操作，请先在编辑器中检查。');
   }
   await bridge.verify();
+  let command: string | void;
   if (cancel) {
-    await bridge.publish('userCancelCurrentCommand', { command: true });
+    command = await bridge.publish('userCancelCurrentCommand', { command: true });
   } else if (action === 'routeDifferential') {
-    await bridge.publish('tool', 'draw(difftrack)');
+    command = await bridge.publish('tool', 'draw(difftrack)');
   } else if (data) {
     // No UPDATE_*_EQUAL_LENGTH_TUNING event: it saves preferences to the server.
-    await bridge.publish('toggle', { command: 'draw(snake_track)', isDiffPair: action === 'differential', data });
+    command = await bridge.publish('toggle', { command: 'draw(snake_track)', isDiffPair: action === 'differential', data });
   } else {
-    await bridge.publish('equalLengthTuning', action === 'differential');
+    command = await bridge.publish('equalLengthTuning', action === 'differential');
   }
   // getPcbScene reports a shared drawing context, not the exact tool or any
   // generated geometry. A failed read after dispatch must not invite a retry.
@@ -148,9 +149,11 @@ export async function pcbTuning(api: EDA, fields: Fields) {
     return null;
   });
   await bridge.verify();
-  const observed = after && (cancel ? idle(after) : drawing(after));
+  const expected = cancel ? 'dropdrag' : action === 'routeDifferential' ? 'draw(difftrack)' : 'draw(snake_track)';
+  const observed = (!command || command === expected) && after && (cancel ? idle(after) : drawing(after));
   return { boardId, action, dispatched: true, before, after, state: observed ? (cancel ? 'idle' : 'drawing') : 'unconfirmed',
-    requiresInteraction: !cancel || !observed, toolVerified: false, geometryVerified: false,
+    requiresInteraction: !cancel || !observed, observedCommand: command || null,
+    toolVerified: !!observed && command === expected, settingsVerified: false, geometryVerified: false,
     ...(data && { requestedSettings: settings }),
     guidance: cancel ? '退出当前交互工具不撤销已完成的操作，请核对画布。'
       : '请在画布确认工具，点选起点并交互完成。Tab 可查看调节参数。之后用 inspect 复查网长。' };
