@@ -115,6 +115,10 @@ export async function setPcbFilters(api: EDA, input: unknown) {
       key, ...(visible !== undefined && { visible }), ...(selectable !== undefined && { checked: selectable })
     }));
     if (!lists.length) return;
+    const scene = await bridge.rpc('getPcbScene', '');
+    if (!Array.isArray(scene) || scene.length !== 1 || ![2, 3].includes(scene[0])) {
+      throw new BoardAccessError('CANVAS_BUSY', '画布正在交互或状态未知，请先核对画布再改过滤。');
+    }
     await bridge.publish('applyFilter', [[{ lists }]]);
     // A publish acknowledgement doesn't prove that the panel accepted the changes.
     for (let i = 0; i < 5; i++) {
@@ -136,11 +140,22 @@ export async function setPcbFilters(api: EDA, input: unknown) {
     await apply([parent]);
   }
   await apply(targets);
+  const pour = targets.find(t => t.key === 'POUR');
+  let pourDisplay;
+  if (pour?.visible !== undefined) {
+    const config = await bridge.rpc('pcb/getFilterConfig', '');
+    const selectable = pour.selectable ?? before.get('POUR')?.selectable;
+    if (!record(config) || config.CopperOutline !== pour.visible || config.CopperFilled !== pour.visible ||
+        after.get('POUR')?.selectable !== selectable) {
+      throw new BoardAccessError('FILTER_NOT_CONFIRMED', '未确认铺铜轮廓、填充与选择状态，请重新读取。');
+    }
+    pourDisplay = { outline: config.CopperOutline, filled: config.CopperFilled };
+  }
   const changes = [...before.values()].flatMap(previous => {
     const current = after.get(previous.key);
     return matches(current, previous) ? [] : [{ before: previous, after: current ?? null }];
   });
-  return { boardId, filters: [...after.values()], changes, verified: true };
+  return { boardId, filters: [...after.values()], changes, verified: true, ...(pourDisplay && { pourDisplay }) };
 }
 
 export async function setPourVisibility(api: EDA, input: unknown) {

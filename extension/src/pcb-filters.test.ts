@@ -18,7 +18,13 @@ function fixture() {
     LOCKED: primitive('LOCKED'), GROUP: primitive('GROUP', false),
     ALL: primitive('ALL'), DESIGNATOR: primitive('PROPERTY'), PLANE: primitive('PLANE')
   };
-  const rpc = vi.fn(async (_topic: string, _payload: unknown): Promise<unknown> => structuredClone(state));
+  const rpc = vi.fn(async (_topic: string, _payload: unknown): Promise<unknown> => {
+    if (_topic === 'getPcbScene') return [3];
+    if (_topic === 'pcb/getFilterConfig') return {
+      CopperOutline: state.COPPEROUTLINE.isVisible, CopperFilled: state.COPPEROUTLINE.isVisible
+    };
+    return structuredClone(state);
+  });
   const publish = vi.fn(async (_topic: string, _payload: unknown) => {});
   const verify = vi.fn(async () => {});
   vi.mocked(pcbBridge).mockClear().mockResolvedValue({ rpc, publish, verify });
@@ -54,6 +60,16 @@ describe('PCB filter panel', () => {
     expect(publish).toHaveBeenCalledTimes(1);
   });
 
+  it('does not accept inconsistent fill or interrupt drawing to change a filter', async () => {
+    const { rpc, publish, patch, state } = fixture();
+    rpc.mockResolvedValueOnce(state).mockResolvedValueOnce([6,4]);
+    await expect(patch([{ key:'POUR', visible:false }])).rejects.toMatchObject({code:'CANVAS_BUSY'});
+    expect(publish).not.toHaveBeenCalled();
+    rpc.mockResolvedValueOnce(state).mockResolvedValueOnce({CopperOutline:true,CopperFilled:false});
+    await expect(setPourVisibility(api,{boardId,visible:true})).rejects.toMatchObject({code:'FILTER_NOT_CONFIRMED'});
+    expect(publish).not.toHaveBeenCalled();
+  });
+
   it('applies a batch in one panel message and retries only the readback', async () => {
     const { rpc, publish, state, patch } = fixture();
     publish.mockImplementation(async () => {
@@ -67,7 +83,7 @@ describe('PCB filter panel', () => {
       { key: 'LOCKED', checked: false }, { key: 'TRACK', visible: false }, { key: 'POUR', checked: true }
     ] }]]);
     expect(publish).toHaveBeenCalledTimes(1);
-    expect(rpc).toHaveBeenCalledTimes(3);
+    expect(rpc).toHaveBeenCalledTimes(4);
     expect(result.changes).toHaveLength(3);
   });
 
