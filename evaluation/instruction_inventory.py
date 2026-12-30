@@ -25,6 +25,7 @@ INSTRUCTIONS = {"AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "PROMPT.md", "Pr
 TEXT = {".md", ".txt", ".py", ".toml", ".yaml", ".yml", ".json", ".jsonl", ".mjs", ".js", ".ts",
         ".tsx", ".cjs", ".csv", ".sh", ".ps1", ".html", ".srt"}
 LINK = re.compile(r'\[[^\]\n]*\]\(([^)\n]+)\)')
+LAUNCHER = "extension/scripts/start-mcp.mjs"
 SERVERS = {"chatelectra_knowledge": ["knowledge/mcp_server.py"],
            "chatelectra_online": ["companion/online_mcp.py", "--board-only"],
            "chatelectra_workbench": ["companion/workbench_mcp.py"]}
@@ -157,7 +158,8 @@ def inventory(root, catalogs=False, verbose=False):
     root = root.resolve()
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode("utf8").rstrip("\0").split("\0")
     check(paths[0] and len(set(paths)) == len(paths), "Empty or unmerged Git index")
-    required = {"AGENTS.md", "CLAUDE.md", ".codex/config.toml", ".mcp.json", "extension/src/index.ts"}
+    required = {"AGENTS.md", "CLAUDE.md", ".codex/config.toml", ".mcp.json", "extension/src/index.ts",
+                LAUNCHER, "extension/scripts/official-mcp.mjs"}
     required.update(args[0] for args in SERVERS.values())
     check(required.issubset(paths), "Missing tracked entry, MCP launcher or bridge")
     targets = set(paths)
@@ -218,7 +220,7 @@ def inventory(root, catalogs=False, verbose=False):
         check(all(record.get(key) == other[name].get(key) for key in ("args", "command"))
               and record.get("enabled", True) is True and other[name].get("type") == "stdio",
               f"Config mismatch {name}")
-        expected = ("python", SERVERS[name]) if name in SERVERS else ("lceda-pro", ["--mcp", "stdio"])
+        expected = ("node", [LAUNCHER, *SERVERS.get(name, ["--mcp", "stdio"])])
         check((record.get("command"), record.get("args")) == expected, f"Check launcher {name}")
     index = (root / "extension/src/index.ts").read_text(encoding="utf8")
     methods = re.findall(r"""^\s*register\(\s*['"](\w+)['"]\s*,\s*['"][^\s'"]""", index, re.M)

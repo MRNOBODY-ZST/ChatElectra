@@ -21,6 +21,8 @@ class Inventory(unittest.TestCase):
             ".agents/skills/probe/SKILL.md": header + "# 入口\n",
             ".claude/skills/probe/SKILL.md": header + "[ref](../../../.agents/skills/probe/SKILL.md)",
             "extension/src/index.ts": "  register('test', 'hello', [], '', cb)\n",
+            audit.LAUNCHER: "",
+            "extension/scripts/official-mcp.mjs": "",
             "other.jsonl": '{"prompt": 1}\n',
         }
         for args in audit.SERVERS.values():
@@ -76,6 +78,13 @@ class Inventory(unittest.TestCase):
                 self.scan(changes)
         with patch.object(audit, "stdio_tools", return_value=[{"name": "same"}]), self.assertRaises(ValueError):
             self.scan(catalogs=True)
+
+    def test_matching_configs_cannot_substitute_another_launcher_or_service(self):
+        configs = (".codex/config.toml", ".mcp.json")
+        for before, after in ((audit.LAUNCHER, "other.mjs"), ("node", "python"),
+                              ("--board-only", "--other"), ("--mcp", "open")):
+            with self.subTest(before=before), self.assertRaisesRegex(ValueError, "Check launcher"):
+                self.scan({f: self.files[f].replace(before,after) for f in configs})
 
     def test_mcp_no_empty_partial_ambiguous_or_malformed_success(self):
         hello = {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18",

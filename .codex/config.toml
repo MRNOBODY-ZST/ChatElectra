@@ -1,18 +1,18 @@
 [mcp_servers.lceda]
-command = "lceda-pro"
-args = ["--mcp", "stdio"]
+command = "node"
+args = ["extension/scripts/start-mcp.mjs", "--mcp", "stdio"]
 tool_timeout_sec = 120
 
 [mcp_servers.chatelectra_knowledge]
-command = "python"
-args = ["knowledge/mcp_server.py"]
+command = "node"
+args = ["extension/scripts/start-mcp.mjs", "knowledge/mcp_server.py"]
 
 [mcp_servers.chatelectra_workbench]
-command = "python"
-args = ["companion/workbench_mcp.py"]
+command = "node"
+args = ["extension/scripts/start-mcp.mjs", "companion/workbench_mcp.py"]
 tool_timeout_sec = 250
 
 [mcp_servers.chatelectra_online]
-command = "python"
-args = ["companion/online_mcp.py", "--board-only"]
+command = "node"
+args = ["extension/scripts/start-mcp.mjs", "companion/online_mcp.py", "--board-only"]
 tool_timeout_sec = 200

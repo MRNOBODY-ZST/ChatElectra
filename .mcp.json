@@ -2,28 +2,35 @@
   "mcpServers": {
     "lceda": {
       "type": "stdio",
-      "command": "lceda-pro",
+      "command": "node",
       "args": [
+        "extension/scripts/start-mcp.mjs",
         "--mcp",
         "stdio"
       ]
     },
     "chatelectra_knowledge": {
       "type": "stdio",
-      "command": "python",
+      "command": "node",
       "args": [
+        "extension/scripts/start-mcp.mjs",
         "knowledge/mcp_server.py"
       ]
     },
     "chatelectra_online": {
       "type": "stdio",
-      "command": "python",
-      "args": ["companion/online_mcp.py", "--board-only"]
+      "command": "node",
+      "args": [
+        "extension/scripts/start-mcp.mjs",
+        "companion/online_mcp.py",
+        "--board-only"
+      ]
     },
     "chatelectra_workbench": {
       "type": "stdio",
-      "command": "python",
+      "command": "node",
       "args": [
+        "extension/scripts/start-mcp.mjs",
         "companion/workbench_mcp.py"
       ]
     }
