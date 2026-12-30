@@ -16,6 +16,8 @@ description: PCB 布线、预留走线、局部改线和验收。比较横平竖
 
 布线前和重开验收按[障碍、分流与盘边检查](references/route-checks.md)核相同物理端点。涉及换层、BGA 或窄铜时另查[孔列与回流出口](references/via-checks.md)，供电或旁路要从[两个起点追铜](../design-power-supply/references/return-paths.md)。
 
+普通双端网预览报 `endpoint-obstructed`，若旋转焊盘等矩形包络可能挡住端点，可用 [route_probe.py](scripts/route_probe.py) 在同版 PCB 1.8 导出上[按实际铜形离线复查](references/route-audit.md#端点被包络挡住)。不产生写入基线。
+
 ## 普通走线尽量横平竖直
 
 优先从焊盘中心水平或竖直引出，主干平行，短 45° 转角。预览时同时试斜出。比较实际支路和整网的线长、折返、拐点、换层、邻网通道与回流。保留能避开焊盘、减少折返或保护关键路径的斜出，说明障碍和取舍。不要为对齐增加绕行或过孔。

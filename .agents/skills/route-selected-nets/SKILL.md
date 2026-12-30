@@ -26,6 +26,8 @@ description: 在指定层和 mil 窗口预览 1–3 个普通双焊盘网的避�
 
 遇 `ruleIssue`、`ruleSources.netScan`、`unsupported-board-outline`、`unmodeled-region-geometry`、`bottomGapPour` 等，按[预览字段](references/preview.md)查局部例外、异网规则和实际填充。重建过铜区的副本要保存重开后重新绑定并预览。
 
+`endpoint-obstructed` 先按 ID 查实际层、端点、铜边与转角。矩形包络存疑时可按[同版铜形复查](../pcb-routing-style/references/route-audit.md#端点被包络挡住)运行 [route_probe.py](../pcb-routing-style/scripts/route_probe.py)。离线候选不能直接写入，仍需重做有效预览。
+
 ## 写入与验收
 
 仅在用户要求落铜、整组 `planned` 且基线有效时写入副本。先留存源板焊盘、飞线、保护几何和完整 DRC。把 `requestId` 与 session、源板和 `baselineId` 绑定。
