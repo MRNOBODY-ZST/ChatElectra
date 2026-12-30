@@ -121,7 +121,7 @@ lceda-pro session list
 
 ### 运行模式与工程存储
 
-运行模式：`mode switch` 只能在离线（`offline`）和半离线（`half_offline`）之间切换，切换是全局的、立即生效，所有窗口同时改变。在线模式不能切入也不能切出。离线模式下系统库可用，在线服务不可用。官方推荐半离线模式配合本地 `.eprj3` 工程。
+先查 `open --help`。Mac 4.1.148 本地临时工程可用 `open --headless true --mode offline --path <工程>`，仅作用于该测试会话。隐藏窗口默认仍继承宿主运行模式，在线模式可能将文件路径交给在线导入流程。核返回的窗口、模式和实际工程。旧版没有单会话选项时先查 `mode query`，仅在已确认的本地模式测试。不要自动切换全局模式。
 
 工程存储目录：半离线、全离线模式下数据目录在 `%USERPROFILE%\Documents\LCEDA-Pro`，其中 `config.json` 的 `APP_PROJECT_DIR` 是工程目录列表。`SYS_FileSystem` 系列接口**只能读写这些目录及其子目录**，脚本里用 `eda.sys_FileSystem.getProjectsPaths()` 获取。
 

@@ -19,10 +19,10 @@ class ProjectIntegration(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.directory = Path(self.tmp.name) / "板 project"
+        self.directory = Path(self.tmp.name).resolve() / "板 project"
         self.directory.mkdir()
         # Keep transaction recovery and MCP data in this test's private temp root.
-        cache = Path(self.tmp.name) / "cache"
+        cache = Path(self.tmp.name).resolve() / "cache"
         cache.mkdir()
         clock = patch("project.tempfile.gettempdir", return_value=str(cache))
         clock.start()
@@ -163,7 +163,7 @@ class ProjectIntegration(unittest.TestCase):
         config["mcpServers"]["extra"] = new_service
         claude.write_text(json.dumps(config, indent=2), encoding="utf8")
         edited = claude.read_bytes()
-        journal, = (Path(self.tmp.name) / "cache").rglob("chatelectra-project-*.sqlite")
+        journal, = (Path(self.tmp.name).resolve() / "cache").rglob("chatelectra-project-*.sqlite")
 
         for attempt in (1, 2):
             with self.subTest(attempt=attempt), self.assertRaises(ValueError):
@@ -183,7 +183,7 @@ class ProjectIntegration(unittest.TestCase):
         self.change()
         config = json.loads((self.directory / project.CLAUDE).read_bytes())["mcpServers"]
         env = {**os.environ, "LOCALAPPDATA": self.tmp.name, "XDG_CACHE_HOME": self.tmp.name,
-               "CHATELECTRA_KB_LIBRARY": str(Path(self.tmp.name) / "library")}
+               "CHATELECTRA_KB_LIBRARY": str(Path(self.tmp.name).resolve() / "library")}
         for key in ("chatelectra_knowledge", "chatelectra_workbench"):
             service = config[key]
             packets = [
@@ -216,7 +216,7 @@ class ProjectIntegration(unittest.TestCase):
         codex = tomllib.loads((self.directory / project.CODEX).read_text(encoding="utf8"))["mcp_servers"]
         claude = json.loads((self.directory / project.CLAUDE).read_bytes())["mcpServers"]
         env = {**os.environ, "LOCALAPPDATA": self.tmp.name, "XDG_CACHE_HOME": self.tmp.name,
-               "CHATELECTRA_KB_LIBRARY": str(Path(self.tmp.name) / "local-notes.db")}
+               "CHATELECTRA_KB_LIBRARY": str(Path(self.tmp.name).resolve() / "local-notes.db")}
         text = "# J5 连接器装配\n本版 J5 卡扣朝左。\n"
         doc = self.directory / "装配说明.md"
         doc.write_text(text, encoding="utf8")

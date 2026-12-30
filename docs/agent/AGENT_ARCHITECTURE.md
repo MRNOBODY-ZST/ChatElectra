@@ -1,6 +1,6 @@
 # ChatElectra 的 Agent 指令架构
 
-工程师从[根约定](../../AGENTS.md)和具体请求进入任务。模型负责识别约束、选择专项、提出方案和解释证据。可重复的测量、状态校验和评分交给脚本。本文说明职责和调用路径，日常编辑按目标选择所需章节。历史问题与官方来源见[原版审计](PROMPT_AUDIT.md)。
+工程师从[根约定](../../AGENTS.md)和具体请求进入任务。模型负责识别约束、选择专项、提出方案和解释证据。可重复的测量、状态校验和评分交给脚本。本文说明职责和调用路径，日常编辑按目标选择所需章节。本轮的[证据与限制](ASTRA-LEARNING.md)和[旧版审计](PROMPT_AUDIT.md)分别保存。
 
 ## 运行时加载与优先级
 
@@ -21,7 +21,18 @@
 
 ## 技能职责与组合
 
-保留 30 个现有名称、单份主正文及两端入口。下表前两列用于判断首个入口，末列说明为何保留独立边界。多项工作可组合，遇到交叉引用按实际缺口读取。手册版本、封装、引脚功能和板族必须另核，不能把同关键词当成同一适用范围。
+共 37 个入口。30 个工程专项沿用原职责，[本机 Agent](../../.agents/skills/chatelectra-agent/SKILL.md)处理运行中的编辑器。六个 `learn-*` 保留练习、隔离和复盘流程，和正式入口共用下列方法。设计时直接从正式入口进入。读一次即可，不沿链接递归加载其他板族或训练答案。
+
+| 问题 | 实操方法 | 训练入口 |
+|---|---|---|
+| 功能分组、物料和脚位 | [追完整通路、核装配变体及线段](../../.agents/skills/review-imported-netlist/references/schematic-intent.md) | [读图练习](../../.agents/skills/learn-schematic-reading/SKILL.md) |
+| 能否摆下、移片影响谁 | [比较同脚对、变换、邻件与扇出](../../.agents/skills/place-interface-group/references/placement-checks.md) | [试排练习](../../.agents/skills/learn-placement-style/SKILL.md) |
+| 盘边、通道与换层 | [走线](../../.agents/skills/pcb-routing-style/references/route-checks.md)和[孔列、铜边及回流](../../.agents/skills/pcb-routing-style/references/via-checks.md) | [复布练习](../../.agents/skills/learn-routing-style/SKILL.md) |
+| 供电和去耦 | [入口供电及局部回路](../../.agents/skills/design-power-supply/references/return-paths.md) | [电源练习](../../.agents/skills/learn-power-layout/SKILL.md) |
+| 差分和多负载 | [实际信号路径](../../.agents/skills/review-highspeed-layout/references/signal-paths.md)和[DDR 分组与时钟](../../.agents/skills/review-highspeed-layout/references/ddr-checks.md) | [高速练习](../../.agents/skills/learn-highspeed-routing/SKILL.md) |
+| 保存与重开能否复现 | [阶段证据及副本](../../.agents/skills/review-route-copy/references/copy-checks.md) | [结项及恢复](../../.agents/skills/learn-review-checklist/SKILL.md) |
+
+下表前两列用于判断首个入口，末列说明为何保留独立边界。多项工作可组合，遇到交叉引用按实际缺口读取。手册版本、封装、引脚功能和板族必须另核，不能把同关键词当成同一适用范围。
 
 | Skill | 何时读，取得什么 | 区分或转交 |
 |---|---|---|
@@ -64,9 +75,11 @@
 
 - [官方 stdio](../../.agents/skills/drive-lceda-cli/SKILL.md)由 `lceda-pro --mcp stdio` 提供。[插件注册入口](../../extension/src/index.ts)把 `external.chatElectra` 方法、参数、样例和校验接入宿主。源码对应 41 项方法，实际使用先读窗口中的 `bridgeInfo`。板级操作走绑定窗口，官方 API 可补足当前插件未覆盖且已授权的动作。
 - [工作台](../../companion/workbench_mcp.py)提供命名操作，连接 Node 脚本、官方 stdio、插件及本地复算工具。它与官方 stdio 可以指向同一 EDA 会话。工作台持久回执只覆盖下文列出的三种写入。
-- [本机 Agent](../../.agents/skills/chatelectra-agent/SKILL.md)通过认证的回环连接与多个客户端共享。仓库默认使用此入口。`online_sessions` 显示窗口权限和实际参数，`online_call` 只调用获准方法。只读也可切页、定位和截图。工程操作须在目标窗口获得授权，命令派发后另行验证效果。
+- [共享 Agent](../../.agents/skills/chatelectra-agent/scripts/server.py)是仓库配置中的在线入口，使用本机服务和匹配的私有插件。`online_pair` 在此只查共享服务。`online_sessions` 按连接回读权限与签名，支持按需筛选。通过 `online_call` 查实际开放的方法，原生 SDK 先用 `apiSearch` 确认当前版本、签名和权限。旧[手动配对服务](../../companion/ONLINE.md)用一次性配对码，与共享服务的配对语义不同。
 
-[普通版手动配对](../../companion/ONLINE.md)另用 `online_pair` 获取一次性码，允许副本写入后再开放布局、ECO、单路径及多路径四项。单独运行 [online_mcp.py](../../companion/online_mcp.py) 省略 `--board-only` 还会列出知识工具。在线工程也可经官方通路访问。切换通路后重新识别会话，不复用临时授权或在线会话号。
+Mac 和 Windows 上，仓库的四项 MCP 服务经过[参数白名单启动器](../../extension/scripts/start-mcp.mjs)。工作台需用可运行仓库脚本的 Python，必要时用 `CHATELECTRA_PYTHON` 指定。共享服务和知识库也使用该解释器。普通版手动配对在独立服务中运行，同一工程切换通路时不要复用旧授权。切换通路后重新绑定。已运行的 stdio 客户端不会因更新源码自动获得新 Schema。
+
+同一窗口上的单次调用有排队保护。原生修改和副本操作共用插件写锁，返回异步作业号后锁已释放。多步操作要指定同一写入方，在途作业另查状态。分工只传目标、冻结输入、权限与验收条件。并行复核使用不可变快照，避免多个会话互相改变活动页、视口或高亮。
 
 ### 工作台的 38 个操作
 
@@ -110,7 +123,7 @@
 | 调用链 | 实际投递与验证范围 |
 |---|---|
 | [入口分类](../../evaluation/agent_intents.py) | 按提交取项目目录、根约定或描述，给定种子打乱合成请求，只向答题端交问题与动作集合。`--render` 和 `--answer` 可离线使用，`--codex` 才发起模型回合。分别统计选中 Skill、动作和错误授权。 |
-| [自然语言发现](../../evaluation/skill_discovery.py) | `skills-only` 和 `repository-entry` 从选定的 HEAD 暂存运行材料，后者含根入口。题面与合成附件按测试用例构造，知识服务材料放在任务目录外。记录材料摘要、未带入链接、尝试和成功输出中可核的正文，允许无歧义的多次分段读取。DDR4 案例另核同一报告的全部八行数据。该隔离限于投递材料，宿主文件系统与账号还需另外隔离。 |
+| [自然语言发现](../../evaluation/skill_discovery.py) | `skills-only` 和 `repository-entry` 从指定的 Git 修订暂存运行材料，后者含根入口。题面与合成附件按测试用例构造，知识服务材料放在任务目录外。记录材料摘要、未带入链接、尝试和成功输出中可核的正文，允许无歧义的多次分段读取。DDR4 案例另核同一报告的全部八行数据。该隔离限于投递材料，宿主文件系统与账号还需另外隔离。 |
 | [知识答题](../../knowledge/audit_model.py) | [Codex](../../knowledge/check_model.py) 与 [Claude](../../knowledge/check_claude.py) 以实际工具返回核范围、卡号和引用。内置开发题、合成观察和历史模型回执分别统计。 |
 | [串阻偏移](../../extension/scripts/mcu-2l-model.py)与[接口平移](../../extension/scripts/eco-4l-bank-model.py) | 前者从剩余偏移中选一个，后者只读一次功能组位置并输出绝对移动清单。两端共享[回合校验](../../extension/scripts/placement_decision.py)，记录投递字节和哈希。控制器另做预览、写副本和工程回读。 |
 | [闭环阻挡](../../companion/model_barrier.py)与[画面理解](../../evaluation/check_visible_board_reading.py) | 前者用几何观测或绑定的只读证据区分无解与预算用尽。后者在传给模型前与评分时都核对目标板和公开参考帧的 PNG 字节数、类型及 SHA-256。可见截图只能支持对应的画面结论。 |
@@ -119,6 +132,11 @@
 工具描述增补必要单位、作用范围与失败条件会增加目录字节。评测以相同输入和可复核结果衡量收益。提示字节不含所有客户端前缀、工具返回和内部上下文，不能直接换算计费 token。CLI 事件格式变化可能引起保守拒评，需保留版本信息并在脱敏样本上复现。
 
 ## 长任务与交接
+
+普通工程中断时用现有私有交接记录保存目标和已确认要求、冻结器件和叠层、工程与页身份、源板和副本、最后一次已核操作、失败证据、未决请求、验收范围与下一步。恢复时重新发现服务，按实际文档和摘要核版本。会话标识、旧授权或过期预览均不能直接重放。出现差异时从最近一致的读数继续，说明哪项旧假设已撤销。
+
+只有受托训练才进入下列流程。正式轮及历史自学使用编号与 NEXT。独立 OSHWHub 批次按[独立任务书](../../training/oshwhub-study/REROUTE.md)执行，不写正式指针。两条路径均按[主 Skill 同步](../../training/SKILL-TRANSFER.md)逐条核验。无新证据也要注明复用的方法和理由。
+
 
 [训练入口](../../training/PROMPT.md)受当前授权和[训练计划](../PCB-Training-Plan.md)约束。题目由[逐板清单](../PCB-Training-OSHWHub.md)、[来源](../PCB-Training-Sources.md)和 [A1 题面](../../evaluation/AgenticPCBDesignBenchmark/Prompts.md)提供。评分按[适用赛道与判据](../../evaluation/AgenticPCBDesignBenchmark/Scoring.md)执行。盲测只交匿名任务包，练习、校准和正式盲测的材料与成绩分开。
 

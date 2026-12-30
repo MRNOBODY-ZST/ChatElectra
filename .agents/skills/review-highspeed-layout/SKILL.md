@@ -7,6 +7,8 @@ description: 只读核 USB Type-C 保护链与正反插，按 TI SCAA082A、ADI 
 
 按器件、接口规范和原厂布局指南确定实际预算。以下通用资料只补充未覆盖项。在线核 session、PCB UUID 及版本，[逐网取证](references/evidence.md)时保留分层端点、过孔和参考层实际填铜。
 
+先按[实际信号路径](references/signal-paths.md)核用途、差分专用规则、最长离对与连续参考缺口。DDR 另按[字节组和公共时钟](references/ddr-checks.md)逐负载查偏差与相邻线代价。几何比较不替代平台专用报告。
+
 ## USB Type-C 接口专项检查
 
 Type-C 母座或 USB-C 转串口板先读 [Type-C 检查表](references/usb-type-c.md)。区分 USB 2.0 与全功能，分别量正反插路径和合流支路。核 ESD 到地回路、已配置的共模电感与阻容顺序、CC1/CC2 独立连接和 VBUS。约 1.5 mm 是需后焊时的初始外形净距参考，需按实际装配复核。

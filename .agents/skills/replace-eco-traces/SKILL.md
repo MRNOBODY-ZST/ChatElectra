@@ -5,7 +5,7 @@ description: 在嘉立创 EDA 布局副本改位后，按旧线 ID 清单和指�
 
 # 按旧线清单替换普通网的已有铜
 
-只处理改位后的布局副本，路径由调用方提供。若只查断线用[飞线诊断](../diagnose-ratline/SKILL.md)，尚无铜用[普通网预览](../route-selected-nets/SKILL.md)。
+只处理改位后的布局副本，调用方按[实际端点与障碍](../pcb-routing-style/references/route-checks.md)计算拐点，核全宽路径及受影响的邻线。若只查断线用[飞线诊断](../diagnose-ratline/SKILL.md)，尚无铜用[普通网预览](../route-selected-nets/SKILL.md)。
 
 ## 确认替换范围
 

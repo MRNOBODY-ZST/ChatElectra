@@ -7,6 +7,8 @@ description: 按 ADI MT-031、MT-101 只读核 ADC、DAC、codec 的 AGND/DGND �
 
 先确定器件、数字电流、卡数、转换器数量和地平面结构。器件相关项以手册及对应评估板为据。在线绑定 session、PCB UUID，按[取证表](references/evidence.md)读全电源网、地网、时钟、跨缝与去耦路径，并核原理图、BOM 和实际叠层。
 
+旁路分工、换层或地岛存疑时，按[入口与局部供回程](../design-power-supply/references/return-paths.md)分开复核。
+
 ## 混合信号地与时钟
 
 依 [MT-031](references/mt-031.md) 选分支。数字电流小时按 G40–43 核 AGND、DGND 到模拟地的短接。数字电流大时 G82–86 的分接方案取决于内部隔离和预留跳线。电流类型不清则两组都缺证据。单板单转换器的汇地点不能直接外推到多卡或多转换器。

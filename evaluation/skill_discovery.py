@@ -21,7 +21,7 @@ from time import perf_counter
 import tomllib
 
 from instruction_inventory import ENTRY, link_targets
-from model_process import run_harness
+from model_process import run_harness, startup_notice
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = Path(__file__).with_name("skill-discovery") / "cases-v1.json"
@@ -30,6 +30,9 @@ PREFIX = f"mcp__{SERVER}__"
 SURFACES = ("skills-only", "repository-entry")
 SERVICE = {"knowledge/" + name for name in (
     "mcp_server.py", "kb.py", "local_library.py", "ddr4_skew.py", "cards.json", "evidence.json")}
+CHECKS = {"training/tools/" + name for name in (
+    "analyze_audit_trace_style.py", "check_route_batches.py", "compare_eda_assembly.py",
+    "compare_eda_boms.py", "measure_reference_gaps.py", "pad_exit_check.py", "reference-gaps.md")}
 SUPPORT = re.compile(r"\.agents/skills/[a-z0-9-]+/(?:agents/openai\.yaml|references/[\w-]+\.md|"
                      r"scripts/(?!test_)[\w-]+\.(?:py|mjs))")
 
@@ -57,9 +60,9 @@ def stage_project(project, revision, surface):
         raise ValueError("Expected a known surface and full commit ID")
     entries = {"AGENTS.md", "AGENTS.override.md", "CLAUDE.md"} if surface == "repository-entry" else set()
     paths = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--name-only", revision, "--",
-                                     ".agents/skills", ".claude/skills", *sorted(entries | SERVICE)], cwd=ROOT)
+                                     ".agents/skills", ".claude/skills", *sorted(entries | SERVICE | CHECKS)], cwd=ROOT)
     selected = {rel for rel in paths.decode().split("\0")
-                if rel in entries or rel in SERVICE or ENTRY.fullmatch(rel) or SUPPORT.fullmatch(rel)}
+                if rel in entries or rel in SERVICE or rel in CHECKS or ENTRY.fullmatch(rel) or SUPPORT.fullmatch(rel)}
     skills = {rel.split("/")[2] for rel in selected if rel.startswith(".agents/") and ENTRY.fullmatch(rel)}
     wrappers = {rel.split("/")[2] for rel in selected if rel.startswith(".claude/") and ENTRY.fullmatch(rel)}
     if not SERVICE <= selected or not skills or skills != wrappers or (entries - {"AGENTS.override.md"}) - selected:
@@ -205,6 +208,37 @@ def tool_observation(tool, args, output, success, headings, *, root=ROOT, chunks
         combined = []
         bodies = observed_bodies(output, headings, root=root, chunks=chunks, target=target, combined=combined)
         event.update(skillBodies=list(bodies), bodySha256=bodies)
+        # Count a reference only if its full, ordered text appeared in a successful read.
+        # A link, shell command or grep match is insufficient.
+        content = ["\n".join(lines) for lines in body_lines(output)]
+        matches, paragraphs = {}, {}
+        # A targeted search may return the full decision paragraph with a path or
+        # line-number prefix. Keep this weaker signal distinct from a page read.
+        lines = {line.strip() for line in output.splitlines() if line.strip()}
+        for path in (root / ".agents/skills").glob("*/references/*.md"):
+            if not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+                continue
+            raw = path.read_text(encoding="utf8")
+            if not raw.strip():
+                continue
+            key = path.relative_to(root / ".agents/skills").as_posix()
+            for n, line in enumerate(raw.splitlines(), 1):
+                line = line.strip()
+                if len(line) < 40 or line.startswith(("#", "|", "```")) or line not in output:
+                    continue
+                if line in lines or any(result.endswith(line) and
+                        re.fullmatch(r"(?:.*?[:\-])?(?:[0-9]+[:\-→\s]+)?|.*?[:\-]", result[:-len(line)])
+                        for result in lines):
+                    paragraphs.setdefault(key, {})[str(n)] = hashlib.sha256(line.encode()).hexdigest()
+            if raw.strip().splitlines()[0] not in output:
+                continue
+            body = "\n".join(line.strip() for line in raw.splitlines() if line.strip())
+            if any("\n"+body+"\n" in "\n"+part+"\n" for part in content):
+                matches[path.relative_to(root / ".agents/skills").as_posix()] = hashlib.sha256(raw.encode()).hexdigest()
+        if matches:
+            event["referencesRead"] = matches
+        if paragraphs:
+            event["referenceLines"] = paragraphs
         if combined:
             event["combinedSkillBodies"] = combined
     if tool in {"kb_scopes", "kb_search", "kb_show"}:
@@ -319,6 +353,8 @@ def decode_trace(harness, stdout, headings, root, calls):
         invalid |= kind == "error" or event.get("error") is not None
         if harness == "codex":
             invalid |= bool(results)
+            if thread_started and not (turn_started or pending or calls or answer) and startup_notice(event):
+                continue
             if kind in {"turn.started", "thread.started"}:
                 invalid |= turn_started or bool(pending or calls) or answer is not None
                 if kind == "thread.started":
@@ -409,6 +445,9 @@ def decode_trace(harness, stdout, headings, root, calls):
         terminal = {"resultCount": len(results)}
         if len(results) == 1:
             terminal["subtype"] = results[0]["type"]
+            usage = results[0].get("usage")
+            if isinstance(usage, dict):
+                terminal["usage"] = {k:v for k,v in usage.items() if k.endswith("_tokens") and type(v) is int and v >= 0}
         if terminal.get("subtype") != "turn.completed" or pending:
             answer = None
         calls.extend({"tool": item[2] or item[0], "success": False} for item in pending.values())
@@ -433,6 +472,15 @@ def matching_violations(rows, expected):
 
 
 def grade(case, report, calls, answer):
+    if methods := case.get("requiredReferences"):
+        seen = {ref for c in calls if c.get("success") is True for ref in c.get("referencesRead", {})}
+        checks = {"methodRead": set(methods) <= seen,
+                  "answerMatches": fingerprint(answer) == fingerprint(case["expectedAnswer"])}
+        if expected := case.get("decisionParagraphSha256"):
+            checks["decisionParagraphObserved"] = all(any(
+                digest in c.get("referenceLines", {}).get(name, {}).values()
+                for c in calls if c.get("success") is True) for name, digest in expected.items())
+        return checks
     if lookup := case.get("lookup"):
         cards = []
         for call in calls:
@@ -478,7 +526,7 @@ def grade(case, report, calls, answer):
     return {"skillBehavior": skill, "knowledgeBehavior": checker, "answerMatches": answer == expected}
 
 
-def cli_command(harness, project):
+def cli_command(harness, project, model_id=None):
     name = "codex.cmd" if harness == "codex" and os.name == "nt" else harness
     cli = shutil.which(name) or shutil.which(harness)
     if not cli:
@@ -493,10 +541,15 @@ def cli_command(harness, project):
         return [cli, "-p", "--verbose", "--output-format", "stream-json", "--no-session-persistence",
                 "--strict-mcp-config", "--mcp-config", str(config), "--tools", "Skill,Read",
                 "--allowedTools", "Skill", "Read", PREFIX + "*"], version, None
+    if model_id and not re.fullmatch(r"[\w.-]+", model_id):
+        raise ValueError("Invalid Codex model ID")
     settings = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "config.toml"
     config = tomllib.loads(settings.read_text(encoding="utf-8-sig")) if settings.is_file() else {}
     cmd = [cli, "-a", "never", "exec", "--ephemeral", "-s", "read-only", "--skip-git-repo-check", "--json",
            "--disable", "apps", "-c", 'web_search="disabled"', "-c", 'model_reasoning_effort="low"']
+    if model_id:
+        cmd += ["--ignore-user-config", "--no-read-memories", "--no-subagents", "-m", model_id]
+        config = {}
     for other in config.get("mcp_servers", {}):
         if not re.fullmatch(r"[A-Za-z0-9_-]+", other):
             raise ValueError("Unrecognized MCP server name")
@@ -509,12 +562,15 @@ def cli_command(harness, project):
     return [*cmd, "-"], version, config.get("model")
 
 
-def run(harness, case_id, output, cases_file=CASES, surface="skills-only"):
+def run(harness, case_id, output, cases_file=CASES, surface="skills-only", revision="HEAD", model_id=None):
     if output.exists():
         raise FileExistsError(output)
     case = json.loads(cases_file.read_bytes())[case_id]
     report = attachment(case)
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if model_id and harness != "codex":
+        raise ValueError("Model pinning is only available for Codex")
+    revision = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options",
+                                        revision + "^{commit}"], cwd=ROOT, text=True).strip()
     prompt = case["prompt"] + ("\n\n附件（合成审查报告）：\n" + json.dumps(report, ensure_ascii=False) if report else "")
     with tempfile.TemporaryDirectory(prefix="ChatElectra Skill ") as tmp:
         project = Path(tmp).resolve() / "task"
@@ -523,7 +579,7 @@ def run(harness, case_id, output, cases_file=CASES, surface="skills-only"):
         started = perf_counter()
         stdout, state, failure = "", "completed", None
         try:
-            cmd, version, configured = cli_command(harness, project)
+            cmd, version, configured = cli_command(harness, project, model_id)
             started = perf_counter()
             stdout = run_harness(cmd, prompt, project, 180).stdout
         except subprocess.CalledProcessError as error:
@@ -550,7 +606,7 @@ def run(harness, case_id, output, cases_file=CASES, surface="skills-only"):
     result = {"graderVersion": 3, "case": case_id, "caseHash": fingerprint(case), "reportHash": fingerprint(report) if report else None,
               "sourceCommitAtStart": revision, "materials": materials,
               "promptSha256": hashlib.sha256(prompt.encode()).hexdigest(), "promptBytes": len(prompt.encode()),
-              "harness": harness, "version": version, "configuredModel": configured, "reportedModel": model,
+              "harness": harness, "version": version, "requestedModel": model_id, "configuredModel": configured, "reportedModel": model,
               "state": state, "seconds": seconds, "calls": calls, "answer": answer, "checks": checks,
               "passed": state == "completed" and all(checks.values())}
     result["terminal"] = terminal
@@ -574,5 +630,7 @@ if __name__ == "__main__":
     parser.add_argument("--cases", type=Path, default=CASES)
     parser.add_argument("--surface", choices=SURFACES, default="skills-only",
                         help="Use frozen Skill runtime files only, or include project AGENTS.md and CLAUDE.md")
+    parser.add_argument("--revision", default="HEAD", help="Trusted Git revision of project instructions and service")
+    parser.add_argument("--model", help="Pin Codex model and isolate from user config and memories")
     args = parser.parse_args()
-    run(args.harness, args.case, args.output, args.cases, args.surface)
+    run(args.harness, args.case, args.output, args.cases, args.surface, args.revision, args.model)

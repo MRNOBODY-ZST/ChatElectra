@@ -7,6 +7,8 @@ description: 按 AMD UG1099 只读审查 BGA 狗骨、盘中孔、扇出通道�
 
 先查 AMD/Xilinx 料号、封装、球图、实际信号数和电源球分布。仅对 [UG1099 v2.0](references/ug1099.md) 的 1.0、0.92、0.8、0.5 mm 球距选对应列。签核前核当前修订、板厂工艺和 IPC 等级。此处不自动扇出，[普通双焊盘找路](../route-selected-nets/SKILL.md)也不做 BGA 逃线。
 
+按[球间孔与反焊盘检查](../pcb-routing-style/references/via-checks.md)核每层通道。共孔、分孔或负载改位另比[局部供电和回程](../design-power-supply/references/return-paths.md)。
+
 在线绑定 session、PCB UUID，以器件外框取分层区域，`hasMore` 时继续分页或缩小范围。按[取证表与信号层估算](references/evidence.md)核实以下条件。
 
 - 表 2–4 按行名和单位比较。图 5 与表 2 的 M、L 对调，VD 在表 2 表示镀层直径、表 4 表示钻孔。1 mil = 0.0254 mm，原文两套单位有取整差异。区分钻孔和成品孔径。

@@ -9,6 +9,8 @@ description: 测量嘉立创 EDA 底层直线或等宽断口到异网实填铜�
 
 新建或重做铺铜时按[铺铜连接与实填复核](../pcb-routing-style/references/layout-decisions.md#铜区和导线只承担各自需要的连接)默认直连。仅有原厂、用户或装配依据时局部发散。回读焊盘自定义热焊与内电层规则，并用重铺后的实际铜形确认。以下间距工具仅测异网净距，不能验证同网直连，也不会替你更改连接方式。
 
+遇孔列、窄铜或接地支路时，另核[实际截面和逐层出口](../pcb-routing-style/references/via-checks.md)。
+
 ## 底层异网净距
 
 用 `bridgeInfo` 和 `inspectBoard` 绑定 session、PCB UUID。两张 Gerber（底层全对象与仅铺铜）配准后量物理层 2 的**单条圆头直线**到指定网实填并集的边距。按图元 ID 分段测量，不外推到焊盘、其余铜、连通或全板 DRC。

@@ -1,5 +1,7 @@
 # ChatElectra
 
+[实际设计入口及工具职责](docs/agent/AGENT_ARCHITECTURE.md) · [Learning 融合与实测](docs/agent/ASTRA-LEARNING.md) · [PCB 复布评测](evaluation/PCB-BENCH.md) · [每轮更新正式 Skill](training/SKILL-TRANSFER.md)
+
 [L0–L8 硬件设计 Benchmark](evaluation/AgenticPCBDesignBenchmark/README.md) 收录 36 块板的可编辑原理图、出题 Prompt、逐板评分表和本地计分工具。
 
 **跨账号练习**　[完整执行 Prompt](training/PROMPT.md) · [下一位 Agent 接手说明](training/README.md) · [训练计划](docs/PCB-Training-Plan.md) · [按 36 块基准板看 OSHWHub 项目](docs/PCB-Training-OSHWHub.md) · [选题库](docs/PCB-Training-Sources.md) · [离线交接包](training/PCB-Training-Kit.zip) · [校验文件](training/PCB-Training-Kit.zip.sha256)

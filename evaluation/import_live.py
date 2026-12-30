@@ -17,7 +17,8 @@ from holdout import MANIFEST, ROOT, digest, get_board, inspect_eagle, inspect_ki
 
 
 def cli(*args):
-    proc = subprocess.run(["lceda-pro", *args], capture_output=True, text=True,
+    executable = os.getenv("CHATELECTRA_LCEDA_CLI") or "lceda-pro"
+    proc = subprocess.run([executable, *args], capture_output=True, text=True,
                           encoding="utf-8", timeout=85, errors="replace")
     reply = json.loads(proc.stdout)
     if not reply.get("ok"):
@@ -27,11 +28,22 @@ def cli(*args):
 
 @contextmanager
 def hidden(project):
-    opened = cli("open","--headless","true","--path",str(project))
+    # A headless window inherits the global mode by default. In ONLINE, the
+    # frontend can try to import the path instead of opening the local fixture.
+    # Never switch global mode or retry online on old, incompatible hosts.
+    help_text = subprocess.check_output([os.getenv("CHATELECTRA_LCEDA_CLI") or "lceda-pro","open","--help"],
+                                        text=True, encoding="utf-8", errors="replace", timeout=15)
+    scoped = "--mode" in help_text
+    if not scoped and cli("mode","query").get("mode","").upper() not in ("OFFLINE", "HALF_OFFLINE"):
+        raise ValueError("CLI lacks per-session offline mode. Not opening local data in an online window.")
+    mode = ["--mode","offline"] if scoped else []
+    opened = cli("open","--headless","true",*mode,"--path",str(project))
     if not opened["headless"] or Path(opened["path"]).resolve() != project.resolve():
         raise ValueError("Session is not the requested disposable project")
     session = opened["sessionId"]
     try:
+        if (opened.get("mode") or "OFFLINE").upper() not in (("OFFLINE",) if scoped else ("OFFLINE","HALF_OFFLINE")):
+            raise ValueError("expected a local OFFLINE fixture")
         yield session
     finally:
         closed = cli("session","close","--session",session,"--destroy","true")

@@ -7,6 +7,16 @@ import subprocess
 import sys
 
 
+def startup_notice(event):
+    """Codex CLI 0.180 reports host startup warnings as completed error items."""
+    item = event.get("item")
+    return (event.get("type") == "item.completed" and isinstance(item, dict)
+            and set(item) <= {"type", "severity", "id", "message"}
+            and item.get("type") == "error" and item.get("severity") == "warning"
+            and isinstance(item.get("message"), str)
+            and item["message"].startswith("clamping Interrupt hook timeout to "))
+
+
 def codex_turn(events, allowed=(), *, output=None, allow_failed=False):
     """Validate a CLI JSONL turn before grading. Return MCP calls, final text and terminal event.
 
@@ -23,6 +33,8 @@ def codex_turn(events, allowed=(), *, output=None, allow_failed=False):
         kind = event.get("type")
         if kind == "thread.started" and not (thread or started or saw_item):
             thread = True
+            continue
+        if thread and not (started or saw_item) and startup_notice(event):
             continue
         if kind == "turn.started" and not (started or saw_item):
             started = True

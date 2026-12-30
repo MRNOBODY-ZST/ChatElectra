@@ -5,7 +5,10 @@ import json
 from pathlib import Path
 import subprocess
 
-from record_round import check_prior_batch, record, render, require, safe_path, validate
+if __package__:
+    from .record_round import check_prior_batch, matches_handoff, record, render, require, safe_path, validate
+else:
+    from record_round import check_prior_batch, matches_handoff, record, render, require, safe_path, validate
 
 
 PROJECT = "MRNOBODY-ZST/ChatElectra"
@@ -74,7 +77,9 @@ def check_remote_sequence(data):
     validate(previous)
     require(previous["round"] == last, "远端文件轮次")
     for path, value in render(previous).items():
-        require(read(path) == value.encode(), f"远端进度和复盘不一致 {path}")
+        raw = read(path)
+        require(matches_handoff(previous, raw.decode("utf-8")) if path.name == "NEXT.md"
+                else raw == value.encode(), f"远端进度和复盘不一致 {path}")
     if data["round"] == last:
         require(render(previous) == render(data), "不能覆盖远端已发布轮次")
     else:
@@ -88,14 +93,14 @@ def sync(data, included, publish):
     require(git("branch", "--show-current") == "main", "请在 main 上交接")
     verify_origin()
     require(data["repo_commit"] != "0" * 40 and data["run_id"] != "demo-01", "禁止提交模板")
-    record(data, check=True)
+    checked_revision = record(data, check=True)
     files = render(data)
     # Git object names and diff-tree output use '/' even on Windows.
     paths = [path.as_posix() for path in files]
     for path, value in files.items():
         require(path.read_bytes() == value.encode(), f"{path} 与摘要不一致，请先运行 record_round.py")
     head = git("rev-parse", "HEAD")
-    git("merge-base", "--is-ancestor", data["repo_commit"], head)
+    require(checked_revision == head, "核验主 Skill 后 HEAD 已变更")
     if publish:
         fetch()
     check_history(head, files, included)
@@ -115,6 +120,8 @@ def sync(data, included, publish):
         git("commit", "--only", "-m", f"记录第 {data['round']} 轮 PCB 训练进度与 Skill 复盘",
             "--", *paths)
         head = git("rev-parse", "HEAD")
+        require(git("rev-parse", head + "^") == checked_revision,
+                "进度提交与已核主 Skill 不在同一版本")
     check_history(head, files, included)
     for path, value in files.items():
         content = subprocess.check_output(["git", "show", f"{head}:{path.as_posix()}"])

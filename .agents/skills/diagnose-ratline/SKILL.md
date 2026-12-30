@@ -18,6 +18,8 @@ description: 只读定位嘉立创 EDA 飞线的阻挡对象和间距缺口，�
 
 单线受阻不能证明整条走廊无解。用[只读避障预览](../route-selected-nets/SKILL.md)复核授权层和窗口。`obstacle-spans-writable-area` 给出膨胀障碍，`no-grid-path` 限当前网格及保守包围盒，`budget-exhausted` 报预算和搜索量。
 
+电源或地飞线沿[各层实际出口](../design-power-supply/references/return-paths.md#重铺后查三件事)列出断开的全部负载。整网已通仍可查局部绕行。
+
 ## C. 导入后出现电源飞线
 
 - 将端点 ID 对到 DRC 焊盘与坐标。沿扇出查每段铜、过孔跨度和焊环。若导入后少段，对比层、宽、端点，核实同层焊盘、焊环或重叠端帽能否补足铜路。

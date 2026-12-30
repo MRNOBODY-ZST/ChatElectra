@@ -38,6 +38,26 @@ function intersects(a, b, box) {
   return true;
 }
 
+// A tree over already inflated boxes prunes whole groups of irrelevant
+// obstacles. Keep the leaf predicate and its closed boundary unchanged.
+function obstacleTree(boxes) {
+  if (boxes.length <= 8) return { boxes };
+  const node = { left: Infinity, bottom: Infinity, right: -Infinity, top: -Infinity };
+  for (const b of boxes) {
+    node.left = Math.min(node.left, b.left);
+    node.bottom = Math.min(node.bottom, b.bottom);
+    node.right = Math.max(node.right, b.right);
+    node.top = Math.max(node.top, b.top);
+  }
+  const center = node.right - node.left >= node.top - node.bottom
+    ? b => b.left + b.right : b => b.bottom + b.top;
+  boxes.sort((a, b) => center(a) - center(b));
+  const mid = boxes.length >> 1;
+  node.first = obstacleTree(boxes.slice(0, mid));
+  node.second = obstacleTree(boxes.slice(mid));
+  return node;
+}
+
 function octile(a, b) {
   const dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
   return Math.max(dx, dy) + (Math.SQRT2 - 1) * Math.min(dx, dy);
@@ -157,8 +177,17 @@ export function planTrace(input) {
     }
   }
 
-  function clear(a, b) {
-    for (const box of boxes) {
+  // Leave small requests and the single-segment repair on the linear path.
+  // Each internal and leaf segment-box test consumes the same collision budget.
+  const tree = boxes.length < 32 || input.directOnly ? { boxes } : obstacleTree(boxes);
+  function clear(a, b, node = tree) {
+    if (!node.boxes) {
+      if (checks >= maxObstacleChecks) return false;
+      checks++;
+      if (!intersects(a, b, node)) return true;
+      return clear(a, b, node.first) && clear(a, b, node.second);
+    }
+    for (const box of node.boxes) {
       if (checks >= maxObstacleChecks) return false;
       checks++;
       if (intersects(a, b, box)) {
@@ -182,10 +211,17 @@ export function planTrace(input) {
   const bendPenalty = gridMil * 0.5;
   const turn = (a, b) => a < 0 || b < 0 || a === b ? 0 : bendPenalty;
   const frontier = new Frontier(), costs = new Map();
+  const blockedTails = new Map();
   let order = 0, goal;
   function enqueue(x, y, d, p, g, parent) {
     const key = x + ',' + y + ',' + d;
     if (g >= (costs.get(key) ?? Infinity)) return;
+    // (x,y,d) fixes the previous grid position. A blocked incoming edge
+    // stays blocked regardless of the path leading up to its predecessor.
+    if (parent && !clear(parent.p, p)) {
+      costs.set(key, -Infinity);
+      return;
+    }
     costs.set(key, g);
     const h = octile(p, end);
     frontier.push({ key, x, y, d, p, g, h, f: g + h, parent, order: order++ });
@@ -198,14 +234,26 @@ export function planTrace(input) {
     expandedStates++;
     // The lattice is anchored at the exact start. Each node can finish using
     // a continuously checked octilinear connector to the exact off-grid end.
-    for (const tail of connectors(node.p, end)) {
+    const key = node.x + ',' + node.y;
+    // At the same grid point the four possible tails are independent
+    // of heading. Cache geometry failures only, never a turn-cost cutoff.
+    let failed = blockedTails.get(key) ?? 0;
+    for (const [i, tail] of connectors(node.p, end).entries()) {
+      const bit = 1 << i;
+      if (failed & bit) continue;
       let prev = node.p, d = node.d, cost = node.g, valid = true;
       for (const p of tail) {
         const len = Math.hypot(p.x - prev.x, p.y - prev.y);
         if (len === 0) continue;
         const nextDirection = direction(prev, p);
         cost += len + turn(d, nextDirection);
-        if (len <= minSegment || (goal && cost >= goal.cost) || !inside(p, inner) || !clear(prev, p)) { valid = false; break; }
+        if (goal && cost >= goal.cost) { valid = false; break; }
+        if (len <= minSegment || !inside(p, inner) || !clear(prev, p)) {
+          valid = false;
+          failed |= bit;
+          blockedTails.set(key, failed);
+          break;
+        }
         d = nextDirection;
         prev = p;
       }
@@ -218,7 +266,7 @@ export function planTrace(input) {
       const p = { x: start.x + x * gridMil, y: start.y + y * gridMil };
       if (!inside(p, inner)) continue;
       const g = node.g + Math.hypot(dx, dy) * gridMil + turn(node.d, d);
-      if (goal && g + octile(p, end) >= goal.cost || !clear(node.p, p)) continue;
+      if (goal && g + octile(p, end) >= goal.cost) continue;
       enqueue(x, y, d, p, g, node);
     }
   }

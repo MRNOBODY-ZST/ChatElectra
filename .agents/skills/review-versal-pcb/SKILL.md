@@ -7,6 +7,8 @@ description: 按 AMD UG863 只读审查 Versal 自适应 SoC 的电源、存储�
 
 仅限 Versal。确认完整料号、封装、代际、SSI 和启用接口。不要借用 [UltraScale](../review-ultrascale-memory/SKILL.md) 或 [AM64x](../review-am64x-ddr-layout/SKILL.md) 的偏差和阻抗口径。BGA 逃线查 [UG1099](../review-bga-fanout/SKILL.md)，GTY/GTYP/GTM 查 AM002。
 
+查 DDR 实板走线时按[逐字节和逐负载路径](../review-highspeed-layout/references/ddr-checks.md)定位几何代价，限值和报告口径仍用本平台资料。
+
 ## 选择适用分册
 
 - [供电与未用 bank](references/ug863-pds.md) 用 PDM 核电容清单、合轨、电流和时序，缺导出不猜数量。核器件手册、XTP546 及 SSI 的 REF_CLK、GT_RCAL。

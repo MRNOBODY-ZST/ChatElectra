@@ -7,6 +7,8 @@ description: 只读逐脚比较导入前后的原理图网表，定位错网、�
 
 只读比较同一版次、同一范围的源端网表和导入后实际导出的原理图网表。记录工程、原理图和页 UUID、文件名、SHA-256 及 JSON Pointer。PCB 网表、图形数量或焊盘编号不能证明原理图页电气完整。
 
+遇到重画、跨板排线、零欧选装或 BOM 差异，按[功能与装配意图](references/schematic-intent.md)核工作状态和实际位号。单页 `.esch2` 另做[线段交叉和端接筛查](references/schematic-wires.md)。网表相同仍需检查图面歧义、库关联和实装版本。
+
 ## 比较两份网表
 
 从 ChatElectra 根目录调用 [compare_netlists.py](scripts/compare_netlists.py)。宿主端先确认活动页及父级，等待就绪，取 `eda.sch_Netlist.getNetlist('JLCEDA')` 原文，复核 UUID 再存档。

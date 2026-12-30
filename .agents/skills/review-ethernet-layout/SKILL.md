@@ -7,6 +7,8 @@ description: 按 TI SNLA387 和 Microchip LAN969x 指南只读核 PHY、以太�
 
 按每个芯片及端口匹配检查表。两类器件并存时分开审，同名接口也不要混用限值。料号手册优先，标出冲突。在线核 session、PCB UUID 和版本，用[取证表](references/evidence.md)逐网读完分段、层、过孔与实铜。结合原理图、BOM、时钟和内部延时配置判断。
 
+查实际差分线时，按[逐段路径与参考](../review-highspeed-layout/references/signal-paths.md)复核离对、换层和邻网。
+
 ## TI PHY
 
 [SNLA387](references/snla387.md) 的 MDI 对内差按 1G 的 20 mil、10/100M 的 50 mil 分档，注明比较对象。MII 分 RX、TX 组。RGMII 时钟和 SGMII 的专用约束查 PHY 手册。3w、5w 指同层地铜到走线，差分对之间另核 30 mil，注明量测基准。

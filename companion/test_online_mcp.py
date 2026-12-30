@@ -124,3 +124,37 @@ class OnlineResults(unittest.TestCase):
                 bridge.call("s","routePathCopy",args)
             window.socket.send.assert_called_once()
             window.socket.close.assert_called_once()
+
+class SessionView(unittest.TestCase):
+    def setUp(self):
+        self.bridge = Mock()
+        self.base = {"serverVersion": "example", "sessions": [
+            {"session": "a", "write": False, "methods": [{"name": "inspectBoard", "params": []}]},
+            {"session": "b", "write": True, "methods": [{"name": "writeCopy", "params": [["id"]]}]}]}
+        self.bridge.sessions.return_value = self.base
+
+    def request(self, options, name="online_sessions"):
+        return online_mcp.dispatch(self.bridge, None, {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+            "params": {"name": name, "arguments": options}}, board_only=True)["result"]
+
+    def test_only_reveal_requested_signatures_and_keep_scope(self):
+        def read(options):
+            return json.loads(self.request(options)["content"][0]["text"])
+        self.assertEqual(read({}), self.base)
+        summary = read({"methods": []})
+        self.assertEqual([w["methods"] for w in summary["sessions"]], [[], []])
+        self.assertEqual(summary["sessions"][0]["availableMethods"], ["inspectBoard"])
+        result = read({"session": "a", "methods": ["inspectBoard", "writeCopy"]})
+        self.assertEqual(result, {"serverVersion": "example", "sessions": [
+            {**self.base["sessions"][0], "availableMethods": ["inspectBoard"], "unavailableMethods": ["writeCopy"]}]})
+        self.assertEqual(read({"session": "b"})["sessions"], self.base["sessions"][1:])
+        self.assertEqual(read({}), self.base)
+        self.bridge.call.assert_not_called()
+
+    def test_reject_stale_binding_and_malformed_inputs(self):
+        for options in ({"session":"gone"}, {"methods":None}, {"methods":["a","a"]}, {"methods":[[]]},
+                        {"methods":[" "]}, {"session":True}, {"write":True}, [], None):
+            self.assertTrue(self.request(options)["isError"])
+        for options in ({"session":"a","method":"x","args":None}, {"session":"a","method":{}}, {"session":""}):
+            self.assertTrue(self.request(options, "online_call")["isError"])
+        self.bridge.call.assert_not_called()

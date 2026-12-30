@@ -7,6 +7,8 @@ description: 按 AN4879 只读核 STM32 USB FS、内置 HS 或 ULPI 外接 PHY �
 
 先用 [AN4879 Rev 13](references/an4879.md) 表 1、3–6 确认型号、封装和 PHY 能力。表格与器件手册冲突时列出冲突并按手册判断。用引脚和端点确认 device、host 或 OTG，区分总线供电、自供电和电压范围。
 
+查实际差分线时，按[逐段路径与参考](../review-highspeed-layout/references/signal-paths.md)复核离对、换层和邻网。
+
 ## 先查可能损坏器件的状态
 
 - 自供电需检测 VBUS，总线供电按适用条件核查。VDD=0 且 VBUS=5 V 时，PA9 要低于 4 V。此工况下直连不合格。

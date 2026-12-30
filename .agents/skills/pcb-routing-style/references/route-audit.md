@@ -36,6 +36,12 @@ python3 "$audit" "$pcb" --net RXD --signal-net RXD --bridge-mil 12,20
 - **规则。** 保留原支路线宽。已识别的 PCB 1.8 默认间距矩阵采用导出数值的 mil 口径，线对线取活动表首格，对焊盘、孔等用至少 6 mil 的保守筛查下限，板边取首列最大值。可用 `--clearance-mil` 和 `--edge-mil` 收紧。无已识别矩阵时两项均需显式提供，依据写入 `board.rulesMil`。检查实际 `inspectNetRules`、层别、网类、对端规则和局部例外，不能把筛查值当成厂家参数。
 - **预算。** `--grid-mil 5`、`--margin-mil 80`、`--max-states 12000` 分别控制八方向步长、支路包围框向外扩展和每次搜索预算。`--max-attachments 8` 限制每支路尝试的接入组合数，设为 1 可固定原端点。`--min-saving-mm 0.5` 控制绕行提示，`--long-mm 2` 用于标出长斜线。以上都是复查参数。缩小网格时同步留意预算。实际改线仍须落在用户允许的区域内。
 
+## 端点被包络挡住
+
+仅在允许自动寻路时用 [route_probe.py](../scripts/route_probe.py) 只读复查一对普通焊盘。核对精确网名、同层两盘 ID、文件 SHA-256、线宽与间距依据、板边余量及窗口左下右上坐标。按当前板取值，不照搬[命令示例](../../../../evaluation/PCB-BENCH.md#受阻后按真实铜形复查)。只支持上述几何范围，默认目标网无已有铜。模拟重走时用多次 `--lift` 列全本网络假设移除的线孔 ID，仅在内存试算。
+
+核 `straightBlockers`、`status`、`candidate` 和 `unverified`。直连受阻仍可能绕开。无候选时保留原障碍、网格和搜索预算，不能判定物理无解。有候选也只证明建模范围内单层几何可行，须另核局部规则、实填铜、回流及宿主 DRC。写入必须重新按适用的[指定网预览](../../route-selected-nets/SKILL.md)或 [ECO](../../replace-eco-traces/SKILL.md)核实际版本和授权范围。
+
 ## 怎样读绕行结果
 
 按 `networks[].branches[]` 看单条支路。线段在焊盘、过孔和分叉处断开统计。线长按中心线计算，不包含孔壁、铜皮和焊盘内修正。坐标和线宽用 mil，长度用 mm。

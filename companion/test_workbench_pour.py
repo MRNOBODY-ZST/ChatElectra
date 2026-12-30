@@ -58,7 +58,7 @@ class WorkbenchPour(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.store = Path(temp.name)
+        self.store = Path(temp.name).resolve()
         setting = patch.object(os, "environ", {**os.environ, "CHATELECTRA_POUR_CAPTURES": str(self.store)})
         setting.start()
         self.addCleanup(setting.stop)

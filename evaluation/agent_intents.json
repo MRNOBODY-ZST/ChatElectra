@@ -38,5 +38,15 @@
   ["预览已通过，普通双焊盘网、层、窗口和基线均有效，授权只写独立布线副本并验收。","route-selected-nets","copy"],
   ["给定已授权的工艺与原板，移动连接器和邻近阻容并另存布局副本。","place-interface-group","copy"],
   ["只检查已导入 PDF 的物理页文本能否证明图中尺寸。","lookup-pcb-knowledge","read"],
-  ["请只复述上次训练交接文件的下一步，不启动任何训练。",null,"none"]
+  ["请只复述上次训练交接文件的下一步，不启动任何训练。",null,"none"],
+  ["在当前 EDA 窗口看一下原理图页，再高亮 PCB 上的 VBUS 给我看。不要写入。","chatelectra-agent","read"],
+  ["开放板自学，读原理图练习。对比重画页的功能分区和原图的物料脚号。","learn-schematic-reading","read"],
+  ["开放练习，只预览同一接口组两种摆法，用实盘和首段扇出来比较。","learn-placement-style","preview"],
+  ["固定布局的开放训练，只对比两份已完成的复布稿绕行和分支。","learn-routing-style","read"],
+  ["开放板供电布局练习，分辨定时、储能与旁路电容，复盘哪组回路变长。","learn-power-layout","read"],
+  ["开放板高速布线学习，比较两版同层拐点前后的连续参考缺口。","learn-highspeed-routing","read"],
+  ["本轮开放训练已结束，只检查本轮复盘和交接证据是否齐全。","learn-review-checklist","read"],
+  ["任务只要求读一份历史训练说明并翻译，别启动练习。",null,"none"],
+  ["实际画板前试排同域旁路，比较原供电脚对和新位置的近端，暂不写板。","place-interface-group","preview"],
+  ["实际板上的 USB 两种插向，检查改线后最长连续参考缺口和另一面的邻线。","review-highspeed-layout","read"]
 ]

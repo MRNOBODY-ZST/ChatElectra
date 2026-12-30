@@ -1,6 +1,13 @@
 """Prompt receipts and single-turn evidence for the two placement fixtures."""
 import hashlib
 import json
+from pathlib import Path
+import sys
+
+EVALUATION = str(Path(__file__).resolve().parents[2] / "evaluation")
+if EVALUATION not in sys.path:
+    sys.path.insert(0, EVALUATION)
+from model_process import startup_notice
 
 
 def compact_json(value):
@@ -14,7 +21,7 @@ def prompt_receipt(stdin):
 
 def codex_turn(events, read_tool=None):
     """Allow one completed turn and exactly the requested MCP read, if any."""
-    started = False
+    started = thread = saw_item = False
     pending = read = final = None
     for event in events:
         if not isinstance(event, dict) or event.get("error") is not None:
@@ -22,17 +29,23 @@ def codex_turn(events, read_tool=None):
         kind = event.get("type")
         if final is not None or kind in ("turn.failed", "error"):
             raise ValueError("Expected one completed Codex turn")
-        if kind == "thread.started":
+        if kind == "thread.started" and not (thread or started or saw_item):
+            thread = True
             continue
-        if kind == "turn.started" and not started:
+        if thread and not (started or saw_item) and startup_notice(event):
+            continue
+        if kind == "turn.started" and not (started or saw_item):
             started = True
             continue
-        if kind == "turn.completed":
+        if kind == "turn.completed" and event.get("status") in (None, "completed"):
             final = event
             continue
         if kind not in ("item.started", "item.updated", "item.completed") or not isinstance(event.get("item"), dict):
             raise ValueError("Unexpected Codex event")
+        saw_item = True
         item = event["item"]
+        if item.get("error") is not None or item.get("status") in ("failed", "cancelled", "canceled", "incomplete"):
+            raise ValueError("Unsuccessful placement item")
         if item.get("type") in ("agent_message", "reasoning", "todo_list"):
             continue
         if (read_tool is None or item.get("type") != "mcp_tool_call"

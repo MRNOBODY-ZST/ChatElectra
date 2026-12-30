@@ -128,8 +128,12 @@ class Bridge:
 TOOLS = [
     {"name": "online_pair", "description": "本机开启回环监听并生成 120 秒内有效的一次性配对码，旧的未用码失效。请用户在目标 EDA 窗口选择只读或允许写副本并输入配对码。过期后重新配对。",
      "inputSchema": kb.object_schema({})},
-    {"name": "online_sessions", "description": "只读列出本服务已配对窗口的 session、write 权限和 methods。方法参数按 [名称,类型,说明,是否必填] 给出。列表为空时先 online_pair。",
-     "inputSchema": kb.object_schema({})},
+    {"name": "online_sessions", "description": "只读列出本服务已配对窗口的 session、write 权限和 methods。方法参数按 [名称,类型,说明,是否必填] 给出。列表为空时先 online_pair。传 methods 只取指定签名，空数组仅列名称。省略返回全部。",
+     "inputSchema": kb.object_schema({
+         "session": {**kb.string("仅看此前确认的一个窗口，失效后请重新列举"), "minLength": 1},
+         "methods": {"type": "array", "uniqueItems": True, "items": {"type":"string","minLength":1},
+                     "description": "精确方法名。[] 仅列 availableMethods，不返回签名。"}
+     })},
     {"name": "online_call", "description": "按 online_sessions 返回的方法和权限调用配对窗口。先用 bridgeInfo、listProjectBoards 核工程，用 openProjectBoard 激活目标并用 inspectBoard 核 PCB UUID。定位和带 region 的截图会改变视口。布局和 ECO 先预览，写入须明确授权、write=true、源 boardId 和独立 requestId。applyPlacementCopy、applyEcoRouteCopy、routePathCopy、routePathsCopy 会创建副本并尝试保存。失败、超时或回执不全时先核工程和已有副本，勿自动重发。完成后另查飞线和 DRC。",
      "inputSchema": kb.object_schema({"session": kb.string("online_sessions 返回的会话"),
                                       "method": kb.string("已开放的方法名"),
@@ -197,6 +201,35 @@ def copy_confirmed(method, args, data):
             and write_receipts.distinct_ids(data.get("removedIds")))
 
 
+def session_view(bridge, options):
+    """Filter locally, including with an already running legacy hub. Never persist a window ID."""
+    if options.keys() - {"methods", "session"}:
+        raise ValueError("online_sessions 仅接受 session 和 methods")
+    if "session" in options and not write_receipts.named(options["session"]):
+        raise ValueError("session 须为非空窗口标识")
+    names = options.get("methods")
+    if "methods" in options and (not isinstance(names, list) or not all(map(write_receipts.named, names))
+                                 or len(set(names)) != len(names)):
+        raise ValueError("methods 须为不重复的方法名数组")
+    listing = bridge.sessions()
+    if not options:
+        return listing
+    windows = []
+    for window in listing["sessions"]:
+        if "session" in options and window["session"] != options["session"]:
+            continue
+        if names is None:
+            windows.append(window)
+            continue
+        available = [item["name"] for item in window["methods"]]
+        windows.append({**window, "availableMethods": available,
+                        "methods": [item for item in window["methods"] if item["name"] in names],
+                        "unavailableMethods": [name for name in names if name not in available]})
+    if "session" in options and len(windows) != 1:
+        raise ValueError("目标窗口失效或不唯一，重新调用 online_sessions({methods:[]}) 核对")
+    return {**listing, "sessions": windows}
+
+
 def dispatch(bridge, db, request, board_only=False):
     params = request.get("params") if isinstance(request, dict) else None
     if not isinstance(request, dict) or request.get("method") != "tools/call" or not isinstance(params, dict):
@@ -216,16 +249,28 @@ def dispatch(bridge, db, request, board_only=False):
     try:
         if request.get("jsonrpc") != "2.0":
             raise ValueError("Invalid JSON-RPC")
-        action = {"online_pair": bridge.pair, "online_sessions": bridge.sessions, "online_call": bridge.call}[name]
         arguments = params.get("arguments", {})
-        data = action(**arguments)
+        if not isinstance(arguments, dict):
+            raise ValueError("arguments 须为对象")
+        if name == "online_sessions":
+            data = session_view(bridge, arguments)
+        elif name == "online_pair" and not arguments:
+            data = bridge.pair()
+        elif name == "online_call":
+            if (arguments.keys() - {"session", "method", "args"}
+                    or not all(write_receipts.named(arguments.get(k)) for k in ("session", "method"))
+                    or not isinstance(arguments.get("args", {}), dict)):
+                raise ValueError("需要 session、method 和可选对象 args，先按方法名查询 online_sessions")
+            data = bridge.call(**arguments)
+        else:
+            raise ValueError("工具名或参数不匹配，请核对 tools/list")
         content = []
         method = arguments["method"] if name == "online_call" else None
         if method in ("captureBoard", "captureCanvas"):
             image = data["image"]
             data = {k:v for k,v in data.items() if k != "image"}
             content.append({"type": "image", "mimeType": image["mimeType"], "data": image["base64"]})
-        content.insert(0, {"type": "text", "text": json.dumps(data, ensure_ascii=False)})
+        content.insert(0, {"type": "text", "text": json.dumps(data, ensure_ascii=False, separators=(",", ":"))})
         response["result"] = {"content": content}
         if method in COPY_METHODS and not copy_confirmed(method, arguments.get("args"), data):
             response["result"]["isError"] = True

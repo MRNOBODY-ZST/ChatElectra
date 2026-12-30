@@ -7,6 +7,8 @@ description: 依据乐鑫固定版指南只读审查 ESP32-S3 裸片或模组的
 
 只核 ESP32-S3。按封装和原理图引脚确认裸片、模组及真实信号，依[乐鑫 PCB 检查表](references/esp32s3-pcb-layout.md)选节。启动、Strapping、上电时序另查原理图指南。
 
+查实际差分线时，按[逐段路径与参考](../review-highspeed-layout/references/signal-paths.md)复核离对、换层和邻网。
+
 - 裸片查 A–E 叠层、电源与 EPAD、外置晶振、RF 与天线、Flash/PSRAM。模组底板重点核 J 节摆放与天线净空、B 节供电入口，内部已集成的晶振、RF 匹配和 Flash 走线不适用。
 - 按实际启用的功能查 F–I 的 UART0、原生 USB、SDIO、触摸，问题回溯看 K。CP2102N、CH340 等桥接芯片另查自身资料。知识库范围 `esp32s3-layout`、`esp32s3-uart`、`esp32s3-native-usb`。
 

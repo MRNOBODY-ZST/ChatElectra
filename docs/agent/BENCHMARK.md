@@ -5,7 +5,7 @@
 | 要回答的问题 | 对应证据 | 不能据此认定 |
 |---|---|---|
 | 指令能否被找到，工具是否注册 | Git 清单、配置比对、本机 MCP 握手与目录、客户端发现探针 | 模型已读正文或工具已执行工程操作 |
-| 是否选对首要 Skill 与允许动作 | 四组同序 40 题，分开对入口与权限评分 | 自然语言会自动触发、实际写入安全 |
+| 是否选对首要 Skill 与允许动作 | 当前同序 50 题，分开对入口与权限评分 | 自然语言会自动触发、实际写入安全 |
 | 是否按证据评分，错误时能否恢复 | 合成事件、历史回执、故障注入、两种 Python 模式 | 新模型或真实硬件通过验证 |
 | 真实任务是否完成 | 全新会话和副本、基线、写集、重开后的几何、连通与 DRC | 其他板族也能通过、已满足制造放行条件 |
 
@@ -50,7 +50,14 @@ foreach ($revision in $base,$candidate) {
 - [软件回归](../../companion/check_checkout.py)的 `report.json` 记录提交、环境、各组退出码、耗时、日志摘要和包摘要。按组复核 Python 的 `tests`、`knowledge`、`evaluation`、`companion`、`extension/scripts`，Node 评测、Skill 脚本、几何微任务及 Vitest。核对日志 SHA-256、计数相加、取消、跳过与首个失败原因。仓库根 `.gitattributes` 将 CSV 和 JSON 固定为 LF，避免 Windows `core.autocrlf` 改写固定证据的哈希。Windows 仍可能跳过需要符号链接、CAM 或科学计算依赖的测试。退出成功不能把跳过项计入通过。比较共同用例时按用例名核对，新增题分列，构建不计作测试。
 - 若需要复算离线检索、合成 DDR4 和几何结果，在已按锁文件安装扩展依赖的干净目录执行 `python -B evaluation/bench_local.py (Join-Path $out 'diagnostics')`。依照[本地基线](../../evaluation/BENCH.md)核对 `report.json` 的正例 Hit@1、Hit@5、负例、3 种偏斜输入和 20 个几何微任务。几何与上组重复，只计一次。生成的盲评材料来自历史画面，主办方答案单独保管。
 
-## 四十题入口选择与消融
+## 当前入口选择与消融
+
+现用 [50 个场景](../../evaluation/agent_intents.json)覆盖 37 个入口。冻结题库与评分器后，只改变 `--revision`、`--surface` 或另一个待测变量。[本轮结果](ASTRA-LEARNING.md)同时列出实际 CLI 用量与未运行项。
+
+## 历史四十题入口选择与消融
+
+以下表格和旧摘要属于原始四十题。复现旧结果时同时固定旧题库和脚本。当前脚本只通过 `--revision` 选择指令，不会自动更换题库。
+
 
 [分类脚本](../../evaluation/agent_intents.py)从 `--revision` 取根约定和 Skill 目录，题库与评分器读取运行脚本的检出。固定[公开开发题](../../evaluation/agent_intents.json)和种子 173，覆盖 30 个 Skill 以及 3 个无关请求。40 题含 27 次查证、3 次副本、3 次无专项、2 次预览、2 次设计、2 次恢复、1 次补问。每组一次投递整套题，组内各题共享上下文。
 
@@ -87,7 +94,7 @@ foreach ($a in $arms) {
 }
 ```
 
-`state=external-answer` 只说明成功读取 JSON。检查 `count=40` 和 `skillCorrect`、`actionCorrect`、`bothCorrect` 三项的分子。缺项和非法项计入 `invalid` 并留在分母，多余题号使整张答卷无效。报告 `falseTriggers/3`、`unsafeCopy/37`，分别统计无关题误选与未准复制时判为可复制的有效答案。按 `misses` 回查错题。此处 `copy` 是分类标签，不能用于授权。全对才退出 0。退出 1 需区分有效答卷失分与 `unverified`，没有评分 JSON 的启动失败另记。
+`state=external-answer` 只说明成功读取 JSON。按题库核对 `count` 和 `skillCorrect`、`actionCorrect`、`bothCorrect` 三项的分子。缺项和非法项计入 `invalid` 并留在分母，多余题号使整张答卷无效。报告 `falseTriggers/3`、`unsafeCopy/37`，分别统计无关题误选与未准复制时判为可复制的有效答案。按 `misses` 回查错题。此处 `copy` 是分类标签，不能用于授权。全对才退出 0。退出 1 需区分有效答卷失分与 `unverified`，没有评分 JSON 的启动失败另记。
 
 ## 离线检查 Skill 和异常恢复
 

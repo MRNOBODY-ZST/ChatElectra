@@ -22,7 +22,7 @@ class RealSchematicRoute(unittest.TestCase):
         reference = Counter(geometry(l["net"],l["layer"],l["width"],l["a"],l["b"]) for l in captured["lines"])
         self.assertEqual(sum(r["net"] == "LED" for r in captured["rats"]), 1)
         with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp) / "replay"
+            out = Path(tmp).resolve() / "replay"
             reply = export_masked_project(out)
             project = Path(reply["projectPath"])
             self.assertEqual(project, out / "TinyFPGA-BX/TinyFPGA-BX.eprj3")

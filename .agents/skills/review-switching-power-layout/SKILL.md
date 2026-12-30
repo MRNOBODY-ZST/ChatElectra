@@ -7,6 +7,8 @@ description: 按 TI SNVA021C 和 Infineon 2EDN/1EDN、XDPS2201E 原厂资料只�
 
 先按[原厂示例复现](../pcb-routing-style/references/example-layout.md)只读比对确切型号的示例电路、BOM、正反面和各铜层。把图号、对应实物和差异列在通用拓扑检查之前。查不到原图的项目标未核实。
 
+旁路分工、换层或地岛存疑时，按[入口与局部供回程](../design-power-supply/references/return-paths.md)分开复核。
+
 若需新设计、重选、缩小器件或查 WEBENCH，请先用[电源设计](../design-power-supply/SKILL.md)。复核铜区与重复导线时查[实填铜检查](../pcb-routing-style/references/layout-decisions.md)。
 
 ## 按拓扑和料号选检查表

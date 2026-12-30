@@ -7,6 +7,8 @@ description: 核嘉立创 EDA 布线副本的写集、保存回执、连通、DR
 
 先读[布线风格](../pcb-routing-style/SKILL.md)。用 `bridgeInfo`、`inspectBoard` 绑定 session、工程、源板和副本 UUID。按写回执核网、端子、授权层、窗口和基线，切到副本后读取用副本 UUID。源板随后有编辑时保留当时的证据，标出版本差异。
 
+按[分阶段核查](references/copy-checks.md)对照初读、写入、重铺和重开。复布另核验空、各批新增和保护项。出现拆段合段、重建 ID 或旧段重现，先核同层覆盖和累计长度。
+
 ## 原生求解的写入范围
 
 仅限 `routeCopy`。在源板活动时先留 DRC、保护对象和原生基线。以下各调用按顺序执行，网和层保持一致。宿主自选层时前两步均省略 `layers`。
