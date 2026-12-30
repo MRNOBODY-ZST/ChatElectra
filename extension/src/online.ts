@@ -6,7 +6,7 @@ export type OnlineMethods = Map<string, {
   params: unknown[];
 }>;
 
-const reads = new Set([
+export const onlineReads: ReadonlySet<string> = new Set([
   'listEditorPages', 'switchEditorPage', 'openPcbPreview', 'listEditorCommands',
   'inspectSchematicFilters', 'inspectPcbFilters', 'inspectPcbLayers',
   'bridgeInfo', 'listProjectBoards', 'openProjectBoard', 'inspectBoard', 'inspectSelection',
@@ -34,7 +34,7 @@ export function createOnline(api: EDA, methods: OnlineMethods) {
     close();
     const [, port, key] = parts;
     const id = current = 'ChatElectra-' + Date.now() + '-' + (++serial);
-    const allowed = new Map([...methods].filter(([name]) => reads.has(name) || (write && copies.has(name))));
+    const allowed = new Map([...methods].filter(([name]) => onlineReads.has(name) || (write && copies.has(name))));
     const send = (data: unknown) => {
       if (id === current) api.sys_WebSocket.send(id, JSON.stringify(data));
     };

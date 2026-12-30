@@ -27,7 +27,14 @@ export async function captureBoard(api: EDA, boardId: string, region?: unknown) 
     if (!zoomed) throw new BoardAccessError('ZOOM_FAILED', '宿主未能定位截图区域。');
     await verifyFocus(api, doc);
   }
-  const blob = await api.dmt_EditorControl.getCurrentRenderedAreaImage(doc.tabId);
+  const image = await readViewport(api, doc.tabId);
+  await verifyFocus(api, doc);
+  return { boardId: doc.uuid, region: bounds, unit: 'mil', image };
+}
+
+// Blob cannot pass through JSON-RPC. Both PCB and schematic tabs use this same SDK call.
+export async function readViewport(api: EDA, tabId: string) {
+  const blob = await api.dmt_EditorControl.getCurrentRenderedAreaImage(tabId);
   if (!blob || !blob.size) throw new BoardAccessError('CAPTURE_UNAVAILABLE', '画布尚未返回图像，待编辑页渲染后重试。');
   if (blob.type !== 'image/png' && blob.type !== 'image/jpeg') {
     throw new BoardAccessError('CAPTURE_FORMAT', '宿主返回了未支持的画布格式：' + blob.type);
@@ -36,7 +43,5 @@ export async function captureBoard(api: EDA, boardId: string, region?: unknown) 
     throw new BoardAccessError('CAPTURE_TOO_LARGE', '画布图像超过 4 MiB，请缩小编辑器窗口后重试。');
   }
   const base64 = await encodeImage(blob);
-  await verifyFocus(api, doc);
-  return { boardId: doc.uuid, region: bounds, unit: 'mil',
-    image: { mimeType: blob.type, byteLength: blob.size, base64 } };
+  return { mimeType: blob.type, byteLength: blob.size, base64 };
 }

@@ -2,6 +2,18 @@
 
 [当前交接](../progress/NEXT.md) · [覆盖清单](../../docs/PCB-Training-Coverage.md) · [任务清单](TODO.md) · [选题表](projects.md)
 
+## 连续训练与知识库
+
+当前连续系列按[阶段计划](PLAN.md)依次练固定布局复布、固定框打乱重排和自主板框，使用[单批任务书](REROUTE.md)。下方的 W01 等历史练习保留独立进度。先查[候选经验](../../.agents/skills/learn-routing-style/references/oshwhub-lessons.md)，评审按当前问题查本地案例。按板族记录跨板验证，原始证据留在本机。每轮只把脱敏复盘放到 `lessons/`，案例文件名去掉 `.md` 就是文档 ID。
+
+以下命令在仓库根目录运行。第一条只读核对所有现有案例。第二条按主题检索。新工作树或索引缺失时，最后一条可把列出的已核案例写入当前工作树使用的本机知识库。相同文档 ID 保留修订历史。
+
+```powershell
+python -X utf8 training/tools/oshwhub_lessons.py
+python -X utf8 knowledge/kb.py search "定位槽 间距" --scope project:oshwhub-routing --mode hybrid
+python -X utf8 training/tools/oshwhub_lessons.py --sync 20261226t154048z-k7p3
+```
+
 ## Goal
 
 能从一份功能说明画出可读的原理图和可改动的 PCB。拿同一组焊盘和同一组限制解释，哪几毫米、哪个转向或哪个孔，是因为前面哪一处选择造成的。每次保留被否决的方案及证据。练习不下单、不上电，第三方工程、下载附件、个人信息和私有副本留在本机。

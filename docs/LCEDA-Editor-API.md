@@ -4,7 +4,21 @@ ChatElectra 0.10.0 和工作台 1.13.0 在 Mac 版嘉立创 EDA 专业版 4.1.14
 
 [按页面查命令 CSV](evidence/editor-0100/commands.csv) · [实测记录 JSON](evidence/editor-0100/live.json) · [插件注册入口](../extension/src/index.ts) · [工作台工具定义](../companion/workbench_mcp.py)
 
-## 第一次调用
+## 选择连接
+
+- 通过官方 MCP 或工作台，两种扩展都提供下表的 13 个方法。普通版与私有版使用同一个扩展 UUID。下方离线实测记录对应合并前的普通版构建。
+- 仓库的 `chatelectra_online` 默认连接[本机 Agent](../.agents/skills/chatelectra-agent/SKILL.md)。私有版从 0.16.0 起，在 `online_sessions` 核对权限后以 `online_call` 调用下表的插件方法。只读连接提供目录、切页、预览、菜单搜索及三项过滤与图层检查。另六项需要目标窗口已授权工程操作。`runEditorCommand` 还需唯一的 `requestId`，请求结果未知时先回读。启用工程操作后，编辑命令可能直接修改当前文档。
+- [普通版手动配对](../companion/ONLINE.md)在这 13 项中仅提供上述 7 项查询和导航。允许写入副本不会增加编辑器权限。
+
+私有版调用示例
+
+```json
+{"name":"online_call","arguments":{"session":"<session>","method":"setPourVisibility","args":{"boardId":"<pcb>","visible":false}}}
+```
+
+如需在副本上实际修改走线，另用私有版的[量长、预览和补长](../.agents/skills/chatelectra-agent/references/length-tuning.md)。`pcbTuning` 负责查询和启动交互工具。
+
+## 第一次调用普通版工作台
 
 在仓库根目录执行以下命令。构建需要 Node.js 22 或更新版本，工作台需要 Python 3.11 或更新版本。
 
@@ -56,7 +70,7 @@ npm --prefix extension run smoke -- --discovery-only
 ]
 ```
 
-这里的 2 和 3 是测试板的底层和顶层丝印。其他工程先读层表。图层切换或过滤可更新 `LAYER`、`PRIMITIVE` 等展示记录，宿主可能同步到文件。只改显示也应得到目标文档的操作授权。WebSocket 配对在这 13 项中开放目录、切页、预览、命令查询和三类状态查询，其余操作走官方通道。
+这里的 2 和 3 是测试板的底层和顶层丝印。其他工程先读层表。图层切换或过滤可更新 `LAYER`、`PRIMITIVE` 等展示记录，宿主可能同步到文件。只改显示也应得到目标文档的操作授权。
 
 ### 核查与启动差分等长
 

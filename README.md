@@ -6,9 +6,11 @@
 
 授权后由执行 Agent [每轮同步脱敏进度和 Skill 复盘](docs/PCB-Training-Plan.md#每轮自动同步)，首轮发布后从 `training/progress/NEXT.md` 续做。改动通用建议前先做 [Skill 对照实验](docs/PCB-Training-Plan.md#skill-对照实验)。原始工程和私有进度保留在 Git 忽略的 `training/runs/`，换机器时单独交接。
 
-**编辑器操作**　[0.10.0 插件与工作台调用示例](docs/LCEDA-Editor-API.md) · [实机菜单清单](docs/evidence/editor-0100/commands.csv) · [验证记录](docs/evidence/editor-0100/live.json)。支持原理图与 PCB 切页、2D/3D 预览、过滤、铺铜显隐、图层切换、整网长度查询和交互式差分等长。
+**编辑器操作**　[13 个编辑器接口和调用示例](docs/LCEDA-Editor-API.md) · [实机菜单清单](docs/evidence/editor-0100/commands.csv) · [普通版验证记录](docs/evidence/editor-0100/live.json)。可以切页、打开 2D/3D 预览、修改过滤、切换铺铜和图层显示、查看整网线长，或启动差分等长工具。
 
-**在线工程**　桌面在线模式可直接用官方 MCP，工程首页先列出 Board 并打开 PCB。0.9.0 本地预览版另提供 WebSocket 配对和集成知识库的独立 MCP 服务。[安装、配对与实测范围](companion/ONLINE.md)
+**本机 Agent**　在仓库根运行 `npm --prefix extension run build:agent`，按[安装说明](.agents/skills/chatelectra-agent/SKILL.md)导入专用的 0.16.0 扩展。保留 0.15 的[单线和差分对补长预览与副本写入](.agents/skills/chatelectra-agent/references/length-tuning.md)。仓库默认的 `chatelectra_online` 由多个 Codex 和 Claude Code 会话共享，同一窗口共用权限，逐次执行调用。私有包含本机密钥，请勿分享。
+
+**普通版与在线工程**　普通版 0.10.0 与私有版使用相同的扩展 UUID，按需选装一种。两者都能通过官方 MCP 和工作台访问桌面在线工程。普通版另支持[手动配对](companion/ONLINE.md)，需单独选择对应服务入口。
 
 **当前进度**　[L3 Run05 双层 STM32F411 开发板](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/README.md) 按常规 OSP 打样条件重画，去掉 U3 的 8 个盘中孔。58 网重开回读，普通线宽和线距下限均为 4 mil，12 个实填铜区直连，DRC 与飞线均为零。沿用 Run04 的 J2 双路并联取电针位，合计 15 W 目标待测分流和温升。[孔位对照](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/U3.png) · [券资格和手焊复核](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/Assembly.md)
 
@@ -94,12 +96,12 @@ ChatElectra 0.6.0 还记录了两次 A 板路由中的 MCP 客户端接管。运
 
 开发主线提供 30 个任务 Skill。知识库含 297 张卡、85 份有版本的来源，卡片共引用 687 次，涉及 671 个不同片段。0.6.1 标签保留发布时的 11 个 Skill、64 张卡、51 份来源和 152 处引文。BM25 与稀疏向量融合检索在 333 道有证据开发题中首位命中 297 道、前五命中 333 道，另有 33 道无证据题全部返回空。可以直接问「TinyFPGA 的两种副本分别消除了哪些 DRC，请给我原始证据」，也可以用自有文档的标题或 ID 查到工程范围，回读 Markdown 原文或 PDF 物理页。[知识库命令与索引](knowledge/README.md) · [两种 Harness 的自然语言实测](evaluation/skill-discovery/README.md)
 
-仓库配置声明四个 MCP 服务。用 `companion/project.py` 安装到外部工程时配置其中三个，省去在线服务。开发树的工作台版本为 1.13.0，扩展源码版本为 0.10.0。操作前以实际会话的版本和方法为准。
+仓库配置声明四个 MCP 服务。用 `companion/project.py` 安装到外部工程时配置其中三个，省去在线服务。工作台版本为 1.13.0，普通扩展为 0.10.0，私有扩展与本机共享 MCP 服务均为 0.16.0。操作前以实际会话的版本和方法为准。
 
 | 服务 | 作用 |
 |---|---|
 | 官方 LCEDA stdio MCP | 绑定目标会话，调用插件公开的板级接口。用 `external.chatElectra.bridgeInfo()` 查看已安装扩展的版本和方法。 |
-| `chatelectra_online` | 通过配对的 WebSocket 连接访问获准的板级方法。仓库用 `--board-only`，知识查询由独立服务提供。[配对说明](companion/ONLINE.md) |
+| `chatelectra_online` | [本机 MCP](.agents/skills/chatelectra-agent/SKILL.md) 通过认证的回环 WebSocket 访问工程、画布和原生 API。默认只读，工程操作需在目标窗口开启。 |
 | `chatelectra_workbench` | 可预览布线、应用副本、预览并保存配对副本的底层重铺、检查网络与器件组、查询写入回执、核验跨层锁铜闭环，以及测量指定底层走线到异网铺铜的制造图间距。板操作走官方 stdio。间距捕获可在关闭 EDA 后按 `captureId` 复算。[工作台与案例](companion/README.md) |
 | `chatelectra_knowledge` | 离线检索厂商原文、工程案例、Markdown 笔记及带文本层的 PDF。按文档 ID 与哈希可回读原始行或 PDF 物理页。在 EDA 关闭时也可查询。需要 Python 3.11+ 和 SQLite FTS5。[范围、导入与查询示例](knowledge/README.md) |
 

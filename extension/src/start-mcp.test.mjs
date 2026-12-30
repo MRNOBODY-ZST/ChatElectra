@@ -8,7 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { serviceCommand } from '../scripts/start-mcp.mjs';
 
 const launcher = fileURLToPath(new URL('../scripts/start-mcp.mjs',import.meta.url));
-const online = ['companion/online_mcp.py','--board-only'];
+const online = ['.agents/skills/chatelectra-agent/scripts/server.py'];
+const legacy = ['companion/online_mcp.py','--board-only'];
 const official = ['--mcp','stdio'];
 
 describe('checkout MCP launcher', () => {
@@ -23,7 +24,7 @@ describe('checkout MCP launcher', () => {
     vi.stubEnv('CHATELECTRA_PYTHON','custom python');
     vi.stubEnv('CHATELECTRA_LCEDA_CLI','custom CLI');
     expect(serviceCommand(official)).toBe('custom CLI');
-    for (const args of [online,['companion/workbench_mcp.py'],['knowledge/mcp_server.py']]) {
+    for (const args of [online,legacy,['companion/workbench_mcp.py'],['knowledge/mcp_server.py']]) {
       expect(serviceCommand(args)).toBe('custom python');
     }
   });
@@ -38,8 +39,8 @@ describe('checkout MCP launcher', () => {
   });
 
   it('rejects unexpected programs and modified startup arguments', () => {
-    for (const args of [[],['--mcp'],['--mcp','http'],['other.py'],[online[0]],
-      [...online,'--other'],['companion/workbench_mcp.py','--bind-fixture','other']]) {
+    for (const args of [[],['--mcp'],['--mcp','http'],['other.py'],[legacy[0]],
+      [...online,'--hub','0'],[...online,'--board-only'],[...legacy,'--other'],['companion/workbench_mcp.py','--bind-fixture','other']]) {
       expect(()=>serviceCommand(args)).toThrow('Unknown');
     }
   });
@@ -51,7 +52,7 @@ describe('checkout MCP launcher', () => {
       process.stdin.pipe(process.stdout);
       process.exitCode = 23;
     `,{mode:0o755});
-    for (const args of [online,official]) {
+    for (const args of [online,legacy,official]) {
       const input = Buffer.from('{"id":1,"params":"中文"}\r\n');
       const result = spawnSync(process.execPath,[launcher,...args],{input,timeout:5000,
         env:{...process.env,CHATELECTRA_LCEDA_CLI:fake,CHATELECTRA_PYTHON:fake}});

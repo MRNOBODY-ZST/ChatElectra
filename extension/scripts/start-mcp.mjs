@@ -9,6 +9,8 @@ const services = [
   ['--mcp', 'stdio'],
   ['knowledge/mcp_server.py'],
   ['companion/workbench_mcp.py'],
+  ['.agents/skills/chatelectra-agent/scripts/server.py'],
+  // Previous checkouts and manual clients can still start the pairing server.
   ['companion/online_mcp.py', '--board-only'],
 ];
 

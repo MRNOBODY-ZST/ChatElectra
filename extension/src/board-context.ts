@@ -5,6 +5,18 @@ export class BoardAccessError extends Error {
   }
 }
 
+export interface CanvasTarget { projectId: string; documentId: string }
+
+export async function activeCanvas(api: EDA, target: CanvasTarget) {
+  const project = await api.dmt_Project.getCurrentProjectInfo();
+  const doc = await api.dmt_SelectControl.getCurrentDocumentInfo();
+  if (!target.projectId || !target.documentId || project?.uuid !== target.projectId || !doc?.tabId ||
+      doc.parentProjectUuid !== target.projectId || doc.uuid !== target.documentId || ![1, 3].includes(doc.documentType)) {
+    throw Error('工程或 PCB / 原理图页不符');
+  }
+  return doc;
+}
+
 export function boardBounds(value: unknown, field: string): IPCB_BBox {
   const keys = ['left', 'right', 'bottom', 'top'] as const;
   const bounds = value as IPCB_BBox;

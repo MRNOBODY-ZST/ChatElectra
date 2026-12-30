@@ -70,9 +70,9 @@ const paging: Parameter[] = [
 ];
 const job: Parameter[] = [['jobId', 'string', '本次扩展激活期间创建的作业 ID', true]];
 
-export function registerBridge(api: EDA, review = createBoardReview(api), methods?: OnlineMethods) {
+export function registerBridge(api: EDA, review = createBoardReview(api), methods?: OnlineMethods,
+                               gate = createBoardWriteGate()) {
   const host = createHost(api);
-  const gate = createBoardWriteGate();
   const creation = projectCreation(api,gate);
   const refill = createCopyRefill(api, gate);
   const { routePathCopy, routePathsCopy } = createPathWriter(api, gate);

@@ -71,7 +71,9 @@ class Inventory(unittest.TestCase):
     def test_registration_mismatch_and_duplicates(self):
         config = ".codex/config.toml"
         index = "extension/src/index.ts"
-        for changes in ({config: self.files[config].replace("--board-only", "--other")},
+        launcher = audit.SERVERS["chatelectra_online"][0]
+        self.assertIn(launcher, self.files[config])
+        for changes in ({config: self.files[config].replace(launcher, "wrong-server.py", 1)},
                         {config: self.files[config].replace("[mcp_servers.lceda]", "[mcp_servers.lceda]\nenabled=false")},
                         {index: self.files[index] * 2}, {index: self.files[index] + "register(dynamic, '')"}):
             with self.subTest(file=next(iter(changes))), self.assertRaises(ValueError):
@@ -82,7 +84,8 @@ class Inventory(unittest.TestCase):
     def test_matching_configs_cannot_substitute_another_launcher_or_service(self):
         configs = (".codex/config.toml", ".mcp.json")
         for before, after in ((audit.LAUNCHER, "other.mjs"), ("node", "python"),
-                              ("--board-only", "--other"), ("--mcp", "open")):
+                              (audit.SERVERS["chatelectra_online"][0], 'companion/online_mcp.py", "--board-only'),
+                              ("--mcp", "open")):
             with self.subTest(before=before), self.assertRaisesRegex(ValueError, "Check launcher"):
                 self.scan({f: self.files[f].replace(before,after) for f in configs})
 
@@ -110,6 +113,21 @@ class Inventory(unittest.TestCase):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 parse(*rows)
 
+    def test_catalog_uses_an_empty_profile_for_the_shared_agent(self):
+        def launch(command, *, env, **kwargs):
+            self.assertEqual(command[2:], audit.SERVERS["chatelectra_online"])
+            self.assertEqual(env["HOME"], env["USERPROFILE"])
+            self.assertNotEqual(env["HOME"], str(self.root))
+            self.assertEqual(list(Path(env["HOME"]).iterdir()), [])
+            return audit.subprocess.CompletedProcess(command, 0, b"")
+        with patch.dict(audit.os.environ, HOME=str(self.root), USERPROFILE=str(self.root)), \
+                patch.object(audit.subprocess, "run", side_effect=launch), \
+                patch.object(audit, "parse_catalog", return_value=[]):
+            audit.stdio_tools(self.root, audit.SERVERS["chatelectra_online"])
+
     def test_lceda_is_never_launched_during_audit(self):
-        with patch.object(audit.subprocess, "run", side_effect=AssertionError), self.assertRaises(ValueError):
-            audit.stdio_tools(self.root, ["lceda-pro", "--mcp", "stdio"])
+        for args in (["lceda-pro", "--mcp", "stdio"], [audit.LAUNCHER, "--mcp", "stdio"],
+                     ["companion/online_mcp.py", "--board-only"]):
+            with self.subTest(args=args), patch.object(audit.subprocess, "run", side_effect=AssertionError), \
+                    self.assertRaises(ValueError):
+                audit.stdio_tools(self.root, args)

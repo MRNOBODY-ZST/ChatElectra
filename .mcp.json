@@ -22,8 +22,7 @@
       "command": "node",
       "args": [
         "extension/scripts/start-mcp.mjs",
-        "companion/online_mcp.py",
-        "--board-only"
+        ".agents/skills/chatelectra-agent/scripts/server.py"
       ]
     },
     "chatelectra_workbench": {

@@ -16,6 +16,7 @@ description: 查本地工程知识卡、厂商适用范围、夹具实测和已�
 | 看原卡 | `kb_show({id})` | `python knowledge/kb.py show <卡片ID>` |
 
 - 默认 `lceda-pro` 只查通用工作流。按型号和接口选厂商范围，按板名和修订选夹具，团队文档找 `project:<名称>`。例如 `esp32s3-native-usb` 不适用于独立 USB 转串口芯片，主晶振查 `esp32s3-crystal`。
+- OSHWHub 固定布局复布的脱敏案例查 `project:oshwhub-routing`。以[候选经验](../learn-routing-style/references/oshwhub-lessons.md)核最新适用边界和撤销记录。案例只证明相应板次的表现，盲测作图者不得提前查看同题案例。
 - 已知 ID 可直接 `kb_show`。列目录用空参，卡片分页带同一 `match` 和上页 `nextOffset`。按相关性筛 `found` 的 `hits`，核卡片 `scope`、`requires`、`summary` 及 `citations`。`no_evidence` 时说明范围和缺失资料，不能借用其他芯片结论。
 - 答复注明卡片 ID、资料版本、定位、链接、适用条件和未证部分。数值带单位、容差、测量方法和作用区段。来源冲突时并列各自版本与条件。
 - 评价当前板要用 `inspectNetRules` 查网络类、层、单位和例外，`inspectNet`、`inspectRegion` 核实际几何。条件匹配时用 `kb_check_impedance` 核外部场求解报告。厂商目标不能证明实板达标。

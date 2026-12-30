@@ -6,6 +6,7 @@ import {createInterface} from 'node:readline';
 import {setTimeout as wait} from 'node:timers/promises';
 import vm from 'node:vm';
 import JSZip from 'jszip';
+import {serviceCommand} from './start-mcp.mjs';
 
 const root = new URL('../../',import.meta.url);
 const pkg = JSON.parse(await readFile(new URL('extension/package.json',root)));
@@ -33,7 +34,7 @@ const plugin = vm.runInNewContext(bundle+'\nedaEsbuildExportName',{
   eda, setTimeout:(fn,delay)=>setTimeout(fn,delay).unref(),
   FileReader:class {readAsDataURL(){this.result='data:image/png;base64,YWJj';this.onload();}}
 });
-const server = spawn(process.env.CHATELECTRA_PYTHON || 'python',['companion/online_mcp.py'],
+const server = spawn(serviceCommand(['companion/online_mcp.py','--board-only']),['companion/online_mcp.py'],
   {cwd:root,windowsHide:true,stdio:['pipe','pipe','inherit']});
 const lines = createInterface({input:server.stdout})[Symbol.asyncIterator]();
 let id = 0;
@@ -83,6 +84,11 @@ try {
   const [second] = await sessions(1);
   assert.notEqual(second.session,session);
   assert.ok(second.write && second.methods.some(m=>m.name==='applyPlacementCopy'));
+  const allowed = new Set(second.methods.map(m=>m.name));
+  assert.ok(allowed.has('inspectPcbFilters') && allowed.has('listEditorCommands'));
+  for (const name of ['setPcbFilters','setSchematicFilters','setPourVisibility','setPcbLayers','pcbTuning','runEditorCommand']) {
+    assert.ok(!allowed.has(name));
+  }
   assert.equal((await online('bridgeInfo')).isError,true);
   plugin.deactivate();
   await sessions(0);

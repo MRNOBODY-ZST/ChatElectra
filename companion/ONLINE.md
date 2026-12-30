@@ -1,4 +1,6 @@
-# 在线工程与本机 MCP
+# 在线工程与普通版手动配对
+
+仓库默认的 `chatelectra_online` 连接[本机 Agent 私有版](../.agents/skills/chatelectra-agent/SKILL.md)，不生成配对码。本文介绍普通版的一次性配对。两个版本共享扩展 UUID，导入另一个版本会替换现有扩展。
 
 ## 先判断是否需要 WebSocket
 
@@ -10,7 +12,7 @@
 
 1. Python 3.11+ 环境执行 `python -m pip install "websockets>=15,<18"`。构建时在仓库根目录执行 `npm --prefix extension ci`、`npm --prefix extension run build`。
 2. 在专业版扩展管理器导入 `extension/build/chatelectra-bridge-0.10.0.eext`，启用扩展和外部交互权限。通过 ChatElectra 的桥接状态确认版本。此功能使用 [SYS_WebSocket](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_websocket.html)。
-3. 在可信仓库重新打开 Codex 或 Claude Code 会话，加载项目配置。对助手说“调用 online_pair，把配对码给我”。只在目标窗口的 ChatElectra 菜单选择“连接本机 MCP（只读）”，粘贴配对码。配对码 120 秒内一次有效，再次获取会替换未用码。
+3. 在客户端另配一个 stdio 服务。在仓库根运行 `node extension/scripts/start-mcp.mjs companion/online_mcp.py --board-only`，以此作为启动命令。重新加载并选中这个服务。对助手说“调用 online_pair，把配对码给我”。只在目标窗口的 ChatElectra 菜单选择“连接本机 MCP（只读）”，粘贴配对码。配对码 120 秒内一次有效，再次获取会替换未用码。
 4. 告诉助手“用 online_sessions 找到刚配对的会话，调用 online_call 查看 bridgeInfo、listProjectBoards，核对工程，再打开我指定的 PCB 并读板”。以 online_sessions 的 methods 为该连接的授权范围。本版插件经 online_call 返回的 bridgeInfo 仅列出当前连接可用的方法和能力。通过官方 MCP 直接调用 bridgeInfo 可查看完整插件接口。
 5. 用完点“断开本机 MCP”。插件状态显示上次配对状态，实时连接以 online_sessions 为准。客户端重启或连接丢失后重新配对。旧会话号不可转用，超时的写操作先核对副本，服务不会自动重放。
 
@@ -18,7 +20,7 @@
 
 ## 只装一个 MCP Server
 
-仓库配置传入 `--board-only`，避免和已有知识服务重复。其他项目若只需要独立的 WebSocket 和知识库，可配置以下服务，替换为本机绝对路径。无需启动官方 CLI。现有外部项目安装器不会主动更改旧配置。
+手动配对服务可传入 `--board-only`，避免和已有知识服务重复。其他项目若只需要独立的 WebSocket 和知识库，可配置以下服务，替换为本机绝对路径。无需启动官方 CLI。现有外部项目安装器不会主动更改旧配置。
 
 ```toml
 [mcp_servers.chatelectra_online]

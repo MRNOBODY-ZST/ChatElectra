@@ -27,7 +27,7 @@ TEXT = {".md", ".txt", ".py", ".toml", ".yaml", ".yml", ".json", ".jsonl", ".mjs
 LINK = re.compile(r'\[[^\]\n]*\]\(([^)\n]+)\)')
 LAUNCHER = "extension/scripts/start-mcp.mjs"
 SERVERS = {"chatelectra_knowledge": ["knowledge/mcp_server.py"],
-           "chatelectra_online": ["companion/online_mcp.py", "--board-only"],
+           "chatelectra_online": [".agents/skills/chatelectra-agent/scripts/server.py"],
            "chatelectra_workbench": ["companion/workbench_mcp.py"]}
 SIGNALS = re.compile(r"prompt|system_message|developer_instructions|reasoning_effort|agent_message|"
                      r"model_reasoning|mcp_servers|mcpServers|SKILL\.md|AGENTS\.md|CLAUDE\.md|"
@@ -146,8 +146,10 @@ def stdio_tools(root, args):
     payload = "".join(json.dumps({"jsonrpc": "2.0", **r}) + "\n" for r in requests)
     with tempfile.TemporaryDirectory() as tmp:
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("CHATELECTRA_")}
-        env.update(CHATELECTRA_KB_LIBRARY=str(Path(tmp) / "empty.sqlite3"), LOCALAPPDATA=tmp,
-                   XDG_CACHE_HOME=tmp, PYTHONUTF8="1")
+        # The shared online server checks the home directory for an agent key
+        # at startup. An empty profile keeps this audit off the live hub.
+        env.update(HOME=tmp, USERPROFILE=tmp, CHATELECTRA_KB_LIBRARY=str(Path(tmp) / "empty.sqlite3"),
+                   LOCALAPPDATA=tmp, XDG_CACHE_HOME=tmp, PYTHONUTF8="1")
         result = subprocess.run([sys.executable, "-B", *args], cwd=root, input=payload.encode(),
                                 capture_output=True, timeout=20, check=True, env=env)
     server = next(name for name, command in SERVERS.items() if args == command)

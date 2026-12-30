@@ -1,0 +1,359 @@
+{
+  "run_id": "21bcfc78cd3844f5a481f1bb074bbbec",
+  "input_sha256": "47368ce0bb765f9fa98129499e27e66cea1079e01057350ecd4225e6ff577812",
+  "baseline_commit": "45afea2",
+  "mcp_requests": 234,
+  "results": {
+    "a": {
+      "doc": "31765d2d50f10aba",
+      "cold_sha256": "2560b3510d18adcc43cf8f021268209b59dd870d9e3e09535c4a69971483026f",
+      "objects": [
+        {
+          "async": true,
+          "primitiveType": "Via",
+          "net": "GPIO2",
+          "x": 455.1435,
+          "y": 560.9469,
+          "holeDiameter": 12,
+          "diameter": 20,
+          "viaType": 0,
+          "designRuleBlindViaName": "",
+          "solderMaskExpansion": null,
+          "primitiveLock": false,
+          "primitiveId": "1f144c57f7ecac6b"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 1,
+          "startX": 439.3935,
+          "startY": 591.9469,
+          "endX": 439.3935,
+          "endY": 576.6969,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "417472aa63b9d327"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 1,
+          "startX": 439.3935,
+          "startY": 576.6969,
+          "endX": 455.1435,
+          "endY": 560.9469,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "fcdc7d24ce4a03ab"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 2,
+          "startX": 610.9469,
+          "startY": 560.9469,
+          "endX": 455.1435,
+          "endY": 560.9469,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "2367b2af18b58163"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 2,
+          "startX": 610.9469,
+          "startY": 560.9469,
+          "endX": 700,
+          "endY": 650,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "d12d906edf6016dd"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 2,
+          "startX": 700,
+          "startY": 650,
+          "endX": 750,
+          "endY": 650,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "208a21b99c0e3945"
+        }
+      ],
+      "length": 369.26736539874366,
+      "ratlines": 136,
+      "target": 0,
+      "added": [
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            1
+          ],
+          "position": {
+            "x": 455.1435,
+            "y": 573.5728999999999
+          },
+          "obj1": "f99d78ad62ab24d1e63",
+          "obj1Type": "SMD Pad",
+          "obj2": "1f144c57f7ecac6b",
+          "obj2Type": "Via",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0.525199999999991,
+          "clearance": 0.59843,
+          "globalIndex": "err0"
+        },
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            15
+          ],
+          "position": {
+            "x": 465.1435,
+            "y": 560.9469
+          },
+          "obj1": "491e30591b58161d",
+          "obj1Type": "Plane Zone",
+          "obj2": "1f144c57f7ecac6b",
+          "obj2Type": "Via",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0,
+          "clearance": 0.6,
+          "globalIndex": "err1"
+        },
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            15,
+            12
+          ],
+          "position": {
+            "x": 461.14739999999995,
+            "y": 560.9469
+          },
+          "obj1": "491e30591b58161d",
+          "obj1Type": "Plane Zone",
+          "obj2": "1f144c57f7ecac6b",
+          "obj2Type": "Hole",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0,
+          "clearance": 1,
+          "globalIndex": "err2"
+        }
+      ],
+      "drc": {
+        "Safe Spacing": 3,
+        "No Connection": 186,
+        "Netlist Error": 1
+      },
+      "via_pad": "f99d78ad62ab24d1e63",
+      "via_land_gap_mil": 5.251999999999839,
+      "hole_pad_gap_mil": 9.24809999999984,
+      "raw_display": [
+        {
+          "minDistance": "5.3mil",
+          "shouldBe": ">= 6mil",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+        },
+        {
+          "minDistance": "0mil",
+          "shouldBe": ">= 6mil",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+        },
+        {
+          "minDistance": "0mil",
+          "shouldBe": ">= 10mil",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+        }
+      ],
+      "non_target_diff": 0
+    },
+    "b": {
+      "doc": "7e6f614113f47e5c",
+      "cold_sha256": "b56b5562d602b815c8e2b7f1021e853bc1493cde2187c5c37e4996910d2612a1",
+      "objects": [
+        {
+          "async": true,
+          "primitiveType": "Via",
+          "net": "GPIO2",
+          "x": 498.4235,
+          "y": 560.9469,
+          "holeDiameter": 12,
+          "diameter": 20,
+          "viaType": 0,
+          "designRuleBlindViaName": "",
+          "solderMaskExpansion": null,
+          "primitiveLock": false,
+          "primitiveId": "99f250430c2b2b7a"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 1,
+          "startX": 439.3935,
+          "startY": 591.9469,
+          "endX": 439.3935,
+          "endY": 576.6969,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "2db27ae36973e0a1"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 1,
+          "startX": 439.3935,
+          "startY": 576.6969,
+          "endX": 455.1435,
+          "endY": 560.9469,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "e3074041b80f57b3"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 1,
+          "startX": 455.1435,
+          "startY": 560.9469,
+          "endX": 498.4235,
+          "endY": 560.9469,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "0eea64a0d8012c4d"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 2,
+          "startX": 498.4235,
+          "startY": 560.9469,
+          "endX": 610.9469,
+          "endY": 560.9469,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "29fcc6d97b0ca653"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 2,
+          "startX": 610.9469,
+          "startY": 560.9469,
+          "endX": 700,
+          "endY": 650,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "84d88a0f90f07d4c"
+        },
+        {
+          "async": true,
+          "primitiveType": "Line",
+          "net": "GPIO2",
+          "layer": 2,
+          "startX": 700,
+          "startY": 650,
+          "endX": 750,
+          "endY": 650,
+          "lineWidth": 6,
+          "primitiveLock": false,
+          "primitiveId": "31a1704d144a96cc"
+        }
+      ],
+      "length": 369.26736539874366,
+      "ratlines": 136,
+      "target": 0,
+      "added": [
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            15
+          ],
+          "position": {
+            "x": 508.4235,
+            "y": 560.9469
+          },
+          "obj1": "491e30591b58161d",
+          "obj1Type": "Plane Zone",
+          "obj2": "99f250430c2b2b7a",
+          "obj2Type": "Via",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0,
+          "clearance": 0.6,
+          "globalIndex": "err0"
+        },
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            15,
+            12
+          ],
+          "position": {
+            "x": 504.4273999999999,
+            "y": 560.9469
+          },
+          "obj1": "491e30591b58161d",
+          "obj1Type": "Plane Zone",
+          "obj2": "99f250430c2b2b7a",
+          "obj2Type": "Hole",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0,
+          "clearance": 1,
+          "globalIndex": "err1"
+        }
+      ],
+      "drc": {
+        "Safe Spacing": 2,
+        "No Connection": 186,
+        "Netlist Error": 1
+      },
+      "via_pad": "f99d78ad62ab24d1e64",
+      "via_land_gap_mil": 19.62069093665403,
+      "hole_pad_gap_mil": 23.616790936654027,
+      "raw_display": [
+        {
+          "minDistance": "0mil",
+          "shouldBe": ">= 6mil",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+        },
+        {
+          "minDistance": "0mil",
+          "shouldBe": ">= 10mil",
+          "obj1": "Object 1",
+          "obj2": "object 2",
+          "type": "ClearanceError"
+        }
+      ],
+      "non_target_diff": 0
+    }
+  },
+  "scope": "online exploration only",
+  "holdout": false,
+  "adopted": false,
+  "rawUnits": "Use native DRC explanation for display and source VIA for hole diameter. Raw errData distance fields are not directly in mil."
+}

@@ -1,0 +1,234 @@
+{
+  "run_id": "21bcfc78cd3844f5a481f1bb074bbbec",
+  "cycle": 2,
+  "input_sha256": "bcc07ae5dfac1a07d64711ba7bb6c11b70e0fadd0c00dcb1a5738b70da8fbd6a",
+  "inputs": {
+    "run_id": "21bcfc78cd3844f5a481f1bb074bbbec",
+    "cycle": 2,
+    "root_input_sha256": "47368ce0bb765f9fa98129499e27e66cea1079e01057350ecd4225e6ff577812",
+    "files": {
+      "cycle-02/before/7e6f614113f47e5c-copper.json": "8d4379626782a06813fee44eecd8609e8b5547de5e0a18a13dfeb9eab5537deb",
+      "cycle-02/before/7e6f614113f47e5c.json": "b4ffa5904d8e9ab3a2b2eb12f45acf450844142955e6c6523db9a92c0b4d58fa",
+      "cycle-02/before/control.json": "526306cf958e790817990c4c1ca41e03d52cdde37c524a59f600cb7bc12e4f9a"
+    },
+    "source": "cycle 1 B cold",
+    "original_plan_sha256": "82d2b04addda06ec1a962a561ff60891616e8a62f364bcf1a6f8d4229454a665"
+  },
+  "role": "online exploration",
+  "unit": "mil",
+  "before_guard": "52fb9a22c85d280d7bda213b09573a66ed9885f56a53b65e95db564ced62a67e",
+  "request": {
+    "projectId": "f18ee710e3694ca8a685e91811df8829",
+    "documentId": "7e6f614113f47e5c",
+    "path": "pcb_PrimitivePour.rebuildCopperRegionsByLayer",
+    "args": [
+      15
+    ],
+    "requestId": "rsivia-21bcfc78cd3844f5a481f1bb074bbbec-c2-l15-B"
+  },
+  "fixed_candidate": {
+    "label": "B",
+    "net": "GPIO2",
+    "start": {
+      "id": "f99d78ad62ab24d1e62",
+      "pin": "U2.8@e62",
+      "net": "GPIO2",
+      "layer": 1,
+      "center": [
+        439.3935,
+        591.9469
+      ],
+      "angle": 0,
+      "shape": {
+        "padType": "OVAL",
+        "width": 7.874,
+        "height": 31.496
+      },
+      "hole": null
+    },
+    "end": {
+      "id": "2598f8f7513f5424e32",
+      "pin": "H2.12@e32",
+      "net": "GPIO2",
+      "layer": 12,
+      "center": [
+        750.0,
+        650.0
+      ],
+      "angle": 270,
+      "shape": {
+        "padType": "ELLIPSE",
+        "width": 62.992,
+        "height": 62.992
+      },
+      "hole": {
+        "holeType": "ROUND",
+        "width": 40.158,
+        "height": 40.158
+      }
+    },
+    "start_layer": 1,
+    "end_layer": 2,
+    "width": 6.0,
+    "via": {
+      "center": [
+        498.4235,
+        560.9469
+      ],
+      "outer": 20,
+      "drill": 12.0078,
+      "land_gap": [
+        19.6167,
+        "U2.10@e64"
+      ],
+      "hole_gap": [
+        23.6128,
+        "U2.10@e64"
+      ],
+      "nearest_foreign_pad_id": "f99d78ad62ab24d1e64",
+      "nearest_foreign_pad_net": "GPIO4"
+    },
+    "ordered_points": [
+      [
+        439.3935,
+        591.9469
+      ],
+      [
+        439.3935,
+        576.6969
+      ],
+      [
+        455.1435,
+        560.9469
+      ],
+      [
+        498.4235,
+        560.9469
+      ],
+      [
+        610.9469,
+        560.9469
+      ],
+      [
+        700,
+        650.0
+      ],
+      [
+        750.0,
+        650.0
+      ]
+    ],
+    "segment_layers": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "zones": [
+      "U2 GPIO 扇出",
+      "U2 至 H2 通道",
+      "H2 通孔排针区"
+    ],
+    "nearest_modelled_foreign_pad": [
+      6.6297,
+      "U2.9@e63"
+    ],
+    "segment_clearances": [
+      [
+        8.811,
+        "U2.7@e61"
+      ],
+      [
+        6.6297,
+        "U2.9@e63"
+      ],
+      [
+        12.248,
+        "U2.10@e64"
+      ],
+      [
+        104.9853,
+        "H2.13@e33"
+      ],
+      [
+        71.568,
+        "H2.13@e33"
+      ],
+      [
+        65.502,
+        "H2.11@e31"
+      ]
+    ],
+    "reference": {
+      "top": "15 GND PLANE",
+      "bottom": "16 PWR SIGNAL",
+      "estimated_gap": "VIA 在 L15 上按 6 mil 平面间距预估避空直径 32 mil。底层段下方 L16 无已证连续地。",
+      "unsupported_bottom_projection_mil": 288.4635,
+      "measured_gap": null
+    },
+    "length_xy": 369.267365,
+    "bends": 4,
+    "changes": 1,
+    "reason": "沿同一横段移至 U2.11 中心投影",
+    "risk": "孔位改善仍需核换层回流和孔环开窗。",
+    "reject": "短路、未连、低于规则、开窗风险、回流退化或非目标改变均否决采用。几何预判失败仅可作隔离负对照；若基线未通过则禁止试写。",
+    "foreign_top_static_fill_projected_gaps": {
+      "b01658d73c6508aa": 101.547,
+      "360bf7f6351ef842": 233.7502,
+      "5a7d9d2af551d179": 75.4494
+    },
+    "track_edge_to_outline_centerline": 47.0,
+    "track_foreign_hole_gap_lower_bound": 76.921,
+    "nearest_modelled_foreign_pad_id": "f99d78ad62ab24d1e63",
+    "target": {
+      "project": "f18ee710e3694ca8a685e91811df8829",
+      "board": "705d5adb42430c06",
+      "name": "Board2",
+      "pcb": "7e6f614113f47e5c",
+      "schematic": "778c80fb7297ff0f",
+      "page": "3a9af047e3876fac"
+    }
+  },
+  "control": "before/7e6f614113f47e5c.json",
+  "affected_layer_15": [
+    "491e30591b58161d",
+    "aef4f84623d9f86a",
+    "e3e4ca483d44f590",
+    "1dc1b5efc4123a25",
+    "a87b52f8051f409b",
+    "83b1999846720750",
+    "d8de87f586c10787",
+    "aebdc060352acb95",
+    "6f98aaf1504a4813",
+    "e81f757509804fe1",
+    "fcba19a9ed2b65b5",
+    "f93006069cc638c1",
+    "19741c903b219f23",
+    "1da02d298eef923d",
+    "8f4237c79e3960ee",
+    "df8abe86dbd60f09",
+    "f476d267c5caafaa",
+    "77ab4b76ecbd419f",
+    "7c45162f01a7672c",
+    "55113037c6095078",
+    "5943a98ec1c3f07c",
+    "20ca9f3cbf981510",
+    "045773c98853bdf5",
+    "ef453cab440b8b6d",
+    "1e2705f976c4a062",
+    "dbd07cf2647b4b35"
+  ],
+  "conditions": [
+    "仅操作目标独立副本，仅重建 L15 一次。不改线、孔、规则、器件、网络、图页或其它层。",
+    "先核对象差异，保存并关闭再打开，逐个读取 GPIO2 线孔。核原生热读、冷读、详细 DRC、全板飞线、铜轮廓和非目标对象。",
+    "若影响超出 L15 则不主动保存，保留请求和现场。返回空列表也要查原生画布，不盲重试。"
+  ],
+  "recovery": "before/control.json 和两板第 1 周期 final.json，失败版本保留。重建会重算整层，检查其它轮廓及连通。",
+  "hypothesis": "固定 B 的 GPIO2 线孔和规则，仅对 L15 重建。保存冷开后，该孔的 Plane Zone to Via 与 Hole to Plane Zone 两条冲突均由 1 降至 0，GPIO2 飞线仍为 0。任一未满足则不支持。",
+  "comparison": "同一 Board2 重建前后配对。Board1 仅核对未变，不能拿未刷新 A 与刷新 B 直接归因于孔位。",
+  "secondary": "物理轮廓要能定位避空。孔环至平面要求 6，孔边至平面要求 10。即使 DRC 消失也核算两项。全板非目标飞线及其他错误不能增加，L16 连续回流仍需单独证明。",
+  "expected_radius_mil": 16.0039,
+  "reject": "目标失连、存在任一净距冲突、出现非目标退化或无冷开回读均不采用。"
+}

@@ -62,16 +62,17 @@
 
 ### 三条工程通路
 
-- [官方 stdio](../../.agents/skills/drive-lceda-cli/SKILL.md)由 `lceda-pro --mcp stdio` 提供。[插件注册入口](../../extension/src/index.ts)把 `external.chatElectra` 方法、参数、样例和校验接入宿主。源码对应 28 项方法，实际使用先读窗口中的 `bridgeInfo`。板级操作走绑定窗口，官方 API 可补足当前插件未覆盖且已授权的动作。
+- [官方 stdio](../../.agents/skills/drive-lceda-cli/SKILL.md)由 `lceda-pro --mcp stdio` 提供。[插件注册入口](../../extension/src/index.ts)把 `external.chatElectra` 方法、参数、样例和校验接入宿主。源码对应 41 项方法，实际使用先读窗口中的 `bridgeInfo`。板级操作走绑定窗口，官方 API 可补足当前插件未覆盖且已授权的动作。
 - [工作台](../../companion/workbench_mcp.py)提供命名操作，连接 Node 脚本、官方 stdio、插件及本地复算工具。它与官方 stdio 可以指向同一 EDA 会话。工作台持久回执只覆盖下文列出的三种写入。
-- [在线配对](../../companion/ONLINE.md)为独立的本机回环通路。`online_pair` 提供一次性短期配对，`online_sessions` 显示该连接的实际权限和参数，`online_call` 只调用获准方法。本库[插件](../../extension/src/online.ts)提供 16 项只读方法，显式允许副本写入后再开放布局、ECO、单路径及多路径四项。只读仍允许切换标签、定位和截图。没有原生自动布线保存权限。旧插件可能报告更多本机方法，以当前连接允许的集合为准。断线后核对工程再重新配对。
+- [本机 Agent](../../.agents/skills/chatelectra-agent/SKILL.md)通过认证的回环连接与多个客户端共享。仓库默认使用此入口。`online_sessions` 显示窗口权限和实际参数，`online_call` 只调用获准方法。只读也可切页、定位和截图。工程操作须在目标窗口获得授权，命令派发后另行验证效果。
 
-仓库在线服务带 `--board-only`，知识服务独立。单独运行 [online_mcp.py](../../companion/online_mcp.py) 省略该参数还会列出知识工具。在线工程也可经官方通路访问。切换通路后重新识别会话，不复用旧的临时授权或在线会话号。
+[普通版手动配对](../../companion/ONLINE.md)另用 `online_pair` 获取一次性码，允许副本写入后再开放布局、ECO、单路径及多路径四项。单独运行 [online_mcp.py](../../companion/online_mcp.py) 省略 `--board-only` 还会列出知识工具。在线工程也可经官方通路访问。切换通路后重新识别会话，不复用临时授权或在线会话号。
 
-### 工作台的 25 个操作
+### 工作台的 38 个操作
 
 | 目标 | 操作和边界 |
 |---|---|
+| [编辑器](../LCEDA-Editor-API.md) | 切页、PCB 预览、查询和设置对象过滤与图层、切换铺铜显示、启动等长工具、查找和派发前端命令。 |
 | 窗口与工程 | `list_visible_eda_sessions`、`list_project_boards`、`open_project_board`、`inspect_active_board` 按路径、标题、工程 UUID、PCB UUID 核实活动文档。`create_local_project`、`open_local_project`、`create_project_board` 分别创建、打开本地工程或新增配对板。重启后先查目录。 |
 | 画面与读板 | `capture_board_view` 读当前视口。`locate_board_object` 和 `show_board_object` 可移动视口。`inspect_route_net` 的几何和飞线各有游标。`inspect_placement_group` 每次最多 32 个位号。`inspect_locked_enclosure` 需各层闭环和端点证据。 |
 | 普通网 | `preview_routes` 仅规划，`apply_route_copy` 只在整组 planned 后按相同参数、基线及授权创建并保存副本。`route_copy_receipt` 按源 PCB 和写入请求查工作台账本。 |
