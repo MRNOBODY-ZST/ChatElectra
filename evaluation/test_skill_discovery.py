@@ -80,6 +80,17 @@ class SkillDiscovery(unittest.TestCase):
                 self.assertEqual(checks["methodRead"], expected)
                 self.assertFalse(grade(spec,None,[call],{"ok":1})["answerMatches"])
 
+    def test_excerpt_does_not_count_as_a_page_or_a_correct_answer(self):
+        cases = json.loads((ROOT/"evaluation/skill-discovery/production.json").read_bytes())
+        for case in cases.values():
+            (ref,digest), = case["decisionParagraphSha256"].items()
+            line, = [l for l in (ROOT/".agents/skills"/ref).read_text(encoding="utf8").splitlines()
+                     if discovery.hashlib.sha256(l.strip().encode()).hexdigest() == digest]
+            for read, expected in [(line, True), (ref+":13:"+line, True), (line[:30], False)]:
+                call = tool_observation("command_execution", {}, read, True, {})
+                self.assertEqual(grade(case, None, [call], None),
+                                 {"methodRead":False,"decisionParagraphObserved":expected,"answerMatches":False})
+
     def test_reads_match_the_delivered_skill_instead_of_the_live_checkout(self):
         skill = "review-ddr4-byte-skew"
         text = "---\nname: " + skill + "\n---\n# Distinct frozen body\nCheck the pins\n"

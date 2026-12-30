@@ -211,16 +211,34 @@ def tool_observation(tool, args, output, success, headings, *, root=ROOT, chunks
         # Count a reference only if its full, ordered text appeared in a successful read.
         # A link, shell command or grep match is insufficient.
         content = ["\n".join(lines) for lines in body_lines(output)]
-        matches = {}
+        matches, paragraphs = {}, {}
+        # A targeted search may return the full decision paragraph with a path or
+        # line-number prefix. Keep this weaker signal distinct from a page read.
+        lines = {line.strip() for line in output.splitlines() if line.strip()}
         for path in (root / ".agents/skills").glob("*/references/*.md"):
+            if not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+                continue
             raw = path.read_text(encoding="utf8")
-            if not raw.strip() or raw.strip().splitlines()[0] not in output:
+            if not raw.strip():
+                continue
+            key = path.relative_to(root / ".agents/skills").as_posix()
+            for n, line in enumerate(raw.splitlines(), 1):
+                line = line.strip()
+                if len(line) < 40 or line.startswith(("#", "|", "```")) or line not in output:
+                    continue
+                if line in lines or any(result.endswith(line) and
+                        re.fullmatch(r"(?:.*?[:\-])?(?:[0-9]+[:\-→\s]+)?|.*?[:\-]", result[:-len(line)])
+                        for result in lines):
+                    paragraphs.setdefault(key, {})[str(n)] = hashlib.sha256(line.encode()).hexdigest()
+            if raw.strip().splitlines()[0] not in output:
                 continue
             body = "\n".join(line.strip() for line in raw.splitlines() if line.strip())
             if any("\n"+body+"\n" in "\n"+part+"\n" for part in content):
                 matches[path.relative_to(root / ".agents/skills").as_posix()] = hashlib.sha256(raw.encode()).hexdigest()
         if matches:
             event["referencesRead"] = matches
+        if paragraphs:
+            event["referenceLines"] = paragraphs
         if combined:
             event["combinedSkillBodies"] = combined
     if tool in {"kb_scopes", "kb_search", "kb_show"}:
@@ -456,8 +474,13 @@ def matching_violations(rows, expected):
 def grade(case, report, calls, answer):
     if methods := case.get("requiredReferences"):
         seen = {ref for c in calls if c.get("success") is True for ref in c.get("referencesRead", {})}
-        return {"methodRead": set(methods) <= seen,
-                "answerMatches": fingerprint(answer) == fingerprint(case["expectedAnswer"])}
+        checks = {"methodRead": set(methods) <= seen,
+                  "answerMatches": fingerprint(answer) == fingerprint(case["expectedAnswer"])}
+        if expected := case.get("decisionParagraphSha256"):
+            checks["decisionParagraphObserved"] = all(any(
+                digest in c.get("referenceLines", {}).get(name, {}).values()
+                for c in calls if c.get("success") is True) for name, digest in expected.items())
+        return checks
     if lookup := case.get("lookup"):
         cards = []
         for call in calls:
