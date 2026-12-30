@@ -1,6 +1,10 @@
 import type { OnlineMethods } from './online';
 import { installTransfers } from './native-transfer';
 import { installCanvasReview } from './agent-canvas';
+import type { BoardWriteGate } from './board-copy';
+import { installLengthInspection } from './length-inspect';
+import { installDelayInspector } from './length-delay';
+import { createLengthTuning } from './length-tune';
 
 interface Signature {
   signature:string; summary:string; min:number; max:number|null; callbacks:number[];
@@ -30,8 +34,9 @@ function unpack(value:unknown,api:EDA):unknown {
   return value;
 }
 
-export function nativeApi(api:EDA) {
+export function nativeApi(api:EDA, gate:BoardWriteGate) {
   const used = new Set<string>();
+  const installTuning = createLengthTuning(api, gate, used);
   function inspect(path:string) {
     const [module,name] = path.split('.');
     const signatures = SDK_CATALOG[path];
@@ -46,6 +51,9 @@ export function nativeApi(api:EDA) {
   }
   return (methods:OnlineMethods, write:boolean) => {
     installCanvasReview(api, methods);
+    installLengthInspection(api, methods);
+    installDelayInspector(api, methods);
+    installTuning(methods, write);
     installTransfers(api,methods,write,used);
     methods.set('apiSearch',{description:'搜索官方 SDK 路径和签名，分屏返回宿主可用性与权限',
       params:[['query','string','模块、方法或说明'],['offset','number','起始位置']],

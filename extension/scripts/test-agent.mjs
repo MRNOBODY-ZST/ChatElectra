@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import JSZip from 'jszip';
 
 const root=new URL('../../',import.meta.url);
-const version='0.14.0';
+const version='0.15.0';
 const zip=await JSZip.loadAsync(await readFile(new URL(`extension/build/chatelectra-bridge-${version}-private.eext`,root)));
 const manifest=JSON.parse(await zip.file('extension.json').async('string'));
 assert.equal(manifest.version,version);
@@ -81,6 +81,9 @@ const eda={
       return true;
     }},
   pcb_MathPolygon:{createPolygon:arr=>({getSource:()=>arr}),calculateWidth:poly=>poly.getSource()[3]},
+  pcb_Layer:{getAllLayers:()=>[{id:1,type:'SIGNAL',layerStatus:1,locked:false}]},
+  pcb_Drc:{getAllDifferentialPairs:()=>[{name:'DIFF',positiveNet:'P',negativeNet:'N'}]},
+  pcb_Primitive:{findPrimitives:()=>({items:[],hasMore:false,total:0})},
   pcb_PrimitiveLine:{create(){lines++;return {id:'L1'};}}
 };
 function loadPlugin() {
@@ -151,8 +154,24 @@ try {
   const info=await invoke('bridgeInfo');
   assert.equal(info.version,version);
   assert.equal(info.authorization,'readOnly');
+  assert.ok(['inspectLengthGroup','inspectLengthDelay','previewLengthTune'].every(n=>info.tools.includes(n)));
+  assert.ok(!info.tools.includes('applyLengthTuneCopy') && info.capabilities.lengthTuneCopy===false);
   assert.ok(!info.tools.includes('allowAlways'));
   const target={projectId:'p',documentId:'pcb'};
+  const header=source;
+  for (const [id,y] of [['P',0],['N',12]]) {
+    source+='\n'+JSON.stringify({type:'LINE',id})+'||'+JSON.stringify({
+      netName:id,layerId:1,startX:0,endX:300,startY:y,endY:y,width:4,locked:false
+    })+'|';
+  }
+  const preview=await invoke('previewLengthTune',{...target,lineIds:['P','N'],addMil:20,
+    side:'left',maxHeightMil:40,spacingMil:10,lobes:1,clearanceMil:5});
+  assert.equal(preview.canApply,false);
+  assert.equal(preview.previewId,undefined);
+  assert.equal(preview.paths.length,2);
+  assert.ok(preview.paths.every(p=>Math.abs(p.addedMil-20)<1e-5));
+  assert.equal(lines,0);
+  source=header;
   const capture=async args=>{
     const result=await content('online_call',{session:sid,method:'captureCanvas',args});
     assert.equal(result.length,2);
@@ -192,6 +211,8 @@ try {
   plugin.pairWrites();
   sid=await session(true);
   assert.equal((await invoke('bridgeInfo')).authorization,'once');
+  assert.ok((await invoke('bridgeInfo')).tools.includes('applyLengthTuneCopy'));
+  await assert.rejects(invoke('applyLengthTuneCopy',{...target,previewId:'missing',requestId:'test-copy'}),/预览/);
   await assert.rejects(native('sys_Storage.setExtensionUserConfig',['key',true]),/未授权/);
   await assert.rejects(invoke('nativeReplace',{...copy,source:source.replace('pcb','wrong')}),/文档头/);
   await assert.rejects(invoke('nativeReplace',{...copy,expected:'old'}),/摘要/);

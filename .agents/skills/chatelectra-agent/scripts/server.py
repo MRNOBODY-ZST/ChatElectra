@@ -12,7 +12,7 @@ import online_mcp as mcp
 import native_copy
 
 PORT = 18766
-VERSION = '0.14.0'
+VERSION = '0.15.0'
 KEY = Path.home() / '.chatelectra' / 'agent.key'
 
 
@@ -124,6 +124,9 @@ def main():
         'online_call': '按会话调用方法。看图优先 captureCanvas，传 {projectId,documentId,fit?,region?,net?}，'
                        '直接返回当前 PCB 或原理图页的 MCP 图片。仅在原先未高亮的 PCB 上传 net，会临时高亮后取消该网。'
                        'setNetHighlight 传 {projectId,documentId,net,enabled}。旧插件仅 PCB 可用 captureBoard({boardId,region?})。'
+                       '0.15 插件可用 inspectLengthGroup 测量组内长度，inspectLengthDelay 按显式模型估算时延，'
+                       'previewLengthTune 预览单线或差分对补长，'
+                       'applyLengthTuneCopy 只在新 PCB 副本应用，先核预览、授权及目标，不重放。'
                        'apiSearch 的 args 为 {query,offset}。apiCall 的 args 为 '
                        '{path,args:[位置参数],requestId,projectId,documentId}。只调用查询结果中可用的路径。'
                        'nativePrepare 传 source、sourceId、projectId、documentId 预览固定布局复制。'

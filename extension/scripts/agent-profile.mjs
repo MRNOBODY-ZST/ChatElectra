@@ -55,7 +55,7 @@ export async function agentProfile(root, manifest) {
   if (!/^[a-f0-9]{64}$/.test(key)) throw Error('Invalid local agent key');
   manifest.displayName = 'ChatElectra 本机 Agent';
   manifest.description = '本机 MCP 自动连接与专业版 API 目录。仅限本机使用。';
-  manifest.version = '0.14.0';
+  manifest.version = '0.15.0';
   const menus = ['home','pcb','sch'].map(view=>[view,[{
     id:'ce'+view,title:'ChatElectra',menuItems:[
       ['showStatus','桥接状态'],['pairReadOnly','本窗口仅限只读'],

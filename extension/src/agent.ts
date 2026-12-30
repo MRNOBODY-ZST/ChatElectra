@@ -2,6 +2,7 @@ import { sha256 } from 'js-sha256';
 import { registerBridge } from './index';
 import { createBoardReview } from './review';
 import { nativeApi } from './agent-api';
+import { createBoardWriteGate } from './board-copy';
 import type { OnlineMethods } from './online';
 
 declare const AGENT_KEY:string;
@@ -26,8 +27,9 @@ let started=false, menuAction=0;
 function initialize() {
   if (review) return;
   review=createBoardReview(eda);
-  registerBridge(eda,review,all);
-  addNative=nativeApi(eda);
+  const gate=createBoardWriteGate();
+  registerBridge(eda,review,all,gate);
+  addNative=nativeApi(eda,gate);
 }
 function closeConnection() {
   generation++;
@@ -101,7 +103,8 @@ function connect(mode:'auto'|'readOnly'|'once'='auto') {
           if (req.method==='captureCanvas' && !canvasImages) throw Error('请重新加载本机 Agent MCP 0.13.0 或以上版本');
           let data=await method.invoke(req.args);
           if (req.method==='bridgeInfo') data={...data as object,authorization,tools:[...allowed.keys()],
-            capabilities:{regionPourState:true,schematicBoardCopy:write,pairedCopyBottomRefill:false}};
+            capabilities:{regionPourState:true,schematicBoardCopy:write,pairedCopyBottomRefill:false,
+              lengthInspection:true,lengthTunePreview:true,lengthTuneCopy:write}};
           send({id:req.id,data});
         } catch (error) { send({id:req.id,error:String(error)}); }
         finally { busy=false; }
