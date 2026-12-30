@@ -130,25 +130,16 @@ class AgentBridge(mcp.Bridge):
 def main():
     descriptions = {
         'online_pair': '检查共享本机 Agent 服务。服务自动启动，插件自动连接。',
-        'online_sessions': '列出同密钥 Agent 共享的 EDA 窗口、权限及方法。同窗口逐次处理，写前请核对目标、write=true 和任务范围。',
-        'online_call': '按会话调用方法。看图优先 captureCanvas，传 {projectId,documentId,fit?,region?,net?}，'
-                       '直接返回当前 PCB 或原理图页的 MCP 图片。仅在原先未高亮的 PCB 上传 net，会临时高亮后取消该网。'
-                       'setNetHighlight 传 {projectId,documentId,net,enabled}。旧插件仅 PCB 可用 captureBoard({boardId,region?})。'
-                       '0.15 插件可用 inspectLengthGroup 测量组内长度，inspectLengthDelay 按显式模型估算时延，'
-                       'previewLengthTune 预览单线或差分对补长，'
-                       'applyLengthTuneCopy 只在新 PCB 副本应用，先核预览、授权及目标，不重放。'
-                       'apiSearch 的 args 为 {query,offset}。apiCall 的 args 为 '
-                       '{path,args:[位置参数],requestId,projectId,documentId}。只调用查询结果中可用的路径。'
-                       'nativePrepare 传 source、sourceId、projectId、documentId 预览固定布局复制。'
-                       '原生文档先 nativeSnapshot 再 nativeReplace，传 expected 和目标单文档 source，'
-                       '回读后另行保存。工程文件用 nativeImport。多边形传 {"$polygon":[...]}。'
-                       '写操作须有任务授权且 write=true，先核工程及文档 UUID。建在线工程用 '
-                       'dmt_Project.createProject，核对 verified 和 projectId。未确认先查工程，禁止盲重试。',
+        'online_sessions': '按窗口查权限和可用方法。传 methods:[] 只列名称，传方法名数组取对应签名，可用 session 限定窗口。'
+                           '省略参数返回全部。空列表先查插件连接，切换工程后重新核对。',
+        'online_call': '只调用目标窗口已公布的方法。按 online_sessions 签名传 args。看图用 captureCanvas，查 SDK 用 apiSearch。'
+                       '布局、改线、调长先预览，写前核任务授权、write=true、工程、文档和 requestId。'
+                       '回执不全或超时先查工程及副本，勿自动重发。保存后独立重开核查连通与 DRC。',
     }
     for tool in mcp.TOOLS:
         tool['description'] = descriptions[tool['name']]
         if tool['name'] == 'online_call':
-            tool['inputSchema']['properties']['args']['description'] = '按对应方法签名传入对象'
+            tool['inputSchema']['properties']['args']['description'] = '按方法签名传对象。PCB 坐标用 mil、旋转用度。apiCall 先查路径和权限，args.args 为位置参数数组。'
     bridge = agent_hub.Client(Path(__file__).resolve(), PORT, KEY, VERSION)
     db = sqlite3.connect(':memory:')
     try:
