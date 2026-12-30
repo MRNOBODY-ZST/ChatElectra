@@ -21,6 +21,18 @@ class CodexEvidence(unittest.TestCase):
         self.answer = {"type": "item.completed", "item": {"type": "agent_message", "text": "OK"}}
         self.end = {"type": "turn.completed", "usage": {"input_tokens": 1}}
 
+    def test_startup_warning_does_not_hide_actions_or_failed_items(self):
+        note = {"type": "item.completed", "item": {"id": "0", "type": "error", "severity": "warning",
+                "message": "clamping Interrupt hook timeout to 3s in <host>"}}
+        before, start = {"type": "thread.started"}, {"type": "turn.started"}
+        self.assertEqual(codex_turn([before, note, start, self.answer, self.end])[1], "OK")
+        for changes in ({"message": "permission denied"}, {"severity": "error"}, {"status": "failed"},
+                        {"type": "mcp_tool_call"}, {"command": "write"}):
+            with self.assertRaises(ValueError):
+                codex_turn([before, {**note, "item": {**note["item"], **changes}}, start, self.answer, self.end])
+        with self.assertRaises(ValueError):
+            codex_turn([before, start, note, self.answer, self.end])
+
     def test_completed_items_with_or_without_optional_starts(self):
         for prefix in ([], [{"type": "thread.started"}, {"type": "turn.started"}, self.start, self.update]):
             events = [*prefix, self.done, self.answer, self.end]

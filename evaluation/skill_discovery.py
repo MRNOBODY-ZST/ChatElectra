@@ -21,7 +21,7 @@ from time import perf_counter
 import tomllib
 
 from instruction_inventory import ENTRY, link_targets
-from model_process import run_harness
+from model_process import run_harness, startup_notice
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = Path(__file__).with_name("skill-discovery") / "cases-v1.json"
@@ -319,6 +319,8 @@ def decode_trace(harness, stdout, headings, root, calls):
         invalid |= kind == "error" or event.get("error") is not None
         if harness == "codex":
             invalid |= bool(results)
+            if thread_started and not (turn_started or pending or calls or answer) and startup_notice(event):
+                continue
             if kind in {"turn.started", "thread.started"}:
                 invalid |= turn_started or bool(pending or calls) or answer is not None
                 if kind == "thread.started":
@@ -478,7 +480,7 @@ def grade(case, report, calls, answer):
     return {"skillBehavior": skill, "knowledgeBehavior": checker, "answerMatches": answer == expected}
 
 
-def cli_command(harness, project):
+def cli_command(harness, project, model_id=None):
     name = "codex.cmd" if harness == "codex" and os.name == "nt" else harness
     cli = shutil.which(name) or shutil.which(harness)
     if not cli:
@@ -493,10 +495,15 @@ def cli_command(harness, project):
         return [cli, "-p", "--verbose", "--output-format", "stream-json", "--no-session-persistence",
                 "--strict-mcp-config", "--mcp-config", str(config), "--tools", "Skill,Read",
                 "--allowedTools", "Skill", "Read", PREFIX + "*"], version, None
+    if model_id and not re.fullmatch(r"[\w.-]+", model_id):
+        raise ValueError("Invalid Codex model ID")
     settings = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "config.toml"
     config = tomllib.loads(settings.read_text(encoding="utf-8-sig")) if settings.is_file() else {}
     cmd = [cli, "-a", "never", "exec", "--ephemeral", "-s", "read-only", "--skip-git-repo-check", "--json",
            "--disable", "apps", "-c", 'web_search="disabled"', "-c", 'model_reasoning_effort="low"']
+    if model_id:
+        cmd += ["--ignore-user-config", "--no-read-memories", "--no-subagents", "-m", model_id]
+        config = {}
     for other in config.get("mcp_servers", {}):
         if not re.fullmatch(r"[A-Za-z0-9_-]+", other):
             raise ValueError("Unrecognized MCP server name")
@@ -509,12 +516,15 @@ def cli_command(harness, project):
     return [*cmd, "-"], version, config.get("model")
 
 
-def run(harness, case_id, output, cases_file=CASES, surface="skills-only"):
+def run(harness, case_id, output, cases_file=CASES, surface="skills-only", revision="HEAD", model_id=None):
     if output.exists():
         raise FileExistsError(output)
     case = json.loads(cases_file.read_bytes())[case_id]
     report = attachment(case)
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if model_id and harness != "codex":
+        raise ValueError("Model pinning is only available for Codex")
+    revision = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options",
+                                        revision + "^{commit}"], cwd=ROOT, text=True).strip()
     prompt = case["prompt"] + ("\n\n附件（合成审查报告）：\n" + json.dumps(report, ensure_ascii=False) if report else "")
     with tempfile.TemporaryDirectory(prefix="ChatElectra Skill ") as tmp:
         project = Path(tmp).resolve() / "task"
@@ -523,7 +533,7 @@ def run(harness, case_id, output, cases_file=CASES, surface="skills-only"):
         started = perf_counter()
         stdout, state, failure = "", "completed", None
         try:
-            cmd, version, configured = cli_command(harness, project)
+            cmd, version, configured = cli_command(harness, project, model_id)
             started = perf_counter()
             stdout = run_harness(cmd, prompt, project, 180).stdout
         except subprocess.CalledProcessError as error:
@@ -550,7 +560,7 @@ def run(harness, case_id, output, cases_file=CASES, surface="skills-only"):
     result = {"graderVersion": 3, "case": case_id, "caseHash": fingerprint(case), "reportHash": fingerprint(report) if report else None,
               "sourceCommitAtStart": revision, "materials": materials,
               "promptSha256": hashlib.sha256(prompt.encode()).hexdigest(), "promptBytes": len(prompt.encode()),
-              "harness": harness, "version": version, "configuredModel": configured, "reportedModel": model,
+              "harness": harness, "version": version, "requestedModel": model_id, "configuredModel": configured, "reportedModel": model,
               "state": state, "seconds": seconds, "calls": calls, "answer": answer, "checks": checks,
               "passed": state == "completed" and all(checks.values())}
     result["terminal"] = terminal
@@ -574,5 +584,7 @@ if __name__ == "__main__":
     parser.add_argument("--cases", type=Path, default=CASES)
     parser.add_argument("--surface", choices=SURFACES, default="skills-only",
                         help="Use frozen Skill runtime files only, or include project AGENTS.md and CLAUDE.md")
+    parser.add_argument("--revision", default="HEAD", help="Trusted Git revision of project instructions and service")
+    parser.add_argument("--model", help="Pin Codex model and isolate from user config and memories")
     args = parser.parse_args()
-    run(args.harness, args.case, args.output, args.cases, args.surface)
+    run(args.harness, args.case, args.output, args.cases, args.surface, args.revision, args.model)

@@ -10,7 +10,6 @@ import shutil
 import subprocess
 import tempfile
 import time
-import tomllib
 
 from model_process import codex_turn, run_harness
 from skill_discovery import parse_json
@@ -97,15 +96,10 @@ def classify(prompt, model, effort, timeout, meta):
     version = subprocess.check_output([executable, "--version"], text=True, timeout=20).strip()
     meta.update(cli=version, requestedModel=model, requestedEffort=effort, reportedModel=None)
     cmd = [executable, "-a", "never", "exec", "--ephemeral", "--skip-git-repo-check", "-s", "read-only",
-           "--json", "-m", model, "-c", f'model_reasoning_effort="{effort}"',
+           "--json", "-m", model, "--effort", effort, "--no-subagents", "--no-read-memories",
+           "--ignore-user-config", "--web-search", "disabled",
            "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
-           "-c", "skills.include_instructions=false", "-c", 'web_search="disabled"']
-    settings = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "config.toml"
-    cfg = tomllib.loads(settings.read_text(encoding="utf-8-sig")) if settings.exists() else {}
-    for server in cfg.get("mcp_servers", {}):
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", server):
-            raise ValueError("Expected a simple MCP server name")
-        cmd += ["-c", f"mcp_servers.{server}.enabled=false"]
+           "-c", "skills.include_instructions=false"]
     with tempfile.TemporaryDirectory(prefix="ce-routing-") as tmp:
         output = run_harness([*cmd, "-"], prompt, tmp, timeout)
     answer, meta["usage"] = parse_events(output.stdout)
