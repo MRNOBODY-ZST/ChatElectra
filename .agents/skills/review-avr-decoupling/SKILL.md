@@ -7,6 +7,8 @@ description: 只读追踪 AVR 电源、地和 AREF 到指定电容焊盘的同�
 
 Microchip AN2519 第 5–6 页按物理电源和地引脚对检查去耦，AVCC、AREF 单独核对。完整电路见 [AVR 硬件审查](../review-avr-hardware/SKILL.md)。本工具只测同层路径，不能证明去耦效果、噪声、阻抗或回路电感。
 
+旁路分工、换层或地岛存疑时，按[入口与局部供回程](../design-power-supply/references/return-paths.md)分开复核。
+
 ## 建立支路并取证
 
 1. 核对 MCU 料号、封装引脚表、AREF 配置、BOM 和网表。VCC 与 AVCC 即使同网也逐脚对应。用[引脚映射示例](../../../tests/cases/mcu-2l/decoupling-pins.json)编写 `pins.json`。按 `ic`、`capacitors[].ref` 指定位号，在 `supply`（含 AREF）和 `return` 中分别填 `icPin`、`capacitorPin`、`net`。地引脚不明确时省略 `return`，列为未核。

@@ -1,6 +1,6 @@
 # OSHWHub 布局候选经验
 
-先把预测和否决条件写进当批记录。评审保管带答案的案例和原始工程。这里仅列可跨板验证的方法，尚未改变通用默认。
+先把预测和否决条件写进当批记录。评审保管带答案的案例和原始工程。这里仅列可跨板验证的方法，具体摆法或走法不作为通用默认。日常按[摆法比较](../../place-interface-group/references/placement-checks.md)和[旁路回程](../../design-power-supply/references/return-paths.md)核查。此页仅供评审追溯预测、反例与撤销条件。
 
 ## 电容分组与近端回路
 

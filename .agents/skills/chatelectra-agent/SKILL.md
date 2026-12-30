@@ -1,6 +1,6 @@
 ---
 name: chatelectra-agent
-description: 用本机 MCP 和 ChatElectra 扩展操作嘉立创 EDA 专业版，截图查看 PCB 与原理图、高亮网络、从 OSHWHub 原板清线复布、管理配对 Board 和查询原生 API。
+description: 用本机 MCP 操作嘉立创 EDA 专业版，画原理图和 PCB、查询原生 API、截图、高亮、管理配对板及 OSHWHub 复布。
 ---
 
 # 使用本机 Agent
@@ -9,7 +9,7 @@ description: 用本机 MCP 和 ChatElectra 扩展操作嘉立创 EDA 专业版�
 
 ## 多个 Agent 同时工作
 
-- 分别调用 `online_sessions`，核对 `serverVersion`、`multiAgent=true`、`configured=true` 和目标 `session`。各客户端看到相同的窗口列表和权限。插件的“允许本次连接”针对这个 EDA 窗口与服务的连接，所有通过验证的本机 Agent 共享该授权。仅在用户已授权相应任务且目标窗口 `write=true` 时写入。
+- 若当前工具声明支持筛选，先调 `online_sessions({methods:[]})` 只列窗口、权限和方法名，选定后按需调 `online_sessions({session,methods:["inspectBoard"]})` 取签名，查 `unavailableMethods`。旧接口仅用空参。核对 `serverVersion`、`multiAgent=true`、`configured=true` 和目标 `session`。各客户端看到相同的窗口列表和权限。插件的“允许本次连接”针对这个 EDA 窗口与服务的连接，所有通过验证的本机 Agent 共享该授权。仅在用户已授权相应任务且目标窗口 `write=true` 时写入。
 - 不同窗口可以并行处理请求。同一窗口一次处理一个调用，排队超过 5 秒会明确返回“本次未下发”。一个 Agent 切页、缩放或高亮也会影响其他 Agent。多步操作之间可能穿插其他调用，修改同一板时由一个 Agent 负责写入，其他 Agent 用已保存的截图或快照复核。
 - 新建、切换工程或断线后重新核对 session、权限及工程和文档 UUID。各自使用唯一的写入 `requestId`。若连接中断或结果未知，先回读实际对象和回执，禁止自动重发。
 
@@ -21,7 +21,9 @@ description: 用本机 MCP 和 ChatElectra 扩展操作嘉立创 EDA 专业版�
 
 ## 先看画布，按任务选入口
 
-- 高速数据组、时钟和差分对按[分组量长、调长及回读](references/length-tuning.md)处理。先按物理端点核最差线和换层，必要时调整通道，再在指定直段预览单线或双线补长。多负载另算各路径，不能用整网总长代替。
+按当前操作选用[原理图意图与逐脚核对](../review-imported-netlist/references/schematic-intent.md)、[功能组试排](../place-interface-group/SKILL.md)、[走线与回流](../pcb-routing-style/SKILL.md)或[副本验收](../review-route-copy/SKILL.md)。实作由工具按实际引脚、障碍及规则算坐标和净距。手工练习按任务指定的阶段和范围验算。缺少对应模型时保留未核项。
+
+- 高速数据组、时钟和差分对先查[实际参考与离对](../review-highspeed-layout/references/signal-paths.md)，再按[分组量长、调长及回读](references/length-tuning.md)处理。先按物理端点核最差线和换层，必要时调整通道，再在指定直段预览单线或双线补长。多负载另算各路径，不能用整网总长代替。
 - 想看板子、原理图或某条线时，按[画布截图与整网高亮](references/canvas-review.md)绑定目标，先用 `captureCanvas` 直接看图，再用 `inspectNet` 等核实疑点。旧版 PCB 先用 `captureBoard`。看图无需开启工程写入，也无需先导出 Gerber。
 - 用户要从开源广场学习复布时，按 [OSHWHub 真实项目复布](references/oshwhub-reroute.md)选板、留原图、复制配对板、清线验空、自主布线。保留同版原理图、布局、板框和规则。不用自建题、摘取库件或只看截图代替原作者工程。
 - 每完成一个关键功能组立即看图，把最值得检查的一对焊盘放大，比较出口、绕行与回流。只在有疑点或需要制造验收时生成同版制造资料。没有实测就标未知。

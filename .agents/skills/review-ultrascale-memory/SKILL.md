@@ -7,6 +7,8 @@ description: 按 AMD UG583 第 2 章和附录 A 只读审查 UltraScale、UltraS
 
 仅限上述器件。用完整料号、封装、速度等级、内存数量和实际引脚映射选表。区分 PS/PL、数据率和拓扑。先读[基准叠层和通则](references/ug583-memory-general.md)，再选分册。PS 不支持多 DIMM 或蛤壳。
 
+查 DDR 实板走线时按[逐字节和逐负载路径](../review-highspeed-layout/references/ddr-checks.md)定位几何代价，限值和报告口径仍用本平台资料。
+
 | 接口 | 按这些条件选表 |
 |---|---|
 | 颗粒直贴 | [DDR4](references/ug583-ddr4.md) 分飞越式、蛤壳，表 2-9–18。[DDR3/3L](references/ug583-ddr3.md) 查表 2-19–25 |

@@ -14,7 +14,7 @@ description: 在指定层和 mil 窗口预览 1–3 个普通双焊盘网的避�
 
 用 `list_visible_eda_sessions({})`、`bridgeInfo()`、`inspectBoard` 绑定 session 和源 PCB UUID，选中网经 `inspectSelection` 核实。`inspect_route_net` 可读端点、飞线和铜。确认精确网名、已启用的信号层和 PCB 原生 mil 窗口 `{left,bottom,right,top}`。授权范围不明时先澄清，不自行扩窗、换层、移动器件或拆锁线。
 
-按[布线风格](../pcb-routing-style/SKILL.md)比较直出和斜出。普通走线尽量横平竖直，用短 45° 过渡，复查长斜段、碎线与绕行。调用 `preview_routes({session,boardId,nets,layer,bounds})` 或[命令行](references/cli.md)。
+按[布线风格](../pcb-routing-style/SKILL.md)比较直出和斜出，先核[封装内孔槽和规则刻度](../pcb-routing-style/references/route-checks.md#先排除缺失的障碍)。普通走线尽量横平竖直，用短 45° 过渡，复查长斜段、碎线与绕行。调用 `preview_routes({session,boardId,nets,layer,bounds})` 或[命令行](references/cli.md)。
 
 | 模式 | 核对条件 |
 |---|---|

@@ -7,6 +7,8 @@ description: 只读比对两层板的 BOM、贴片、Gerber、钻孔与槽孔，
 
 只读比对同版 PCB 和制造输出。基础检查覆盖 LCEDA Pro 4.1.128 两层板、公制绝对坐标和圆孔，直槽另用逐孔工具。先核[项目制造记录](../plan-pcb-fabrication/SKILL.md)，[过孔预检](../plan-pcb-fabrication/scripts/screen.py)命中项用钻带、两面铜和阻焊开窗复查。文件一致性、接单风险和免费资格分别报告。
 
+原理图和 PCB 物料不符、DNP 或原点存疑时先做[选装及三表对照](../review-imported-netlist/references/schematic-intent.md#物料与贴装不一致)。孔切贴片另核[钻后铜与吸锡风险](../review-route-copy/references/copy-checks.md#交付依据)。
+
 ## BOM 与位姿
 
 用 `bridgeInfo`、`inspectBoard` 绑定最终保存重开的 session 与 PCB UUID，确认修订、装配变体和单位。独立确认的 BOM 每位一行，列为 `Designator,Manufacturer part,Footprint`。同版导出放在 `exports/` 下，命名 `gerber.zip`、`pick-and-place.csv`、`eda-bom.csv`。
