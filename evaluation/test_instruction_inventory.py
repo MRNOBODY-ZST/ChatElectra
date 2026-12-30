@@ -21,6 +21,8 @@ class Inventory(unittest.TestCase):
             ".agents/skills/probe/SKILL.md": header + "# 入口\n",
             ".claude/skills/probe/SKILL.md": header + "[ref](../../../.agents/skills/probe/SKILL.md)",
             "extension/src/index.ts": "  register('test', 'hello', [], '', cb)\n",
+            audit.LAUNCHER: "",
+            "extension/scripts/official-mcp.mjs": "",
             "other.jsonl": '{"prompt": 1}\n',
         }
         for args in audit.SERVERS.values():
@@ -79,6 +81,14 @@ class Inventory(unittest.TestCase):
         with patch.object(audit, "stdio_tools", return_value=[{"name": "same"}]), self.assertRaises(ValueError):
             self.scan(catalogs=True)
 
+    def test_matching_configs_cannot_substitute_another_launcher_or_service(self):
+        configs = (".codex/config.toml", ".mcp.json")
+        for before, after in ((audit.LAUNCHER, "other.mjs"), ("node", "python"),
+                              (audit.SERVERS["chatelectra_online"][0], 'companion/online_mcp.py", "--board-only'),
+                              ("--mcp", "open")):
+            with self.subTest(before=before), self.assertRaisesRegex(ValueError, "Check launcher"):
+                self.scan({f: self.files[f].replace(before,after) for f in configs})
+
     def test_mcp_no_empty_partial_ambiguous_or_malformed_success(self):
         hello = {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18",
                  "serverInfo": {"name": "some-server"}, "capabilities": {"tools": {}}}}
@@ -103,6 +113,21 @@ class Inventory(unittest.TestCase):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 parse(*rows)
 
+    def test_catalog_uses_an_empty_profile_for_the_shared_agent(self):
+        def launch(command, *, env, **kwargs):
+            self.assertEqual(command[2:], audit.SERVERS["chatelectra_online"])
+            self.assertEqual(env["HOME"], env["USERPROFILE"])
+            self.assertNotEqual(env["HOME"], str(self.root))
+            self.assertEqual(list(Path(env["HOME"]).iterdir()), [])
+            return audit.subprocess.CompletedProcess(command, 0, b"")
+        with patch.dict(audit.os.environ, HOME=str(self.root), USERPROFILE=str(self.root)), \
+                patch.object(audit.subprocess, "run", side_effect=launch), \
+                patch.object(audit, "parse_catalog", return_value=[]):
+            audit.stdio_tools(self.root, audit.SERVERS["chatelectra_online"])
+
     def test_lceda_is_never_launched_during_audit(self):
-        with patch.object(audit.subprocess, "run", side_effect=AssertionError), self.assertRaises(ValueError):
-            audit.stdio_tools(self.root, ["lceda-pro", "--mcp", "stdio"])
+        for args in (["lceda-pro", "--mcp", "stdio"], [audit.LAUNCHER, "--mcp", "stdio"],
+                     ["companion/online_mcp.py", "--board-only"]):
+            with self.subTest(args=args), patch.object(audit.subprocess, "run", side_effect=AssertionError), \
+                    self.assertRaises(ValueError):
+                audit.stdio_tools(self.root, args)

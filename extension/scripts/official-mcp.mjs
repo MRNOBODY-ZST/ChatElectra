@@ -1,10 +1,52 @@
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { once } from 'node:events';
 
+export function resolveCli(executable, platform = process.platform, exists = existsSync) {
+  if (executable !== 'lceda-pro') return executable;
+  if (process.env.CHATELECTRA_LCEDA_CLI) return process.env.CHATELECTRA_LCEDA_CLI;
+  const mac = '/Applications/嘉立创EDA(专业版).app/Contents/MacOS/LCEDA-Pro';
+  return platform === 'darwin' && exists(mac) ? mac : executable;
+}
+
+// LCEDA-Pro.* on macOS, lceda-pro.* on Windows. Discover actual wire names
+// before the first tool call, never by retrying a possibly dispatched edit.
+export function negotiateTools(sendRequest) {
+  let catalogue;
+  async function collect() {
+    const tools = [];
+    const seen = new Set();
+    let cursor;
+    do {
+      if (seen.has(cursor)) throw new Error('tools/list 返回重复游标');
+      seen.add(cursor);
+      const page = await sendRequest('tools/list', cursor ? {cursor} : {});
+      if (!Array.isArray(page?.tools) || page.tools.some(t => typeof t?.name !== 'string'))
+        throw new Error('tools/list 缺少有效工具列表');
+      tools.push(...page.tools);
+      cursor = page.nextCursor;
+    } while (cursor);
+    return tools;
+  }
+  const listTools = () => catalogue ??= collect();
+  async function getTool(name) {
+    const matches = (await listTools()).filter(t => t.name.toLowerCase() === name.toLowerCase());
+    if (matches.length !== 1) throw new Error('无法唯一确认官方工具 ' + name);
+    return matches[0];
+  }
+  async function request(method, params) {
+    if (method === 'tools/call' && /^lceda-pro\.(help|discover|call)$/i.test(params?.name)) {
+      params = {...params, name:(await getTool(params.name)).name};
+    }
+    return sendRequest(method, params);
+  }
+  return {request, listTools, getTool};
+}
+
 // MCP stdio uses one JSON-RPC message per line. The Windows CLI also emits blank lines.
 export function connect(executable, timeout) {
-  const command = executable === 'lceda-pro' ? process.env.CHATELECTRA_LCEDA_CLI || executable : executable;
+  const command = resolveCli(executable);
   const child = spawn(command, ['--mcp', 'stdio'], { windowsHide: true, stdio: 'pipe' });
   const input = createInterface({ input: child.stdout, crlfDelay: Infinity });
   const pending = new Map();
@@ -79,7 +121,7 @@ export function connect(executable, timeout) {
     try { await closed; } finally { clearTimeout(timer); }
   }
 
-  return { request, initialized: () => send({ method: 'notifications/initialized' }), close };
+  return { ...negotiateTools(request), initialized: () => send({ method: 'notifications/initialized' }), close };
 }
 
 export function parseToolReply(reply) {

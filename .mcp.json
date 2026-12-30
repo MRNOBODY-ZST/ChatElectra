@@ -2,8 +2,9 @@
   "mcpServers": {
     "lceda": {
       "type": "stdio",
-      "command": "lceda-pro",
+      "command": "node",
       "args": [
+        "extension/scripts/start-mcp.mjs",
         "--mcp",
         "stdio"
       ]
@@ -22,8 +23,9 @@
     },
     "chatelectra_workbench": {
       "type": "stdio",
-      "command": "python",
+      "command": "node",
       "args": [
+        "extension/scripts/start-mcp.mjs",
         "companion/workbench_mcp.py"
       ]
     }

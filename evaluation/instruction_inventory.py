@@ -25,6 +25,7 @@ INSTRUCTIONS = {"AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "PROMPT.md", "Pr
 TEXT = {".md", ".txt", ".py", ".toml", ".yaml", ".yml", ".json", ".jsonl", ".mjs", ".js", ".ts",
         ".tsx", ".cjs", ".csv", ".sh", ".ps1", ".html", ".srt"}
 LINK = re.compile(r'\[[^\]\n]*\]\(([^)\n]+)\)')
+LAUNCHER = "extension/scripts/start-mcp.mjs"
 SERVERS = {"chatelectra_knowledge": ["knowledge/mcp_server.py"],
            "chatelectra_online": [".agents/skills/chatelectra-agent/scripts/server.py"],
            "chatelectra_workbench": ["companion/workbench_mcp.py"]}
@@ -145,8 +146,10 @@ def stdio_tools(root, args):
     payload = "".join(json.dumps({"jsonrpc": "2.0", **r}) + "\n" for r in requests)
     with tempfile.TemporaryDirectory() as tmp:
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("CHATELECTRA_")}
-        env.update(CHATELECTRA_KB_LIBRARY=str(Path(tmp) / "empty.sqlite3"), LOCALAPPDATA=tmp,
-                   XDG_CACHE_HOME=tmp, PYTHONUTF8="1")
+        # The shared online server checks the home directory for an agent key
+        # at startup. An empty profile keeps this audit off the live hub.
+        env.update(HOME=tmp, USERPROFILE=tmp, CHATELECTRA_KB_LIBRARY=str(Path(tmp) / "empty.sqlite3"),
+                   LOCALAPPDATA=tmp, XDG_CACHE_HOME=tmp, PYTHONUTF8="1")
         result = subprocess.run([sys.executable, "-B", *args], cwd=root, input=payload.encode(),
                                 capture_output=True, timeout=20, check=True, env=env)
     server = next(name for name, command in SERVERS.items() if args == command)
@@ -157,7 +160,8 @@ def inventory(root, catalogs=False, verbose=False):
     root = root.resolve()
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode("utf8").rstrip("\0").split("\0")
     check(paths[0] and len(set(paths)) == len(paths), "Empty or unmerged Git index")
-    required = {"AGENTS.md", "CLAUDE.md", ".codex/config.toml", ".mcp.json", "extension/src/index.ts"}
+    required = {"AGENTS.md", "CLAUDE.md", ".codex/config.toml", ".mcp.json", "extension/src/index.ts",
+                LAUNCHER, "extension/scripts/official-mcp.mjs"}
     required.update(args[0] for args in SERVERS.values())
     check(required.issubset(paths), "Missing tracked entry, MCP launcher or bridge")
     targets = set(paths)
@@ -218,7 +222,9 @@ def inventory(root, catalogs=False, verbose=False):
         check(all(record.get(key) == other[name].get(key) for key in ("args", "command"))
               and record.get("enabled", True) is True and other[name].get("type") == "stdio",
               f"Config mismatch {name}")
-        expected = ("python", SERVERS[name]) if name in SERVERS else ("lceda-pro", ["--mcp", "stdio"])
+        # Keep direct Python services compatible with project-specific venv PATHs.
+        expected = (("node", [LAUNCHER, *SERVERS.get(name, ["--mcp", "stdio"])])
+                    if name in {"lceda", "chatelectra_workbench"} else ("python", SERVERS[name]))
         check((record.get("command"), record.get("args")) == expected, f"Check launcher {name}")
     index = (root / "extension/src/index.ts").read_text(encoding="utf8")
     methods = re.findall(r"""^\s*register\(\s*['"](\w+)['"]\s*,\s*['"][^\s'"]""", index, re.M)
