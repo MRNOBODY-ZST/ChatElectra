@@ -9,9 +9,10 @@ description: 查嘉立创 EDA 专业版 CLI 与 stdio MCP 调用、会话、扩�
 
 ## 绑定会话与 API
 
-1. 项目 stdio MCP 用 `lceda-pro.discover({query})` 找命令，`lceda-pro.help({path})` 查本机签名，`lceda-pro.call({path,input})` 调用。以当前版本为准。
+1. 先核 `tools/list` 的实际名称和大小写。Mac 4.1.148 可返回 `LCEDA-Pro.*`，不要靠重试写入探测。项目 stdio MCP 用 `lceda-pro.discover({query})` 找命令，`lceda-pro.help({path})` 查本机签名，`lceda-pro.call({path,input})` 调用。以当前版本为准。
 2. 查 `doctor.connected` 和 `session.list`，按 `origin/path/title` 选中会话，每次带 `sessionId`，重核工程、文档 UUID。用 `open` 新开可见窗口时设 `headless:false`。未经明确要求，不关闭或中止 `origin=user` 会话。仅清理自己创建且已持久化、不需保留的窗口。
-3. `doc.api` 传 `className/methodName`，按返回的 `callPath` 调用，如 `eda.pcb_Drc.check`。插件接口用 `doc.external`，传 `session` 和 `className:"chatElectra"`。
+3. 在 Mac 上首次启动隐藏测试前记录宿主进程与会话。结束时按[隐藏窗口清理](references/lceda-cli.md#mac-隐藏窗口清理)复查，避免只关测试窗口，留下没有可见窗口的后台进程。
+4. `doc.api` 传 `className/methodName`，按返回的 `callPath` 调用，如 `eda.pcb_Drc.check`。插件接口用 `doc.external`，传 `session` 和 `className:"chatElectra"`。
 
 `invoke` 输入示例：
 
