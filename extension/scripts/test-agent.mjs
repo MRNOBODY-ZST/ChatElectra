@@ -105,20 +105,23 @@ for(const view of ['home','pcb','sch']){
   }
 }
 let source='{"type":"DOCHEAD"}||{"docType":"PCB","uuid":"pcb"}|';
-const server=spawn('python',['-c',"import sys;sys.path.insert(0,'.agents/skills/chatelectra-agent/scripts');import server;server.PORT=0;server.main()"],
-  {cwd:root,windowsHide:true,stdio:['pipe','pipe','inherit']});
-const reader=createInterface({input:server.stdout})[Symbol.asyncIterator]();
-let id=0;
-async function content(name,args={}) {
-  server.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'tools/call',id:++id,params:{name,arguments:args}})+'\n');
-  const reply=JSON.parse((await reader.next()).value);
-  assert.equal(reply.id,id);
-  if(reply.result.isError) throw Error(reply.result.content[0].text);
-  return reply.result.content;
+const clients=[];
+function client(port) {
+  const server=spawn('python',['-c',"import sys;sys.path.insert(0,'.agents/skills/chatelectra-agent/scripts');import server;server.PORT=int(sys.argv[1]);server.main()",String(port)],
+    {cwd:root,windowsHide:true,stdio:['pipe','pipe','inherit']});
+  clients.push(server);
+  const reader=createInterface({input:server.stdout})[Symbol.asyncIterator]();
+  let id=0;
+  async function content(name,args={}) {
+    server.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'tools/call',id:++id,params:{name,arguments:args}})+'\n');
+    const reply=JSON.parse((await reader.next()).value);
+    assert.equal(reply.id,id);
+    if(reply.result.isError) throw Error(reply.result.content[0].text);
+    return reply.result.content;
+  }
+  return {content,call:async(name,args)=>JSON.parse((await content(name,args))[0].text)};
 }
-async function call(name,args={}) {
-  return JSON.parse((await content(name,args))[0].text);
-}
+const {content,call}=client(0);
 async function session(write,previous) {
   for(let i=0;i<80;i++){
     const list=(await call('online_sessions')).sessions;
@@ -138,14 +141,17 @@ async function loseConnection(){
   assert.equal(typeof retry,'function');
   return retry;
 }
-const timer=setTimeout(()=>server.kill(),20000);
+const timer=setTimeout(()=>clients.forEach(server=>server.kill()),20000);
 try {
   const initial=await call('online_sessions');
-  assert.equal(initial.serverVersion,version);
+  assert.equal(initial.serverVersion,'0.16.0');
+  assert.equal(initial.multiAgent,true);
   var testPort=initial.port;
   assert.ok(testPort>0 && testPort!==18766);
   plugin.activate();
   let sid=await session(false);
+  const peer=client(testPort);
+  assert.equal((await peer.call('online_sessions')).sessions[0].session,sid);
   const invoke=(method,args)=>call('online_call',{session:sid,method,args});
   const native=(path,args=[],extra={})=>invoke('apiCall',{path,args,...extra});
   const list=await invoke('apiSearch',{query:'dmt_Project.createProject'});
@@ -179,7 +185,10 @@ try {
     assert.ok(!result[0].text.includes(pixel));
     return JSON.parse(result[0].text);
   };
-  const frame=await capture({...target,net:'N'});
+  const [frame,otherInfo]=await Promise.all([
+    capture({...target,net:'N'}),peer.call('online_call',{session:sid,method:'bridgeInfo'})
+  ]);
+  assert.equal(otherInfo.authorization,'readOnly');
   assert.equal(frame.kind,'PCB');
   assert.equal(frame.frameChanged,false);
   assert.equal(highlighted.size,0);
@@ -230,6 +239,9 @@ try {
   await assert.rejects(create(),/在线模式/);
   online=true;
   assert.equal((await create()).verified,true);
+  await assert.rejects(peer.call('online_call',{session:sid,method:'apiCall',args:{
+    path:'dmt_Project.createProject',args:['sample',{$undefined:true},'team1'],requestId:'new1'
+  }}),/requestId/);
   await assert.rejects(create(),/requestId/);
   assert.equal(creates,1);
   const open=projectId=>native('dmt_Project.openProject',['uuid'],{projectId,requestId:'open1'});
@@ -356,5 +368,5 @@ try {
 } finally {
   clearTimeout(timer);
   for(const s of sockets.values()) s.close();
-  server.stdin.end();
+  for(const server of clients) server.stdin.end();
 }

@@ -1,4 +1,4 @@
-"""Stdio entry point owned by the MCP client. No CLI or desktop process."""
+"""Per-client stdio MCP front end and the shared, loopback-only EDA listener."""
 import hmac
 import json
 from pathlib import Path
@@ -10,9 +10,10 @@ import threading
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'companion'))
 import online_mcp as mcp
 import native_copy
+import agent_hub
 
 PORT = 18766
-VERSION = '0.15.0'
+VERSION = '0.16.0'
 KEY = Path.home() / '.chatelectra' / 'agent.key'
 
 
@@ -23,6 +24,7 @@ def sign(key, data):
 class SignedSocket:
     def __init__(self, ws, key, challenge):
         self.ws, self.key, self.challenge = ws, key, challenge
+        self.turn = threading.Lock()
 
     def send(self, payload):
         self.ws.send(json.dumps({'payload': payload, 'proof': sign(self.key, self.challenge + payload)}))
@@ -32,7 +34,24 @@ class SignedSocket:
 
 
 class AgentBridge(mcp.Bridge):
-    def call(self, session, method, args=None):
+    def call(self, session, method, args=None, *, caller):
+        with self.lock:
+            window = self.windows.get(session)
+        if not window:
+            raise ValueError('会话已断开或不存在，请重新查询 online_sessions')
+        # A plugin has one sequence and one reply slot. Never hold the windows
+        # registry lock while waiting for another client, or for the editor.
+        if not window.socket.turn.acquire(timeout=5):
+            raise ValueError('目标窗口仍在执行其他请求，本次未下发')
+        try:
+            with self.lock:
+                if self.windows.get(session) is not window or caller.close_code is not None:
+                    raise ValueError('调用者或窗口已断开，本次未下发')
+            return self._invoke(session, method, args)
+        finally:
+            window.socket.turn.release()
+
+    def _invoke(self, session, method, args):
         if method in ('nativePrepare', 'nativeCompare'):
             if not isinstance(args, dict):
                 raise ValueError('需要 source、sourceId、projectId、documentId')
@@ -48,20 +67,8 @@ class AgentBridge(mcp.Bridge):
         return super().call(session, method, args)
 
     def pair(self):
-        if self.server is None:
-            try:
-                from websockets.sync.server import serve
-            except ImportError as exc:
-                raise ValueError('需要 python -m pip install "websockets>=15,<18"') from exc
-            try:
-                self.server = serve(self.accept, '127.0.0.1', PORT, max_size=16 * 1024**2,
-                                    close_timeout=1, open_timeout=5, compression=None,
-                                    origins=['https://pro.lceda.cn', 'https://client', None])
-            except OSError as exc:
-                raise ValueError('18766 已占用，请使用持有连接的 Agent 会话，勿重复启动') from exc
-            threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        return {'port': self.server.socket.getsockname()[1], 'configured': KEY.is_file(),
-                'autoConnect': True, 'serverVersion': VERSION}
+        return {'port': self.server.socket.getsockname()[1], 'configured': True,
+                'autoConnect': True, 'serverVersion': VERSION, 'multiAgent': True}
 
     def sessions(self):
         result = {**self.pair(), **super().sessions()}
@@ -91,7 +98,10 @@ class AgentBridge(mcp.Bridge):
             ws.send(json.dumps({'nonce': nonce}))
             hello = json.loads(ws.recv(timeout=5))
             write = hello['write']
-            if type(write) is not bool or len(hello['salt']) != 32:
+            if (type(write) is not bool or len(hello['salt']) != 32
+                    or not isinstance(hello['methods'], list)
+                    or not all(isinstance(m, dict) and isinstance(m.get('name'), str)
+                               for m in hello['methods'])):
                 return
             challenge = nonce + hello['salt'] + str(int(write))
             if not secrets.compare_digest(hello['proof'], sign(key, 'client' + challenge)):
@@ -119,8 +129,8 @@ class AgentBridge(mcp.Bridge):
 
 def main():
     descriptions = {
-        'online_pair': '检查本机 Agent 监听状态。服务自动启动，插件自动连接。',
-        'online_sessions': '列出本机 EDA 窗口、权限及方法。用户可在插件菜单授权本次或始终允许。写入前核对目标窗口 write=true 和任务范围。',
+        'online_pair': '检查共享本机 Agent 服务。服务自动启动，插件自动连接。',
+        'online_sessions': '列出同密钥 Agent 共享的 EDA 窗口、权限及方法。同窗口逐次处理，写前请核对目标、write=true 和任务范围。',
         'online_call': '按会话调用方法。看图优先 captureCanvas，传 {projectId,documentId,fit?,region?,net?}，'
                        '直接返回当前 PCB 或原理图页的 MCP 图片。仅在原先未高亮的 PCB 上传 net，会临时高亮后取消该网。'
                        'setNetHighlight 传 {projectId,documentId,net,enabled}。旧插件仅 PCB 可用 captureBoard({boardId,region?})。'
@@ -139,7 +149,7 @@ def main():
         tool['description'] = descriptions[tool['name']]
         if tool['name'] == 'online_call':
             tool['inputSchema']['properties']['args']['description'] = '按对应方法签名传入对象'
-    bridge = AgentBridge()
+    bridge = agent_hub.Client(Path(__file__).resolve(), PORT, KEY, VERSION)
     db = sqlite3.connect(':memory:')
     try:
         try:
@@ -162,4 +172,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == '--hub':
+        agent_hub.serve(AgentBridge(), int(sys.argv[2]), KEY)
+    else:
+        main()

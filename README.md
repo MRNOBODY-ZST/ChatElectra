@@ -6,7 +6,7 @@
 
 授权后由执行 Agent [每轮同步脱敏进度和 Skill 复盘](docs/PCB-Training-Plan.md#每轮自动同步)，首轮发布后从 `training/progress/NEXT.md` 续做。改动通用建议前先做 [Skill 对照实验](docs/PCB-Training-Plan.md#skill-对照实验)。原始工程和私有进度保留在 Git 忽略的 `training/runs/`，换机器时单独交接。
 
-**本机 Agent**　在仓库根运行 `npm --prefix extension run build:agent`，按[安装与使用说明](.agents/skills/chatelectra-agent/SKILL.md)导入本机专用的 0.11.0 扩展。插件自动连接由 MCP 客户端启动的服务，可查询专业版 SDK 和创建在线工程。私有包包含本机密钥，请勿分享。普通构建沿用[旧版连接方式](companion/ONLINE.md)。
+**本机 Agent**　在仓库根运行 `npm --prefix extension run build:agent`，按[安装与使用说明](.agents/skills/chatelectra-agent/SKILL.md)导入本机专用的 0.15.0 扩展。MCP 服务 0.16.0 支持多个 Codex 和 Claude Code 会话共享本机连接。各会话共享窗口权限，同一窗口逐次处理调用，不同窗口可并行。私有包包含本机密钥，请勿分享。普通构建沿用[旧版连接方式](companion/ONLINE.md)。
 
 **当前进度**　[L3 Run05 双层 STM32F411 开发板](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/README.md) 按常规 OSP 打样条件重画，去掉 U3 的 8 个盘中孔。58 网重开回读，普通线宽和线距下限均为 4 mil，12 个实填铜区直连，DRC 与飞线均为零。沿用 Run04 的 J2 双路并联取电针位，合计 15 W 目标待测分流和温升。[孔位对照](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/U3.png) · [券资格和手焊复核](evaluation/AgenticPCBDesignBenchmark/Results/L3-STM32F411-Run05/Assembly.md)
 
