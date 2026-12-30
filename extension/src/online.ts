@@ -7,6 +7,8 @@ export type OnlineMethods = Map<string, {
 }>;
 
 const reads = new Set([
+  'listEditorPages', 'switchEditorPage', 'openPcbPreview', 'listEditorCommands',
+  'inspectSchematicFilters', 'inspectPcbFilters', 'inspectPcbLayers',
   'bridgeInfo', 'listProjectBoards', 'openProjectBoard', 'inspectBoard', 'inspectSelection',
   'inspectNet', 'inspectRegion', 'inspectNetRules', 'diagnoseConnection', 'locateObject',
   'captureBoard', 'runDrc', 'previewPlacement', 'previewEcoRoute', 'pinReviewSource', 'compareReviewBoard'

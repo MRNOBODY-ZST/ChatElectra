@@ -1,4 +1,10 @@
 import manifest from '../extension.json';
+import { listEditorPages, openPcbPreview, switchEditorPage } from './editor-pages';
+import { listEditorCommands, runEditorCommand } from './editor-commands';
+import { inspectSchematicFilters, setSchematicFilters } from './schematic-filters';
+import { inspectPcbFilters, setPcbFilters, setPourVisibility } from './pcb-filters';
+import { inspectPcbLayers, setPcbLayers } from './pcb-layers';
+import { pcbTuning } from './pcb-tuning';
 import { BoardAccessError } from './board-context';
 import { createBoardWriteGate } from './board-copy';
 import { captureBoard } from './capture';
@@ -106,6 +112,53 @@ export function registerBridge(api: EDA, review = createBoardReview(api), method
       hostVersion: api.sys_Environment.getEditorCurrentVersion(), unit: 'mil', tools: [...names],
       capabilities: { regionPourState: true, schematicBoardCopy: true, pairedCopyBottomRefill: true }
     }));
+    const project: Parameter = ['projectId', 'string', '当前工程 UUID', true];
+    const page: Parameter = ['documentId', 'string', '当前原理图页或 PCB 的 UUID，预览页使用源 PCB UUID', true];
+    function interaction(action: string, fn: (input: Fields) => Promise<unknown>) {
+      return async (fields: Fields) => {
+        const release = gate.acquire(action);
+        try { return await fn(fields); } finally { release(); }
+      };
+    }
+    register('listEditorPages', '列出当前工程的原理图页、PCB 和已开预览页，回读标签、分屏与当前活动文档。',
+      [['projectId','string','校验当前工程 UUID']], '{}', fields => listEditorPages(api, optionalText(fields, 'projectId')));
+    register('switchEditorPage', '打开图页或 PCB，或切换现有标签。documentId、tabId、direction 只选一个。',
+      [project, ['documentId','string','目标 PCB 或原理图页 UUID'], ['tabId','string','已打开的标签 ID'],
+        ['direction','string','按分屏标签顺序循环切换 next 或 previous']], '__CLI__.args',
+      interaction('切换标签', fields => switchEditorPage(api, fields)));
+    register('openPcbPreview', '打开当前板的二维或三维预览，核对实际标签和类型。',
+      [project, board, ['mode','string','2d 或 3d',true]], '__CLI__.args',
+      interaction('打开 PCB 预览', fields => openPcbPreview(api, fields)));
+    register('listEditorCommands', '按当前活动页枚举菜单与工具栏，支持中文名、英文名、命令 ID 搜索。runnable 仅表示可派发。',
+      [project, page, ['query','string','可选关键词，最多 128 字符'], ...paging], '__CLI__.args',
+      fields => listEditorCommands(api, fields));
+    register('runEditorCommand', '派发活动页列出的可用命令。可能打开弹窗、启动工具或直接编辑当前文档。先核授权和选区。dispatched 不证明完成。',
+      [project, page, ['command','string','listEditorCommands 返回的精确 command',true],
+        ['confirm','string','requiresConfirmation 为 true 时，确认作用范围后重复 command 值']], '__CLI__.args',
+      interaction('前端命令', fields => runEditorCommand(api, fields)));
+    register('inspectSchematicFilters', '读取当前窗口原理图共享的选择过滤项和面板同步状态。',
+      [project, page], '__CLI__.args', fields => inspectSchematicFilters(api, fields));
+    register('setSchematicFilters', '设置当前窗口所有原理图页共享的选择过滤，可能清空选区，回读面板与实际状态。',
+      [project, page, ['filters','object[]','1–17 项 {key,selectable:boolean}',true]], '__CLI__.args',
+      interaction('原理图过滤', fields => setSchematicFilters(api, fields)));
+    register('inspectPcbFilters', '回读 PCB 过滤面板可用的 key、可见性 visible、可选择性 selectable。',
+      [board], '__CLI__.args', fields => inspectPcbFilters(api, fields));
+    register('setPcbFilters', '批量设置 PCB 对象过滤，可能清空选区。回读 verified、changes 与完整过滤状态。',
+      [board, ['filters','object[]','1–35 项 {key,visible?:boolean,selectable?:boolean}，先查 inspectPcbFilters',true]],
+      '__CLI__.args', interaction('PCB 过滤', fields => setPcbFilters(api, fields)));
+    register('setPourVisibility', '显示或隐藏当前板的铺铜边框与填充，保留可选状态，不重铺。',
+      [board, ['visible','boolean','true 显示，false 隐藏',true]], '__CLI__.args',
+      interaction('铺铜显示', fields => setPourVisibility(api, fields)));
+    register('inspectPcbLayers', '回读已启用且可切换的图层、当前活动层、可见与锁定状态。',
+      [board], '__CLI__.args', fields => inspectPcbLayers(api, fields));
+    register('setPcbLayers', '切换活动层或指定图层显隐。宿主可能同步图层展示信息。回读活动层和变化。',
+      [board, ['activeLayerId','number','要激活的已启用图层 ID'], ['layers','object[]','逐层 {id,visible:boolean}']],
+      '__CLI__.args', interaction('图层显示', fields => setPcbLayers(api, fields)));
+    register('pcbTuning', '读取整网线长、差分对和等长组，或启动原生交互工具。仍需在画布选线，未自动完成调长。cancel 退出当前绘制。',
+      [board, ['action','string','inspect、single、differential、routeDifferential 或 cancel',true],
+        ['nets','string[]','仅 inspect，附加查询的精确网名'],
+        ['settings','object','仅 single/differential。{corner:line45|line90|arc90,singleSide:boolean,gapMil,minAmplitudeMil,additionalLengthMil? 或 targetLengthMil?}']],
+      '__CLI__.args', interaction('PCB 等长与差分', fields => pcbTuning(api, fields)));
     register('createLocalProject', '在本机目录新建带一组空白 Board、原理图、图页与 PCB 的 EPRJ3 工程。返回工程路径；在独立窗口打开可观察编辑。',
       [['folderPath','string','已有的 Windows 本地父目录',true],['name','string','新工程的文件夹名',true],
        ['requestId','string','本次插件激活期间重试使用同一标识',true]], '__CLI__.args',
@@ -119,7 +172,7 @@ export function registerBridge(api: EDA, review = createBoardReview(api), method
     register('openProjectBoard', '在当前工程打开并激活指定 PCB，核验实际活动标签、工程与 PCB UUID。',
       [['projectId', 'string', 'listProjectBoards 返回的工程 UUID', true],
        ['boardId', 'string', 'listProjectBoards 返回的 PCB UUID', true]], '__CLI__.args',
-      fields => openProjectBoard(api, requiredText(fields, 'projectId'), requiredText(fields, 'boardId')));
+      interaction('打开 PCB', fields => openProjectBoard(api, requiredText(fields, 'projectId'), requiredText(fields, 'boardId'))));
     register('inspectBoard', '读取当前活动 PCB 概况、铜层、一页器件与网络。后续分页传 boardId。',
       [['boardId', 'string', '续页时绑定先前读取的 PCB UUID'], ...paging], '{limit: 20}', fields =>
         host.inspectBoard({ expectedBoardId: optionalText(fields, 'boardId'), offset: numberField(fields, 'offset'), limit: numberField(fields, 'limit') }));
@@ -223,7 +276,7 @@ export function activate() {
 function pair(write: boolean) {
   activate();
   eda.sys_Dialog.showInputDialog('粘贴 online_pair 返回的本机配对码',
-    write ? '允许读取工程和在工程内写入副本，可能同步到云端。' : '允许读取工程、切换 PCB、定位、截图和预览。',
+    write ? '允许读工程、切换图页、查看过滤状态和写入副本，可能同步到云端。' : '允许读取工程、切换图页、查看过滤状态、定位、截图和预览。',
     write ? '连接 MCP · 允许副本写入' : '连接 MCP · 只读', 'password', '', {}, value => {
       if (!value) return;
       try { online.connect(value, write); }

@@ -22,13 +22,14 @@ describe('paired bridge discovery', () => {
       const reply = () => JSON.parse(send.mock.lastCall![1]);
       await receive({ proof: sha256('server:' + key) });
       const allowed = reply().methods.map(({ name }: { name: string }) => name);
-      expect(allowed).toHaveLength(write ? 20 : 16);
+      expect(allowed).toHaveLength(write ? 27 : 23);
       await receive({ id: 1, method: 'bridgeInfo', args: {} });
       const info = reply().data;
       expect(info.tools).toEqual(allowed);
       expect(info.capabilities).toEqual({ regionPourState: true, schematicBoardCopy: write, pairedCopyBottomRefill: false });
       expect(info.tools.includes('routePathCopy')).toBe(write);
-      expect(info.tools).not.toContain('routeCopy');
+      expect(info.tools).toEqual(expect.arrayContaining(['listEditorCommands','inspectPcbFilters','switchEditorPage']));
+      for (const name of ['routeCopy','runEditorCommand','pcbTuning','setPcbLayers','setSchematicFilters','setPcbFilters','setPourVisibility']) expect(info.tools).not.toContain(name);
       await receive({ id: 2, method: 'routeCopy', args: {} });
       expect(reply().error).toContain('未授权');
       await receive({ id: 3, method: 'bridgeInfo', args: { unexpected: true } });
