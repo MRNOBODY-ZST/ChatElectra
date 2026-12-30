@@ -1,0 +1,814 @@
+document,command,path,label,title,source,effect,runnable,requiresConfirmation,disabled
+pcb,new_project,文件 / 新建,工程...,Project...,menu,edit,1,1,0
+pcb,new_board,文件 / 新建,板,Board,menu,edit,1,1,0
+pcb,new_schematic,文件 / 新建,原理图,Schematic,menu,edit,1,1,0
+pcb,new_PCB,文件 / 新建,PCB,PCB,menu,edit,1,1,0
+pcb,new_Panel,文件 / 新建,面板,Panel,menu,edit,1,1,0
+pcb,new_Simulation,文件 / 新建,仿真...,Simulate...,menu,edit,1,1,0
+pcb,new_library,文件 / 新建,库...,Library...,menu,edit,1,1,0
+pcb,new_device,文件 / 新建,器件...,Device...,menu,edit,1,1,0
+pcb,new_footprint,文件 / 新建,封装...,Footprint...,menu,edit,1,1,0
+pcb,new_3D_model,文件 / 新建,3D模型...,3D Model...,menu,edit,1,1,0
+pcb,new_Sim_Model,文件 / 新建,仿真模型...,Sim Model...,menu,edit,1,1,0
+pcb,new_CBB,文件 / 新建,复用模块...,Reuse Block...,menu,edit,1,1,0
+pcb,open_create_panel_lib_dialog,文件 / 新建,面板库...,Panel Lib...,menu,dialog,1,0,0
+pcb,openProject,文件,打开工程...,Open Project...,menu,dialog,1,0,0
+pcb,file_save,文件,保存,Save,menu,unavailable,0,0,0
+pcb,save_all,文件,保存全部,Save All,menu,unavailable,0,0,0
+pcb,projectSaveAsCloud,文件 / 另存为,工程另存为...,Project Save as...,menu,unavailable,0,0,0
+pcb,projectSaveAsLocal,文件 / 另存为,工程另存为(本地)...,Project Save as (Local)...,menu,edit,1,1,0
+pcb,docSaveAsCloud,文件 / 另存为,文档另存为...,Document Save as...,menu,unavailable,0,0,0
+pcb,docSaveAsLocal,文件 / 另存为,文档另存为(本地)...,Document Save as (Local)...,menu,edit,1,1,0
+pcb,bsSaveAsCloud,文件 / 另存为,另存为复用模块...,Save as Reuse Block...,menu,unavailable,0,0,0
+pcb,bsSaveAsLocal,文件 / 另存为,另存为复用模块(本地)...,Save as Reuse Block (Local)...,menu,edit,1,1,0
+pcb,selectedBSSaveAsCloud,文件 / 另存为,根据选中另存为复用模块...,Save as Reuse Block Based on Selected...,menu,unavailable,0,0,0
+pcb,selectedBSSaveAsLocal,文件 / 另存为,根据选中另存为复用模块(本地)...,Save as Reuse Block(Local) Based on Selected...,menu,edit,1,1,0
+pcb,projectsBackup,文件,工程备份,Project Backup,menu,edit,1,1,0
+pcb,backup,文件 / 工程备份,创建备份...,New Backup...,menu,edit,1,1,0
+pcb,backup_project,文件 / 工程备份,备份管理...,Backup Management...,menu,edit,1,1,0
+pcb,importDXF,文件 / 导入,DXF...,DXF...,menu,edit,1,1,0
+pcb,insertImage,文件 / 导入,图片...,Image...,menu,edit,1,1,0
+pcb,importFile(easyeda),文件 / 导入,嘉立创EDA(标准版)...,JLCEDA(Standard)...,menu,edit,1,1,0
+pcb,importEDAPro,文件 / 导入,嘉立创EDA(专业版)...,JLCEDA(Professional)...,menu,edit,1,1,0
+pcb,importFile(altium),文件 / 导入,Altium Designer...,Altium Designer...,menu,edit,1,1,0
+pcb,importFile(allegro_orcad),文件 / 导入,Allegro/OrCad...,Allegro/OrCad...,menu,edit,1,1,0
+pcb,importFile(eagle),文件 / 导入,EAGLE...,EAGLE...,menu,edit,1,1,0
+pcb,importFile(kicad),文件 / 导入,KiCad...,KiCad...,menu,edit,1,1,0
+pcb,importFile(pads),文件 / 导入,PADS/PADS Pro...,PADS/PADS Pro...,menu,edit,1,1,0
+pcb,importFile(protel),文件 / 导入,Protel...,Protel...,menu,edit,1,1,0
+pcb,importFile(ltspice),文件 / 导入,LTspice...,LTspice...,menu,edit,1,1,0
+pcb,importFile(disa-4001),文件 / 导入,T/DISA 4001...,T/DISA 4001...,menu,edit,1,1,0
+pcb,importSpecctraSession,文件 / 导入,自动布线(SES)...,Auto Router(SES)...,menu,edit,1,1,0
+pcb,importNetlist,文件 / 导入,导入网表...,Import Netlist...,menu,edit,1,1,0
+pcb,PickAndPlaceFile,文件 / 导入,坐标文件...,Pick and Place File...,menu,edit,1,1,0
+pcb,printPDF,文件,打印...,Print...,menu,edit,1,1,0
+pcb,closeProject,文件,关闭全部,Close All,menu,unavailable,0,0,0
+pcb,source(easyEDA),文件,文件源码...,File Source...,menu,dialog,1,0,0
+pcb,undo,编辑,撤销,Undo,menu,edit,1,1,0
+pcb,redo,编辑,重做,Redo,menu,edit,1,1,0
+pcb,copy,编辑,复制,Copy,menu,edit,1,1,0
+pcb,cut,编辑,剪切,Cut,menu,edit,1,1,0
+pcb,paste,编辑,粘贴,Paste,menu,edit,1,1,0
+pcb,copySpecial,编辑,特殊复制,Copy Special,menu,edit,1,1,0
+pcb,copyToSvg,编辑 / copyToImage,复制为SVG,Copy as SVG,menu,edit,1,1,0
+pcb,copyToPng,编辑 / copyToImage,复制为PNG,Copy as PNG,menu,edit,1,1,0
+pcb,duplicateToCursor,编辑 / 重复,重复到光标,Duplicate to Cursor,menu,edit,1,1,0
+pcb,duplicateToOtherLayer,编辑 / 重复,重复到其它层,Duplicate to Other Layer,menu,edit,1,1,0
+pcb,MOVE_BY_CENTER_POINT,编辑 / 移动,根据中心移动,Move by Center Point,menu,edit,1,1,0
+pcb,MOVE_BY_ORIGIN_POINT,编辑 / 移动,根据原点移动,Move by Origin Point,menu,edit,1,1,0
+pcb,MOVE_BY_REFERENCE_POINT,编辑 / 移动,根据参考点移动,Move by Reference Point,menu,edit,1,1,0
+pcb,MOVE_SEQUENTIAL,编辑 / 移动,元件按顺序移动,Components Move Sequential,menu,edit,1,1,0
+pcb,delete,编辑 / 删除,已选,Selected,menu,edit,1,1,0
+pcb,delete-target,编辑 / 删除,对象...,Objects...,menu,edit,1,1,0
+pcb,delete-all,编辑 / 删除,全部,All,menu,unavailable,0,0,0
+pcb,mergeAsClosedLine,编辑,合并为闭合线条,Merge as a Closed Line,menu,edit,1,1,0
+pcb,dispersedAsIndependentLine,编辑,分散为独立线条,Dispersed as Independent Line,menu,edit,1,1,0
+pcb,EDIT_BOUNDARY,编辑,编辑轮廓,Edit Outline,menu,edit,1,1,0
+pcb,Split,编辑,裁剪,Split,menu,edit,1,1,0
+pcb,draw(RCutout),编辑 / cutout,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(CCutout),编辑 / cutout,圆形,Circle,menu,tool,1,0,0
+pcb,draw(PCutout),编辑 / cutout,多边形,Polygon,menu,tool,1,0,0
+pcb,avoidSlots,编辑 / cutout,避开槽孔,Avoid Slots,menu,edit,1,1,0
+pcb,avoidPads,编辑 / cutout,避开焊盘,Avoid Pads,menu,edit,1,1,0
+pcb,CONVERT_TO_TRACK,编辑 / convertTo,转为导线,Convert to Track,menu,edit,1,1,0
+pcb,CONVERT_TO_PAD,编辑 / convertTo,转为焊盘,Convert to Pad,menu,edit,1,1,0
+pcb,CONVERT_TO_2D_LINE,编辑 / convertTo,转为线条,Convert to Line,menu,edit,1,1,0
+pcb,CONVERT_TO_SLOT_REGION,编辑 / convertTo,转为挖槽区域,Convert to Slot Region,menu,edit,1,1,0
+pcb,CONVERT_TO_FILL_REGION,编辑 / convertTo,转为填充区域,Convert to Fill Region,menu,edit,1,1,0
+pcb,CONVERT_TO_COPPER_REGION,编辑 / convertTo,转为铺铜区域,Convert to Copper Region,menu,edit,1,1,0
+pcb,CONVERT_TO_PROHIBITED_REGION,编辑 / convertTo,转为禁止区域,Convert to Prohibited Region,menu,edit,1,1,0
+pcb,CONVERT_TO_BOARD_OUTLINE,编辑 / convertTo,转为板框,Convert to Board Outline,menu,edit,1,1,0
+pcb,CONVERT_TO_CONSTRAINT_REGION,编辑 / convertTo,转为约束区域,Convert to Constraint Region,menu,edit,1,1,0
+pcb,CONVERT_TO_D3_SHELL_OUTLINE,编辑 / convertTo,转为3D外壳-边框,Convert to 3D Shell - Outline,menu,edit,1,1,0
+pcb,CONVERT_TO_D3_SHELL_SLOT_REGION,编辑 / convertTo,转为3D外壳-挖槽区域,Convert to 3D Shell -  Slot Region,menu,edit,1,1,0
+pcb,CONVERT_TO_D3_SHELL_ENTITY,编辑 / convertTo,转为3D外壳-实体,Convert to 3D Shell - Entity,menu,edit,1,1,0
+pcb,CONVERT_TO_FPC_STIFFENER,编辑 / convertTo,转为补强板,Convert to FPC Stiffener,menu,edit,1,1,0
+pcb,CONVERT_TO_3DBODY,编辑 / convertTo,转为3D体,Convert to 3D Body,menu,edit,1,1,0
+pcb,toggleAdsorb,编辑,吸附,Snap,menu,view,1,0,0
+pcb,select_all,编辑 / 选择对象,全部,All,menu,view,1,0,0
+pcb,rectangleInside,编辑 / 选择对象,矩形内部,Rectangle Inside,menu,view,1,0,0
+pcb,rectangleOutside,编辑 / 选择对象,矩形外部,Rectangle Outside,menu,view,1,0,0
+pcb,polygonInside,编辑 / 选择对象,多边形内部,Polygon Inside,menu,view,1,0,0
+pcb,polygonOutside,编辑 / 选择对象,多边形外部,Polygon Outside,menu,view,1,0,0
+pcb,lineTouched,编辑 / 选择对象,接触到线条的,Line Touched,menu,view,1,0,0
+pcb,connectedCopper,编辑 / 选择对象,连接的铜皮,Connected Copper,menu,view,1,0,0
+pcb,continuousSelection,编辑 / 选择对象,切换选择,Toggle Selection,menu,view,1,0,0
+pcb,editArray,编辑,阵列对象...,Array Objects...,menu,edit,1,1,0
+pcb,ADD_FILLET,编辑,添加圆角,Add Fillet,menu,tool,1,0,0
+pcb,ADD_CHAMFER,编辑,添加斜角,Add Chamfer,menu,tool,1,0,0
+pcb,boolIntersection,编辑 / 布尔运算,保留重叠区域,Preserve overlapping areas,menu,edit,1,1,0
+pcb,boolAggregate,编辑 / 布尔运算,合并区域,Merge Areas,menu,edit,1,1,0
+pcb,boolSubtraction,编辑 / 布尔运算,减去顶层区域,Subtract Top Area,menu,edit,1,1,0
+pcb,boolExclusive,编辑 / 布尔运算,排除重叠区域,Exclude Overlapping Areas,menu,edit,1,1,0
+pcb,boolSplit,编辑 / 布尔运算,拆分带洞区域,Split Area with Holes,menu,edit,1,1,0
+pcb,findObjects,编辑,查找...,Find...,menu,dialog,1,0,0
+pcb,goto_component,编辑 / Goto,元件...,Component...,menu,dialog,1,0,0
+pcb,goto_coordinate,编辑 / Goto,坐标点...,Coordinate...,menu,dialog,1,0,0
+pcb,goto_canvas_origin,编辑 / Goto,画布原点,Canvas Origin,menu,view,1,0,0
+pcb,unlockAll,编辑,解锁全部,Unlock All,menu,unavailable,0,0,0
+pcb,convert2DMode,视图,2维模式,2D Mode,menu,view,1,0,0
+pcb,convert3DMode,视图,3维模式,3D Mode,menu,view,1,0,0
+pcb,Preview2D,视图,2D预览,2D Preview,menu,view,1,0,0
+pcb,Preview3D,视图 / 3D预览,3D预览(默认),3D Preview(Default),menu,view,1,0,0
+pcb,runRegisteredExtensionFn(builtin64cb04221b36f19b0d39f468a.openPcbPreview),视图 / 3D预览,3D预览(光照),3D Preview(Lighting),menu,unavailable,0,0,0
+pcb,Preview3DRaytracer,视图 / 3D预览,3D预览(光追),3D Preview(Ray Tracing),menu,view,1,0,0
+pcb,Preview3DInNewWindow,视图,3D外壳预览...,3D Shell Preview...,menu,view,1,0,0
+pcb,zoom(in),视图,放大,Zoom In,menu,view,1,0,0
+pcb,zoom(out),视图,缩小,Zoom Out,menu,view,1,0,0
+pcb,fitview,视图,适应全部,Fit All in Window,menu,view,1,0,0
+pcb,adaptSelectionView,视图,适应选中,Fit Selection View,menu,view,1,0,0
+pcb,adaptAreaSelectionView,视图,适应框选,Fit Area Selection View,menu,view,1,0,0
+pcb,fitBoard,视图,适应板框,Fit Board Outline View,menu,view,1,0,0
+pcb,fullScreen,视图,全屏,Full Screen,menu,view,1,0,0
+pcb,toggleOutlineView(ALL),视图 / 轮廓视图,全部,All,menu,view,1,0,0
+pcb,toggleOutlineView(PAD),视图 / 轮廓视图,焊盘,Pad,menu,view,1,0,0
+pcb,toggleOutlineView(VIA),视图 / 轮廓视图,过孔,Via,menu,view,1,0,0
+pcb,toggleOutlineView(PADMETALLICDRILLING),视图 / 轮廓视图,焊盘金属化钻孔,Pad Metallic Drilling,menu,view,1,0,0
+pcb,toggleOutlineView(PADNONMETALLICDRILLING),视图 / 轮廓视图,焊盘非金属化钻孔,Pad Non-metallic Drilling,menu,view,1,0,0
+pcb,toggleOutlineView(VIADRILLING),视图 / 轮廓视图,过孔钻孔,Via Drilling,menu,view,1,0,0
+pcb,toggleOutlineView(COPPEROUTLINE),视图 / 轮廓视图,铺铜区域,Copper Region,menu,view,1,0,0
+pcb,toggleOutlineView(FILLREGIEN),视图 / 轮廓视图,填充区域,Solid Region,menu,view,1,0,0
+pcb,openVisibilityPanel,视图 / 轮廓视图,更多,More,menu,view,1,0,0
+pcb,pcbShapeDisplayColor,视图,显示颜色...,Display Color...,menu,view,1,0,0
+pcb,brightness(0),视图 / 切换亮度,正常亮度,Normal Brightness,menu,view,1,0,0
+pcb,brightness(1),视图 / 切换亮度,非激活层变灰,Inactive Layer Turns Grey,menu,view,1,0,0
+pcb,brightness(2),视图 / 切换亮度,非激活层隐藏,Inactive Layer Hiding,menu,view,1,0,0
+pcb,flipBoard,视图,翻转板子,Flip Board,menu,view,1,0,0
+pcb,unit(mm),视图 / 单位,mm,mm,menu,view,1,0,0
+pcb,unit(mil),视图 / 单位,mil,mil,menu,view,1,0,0
+pcb,swithCoordinate(cartesian),视图 / 网格类型,直角坐标系,Cartesian Coordinate System,menu,view,1,0,0
+pcb,swithCoordinate(polar),视图 / 网格类型,极坐标系,Polar Coordinate System,menu,view,1,0,0
+pcb,switchGridType(outlets),视图 / 网格类型,网点,Grid Dot,menu,view,1,0,0
+pcb,switchGridType(grid),视图 / 网格类型,网格,Grid,menu,view,1,0,0
+pcb,switchGridType(none),视图 / 网格类型,无,None,menu,view,1,0,0
+pcb,hideSelectedObjRatline,视图 / 飞线,隐藏所选,Hide Selected,menu,view,1,0,0
+pcb,hideSelectedComponentRatline,视图 / 飞线,隐藏器件飞线,Hide Component Ratlines,menu,view,1,0,0
+pcb,hideAllRatline,视图 / 飞线,隐藏全部,Hide All,menu,view,1,0,0
+pcb,showSelectedObjRatline,视图 / 飞线,显示所选,Show Selected,menu,view,1,0,0
+pcb,showSelectedComponentRatline,视图 / 飞线,显示器件飞线,Show Component Ratlines,menu,view,1,0,0
+pcb,showAllRatline,视图 / 飞线,显示全部,Show All,menu,view,1,0,0
+pcb,HIGHLIGHT_NET,视图 / 高亮,高亮网络,Highlight Net,menu,view,1,0,0
+pcb,HIGHLIGHT_COMPONENT,视图 / 高亮,高亮器件,Highlight Component,menu,view,1,0,0
+pcb,HIGHLIGHT_SELECTED_OBJECTS,视图 / 高亮,高亮选中,Highlight Selected,menu,view,1,0,0
+pcb,HIGHLIGHT_CANCEL_NET,视图 / 高亮,取消高亮网络,Unhighlight Net,menu,view,1,0,0
+pcb,HIGHLIGHT_CANCEL_COMPONENT,视图 / 高亮,取消高亮器件,Unhighlight Component,menu,view,1,0,0
+pcb,HIGHLIGHT_CANCEL_SELECTED_OBJECTS,视图 / 高亮,取消高亮选中,Unhighlight Selected,menu,view,1,0,0
+pcb,HIGHLIGHT_CANCELALL,视图 / 高亮,取消全部高亮,Unhighlight All,menu,view,1,0,0
+pcb,INCREASE_BRIGHTNESS,视图 / 高亮,提高亮度,Increase Brightness,menu,view,1,0,0
+pcb,DECREASE_BRIGHTNESS,视图 / 高亮,降低亮度,Decrease Brightness,menu,view,1,0,0
+pcb,toolbar_toggle(topbar),视图,顶部工具栏,Top Toolbar,menu,view,1,0,0
+pcb,toolbar_toggle(leftbar),视图,左侧面板,Left-Side Panel,menu,view,1,0,0
+pcb,toolbar_toggle(rightbar),视图,右侧面板,Right-Side Panel,menu,view,1,0,0
+pcb,toolbar_toggle(bottombar),视图,底部面板,Bottom-Side Panel,menu,view,1,0,0
+pcb,horizontal_tile_tab,视图 / 窗口排列,水平平铺,Tile Horizontally,menu,view,1,0,0
+pcb,vertical_tile_tab,视图 / 窗口排列,垂直平铺,Tile Vertically,menu,view,1,0,0
+pcb,tile_all__tab,视图 / 窗口排列,平铺所有,Tile All,menu,view,1,0,0
+pcb,merge_all_tab,视图 / 窗口排列,合并所有,Merge All,menu,view,0,0,1
+pcb,showOrHideTab(project_list),视图 / 窗口,所有工程,All Projects,menu,view,1,0,0
+pcb,showOrHideTab(projectDesign),视图 / 窗口,工程设计,Project Design,menu,view,1,0,0
+pcb,showOrHideTab(basicLibrary),视图 / 窗口,常用库,Common Library,menu,view,1,0,0
+pcb,showOrHideTab(bottomBar),视图 / 窗口,库,Library,menu,view,1,0,0
+pcb,showOrHideTab(primaryLog),视图 / 窗口,日志,Log,menu,view,1,0,0
+pcb,showOrHideTab(device-standardization),视图 / 窗口,器件标准化,Device Standardization,menu,view,1,0,0
+pcb,showOrHideTab(drcPrimaryLog),视图 / 窗口,DRC,DRC,menu,view,1,0,0
+pcb,showOrHideTab(findResult),视图 / 窗口,查找结果,Find Results,menu,view,1,0,0
+pcb,showOrHideTab(propertyList),视图 / 窗口,属性清单,Property List,menu,view,1,0,0
+pcb,showOrHideTab(multi-attr),视图 / 窗口,属性,Property,menu,view,1,0,0
+pcb,showOrHideTab(multi-filter),视图 / 窗口,过滤,Filter,menu,view,1,0,0
+pcb,showOrHideTab(multi-layer),视图 / 窗口,图层,Layer,menu,view,1,0,0
+pcb,showOrHideTab(visibility),视图 / 窗口,可见性,Visibility,menu,view,1,0,0
+pcb,toggleLayerBottomBar,视图 / 窗口,图层栏,Layer Bar,menu,view,1,0,0
+pcb,resetDragOutTab,视图 / 窗口,恢复默认,Reset Default,menu,view,1,0,0
+pcb,draw(R3DBody),放置 / 3D体,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(C3DBody),放置 / 3D体,圆形,Circle,menu,tool,1,0,0
+pcb,draw(P3DBody),放置 / 3D体,多边形,Polygon,menu,tool,1,0,0
+pcb,place_part(via),放置,过孔,Via,menu,tool,1,0,0
+pcb,draw(rectSutureVia),放置 / 缝合孔...,矩形...,Rectangle...,menu,tool,1,0,0
+pcb,draw(polygonSutureVia),放置 / 缝合孔...,多边形...,Polygon...,menu,tool,1,0,0
+pcb,draw(lineSutureVia),放置 / 缝合孔...,线条...,Line...,menu,tool,1,0,0
+pcb,PlaceViaFence,放置,包地孔...,Via Fence...,menu,tool,1,0,0
+pcb,PlaceSinglePad,放置,焊盘,Pad,menu,tool,1,0,0
+pcb,place_part(polygonpad),放置,异形焊盘,Shaped Pad,menu,tool,1,0,0
+pcb,draw(ROutline),放置 / 板框,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(COutline),放置 / 板框,圆形,Circle,menu,tool,1,0,0
+pcb,draw(POutline),放置 / 板框,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(RCopper),放置 / 铺铜区域,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(CCopper),放置 / 铺铜区域,圆形,Circle,menu,tool,1,0,0
+pcb,draw(PCopper),放置 / 铺铜区域,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(RRegion),放置 / 填充区域,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(CRegion),放置 / 填充区域,圆形,Circle,menu,tool,1,0,0
+pcb,draw(PRegion),放置 / 填充区域,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(RSlot),放置 / 挖槽区域,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(CSlot),放置 / 挖槽区域,圆形,Circle,menu,tool,1,0,0
+pcb,draw(PSlot),放置 / 挖槽区域,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(RProhibit),放置 / 禁止区域,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(CProhibit),放置 / 禁止区域,圆形,Circle,menu,tool,1,0,0
+pcb,draw(PProhibit),放置 / 禁止区域,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(RConstraint),放置 / 约束区域,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(CConstraint),放置 / 约束区域,圆形,Circle,menu,tool,1,0,0
+pcb,draw(PConstraint),放置 / 约束区域,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(Line),放置 / 线条,折线,Polyline,menu,tool,1,0,0
+pcb,draw(arcCenter),放置 / 线条,中心圆弧,Center Arc,menu,tool,1,0,0
+pcb,draw(arc2),放置 / 线条,两点圆弧,Two Points Arc,menu,tool,1,0,0
+pcb,draw(arc),放置 / 线条,三点圆弧,Three Points Arc,menu,tool,1,0,0
+pcb,draw(circle),放置 / 线条,圆形,Circle,menu,tool,1,0,0
+pcb,draw(rect),放置 / 线条,矩形,Rectangle,menu,tool,1,0,0
+pcb,placeDevice,放置,器件/复用模块...,Device/Reuse Block...,menu,tool,1,0,0
+pcb,place_part(testPad),放置 / 测试点,单个,Single Test Point,menu,tool,1,0,0
+pcb,place_part(autoTestPad),放置 / 测试点,自动...,Auto Place Test Point...,menu,tool,1,0,0
+pcb,draw(RectFPCStiffener),放置 / FPC补强板,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(CirFPCStiffener),放置 / FPC补强板,圆形,Circle,menu,tool,1,0,0
+pcb,draw(PolyFPCStiffener),放置 / FPC补强板,多边形,Polygon,menu,tool,1,0,0
+pcb,showTextDialog_pcb,放置,文本,Text,menu,dialog,1,0,0
+pcb,draw(dimension),放置 / 尺寸,长度,Length,menu,tool,1,0,0
+pcb,draw(protractor),放置 / 尺寸,角度,Angle,menu,tool,1,0,0
+pcb,draw(radius),放置 / 尺寸,半径,Radius,menu,tool,1,0,0
+pcb,place_part(stack_table),放置,堆叠表,Stack Table,menu,tool,1,0,0
+pcb,place_part(drill_table),放置,钻孔表,Drill Table,menu,tool,1,0,0
+pcb,draw(origin),放置 / 画布原点,从光标...,By Cursor...,menu,tool,1,0,0
+pcb,setOriginByCoordinate,放置 / 画布原点,从坐标点...,By Coordinate...,menu,dialog,1,0,0
+pcb,draw(R3dShellOutline),放置 / 3D外壳 - 边框,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(C3dShellOutline),放置 / 3D外壳 - 边框,圆形,Circle,menu,tool,1,0,0
+pcb,draw(P3dShellOutline),放置 / 3D外壳 - 边框,多边形,Polygon,menu,tool,1,0,0
+pcb,place_part(3dShellScrewPillar),放置,3D外壳 - 螺丝柱,3D Shell - Screw Pillar,menu,tool,1,0,0
+pcb,draw(3dShellSideSlotDatumLine),放置,3D外壳 - 侧面基准线,3D Shell - Side Datum Line,menu,tool,1,0,0
+pcb,draw(R3dShellSideSlotRegion),放置 / 3D外壳 - 侧面挖槽区域,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(C3dShellSideSlotRegion),放置 / 3D外壳 - 侧面挖槽区域,圆形,Circle,menu,tool,1,0,0
+pcb,draw(P3dShellSideSlotRegion),放置 / 3D外壳 - 侧面挖槽区域,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(R3dShellTopSlotRegion),放置 / 3D外壳 - 顶面/底面挖槽区域,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(C3dShellTopSlotRegion),放置 / 3D外壳 - 顶面/底面挖槽区域,圆形,Circle,menu,tool,1,0,0
+pcb,draw(P3dShellTopSlotRegion),放置 / 3D外壳 - 顶面/底面挖槽区域,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(R3dShellSideEntity),放置 / 3D外壳 - 侧面实体,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(C3dShellSideEntity),放置 / 3D外壳 - 侧面实体,圆形,Circle,menu,tool,1,0,0
+pcb,draw(P3dShellSideEntity),放置 / 3D外壳 - 侧面实体,多边形,Polygon,menu,tool,1,0,0
+pcb,draw(R3dShellTopBottomEntity),放置 / 3D外壳 - 顶面/底面实体,矩形,Rectangle,menu,tool,1,0,0
+pcb,draw(C3dShellTopBottomEntity),放置 / 3D外壳 - 顶面/底面实体,圆形,Circle,menu,tool,1,0,0
+pcb,draw(P3dShellTopBottomEntity),放置 / 3D外壳 - 顶面/底面实体,多边形,Polygon,menu,tool,1,0,0
+pcb,importChangesFromSch,设计,从原理图导入变更,Import Changes from Schematic,menu,edit,1,1,0
+pcb,importChangesFromPcb,设计,更新PCB到原理图,Update PCB to Schematic,menu,edit,1,1,0
+pcb,reuseTemplateLayoutAndRoute,设计,从复用模板更新布局布线...,Update Place and Route from Reuse Template...,menu,unavailable,0,0,0
+pcb,pcb_DRC,设计,设计规则...,Design Rule...,menu,dialog,1,0,0
+pcb,checkDRC,设计,检查DRC,Check DRC,menu,view,1,0,0
+pcb,checkDRCCustom,设计,检查DRC(自定义)...,Check DRC(Custom)...,menu,dialog,1,0,0
+pcb,clearErrors,设计,清除错误,Clear Errors,menu,edit,1,1,0
+pcb,toggleRealTimeDRC,设计,实时DRC,Real-Time DRC,menu,edit,1,1,0
+pcb,checkDFM,设计,检查DFM...,Check DFM...,menu,unavailable,0,0,0
+pcb,convertToBoard,设计 / opensubmenu-boardshape,根据选中生成板子形状,Generate Board Shape from Selection,menu,edit,1,1,0
+pcb,convertToLineFromBoard,设计 / opensubmenu-boardshape,根据板子形状生成线条,Generate Lines from Board Shape,menu,edit,1,1,0
+pcb,ref_designator_annotate,设计,分配位号...,Annotate Designator...,menu,edit,1,1,0
+pcb,crossProbe,设计,交叉选择...,Cross Probe...,menu,view,1,0,0
+pcb,switchCrossProbeMode,设计,交叉选择模式,Cross Probe Mode,menu,view,1,0,0
+pcb,netClassManager,设计,网络类管理器...,Net Class Manager...,menu,dialog,1,0,0
+pcb,differentialPairManager,设计,差分对管理器...,Differential Pair Manager...,menu,dialog,1,0,0
+pcb,equalLengthGroupManager,设计,等长网络组管理器...,Equal Length Group Manager...,menu,dialog,1,0,0
+pcb,open-xsignalgroup,设计 / xNet...,创建xNet...,Create xNet...,menu,dialog,1,0,0
+pcb,xSignalGroupManager(Component),设计 / xNet...,根据元件创建xNet...,Create xNet Between Components...,menu,dialog,1,0,0
+pcb,xSignalGroupManager(Pad),设计 / xNet...,根据选择的焊盘创建xNet...,Create xNet from Selected Pads...,menu,dialog,1,0,0
+pcb,EditPadsPairGroupDialog,设计,焊盘对组管理器...,Pad Pair Group Manager...,menu,dialog,1,0,0
+pcb,updateComponent,设计,更新工程库...,Update Project Library...,menu,unavailable,0,0,0
+pcb,updateReuseBlock,设计,更新复用模块...,Update Reuse Block...,menu,unavailable,0,0,0
+pcb,resetUniqueId,设计,重置元件唯一ID...,Reset Component Unique ID...,menu,unavailable,0,0,0
+pcb,draw(track),布线,单路布线,Single Routing,menu,tool,1,0,0
+pcb,draw(stretchtrack),布线,拉伸导线,Stretch Track,menu,tool,1,0,0
+pcb,draw(difftrack),布线,差分对布线,Differential Pair Routing,menu,tool,1,0,0
+pcb,draw(multiTrack),布线,多路布线,Multiple Routing,menu,tool,1,0,0
+pcb,equalLengthTuning,布线,等长调节,Equal Length Tuning,menu,tool,1,0,0
+pcb,diffPairEqualLengthTuning,布线,差分对等长调节,Differential Pair Equal Length Tuning,menu,tool,1,0,0
+pcb,pcbOptimizedPath,布线,优化选中导线,Gloss Selected Track,menu,edit,1,1,0
+pcb,auto-routing,布线,自动布线...,Auto Routing...,menu,dialog,1,0,0
+pcb,autoRouting(ALL_NETS),布线 / 自动布线...,所有网络,All Nets,menu,unavailable,0,0,0
+pcb,autoRouting(SELECTED_NETS),布线 / 自动布线...,所选网络,Selected Nets,menu,unavailable,0,0,0
+pcb,autoRouting(SELECTED_COMPONENT_NETS),布线 / 自动布线...,所选器件网络,Selected Component Nets,menu,unavailable,0,0,0
+pcb,pcbBatchFanout,布线,扇出布线...,Fanout Routing...,menu,dialog,1,0,0
+pcb,routeMode(WIRING_MODE_PUSHAWAY),布线 / 布线模式,推挤,Push,menu,tool,1,0,0
+pcb,routeMode(WIRING_MODE_SURROUND_AND_PUSHAWAY),布线 / 布线模式,环绕并推挤,Around & Push,menu,tool,1,0,0
+pcb,routeMode(WIRING_MODE_SURROUND),布线 / 布线模式,环绕,Around,menu,tool,1,0,0
+pcb,routeMode(WIRING_MODE_OBSTRUCT),布线 / 布线模式,阻挡,Block,menu,tool,1,0,0
+pcb,routeMode(WIRING_MODE_IGNORE),布线 / 布线模式,忽略,Ignore,menu,tool,1,0,0
+pcb,routeLine(WIRING_CORNER_LINE45),布线 / 布线拐角,线条45°,Line 45°,menu,tool,1,0,0
+pcb,routeLine(WIRING_CORNER_LINE90),布线 / 布线拐角,线条90°,Line 90°,menu,tool,1,0,0
+pcb,routeLine(WIRING_CORNER_ARC45),布线 / 布线拐角,圆弧45°,Arc 45°,menu,tool,1,0,0
+pcb,routeLine(WIRING_CORNER_ARC90),布线 / 布线拐角,圆弧90°,Arc 90°,menu,tool,1,0,0
+pcb,routeLine(WIRING_CORNER_ARC),布线 / 布线拐角,圆弧自由角度,Arc Free Angle,menu,tool,1,0,0
+pcb,routeLine(WIRING_CORNER_FREEANGLE),布线 / 布线拐角,线条自由角度,Line Free Angle,menu,tool,1,0,0
+pcb,removeLoop,布线,移除回路,Remove Loop,menu,edit,1,1,0
+pcb,unrouteClearConnect,布线 / 清除布线,连接,Connection,menu,edit,1,1,0
+pcb,unrouteClearNetwork,布线 / 清除布线,网络,Net,menu,edit,1,1,0
+pcb,clearAllRoute,布线 / 清除布线,全部,All,menu,unavailable,0,0,0
+pcb,autoLayout,布局,自动元件布局,Auto Component Placement,menu,unavailable,0,0,0
+pcb,openAutoDesignatorPlacementDlg,布局,自动位号布局...,Auto Designator Placement...,menu,dialog,1,0,0
+pcb,groupSelected,布局 / 组合,组合选中,Group Selected,menu,edit,1,1,0
+pcb,joinGroup,布局 / 组合,加入组合,Join Group,menu,edit,1,1,0
+pcb,reuseLayoutRoute,布局 / 组合,复用布局布线,Reuse Layout Route,menu,edit,1,1,0
+pcb,ungroupSelected,布局 / 组合,取消组合,Ungroup Selected,menu,edit,1,1,0
+pcb,ungroupAll,布局 / 组合,取消全部组合,Ungroup All,menu,unavailable,0,0,0
+pcb,set-attr-text-position,布局,属性位置...,Property Location...,menu,edit,1,1,0
+pcb,swapLocation,布局,互换位置,Swap Location,menu,edit,1,1,0
+pcb,flip2OppositeSide,布局,翻面,Flip to Opposite Side,menu,edit,1,1,0
+pcb,absoluteOffset,布局 / 偏移,绝对偏移...,Absolute Offset...,menu,edit,1,1,0
+pcb,relativeOffset,布局 / 偏移,相对偏移...,Relative Offset...,menu,edit,1,1,0
+pcb,align_left,布局 / 对齐,左对齐,Align Left,menu,edit,1,1,0
+pcb,align_right,布局 / 对齐,右对齐,Align Right,menu,edit,1,1,0
+pcb,align_top,布局 / 对齐,顶部对齐,Align Top,menu,edit,1,1,0
+pcb,align_bottom,布局 / 对齐,底部对齐,Align Bottom,menu,edit,1,1,0
+pcb,checkIfSelectAlignRefObject,布局 / 对齐,选择参考对象,Select the Reference Object,menu,edit,1,1,0
+pcb,align_horizontal_center,布局 / 对齐,左右居中,Align Horizontal Centers,menu,edit,1,1,0
+pcb,align_vertical_center,布局 / 对齐,上下居中,Align Vertical Centers,menu,edit,1,1,0
+pcb,checkIfSelectAlignRefObjectForCenters,布局 / 对齐,选择参考对象,Select the Reference Object,menu,edit,1,1,0
+pcb,align_grid,布局 / 对齐,对齐网格,Align Grid,menu,edit,1,1,0
+pcb,distribute_horizontal_equidistant,布局 / 分布,水平等距分布,Distribute Horizontally,menu,edit,1,1,0
+pcb,distribute_vertical_equidistant,布局 / 分布,垂直等距分布,Distribute Vertically,menu,edit,1,1,0
+pcb,distribute_left_side_edge_equidistant,布局 / 分布,左边沿等距分布,Distribute Left Edges Equidistantly,menu,edit,1,1,0
+pcb,distribute_top_side_edge_equidistant,布局 / 分布,上边沿等距分布,Distribute Top Edges Equidistantly,menu,edit,1,1,0
+pcb,distribute_horizontal_by_center_distance,布局 / 分布,水平指定中心间距分布...,Distribute Horizontally by Center Distance...,menu,edit,1,1,0
+pcb,distribute_vertical_by_center_distance,布局 / 分布,垂直指定中心间距分布...,Distribute Vertically by Center Distance...,menu,edit,1,1,0
+pcb,distribute_horizontal_by_edges_distance,布局 / 分布,水平指定边沿间距分布...,Distribute Horizontally by Edges Distance...,menu,edit,1,1,0
+pcb,distribute_vertical_by_edges_distance,布局 / 分布,垂直指定边沿间距分布...,Distribute Vertically by Edges Distance...,menu,edit,1,1,0
+pcb,distribute,布局 / 分布,阵列分布...,Distribute Array...,menu,edit,1,1,0
+pcb,component_distribute_by_region,布局 / 分布,元件区域分布,Component Distribute By Region,menu,edit,1,1,0
+pcb,rotate_left,布局 / 旋转,左向旋转,Rotate Left,menu,edit,1,1,0
+pcb,rotate_right,布局 / 旋转,右向旋转,Rotate Right,menu,edit,1,1,0
+pcb,rotate_reference_point,布局 / 旋转,参考点旋转,Rotate By Reference Point,menu,edit,1,1,0
+pcb,fliph,布局 / 翻转,左右翻转,Flip Right and Left,menu,edit,1,1,0
+pcb,flipv,布局 / 翻转,上下翻转,Flip Up and Down,menu,edit,1,1,0
+pcb,fliph_reference_point,布局 / 翻转,参考点左右翻转,Flip Right and Left by Reference Point,menu,edit,1,1,0
+pcb,flipv_reference_point,布局 / 翻转,参考点上下翻转,Flip Up and Down by Reference Point,menu,edit,1,1,0
+pcb,MeasureDistance,工具 / 测量,测量距离,Measure Distance,menu,tool,1,0,0
+pcb,MeasureObjectDistance,工具 / 测量,测量对象,Measure Object,menu,tool,1,0,0
+pcb,clearMeasureResults,工具 / 测量,清除测量结果,Clear Measure Results,menu,view,1,0,0
+pcb,teardrop,工具,泪滴...,Teardrop...,menu,edit,1,1,0
+pcb,openPanelizeDlg,工具,拼板...,Panelize...,menu,dialog,1,0,0
+pcb,openMergeBoardsDlg,工具,合板...,Merge Boards...,menu,dialog,1,0,0
+pcb,removeUnusedPadDlg,工具,移除未使用的焊盘...,Remove Unused Pad...,menu,dialog,1,0,0
+pcb,log-tool,工具,日志...,Log...,menu,dialog,1,0,0
+pcb,connectPads,工具,连接焊盘,Connect Pads,menu,edit,1,1,0
+pcb,openDeviceManager,工具,器件管理器...,Device Manager...,menu,dialog,1,0,0
+pcb,openDeviceStandardizationTab,工具,器件标准化...,Device Standardization...,menu,dialog,1,0,0
+pcb,openIpcDac2552Dlg,工具,IPC/DAC-2552属性...,IPC/DAC-2552 Properties...,menu,dialog,1,0,0
+pcb,layerOptionsSet,工具,图层管理器...,Layer Manager...,menu,dialog,1,0,0
+pcb,viewCopperAreaManager,工具,铺铜管理器...,Copper Manager...,menu,dialog,1,0,0
+pcb,view3DModelManager,工具,3D模型管理器...,3D Model Manager...,menu,dialog,1,0,0
+pcb,viewPinDelayManager,工具,引脚延迟管理器...,Pin Delay Manager...,menu,dialog,1,0,0
+pcb,Swap,工具,互换,Swap,menu,edit,1,1,0
+pcb,PinSwap,工具 / 互换,引脚交换,Pin Swap,menu,edit,1,1,0
+pcb,DifferentialPairSwap,工具 / 互换,差分对交换,Differential Pair Swap,menu,edit,1,1,0
+pcb,PinSwapConfigure,工具 / 互换,引脚交换配置...,Pin Swap Configure...,menu,dialog,1,0,0
+pcb,runRegisteredExtensionFn(builtin64cb04221b36f19b0d39f468a.openCircuitCalulatorPCBDlg),工具,电路计算器...,Circuit Calculator...,menu,unavailable,0,0,0
+pcb,viewBomMatchingTool,工具,嘉立创SMT选型工具...,JLCPCB SMT Part Selection Tool...,menu,unavailable,0,0,0
+pcb,viewSolderingAssistance,工具,焊接辅助工具...,Soldering Assistance Tool...,menu,unavailable,0,0,0
+pcb,openPcbComparisonDlg,工具,PCB对比...,PCB Comparison...,menu,dialog,1,0,0
+pcb,compareNetlist,工具,网表对比...,Netlist Comparison...,menu,dialog,1,0,0
+pcb,bom_order_parts,导出,立创商城元件下单...,Order Parts at LCSC...,menu,unavailable,0,0,0
+pcb,bom_order_parts_smt,导出,嘉立创SMT备料下单...,Order SMT Parts at JLCPCB...,menu,unavailable,0,0,0
+pcb,orderPCB,导出,PCB/FPC一键打样...,PCB/FPC One-Click Prototyping...,menu,unavailable,0,0,0
+pcb,openJlcPcbLayoutServiceSelectDialog,导出,嘉立创Layout下单...,Order PCB Layout at JLCPCB...,menu,unavailable,0,0,0
+pcb,order3DShell,导出,嘉立创3D外壳下单...,Order 3D Shell at JLC3DP...,menu,unavailable,0,0,0
+pcb,pcb_fabrication,导出,PCB制板文件(Gerber)...,PCB Fabrication File(Gerber)...,menu,edit,1,1,0
+pcb,pcb_export_coordinate_file,导出,坐标文件(CPL)...,Pick and Place File(CPL)... ,menu,edit,1,1,0
+pcb,exportBOM,导出,物料清单(BOM)...,Bill of Materials(BOM)...,menu,edit,1,1,0
+pcb,pcb_IPC-D-356A,导出,IPC-D-356A...,IPC-D-356A...,menu,edit,1,1,0
+pcb,pcb_odb++,导出,ODB++...,ODB++...,menu,edit,1,1,0
+pcb,exportInteractiveBOM,导出,交互式BOM...,Interactive BOM...,menu,edit,1,1,0
+pcb,exportFlyingProbeFile,导出,飞针测试文件...,Flying Probe Testing File...,menu,edit,1,1,0
+pcb,export3DFile,导出,3D文件...,3D File...,menu,edit,1,1,0
+pcb,export3DShellFile,导出,3D外壳文件...,3D Shell File...,menu,edit,1,1,0
+pcb,exportTestPointReport,导出,测试点报告...,Test Point Report...,menu,edit,1,1,0
+pcb,export(filePdf),导出,PDF...,PDF...,menu,edit,1,1,0
+pcb,export(fileImage),导出,PNG...,PNG...,menu,edit,1,1,0
+pcb,openDxfExportDlg,导出,DXF...,DXF...,menu,dialog,1,0,0
+pcb,exportNetlist,导出,网表文件...,Netlist Files...,menu,edit,1,1,0
+pcb,export(altium),导出,Altium Designer...,Altium Designer...,menu,edit,1,1,0
+pcb,export(pads),导出,PADS...,PADS...,menu,edit,1,1,0
+pcb,exportSpecctraFile,导出,自动布线(DSN)...,Auto Router(DSN)...,menu,edit,1,1,0
+pcb,export(disa-4001),导出,T/DISA 4001...,T/DISA 4001...,menu,edit,1,1,0
+pcb,viewPCBInformation,导出,PCB 信息...,PCB Information...,menu,dialog,1,0,0
+pcb,command-tool,高级,运行命令...,Run Command...,menu,unavailable,0,0,0
+pcb,runScript,高级,运行脚本...,Run Script...,menu,unavailable,0,0,0
+pcb,scriptList,高级,脚本列表,Script List,menu,unavailable,0,0,0
+pcb,showExtensionsManager,高级,扩展管理器...,Extensions Manager...,menu,dialog,1,0,0
+pcb,runRegisteredExtensionFn(fa11063fef3a46ff9bd994b4f716c57d.showStatus),高级 / fa11063fef3a46ff9bd994b4f716c57d|cePcb,桥接状态,桥接状态,menu,unavailable,0,0,0
+pcb,runRegisteredExtensionFn(fa11063fef3a46ff9bd994b4f716c57d.pairReadOnly),高级 / fa11063fef3a46ff9bd994b4f716c57d|cePcb,连接本机 MCP（只读）,连接本机 MCP（只读）,menu,unavailable,0,0,0
+pcb,runRegisteredExtensionFn(fa11063fef3a46ff9bd994b4f716c57d.pairCopies),高级 / fa11063fef3a46ff9bd994b4f716c57d|cePcb,连接本机 MCP（允许副本写入）,连接本机 MCP（允许副本写入）,menu,unavailable,0,0,0
+pcb,runRegisteredExtensionFn(fa11063fef3a46ff9bd994b4f716c57d.disconnectOnline),高级 / fa11063fef3a46ff9bd994b4f716c57d|cePcb,断开本机 MCP,断开本机 MCP,menu,unavailable,0,0,0
+pcb,runRegisteredExtensionFn(fa11063fef3a46ff9bd994b4f716c57d.pinReviewSource),高级 / fa11063fef3a46ff9bd994b4f716c57d|cePcb,记录当前板为原图,记录当前板为原图,menu,unavailable,0,0,0
+pcb,runRegisteredExtensionFn(fa11063fef3a46ff9bd994b4f716c57d.compareReviewBoard),高级 / fa11063fef3a46ff9bd994b4f716c57d|cePcb,与原图对比,与原图对比,menu,unavailable,0,0,0
+pcb,commonButtonsSetting(SYSTEM),设置 / 系统,通用,General,menu,dialog,1,0,0
+pcb,commonButtonsSetting(CATEGORY),设置 / 系统,分类,Category,menu,dialog,1,0,0
+pcb,commonButtonsSetting(BASE_LIBRARY),设置 / 系统,常用库,Common Library,menu,dialog,1,0,0
+pcb,commonButtonsSetting(CANVAS),设置 / 原理图/符号/仿真,通用,General,menu,dialog,1,0,0
+pcb,commonButtonsSetting(OBJECT),设置 / 原理图/符号/仿真,主题,Theme,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PCB_FOOTPRINT),设置 / PCB/封装,通用,General,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PCB_THEME),设置 / PCB/封装,主题,Theme,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PCB_SHOW),设置 / PCB/封装,显示,Display,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PCB_COMM_GRID_SIZE),设置 / PCB/封装,常用网格/栅格尺寸设置,Common Grid/Snap Size Setting,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PCB_COMM_TRACK_WIDTH),设置 / PCB/封装,常用线宽设置,Common Track Width Setting,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PCB_COMM_VIA_SIZE),设置 / PCB/封装,常用过孔尺寸设置,Common Via Size Setting,menu,dialog,1,0,0
+pcb,commonButtonsSetting(ADSORPTION),设置 / PCB/封装,吸附,Snap,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PANEL_CANVAS),设置 / 面板,通用,General,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PANEL_THEME),设置 / 面板,主题,Theme,menu,dialog,1,0,0
+pcb,commonButtonsSetting(COMM_TYPEFACE),设置,常用字体,Common Font Family,menu,dialog,1,0,0
+pcb,commonButtonsSetting(DESIGN),设置,图纸,Drawing,menu,dialog,1,0,0
+pcb,commonButtonsSetting(PROPERTY),设置,属性,Property,menu,dialog,1,0,0
+pcb,commonButtonsSetting(HOTKEY),设置,快捷键,Hotkey,menu,dialog,1,0,0
+pcb,commonButtonsSetting(CUSTOM_TOOLBAR),设置,顶部工具栏,Top Toolbar,menu,dialog,1,0,0
+pcb,commonButtonsSetting(SAVE),设置,保存,Save,menu,dialog,1,0,0
+pcb,commonButtonsSetting(CLIENT),设置,客户端,Client,menu,dialog,1,0,0
+pcb,openProjectSettingDialog,设置,工程设置...,Project Setting...,menu,dialog,1,0,0
+pcb,show_help_file(community),帮助,社区,Community,menu,unavailable,0,0,0
+pcb,tutorials,帮助,教程,Tutorials,menu,unavailable,0,0,0
+pcb,show_help_file(feedback),帮助,反馈,Feedback,menu,unavailable,0,0,0
+pcb,show_help_file(contact),帮助,联系,Contact,menu,unavailable,0,0,0
+pcb,show_about,帮助,关于...,About...,menu,dialog,1,0,0
+pcb,show_videocapture,帮助,视频录制...,Video Capture...,menu,unavailable,0,0,0
+pcb,show_performancetool,帮助,性能诊断...,Performance Diagnostic...,menu,dialog,1,0,0
+schematic,new_project,文件 / 新建,工程...,Project...,menu,edit,1,1,0
+schematic,new_board,文件 / 新建,板,Board,menu,edit,1,1,0
+schematic,new_schematic,文件 / 新建,原理图,Schematic,menu,edit,1,1,0
+schematic,new_page,文件 / 新建,图页,Page,menu,edit,1,1,0
+schematic,new_PCB,文件 / 新建,PCB,PCB,menu,edit,1,1,0
+schematic,new_Panel,文件 / 新建,面板,Panel,menu,edit,1,1,0
+schematic,new_Simulation,文件 / 新建,仿真...,Simulate...,menu,edit,1,1,0
+schematic,new_library,文件 / 新建,库...,Library...,menu,edit,1,1,0
+schematic,new_device,文件 / 新建,器件...,Device...,menu,edit,1,1,0
+schematic,new_footprint,文件 / 新建,封装...,Footprint...,menu,edit,1,1,0
+schematic,new_3D_model,文件 / 新建,3D模型...,3D Model...,menu,edit,1,1,0
+schematic,new_Sim_Model,文件 / 新建,仿真模型...,Sim Model...,menu,edit,1,1,0
+schematic,new_CBB,文件 / 新建,复用模块...,Reuse Block...,menu,edit,1,1,0
+schematic,open_create_panel_lib_dialog,文件 / 新建,面板库...,Panel Lib...,menu,dialog,1,0,0
+schematic,openProject,文件,打开工程...,Open Project...,menu,dialog,1,0,0
+schematic,file_save,文件,保存,Save,menu,unavailable,0,0,0
+schematic,save_all,文件,保存全部,Save All,menu,unavailable,0,0,0
+schematic,projectSaveAsCloud,文件 / 另存为,工程另存为...,Project Save as...,menu,unavailable,0,0,0
+schematic,projectSaveAsLocal,文件 / 另存为,工程另存为(本地)...,Project Save as (Local)...,menu,edit,1,1,0
+schematic,docSaveAsCloud,文件 / 另存为,文档另存为...,Document Save as...,menu,unavailable,0,0,0
+schematic,docSaveAsLocal,文件 / 另存为,文档另存为(本地)...,Document Save as (Local)...,menu,edit,1,1,0
+schematic,bsSaveAsCloud,文件 / 另存为,另存为复用模块...,Save as Reuse Block...,menu,unavailable,0,0,0
+schematic,bsSaveAsLocal,文件 / 另存为,另存为复用模块(本地)...,Save as Reuse Block (Local)...,menu,edit,1,1,0
+schematic,projectsBackup,文件,工程备份,Project Backup,menu,edit,1,1,0
+schematic,backup,文件 / 工程备份,创建备份...,New Backup...,menu,edit,1,1,0
+schematic,backup_project,文件 / 工程备份,备份管理...,Backup Management...,menu,edit,1,1,0
+schematic,importDXF,文件 / 导入,DXF...,DXF...,menu,edit,1,1,0
+schematic,insertImage,文件 / 导入,图片...,Image...,menu,edit,1,1,0
+schematic,importFile(easyeda),文件 / 导入,嘉立创EDA(标准版)...,JLCEDA(Standard)...,menu,edit,1,1,0
+schematic,importEDAPro,文件 / 导入,嘉立创EDA(专业版)...,JLCEDA(Professional)...,menu,edit,1,1,0
+schematic,importFile(altium),文件 / 导入,Altium Designer...,Altium Designer...,menu,edit,1,1,0
+schematic,importFile(allegro_orcad),文件 / 导入,Allegro/OrCad...,Allegro/OrCad...,menu,edit,1,1,0
+schematic,importFile(eagle),文件 / 导入,EAGLE...,EAGLE...,menu,edit,1,1,0
+schematic,importFile(kicad),文件 / 导入,KiCad...,KiCad...,menu,edit,1,1,0
+schematic,importFile(pads),文件 / 导入,PADS/PADS Pro...,PADS/PADS Pro...,menu,edit,1,1,0
+schematic,importFile(protel),文件 / 导入,Protel...,Protel...,menu,edit,1,1,0
+schematic,importFile(ltspice),文件 / 导入,LTspice...,LTspice...,menu,edit,1,1,0
+schematic,importFile(disa-4001),文件 / 导入,T/DISA 4001...,T/DISA 4001...,menu,edit,1,1,0
+schematic,importNetlist,文件 / 导入,导入网表...,Import Netlist...,menu,edit,1,1,0
+schematic,printPDF,文件,打印...,Print...,menu,edit,1,1,0
+schematic,closeProject,文件,关闭全部,Close All,menu,unavailable,0,0,0
+schematic,source(easyEDA),文件,文件源码...,File Source...,menu,dialog,1,0,0
+schematic,undo,编辑,撤销,Undo,menu,edit,1,1,0
+schematic,redo,编辑,重做,Redo,menu,edit,1,1,0
+schematic,repeat,编辑,重复动作,Repeat,menu,edit,1,1,0
+schematic,copy,编辑,复制,Copy,menu,edit,1,1,0
+schematic,cut,编辑,剪切,Cut,menu,edit,1,1,0
+schematic,paste,编辑,粘贴,Paste,menu,edit,1,1,0
+schematic,copyToSvg,编辑 / copyToImage,复制为SVG,Copy as SVG,menu,edit,1,1,0
+schematic,copyToPng,编辑 / copyToImage,复制为PNG,Copy as PNG,menu,edit,1,1,0
+schematic,MOVE_BY_CENTER_POINT,编辑 / 移动,根据中心移动,Move by Center Point,menu,edit,1,1,0
+schematic,MOVE_BY_ORIGIN_POINT,编辑 / 移动,根据原点移动,Move by Origin Point,menu,edit,1,1,0
+schematic,MOVE_BY_REFERENCE_POINT,编辑 / 移动,根据参考点移动,Move by Reference Point,menu,edit,1,1,0
+schematic,delete,编辑 / 删除,已选,Selected,menu,edit,1,1,0
+schematic,delete-target,编辑 / 删除,对象...,Objects...,menu,edit,1,1,0
+schematic,delete-all,编辑 / 删除,全部,All,menu,unavailable,0,0,0
+schematic,toggleAdsorb,编辑,吸附,Snap,menu,view,1,0,0
+schematic,select_all,编辑 / 选择对象,全部,All,menu,view,1,0,0
+schematic,rectangleInside,编辑 / 选择对象,矩形内部,Rectangle Inside,menu,view,1,0,0
+schematic,rectangleOutside,编辑 / 选择对象,矩形外部,Rectangle Outside,menu,view,1,0,0
+schematic,polygonInside,编辑 / 选择对象,多边形内部,Polygon Inside,menu,view,1,0,0
+schematic,polygonOutside,编辑 / 选择对象,多边形外部,Polygon Outside,menu,view,1,0,0
+schematic,lineTouched,编辑 / 选择对象,接触到线条的,Line Touched,menu,view,1,0,0
+schematic,connectedCopper,编辑 / 选择对象,连接的铜皮,Connected Copper,menu,view,1,0,0
+schematic,continuousSelection,编辑 / 选择对象,切换选择,Toggle Selection,menu,view,1,0,0
+schematic,editArray,编辑,阵列对象...,Array Objects...,menu,edit,1,1,0
+schematic,findObjects,编辑,查找替换...,Find and Replace...,menu,dialog,1,0,0
+schematic,findSimilar,编辑,查找相似对象...,Find Similar Objects...,menu,dialog,1,0,0
+schematic,goto_component,编辑 / Goto,元件...,Component...,menu,dialog,1,0,0
+schematic,goto_coordinate,编辑 / Goto,坐标点...,Coordinate...,menu,dialog,1,0,0
+schematic,goto_canvas_origin,编辑 / Goto,画布原点,Canvas Origin,menu,view,1,0,0
+schematic,goto_net,编辑 / Goto,网络...,Net...,menu,dialog,1,0,0
+schematic,goto_page,编辑 / Goto,图页...,Page...,menu,dialog,1,0,0
+schematic,zoom(in),视图,放大,Zoom In,menu,view,1,0,0
+schematic,zoom(out),视图,缩小,Zoom Out,menu,view,1,0,0
+schematic,fitview,视图,适应全部,Fit All in Window,menu,view,1,0,0
+schematic,adaptSelectionView,视图,适应选中,Fit Selection View,menu,view,1,0,0
+schematic,adaptAreaSelectionView,视图,适应框选,Fit Area Selection View,menu,view,1,0,0
+schematic,fullScreen,视图,全屏,Full Screen,menu,view,1,0,0
+schematic,unit(mm),视图 / 单位,mm,mm,menu,view,1,0,0
+schematic,unit(inch),视图 / 单位,inch,inch,menu,view,1,0,0
+schematic,switchGridType(dot),视图 / Grid Type-sch,网点,Grid Dot,menu,view,1,0,0
+schematic,switchGridType(line),视图 / Grid Type-sch,网格,Grid,menu,view,1,0,0
+schematic,switchGridType(not),视图 / Grid Type-sch,无,None,menu,view,1,0,0
+schematic,globalHighlightNetSelected,视图 / 高亮网络,高亮网络,Highlight Net,menu,view,1,0,0
+schematic,globalUnhighlightNetSelected,视图 / 高亮网络,取消高亮网络,Unhighlight Net,menu,view,1,0,0
+schematic,hoverHighlightNet,视图 / 高亮网络,悬浮导线高亮网络,Highlight Net while Hovering Wire,menu,view,1,0,0
+schematic,showRatline,视图,显示飞线,Show Ratline,menu,view,1,0,0
+schematic,toolbar_toggle(topbar),视图,顶部工具栏,Top Toolbar,menu,view,1,0,0
+schematic,toolbar_toggle(leftbar),视图,左侧面板,Left-Side Panel,menu,view,1,0,0
+schematic,toolbar_toggle(rightbar),视图,右侧面板,Right-Side Panel,menu,view,1,0,0
+schematic,toolbar_toggle(bottombar),视图,底部面板,Bottom-Side Panel,menu,view,1,0,0
+schematic,editTag,视图,浮动工具,Floating Tool,menu,edit,1,1,0
+schematic,horizontal_tile_tab,视图 / 窗口排列,水平平铺,Tile Horizontally,menu,view,1,0,0
+schematic,vertical_tile_tab,视图 / 窗口排列,垂直平铺,Tile Vertically,menu,view,1,0,0
+schematic,tile_all__tab,视图 / 窗口排列,平铺所有,Tile All,menu,view,1,0,0
+schematic,merge_all_tab,视图 / 窗口排列,合并所有,Merge All,menu,view,0,0,1
+schematic,showOrHideTab(project_list),视图 / 窗口,所有工程,All Projects,menu,view,1,0,0
+schematic,showOrHideTab(projectDesign),视图 / 窗口,工程设计,Project Design,menu,view,1,0,0
+schematic,showOrHideTab(basicLibrary),视图 / 窗口,常用库,Common Library,menu,view,1,0,0
+schematic,showOrHideTab(bottomBar),视图 / 窗口,库,Library,menu,view,1,0,0
+schematic,showOrHideTab(primaryLog),视图 / 窗口,日志,Log,menu,view,1,0,0
+schematic,showOrHideTab(device-standardization),视图 / 窗口,器件标准化,Device Standardization,menu,view,1,0,0
+schematic,showOrHideTab(drcPrimaryLog),视图 / 窗口,DRC,DRC,menu,view,1,0,0
+schematic,showOrHideTab(findResult),视图 / 窗口,查找结果,Find Results,menu,view,1,0,0
+schematic,showOrHideTab(propertyList),视图 / 窗口,属性清单,Property List,menu,view,1,0,0
+schematic,showOrHideTab(multi-attr),视图 / 窗口,属性,Property,menu,view,1,0,0
+schematic,showOrHideTab(multi-filter),视图 / 窗口,过滤,Filter,menu,view,1,0,0
+schematic,resetDragOutTab,视图 / 窗口,恢复默认,Reset Default,menu,view,1,0,0
+schematic,placeDevice,放置,器件/复用模块...,Device/Reuse Block...,menu,tool,1,0,0
+schematic,place_shortcut_device(resistor),放置 / 快捷器件,电阻,Resistor,menu,tool,1,0,0
+schematic,place_shortcut_device(capacitor),放置 / 快捷器件,电容,Capacitor,menu,tool,1,0,0
+schematic,place_shortcut_device(inductor),放置 / 快捷器件,电感,Inductor,menu,tool,1,0,0
+schematic,place_shortcut_device(diode),放置 / 快捷器件,二极管,Diode,menu,tool,1,0,0
+schematic,draw(wire),放置,导线,Wire,menu,tool,1,0,0
+schematic,draw(bus),放置,总线,Bus,menu,tool,1,0,0
+schematic,place_part(netlabel),放置,网络标签,Net Label,menu,tool,1,0,0
+schematic,place_special_part(short_symbol),放置,短接标识,Short Flag,menu,tool,1,0,0
+schematic,place_special_part(netflag_VCC),放置 / 网络标识,VCC,VCC,menu,tool,1,0,0
+schematic,place_special_part(netflag_5V),放置 / 网络标识,+5V,+5V,menu,tool,1,0,0
+schematic,place_special_part(netflag_gnD),放置 / 网络标识,地,GND,menu,tool,1,0,0
+schematic,place_special_part(netflag_GNd),放置 / 网络标识,模拟地,AGND,menu,tool,1,0,0
+schematic,place_special_part(netflag_gNd),放置 / 网络标识,保护地,PGND,menu,tool,1,0,0
+schematic,place_special_part(netport_IN),放置 / 网络端口,输入,IN,menu,tool,1,0,0
+schematic,place_special_part(netport_OUT),放置 / 网络端口,输出,OUT,menu,tool,1,0,0
+schematic,place_special_part(netport_BI),放置 / 网络端口,双向,BI,menu,tool,1,0,0
+schematic,place_special_part(offPageConnector_IN),放置 / 跨页连接标识,输入,IN,menu,tool,1,0,0
+schematic,place_special_part(offPageConnector_OUT),放置 / 跨页连接标识,输出,OUT,menu,tool,1,0,0
+schematic,place_special_part(offPageConnector_BI),放置 / 跨页连接标识,双向,BI,menu,tool,1,0,0
+schematic,place_part(noconnect),放置,非连接标识,No Connect Flag,menu,tool,1,0,0
+schematic,place_part(junction),放置,连接点标识,Junction Flag,menu,tool,1,0,0
+schematic,place_part(diffPairsFlag),放置,差分对标识,Differential Pairs Flag,menu,tool,1,0,0
+schematic,place_shortcut_device(test_point),放置,测试点,Test Point,menu,tool,1,0,0
+schematic,draw(maskRegion),放置,屏蔽区域,Mask Region,menu,tool,1,0,0
+schematic,openSetComponentMaskDialog,放置,元件屏蔽,Component Mask,menu,dialog,1,0,0
+schematic,draw(block),放置,复用模块,Reuse Block,menu,tool,1,0,0
+schematic,draw(polyline),放置,折线,Polyline,menu,tool,1,0,0
+schematic,draw(arc),放置,圆弧,Arc,menu,tool,1,0,0
+schematic,draw(bezier),放置,贝塞尔曲线,Bezier,menu,tool,1,0,0
+schematic,draw(circle),放置,圆形,Circle,menu,tool,1,0,0
+schematic,draw(ellipse),放置,椭圆,Ellipse,menu,tool,1,0,0
+schematic,draw(rect),放置,矩形,Rectangle,menu,tool,1,0,0
+schematic,showTextDialog,放置,文本,Text,menu,dialog,1,0,0
+schematic,editTable,放置,表格...,Table...,menu,edit,1,1,0
+schematic,importChangesFromSch,设计,更新/转换原理图到PCB,Update/Convert Schematic to PCB,menu,edit,1,1,0
+schematic,openJlcPcbLayoutServiceSelectDialog,设计,下单嘉立创Layout服务...,Order JLCPCB Layout Service...,menu,unavailable,0,0,0
+schematic,importChangesFromPcb,设计,从PCB导入变更,Import Changes from PCB,menu,edit,1,1,0
+schematic,generateOrUpdateBlockSymbol2,设计,生成/更新模块符号,Generate/Update Block Symbol,menu,unavailable,0,0,0
+schematic,openElecRule,设计,设计规则...,Design Rule...,menu,dialog,1,0,0
+schematic,checkERC,设计,检查DRC,Check DRC,menu,view,1,0,0
+schematic,ref_designator_annotate,设计,分配位号...,Annotate Designator...,menu,edit,1,1,0
+schematic,pcb_DRC,设计,PCB设计规则...,PCB Design Rule...,menu,dialog,1,0,0
+schematic,crossProbe,设计,交叉选择...,Cross Probe...,menu,view,1,0,0
+schematic,switchCrossProbeMode,设计,交叉选择模式,Cross Probe Mode,menu,view,1,0,0
+schematic,placeTransfer,设计,布局传递...,Placement Transfer...,menu,edit,1,1,0
+schematic,netClassManager,设计,网络类管理器...,Net Class Manager...,menu,dialog,1,0,0
+schematic,differentialPairManager,设计,差分对管理器...,Differential Pair Manager...,menu,dialog,1,0,0
+schematic,equalLengthGroupManager,设计,等长网络组管理器...,Equal Length Group Manager...,menu,dialog,1,0,0
+schematic,updateComponent,设计,更新工程库...,Update Project Library...,menu,unavailable,0,0,0
+schematic,updateReuseBlock,设计,更新复用模块...,Update Reuse Block...,menu,unavailable,0,0,0
+schematic,resetUniqueId,设计,重置元件唯一ID...,Reset Component Unique ID...,menu,unavailable,0,0,0
+schematic,openProjectSettingDialog,设计,工程设置...,Project Setting...,menu,dialog,1,0,0
+schematic,groupSelected,布局 / 组合,组合选中,Group Selected,menu,edit,1,1,0
+schematic,joinGroup,布局 / 组合,加入组合,Join Group,menu,edit,1,1,0
+schematic,removeFromGroup,布局 / 组合,移出组合,Remove From Group,menu,edit,1,1,0
+schematic,ungroupSelected,布局 / 组合,取消组合,Ungroup Selected,menu,edit,1,1,0
+schematic,ungroupAll,布局 / 组合,取消全部组合,Ungroup All,menu,unavailable,0,0,0
+schematic,set-attr-text-position,布局,属性位置...,Property Location...,menu,edit,1,1,0
+schematic,swapLocation,布局,互换位置,Swap Location,menu,edit,1,1,0
+schematic,align_left,布局 / 对齐,左对齐,Align Left,menu,edit,1,1,0
+schematic,align_right,布局 / 对齐,右对齐,Align Right,menu,edit,1,1,0
+schematic,align_top,布局 / 对齐,顶部对齐,Align Top,menu,edit,1,1,0
+schematic,align_bottom,布局 / 对齐,底部对齐,Align Bottom,menu,edit,1,1,0
+schematic,checkIfSelectAlignRefObject,布局 / 对齐,选择参考对象,Select the Reference Object,menu,edit,1,1,0
+schematic,align_horizontal_center,布局 / 对齐,左右居中,Align Horizontal Centers,menu,edit,1,1,0
+schematic,align_vertical_center,布局 / 对齐,上下居中,Align Vertical Centers,menu,edit,1,1,0
+schematic,checkIfSelectAlignRefObjectForCenters,布局 / 对齐,选择参考对象,Select the Reference Object,menu,edit,1,1,0
+schematic,align_grid,布局 / 对齐,对齐网格,Align Grid,menu,edit,1,1,0
+schematic,distribute_horizontal_equidistant,布局 / 分布,水平等距分布,Distribute Horizontally,menu,edit,1,1,0
+schematic,distribute_vertical_equidistant,布局 / 分布,垂直等距分布,Distribute Vertically,menu,edit,1,1,0
+schematic,distribute_left_side_edge_equidistant,布局 / 分布,左边沿等距分布,Distribute Left Edges Equidistantly,menu,edit,1,1,0
+schematic,distribute_top_side_edge_equidistant,布局 / 分布,上边沿等距分布,Distribute Top Edges Equidistantly,menu,edit,1,1,0
+schematic,distribute_horizontal_by_center_distance,布局 / 分布,水平指定中心间距分布...,Distribute Horizontally by Center Distance...,menu,edit,1,1,0
+schematic,distribute_vertical_by_center_distance,布局 / 分布,垂直指定中心间距分布...,Distribute Vertically by Center Distance...,menu,edit,1,1,0
+schematic,distribute_horizontal_by_edges_distance,布局 / 分布,水平指定边沿间距分布...,Distribute Horizontally by Edges Distance...,menu,edit,1,1,0
+schematic,distribute_vertical_by_edges_distance,布局 / 分布,垂直指定边沿间距分布...,Distribute Vertically by Edges Distance...,menu,edit,1,1,0
+schematic,distribute,布局 / 分布,阵列分布...,Distribute Array...,menu,edit,1,1,0
+schematic,component_distribute_by_region,布局 / 分布,元件区域分布,Component Distribute By Region,menu,edit,1,1,0
+schematic,rotate_ccw,布局 / 旋转,旋转...,Rotate...,menu,edit,1,1,0
+schematic,rotate_left,布局 / 旋转,左向旋转,Rotate Left,menu,edit,1,1,0
+schematic,rotate_right,布局 / 旋转,右向旋转,Rotate Right,menu,edit,1,1,0
+schematic,rotate_reference_point,布局 / 旋转,参考点旋转,Rotate By Reference Point,menu,edit,1,1,0
+schematic,fliph,布局 / 翻转,左右翻转,Flip Right and Left,menu,edit,1,1,0
+schematic,flipv,布局 / 翻转,上下翻转,Flip Up and Down,menu,edit,1,1,0
+schematic,fliph_reference_point,布局 / 翻转,参考点左右翻转,Flip Right and Left by Reference Point,menu,edit,1,1,0
+schematic,flipv_reference_point,布局 / 翻转,参考点上下翻转,Flip Up and Down by Reference Point,menu,edit,1,1,0
+schematic,raise_one_level,布局 / 层级,提升一层,Raise one level,menu,edit,1,1,0
+schematic,lower_one_level,布局 / 层级,降低一层,Lower one level,menu,edit,1,1,0
+schematic,bring_to_front,布局 / 层级,移到顶层,Bring to Front,menu,edit,1,1,0
+schematic,send_to_back,布局 / 层级,移到底层,Send to Back,menu,edit,1,1,0
+schematic,log-tool,工具,日志...,Log...,menu,dialog,1,0,0
+schematic,openFootPrintManager,工具,封装管理器...,Footprint Manager...,menu,dialog,1,0,0
+schematic,openDeviceManager,工具,器件管理器...,Device Manager...,menu,dialog,1,0,0
+schematic,openDeviceStandardizationTab,工具,器件标准化...,Device Standardization...,menu,dialog,1,0,0
+schematic,openAssemblyVariants,工具,装配变量...,Assembly Variants...,menu,dialog,1,0,0
+schematic,openIpcDac2552Dlg,工具,IPC/DAC-2552属性...,IPC/DAC-2552 Properties...,menu,dialog,1,0,0
+schematic,Swap,工具,互换,Swap,menu,edit,1,1,0
+schematic,PinSwap,工具 / 互换,引脚交换,Pin Swap,menu,edit,1,1,0
+schematic,PinSwapConfigure,工具 / 互换,引脚交换配置...,Pin Swap Configure...,menu,dialog,1,0,0
+schematic,runRegisteredExtensionFn(builtin64cb04221b36f19b0d39f468a.showSchCircuitCalculatorDialog),工具,电路计算器...,Circuit Calculator...,menu,unavailable,0,0,0
+schematic,compareNetlist,工具,网表对比...,Netlist Comparison...,menu,dialog,1,0,0
+schematic,compareSchematic,工具,原理图对比...,Schematic Comparison...,menu,dialog,1,0,0
+schematic,bom_order_parts,导出,立创商城元件下单...,Order Parts at LCSC...,menu,unavailable,0,0,0
+schematic,bom_order_parts_smt,导出,嘉立创SMT备料下单...,Order SMT Parts at JLCPCB...,menu,unavailable,0,0,0
+schematic,exportBOM,导出,物料清单(BOM)...,Bill of Materials(BOM)...,menu,edit,1,1,0
+schematic,export(filePdf),导出,PDF...,PDF...,menu,edit,1,1,0
+schematic,export(fileImage),导出,PNG...,PNG...,menu,edit,1,1,0
+schematic,export(fileSVG),导出,SVG...,SVG...,menu,edit,1,1,0
+schematic,openDxfExportDlg,导出,DXF...,DXF...,menu,dialog,1,0,0
+schematic,exportNetlist,导出,网表文件...,Netlist Files...,menu,edit,1,1,0
+schematic,export(altium),导出,Altium Designer...,Altium Designer...,menu,edit,1,1,0
+schematic,export(pads),导出,PADS...,PADS...,menu,edit,1,1,0
+schematic,export(disa-4001),导出,T/DISA 4001...,T/DISA 4001...,menu,edit,1,1,0
+schematic,export(SimulationList),导出,仿真网表...,Simulation Netlist...,menu,edit,1,1,0
+schematic,runScript,高级,运行脚本...,Run Script...,menu,unavailable,0,0,0
+schematic,scriptList,高级,脚本列表,Script List,menu,unavailable,0,0,0
+schematic,showExtensionsManager,高级,扩展管理器...,Extensions Manager...,menu,dialog,1,0,0
+schematic,commonButtonsSetting(SYSTEM),设置 / 系统,通用,General,menu,dialog,1,0,0
+schematic,commonButtonsSetting(CATEGORY),设置 / 系统,分类,Category,menu,dialog,1,0,0
+schematic,commonButtonsSetting(BASE_LIBRARY),设置 / 系统,常用库,Common Library,menu,dialog,1,0,0
+schematic,commonButtonsSetting(CANVAS),设置 / 原理图/符号/仿真,通用,General,menu,dialog,1,0,0
+schematic,commonButtonsSetting(OBJECT),设置 / 原理图/符号/仿真,主题,Theme,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PCB_FOOTPRINT),设置 / PCB/封装,通用,General,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PCB_THEME),设置 / PCB/封装,主题,Theme,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PCB_SHOW),设置 / PCB/封装,显示,Display,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PCB_COMM_GRID_SIZE),设置 / PCB/封装,常用网格/栅格尺寸设置,Common Grid/Snap Size Setting,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PCB_COMM_TRACK_WIDTH),设置 / PCB/封装,常用线宽设置,Common Track Width Setting,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PCB_COMM_VIA_SIZE),设置 / PCB/封装,常用过孔尺寸设置,Common Via Size Setting,menu,dialog,1,0,0
+schematic,commonButtonsSetting(ADSORPTION),设置 / PCB/封装,吸附,Snap,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PANEL_CANVAS),设置 / 面板,通用,General,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PANEL_THEME),设置 / 面板,主题,Theme,menu,dialog,1,0,0
+schematic,commonButtonsSetting(COMM_TYPEFACE),设置,常用字体,Common Font Family,menu,dialog,1,0,0
+schematic,commonButtonsSetting(DESIGN),设置,图纸,Drawing,menu,dialog,1,0,0
+schematic,commonButtonsSetting(PROPERTY),设置,属性,Property,menu,dialog,1,0,0
+schematic,commonButtonsSetting(HOTKEY),设置,快捷键,Hotkey,menu,dialog,1,0,0
+schematic,commonButtonsSetting(CUSTOM_TOOLBAR),设置,顶部工具栏,Top Toolbar,menu,dialog,1,0,0
+schematic,commonButtonsSetting(SAVE),设置,保存,Save,menu,dialog,1,0,0
+schematic,commonButtonsSetting(CLIENT),设置,客户端,Client,menu,dialog,1,0,0
+schematic,show_help_file(community),帮助,社区,Community,menu,unavailable,0,0,0
+schematic,tutorials,帮助,教程,Tutorials,menu,unavailable,0,0,0
+schematic,show_help_file(feedback),帮助,反馈,Feedback,menu,unavailable,0,0,0
+schematic,show_help_file(contact),帮助,联系,Contact,menu,unavailable,0,0,0
+schematic,show_about,帮助,关于...,About...,menu,dialog,1,0,0
+schematic,show_videocapture,帮助,视频录制...,Video Capture...,menu,unavailable,0,0,0
+schematic,show_performancetool,帮助,性能诊断...,Performance Diagnostic...,menu,dialog,1,0,0
+2d,new_project,文件 / 新建,工程...,Project...,menu,edit,1,1,0
+2d,new_library,文件 / 新建,库...,Library...,menu,edit,1,1,0
+2d,new_device,文件 / 新建,器件...,Device...,menu,edit,1,1,0
+2d,new_footprint,文件 / 新建,封装...,Footprint...,menu,edit,1,1,0
+2d,new_3D_model,文件 / 新建,3D模型...,3D Model...,menu,edit,1,1,0
+2d,openProject,文件,打开工程...,Open Project...,menu,dialog,1,0,0
+2d,closeProject,文件,关闭全部,Close All,menu,unavailable,0,0,0
+2d,zoom(in),视图,放大,Zoom In,menu,view,1,0,0
+2d,zoom(out),视图,缩小,Zoom Out,menu,view,1,0,0
+2d,fitview,视图,适应全部,Fit All in Window,menu,view,1,0,0
+2d,fullScreen,视图,全屏,Full Screen,menu,view,1,0,0
+2d,flipBoard,视图,翻转板子,Flip Board,menu,view,1,0,0
+2d,swithCoordinate(cartesian),视图 / 网格类型,直角坐标系,Cartesian Coordinate System,menu,view,1,0,0
+2d,swithCoordinate(polar),视图 / 网格类型,极坐标系,Polar Coordinate System,menu,view,1,0,0
+2d,switchGridType(outlets),视图 / 网格类型,网点,Grid Dot,menu,view,1,0,0
+2d,switchGridType(grid),视图 / 网格类型,网格,Grid,menu,view,1,0,0
+2d,switchGridType(none),视图 / 网格类型,无,None,menu,view,1,0,0
+2d,toolbar_toggle(topbar),视图,顶部工具栏,Top Toolbar,menu,view,1,0,0
+2d,toolbar_toggle(leftbar),视图,左侧面板,Left-Side Panel,menu,view,1,0,0
+2d,toolbar_toggle(rightbar),视图,右侧面板,Right-Side Panel,menu,view,1,0,0
+2d,toolbar_toggle(bottombar),视图,底部面板,Bottom-Side Panel,menu,view,1,0,0
+2d,horizontal_tile_tab,视图 / 窗口排列,水平平铺,Tile Horizontally,menu,view,1,0,0
+2d,vertical_tile_tab,视图 / 窗口排列,垂直平铺,Tile Vertically,menu,view,1,0,0
+2d,tile_all__tab,视图 / 窗口排列,平铺所有,Tile All,menu,view,1,0,0
+2d,merge_all_tab,视图 / 窗口排列,合并所有,Merge All,menu,view,0,0,1
+2d,showOrHideTab(project_list),视图 / 窗口,所有工程,All Projects,menu,view,1,0,0
+2d,showOrHideTab(projectDesign),视图 / 窗口,工程设计,Project Design,menu,view,1,0,0
+2d,showOrHideTab(basicLibrary),视图 / 窗口,常用库,Common Library,menu,view,1,0,0
+2d,showOrHideTab(bottomBar),视图 / 窗口,库,Library,menu,view,1,0,0
+2d,showOrHideTab(primaryLog),视图 / 窗口,日志,Log,menu,view,1,0,0
+2d,showOrHideTab(multi-attr),视图 / 窗口,属性,Property,menu,view,1,0,0
+2d,resetDragOutTab,视图 / 窗口,恢复默认,Reset Default,menu,view,1,0,0
+2d,export(fileImage),导出,PNG...,PNG...,menu,edit,1,1,0
+2d,runScript,高级,运行脚本...,Run Script...,menu,unavailable,0,0,0
+2d,scriptList,高级,脚本列表,Script List,menu,unavailable,0,0,0
+2d,showExtensionsManager,高级,扩展管理器...,Extensions Manager...,menu,dialog,1,0,0
+2d,commonButtonsSetting(SYSTEM),设置 / 系统,通用,General,menu,dialog,1,0,0
+2d,commonButtonsSetting(CATEGORY),设置 / 系统,分类,Category,menu,dialog,1,0,0
+2d,commonButtonsSetting(BASE_LIBRARY),设置 / 系统,常用库,Common Library,menu,dialog,1,0,0
+2d,commonButtonsSetting(CANVAS),设置 / 原理图/符号/仿真,通用,General,menu,dialog,1,0,0
+2d,commonButtonsSetting(OBJECT),设置 / 原理图/符号/仿真,主题,Theme,menu,dialog,1,0,0
+2d,commonButtonsSetting(PCB_FOOTPRINT),设置 / PCB/封装,通用,General,menu,dialog,1,0,0
+2d,commonButtonsSetting(PCB_THEME),设置 / PCB/封装,主题,Theme,menu,dialog,1,0,0
+2d,commonButtonsSetting(PCB_SHOW),设置 / PCB/封装,显示,Display,menu,dialog,1,0,0
+2d,commonButtonsSetting(PCB_COMM_GRID_SIZE),设置 / PCB/封装,常用网格/栅格尺寸设置,Common Grid/Snap Size Setting,menu,dialog,1,0,0
+2d,commonButtonsSetting(PCB_COMM_TRACK_WIDTH),设置 / PCB/封装,常用线宽设置,Common Track Width Setting,menu,dialog,1,0,0
+2d,commonButtonsSetting(PCB_COMM_VIA_SIZE),设置 / PCB/封装,常用过孔尺寸设置,Common Via Size Setting,menu,dialog,1,0,0
+2d,commonButtonsSetting(ADSORPTION),设置 / PCB/封装,吸附,Snap,menu,dialog,1,0,0
+2d,commonButtonsSetting(PANEL_CANVAS),设置 / 面板,通用,General,menu,dialog,1,0,0
+2d,commonButtonsSetting(PANEL_THEME),设置 / 面板,主题,Theme,menu,dialog,1,0,0
+2d,commonButtonsSetting(COMM_TYPEFACE),设置,常用字体,Common Font Family,menu,dialog,1,0,0
+2d,commonButtonsSetting(DESIGN),设置,图纸,Drawing,menu,dialog,1,0,0
+2d,commonButtonsSetting(PROPERTY),设置,属性,Property,menu,dialog,1,0,0
+2d,commonButtonsSetting(HOTKEY),设置,快捷键,Hotkey,menu,dialog,1,0,0
+2d,commonButtonsSetting(CUSTOM_TOOLBAR),设置,顶部工具栏,Top Toolbar,menu,dialog,1,0,0
+2d,commonButtonsSetting(SAVE),设置,保存,Save,menu,dialog,1,0,0
+2d,commonButtonsSetting(CLIENT),设置,客户端,Client,menu,dialog,1,0,0
+2d,openProjectSettingDialog,设置,工程设置...,Project Setting...,menu,dialog,1,0,0
+2d,show_help_file(community),帮助,社区,Community,menu,unavailable,0,0,0
+2d,tutorials,帮助,教程,Tutorials,menu,unavailable,0,0,0
+2d,show_help_file(feedback),帮助,反馈,Feedback,menu,unavailable,0,0,0
+2d,show_help_file(contact),帮助,联系,Contact,menu,unavailable,0,0,0
+2d,show_about,帮助,关于...,About...,menu,dialog,1,0,0
+2d,show_videocapture,帮助,视频录制...,Video Capture...,menu,unavailable,0,0,0
+2d,show_performancetool,帮助,性能诊断...,Performance Diagnostic...,menu,dialog,1,0,0
+2d,save_all,Toolbar / 保存全部,保存全部,Save All,toolbar,unavailable,0,0,0
+2d,toggleView(importChanges),Toolbar / 导入更新,导入更新,Import Changes,toolbar,unavailable,0,0,0
+3d,new_project,文件 / 新建,工程...,Project...,menu,edit,1,1,0
+3d,new_library,文件 / 新建,库...,Library...,menu,edit,1,1,0
+3d,new_device,文件 / 新建,器件...,Device...,menu,edit,1,1,0
+3d,new_footprint,文件 / 新建,封装...,Footprint...,menu,edit,1,1,0
+3d,new_3D_model,文件 / 新建,3D模型...,3D Model...,menu,edit,1,1,0
+3d,open_create_panel_lib_dialog,文件 / 新建,面板库...,Panel Lib...,menu,dialog,1,0,0
+3d,openProject,文件,打开工程...,Open Project...,menu,dialog,1,0,0
+3d,file_save,文件,保存,Save,menu,unavailable,0,0,0
+3d,save_all,文件,保存全部,Save All,menu,unavailable,0,0,0
+3d,projectsBackup,文件,工程备份,Project Backup,menu,edit,1,1,0
+3d,backup,文件 / 工程备份,创建备份...,New Backup...,menu,edit,1,1,0
+3d,backup_project,文件 / 工程备份,备份管理...,Backup Management...,menu,edit,1,1,0
+3d,closeProject,文件,关闭全部,Close All,menu,unavailable,0,0,0
+3d,set3DPreviewMode(native),视图,原生模式,Native Mode,menu,view,1,0,0
+3d,set3DPreviewMode(lighting),视图,光照模式,Lighting Mode,menu,view,1,0,0
+3d,set3DPreviewMode(raytracer),视图,光追模式,Ray Tracing Mode,menu,view,1,0,0
+3d,fullScreen,视图,全屏,Full Screen,menu,view,1,0,0
+3d,toolbar_toggle(topbar),视图,顶部工具栏,Top Toolbar,menu,view,1,0,0
+3d,toolbar_toggle(leftbar),视图,左侧面板,Left-Side Panel,menu,view,1,0,0
+3d,toolbar_toggle(rightbar),视图,右侧面板,Right-Side Panel,menu,view,1,0,0
+3d,toolbar_toggle(bottombar),视图,底部面板,Bottom-Side Panel,menu,view,1,0,0
+3d,togglePCBD3ViewToolbarBar,视图,浮动工具,Floating Tool,menu,view,1,0,0
+3d,horizontal_tile_tab,视图 / 窗口排列,水平平铺,Tile Horizontally,menu,view,1,0,0
+3d,vertical_tile_tab,视图 / 窗口排列,垂直平铺,Tile Vertically,menu,view,1,0,0
+3d,tile_all__tab,视图 / 窗口排列,平铺所有,Tile All,menu,view,1,0,0
+3d,merge_all_tab,视图 / 窗口排列,合并所有,Merge All,menu,view,0,0,1
+3d,showOrHideTab(project_list),视图 / 窗口,所有工程,All Projects,menu,view,1,0,0
+3d,showOrHideTab(projectDesign),视图 / 窗口,工程设计,Project Design,menu,view,1,0,0
+3d,showOrHideTab(basicLibrary),视图 / 窗口,常用库,Common Library,menu,view,1,0,0
+3d,showOrHideTab(bottomBar),视图 / 窗口,库,Library,menu,view,1,0,0
+3d,showOrHideTab(primaryLog),视图 / 窗口,日志,Log,menu,view,1,0,0
+3d,showOrHideTab(multi-attr),视图 / 窗口,属性,Property,menu,view,1,0,0
+3d,showOrHideTab(multi-layer),视图 / 窗口,图层,Layer,menu,view,1,0,0
+3d,resetDragOutTab,视图 / 窗口,恢复默认,Reset Default,menu,view,1,0,0
+3d,export3DFile,导出,3D文件...,3D File...,menu,edit,1,1,0
+3d,export3DShellFile,导出,3D外壳文件...,3D Shell File...,menu,edit,1,1,0
+3d,export(fileImage),导出,PNG...,PNG...,menu,edit,1,1,0
+3d,runScript,高级,运行脚本...,Run Script...,menu,unavailable,0,0,0
+3d,scriptList,高级,脚本列表,Script List,menu,unavailable,0,0,0
+3d,showExtensionsManager,高级,扩展管理器...,Extensions Manager...,menu,dialog,1,0,0
+3d,commonButtonsSetting(SYSTEM),设置 / 系统,通用,General,menu,dialog,1,0,0
+3d,commonButtonsSetting(CATEGORY),设置 / 系统,分类,Category,menu,dialog,1,0,0
+3d,commonButtonsSetting(BASE_LIBRARY),设置 / 系统,常用库,Common Library,menu,dialog,1,0,0
+3d,commonButtonsSetting(CANVAS),设置 / 原理图/符号/仿真,通用,General,menu,dialog,1,0,0
+3d,commonButtonsSetting(OBJECT),设置 / 原理图/符号/仿真,主题,Theme,menu,dialog,1,0,0
+3d,commonButtonsSetting(PCB_FOOTPRINT),设置 / PCB/封装,通用,General,menu,dialog,1,0,0
+3d,commonButtonsSetting(PCB_THEME),设置 / PCB/封装,主题,Theme,menu,dialog,1,0,0
+3d,commonButtonsSetting(PCB_SHOW),设置 / PCB/封装,显示,Display,menu,dialog,1,0,0
+3d,commonButtonsSetting(PCB_COMM_GRID_SIZE),设置 / PCB/封装,常用网格/栅格尺寸设置,Common Grid/Snap Size Setting,menu,dialog,1,0,0
+3d,commonButtonsSetting(PCB_COMM_TRACK_WIDTH),设置 / PCB/封装,常用线宽设置,Common Track Width Setting,menu,dialog,1,0,0
+3d,commonButtonsSetting(PCB_COMM_VIA_SIZE),设置 / PCB/封装,常用过孔尺寸设置,Common Via Size Setting,menu,dialog,1,0,0
+3d,commonButtonsSetting(ADSORPTION),设置 / PCB/封装,吸附,Snap,menu,dialog,1,0,0
+3d,commonButtonsSetting(PANEL_CANVAS),设置 / 面板,通用,General,menu,dialog,1,0,0
+3d,commonButtonsSetting(PANEL_THEME),设置 / 面板,主题,Theme,menu,dialog,1,0,0
+3d,commonButtonsSetting(COMM_TYPEFACE),设置,常用字体,Common Font Family,menu,dialog,1,0,0
+3d,commonButtonsSetting(DESIGN),设置,图纸,Drawing,menu,dialog,1,0,0
+3d,commonButtonsSetting(PROPERTY),设置,属性,Property,menu,dialog,1,0,0
+3d,commonButtonsSetting(HOTKEY),设置,快捷键,Hotkey,menu,dialog,1,0,0
+3d,commonButtonsSetting(CUSTOM_TOOLBAR),设置,顶部工具栏,Top Toolbar,menu,dialog,1,0,0
+3d,commonButtonsSetting(SAVE),设置,保存,Save,menu,dialog,1,0,0
+3d,commonButtonsSetting(CLIENT),设置,客户端,Client,menu,dialog,1,0,0
+3d,openProjectSettingDialog,设置,工程设置...,Project Setting...,menu,dialog,1,0,0
+3d,show_help_file(community),帮助,社区,Community,menu,unavailable,0,0,0
+3d,tutorials,帮助,教程,Tutorials,menu,unavailable,0,0,0
+3d,show_help_file(feedback),帮助,反馈,Feedback,menu,unavailable,0,0,0
+3d,show_help_file(contact),帮助,联系,Contact,menu,unavailable,0,0,0
+3d,show_about,帮助,关于...,About...,menu,dialog,1,0,0
+3d,show_videocapture,帮助,视频录制...,Video Capture...,menu,unavailable,0,0,0
+3d,show_performancetool,帮助,性能诊断...,Performance Diagnostic...,menu,dialog,1,0,0

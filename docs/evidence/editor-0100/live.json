@@ -1,0 +1,295 @@
+{
+  "client": "JLCEDA Pro for macOS 4.1.148.7025a4ca",
+  "ui": "4.1.148.dfed3a40",
+  "pcb": "4.1.122.009fecd2",
+  "api": "0.3.117.5bee4478",
+  "plugin": "0.10.0",
+  "eextSha256": "ca42a3e08a6483d0394fd50df9712031420f4626a3866441eddfc2223fc6168c",
+  "bridgeToolCount": 41,
+  "mode": "OFFLINE",
+  "headless": true,
+  "fixture": "TinyFPGA-BX-LCEDA.zip",
+  "fixtureBoards": [
+    "9a1a58e3baa3917f"
+  ],
+  "evidence": "Actual Workbench stdio calls through the installed plugin. Menu entries were enumerated, not individually executed.",
+  "workbench": {
+    "name": "chatelectra-workbench",
+    "version": "1.13.0"
+  },
+  "workbenchTools": 38,
+  "menus": {
+    "pcb": {
+      "total": 422,
+      "runnable": 378,
+      "confirmation": 145,
+      "byEffect": {
+        "edit": 145,
+        "dialog": 61,
+        "unavailable": 43,
+        "tool": 87,
+        "view": 86
+      }
+    },
+    "schematic": {
+      "total": 255,
+      "runnable": 231,
+      "confirmation": 101,
+      "byEffect": {
+        "edit": 101,
+        "dialog": 51,
+        "unavailable": 23,
+        "view": 48,
+        "tool": 32
+      }
+    },
+    "2d": {
+      "total": 67,
+      "runnable": 56,
+      "confirmation": 6,
+      "byEffect": {
+        "edit": 6,
+        "dialog": 26,
+        "unavailable": 10,
+        "view": 25
+      }
+    },
+    "3d": {
+      "total": 69,
+      "runnable": 58,
+      "confirmation": 11,
+      "byEffect": {
+        "edit": 11,
+        "dialog": 27,
+        "unavailable": 10,
+        "view": 21
+      }
+    }
+  },
+  "pcbFilters": [
+    "COMPONENT",
+    "ATTR",
+    "COMPONENTSILK",
+    "TRACK",
+    "PAD_TEST",
+    "PAD",
+    "VIA",
+    "SUTUREVIA",
+    "TEXT",
+    "PICTURE",
+    "IMAGE",
+    "FPC_STIFFENER",
+    "DIMENSION",
+    "D3BODY",
+    "SHEETBOARD",
+    "SLOT",
+    "POUR",
+    "REGION",
+    "PROHIBIT",
+    "LINE",
+    "CONSTRAINT",
+    "PADSPAIR",
+    "NETWORK",
+    "TEARDROP",
+    "DRCTAGGING",
+    "COMBINATION",
+    "LOCKED",
+    "UNLOCKED",
+    "SHELL",
+    "BOSS",
+    "CREASE",
+    "SIDESHELLCUT",
+    "TOPSHELLCUT",
+    "SIDEENTITY",
+    "TOPBOTTOMENTITY"
+  ],
+  "pour": [
+    {
+      "outline": false,
+      "filled": false
+    },
+    {
+      "outline": true,
+      "filled": true
+    }
+  ],
+  "layers": {
+    "count": 32,
+    "active": [
+      1,
+      2,
+      1
+    ],
+    "silkscreen": [
+      true,
+      false,
+      true
+    ]
+  },
+  "netLengths": [
+    {
+      "net": "USB_P",
+      "lengthMil": 604.7849053602206
+    },
+    {
+      "net": "USB_N",
+      "lengthMil": 613.7000658948249
+    }
+  ],
+  "tuning": [
+    {
+      "action": "single",
+      "observed": "draw(snake_track)",
+      "exit": "dropdrag",
+      "scenes": [
+        [
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "action": "differential",
+      "observed": "draw(snake_track)",
+      "exit": "dropdrag",
+      "scenes": [
+        [
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "settings": {
+        "corner": "line45",
+        "singleSide": true,
+        "gapMil": 40,
+        "minAmplitudeMil": 10,
+        "additionalLengthMil": 20
+      }
+    },
+    {
+      "action": "routeDifferential",
+      "observed": "draw(difftrack)",
+      "exit": "dropdrag",
+      "scenes": [
+        [
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          3
+        ]
+      ]
+    }
+  ],
+  "schematicFilters": [
+    "symbol",
+    "wire",
+    "pin",
+    "name",
+    "property",
+    "text",
+    "arc",
+    "bezier",
+    "rect",
+    "circle",
+    "ellipse",
+    "polyline",
+    "image",
+    "table",
+    "sheetProperty",
+    "Pin Pair",
+    "net"
+  ],
+  "toolsTested": [
+    "inspect_pcb_filters",
+    "inspect_pcb_layers",
+    "inspect_schematic_filters",
+    "list_editor_commands",
+    "list_editor_pages",
+    "open_pcb_preview",
+    "pcb_tuning",
+    "run_editor_command",
+    "set_pcb_filters",
+    "set_pcb_layers",
+    "set_pour_visibility",
+    "set_schematic_filters",
+    "switch_editor_page"
+  ],
+  "blocked": [
+    "runScript",
+    "wrong active page",
+    "unconfirmed rotate_left"
+  ],
+  "uniqueCommands": 488,
+  "uniqueRunnable": 441,
+  "commandsCsvSha256": "8efd73485531cbe22727ee97e03e67b36ba0e00e5743703ab739bf699917958b",
+  "tuningScope": "Command family and drawing state observed. Single and differential settings are requests only. No trace was placed.",
+  "pcbCanvas": {
+    "scope": "canvasRecords + canvasDigest in extension/src/board-copy.ts. Comparison covers the workbench test round after preliminary probes, not the original file bytes.",
+    "before": {
+      "count": 1723,
+      "sha256": "02bca4f024cef148ee7787ca0d51a153c3c0841fa6f9e2e7f0d5070cdcdd6cb2"
+    },
+    "after": {
+      "count": 1723,
+      "sha256": "02bca4f024cef148ee7787ca0d51a153c3c0841fa6f9e2e7f0d5070cdcdd6cb2"
+    }
+  },
+  "secondFixture": {
+    "loadedAfterNewSession": true,
+    "fixture": "A separate extraction of TinyFPGA-BX with one temporary differential pair and one equal-length group created for readback only.",
+    "boardId": "9a1a58e3baa3917f",
+    "action": "inspect",
+    "unit": "mil",
+    "source": "pcb_Net.getAllNets",
+    "scope": "whole-net",
+    "differentialPairs": [
+      {
+        "name": "CE_USB",
+        "positiveNet": "USB_P",
+        "negativeNet": "USB_N",
+        "differenceMil": 8.915160534604297
+      }
+    ],
+    "equalLengthGroups": [
+      {
+        "name": "CE_GROUP",
+        "nets": [
+          "USB_P",
+          "USB_N"
+        ],
+        "spreadMil": 8.915160534604297
+      }
+    ],
+    "netLengths": [
+      {
+        "net": "USB_P",
+        "lengthMil": 604.7849053602206
+      },
+      {
+        "net": "USB_N",
+        "lengthMil": 613.7000658948249
+      }
+    ],
+    "incomplete": false,
+    "unmodeled": {
+      "differentialPairs": 0,
+      "equalLengthGroups": 0
+    }
+  }
+}

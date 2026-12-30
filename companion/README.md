@@ -1,5 +1,7 @@
 # ChatElectra 工程验收辅助程序
 
+工作台 1.13.0 新增 13 个[编辑器工具](../docs/LCEDA-Editor-API.md)。在可见窗口用 `list_editor_pages` 读取图页，用 `list_editor_commands` 搜索当前菜单。铺铜显隐、图层、过滤和等长工具各有专用接口。
+
 在仓库根目录运行。实机案例需要 Python 3.11+、Node.js 22+、构建好的扩展和可连接的 LCEDA Pro。`run` 为自制夹具打开独立的隐藏编辑器，在运行目录保存输入、日志和验收报告。本地 SQLite 记录运行 ID、状态、开始与结束时间，以及成功报告的 SHA-256 或故障原因。A、B 另存原生工程和画面。C 回读恢复后的板并保存隔断证据，再清理临时工程。
 
 首次在 Windows 安装时，可按步骤核对官方系统库、桌面插件与 CLI 连接，运行案例并按报告的 UUID 在工程树打开对应 PCB。[从零复现 A、B、C](../docs/windows-reproduction.md)
