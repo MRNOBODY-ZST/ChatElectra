@@ -1,5 +1,6 @@
 import {sha256} from 'js-sha256';
 import type {OnlineMethods} from './online';
+import type {BoardWriteGate} from './board-copy';
 import {activeCanvas as focus, type CanvasTarget as Target} from './board-context';
 function validate(source:string, kind:string, uuid:string) {
   let heads=0;
@@ -30,7 +31,7 @@ function guard(source:string) {
   }).join('\n'));
 }
 
-export function installTransfers(api:EDA, methods:OnlineMethods, write:boolean, used:Set<string>) {
+export function installTransfers(api:EDA, methods:OnlineMethods, write:boolean, used:Set<string>, gate:BoardWriteGate) {
   const target=[['projectId','string','当前工程',true],['documentId','string','当前文档',true]];
   const request=['requestId','string','唯一请求号',true];
   const claim=(id:string)=>{
@@ -54,9 +55,15 @@ export function installTransfers(api:EDA, methods:OnlineMethods, write:boolean, 
     return result;
   }});
   if (!write) return;
+  function locked(name:string, operation:(input:any)=>Promise<unknown>) {
+    return async (input:unknown)=>{
+      const release=gate.acquire(name);
+      try { return await operation(input); } finally { release(); }
+    };
+  }
   methods.set('nativeReplace',{description:'仅替换与预读 SHA256 一致的目标画布，不自动保存。回读验证再保存。',
     params:[...target,request,['expected','string','目标原摘要',true],['source','string','目标文档单段源码',true]],
-    invoke:async(t:any)=>{
+    invoke:locked('nativeReplace',async t=>{
       const before=await snapshot(t);
       if (t.expected!==before.guard && t.expected!==before.sha256) throw Error('目标摘要已变');
       validate(t.source,before.kind,t.documentId);
@@ -66,10 +73,10 @@ export function installTransfers(api:EDA, methods:OnlineMethods, write:boolean, 
       const after=await snapshot(t);
       return {requestId:t.requestId,accepted,documentId:t.documentId,before:before.sha256,
         submitted:sha256(t.source),after:after.sha256};
-    }});
+    })});
   methods.set('nativeImport',{description:'向已绑定工程导入 epro2 文档或 elibz2 工程库。可能新增文档或覆盖同名库项。',
     params:[target[0],request,['name','string','文件名',true],['base64','string','文件内容',true],['sha256','string','文件摘要',true]],
-    invoke:async(t:any)=>{
+    invoke:locked('nativeImport',async t=>{
       if (typeof t.name!=='string'||!/^[-\w.]+\.(epro2|elibz2)$/.test(t.name)) throw Error('仅支持 epro2 或 elibz2');
       const bytes=Uint8Array.from(atob(t.base64),c=>c.charCodeAt(0));
       if (bytes[0]!==80 || bytes[1]!==75 || sha256(bytes)!==t.sha256) throw Error('文件格式或摘要不符');
@@ -82,5 +89,5 @@ export function installTransfers(api:EDA, methods:OnlineMethods, write:boolean, 
           {importOption:'ImportDocument' as ESYS_ImportProjectImportOption,associate3DModel:false},
           {operation:'Existing Project',existingProjectUuid:t.projectId});
       return {requestId:t.requestId,projectId:t.projectId,sha256:t.sha256,result:result??null};
-    }});
+    })});
 }
