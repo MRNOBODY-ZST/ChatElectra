@@ -77,7 +77,11 @@ class RoundRecord(unittest.TestCase):
         self.write(round=2, batch=self.example["batch"] | {"minutes_used": 0}, fail=True)
         for key in ("minutes_limit", "cases_limit"):
             self.write(round=2, batch=self.example["batch"] | {key: 300}, fail=True)
-        self.write(round=2, run_id="second", status="blocked", pending_write=True)
+        for change in (dict(run_id="second"), dict(case_id="another"), dict(level="L4"),
+                       dict(run_id="second", case_id="another", level="L4")):
+            self.write(round=2, fail=True, **change)
+        self.write(round=2, run_id="second", case_id="T0002", status="blocked", pending_write=True,
+                   batch=self.example["batch"] | {"cases_started": 2})
         latest = self.pointer.read_bytes()
         self.assertIn(b"second/0002.json", latest)
         self.write(fail=True)
@@ -183,6 +187,11 @@ class RoundRecord(unittest.TestCase):
                         [row | {"path": "../../private.md"}], [row | {"quote": "从未写入主 Skill 的方法"}],
                         [row | {"reason": "token=private"}], [row | {"reason": "TODO"}]):
             self.write(transfer=invalid, fail=True)
+        for reason in ("已分别核对单针与整板负载，现有方法能检出两者混算。",
+                       "仅核题面，未取得各负载峰值，沿用现行核算方法待复测"):
+            self.assertIn("示例理由", self.write(
+                transfer=[row | {"mode": "retain", "reason": reason}],
+                skill=self.example["skill"] | {"decision": "retain"}, fail=True))
         self.assertIn("训练任务书", self.write(
             transfer=[row | {"path": "chatelectra-agent/references/oshwhub-reroute.md"}], fail=True))
         self.write(skill=self.example["skill"] | {"decision": "revise"}, fail=True)

@@ -49,7 +49,10 @@ def validate_rows(rows, decision=None):
         require(item["mode"] in {"change", "remove", "retain", "pending"}, "transfer.mode")
         require(len(normalize(item["quote"])) >= 8 and len(normalize(item["reason"])) >= 8,
                 "transfer 需要可定位的正文和具体理由")
-        require(item["reason"] != EXAMPLE_TRANSFER[0]["reason"], "请替换 transfer 示例理由")
+        require(normalize(item["reason"]) not in {
+            normalize(EXAMPLE_TRANSFER[0]["reason"]),
+            normalize("已分别核对单针与整板负载，现有方法能检出两者混算"),
+        }, "请替换 transfer 示例理由")
         key = (item["path"], normalize(item["quote"]))
         require(key not in seen, "重复的 transfer")
         seen.add(key)

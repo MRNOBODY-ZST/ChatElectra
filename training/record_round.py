@@ -162,24 +162,30 @@ def check_batch(old, new):
 def check_prior_batch(records, read, data):
     """Use the last occurrence of this batch and identify an actual continuation."""
     batch = data["batch"]
-    checked = False
-    continued = batch["cases_started"] != 0
+    # cases_started is cumulative. An unchanged positive value, like zero,
+    # can only be a continuation. The latest run may be in another batch.
+    previous_batch = None
+    previous_run = None
     for n, path in reversed(records):
         prior = json.loads(read(path))
         validate(prior)
         require(prior["round"] == n and next(iter(render(prior))) == path, "历史文件与轮次不一致")
-        if not checked and prior["batch"]["id"] == batch["id"]:
-            check_batch(prior["batch"], batch)
-            checked = True
-        if not continued and prior["run_id"] == data["run_id"]:
-            require(prior["status"] in ("paused", "blocked", "active")
-                    and all(prior[k] == data[k] for k in ("case_id", "family_id", "source_id", "track", "level"))
-                    and (not prior["input_sha256"] or prior["input_sha256"] == data["input_sha256"]),
-                    "续做必须与未完成题目一致")
-            continued = True
-        if checked and continued:
+        if previous_batch is None and prior["batch"]["id"] == batch["id"]:
+            previous_batch = prior["batch"]
+            check_batch(previous_batch, batch)
+            if batch["cases_started"] > previous_batch["cases_started"]:
+                return
+        if previous_run is None and prior["run_id"] == data["run_id"]:
+            previous_run = prior
+        if previous_batch and previous_run:
             break
-    require(continued, "没有可续做的运行记录")
+    if previous_batch is None and batch["cases_started"] > 0:
+        return
+    require(previous_run, "新增题目须增加已开题数")
+    require(previous_run["status"] in ("paused", "blocked", "active")
+            and all(previous_run[k] == data[k] for k in ("case_id", "family_id", "source_id", "track", "level"))
+            and (not previous_run["input_sha256"] or previous_run["input_sha256"] == data["input_sha256"]),
+            "开题数未增加，只能续做身份及输入一致的未完成题目")
 
 
 def record(data, check):

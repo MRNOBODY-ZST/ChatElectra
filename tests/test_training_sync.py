@@ -214,6 +214,23 @@ class Sync(unittest.TestCase):
         sync.check_remote_sequence(self.data | dict(round=3))
         self.assertEqual(self.tip(), tip)
 
+    def test_fixed_positive_count_requires_a_matching_published_run(self):
+        sync.sync(self.data, [], True)
+        resumed = self.data | dict(round=2)
+        for change in (dict(run_id="new"), dict(case_id="other"), dict(level="L4"),
+                       dict(run_id="new", case_id="other", level="L4")):
+            with self.assertRaises(ValueError):
+                sync.check_remote_sequence(resumed | change)
+        sync.check_remote_sequence(resumed)
+        new = resumed | dict(run_id="new", case_id="T0002", level="L4",
+                             batch=self.data["batch"] | dict(cases_started=2))
+        record(new, False)
+        sync.sync(new, [], True)
+        # Return to an earlier paused case in the same batch without counting it twice.
+        back = self.data | dict(round=3, batch=new["batch"])
+        record(back, False)
+        sync.check_remote_sequence(back)
+
     def test_zero_new_cases_is_verified_against_published_run(self):
         sync.sync(self.data, [], True)
         continuation = self.data | dict(round=2, batch=self.data["batch"] | dict(id="next", cases_started=0))
