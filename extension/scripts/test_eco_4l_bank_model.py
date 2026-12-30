@@ -201,6 +201,13 @@ class PlacementPromptTests(unittest.TestCase):
     def test_codex_evidence_requires_one_successful_bound_read_and_terminal(self):
         start, end, done = codex_events()
         answer = events()[-1]["structured_output"]
+        note = {"type":"item.completed","item":{"type":"error","severity":"warning",
+                "message":"clamping Interrupt hook timeout to 3s in <fixture>"}}
+        prefix = [{"type":"thread.started"},note,{"type":"turn.started"}]
+        model._codex_answer(prefix+[end,done],journal(),"session-1","board-1",answer)
+        for rows in (prefix+[note,end,done], [end,dict(done,status="failed")]):
+            with self.assertRaises(ValueError):
+                model._codex_answer(rows,journal(),"session-1","board-1",answer)
         legacy = model._codex_answer([end, done], journal(), "session-1", "board-1", answer)
         self.assertEqual(legacy["reads"][0]["observation"], observation())
         for rows in ([start, end], [start, end, done, done], [start, end, done, start],

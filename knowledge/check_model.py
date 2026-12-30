@@ -12,6 +12,11 @@ import tomllib
 
 from kb import DATA_DIR, materialize, read_catalog
 
+EVALUATION = str(Path(__file__).resolve().parents[1] / "evaluation")
+if EVALUATION not in sys.path:
+    sys.path.insert(0, EVALUATION)
+from model_process import startup_notice
+
 
 SERVER = "chatelectra_knowledge"
 PUBLIC_TOOLS = ("kb_scopes", "kb_search", "kb_show")
@@ -77,6 +82,8 @@ def completed_calls(stdout, *, answer_text=None):
         kind = event.get("type")
         if kind == "thread.started" and not (thread or started or saw_item):
             thread = True
+            continue
+        if thread and not (started or saw_item) and startup_notice(event):
             continue
         if kind == "turn.started":
             if started or saw_item:

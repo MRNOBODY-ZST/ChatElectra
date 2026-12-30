@@ -65,6 +65,12 @@ class KnowledgeReceipts(unittest.TestCase):
         receipt = self.ask(self.events)
         calls = receipt["completedTools"]
         self.assertEqual(calls, check_model.completed_calls(self.stream(self.codex)))
+        note = {"type":"item.completed","item":{"type":"error","severity":"warning",
+                "message":"clamping Interrupt hook timeout to 3s in <fixture>"}}
+        prefix = [{"type":"thread.started"},note,{"type":"turn.started"}]
+        self.assertEqual(calls,check_model.completed_calls(self.stream(prefix+self.codex)))
+        with self.assertRaises(ValueError):
+            check_model.completed_calls(self.stream(prefix+[note]+self.codex))
         self.assertTrue(calls[0]["hitCitations"]["esp32s3.usb-impedance"])
         self.assertTrue(calls[1]["hitScopes"])
         self.assertEqual(calls[2]["hitIds"], [])
