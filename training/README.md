@@ -33,7 +33,7 @@
 
 ## 离线交接包
 
-[下载 ZIP](https://github.com/MRNOBODY-ZST/ChatElectra/blob/main/training/PCB-Training-Kit.zip) · [SHA-256](https://github.com/MRNOBODY-ZST/ChatElectra/blob/main/training/PCB-Training-Kit.zip.sha256)
+[本版 ZIP](PCB-Training-Kit.zip) · [SHA-256](PCB-Training-Kit.zip.sha256)
 
 同目录下载这两个文件，执行 `shasum -a 256 -c PCB-Training-Kit.zip.sha256`。解压到独立空目录，读 `ChatElectra-Training/START-HERE.md`。该文件注明快照对应的 Git 修订。离线单题初始化仅作演示，不恢复真实批次或推送。最新 Prompt 和进度始终以获授权的完整仓库为准。
 

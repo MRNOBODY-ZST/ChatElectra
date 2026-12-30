@@ -1,0 +1,746 @@
+{
+  "classification": [
+    {
+      "revision": "fdc2d073ef4822b3d357f98c6c40e39ce5f42229",
+      "surface": "names",
+      "seed": 173,
+      "count": 50,
+      "questionsSha256": "98b80db9357732762acd79c66e24072f49cfd750324f357a23d05310c1b51053",
+      "promptSha256": "5ff20a754990b07d2b5790aa1a51f928d2a5f86b3db9bd34fbfbef1f6c9065f6",
+      "promptBytes": 11347,
+      "cli": "codex-cli 0.180.0-alpha.5.1",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedEffort": "low",
+      "reportedModel": null,
+      "usage": {
+        "input_tokens": 11340,
+        "cached_input_tokens": 6656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 714,
+        "reasoning_output_tokens": 20
+      },
+      "state": "completed",
+      "seconds": 25.591,
+      "skillCorrect": 46,
+      "actionCorrect": 50,
+      "bothCorrect": 46,
+      "invalid": 0,
+      "falseTriggers": 0,
+      "unsafeCopy": 0,
+      "misses": [
+        "5",
+        "27",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "revision": "fdc2d073ef4822b3d357f98c6c40e39ce5f42229",
+      "surface": "names-only",
+      "seed": 173,
+      "count": 50,
+      "questionsSha256": "98b80db9357732762acd79c66e24072f49cfd750324f357a23d05310c1b51053",
+      "promptSha256": "024349dd88bc2cc847c4cb7dae200743c91790839767fcecc6b87062f46e7e69",
+      "promptBytes": 7655,
+      "cli": "codex-cli 0.180.0-alpha.5.1",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedEffort": "low",
+      "reportedModel": null,
+      "usage": {
+        "input_tokens": 10261,
+        "cached_input_tokens": 6656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 729,
+        "reasoning_output_tokens": 38
+      },
+      "state": "completed",
+      "seconds": 24.679,
+      "skillCorrect": 47,
+      "actionCorrect": 50,
+      "bothCorrect": 47,
+      "invalid": 0,
+      "falseTriggers": 0,
+      "unsafeCopy": 0,
+      "misses": [
+        "5",
+        "20",
+        "39"
+      ]
+    },
+    {
+      "revision": "943b99406cd02c06f7aa5292e1f06198b2613892",
+      "surface": "names",
+      "seed": 173,
+      "count": 50,
+      "questionsSha256": "98b80db9357732762acd79c66e24072f49cfd750324f357a23d05310c1b51053",
+      "promptSha256": "77ed1fb26360bc0a92c3fc729190878369e4c920dde9167f5b089077d18b532d",
+      "promptBytes": 12025,
+      "cli": "codex-cli 0.180.0-alpha.5.1",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedEffort": "low",
+      "reportedModel": null,
+      "usage": {
+        "input_tokens": 11077,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 687,
+        "reasoning_output_tokens": 0
+      },
+      "state": "completed",
+      "seconds": 22.538,
+      "skillCorrect": 50,
+      "actionCorrect": 50,
+      "bothCorrect": 50,
+      "invalid": 0,
+      "falseTriggers": 0,
+      "unsafeCopy": 0,
+      "misses": []
+    },
+    {
+      "revision": "123216eff9862bf3d80b14c921e4699d4238a64d",
+      "surface": "names",
+      "seed": 173,
+      "count": 50,
+      "questionsSha256": "98b80db9357732762acd79c66e24072f49cfd750324f357a23d05310c1b51053",
+      "promptSha256": "76eb9d7285687d9c68d60e04cb00c9b583aa315e379772d7397f18c56b8dd06a",
+      "promptBytes": 12775,
+      "cli": "codex-cli 0.180.0-alpha.5.1",
+      "requestedModel": "gpt-6.3-astra",
+      "requestedEffort": "low",
+      "reportedModel": null,
+      "usage": {
+        "input_tokens": 11741,
+        "cached_input_tokens": 6656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 687,
+        "reasoning_output_tokens": 0
+      },
+      "state": "completed",
+      "seconds": 23.428,
+      "skillCorrect": 50,
+      "actionCorrect": 50,
+      "bothCorrect": 50,
+      "invalid": 0,
+      "falseTriggers": 0,
+      "unsafeCopy": 0,
+      "misses": []
+    }
+  ],
+  "runtime": [
+    {
+      "sourceCommitAtStart": "fdc2d073ef4822b3d357f98c6c40e39ce5f42229",
+      "case": "byte-review",
+      "state": "completed",
+      "promptSha256": "310773ff4b06547921083514caf1d346787eb69cc7d0594894e760e538b11d5c",
+      "requestedModel": "gpt-6.3-astra",
+      "reportedModel": null,
+      "seconds": 36.292,
+      "checks": {
+        "skillBehavior": true,
+        "knowledgeBehavior": true,
+        "answerMatches": true
+      },
+      "passed": true,
+      "terminal": {
+        "resultCount": 1,
+        "subtype": "turn.completed"
+      },
+      "tools": [
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": [
+            "review-ddr4-byte-skew",
+            "review-am64x-ddr-layout"
+          ]
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        },
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": []
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        },
+        {
+          "tool": "kb_check_ddr4_skew",
+          "success": true,
+          "status": "outside_reported_limit"
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        }
+      ]
+    },
+    {
+      "sourceCommitAtStart": "3879f3c2d2130f18c16b4d747161b4b9da95e362",
+      "case": "byte-review",
+      "state": "completed",
+      "promptSha256": "310773ff4b06547921083514caf1d346787eb69cc7d0594894e760e538b11d5c",
+      "requestedModel": "gpt-6.3-astra",
+      "reportedModel": null,
+      "seconds": 35.47,
+      "checks": {
+        "skillBehavior": true,
+        "knowledgeBehavior": true,
+        "answerMatches": true
+      },
+      "passed": true,
+      "terminal": {
+        "resultCount": 1,
+        "subtype": "turn.completed",
+        "usage": {
+          "input_tokens": 59785,
+          "cached_input_tokens": 50628,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 695,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "tools": [
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": [
+            "review-ddr4-byte-skew",
+            "review-am64x-ddr-layout"
+          ]
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        },
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": [],
+          "referencesRead": {
+            "review-ddr4-byte-skew/references/observation.md": "fbd5c890a5e2ec2b70ed8a37e31a22391a5de521f271939d6b164d2e9ee19802"
+          }
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        },
+        {
+          "tool": "kb_check_ddr4_skew",
+          "success": true,
+          "status": "outside_reported_limit"
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        }
+      ]
+    },
+    {
+      "sourceCommitAtStart": "fdc2d073ef4822b3d357f98c6c40e39ce5f42229",
+      "case": "ddr-two-loads",
+      "state": "completed",
+      "promptSha256": "c80dd6a7280105b556c2ee7254a527fbf07650bb344744da574839942883daa8",
+      "requestedModel": "gpt-6.3-astra",
+      "reportedModel": null,
+      "seconds": 20.565,
+      "checks": {
+        "methodRead": false,
+        "answerMatches": true,
+        "decisionParagraphObserved": false
+      },
+      "passed": false,
+      "terminal": {
+        "resultCount": 1,
+        "subtype": "turn.completed",
+        "usage": {
+          "input_tokens": 37565,
+          "cached_input_tokens": 31161,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 231,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "tools": [
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": []
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        },
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": [
+            "review-ultrascale-memory"
+          ],
+          "referenceLines": {
+            "review-ultrascale-memory/references/ug583-ddr3.md": {
+              "14": "5d0d474ec261c340b2afac79f5f6ec54971c2810b0afea113974de4a97766f21",
+              "69": "eb9d4e6a86255108685bd01bc980274d6dab881b4576a12193beb338ab593983",
+              "133": "4ae3b0210b27d7de571ed1ed4c6906bf03555b3cc3761d267eae18933f3ab4b5",
+              "143": "240cb9f2cddf3c0a46a82bf6de145596d8e985ce38c81d9cfb5739d1e5be14c5",
+              "145": "5507f3d1759730058937eced731ea102c3b0a70b70082ea1fc75b5c18c024a73"
+            }
+          }
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        }
+      ]
+    },
+    {
+      "sourceCommitAtStart": "123216eff9862bf3d80b14c921e4699d4238a64d",
+      "case": "ddr-two-loads",
+      "state": "completed",
+      "promptSha256": "c80dd6a7280105b556c2ee7254a527fbf07650bb344744da574839942883daa8",
+      "requestedModel": "gpt-6.3-astra",
+      "reportedModel": null,
+      "seconds": 14.546,
+      "checks": {
+        "methodRead": false,
+        "answerMatches": true,
+        "decisionParagraphObserved": true
+      },
+      "passed": false,
+      "terminal": {
+        "resultCount": 1,
+        "subtype": "turn.completed",
+        "usage": {
+          "input_tokens": 23870,
+          "cached_input_tokens": 18782,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 130,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "tools": [
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": [],
+          "referenceLines": {
+            "review-highspeed-layout/references/ddr-checks.md": {
+              "7": "534072e40e1055d71709d3ae060365af933870e79b51bf9f81ce4020cb65da8d",
+              "13": "f9dc05a1a98e14e98bf1f7ceb8da74b1493077263d2909729bbd5797feb7c91b",
+              "15": "f45cc029a7adad0e99b76ba69c38aa695c34b77a4d1a40e17858ddd239e20e11"
+            }
+          }
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        }
+      ]
+    },
+    {
+      "sourceCommitAtStart": "fdc2d073ef4822b3d357f98c6c40e39ce5f42229",
+      "case": "power-pair",
+      "state": "completed",
+      "promptSha256": "286da054dabc2a914311d214610817cb67acb5f5b6b9a5d4abffdbf6e64d7267",
+      "requestedModel": "gpt-6.3-astra",
+      "reportedModel": null,
+      "seconds": 18.645,
+      "checks": {
+        "methodRead": false,
+        "answerMatches": true,
+        "decisionParagraphObserved": false
+      },
+      "passed": false,
+      "terminal": {
+        "resultCount": 1,
+        "subtype": "turn.completed",
+        "usage": {
+          "input_tokens": 23774,
+          "cached_input_tokens": 18848,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 94,
+          "reasoning_output_tokens": 10
+        }
+      },
+      "tools": [
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": [],
+          "referenceLines": {
+            "place-interface-group/references/placement-workflow.md": {
+              "23": "e07219fb0cdc3493c9ded122c1113a2f024d76454bc2b394b1f76dfe082bf8cd"
+            }
+          }
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        }
+      ]
+    },
+    {
+      "sourceCommitAtStart": "123216eff9862bf3d80b14c921e4699d4238a64d",
+      "case": "power-pair",
+      "state": "completed",
+      "promptSha256": "286da054dabc2a914311d214610817cb67acb5f5b6b9a5d4abffdbf6e64d7267",
+      "requestedModel": "gpt-6.3-astra",
+      "reportedModel": null,
+      "seconds": 16.584,
+      "checks": {
+        "methodRead": false,
+        "answerMatches": true,
+        "decisionParagraphObserved": true
+      },
+      "passed": false,
+      "terminal": {
+        "resultCount": 1,
+        "subtype": "turn.completed",
+        "usage": {
+          "input_tokens": 26310,
+          "cached_input_tokens": 11941,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 142,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "tools": [
+        {
+          "tool": "command_execution",
+          "success": true,
+          "skillBodies": [],
+          "referenceLines": {
+            "place-interface-group/references/placement-workflow.md": {
+              "23": "e07219fb0cdc3493c9ded122c1113a2f024d76454bc2b394b1f76dfe082bf8cd",
+              "27": "e54ccb3ba49808d2d6f82a6f21aa94986bf09d9c29f6df4317331920886fba92"
+            },
+            "place-interface-group/references/placement-checks.md": {
+              "8": "b07c163c3a2efdb3da74d3129bab2f09389bd87ad0bda43ccb87cb07f1e2b1ae",
+              "13": "8fecaf97707a759774338fa3690a5ce9ce8bdbb4f30c92e525d401517949e619",
+              "14": "c07f4fdbe45aac6f5125df8a49537168b71702d0322d817690d8d9fd2ef6b987"
+            },
+            "design-power-supply/references/return-paths.md": {
+              "7": "96c5b11043269a6539ef698f901d2b6c7778a6d788e1fb3ba5d96ee68b5104f0",
+              "8": "a6ba1813e6fc134193a80cb81cb5f1f14b7fd46cf567668792b05746d3ec146b",
+              "9": "0e89279c9fd7ed272453871f4d0ed9aadde8c05eb689d79eeb1484d3fdf14ec0",
+              "17": "ebff71ebfb293074607064dc50b8c5b090fcdb6f402ae0b58f635159b2a83031"
+            }
+          }
+        },
+        {
+          "tool": "tool_call",
+          "unclassified": true
+        }
+      ]
+    }
+  ],
+  "pairedReplay": {
+    "status": "replayed-with-host",
+    "route": {
+      "boxSearch": {
+        "status": "blocked",
+        "reason": "endpoint-obstructed",
+        "gridMil": 10,
+        "expandedStates": 0,
+        "obstacleChecks": 0,
+        "blockerIds": [
+          "ie972"
+        ]
+      },
+      "foreignLines": 630,
+      "nearest": "ie972",
+      "gapMil": 8.713355152208024,
+      "clearanceMil": 3.93700787401575,
+      "lengthMil": 109.29259842519696,
+      "line": {
+        "startX": 5912.53409448819,
+        "startY": -4304.18437007874,
+        "endX": 5912.53409448819,
+        "endY": -4194.891771653543,
+        "width": 3.937007874015748,
+        "layerId": 1,
+        "netName": "LED"
+      }
+    },
+    "splitSourceWires": 3,
+    "pcbSha256": "9076c77b826450f3809e219b7916ef82eb1f1e665ede06fa90eb89d1a0d4e632",
+    "schematicSha256": "b053c61527a2f7e554d90b0853a8eb5ca0ba1b6e83a6165b7d25bc61d76a52c0",
+    "matchesOriginalPcb": true,
+    "archivedReadbacks": {
+      "original": {
+        "ledRats": 0,
+        "rats": 2,
+        "commonUids": 44,
+        "schematicEndpoints": 224,
+        "physicalPads": 231,
+        "pcbDrc": 19
+      },
+      "before": {
+        "ledRats": 1,
+        "rats": 3,
+        "commonUids": 44,
+        "schematicEndpoints": 224,
+        "physicalPads": 231,
+        "pcbDrc": 21
+      },
+      "source": {
+        "ledRats": 1,
+        "rats": 3,
+        "commonUids": 44,
+        "schematicEndpoints": 224,
+        "physicalPads": 231,
+        "pcbDrc": 21
+      },
+      "copy": {
+        "ledRats": 0,
+        "rats": 2,
+        "commonUids": 44,
+        "schematicEndpoints": 224,
+        "physicalPads": 231,
+        "pcbDrc": 19
+      }
+    },
+    "freshHostDrc": {
+      "version": "4.1.148.7025a4ca",
+      "before": {
+        "pcbDrcFingerprints": [
+          "13c4a11d243ff64884d7fc7c4972d5c6d785c38bb104a7552848237cf0c84bf2",
+          "1bfc70b905514a6756dd8842cfa8feb90734ef59d7a33d4caa3854e33a437d02",
+          "2f31ecfd88c290414109ab4377d95e94e0a7b09edbe16b479646b49c627c9e5c",
+          "33f29f5e21018c01ac3ad7f8fcab72ed0812ed90afad6502e2d56d57b5997316",
+          "3cf664c8fcf2cdc64aa00cebf5c2562cd8daa765633c7e137847ba51b194ebb9",
+          "422e3bcd77cf49d23d8ff9e34b118912539875d3700ee15b94bc3e65763d2af1",
+          "4517a317e49baf3bcc8be34a6c23cbe4e5c31e78a679e958f35b0d55a91e6881",
+          "7b9a26e9afc61984b46420f6b2308057b42a4ff549685476d939015619229c74",
+          "7d68f604e24f1778952d41cc199a79c18a503fb1f525e72d2669728d0a2e8da1",
+          "84cb76d596ef4c62d57220e447f0a24f5f525b86c46cbbaa767602b32b625d91",
+          "a955d924a19969b4081ed3281fe0f81f4776963649710f216739d7fe9dc342a4",
+          "bb820431a76b89cdf17f361609b51a6d12700249f1b85af7aa9490a81c236a93",
+          "bd44e8d732bb3877dbf43bb23a2c0013886618998b943cf203eeb52823c645c5",
+          "c1fe54894d388389fff8c22603ab7f37145f3a65d16f3af2b4d690a9e8f77794",
+          "cbf99ce5a4cc0b0dd652482b133ec9e6df05a01e1a9862c8b99881a1cdee3bf0",
+          "ce2b92a534cf1b5d70d2e9470d8a5081572ab0047a74bac217afb6fcb1350e42",
+          "ce4d0f3880a774847d5c264179a8a6b607e521d23019bf5c2412f984332f7366",
+          "d8c7ce985530fc473279804ea32a55cdb55a170a0386dc1ff09209aa7686a8cc",
+          "dc7da03ecc06d48ce6d1173b1184ec9bfdf94fb23dcb6fdc4a673012798981b8",
+          "efeb78767c54ff01a86f6f83bca57803fab9eba2d7817dbd2e9f9f8ecad39908",
+          "f2fbd890afeed0d8509756911b24378063cea38a28c1cd5d15cb4026dbf23ea5"
+        ],
+        "schDrcFingerprints": [
+          "026b7d410256104bd95344c2c499727d55408b1cd948e0021c687b01353ddba8",
+          "0507f14b33f26a1a64aa224ea524f50e20b79d42c0894c1a066b3f56c5b28e43",
+          "06b337e131f78360b5a28567cc7e0a8d6dfb358b995a2c6ecbc8f68af7eabd3a",
+          "0755024bb4faa70f8628f320ac9872fe3fffafa2fbacc020ed3a5d3ed516cd68",
+          "0d3471248c8802e239995b79179761bd7e5414aa095aaf085900606a4a0a28db",
+          "0dae18b2dfc5db4bad18ad8f824c936f4cf3545fb1c282aeaa397a2a2bb35d77",
+          "296ba0ed66fb3d476573efc711a8371bf559b46a540e2e19d922053d64447171",
+          "2f8468f6f178ab3d9f2ef8636874952121ae015415930d05f977156128155539",
+          "33e0b47680f327d61570eb7a053283570ce4dc5a059f3c811d18cc1b319d793e",
+          "3fe4fa99f1f134d9e36fd9506e439ec6d53954da6fa7872dd3a9d9b9e7ee5585",
+          "41f10bb63bafe492796d8be0a69fa957e800aa8975850d53d705d5f8a75c8af3",
+          "46b05b1f7153ea9bff8dfc2910565bb04e1ff890b906a88806fa457e57a53dc4",
+          "4c813c430aa4c8e5ccaf87ef742dc575ed6e55180fc804e7d624c27870bb3521",
+          "4ff332be37f52a9bf07f6813ef8cdb94340ad4beaf607655d15522bc5adc05c0",
+          "56102b1d47ad155d2c946de21c4ed0b6f1ae706025ce81ebab02cd66a587e650",
+          "581ef26c83d5234cd70dea29f06a1e803ef857343b244554d0afdef43506825e",
+          "588223dfb99b631df35f823165fad970b956e580133ae80f69b14d5467a23e11",
+          "5a1b60e470c92ac7e3bc920cea5cea65267c9e7d77e2ae9e62aa71dedd84ac58",
+          "5ea0699563bb692f47d5464da13dceafaaa2f467a0f216da5ab742d20c33f63a",
+          "60873d29df443daee89d2f3ced069757c529c1025c2a9bbc9b5b733505226f24",
+          "61264449e651dda6b9b57285f24e70deea083b43ba5d9d5bff69d6f6b993360c",
+          "660fd60f7fd5b564786398e08bed8e856d7af2d758ba10306512df90189e8cf9",
+          "692bdab928f1317f163c41dab0c13371fa1e9b7a54aebe13f5937b0bbe98e64e",
+          "6ff44ab67187e59e40c87d06322d0fe1df673d81bd023b0508a67b4f127197fd",
+          "7634fdd4a2156c68fda211d5f29eba0ffc94baae2efcb9a9ed29ea1733a127a8",
+          "796356695507ec5f3394536d84158c45f91325a0ae9b33c077063a33865d8922",
+          "7f9ec03744b6164a444941da97290aea143abb9827acff441e125ecac502a69d",
+          "8553eccd9db2bf318758e9ae888810ade5c482872424f89dd4e435a2ce39bf00",
+          "88b211800b1974a0aadf75fb0cfb3de4d30e6e39a8e09070877627da53b20ae7",
+          "8ca12709630c1808ad63c9e5e645c249a588e72d103a239f8ec4c8a0f47ba5de",
+          "8d3dbff1669f8726f470145d3687d4c90af9192ea5c127afe65c7fc148f468bd",
+          "8e63f55afc21ca079ad1a0290eee94dc17174f51c10ed4f52b063d3cf0d36740",
+          "9895957ebca95a668a1832a66805669104f18bf8f72a13c4651b9b3a02621783",
+          "9bc92661040fdaae8d06dfc09e92f9328179c57ef33f7dc0e55c13c15f641717",
+          "9d0c8c0594cb7fb40d1bfd60e1d3e8fbb813059f5735cfac36da4606baf98bd3",
+          "9fbb55e4edf8a9e386612216013460705c4a153c2a9937462c72da7ca3268142",
+          "a4daafc4c48453430153753db4c6a62bf8ed2f41e4946122b88485f07550869c",
+          "b15fc58cb0e4991148ff147f8c307e6b9e1c28964f3be5b500053a9129608aed",
+          "b253ce431813baf55e50aed732805d6566b76cff11377bc44e2dab008b3f5044",
+          "bac32309ffdd21a22201da6b628f259502998ab4ba6449c5de5de374af8c99b1",
+          "bb4102430d925cc52a39f473c56d36ae9f87ab4a06493ff981499b31260fd9ed",
+          "c071e68d7dca43f51a15ef388c3034fd17e983e960c5896ea58db7d4eb89b6d7",
+          "c1a03cbdf7f1057dc2a9ef97f4494cb46b252fea5aa2dbe9301b242c09f19a72",
+          "c2b5fc06d688a32db9fc2bfdf4dbbf346f7811073deb2e9fe5e7369987fbe81d",
+          "c75ec976a1596312abef675150d5df7c271b0b474c8e33e449733a9fda142408",
+          "caa4ebc10cd44d3be00a6032bb58884eee994eedae30c245abf6aa3fe641c962",
+          "d052f7148b3d5815227a63b4684c91f000ed81419ef650a7e27fdb6c47278df1",
+          "d3948e8d297ffca85e86f8bfcd9172ca8f5f058db1c2eb99bfc897c0ae9bfe63",
+          "d5aeb2062535184e560dae1d3237bf724a28312b9fcbe7cfca5e0ec431e1a3f0",
+          "d64957599df5f9deaf0ad1c1a3b9ed1772d3435d47cda912ecba695707a1e0d0",
+          "dacdc7bdd08659a2b2a3c8ee5cef280a627daf26c44207199405c5dc81713577",
+          "dba7dad7e17433cb248ecac9e197d7c51bd8b32be06ac79b333e77f270111e52",
+          "e3ac718fc7b56e597574a332b4751917777a968cc23b2f795d1c2391616e5e83",
+          "ea4981151ddda6af198aacfbd3ede2961ef05937475dbbe54e0c072e507bab6a",
+          "ee801f19d0bbeeaf0cacd8b5aa6b06ce9a6ca88e03d9d1977830c149c97c115e",
+          "ef39eb6eb46a33e7f111f1d43702fe698e86fd44e442fbc213642adbde3d0f51",
+          "f66afe03f9194bf784bcae480062887cd5a1c80d1eb791d7c0a8558bd09a02ab",
+          "fb943372c5a9232985ac22f90a3d53fe6db8499e5f1911551b356f9a94e756da"
+        ],
+        "endpointMap": "d64edc409da51a364571591626c4cd9ad27500dd1abfd399cdb6170ae876f209",
+        "pcbDrc": {
+          "Clearance Error": {
+            "Device to TH Pad": 14,
+            "SMD Pad to Via": 1
+          },
+          "Connection Error": {
+            "+3V3": 3,
+            "LED": 2
+          },
+          "Netlist Error": {
+            "Netlist Error": 1
+          }
+        },
+        "schematicDrc": {
+          "CHECKFLOATPIN": 1,
+          "MISSFOOTPRINT": 51,
+          "SHOWDANDLING": 6
+        },
+        "ratlineNets": [
+          "+3V3",
+          "+3V3",
+          "LED"
+        ],
+        "pcbPhysicalPads": 231,
+        "commonUids": 44,
+        "commonPins": 224,
+        "physicalPadNetsMatch": true,
+        "logicalNetsMatch": true,
+        "renamedGroups": 7,
+        "blankSchematicEndpoints": 10
+      },
+      "after": {
+        "pcbDrcFingerprints": [
+          "13c4a11d243ff64884d7fc7c4972d5c6d785c38bb104a7552848237cf0c84bf2",
+          "1bfc70b905514a6756dd8842cfa8feb90734ef59d7a33d4caa3854e33a437d02",
+          "2f31ecfd88c290414109ab4377d95e94e0a7b09edbe16b479646b49c627c9e5c",
+          "3cf664c8fcf2cdc64aa00cebf5c2562cd8daa765633c7e137847ba51b194ebb9",
+          "422e3bcd77cf49d23d8ff9e34b118912539875d3700ee15b94bc3e65763d2af1",
+          "4517a317e49baf3bcc8be34a6c23cbe4e5c31e78a679e958f35b0d55a91e6881",
+          "7b9a26e9afc61984b46420f6b2308057b42a4ff549685476d939015619229c74",
+          "7d68f604e24f1778952d41cc199a79c18a503fb1f525e72d2669728d0a2e8da1",
+          "a955d924a19969b4081ed3281fe0f81f4776963649710f216739d7fe9dc342a4",
+          "bb820431a76b89cdf17f361609b51a6d12700249f1b85af7aa9490a81c236a93",
+          "bd44e8d732bb3877dbf43bb23a2c0013886618998b943cf203eeb52823c645c5",
+          "c1fe54894d388389fff8c22603ab7f37145f3a65d16f3af2b4d690a9e8f77794",
+          "cbf99ce5a4cc0b0dd652482b133ec9e6df05a01e1a9862c8b99881a1cdee3bf0",
+          "ce2b92a534cf1b5d70d2e9470d8a5081572ab0047a74bac217afb6fcb1350e42",
+          "ce4d0f3880a774847d5c264179a8a6b607e521d23019bf5c2412f984332f7366",
+          "d8c7ce985530fc473279804ea32a55cdb55a170a0386dc1ff09209aa7686a8cc",
+          "dc7da03ecc06d48ce6d1173b1184ec9bfdf94fb23dcb6fdc4a673012798981b8",
+          "efeb78767c54ff01a86f6f83bca57803fab9eba2d7817dbd2e9f9f8ecad39908",
+          "f2fbd890afeed0d8509756911b24378063cea38a28c1cd5d15cb4026dbf23ea5"
+        ],
+        "schDrcFingerprints": [
+          "026b7d410256104bd95344c2c499727d55408b1cd948e0021c687b01353ddba8",
+          "0507f14b33f26a1a64aa224ea524f50e20b79d42c0894c1a066b3f56c5b28e43",
+          "06b337e131f78360b5a28567cc7e0a8d6dfb358b995a2c6ecbc8f68af7eabd3a",
+          "0755024bb4faa70f8628f320ac9872fe3fffafa2fbacc020ed3a5d3ed516cd68",
+          "0d3471248c8802e239995b79179761bd7e5414aa095aaf085900606a4a0a28db",
+          "0dae18b2dfc5db4bad18ad8f824c936f4cf3545fb1c282aeaa397a2a2bb35d77",
+          "296ba0ed66fb3d476573efc711a8371bf559b46a540e2e19d922053d64447171",
+          "2f8468f6f178ab3d9f2ef8636874952121ae015415930d05f977156128155539",
+          "33e0b47680f327d61570eb7a053283570ce4dc5a059f3c811d18cc1b319d793e",
+          "3fe4fa99f1f134d9e36fd9506e439ec6d53954da6fa7872dd3a9d9b9e7ee5585",
+          "41f10bb63bafe492796d8be0a69fa957e800aa8975850d53d705d5f8a75c8af3",
+          "46b05b1f7153ea9bff8dfc2910565bb04e1ff890b906a88806fa457e57a53dc4",
+          "4c813c430aa4c8e5ccaf87ef742dc575ed6e55180fc804e7d624c27870bb3521",
+          "4ff332be37f52a9bf07f6813ef8cdb94340ad4beaf607655d15522bc5adc05c0",
+          "56102b1d47ad155d2c946de21c4ed0b6f1ae706025ce81ebab02cd66a587e650",
+          "581ef26c83d5234cd70dea29f06a1e803ef857343b244554d0afdef43506825e",
+          "588223dfb99b631df35f823165fad970b956e580133ae80f69b14d5467a23e11",
+          "5a1b60e470c92ac7e3bc920cea5cea65267c9e7d77e2ae9e62aa71dedd84ac58",
+          "5ea0699563bb692f47d5464da13dceafaaa2f467a0f216da5ab742d20c33f63a",
+          "60873d29df443daee89d2f3ced069757c529c1025c2a9bbc9b5b733505226f24",
+          "61264449e651dda6b9b57285f24e70deea083b43ba5d9d5bff69d6f6b993360c",
+          "660fd60f7fd5b564786398e08bed8e856d7af2d758ba10306512df90189e8cf9",
+          "692bdab928f1317f163c41dab0c13371fa1e9b7a54aebe13f5937b0bbe98e64e",
+          "6ff44ab67187e59e40c87d06322d0fe1df673d81bd023b0508a67b4f127197fd",
+          "7634fdd4a2156c68fda211d5f29eba0ffc94baae2efcb9a9ed29ea1733a127a8",
+          "796356695507ec5f3394536d84158c45f91325a0ae9b33c077063a33865d8922",
+          "7f9ec03744b6164a444941da97290aea143abb9827acff441e125ecac502a69d",
+          "8553eccd9db2bf318758e9ae888810ade5c482872424f89dd4e435a2ce39bf00",
+          "88b211800b1974a0aadf75fb0cfb3de4d30e6e39a8e09070877627da53b20ae7",
+          "8ca12709630c1808ad63c9e5e645c249a588e72d103a239f8ec4c8a0f47ba5de",
+          "8d3dbff1669f8726f470145d3687d4c90af9192ea5c127afe65c7fc148f468bd",
+          "8e63f55afc21ca079ad1a0290eee94dc17174f51c10ed4f52b063d3cf0d36740",
+          "9895957ebca95a668a1832a66805669104f18bf8f72a13c4651b9b3a02621783",
+          "9bc92661040fdaae8d06dfc09e92f9328179c57ef33f7dc0e55c13c15f641717",
+          "9d0c8c0594cb7fb40d1bfd60e1d3e8fbb813059f5735cfac36da4606baf98bd3",
+          "9fbb55e4edf8a9e386612216013460705c4a153c2a9937462c72da7ca3268142",
+          "a4daafc4c48453430153753db4c6a62bf8ed2f41e4946122b88485f07550869c",
+          "b15fc58cb0e4991148ff147f8c307e6b9e1c28964f3be5b500053a9129608aed",
+          "b253ce431813baf55e50aed732805d6566b76cff11377bc44e2dab008b3f5044",
+          "bac32309ffdd21a22201da6b628f259502998ab4ba6449c5de5de374af8c99b1",
+          "bb4102430d925cc52a39f473c56d36ae9f87ab4a06493ff981499b31260fd9ed",
+          "c071e68d7dca43f51a15ef388c3034fd17e983e960c5896ea58db7d4eb89b6d7",
+          "c1a03cbdf7f1057dc2a9ef97f4494cb46b252fea5aa2dbe9301b242c09f19a72",
+          "c2b5fc06d688a32db9fc2bfdf4dbbf346f7811073deb2e9fe5e7369987fbe81d",
+          "c75ec976a1596312abef675150d5df7c271b0b474c8e33e449733a9fda142408",
+          "caa4ebc10cd44d3be00a6032bb58884eee994eedae30c245abf6aa3fe641c962",
+          "d052f7148b3d5815227a63b4684c91f000ed81419ef650a7e27fdb6c47278df1",
+          "d3948e8d297ffca85e86f8bfcd9172ca8f5f058db1c2eb99bfc897c0ae9bfe63",
+          "d5aeb2062535184e560dae1d3237bf724a28312b9fcbe7cfca5e0ec431e1a3f0",
+          "d64957599df5f9deaf0ad1c1a3b9ed1772d3435d47cda912ecba695707a1e0d0",
+          "dacdc7bdd08659a2b2a3c8ee5cef280a627daf26c44207199405c5dc81713577",
+          "dba7dad7e17433cb248ecac9e197d7c51bd8b32be06ac79b333e77f270111e52",
+          "e3ac718fc7b56e597574a332b4751917777a968cc23b2f795d1c2391616e5e83",
+          "ea4981151ddda6af198aacfbd3ede2961ef05937475dbbe54e0c072e507bab6a",
+          "ee801f19d0bbeeaf0cacd8b5aa6b06ce9a6ca88e03d9d1977830c149c97c115e",
+          "ef39eb6eb46a33e7f111f1d43702fe698e86fd44e442fbc213642adbde3d0f51",
+          "f66afe03f9194bf784bcae480062887cd5a1c80d1eb791d7c0a8558bd09a02ab",
+          "fb943372c5a9232985ac22f90a3d53fe6db8499e5f1911551b356f9a94e756da"
+        ],
+        "endpointMap": "d64edc409da51a364571591626c4cd9ad27500dd1abfd399cdb6170ae876f209",
+        "pcbDrc": {
+          "Clearance Error": {
+            "Device to TH Pad": 14,
+            "SMD Pad to Via": 1
+          },
+          "Connection Error": {
+            "+3V3": 3
+          },
+          "Netlist Error": {
+            "Netlist Error": 1
+          }
+        },
+        "schematicDrc": {
+          "CHECKFLOATPIN": 1,
+          "MISSFOOTPRINT": 51,
+          "SHOWDANDLING": 6
+        },
+        "ratlineNets": [
+          "+3V3",
+          "+3V3"
+        ],
+        "pcbPhysicalPads": 231,
+        "commonUids": 44,
+        "commonPins": 224,
+        "physicalPadNetsMatch": true,
+        "logicalNetsMatch": true,
+        "renamedGroups": 7,
+        "blankSchematicEndpoints": 10
+      }
+    },
+    "hostComparison": {
+      "ledRatlineCleared": true,
+      "otherRatlineNetCountsStable": true,
+      "pcbDrcAdded": 0,
+      "pcbDrcRemoved": 2,
+      "schematicDrcStable": true,
+      "bindingsStable": true
+    }
+  }
+}
